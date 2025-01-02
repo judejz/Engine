@@ -19,11 +19,11 @@
 #include <set>
 
 #include "base/geometry/ng/point_t.h"
-#include "base/geometry/offset.h"
+// #include "base/geometry/offset.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "base/thread/cancelable_callback.h"
-#include "core/components_ng/base/ui_node.h"
+// #include "base/thread/cancelable_callback.h"
+// #include "core/components_ng/base/ui_node.h"
 
 namespace OHOS::Ace::NG {
 
@@ -39,186 +39,186 @@ inline constexpr UIState UI_STATE_DISABLED = 1 << 2;
 // used for radio, checkbox, switch.
 inline constexpr UIState UI_STATE_SELECTED = 1 << 3;
 
-// StateStyleManager is mainly used to manage the setting and refresh of state styles.
-class StateStyleManager : public virtual AceType {
-    DECLARE_ACE_TYPE(StateStyleManager, AceType)
+// // StateStyleManager is mainly used to manage the setting and refresh of state styles.
+// class StateStyleManager : public virtual AceType {
+//     DECLARE_ACE_TYPE(StateStyleManager, AceType)
 
-public:
-    explicit StateStyleManager(WeakPtr<FrameNode> frameNode);
-    ~StateStyleManager() override;
+// public:
+//     explicit StateStyleManager(WeakPtr<FrameNode> frameNode);
+//     ~StateStyleManager() override;
 
-    bool HasStateStyle(UIState state) const
-    {
-        return (supportedStates_ & state) == state;
-    }
+//     bool HasStateStyle(UIState state) const
+//     {
+//         return (supportedStates_ & state) == state;
+//     }
 
-    UIState GetCurrentUIState() const
-    {
-        return currentState_;
-    }
+//     UIState GetCurrentUIState() const
+//     {
+//         return currentState_;
+//     }
 
-    void AddSupportedState(UIState state)
-    {
-        supportedStates_ = supportedStates_ | state;
-    }
+//     void AddSupportedState(UIState state)
+//     {
+//         supportedStates_ = supportedStates_ | state;
+//     }
 
-    void SetSupportedStates(UIState state)
-    {
-        supportedStates_ = state;
-    }
+//     void SetSupportedStates(UIState state)
+//     {
+//         supportedStates_ = state;
+//     }
 
-    bool IsCurrentStateOn(UIState state) const
-    {
-        if (state == UI_STATE_NORMAL) {
-            return currentState_ == state;
-        }
-        return (currentState_ & state) == state;
-    }
+//     bool IsCurrentStateOn(UIState state) const
+//     {
+//         if (state == UI_STATE_NORMAL) {
+//             return currentState_ == state;
+//         }
+//         return (currentState_ & state) == state;
+//     }
 
-    void SetCurrentUIState(UIState state, bool flag)
-    {
-        if (flag) {
-            currentState_ |= state;
-        } else {
-            currentState_ &= ~state;
-        }
-    }
+//     void SetCurrentUIState(UIState state, bool flag)
+//     {
+//         if (flag) {
+//             currentState_ |= state;
+//         } else {
+//             currentState_ &= ~state;
+//         }
+//     }
 
-    void UpdateCurrentUIState(UIState state)
-    {
-        if (!HasStateStyle(state)) {
-            return;
-        }
-        auto temp = currentState_ | state;
-        if (temp != currentState_) {
-            currentState_ = temp;
-            FireStateFunc(false);
-        }
-    }
+//     void UpdateCurrentUIState(UIState state)
+//     {
+//         if (!HasStateStyle(state)) {
+//             return;
+//         }
+//         auto temp = currentState_ | state;
+//         if (temp != currentState_) {
+//             currentState_ = temp;
+//             FireStateFunc(false);
+//         }
+//     }
 
-    void ResetCurrentUIState(UIState state)
-    {
-        if (!HasStateStyle(state)) {
-            return;
-        }
-        if ((currentState_ & state) != state) {
-            return;
-        }
-        auto temp = currentState_ ^ state;
-        if (temp != currentState_) {
-            currentState_ = temp;
-            FireStateFunc(true);
-        }
-    }
+//     void ResetCurrentUIState(UIState state)
+//     {
+//         if (!HasStateStyle(state)) {
+//             return;
+//         }
+//         if ((currentState_ & state) != state) {
+//             return;
+//         }
+//         auto temp = currentState_ ^ state;
+//         if (temp != currentState_) {
+//             currentState_ = temp;
+//             FireStateFunc(true);
+//         }
+//     }
 
-    bool GetHasScrollingParent() const
-    {
-        return hasScrollingParent_;
-    }
+//     bool GetHasScrollingParent() const
+//     {
+//         return hasScrollingParent_;
+//     }
 
-    const RefPtr<TouchEventImpl>& GetPressedListener();
-    void HandleTouchDown();
-    void HandleTouchUp();
+//     const RefPtr<TouchEventImpl>& GetPressedListener();
+//     void HandleTouchDown();
+//     void HandleTouchUp();
 
-    RefPtr<FrameNode> GetFrameNode() const;
+//     RefPtr<FrameNode> GetFrameNode() const;
 
-    void ClearStateStyleTask()
-    {
-        DeletePressStyleTask();
-        ResetPressedPendingState();
-    }
+//     void ClearStateStyleTask()
+//     {
+//         DeletePressStyleTask();
+//         ResetPressedPendingState();
+//     }
 
-private:
-    void FireStateFunc(bool isReset);
+// private:
+//     void FireStateFunc(bool isReset);
 
-    void PostListItemPressStyleTask(UIState state);
-    void PostPressStyleTask(uint32_t delayTime);
-    void PostPressCancelStyleTask(uint32_t delayTime);
+//     void PostListItemPressStyleTask(UIState state);
+//     void PostPressStyleTask(uint32_t delayTime);
+//     void PostPressCancelStyleTask(uint32_t delayTime);
 
-    void HandleScrollingParent();
+//     void HandleScrollingParent();
 
-    void DeletePressStyleTask()
-    {
-        if (pressStyleTask_) {
-            pressStyleTask_.Cancel();
-        }
-    }
+//     void DeletePressStyleTask()
+//     {
+//         if (pressStyleTask_) {
+//             pressStyleTask_.Cancel();
+//         }
+//     }
 
-    void DeletePressCancelStyleTask()
-    {
-        if (pressCancelStyleTask_) {
-            pressCancelStyleTask_.Cancel();
-        }
-    }
+//     void DeletePressCancelStyleTask()
+//     {
+//         if (pressCancelStyleTask_) {
+//             pressCancelStyleTask_.Cancel();
+//         }
+//     }
 
-    bool IsPressedStatePending()
-    {
-        return pressedPendingState_;
-    }
+//     bool IsPressedStatePending()
+//     {
+//         return pressedPendingState_;
+//     }
 
-    bool IsPressedCancelStatePending()
-    {
-        return pressedCancelPendingState_;
-    }
+//     bool IsPressedCancelStatePending()
+//     {
+//         return pressedCancelPendingState_;
+//     }
 
-    void ResetPressedPendingState()
-    {
-        pressedPendingState_ = false;
-    }
+//     void ResetPressedPendingState()
+//     {
+//         pressedPendingState_ = false;
+//     }
 
-    void ResetPressedCancelPendingState()
-    {
-        pressedCancelPendingState_ = false;
-    }
+//     void ResetPressedCancelPendingState()
+//     {
+//         pressedCancelPendingState_ = false;
+//     }
 
-    void PendingPressedState()
-    {
-        pressedPendingState_ = true;
-    }
+//     void PendingPressedState()
+//     {
+//         pressedPendingState_ = true;
+//     }
 
-    void PendingCancelPressedState()
-    {
-        pressedCancelPendingState_ = true;
-    }
+//     void PendingCancelPressedState()
+//     {
+//         pressedCancelPendingState_ = true;
+//     }
 
-    void ResetPressedState()
-    {
-        ResetCurrentUIState(UI_STATE_PRESSED);
-        DeletePressStyleTask();
-        ResetPressedPendingState();
-    }
+//     void ResetPressedState()
+//     {
+//         ResetCurrentUIState(UI_STATE_PRESSED);
+//         DeletePressStyleTask();
+//         ResetPressedPendingState();
+//     }
 
-    void ResetPressedCancelState()
-    {
-        DeletePressCancelStyleTask();
-        ResetPressedCancelPendingState();
-    }
+//     void ResetPressedCancelState()
+//     {
+//         DeletePressCancelStyleTask();
+//         ResetPressedCancelPendingState();
+//     }
 
-    bool IsOutOfPressedRegion(int32_t sourceType, const Offset& location) const;
-    bool IsOutOfPressedRegionWithoutClip(RefPtr<FrameNode> node, int32_t sourceType,
-        const Offset& location) const;
-    void Transform(PointF& localPointF, const WeakPtr<FrameNode>& node) const;
-    void CleanScrollingParentListener();
+//     bool IsOutOfPressedRegion(int32_t sourceType, const Offset& location) const;
+//     bool IsOutOfPressedRegionWithoutClip(RefPtr<FrameNode> node, int32_t sourceType,
+//         const Offset& location) const;
+//     void Transform(PointF& localPointF, const WeakPtr<FrameNode>& node) const;
+//     void CleanScrollingParentListener();
 
-    void GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr<UINode> node);
-    bool GetCustomNodeFromSelf(RefPtr<UINode>& node, RefPtr<CustomNodeBase>& customNode, int32_t nodeId);
-    bool GetCustomNodeFromNavgation(RefPtr<UINode>& node, RefPtr<CustomNodeBase>& customNode, int32_t nodeId);
+//     void GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr<UINode> node);
+//     bool GetCustomNodeFromSelf(RefPtr<UINode>& node, RefPtr<CustomNodeBase>& customNode, int32_t nodeId);
+//     bool GetCustomNodeFromNavgation(RefPtr<UINode>& node, RefPtr<CustomNodeBase>& customNode, int32_t nodeId);
 
-    WeakPtr<FrameNode> host_;
-    RefPtr<TouchEventImpl> pressedFunc_;
+//     WeakPtr<FrameNode> host_;
+//     RefPtr<TouchEventImpl> pressedFunc_;
 
-    UIState supportedStates_ = UI_STATE_NORMAL;
-    UIState currentState_ = UI_STATE_NORMAL;
+//     UIState supportedStates_ = UI_STATE_NORMAL;
+//     UIState currentState_ = UI_STATE_NORMAL;
 
-    std::set<int32_t> pointerId_;
-    CancelableCallback<void()> pressStyleTask_;
-    CancelableCallback<void()> pressCancelStyleTask_;
-    bool pressedPendingState_ = false;
-    bool pressedCancelPendingState_ = false;
-    bool hasScrollingParent_ = false;
+//     std::set<int32_t> pointerId_;
+//     CancelableCallback<void()> pressStyleTask_;
+//     CancelableCallback<void()> pressCancelStyleTask_;
+//     bool pressedPendingState_ = false;
+//     bool pressedCancelPendingState_ = false;
+//     bool hasScrollingParent_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(StateStyleManager);
-};
+//     ACE_DISALLOW_COPY_AND_MOVE(StateStyleManager);
+// };
 
 } // namespace OHOS::Ace::NG
 

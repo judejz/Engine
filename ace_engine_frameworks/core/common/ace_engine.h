@@ -23,12 +23,12 @@
 #include <unordered_map>
 
 #include "base/utils/macros.h"
-#include "base/utils/noncopyable.h"
-#include "core/common/ace_page.h"
+// #include "base/utils/noncopyable.h"
+// #include "core/common/ace_page.h"
 #include "core/common/container.h"
-#include "core/common/frontend.h"
-#include "core/common/watch_dog.h"
-#include "core/common/window.h"
+// #include "core/common/frontend.h"
+// #include "core/common/watch_dog.h"
+// #include "core/common/window.h"
 
 namespace OHOS::Ace {
 
@@ -37,31 +37,32 @@ class AcePage;
 class ACE_FORCE_EXPORT AceEngine {
 public:
     ~AceEngine();
-
-    void AddContainer(int32_t instanceId, const RefPtr<Container>& container);
-    void RemoveContainer(int32_t instanceId);
+    // [TODO]
+    // void AddContainer(int32_t instanceId, const RefPtr<Container>& container);
+    // void RemoveContainer(int32_t instanceId);
     RefPtr<Container> GetContainer(int32_t instanceId);
-    void RegisterToWatchDog(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread = false);
-    void UnRegisterFromWatchDog(int32_t instanceId);
-    void BuriedBomb(int32_t instanceId, uint64_t bombId);
-    void DefusingBomb(int32_t instanceId);
+    // void RegisterToWatchDog(int32_t instanceId, const RefPtr<TaskExecutor>& taskExecutor, bool useUIAsJSThread = false);
+    // void UnRegisterFromWatchDog(int32_t instanceId);
+    // void BuriedBomb(int32_t instanceId, uint64_t bombId);
+    // void DefusingBomb(int32_t instanceId);
     static AceEngine& Get();
-    static void InitJsDumpHeadSignal();
-    void DumpJsHeap(bool isPrivate) const;
-    void DestroyHeapProfiler() const;
-    void ForceFullGC() const;
+    // static void InitJsDumpHeadSignal();
+    // void DumpJsHeap(bool isPrivate) const;
+    // void DestroyHeapProfiler() const;
+    // void ForceFullGC() const;
 
-    void TriggerGarbageCollection();
-    void NotifyContainers(const std::function<void(const RefPtr<Container>&)>& callback);
-    void NotifyContainersOrderly(const std::function<void(const RefPtr<Container>&)>& callback);
-    bool HasContainer(int32_t containerId) const;
+    // void TriggerGarbageCollection();
+    // void NotifyContainers(const std::function<void(const RefPtr<Container>&)>& callback);
+    // void NotifyContainersOrderly(const std::function<void(const RefPtr<Container>&)>& callback);
+    // bool HasContainer(int32_t containerId) const;
 
 private:
     AceEngine();
 
     mutable std::shared_mutex mutex_;
     std::unordered_map<int32_t, RefPtr<Container>> containerMap_;
-    RefPtr<WatchDog> watchDog_;
+    // [TODO]
+    // RefPtr<WatchDog> watchDog_;
     ACE_DISALLOW_COPY_AND_MOVE(AceEngine);
 };
 
