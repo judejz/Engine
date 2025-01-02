@@ -18,10 +18,11 @@
 
 #include <string>
 
-#include "base/geometry/ng/offset_t.h"
-#include "base/geometry/ng/size_t.h"
-#include "base/geometry/offset.h"
-#include "base/geometry/size.h"
+// [TODO] remove
+// #include "base/geometry/ng/offset_t.h"
+// #include "base/geometry/ng/size_t.h"
+// #include "base/geometry/offset.h"
+// #include "base/geometry/size.h"
 #include "base/utils/macros.h"
 #include "core/components/common/layout/constants.h"
 
@@ -51,10 +52,10 @@ public:
     {
         return !operator==(other);
     }
-
-    static Offset GetAlignPosition(const Size& parentSize, const Size& childSize, const Alignment& alignment);
-    static NG::OffsetF GetAlignPosition(
-        const NG::SizeF& parentSize, const NG::SizeF& childSize, const Alignment& alignment);
+    // [TODO] remove
+    // static Offset GetAlignPosition(const Size& parentSize, const Size& childSize, const Alignment& alignment);
+    // static NG::OffsetF GetAlignPosition(
+    //     const NG::SizeF& parentSize, const NG::SizeF& childSize, const Alignment& alignment);
     static const Alignment TOP_LEFT;
     static const Alignment TOP_CENTER;
     static const Alignment TOP_RIGHT;
@@ -65,13 +66,14 @@ public:
     static const Alignment BOTTOM_CENTER;
     static const Alignment BOTTOM_RIGHT;
 
-    std::string ToString() const
-    {
-        std::stringstream ss;
-        ss << "Alignment (" << std::fixed << std::setprecision(1) << horizontal_ << ", " << vertical_ << ")";
-        std::string output = ss.str();
-        return output;
-    }
+    // [TODO] remove
+    // std::string ToString() const
+    // {
+    //     std::stringstream ss;
+    //     ss << "Alignment (" << std::fixed << std::setprecision(1) << horizontal_ << ", " << vertical_ << ")";
+    //     std::string output = ss.str();
+    //     return output;
+    // }
 
     std::string GetAlignmentStr(TextDirection direction) const;
 

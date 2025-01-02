@@ -15,7 +15,7 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 
-#include "core/components_ng/base/group_node.h"
+// #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/syntax/for_each_node.h"
 #include "core/components_ng/syntax/if_else_node.h"
 
@@ -86,21 +86,21 @@ void ViewStackProcessor::ImplicitPopBeforeContinue()
     }
 }
 
-void ViewStackProcessor::FlushImplicitAnimation()
-{
-    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-    CHECK_NULL_VOID(frameNode);
-    if (frameNode->IsOnMainTree()) {
-        frameNode->MarkDirtyNode();
-    }
-}
+// void ViewStackProcessor::FlushImplicitAnimation()
+// {
+//     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+//     CHECK_NULL_VOID(frameNode);
+//     if (frameNode->IsOnMainTree()) {
+//         frameNode->MarkDirtyNode();
+//     }
+// }
 
-void ViewStackProcessor::FlushRerenderTask()
-{
-    auto node = Finish();
-    CHECK_NULL_VOID(node);
-    node->FlushUpdateAndMarkDirty();
-}
+// void ViewStackProcessor::FlushRerenderTask()
+// {
+//     auto node = Finish();
+//     CHECK_NULL_VOID(node);
+//     node->FlushUpdateAndMarkDirty();
+// }
 
 void ViewStackProcessor::Pop()
 {
@@ -168,29 +168,29 @@ RefPtr<UINode> ViewStackProcessor::Finish()
     return element;
 }
 
-void ViewStackProcessor::SetVisualState(VisualState state)
-{
-    switch (state) {
-        case VisualState::DISABLED:
-            visualState_ = UI_STATE_DISABLED;
-            break;
-        case VisualState::FOCUSED:
-            visualState_ = UI_STATE_FOCUSED;
-            break;
-        case VisualState::PRESSED:
-            visualState_ = UI_STATE_PRESSED;
-            break;
-        case VisualState::SELECTED:
-            visualState_ = UI_STATE_SELECTED;
-            break;
-        case VisualState::NORMAL:
-        default:
-            visualState_ = UI_STATE_NORMAL;
-    }
-    auto eventHub = GetMainFrameNodeEventHub<EventHub>();
-    CHECK_NULL_VOID(eventHub);
-    eventHub->AddSupportedState(visualState_.value());
-}
+// void ViewStackProcessor::SetVisualState(VisualState state)
+// {
+//     switch (state) {
+//         case VisualState::DISABLED:
+//             visualState_ = UI_STATE_DISABLED;
+//             break;
+//         case VisualState::FOCUSED:
+//             visualState_ = UI_STATE_FOCUSED;
+//             break;
+//         case VisualState::PRESSED:
+//             visualState_ = UI_STATE_PRESSED;
+//             break;
+//         case VisualState::SELECTED:
+//             visualState_ = UI_STATE_SELECTED;
+//             break;
+//         case VisualState::NORMAL:
+//         default:
+//             visualState_ = UI_STATE_NORMAL;
+//     }
+//     auto eventHub = GetMainFrameNodeEventHub<EventHub>();
+//     CHECK_NULL_VOID(eventHub);
+//     eventHub->AddSupportedState(visualState_.value());
+// }
 
 bool ViewStackProcessor::IsCurrentVisualStateProcess()
 {
@@ -198,8 +198,9 @@ bool ViewStackProcessor::IsCurrentVisualStateProcess()
         return true;
     }
     auto eventHub = GetMainFrameNodeEventHub<EventHub>();
-    CHECK_NULL_RETURN(eventHub, false);
-    auto result = eventHub->IsCurrentStateOn(visualState_.value());
+    // [TODO]
+    // CHECK_NULL_RETURN(eventHub, false);
+    // auto result = eventHub->IsCurrentStateOn(visualState_.value());
     return result;
 }
 
@@ -226,25 +227,25 @@ void ViewStackProcessor::PopKey()
     }
 }
 
-std::string ViewStackProcessor::GetKey()
-{
-    return viewKey_.empty() ? "" : viewKey_;
-}
+// std::string ViewStackProcessor::GetKey()
+// {
+//     return viewKey_.empty() ? "" : viewKey_;
+// }
 
 std::string ViewStackProcessor::ProcessViewId(const std::string& viewId)
 {
     return viewKey_.empty() ? viewId : viewKey_ + "_" + viewId;
 }
 
-void ViewStackProcessor::SetImplicitAnimationOption(const AnimationOption& option)
-{
-    implicitAnimationOption_ = option;
-}
+// void ViewStackProcessor::SetImplicitAnimationOption(const AnimationOption& option)
+// {
+//     implicitAnimationOption_ = option;
+// }
 
-const AnimationOption& ViewStackProcessor::GetImplicitAnimationOption() const
-{
-    return implicitAnimationOption_;
-}
+// const AnimationOption& ViewStackProcessor::GetImplicitAnimationOption() const
+// {
+//     return implicitAnimationOption_;
+// }
 
 RefPtr<UINode> ViewStackProcessor::GetNewUINode()
 {

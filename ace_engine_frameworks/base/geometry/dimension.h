@@ -16,8 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_DIMENSION_H
 
-#include "base/log/log.h"
-#include "base/utils/system_properties.h"
+// #include "base/log/log.h"
+// [TODO] remove comment below:
+// #include "base/utils/system_properties.h"
 
 #include "ui/base/geometry/dimension.h"
 

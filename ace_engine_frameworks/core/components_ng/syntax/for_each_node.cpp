@@ -176,14 +176,16 @@ void ForEachNode::FlushUpdateAndMarkDirty()
     }
     tempIds_.clear();
     // mark parent dirty to flush measure.
-    MarkNeedSyncRenderTree(true);
-    MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
+    // [TODO]
+    // MarkNeedSyncRenderTree(true);
+    // MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
 }
 
 // RepeatNode only
 void ForEachNode::FinishRepeatRender(std::list<int32_t>& removedElmtId)
 {
-    ACE_SCOPED_TRACE("ForEachNode::FinishRepeatRender");
+    // [TODO]
+    // ACE_SCOPED_TRACE("ForEachNode::FinishRepeatRender");
 
     // Required to build unordered_set of RefPtr<UINodes>
     struct Hash {
@@ -242,17 +244,18 @@ void ForEachNode::SetOnMove(std::function<void(int32_t, int32_t)>&& onMove)
         if (parentNode) {
             InitAllChildrenDragManager(true);
         } else {
-            auto piplineContext = GetContext();
-            CHECK_NULL_VOID(piplineContext);
-            auto taskExecutor = piplineContext->GetTaskExecutor();
-            CHECK_NULL_VOID(taskExecutor);
-            taskExecutor->PostTask(
-                [weak = WeakClaim(this)]() mutable {
-                    auto forEach = weak.Upgrade();
-                    CHECK_NULL_VOID(forEach);
-                    forEach->InitAllChildrenDragManager(true);
-                },
-                TaskExecutor::TaskType::UI, "ArkUIInitAllChildrenDragManager");
+            // [TODO]
+            // auto piplineContext = GetContext();
+            // CHECK_NULL_VOID(piplineContext);
+            // auto taskExecutor = piplineContext->GetTaskExecutor();
+            // CHECK_NULL_VOID(taskExecutor);
+            // taskExecutor->PostTask(
+            //     [weak = WeakClaim(this)]() mutable {
+            //         auto forEach = weak.Upgrade();
+            //         CHECK_NULL_VOID(forEach);
+            //         forEach->InitAllChildrenDragManager(true);
+            //     },
+            //     TaskExecutor::TaskType::UI, "ArkUIInitAllChildrenDragManager");
         }
     } else if (!onMove && onMoveEvent_) {
         InitAllChildrenDragManager(false);
@@ -283,8 +286,9 @@ void ForEachNode::MoveData(int32_t from, int32_t to)
     auto toIter = children.begin();
     std::advance(toIter, to);
     children.insert(toIter, child);
-    MarkNeedSyncRenderTree(true);
-    MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
+    // [TODO]
+    // MarkNeedSyncRenderTree(true);
+    // MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
 }
 
 RefPtr<FrameNode> ForEachNode::GetFrameNode(int32_t index)
@@ -305,7 +309,8 @@ void ForEachNode::InitDragManager(const RefPtr<UINode>& child)
     }
     auto pattern = childNode->GetPattern<ListItemPattern>();
     CHECK_NULL_VOID(pattern);
-    pattern->InitDragManager(AceType::Claim(this));
+    // [TODO]
+    // pattern->InitDragManager(AceType::Claim(this));
 }
 
 void ForEachNode::InitAllChildrenDragManager(bool init)
@@ -329,11 +334,12 @@ void ForEachNode::InitAllChildrenDragManager(bool init)
         if (!pattern) {
             continue;
         }
-        if (init) {
-            pattern->InitDragManager(AceType::Claim(this));
-        } else {
-            pattern->DeInitDragManager();
-        }
+        // [TODO]
+        // if (init) {
+        //     pattern->InitDragManager(AceType::Claim(this));
+        // } else {
+        //     pattern->DeInitDragManager();
+        // }
     }
 }
 } // namespace OHOS::Ace::NG

@@ -21,16 +21,16 @@
 #include <unordered_map>
 #include <vector>
 
-#include "base/memory/referenced.h"
+// #include "base/memory/referenced.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
-#include "core/components/common/properties/animation_option.h"
+// #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/event/state_style_manager.h"
-#include "core/components_ng/layout/layout_property.h"
-#include "core/gestures/gesture_processor.h"
-#include "core/pipeline/base/render_context.h"
+// #include "core/components_ng/layout/layout_property.h"
+// #include "core/gestures/gesture_processor.h"
+// #include "core/pipeline/base/render_context.h"
 
 #define ACE_UPDATE_LAYOUT_PROPERTY(target, name, value)                         \
     do {                                                                        \
@@ -212,41 +212,41 @@ public:
         return frameNode->GetEventHub<EventHubType>();
     }
 
-    RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateGestureEventHub();
-    }
+    // RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const
+    // {
+    //     auto frameNode = GetMainFrameNode();
+    //     if (!frameNode) {
+    //         return nullptr;
+    //     }
+    //     return frameNode->GetOrCreateGestureEventHub();
+    // }
 
-    RefPtr<InputEventHub> GetMainFrameNodeInputEventHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateInputEventHub();
-    }
+    // RefPtr<InputEventHub> GetMainFrameNodeInputEventHub() const
+    // {
+    //     auto frameNode = GetMainFrameNode();
+    //     if (!frameNode) {
+    //         return nullptr;
+    //     }
+    //     return frameNode->GetOrCreateInputEventHub();
+    // }
 
-    RefPtr<FocusHub> GetOrCreateMainFrameNodeFocusHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetOrCreateFocusHub();
-    }
+    // RefPtr<FocusHub> GetOrCreateMainFrameNodeFocusHub() const
+    // {
+    //     auto frameNode = GetMainFrameNode();
+    //     if (!frameNode) {
+    //         return nullptr;
+    //     }
+    //     return frameNode->GetOrCreateFocusHub();
+    // }
 
-    RefPtr<FocusHub> GetMainFrameNodeFocusHub() const
-    {
-        auto frameNode = GetMainFrameNode();
-        if (!frameNode) {
-            return nullptr;
-        }
-        return frameNode->GetFocusHub();
-    }
+    // RefPtr<FocusHub> GetMainFrameNodeFocusHub() const
+    // {
+    //     auto frameNode = GetMainFrameNode();
+    //     if (!frameNode) {
+    //         return nullptr;
+    //     }
+    //     return frameNode->GetFocusHub();
+    // }
     
     ACE_FORCE_EXPORT FrameNode* GetMainFrameNode() const;
 
@@ -285,22 +285,22 @@ public:
     // as the polymorphic style.
     bool IsCurrentVisualStateProcess();
 
-    void SetVisualState(VisualState state);
+    // void SetVisualState(VisualState state);
 
-    std::optional<UIState> GetVisualState() const
-    {
-        return visualState_;
-    }
+    // std::optional<UIState> GetVisualState() const
+    // {
+    //     return visualState_;
+    // }
 
-    bool IsVisualStateSet()
-    {
-        return visualState_.has_value();
-    }
+    // bool IsVisualStateSet()
+    // {
+    //     return visualState_.has_value();
+    // }
 
-    void ClearVisualState()
-    {
-        visualState_.reset();
-    }
+    // void ClearVisualState()
+    // {
+    //     visualState_.reset();
+    // }
 
     void ClearStack()
     {
@@ -308,18 +308,18 @@ public:
         elementsStack_.swap(emptyStack);
     }
 
-    RefPtr<GestureProcessor> GetOrCreateGestureProcessor()
-    {
-        if (!gestureStack_) {
-            gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
-        }
-        return gestureStack_;
-    }
+    // RefPtr<GestureProcessor> GetOrCreateGestureProcessor()
+    // {
+    //     if (!gestureStack_) {
+    //         gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
+    //     }
+    //     return gestureStack_;
+    // }
 
-    void ResetGestureProcessor()
-    {
-        return gestureStack_.Reset();
-    }
+    // void ResetGestureProcessor()
+    // {
+    //     return gestureStack_.Reset();
+    // }
 
     /**
      * when nesting observeComponentCreation functions, such as in the case of
@@ -407,10 +407,10 @@ public:
     }
 
     // Sets the implicit animation option. This is needed for 3D Model View.
-    void SetImplicitAnimationOption(const AnimationOption& option);
+    // void SetImplicitAnimationOption(const AnimationOption& option);
 
     // Returns implicit animation option.
-    const AnimationOption& GetImplicitAnimationOption() const;
+    // const AnimationOption& GetImplicitAnimationOption() const;
 
     RefPtr<UINode> GetNewUINode();
 
