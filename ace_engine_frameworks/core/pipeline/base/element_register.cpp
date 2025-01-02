@@ -15,7 +15,7 @@
 
 #include "frameworks/core/pipeline/base/element_register.h"
 
-#include "core/components_v2/common/element_proxy.h"
+// #include "core/components_v2/common/element_proxy.h"
 
 namespace OHOS::Ace {
 thread_local ElementRegister* ElementRegister::instance_ = nullptr;
@@ -32,14 +32,14 @@ ElementRegister* ElementRegister::GetInstance()
     return (ElementRegister::instance_);
 }
 
-RefPtr<Element> ElementRegister::GetElementById(ElementIdType elementId)
-{
-    if (elementId == ElementRegister::UndefinedElementId) {
-        return nullptr;
-    }
-    auto position = itemMap_.find(elementId);
-    return position == itemMap_.end() ? nullptr : AceType::DynamicCast<Element>(position->second).Upgrade();
-}
+// RefPtr<Element> ElementRegister::GetElementById(ElementIdType elementId)
+// {
+//     if (elementId == ElementRegister::UndefinedElementId) {
+//         return nullptr;
+//     }
+//     auto position = itemMap_.find(elementId);
+//     return position == itemMap_.end() ? nullptr : AceType::DynamicCast<Element>(position->second).Upgrade();
+// }
 
 RefPtr<AceType> ElementRegister::GetNodeById(ElementIdType elementId)
 {
@@ -50,28 +50,28 @@ RefPtr<AceType> ElementRegister::GetNodeById(ElementIdType elementId)
     return position == itemMap_.end() ? nullptr : position->second.Upgrade();
 }
 
-RefPtr<V2::ElementProxy> ElementRegister::GetElementProxyById(ElementIdType elementId)
-{
-    auto position = itemMap_.find(elementId);
-    return (position == itemMap_.end()) ? nullptr : AceType::DynamicCast<V2::ElementProxy>(position->second).Upgrade();
-}
+// RefPtr<V2::ElementProxy> ElementRegister::GetElementProxyById(ElementIdType elementId)
+// {
+//     auto position = itemMap_.find(elementId);
+//     return (position == itemMap_.end()) ? nullptr : AceType::DynamicCast<V2::ElementProxy>(position->second).Upgrade();
+// }
 
 bool ElementRegister::Exists(ElementIdType elementId)
 {
     return (itemMap_.find(elementId) != itemMap_.end());
 }
 
-void ElementRegister::UpdateRecycleElmtId(int32_t oldElmtId, int32_t newElmtId)
-{
-    if (!Exists(oldElmtId)) {
-        return;
-    }
-    auto node = GetNodeById(oldElmtId);
-    if (node) {
-        itemMap_.erase(oldElmtId);
-        AddReferenced(newElmtId, node);
-    }
-}
+// void ElementRegister::UpdateRecycleElmtId(int32_t oldElmtId, int32_t newElmtId)
+// {
+//     if (!Exists(oldElmtId)) {
+//         return;
+//     }
+//     auto node = GetNodeById(oldElmtId);
+//     if (node) {
+//         itemMap_.erase(oldElmtId);
+//         AddReferenced(newElmtId, node);
+//     }
+// }
 
 bool ElementRegister::AddReferenced(ElementIdType elmtId, const WeakPtr<AceType>& referenced)
 {
@@ -83,30 +83,31 @@ bool ElementRegister::AddReferenced(ElementIdType elmtId, const WeakPtr<AceType>
     return result.second;
 }
 
-bool ElementRegister::AddElement(const RefPtr<Element>& element)
-{
-    if ((element == nullptr) || (element->GetElementId() == ElementRegister::UndefinedElementId)) {
-        return false;
-    }
+// [TODO]
+// bool ElementRegister::AddElement(const RefPtr<Element>& element)
+// {
+//     if ((element == nullptr) || (element->GetElementId() == ElementRegister::UndefinedElementId)) {
+//         return false;
+//     }
 
-    return AddReferenced(element->GetElementId(), element);
-}
+//     return AddReferenced(element->GetElementId(), element);
+// }
 
-bool ElementRegister::AddElementProxy(const WeakPtr<V2::ElementProxy>& elementProxy)
-{
-    auto elmt = elementProxy.Upgrade();
-    if (!elmt) {
-        LOGE("Add: No ElementProxy or invalid id");
-        return false;
-    }
+// bool ElementRegister::AddElementProxy(const WeakPtr<V2::ElementProxy>& elementProxy)
+// {
+//     auto elmt = elementProxy.Upgrade();
+//     if (!elmt) {
+//         LOGE("Add: No ElementProxy or invalid id");
+//         return false;
+//     }
 
-    if (elmt->GetElementId() == ElementRegister::UndefinedElementId) {
-        // this is not an error case, because only main Elements have defined elmtIds
-        return false;
-    }
+//     if (elmt->GetElementId() == ElementRegister::UndefinedElementId) {
+//         // this is not an error case, because only main Elements have defined elmtIds
+//         return false;
+//     }
 
-    return AddReferenced(elmt->GetElementId(), elementProxy);
-}
+//     return AddReferenced(elmt->GetElementId(), elementProxy);
+// }
 
 RefPtr<NG::UINode> ElementRegister::GetUINodeById(ElementIdType elementId)
 {
@@ -167,52 +168,53 @@ void ElementRegister::Clear()
 {
     itemMap_.clear();
     removedItems_.clear();
-    geometryTransitionMap_.clear();
+    // [TODO]
+    // geometryTransitionMap_.clear();
     pendingRemoveNodes_.clear();
 }
 
-RefPtr<NG::GeometryTransition> ElementRegister::GetOrCreateGeometryTransition(
-    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
-{
-    if (id.empty()) {
-        return nullptr;
-    }
-    auto it = geometryTransitionMap_.find(id);
-    if (it == geometryTransitionMap_.end()) {
-        auto geometryTransition =
-            AceType::MakeRefPtr<NG::GeometryTransition>(id, followWithoutTransition, doRegisterSharedTransition);
-        geometryTransitionMap_.emplace(id, geometryTransition);
-        return geometryTransition;
-    } else {
-        return it->second;
-    }
-    return nullptr;
-}
+// RefPtr<NG::GeometryTransition> ElementRegister::GetOrCreateGeometryTransition(
+//     const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
+// {
+//     if (id.empty()) {
+//         return nullptr;
+//     }
+//     auto it = geometryTransitionMap_.find(id);
+//     if (it == geometryTransitionMap_.end()) {
+//         auto geometryTransition =
+//             AceType::MakeRefPtr<NG::GeometryTransition>(id, followWithoutTransition, doRegisterSharedTransition);
+//         geometryTransitionMap_.emplace(id, geometryTransition);
+//         return geometryTransition;
+//     } else {
+//         return it->second;
+//     }
+//     return nullptr;
+// }
 
-void ElementRegister::DumpGeometryTransition()
-{
-    auto iter = geometryTransitionMap_.begin();
-    while (iter != geometryTransitionMap_.end()) {
-        auto [itemId, item] = *iter;
-        if (!item || item->IsInAndOutEmpty()) {
-            iter = geometryTransitionMap_.erase(iter);
-        } else {
-            iter++;
-        }
-    }
-}
+// void ElementRegister::DumpGeometryTransition()
+// {
+//     auto iter = geometryTransitionMap_.begin();
+//     while (iter != geometryTransitionMap_.end()) {
+//         auto [itemId, item] = *iter;
+//         if (!item || item->IsInAndOutEmpty()) {
+//             iter = geometryTransitionMap_.erase(iter);
+//         } else {
+//             iter++;
+//         }
+//     }
+// }
 
-void ElementRegister::ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger, const AnimationOption& option)
-{
-    for (auto iter = geometryTransitionMap_.begin(); iter != geometryTransitionMap_.end();) {
-        if (!iter->second || iter->second->IsInAndOutEmpty()) {
-            iter = geometryTransitionMap_.erase(iter);
-        } else {
-            iter->second->OnReSync(trigger, option);
-            ++iter;
-        }
-    }
-}
+// void ElementRegister::ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger, const AnimationOption& option)
+// {
+//     for (auto iter = geometryTransitionMap_.begin(); iter != geometryTransitionMap_.end();) {
+//         if (!iter->second || iter->second->IsInAndOutEmpty()) {
+//             iter = geometryTransitionMap_.erase(iter);
+//         } else {
+//             iter->second->OnReSync(trigger, option);
+//             ++iter;
+//         }
+//     }
+// }
 
 void ElementRegister::AddPendingRemoveNode(const RefPtr<NG::UINode>& node)
 {

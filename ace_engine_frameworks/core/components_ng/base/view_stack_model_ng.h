@@ -20,7 +20,8 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
-#include "core/components/common/properties/animation_option.h"
+// [TODO]
+// #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
@@ -70,20 +71,22 @@ public:
     {
         return ViewStackProcessor::GetInstance()->ProcessViewId(viewId);
     }
+    // [TODO]
+    // AnimationOption GetImplicitAnimationOption() override
+    // {
+    //     return ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
+    // }
 
-    AnimationOption GetImplicitAnimationOption() override
-    {
-        return ViewStackProcessor::GetInstance()->GetImplicitAnimationOption();
-    }
+    // [TODO]
+    // void ClearVisualState() override
+    // {
+    //     ViewStackProcessor::GetInstance()->ClearVisualState();
+    // }
 
-    void ClearVisualState() override
-    {
-        ViewStackProcessor::GetInstance()->ClearVisualState();
-    }
-
-    void SetVisualState(VisualState state) override
-    {
-        ViewStackProcessor::GetInstance()->SetVisualState(state);
+    // [TODO]
+    // void SetVisualState(VisualState state) override
+    // {
+    //     ViewStackProcessor::GetInstance()->SetVisualState(state);
     }
 
     void StartGetAccessRecordingFor(int32_t elmtId) override

@@ -35,7 +35,8 @@ public:
 
     virtual void Create(
         const std::optional<Dimension>& space, AlignDeclaration* declaration, const std::string& tag) = 0;
-    virtual void CreateWithWrap() = 0;
+    // [TODO]
+    // virtual void CreateWithWrap() = 0;
     virtual void SetAlignItems(FlexAlign flexAlign) = 0;
     virtual void SetJustifyContent(FlexAlign flexAlign) = 0;
     virtual void SetIsReverse(bool isReverse) = 0;

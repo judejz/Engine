@@ -19,15 +19,15 @@
 #include "base/memory/referenced.h"
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
-#include "core/components/list/list_item_theme.h"
-#include "core/components_ng/pattern/list/list_item_accessibility_property.h"
-#include "core/components_ng/pattern/list/list_item_drag_manager.h"
-#include "core/components_ng/pattern/list/list_item_event_hub.h"
-#include "core/components_ng/pattern/list/list_item_layout_property.h"
-#include "core/components_ng/pattern/list/list_layout_property.h"
+// #include "core/components/list/list_item_theme.h"
+// #include "core/components_ng/pattern/list/list_item_accessibility_property.h"
+// #include "core/components_ng/pattern/list/list_item_drag_manager.h"
+// #include "core/components_ng/pattern/list/list_item_event_hub.h"
+// #include "core/components_ng/pattern/list/list_item_layout_property.h"
+// #include "core/components_ng/pattern/list/list_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "core/components_ng/syntax/shallow_builder.h"
-#include "core/pipeline_ng/ui_task_scheduler.h"
+// #include "core/components_ng/syntax/shallow_builder.h"
+// #include "core/pipeline_ng/ui_task_scheduler.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
@@ -43,270 +43,272 @@ class ACE_EXPORT ListItemPattern : public Pattern {
     DECLARE_ACE_TYPE(ListItemPattern, Pattern);
 
 public:
-    explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder) : shallowBuilder_(shallowBuilder) {}
-    explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder, V2::ListItemStyle listItemStyle)
-        : listItemStyle_(listItemStyle), shallowBuilder_(shallowBuilder)
-    {}
+//     [TODO] ShallowBuilder
+//     explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder) : shallowBuilder_(shallowBuilder) {}
+//     explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder, V2::ListItemStyle listItemStyle)
+//         : listItemStyle_(listItemStyle), shallowBuilder_(shallowBuilder)
+//     {}
     ~ListItemPattern() override = default;
 
-    bool IsAtomicNode() const override
-    {
-        return false;
-    }
+//     [TODO] all below :
+//     bool IsAtomicNode() const override
+//     {
+//         return false;
+//     }
 
-    void BeforeCreateLayoutWrapper() override
-    {
-        if (shallowBuilder_ && !shallowBuilder_->IsExecuteDeepRenderDone()) {
-            shallowBuilder_->ExecuteDeepRender();
-            shallowBuilder_.Reset();
-        }
-    }
+//     void BeforeCreateLayoutWrapper() override
+//     {
+//         if (shallowBuilder_ && !shallowBuilder_->IsExecuteDeepRenderDone()) {
+//             shallowBuilder_->ExecuteDeepRender();
+//             shallowBuilder_.Reset();
+//         }
+//     }
 
-    bool RenderCustomChild(int64_t deadline) override;
+//     bool RenderCustomChild(int64_t deadline) override;
 
-    FocusPattern GetFocusPattern() const override
-    {
-        if (listItemStyle_ == V2::ListItemStyle::CARD) {
-            auto pipelineContext = PipelineBase::GetCurrentContext();
-            CHECK_NULL_RETURN(pipelineContext, FocusPattern());
-            auto listItemTheme = pipelineContext->GetTheme<ListItemTheme>();
-            CHECK_NULL_RETURN(listItemTheme, FocusPattern());
-            FocusPaintParam paintParam;
-            paintParam.SetPaintColor(listItemTheme->GetItemFocusBorderColor());
-            paintParam.SetPaintWidth(listItemTheme->GetItemFocusBorderWidth());
-            return { FocusType::SCOPE, true, FocusStyleType::INNER_BORDER, paintParam };
-        }
-        return { FocusType::SCOPE, true };
-    }
+//     FocusPattern GetFocusPattern() const override
+//     {
+//         if (listItemStyle_ == V2::ListItemStyle::CARD) {
+//             auto pipelineContext = PipelineBase::GetCurrentContext();
+//             CHECK_NULL_RETURN(pipelineContext, FocusPattern());
+//             auto listItemTheme = pipelineContext->GetTheme<ListItemTheme>();
+//             CHECK_NULL_RETURN(listItemTheme, FocusPattern());
+//             FocusPaintParam paintParam;
+//             paintParam.SetPaintColor(listItemTheme->GetItemFocusBorderColor());
+//             paintParam.SetPaintWidth(listItemTheme->GetItemFocusBorderWidth());
+//             return { FocusType::SCOPE, true, FocusStyleType::INNER_BORDER, paintParam };
+//         }
+//         return { FocusType::SCOPE, true };
+//     }
 
-    RefPtr<LayoutProperty> CreateLayoutProperty() override
-    {
-        return MakeRefPtr<ListItemLayoutProperty>();
-    }
+//     RefPtr<LayoutProperty> CreateLayoutProperty() override
+//     {
+//         return MakeRefPtr<ListItemLayoutProperty>();
+//     }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
-    bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
+//     RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
+//     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
 
-    RefPtr<EventHub> CreateEventHub() override
-    {
-        return MakeRefPtr<ListItemEventHub>();
-    }
+//     RefPtr<EventHub> CreateEventHub() override
+//     {
+//         return MakeRefPtr<ListItemEventHub>();
+//     }
 
-    void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
+//     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
 
-    void SetStartNode(const RefPtr<NG::UINode>& startNode);
+//     void SetStartNode(const RefPtr<NG::UINode>& startNode);
 
-    void SetEndNode(const RefPtr<NG::UINode>& endNode);
+//     void SetEndNode(const RefPtr<NG::UINode>& endNode);
 
-    SizeF GetContentSize() const;
+//     SizeF GetContentSize() const;
 
-    void HandleDragStart(const GestureEvent& info);
-    void HandleDragUpdate(const GestureEvent& info);
-    void HandleDragEnd(const GestureEvent& info);
+//     void HandleDragStart(const GestureEvent& info);
+//     void HandleDragUpdate(const GestureEvent& info);
+//     void HandleDragEnd(const GestureEvent& info);
 
-    V2::SwipeEdgeEffect GetEdgeEffect();
-    void MarkDirtyNode();
-    void UpdatePostion(float delta);
-    void DumpAdvanceInfo() override;
-    void DumpAdvanceInfo(std::unique_ptr<JsonValue>& json) override;
+//     V2::SwipeEdgeEffect GetEdgeEffect();
+//     void MarkDirtyNode();
+//     void UpdatePostion(float delta);
+//     void DumpAdvanceInfo() override;
+//     void DumpAdvanceInfo(std::unique_ptr<JsonValue>& json) override;
 
-    bool HasStartNode() const
-    {
-        return startNodeIndex_ >= 0;
-    }
+//     bool HasStartNode() const
+//     {
+//         return startNodeIndex_ >= 0;
+//     }
 
-    bool HasEndNode() const
-    {
-        return endNodeIndex_ >= 0;
-    }
+//     bool HasEndNode() const
+//     {
+//         return endNodeIndex_ >= 0;
+//     }
 
-    void OnDidPop();
+//     void OnDidPop();
 
-    ListItemSwipeIndex GetSwiperIndex()
-    {
-        return swiperIndex_;
-    }
+//     ListItemSwipeIndex GetSwiperIndex()
+//     {
+//         return swiperIndex_;
+//     }
 
-    RefPtr<FrameNode> GetListFrameNode() const;
+//     RefPtr<FrameNode> GetListFrameNode() const;
 
-    RefPtr<FrameNode> GetParentFrameNode() const;
+//     RefPtr<FrameNode> GetParentFrameNode() const;
 
-    Axis GetAxis() const;
+//     Axis GetAxis() const;
 
-    void ChangeAxis(Axis axis);
+//     void ChangeAxis(Axis axis);
 
-    void SetSwiperItemForList();
+//     void SetSwiperItemForList();
 
-    void ResetSwipeStatus(bool calledByUser = false);
+//     void ResetSwipeStatus(bool calledByUser = false);
 
-    static float CalculateFriction(float gamma);
+//     static float CalculateFriction(float gamma);
 
-    void MarkIsSelected(bool isSelected);
+//     void MarkIsSelected(bool isSelected);
 
-    bool IsSelected() const
-    {
-        return isSelected_;
-    }
+//     bool IsSelected() const
+//     {
+//         return isSelected_;
+//     }
 
-    void SetSelected(bool selected)
-    {
-        isSelected_ = selected;
-    }
+//     void SetSelected(bool selected)
+//     {
+//         isSelected_ = selected;
+//     }
 
-    bool Selectable() const
-    {
-        return selectable_;
-    }
+//     bool Selectable() const
+//     {
+//         return selectable_;
+//     }
 
-    void SetSelectable(bool selectable)
-    {
-        selectable_ = selectable;
-        if (!selectable) {
-            MarkIsSelected(false);
-        }
-    }
+//     void SetSelectable(bool selectable)
+//     {
+//         selectable_ = selectable;
+//         if (!selectable) {
+//             MarkIsSelected(false);
+//         }
+//     }
 
-    int32_t GetIndexInList() const
-    {
-        return indexInList_;
-    }
+//     int32_t GetIndexInList() const
+//     {
+//         return indexInList_;
+//     }
 
-    void SetIndexInList(int32_t index)
-    {
-        indexInList_ = index;
-    }
+//     void SetIndexInList(int32_t index)
+//     {
+//         indexInList_ = index;
+//     }
 
-    int32_t GetIndexInListItemGroup() const
-    {
-        return indexInListItemGroup_;
-    }
+//     int32_t GetIndexInListItemGroup() const
+//     {
+//         return indexInListItemGroup_;
+//     }
 
-    void SetIndexInListItemGroup(int32_t index)
-    {
-        indexInListItemGroup_ = index;
-    }
+//     void SetIndexInListItemGroup(int32_t index)
+//     {
+//         indexInListItemGroup_ = index;
+//     }
 
-    RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
-    {
-        return MakeRefPtr<ListItemAccessibilityProperty>();
-    }
+//     RefPtr<AccessibilityProperty> CreateAccessibilityProperty() override
+//     {
+//         return MakeRefPtr<ListItemAccessibilityProperty>();
+//     }
 
-    V2::ListItemStyle GetListItemStyle()
-    {
-        return listItemStyle_;
-    }
+//     V2::ListItemStyle GetListItemStyle()
+//     {
+//         return listItemStyle_;
+//     }
 
-    void SetOffsetChangeCallBack(OnOffsetChangeFunc&& offsetChangeCallback);
+//     void SetOffsetChangeCallBack(OnOffsetChangeFunc&& offsetChangeCallback);
 
-    void CloseSwipeAction(OnFinishFunc&& onFinishCallback);
+//     void CloseSwipeAction(OnFinishFunc&& onFinishCallback);
 
-    void FireOnFinshEvent() const
-    {
-        if (onFinishEvent_) {
-            onFinishEvent_();
-        }
-    }
+//     void FireOnFinshEvent() const
+//     {
+//         if (onFinishEvent_) {
+//             onFinishEvent_();
+//         }
+//     }
 
-    bool GetLayouted() const;
-    float GetEstimateHeight(float estimateHeight, Axis axis) const;
-    bool ClickJudge(const PointF& localPoint);
+//     bool GetLayouted() const;
+//     float GetEstimateHeight(float estimateHeight, Axis axis) const;
+//     bool ClickJudge(const PointF& localPoint);
 
-    void InitDragManager(RefPtr<ForEachBaseNode> forEach)
-    {
-        if (!dragManager_) {
-            dragManager_ = MakeRefPtr<ListItemDragManager>(GetHost(), forEach);
-            dragManager_->InitDragDropEvent();
-        }
-    }
-    void DeInitDragManager()
-    {
-        if (dragManager_) {
-            dragManager_->DeInitDragDropEvent();
-            dragManager_ = nullptr;
-        }
-    }
+//     void InitDragManager(RefPtr<ForEachBaseNode> forEach)
+//     {
+//         if (!dragManager_) {
+//             dragManager_ = MakeRefPtr<ListItemDragManager>(GetHost(), forEach);
+//             dragManager_->InitDragDropEvent();
+//         }
+//     }
+//     void DeInitDragManager()
+//     {
+//         if (dragManager_) {
+//             dragManager_->DeInitDragDropEvent();
+//             dragManager_ = nullptr;
+//         }
+//     }
 
-protected:
-    void OnModifyDone() override;
-    virtual void SetListItemDefaultAttributes(const RefPtr<FrameNode>& listItemNode);
-    virtual Color GetBlendGgColor();
-    virtual void HandleHoverEvent(bool isHover, const RefPtr<NG::FrameNode>& itemNode);
-    virtual void HandlePressEvent(bool isPressed, const RefPtr<NG::FrameNode>& itemNode);
-    virtual void InitDisableEvent();
-    virtual void SetAccessibilityAction();
+// protected:
+//     void OnModifyDone() override;
+//     virtual void SetListItemDefaultAttributes(const RefPtr<FrameNode>& listItemNode);
+//     virtual Color GetBlendGgColor();
+//     virtual void HandleHoverEvent(bool isHover, const RefPtr<NG::FrameNode>& itemNode);
+//     virtual void HandlePressEvent(bool isPressed, const RefPtr<NG::FrameNode>& itemNode);
+//     virtual void InitDisableEvent();
+//     virtual void SetAccessibilityAction();
 
-    V2::ListItemStyle listItemStyle_ = V2::ListItemStyle::NONE;
+//     V2::ListItemStyle listItemStyle_ = V2::ListItemStyle::NONE;
 
-    bool isHover_ = false;
-    bool isPressed_ = false;
-    std::optional<double> enableOpacity_;
+//     bool isHover_ = false;
+//     bool isPressed_ = false;
+//     std::optional<double> enableOpacity_;
 
-private:
-    void InitSwiperAction(bool axisChanged);
-    float GetFriction();
-    void ChangeDeleteAreaStage();
-    void StartSpringMotion(float start, float end, float velocity, bool isCloseAllSwipeActions = false);
-    void OnAttachToFrameNode() override;
-    void OnColorConfigurationUpdate() override;
-    void InitListItemCardStyleForList();
-    void UpdateListItemAlignToCenter();
-    void InitHoverEvent();
-    void InitPressEvent();
-    void DoDeleteAnimation(bool isRightDelete);
-    void FireSwipeActionOffsetChange(float oldOffset, float newOffset);
-    void FireSwipeActionStateChange(ListItemSwipeIndex newSwiperIndex);
-    void UpdateClickJudgeCallback();
-    bool ClickJudgeVertical(const SizeF& size, double xOffset, double yOffset);
-    void ResetNodeSize()
-    {
-        startNodeSize_ = 0.0f;
-        endNodeSize_ = 0.0f;
-    }
-    bool IsRTLAndVertical() const;
-    void OnDetachFromMainTree() override;
-    void BuildItemPositionInfo(std::unique_ptr<JsonValue>& json);
-    RefPtr<ShallowBuilder> shallowBuilder_;
+// private:
+//     void InitSwiperAction(bool axisChanged);
+//     float GetFriction();
+//     void ChangeDeleteAreaStage();
+//     void StartSpringMotion(float start, float end, float velocity, bool isCloseAllSwipeActions = false);
+//     void OnAttachToFrameNode() override;
+//     void OnColorConfigurationUpdate() override;
+//     void InitListItemCardStyleForList();
+//     void UpdateListItemAlignToCenter();
+//     void InitHoverEvent();
+//     void InitPressEvent();
+//     void DoDeleteAnimation(bool isRightDelete);
+//     void FireSwipeActionOffsetChange(float oldOffset, float newOffset);
+//     void FireSwipeActionStateChange(ListItemSwipeIndex newSwiperIndex);
+//     void UpdateClickJudgeCallback();
+//     bool ClickJudgeVertical(const SizeF& size, double xOffset, double yOffset);
+//     void ResetNodeSize()
+//     {
+//         startNodeSize_ = 0.0f;
+//         endNodeSize_ = 0.0f;
+//     }
+//     bool IsRTLAndVertical() const;
+//     void OnDetachFromMainTree() override;
+//     void BuildItemPositionInfo(std::unique_ptr<JsonValue>& json);
+//     RefPtr<ShallowBuilder> shallowBuilder_;
 
-    int32_t indexInList_ = 0;
-    int32_t indexInListItemGroup_ = -1;
+//     int32_t indexInList_ = 0;
+//     int32_t indexInListItemGroup_ = -1;
 
-    // swiperAction
-    int32_t startNodeIndex_ = -1;
-    int32_t endNodeIndex_ = -1;
-    int32_t childNodeIndex_ = 0;
+//     // swiperAction
+//     int32_t startNodeIndex_ = -1;
+//     int32_t endNodeIndex_ = -1;
+//     int32_t childNodeIndex_ = 0;
 
-    float curOffset_ = 0.0f;
-    float startNodeSize_ = 0.0f;
-    float endNodeSize_ = 0.0f;
-    Axis axis_ = Axis::NONE;
-    ListItemSwipeIndex swiperIndex_ = ListItemSwipeIndex::ITEM_CHILD;
-    SwipeActionState swipeActionState_ = SwipeActionState::COLLAPSED;
-    float startDeleteAreaDistance_ = 0.0f;
-    float endDeleteAreaDistance_ = 0.0f;
-    bool hasStartDeleteArea_ = false;
-    bool hasEndDeleteArea_ = false;
-    bool inStartDeleteArea_ = false;
-    bool inEndDeleteArea_ = false;
+//     float curOffset_ = 0.0f;
+//     float startNodeSize_ = 0.0f;
+//     float endNodeSize_ = 0.0f;
+//     Axis axis_ = Axis::NONE;
+//     ListItemSwipeIndex swiperIndex_ = ListItemSwipeIndex::ITEM_CHILD;
+//     SwipeActionState swipeActionState_ = SwipeActionState::COLLAPSED;
+//     float startDeleteAreaDistance_ = 0.0f;
+//     float endDeleteAreaDistance_ = 0.0f;
+//     bool hasStartDeleteArea_ = false;
+//     bool hasEndDeleteArea_ = false;
+//     bool inStartDeleteArea_ = false;
+//     bool inEndDeleteArea_ = false;
 
-    RefPtr<PanEvent> panEvent_;
-    RefPtr<Animator> springController_;
-    RefPtr<SpringMotion> springMotion_;
+//     RefPtr<PanEvent> panEvent_;
+//     RefPtr<Animator> springController_;
+//     RefPtr<SpringMotion> springMotion_;
 
-    // selectable
-    bool selectable_ = true;
-    bool isSelected_ = false;
+//     // selectable
+//     bool selectable_ = true;
+//     bool isSelected_ = false;
 
-    // drag sort
-    RefPtr<ListItemDragManager> dragManager_;
+//     // drag sort
+//     RefPtr<ListItemDragManager> dragManager_;
 
-    RefPtr<InputEvent> hoverEvent_;
-    RefPtr<TouchEventImpl> touchListener_;
-    OnFinishFunc onFinishEvent_;
-    bool isLayouted_ = false;
-    bool springMotionTraceFlag_ = false;
-    bool isDragging_ = false;
+//     RefPtr<InputEvent> hoverEvent_;
+//     RefPtr<TouchEventImpl> touchListener_;
+//     OnFinishFunc onFinishEvent_;
+//     bool isLayouted_ = false;
+//     bool springMotionTraceFlag_ = false;
+//     bool isDragging_ = false;
 
-    ACE_DISALLOW_COPY_AND_MOVE(ListItemPattern);
+//     ACE_DISALLOW_COPY_AND_MOVE(ListItemPattern);
 };
 } // namespace OHOS::Ace::NG
 

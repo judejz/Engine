@@ -47,20 +47,20 @@ public:
         return MakeRefPtr<LinearLayoutProperty>(isVertical_);
     }
 
-    RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
-    {
-        return MakeRefPtr<LinearLayoutAlgorithm>();
-    }
+    // RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override
+    // {
+    //     return MakeRefPtr<LinearLayoutAlgorithm>();
+    // }
 
-    FocusPattern GetFocusPattern() const override
-    {
-        return { FocusType::SCOPE, true };
-    }
+    // FocusPattern GetFocusPattern() const override
+    // {
+    //     return { FocusType::SCOPE, true };
+    // }
 
-    ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
-    {
-        return { isVertical_, true, ScopeType::FLEX };
-    }
+    // ScopeFocusAlgorithm GetScopeFocusAlgorithm() override
+    // {
+    //     return { isVertical_, true, ScopeType::FLEX };
+    // }
 
     bool GetIsVertical() const
     {
