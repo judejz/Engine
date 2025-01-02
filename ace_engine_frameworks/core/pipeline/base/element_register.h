@@ -22,12 +22,14 @@
 #include <list>
 #include <functional>
 #include "base/memory/referenced.h"
-#include "frameworks/base/memory/ace_type.h"
-#include "frameworks/core/components_ng/animation/geometry_transition.h"
+// [TODO]
+// #include "frameworks/base/memory/ace_type.h"
+// #include "frameworks/core/components_ng/animation/geometry_transition.h"
 
-namespace OHOS::Ace::V2 {
-class ElementProxy;
-} // namespace OHOS::Ace::V2
+// [TODO]
+// namespace OHOS::Ace::V2 {
+// class ElementProxy;
+// } // namespace OHOS::Ace::V2
 
 namespace OHOS::Ace::NG {
 class UINode;
@@ -36,7 +38,7 @@ class FrameNode;
 
 namespace OHOS::Ace {
 using ElementIdType = int32_t;
-class Element;
+// class Element;
 
 using RemovedElementsType = std::unordered_set<ElementIdType>;
 
@@ -45,8 +47,9 @@ public:
     static constexpr ElementIdType UndefinedElementId = static_cast<ElementIdType>(-1);
 
     ACE_FORCE_EXPORT static ElementRegister* GetInstance();
-    RefPtr<Element> GetElementById(ElementIdType elementId);
-    RefPtr<V2::ElementProxy> GetElementProxyById(ElementIdType elementId);
+    // [TODO] remove ElementProxy
+    // RefPtr<Element> GetElementById(ElementIdType elementId);
+    // RefPtr<V2::ElementProxy> GetElementProxyById(ElementIdType elementId);
 
     ACE_FORCE_EXPORT RefPtr<AceType> GetNodeById(ElementIdType elementId);
     /**
@@ -60,8 +63,8 @@ public:
         return AceType::DynamicCast<E>(GetNodeById(elmtId));
     }
 
-    bool AddElementProxy(const WeakPtr<V2::ElementProxy>& element);
-    bool AddElement(const RefPtr<Element>& element);
+    // bool AddElementProxy(const WeakPtr<V2::ElementProxy>& element);
+    // bool AddElement(const RefPtr<Element>& element);
 
     RefPtr<NG::UINode> GetUINodeById(ElementIdType elementId);
     NG::FrameNode* GetFrameNodePtrById(ElementIdType elementId);
@@ -103,26 +106,26 @@ public:
     {
         return nextUniqueElementId_++;
     }
+    // [TODO] remove comments below
+    // RefPtr<NG::GeometryTransition> GetOrCreateGeometryTransition(
+    //     const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
+    // void DumpGeometryTransition();
 
-    RefPtr<NG::GeometryTransition> GetOrCreateGeometryTransition(
-        const std::string& id, bool followWithoutTransition = false, bool doRegisterSharedTransition = true);
-    void DumpGeometryTransition();
-
-    void ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger = nullptr,
-                                  const AnimationOption& option = AnimationOption());
+    // void ReSyncGeometryTransition(const WeakPtr<NG::FrameNode>& trigger = nullptr,
+    //                               const AnimationOption& option = AnimationOption());
 
     void AddPendingRemoveNode(const RefPtr<NG::UINode>& node);
     void ClearPendingRemoveNodes();
 
-    void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback) {
-        jsCleanUpIdleTaskCallback_ = std::move(jsCallback);
-    }
+    // void RegisterJSCleanUpIdleTaskFunc(const std::function<void(void)>& jsCallback) {
+    //     jsCleanUpIdleTaskCallback_ = std::move(jsCallback);
+    // }
 
-    void CallJSCleanUpIdleTaskFunc() {
-        if (jsCleanUpIdleTaskCallback_) {
-            jsCleanUpIdleTaskCallback_();
-        }
-    }
+    // void CallJSCleanUpIdleTaskFunc() {
+    //     if (jsCleanUpIdleTaskCallback_) {
+    //         jsCleanUpIdleTaskCallback_();
+    //     }
+    // }
 
     uint32_t GetNodeNum() const
     {
@@ -164,11 +167,11 @@ private:
 
     RemovedElementsType removedItems_;
 
-    std::unordered_map<std::string, RefPtr<NG::GeometryTransition>> geometryTransitionMap_;
+    // std::unordered_map<std::string, RefPtr<NG::GeometryTransition>> geometryTransitionMap_;
 
     std::list<RefPtr<NG::UINode>> pendingRemoveNodes_;
 
-    std::function<void(void)> jsCleanUpIdleTaskCallback_;
+    // std::function<void(void)> jsCleanUpIdleTaskCallback_;
 
     ACE_DISALLOW_COPY_AND_MOVE(ElementRegister);
 };

@@ -23,8 +23,9 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
-#include "core/components/common/properties/animation_option.h"
-#include "core/components/common/properties/state_attributes.h"
+// [TODO] remove comments below:
+// #include "core/components/common/properties/animation_option.h"
+// #include "core/components/common/properties/state_attributes.h"
 
 namespace OHOS::Ace {
 
@@ -41,9 +42,9 @@ public:
     virtual void NewScope() = 0;
     virtual RefPtr<AceType> Finish() = 0;
     virtual std::string ProcessViewId(const std::string& viewId) = 0;
-    virtual AnimationOption GetImplicitAnimationOption() = 0;
-    virtual void ClearVisualState() = 0;
-    virtual void SetVisualState(VisualState state) = 0;
+    // virtual AnimationOption GetImplicitAnimationOption() = 0;
+    // virtual void ClearVisualState() = 0;
+    // virtual void SetVisualState(VisualState state) = 0;
     virtual void StartGetAccessRecordingFor(int32_t elmtId) = 0;
     virtual int32_t GetElmtIdToAccountFor() = 0;
     virtual void SetElmtIdToAccountFor(int32_t elmtId) = 0;

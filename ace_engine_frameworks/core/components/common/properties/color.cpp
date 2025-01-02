@@ -77,123 +77,123 @@ unsigned long int HandleIncorrectColor(const std::string& newColorStr)
     return value;
 }
 
-Color Color::FromString(std::string colorStr, uint32_t maskAlpha, Color defaultColor)
-{
-    if (colorStr.empty()) {
-        // empty string, return transparent
-        return Color::TRANSPARENT;
-    }
+// Color Color::FromString(std::string colorStr, uint32_t maskAlpha, Color defaultColor)
+// {
+//     if (colorStr.empty()) {
+//         // empty string, return transparent
+//         return Color::TRANSPARENT;
+//     }
 
-    // Remove all " ".
-    colorStr.erase(std::remove(colorStr.begin(), colorStr.end(), ' '), colorStr.end());
+//     // Remove all " ".
+//     colorStr.erase(std::remove(colorStr.begin(), colorStr.end(), ' '), colorStr.end());
 
-    std::smatch matches;
-    // Regex match for #909090 or #90909090.
-    if (std::regex_match(colorStr, matches, COLOR_WITH_MAGIC)) {
-        colorStr.erase(0, 1);
-        unsigned long int value = HandleIncorrectColor(colorStr);
-        if (colorStr.length() < COLOR_STRING_SIZE_STANDARD) {
-            // no alpha specified, set alpha to 0xff
-            value |= maskAlpha;
-        }
-        return Color(value);
-    }
-    // Regex match for #rgb or #rgba.
-    if (std::regex_match(colorStr, matches, COLOR_WITH_MAGIC_MINI)) {
-        colorStr.erase(0, 1);
-        std::string newColorStr;
-        // translate #rgb or #rgba to #rrggbb or #rrggbbaa
-        for (auto& c : colorStr) {
-            newColorStr += c;
-            newColorStr += c;
-        }
-        unsigned long int value = HandleIncorrectColor(newColorStr);
-        if (newColorStr.length() < COLOR_STRING_SIZE_STANDARD) {
-            // no alpha specified, set alpha to 0xff
-            value |= maskAlpha;
-        }
-        return Color(value);
-    }
-    // Regex match for rgb(90,254,180).
-    if (std::regex_match(colorStr, matches, COLOR_WITH_RGB)) {
-        if (matches.size() == RGB_SUB_MATCH_SIZE) {
-            auto red = static_cast<uint8_t>(std::stoi(matches[1]));   // red value.
-            auto green = static_cast<uint8_t>(std::stoi(matches[2])); // green value.
-            auto blue = static_cast<uint8_t>(std::stoi(matches[3]));  // blue value.
-            return FromRGB(red, green, blue);
-        }
-    }
-    // Regex match for rgba(90,254,180,0.5).
-    if (std::regex_match(colorStr, matches, COLOR_WITH_RGBA)) {
-        if (matches.size() == RGBA_SUB_MATCH_SIZE) {
-            auto red = static_cast<uint8_t>(std::stoi(matches[1]));
-            auto green = static_cast<uint8_t>(std::stoi(matches[2]));
-            auto blue = static_cast<uint8_t>(std::stoi(matches[3]));
-            auto opacity = static_cast<double>(std::stod(matches[4]));
-            return FromRGBO(red, green, blue, opacity);
-        }
-    }
-    // match for special string
-    static const LinearMapNode<Color> colorTable[] = {
-        { "black", Color(0xff000000) },
-        { "blue", Color(0xff0000ff) },
-        { "gray", Color(0xffc0c0c0) },
-        { "green", Color(0xff00ff00) },
-        { "red", Color(0xffff0000) },
-        { "white", Color(0xffffffff) },
-    };
-    int64_t colorIndex = BinarySearchFindIndex(colorTable, ArraySize(colorTable), colorStr.c_str());
-    if (colorIndex != -1) {
-        return colorTable[colorIndex].value;
-    }
+//     std::smatch matches;
+//     // Regex match for #909090 or #90909090.
+//     if (std::regex_match(colorStr, matches, COLOR_WITH_MAGIC)) {
+//         colorStr.erase(0, 1);
+//         unsigned long int value = HandleIncorrectColor(colorStr);
+//         if (colorStr.length() < COLOR_STRING_SIZE_STANDARD) {
+//             // no alpha specified, set alpha to 0xff
+//             value |= maskAlpha;
+//         }
+//         return Color(value);
+//     }
+//     // Regex match for #rgb or #rgba.
+//     if (std::regex_match(colorStr, matches, COLOR_WITH_MAGIC_MINI)) {
+//         colorStr.erase(0, 1);
+//         std::string newColorStr;
+//         // translate #rgb or #rgba to #rrggbb or #rrggbbaa
+//         for (auto& c : colorStr) {
+//             newColorStr += c;
+//             newColorStr += c;
+//         }
+//         unsigned long int value = HandleIncorrectColor(newColorStr);
+//         if (newColorStr.length() < COLOR_STRING_SIZE_STANDARD) {
+//             // no alpha specified, set alpha to 0xff
+//             value |= maskAlpha;
+//         }
+//         return Color(value);
+//     }
+//     // Regex match for rgb(90,254,180).
+//     if (std::regex_match(colorStr, matches, COLOR_WITH_RGB)) {
+//         if (matches.size() == RGB_SUB_MATCH_SIZE) {
+//             auto red = static_cast<uint8_t>(std::stoi(matches[1]));   // red value.
+//             auto green = static_cast<uint8_t>(std::stoi(matches[2])); // green value.
+//             auto blue = static_cast<uint8_t>(std::stoi(matches[3]));  // blue value.
+//             return FromRGB(red, green, blue);
+//         }
+//     }
+//     // Regex match for rgba(90,254,180,0.5).
+//     if (std::regex_match(colorStr, matches, COLOR_WITH_RGBA)) {
+//         if (matches.size() == RGBA_SUB_MATCH_SIZE) {
+//             auto red = static_cast<uint8_t>(std::stoi(matches[1]));
+//             auto green = static_cast<uint8_t>(std::stoi(matches[2]));
+//             auto blue = static_cast<uint8_t>(std::stoi(matches[3]));
+//             auto opacity = static_cast<double>(std::stod(matches[4]));
+//             return FromRGBO(red, green, blue, opacity);
+//         }
+//     }
+//     // match for special string
+//     static const LinearMapNode<Color> colorTable[] = {
+//         { "black", Color(0xff000000) },
+//         { "blue", Color(0xff0000ff) },
+//         { "gray", Color(0xffc0c0c0) },
+//         { "green", Color(0xff00ff00) },
+//         { "red", Color(0xffff0000) },
+//         { "white", Color(0xffffffff) },
+//     };
+//     int64_t colorIndex = BinarySearchFindIndex(colorTable, ArraySize(colorTable), colorStr.c_str());
+//     if (colorIndex != -1) {
+//         return colorTable[colorIndex].value;
+//     }
 
-    // parse uint32_t color string.
-    auto uint32Color = StringUtils::StringToUint(colorStr);
-    if (uint32Color > 0) {
-        Color value;
-        if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
-            value = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
-        } else {
-            value = Color(uint32Color);
-        }
-        return value;
-    }
+//     // parse uint32_t color string.
+//     auto uint32Color = StringUtils::StringToUint(colorStr);
+//     if (uint32Color > 0) {
+//         Color value;
+//         if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
+//             value = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
+//         } else {
+//             value = Color(uint32Color);
+//         }
+//         return value;
+//     }
 
-    // Default color.
-    return defaultColor;
-}
+//     // Default color.
+//     return defaultColor;
+// }
 
-bool Color::ParseColorString(const std::string& colorStr, Color& color, const Color& defaultColor, uint32_t maskAlpha)
-{
-    if (colorStr.empty()) {
-        return false;
-    }
+// bool Color::ParseColorString(const std::string& colorStr, Color& color, const Color& defaultColor, uint32_t maskAlpha)
+// {
+//     if (colorStr.empty()) {
+//         return false;
+//     }
 
-    // Remove all " ".
-    std::string tmpColorStr = colorStr;
-    tmpColorStr.erase(std::remove(tmpColorStr.begin(), tmpColorStr.end(), ' '), tmpColorStr.end());
+//     // Remove all " ".
+//     std::string tmpColorStr = colorStr;
+//     tmpColorStr.erase(std::remove(tmpColorStr.begin(), tmpColorStr.end(), ' '), tmpColorStr.end());
 
-    return (MatchColorWithMagic(tmpColorStr, maskAlpha, color) ||
-        MatchColorWithMagicMini(tmpColorStr, maskAlpha, color) ||
-        MatchColorWithRGB(tmpColorStr, color) ||
-        MatchColorWithRGBA(tmpColorStr, color) ||
-        MatchColorSpecialString(tmpColorStr, color) ||
-        ParseUintColorString(tmpColorStr, color, defaultColor));
-}
+//     return (MatchColorWithMagic(tmpColorStr, maskAlpha, color) ||
+//         MatchColorWithMagicMini(tmpColorStr, maskAlpha, color) ||
+//         MatchColorWithRGB(tmpColorStr, color) ||
+//         MatchColorWithRGBA(tmpColorStr, color) ||
+//         MatchColorSpecialString(tmpColorStr, color) ||
+//         ParseUintColorString(tmpColorStr, color, defaultColor));
+// }
 
-bool Color::ParseColorString(std::string colorStr, Color& color, uint32_t maskAlpha)
-{
-    if (colorStr.empty()) {
-        return false;
-    }
+// bool Color::ParseColorString(std::string colorStr, Color& color, uint32_t maskAlpha)
+// {
+//     if (colorStr.empty()) {
+//         return false;
+//     }
 
-    // Remove all " ".
-    colorStr.erase(std::remove(colorStr.begin(), colorStr.end(), ' '), colorStr.end());
+//     // Remove all " ".
+//     colorStr.erase(std::remove(colorStr.begin(), colorStr.end(), ' '), colorStr.end());
 
-    return (MatchColorWithMagic(colorStr, maskAlpha, color) || MatchColorWithMagicMini(colorStr, maskAlpha, color) ||
-            MatchColorWithRGB(colorStr, color) || MatchColorWithRGBA(colorStr, color) ||
-            MatchColorSpecialString(colorStr, color) || ParseUintColorString(colorStr, color));
-}
+//     return (MatchColorWithMagic(colorStr, maskAlpha, color) || MatchColorWithMagicMini(colorStr, maskAlpha, color) ||
+//             MatchColorWithRGB(colorStr, color) || MatchColorWithRGBA(colorStr, color) ||
+//             MatchColorSpecialString(colorStr, color) || ParseUintColorString(colorStr, color));
+// }
 
 std::string Color::ColorToString() const
 {
@@ -582,35 +582,35 @@ bool Color::MatchColorSpecialString(const std::string& colorStr, Color& color)
     return false;
 }
 
-bool Color::ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor)
-{
-    auto uint32Color = StringUtils::StringToUintCheck(colorStr, defaultColor.GetValue());
-    if (uint32Color > 0) {
-        if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
-            color = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
-        } else {
-            color = Color(uint32Color);
-        }
-        return true;
-    }
+// bool Color::ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor)
+// {
+//     auto uint32Color = StringUtils::StringToUintCheck(colorStr, defaultColor.GetValue());
+//     if (uint32Color > 0) {
+//         if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
+//             color = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
+//         } else {
+//             color = Color(uint32Color);
+//         }
+//         return true;
+//     }
 
-    return false;
-}
+//     return false;
+// }
 
-bool Color::ParseUintColorString(const std::string& colorStr, Color& color)
-{
-    auto uint32Color = StringUtils::StringToUint(colorStr);
-    if (uint32Color > 0) {
-        if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
-            color = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
-        } else {
-            color = Color(uint32Color);
-        }
-        return true;
-    }
+// bool Color::ParseUintColorString(const std::string& colorStr, Color& color)
+// {
+//     auto uint32Color = StringUtils::StringToUint(colorStr);
+//     if (uint32Color > 0) {
+//         if ((uint32Color >> COLOR_ALPHA_OFFSET) == 0) {
+//             color = Color(uint32Color).ChangeAlpha(MAX_ALPHA);
+//         } else {
+//             color = Color(uint32Color);
+//         }
+//         return true;
+//     }
 
-    return false;
-}
+//     return false;
+// }
 
 bool Color::IsRGBValid(int value)
 {
@@ -622,15 +622,15 @@ bool Color::IsOpacityValid(double value)
     return value >= MIN_RGBA_OPACITY && value <= MAX_RGBA_OPACITY;
 }
 
-void Color::UpdateColorByResourceId()
-{
-#ifndef ACE_UNITTEST
-    CHECK_NULL_VOID(resourceId_ != 0);
-    auto resourceAdapter = ResourceManager::GetInstance().GetResourceAdapter();
-    CHECK_NULL_VOID(resourceAdapter);
-    auto newColor = resourceAdapter->GetColor(resourceId_);
-    SetValue(newColor.GetValue());
-#endif
-}
+// void Color::UpdateColorByResourceId()
+// {
+// #ifndef ACE_UNITTEST
+//     CHECK_NULL_VOID(resourceId_ != 0);
+//     auto resourceAdapter = ResourceManager::GetInstance().GetResourceAdapter();
+//     CHECK_NULL_VOID(resourceAdapter);
+//     auto newColor = resourceAdapter->GetColor(resourceId_);
+//     SetValue(newColor.GetValue());
+// #endif
+// }
 
 } // namespace OHOS::Ace

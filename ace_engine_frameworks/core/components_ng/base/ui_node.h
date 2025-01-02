@@ -22,21 +22,22 @@
 #include <string>
 #include <unordered_map>
 
-#include "base/geometry/ng/point_t.h"
-#include "base/geometry/ng/size_t.h"
-#include "base/log/ace_performance_check.h"
+// [TODO]
+// #include "base/geometry/ng/point_t.h"
+// #include "base/geometry/ng/size_t.h"
+// #include "base/log/ace_performance_check.h"
 #include "base/memory/ace_type.h"
-#include "base/memory/referenced.h"
+// #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
-#include "base/view_data/view_data_wrap.h"
-#include "core/common/resource/resource_configuration.h"
-#include "core/components_ng/event/focus_hub.h"
-#include "core/components_ng/event/gesture_event_hub.h"
-#include "core/components_ng/export_texture_info/export_texture_info.h"
+// #include "base/view_data/view_data_wrap.h"
+// #include "core/common/resource/resource_configuration.h"
+// #include "core/components_ng/event/focus_hub.h"
+// #include "core/components_ng/event/gesture_event_hub.h"
+// #include "core/components_ng/export_texture_info/export_texture_info.h"
 #include "core/components_ng/layout/layout_wrapper.h"
-#include "core/components_ng/layout/layout_wrapper_node.h"
-#include "core/components_ng/property/accessibility_property.h"
-#include "core/event/touch_event.h"
+// #include "core/components_ng/layout/layout_wrapper_node.h"
+// #include "core/components_ng/property/accessibility_property.h"
+// #include "core/event/touch_event.h"
 
 namespace OHOS::Ace::NG {
 class AccessibilityProperty;
@@ -75,12 +76,12 @@ public:
     // In ets UI compiler, the atomic node does not Add Pop function, only have Create function.
     virtual bool IsAtomicNode() const = 0;
 
-    virtual void AttachContext(PipelineContext* context, bool recursive = false);
+    // virtual void AttachContext(PipelineContext* context, bool recursive = false);
     virtual void DetachContext(bool recursive = false);
 
     virtual int32_t FrameCount() const;
-    virtual int32_t CurrentFrameCount() const;
-    virtual RefPtr<LayoutWrapperNode> CreateLayoutWrapper(bool forceMeasure = false, bool forceLayout = false);
+    // virtual int32_t CurrentFrameCount() const;
+    // virtual RefPtr<LayoutWrapperNode> CreateLayoutWrapper(bool forceMeasure = false, bool forceLayout = false);
 
     // Tree operation start.
     virtual void AddChild(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
@@ -95,15 +96,15 @@ public:
     void MountToParent(const RefPtr<UINode>& parent, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
         bool addDefaultTransition = false, bool addModalUiextension = false);
     RefPtr<FrameNode> GetParentFrameNode() const;
-    RefPtr<CustomNode> GetParentCustomNode() const;
+    // RefPtr<CustomNode> GetParentCustomNode() const;
     RefPtr<FrameNode> GetFocusParentWithBoundary() const;
-    RefPtr<FrameNode> GetFocusParent() const;
-    RefPtr<FocusHub> GetFirstFocusHubChild() const;
+    // RefPtr<FrameNode> GetFocusParent() const;
+    // RefPtr<FocusHub> GetFirstFocusHubChild() const;
 
     // Only for the currently loaded children, do not expand.
     void GetCurrentChildrenFocusHub(std::list<RefPtr<FocusHub>>& focusNodes);
 
-    void GetFocusChildren(std::list<RefPtr<FrameNode>>& children) const;
+    // void GetFocusChildren(std::list<RefPtr<FrameNode>>& children) const;
     void Clean(bool cleanDirectly = false, bool allowTransition = false, int32_t branchId = -1);
     void RemoveChildAtIndex(int32_t index);
     RefPtr<UINode> GetChildAtIndex(int32_t index) const;
@@ -112,11 +113,11 @@ public:
     void AttachToMainTree(bool recursive, PipelineContext* context);
     void DetachFromMainTree(bool recursive = false);
     virtual void FireCustomDisappear();
-    void UpdateConfigurationUpdate(const ConfigurationChange& configurationChange);
-    virtual void OnConfigurationUpdate(const ConfigurationChange& configurationChange) {}
+    // void UpdateConfigurationUpdate(const ConfigurationChange& configurationChange);
+    // virtual void OnConfigurationUpdate(const ConfigurationChange& configurationChange) {}
 
     // process offscreen process.
-    void ProcessOffscreenTask(bool recursive = false);
+    // void ProcessOffscreenTask(bool recursive = false);
 
     // Determine if the node is a SyntaxNode, default returns false.
     // SyntaxNode classes need to override the method and return true.
@@ -125,14 +126,14 @@ public:
         return false;
     }
 
-    void UpdateModalUiextensionCount(bool addNode)
-    {
-        if (addNode) {
-            modalUiextensionCount_++;
-        } else {
-            modalUiextensionCount_--;
-        }
-    }
+    // void UpdateModalUiextensionCount(bool addNode)
+    // {
+    //     if (addNode) {
+    //         modalUiextensionCount_++;
+    //     } else {
+    //         modalUiextensionCount_--;
+    //     }
+    // }
 
     int32_t TotalChildCount() const;
     virtual void UpdateGeometryTransition();
@@ -149,13 +150,13 @@ public:
         return children_;
     }
 
-    RefPtr<UINode> GetLastChild() const
-    {
-        if (children_.empty()) {
-            return nullptr;
-        }
-        return children_.back();
-    }
+    // RefPtr<UINode> GetLastChild() const
+    // {
+    //     if (children_.empty()) {
+    //         return nullptr;
+    //     }
+    //     return children_.back();
+    // }
 
     RefPtr<UINode> GetFirstChild() const
     {
@@ -165,51 +166,51 @@ public:
         return children_.front();
     }
 
-    void GenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList);
-    void GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
-    void GenerateOneDepthVisibleFrameWithOffset(
-        std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
-    void GenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& visibleList);
+    // void GenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList);
+    // void GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
+    // void GenerateOneDepthVisibleFrameWithOffset(
+    //     std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
+    // void GenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& visibleList);
 
-    int32_t GetChildIndexById(int32_t id);
+    // int32_t GetChildIndexById(int32_t id);
 
     RefPtr<UINode> GetParent() const
     {
         return parent_.Upgrade();
     }
 
-    void SetNeedCallChildrenUpdate(bool needCallChildrenUpdate)
-    {
-        needCallChildrenUpdate_ = needCallChildrenUpdate;
-    }
+    // void SetNeedCallChildrenUpdate(bool needCallChildrenUpdate)
+    // {
+    //     needCallChildrenUpdate_ = needCallChildrenUpdate;
+    // }
 
-    void SetParent(const WeakPtr<UINode>& parent)
-    {
-        parent_ = parent;
-    }
+    // void SetParent(const WeakPtr<UINode>& parent)
+    // {
+    //     parent_ = parent;
+    // }
     // Tree operation end.
 
     // performance.
-    PipelineContext* GetContext() const;
-    PipelineContext* GetAttachedContext() const;
-    PipelineContext* GetContextWithCheck();
+    // PipelineContext* GetContext() const;
+    // PipelineContext* GetAttachedContext() const;
+    // PipelineContext* GetContextWithCheck();
 
-    RefPtr<PipelineContext> GetContextRefPtr() const;
+    // RefPtr<PipelineContext> GetContextRefPtr() const;
 
     // When FrameNode creates a layout task, the corresponding LayoutWrapper tree is created, and UINode needs to update
     // the corresponding LayoutWrapper tree node at this time like add self wrapper to wrapper tree.
     virtual void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout);
 
-    bool IsAutoFillContainerNode();
-    void DumpViewDataPageNodes(
-        RefPtr<ViewDataWrap> viewDataWrap, bool skipSubAutoFillContainer = false, bool needsRecordData = false);
-    bool NeedRequestAutoSave();
-    // DFX info.
-    virtual void DumpTree(int32_t depth, bool hasJson = false);
-    void DumpSimplifyTree(int32_t depth, std::unique_ptr<JsonValue>& current);
-    virtual bool IsContextTransparent();
+    // bool IsAutoFillContainerNode();
+    // void DumpViewDataPageNodes(
+    //     RefPtr<ViewDataWrap> viewDataWrap, bool skipSubAutoFillContainer = false, bool needsRecordData = false);
+    // bool NeedRequestAutoSave();
+    // // DFX info.
+    // virtual void DumpTree(int32_t depth, bool hasJson = false);
+    // void DumpSimplifyTree(int32_t depth, std::unique_ptr<JsonValue>& current);
+    // virtual bool IsContextTransparent();
 
-    bool DumpTreeById(int32_t depth, const std::string& id, bool hasJson = false);
+    // bool DumpTreeById(int32_t depth, const std::string& id, bool hasJson = false);
 
     const std::string& GetTag() const
     {
@@ -255,10 +256,10 @@ public:
     }
 
     // TODO: SetHostRootId step on create node.
-    void SetHostRootId(int32_t id)
-    {
-        hostRootId_ = id;
-    }
+    // void SetHostRootId(int32_t id)
+    // {
+    //     hostRootId_ = id;
+    // }
 
     // TODO: SetHostPageId step on mount to page.
     void SetHostPageId(int32_t id)
@@ -274,25 +275,25 @@ public:
         removeSilently_ = removeSilently;
     }
 
-    void SetUndefinedNodeId()
-    {
-        nodeId_ = -1;
-    }
+    // void SetUndefinedNodeId()
+    // {
+    //     nodeId_ = -1;
+    // }
 
     bool IsRemoving() const
     {
         return isRemoving_;
     }
 
-    int32_t GetLayoutPriority() const
-    {
-        return layoutPriority_;
-    }
+    // int32_t GetLayoutPriority() const
+    // {
+    //     return layoutPriority_;
+    // }
 
-    void SetLayoutPriority(int32_t priority)
-    {
-        layoutPriority_ = priority;
-    }
+    // void SetLayoutPriority(int32_t priority)
+    // {
+    //     layoutPriority_ = priority;
+    // }
 
     void SetInDestroying()
     {
@@ -306,31 +307,31 @@ public:
 
     void SetChildrenInDestroying();
 
-    virtual HitTestResult TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint,
-        const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
-        ResponseLinkResult& responseLinkResult, bool isDispatch = false);
-    virtual HitTestMode GetHitTestMode() const
-    {
-        return HitTestMode::HTMDEFAULT;
-    }
+    // virtual HitTestResult TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint,
+    //     const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
+    //     ResponseLinkResult& responseLinkResult, bool isDispatch = false);
+    // virtual HitTestMode GetHitTestMode() const
+    // {
+    //     return HitTestMode::HTMDEFAULT;
+    // }
 
-    virtual HitTestResult MouseTest(const PointF& globalPoint, const PointF& parentLocalPoint,
-        MouseTestResult& onMouseResult, MouseTestResult& onHoverResult, RefPtr<FrameNode>& hoverNode);
+    // virtual HitTestResult MouseTest(const PointF& globalPoint, const PointF& parentLocalPoint,
+    //     MouseTestResult& onMouseResult, MouseTestResult& onHoverResult, RefPtr<FrameNode>& hoverNode);
 
-    virtual HitTestResult AxisTest(const PointF& globalPoint, const PointF& parentLocalPoint,
-        const PointF& parentRevertPoint, TouchRestrict& touchRestrict, AxisTestResult& onAxisResult);
+    // virtual HitTestResult AxisTest(const PointF& globalPoint, const PointF& parentLocalPoint,
+    //     const PointF& parentRevertPoint, TouchRestrict& touchRestrict, AxisTestResult& onAxisResult);
 
-    // In the request to re-layout the scene, needs to obtain the changed state of the child node for the creation
-    // of parent's layout wrapper
-    virtual void UpdateLayoutPropertyFlag();
+    // // In the request to re-layout the scene, needs to obtain the changed state of the child node for the creation
+    // // of parent's layout wrapper
+    // virtual void UpdateLayoutPropertyFlag();
 
-    virtual void ForceUpdateLayoutPropertyFlag(PropertyChangeFlag propertyChangeFlag) {}
+    // virtual void ForceUpdateLayoutPropertyFlag(PropertyChangeFlag propertyChangeFlag) {}
 
-    virtual void AdjustParentLayoutFlag(PropertyChangeFlag& flag);
+    // virtual void AdjustParentLayoutFlag(PropertyChangeFlag& flag);
 
     virtual void MarkDirtyNode(PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
 
-    virtual void MarkNeedFrameFlushDirty(PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
+    // virtual void MarkNeedFrameFlushDirty(PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
 
     virtual void FlushUpdateAndMarkDirty()
     {
@@ -339,36 +340,36 @@ public:
         }
     }
 
-    virtual void MarkNeedSyncRenderTree(bool needRebuild = false);
+    // virtual void MarkNeedSyncRenderTree(bool needRebuild = false);
 
-    virtual void RebuildRenderContextTree();
+    // virtual void RebuildRenderContextTree();
 
     virtual void OnWindowShow() {}
 
     virtual void OnWindowHide() {}
-    virtual void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos);
+    // virtual void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos);
 
-    virtual bool RenderCustomChild(int64_t deadline);
+    // virtual bool RenderCustomChild(int64_t deadline);
 
     virtual void OnWindowFocused() {}
 
     virtual void OnWindowUnfocused() {}
 
-    virtual void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) {}
+    // virtual void OnWindowSizeChanged(int32_t width, int32_t height, WindowSizeChangeReason type) {}
 
-    virtual void OnNotifyMemoryLevel(int32_t level) {}
+    // virtual void OnNotifyMemoryLevel(int32_t level) {}
 
-    virtual void SetActive(bool active, bool needRebuildRenderContext = false);
+    // virtual void SetActive(bool active, bool needRebuildRenderContext = false);
 
-    virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false);
+    // virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false);
 
-    virtual void TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility);
+    // virtual void TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility);
 
-    // call by recycle framework.
-    virtual void OnRecycle();
-    virtual void OnReuse();
+    // // call by recycle framework.
+    // virtual void OnRecycle();
+    // virtual void OnReuse();
 
-    virtual bool MarkRemoving();
+    // virtual bool MarkRemoving();
 
     bool IsOnMainTree() const
     {
@@ -380,37 +381,37 @@ public:
         return useOffscreenProcess_;
     }
 
-    virtual void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const {}
+    // virtual void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const {}
 
-    virtual void ToTreeJson(std::unique_ptr<JsonValue>& json, const InspectorConfig& config) const {}
+    // virtual void ToTreeJson(std::unique_ptr<JsonValue>& json, const InspectorConfig& config) const {}
 
-    virtual void FromJson(const std::unique_ptr<JsonValue>& json) {}
+    // virtual void FromJson(const std::unique_ptr<JsonValue>& json) {}
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(InspectorId, std::string);
-    virtual void OnInspectorIdUpdate(const std::string& /*unused*/) {}
+    // ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(InspectorId, std::string);
+    // virtual void OnInspectorIdUpdate(const std::string& /*unused*/) {}
 
-    ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(AutoEventParam, std::string);
-    virtual void OnAutoEventParamUpdate(const std::string& /*unused*/) {}
+    // ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(AutoEventParam, std::string);
+    // virtual void OnAutoEventParamUpdate(const std::string& /*unused*/) {}
 
-    template<typename T>
-    RefPtr<T> FindChildNodeOfClass()
-    {
-        const auto& children = GetChildren();
-        for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
-            auto& child = *iter;
+    // template<typename T>
+    // RefPtr<T> FindChildNodeOfClass()
+    // {
+    //     const auto& children = GetChildren();
+    //     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
+    //         auto& child = *iter;
 
-            auto target = child->FindChildNodeOfClass<T>();
-            if (target) {
-                return target;
-            }
-        }
+    //         auto target = child->FindChildNodeOfClass<T>();
+    //         if (target) {
+    //             return target;
+    //         }
+    //     }
 
-        RefPtr<UINode> uiNode = AceType::Claim<UINode>(this);
-        if (AceType::InstanceOf<T>(uiNode)) {
-            return AceType::DynamicCast<T>(uiNode);
-        }
-        return nullptr;
-    }
+    //     RefPtr<UINode> uiNode = AceType::Claim<UINode>(this);
+    //     if (AceType::InstanceOf<T>(uiNode)) {
+    //         return AceType::DynamicCast<T>(uiNode);
+    //     }
+    //     return nullptr;
+    // }
 
     // utility function for adding child to disappearingChildren_
     void AddDisappearingChild(const RefPtr<UINode>& child, uint32_t index = UINT32_MAX, int32_t branchId = -1);
@@ -421,45 +422,45 @@ public:
     {
         return isDisappearing_;
     }
-    RefPtr<UINode> GetDisappearingChildById(const std::string& id, int32_t branchId) const;
+    // RefPtr<UINode> GetDisappearingChildById(const std::string& id, int32_t branchId) const;
 
     // These two interfaces are only used for fast preview.
     // FastPreviewUpdateChild: Replace the old child at the specified slot with the new created node.
     // FastPreviewUpdateChildDone: the new created node performs some special operations.
-    virtual void FastPreviewUpdateChild(int32_t slot, const RefPtr<UINode>& newChild)
-    {
-        RemoveChildAtIndex(slot);
-        newChild->MountToParent(AceType::Claim(this), slot, false);
-    }
-    virtual void FastPreviewUpdateChildDone() {}
+    // virtual void FastPreviewUpdateChild(int32_t slot, const RefPtr<UINode>& newChild)
+    // {
+    //     RemoveChildAtIndex(slot);
+    //     newChild->MountToParent(AceType::Claim(this), slot, false);
+    // }
+    // virtual void FastPreviewUpdateChildDone() {}
     virtual RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
         bool addToRenderTree = false);
-    virtual RefPtr<UINode> GetFrameChildByIndexWithoutExpanded(uint32_t index);
+    // virtual RefPtr<UINode> GetFrameChildByIndexWithoutExpanded(uint32_t index);
     // Get current frameNode index with or without expanded all LazyForEachNode;
-    virtual int32_t GetFrameNodeIndex(const RefPtr<FrameNode>& node, bool isExpanded = true);
-    void SetDebugLine(const std::string& line)
-    {
-        debugLine_ = line;
-    }
-    std::string GetDebugLine() const
-    {
-        return debugLine_;
-    }
+    // virtual int32_t GetFrameNodeIndex(const RefPtr<FrameNode>& node, bool isExpanded = true);
+    // void SetDebugLine(const std::string& line)
+    // {
+    //     debugLine_ = line;
+    // }
+    // std::string GetDebugLine() const
+    // {
+    //     return debugLine_;
+    // }
 
-    void SetViewId(const std::string& viewId)
-    {
-        viewId_ = viewId;
-    }
+    // void SetViewId(const std::string& viewId)
+    // {
+    //     viewId_ = viewId;
+    // }
 
-    std::string GetViewId() const
-    {
-        return viewId_;
-    }
+    // std::string GetViewId() const
+    // {
+    //     return viewId_;
+    // }
 
-    void SetRestoreId(int32_t restoreId)
-    {
-        restoreId_ = restoreId;
-    }
+    // void SetRestoreId(int32_t restoreId)
+    // {
+    //     restoreId_ = restoreId;
+    // }
 
     int32_t GetRestoreId()
     {
@@ -473,252 +474,252 @@ public:
 
     // --------------------------------------------------------------------------------
     // performance check get child count, depth, flex layout times and layout time
-    void GetPerformanceCheckData(PerformanceCheckNodeMap& nodeMap);
-    void SetLayoutTime(int64_t time)
-    {
-        if (nodeInfo_) {
-            nodeInfo_->layoutTime = time;
-        }
-    }
-    int64_t GetLayoutTime()
-    {
-        if (nodeInfo_) {
-            return nodeInfo_->layoutTime;
-        }
-        return 0;
-    }
-    int32_t GetFlexLayouts()
-    {
-        if (nodeInfo_) {
-            return nodeInfo_->flexLayouts;
-        }
-        return 0;
-    }
-    int32_t GetRow() const
-    {
-        if (nodeInfo_) {
-            return nodeInfo_->codeRow;
-        }
-        return 0;
-    }
-    int32_t GetCol() const
-    {
-        if (nodeInfo_) {
-            return nodeInfo_->codeCol;
-        }
-        return 0;
-    }
-    void SetRow(const int32_t row)
-    {
-        if (nodeInfo_) {
-            nodeInfo_->codeRow = row;
-        }
-    }
-    void SetCol(const int32_t col)
-    {
-        if (nodeInfo_) {
-            nodeInfo_->codeCol = col;
-        }
-    }
-    void SetForeachItem()
-    {
-        if (nodeInfo_) {
-            nodeInfo_->isForEachItem = true;
-        }
-    }
-    void AddFlexLayouts()
-    {
-        if (nodeInfo_) {
-            nodeInfo_->flexLayouts++;
-        }
-    }
-    virtual std::string GetCustomTag()
-    {
-        return GetTag();
-    }
+    // void GetPerformanceCheckData(PerformanceCheckNodeMap& nodeMap);
+    // void SetLayoutTime(int64_t time)
+    // {
+    //     if (nodeInfo_) {
+    //         nodeInfo_->layoutTime = time;
+    //     }
+    // }
+    // int64_t GetLayoutTime()
+    // {
+    //     if (nodeInfo_) {
+    //         return nodeInfo_->layoutTime;
+    //     }
+    //     return 0;
+    // }
+    // int32_t GetFlexLayouts()
+    // {
+    //     if (nodeInfo_) {
+    //         return nodeInfo_->flexLayouts;
+    //     }
+    //     return 0;
+    // }
+    // int32_t GetRow() const
+    // {
+    //     if (nodeInfo_) {
+    //         return nodeInfo_->codeRow;
+    //     }
+    //     return 0;
+    // }
+    // int32_t GetCol() const
+    // {
+    //     if (nodeInfo_) {
+    //         return nodeInfo_->codeCol;
+    //     }
+    //     return 0;
+    // }
+    // void SetRow(const int32_t row)
+    // {
+    //     if (nodeInfo_) {
+    //         nodeInfo_->codeRow = row;
+    //     }
+    // }
+    // void SetCol(const int32_t col)
+    // {
+    //     if (nodeInfo_) {
+    //         nodeInfo_->codeCol = col;
+    //     }
+    // }
+    // void SetForeachItem()
+    // {
+    //     if (nodeInfo_) {
+    //         nodeInfo_->isForEachItem = true;
+    //     }
+    // }
+    // void AddFlexLayouts()
+    // {
+    //     if (nodeInfo_) {
+    //         nodeInfo_->flexLayouts++;
+    //     }
+    // }
+    // virtual std::string GetCustomTag()
+    // {
+    //     return GetTag();
+    // }
     void SetBuildByJs(bool isBuildByJS)
     {
         isBuildByJS_ = isBuildByJS;
     }
 
-    void* GetExternalData() const
-    {
-        return externalData_;
-    }
+    // void* GetExternalData() const
+    // {
+    //     return externalData_;
+    // }
 
-    void SetExternalData(void* externalData)
-    {
-        externalData_ = externalData;
-    }
+    // void SetExternalData(void* externalData)
+    // {
+    //     externalData_ = externalData;
+    // }
 
-    // --------------------------------------------------------------------------------
+    // // --------------------------------------------------------------------------------
 
-    virtual void DoRemoveChildInRenderTree(uint32_t index, bool isAll = false);
-    virtual void DoSetActiveChildRange(
-        int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, bool showCache = false);
-    virtual void DoSetActiveChildRange(
-        const std::set<int32_t>& activeItems, const std::set<int32_t>& cachedItems, int32_t baseIndex)
-    {}
-    virtual void OnSetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint);
+    // virtual void DoRemoveChildInRenderTree(uint32_t index, bool isAll = false);
+    // virtual void DoSetActiveChildRange(
+    //     int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, bool showCache = false);
+    // virtual void DoSetActiveChildRange(
+    //     const std::set<int32_t>& activeItems, const std::set<int32_t>& cachedItems, int32_t baseIndex)
+    // {}
+    // virtual void OnSetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint);
 
     // return value: true if the node can be removed immediately.
     virtual bool OnRemoveFromParent(bool allowTransition);
 
-    void MarkForceMeasure()
-    {
-        MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        for (const auto& child : children_) {
-            child->MarkForceMeasure();
-        }
-    }
+    // void MarkForceMeasure()
+    // {
+    //     MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    //     for (const auto& child : children_) {
+    //         child->MarkForceMeasure();
+    //     }
+    // }
 
-    std::string GetCurrentCustomNodeInfo();
-    static int64_t GenerateAccessibilityId();
+    // std::string GetCurrentCustomNodeInfo();
+    // static int64_t GenerateAccessibilityId();
 
     // used by BuilderNode
     NodeStatus GetNodeStatus() const;
     void UpdateNodeStatus(NodeStatus nodeStatus);
-    void SetIsRootBuilderNode(bool isRootBuilderNode);
-    bool GetIsRootBuilderNode() const;
+    // void SetIsRootBuilderNode(bool isRootBuilderNode);
+    // bool GetIsRootBuilderNode() const;
 
-    bool IsArkTsFrameNode() const
-    {
-        return isArkTsFrameNode_;
-    }
+    // bool IsArkTsFrameNode() const
+    // {
+    //     return isArkTsFrameNode_;
+    // }
 
-    void SetIsArkTsFrameNode(bool isArkTsFrameNode)
-    {
-        isArkTsFrameNode_ = isArkTsFrameNode;
-    }
+    // void SetIsArkTsFrameNode(bool isArkTsFrameNode)
+    // {
+    //     isArkTsFrameNode_ = isArkTsFrameNode;
+    // }
 
-    const RefPtr<ExportTextureInfo>& GetExportTextureInfo() const
-    {
-        return exportTextureInfo_;
-    }
+    // const RefPtr<ExportTextureInfo>& GetExportTextureInfo() const
+    // {
+    //     return exportTextureInfo_;
+    // }
 
-    void CreateExportTextureInfoIfNeeded();
+    // void CreateExportTextureInfoIfNeeded();
 
-    bool IsNeedExportTexture() const;
+    // bool IsNeedExportTexture() const;
 
-    virtual bool SetParentLayoutConstraint(const SizeF& size) const;
+    // virtual bool SetParentLayoutConstraint(const SizeF& size) const;
 
-    virtual void SetNodeIndexOffset(int32_t start, int32_t count) {}
+    // virtual void SetNodeIndexOffset(int32_t start, int32_t count) {}
 
     bool IsLayoutSeperately() const
     {
         return layoutSeperately_;
     }
 
-    virtual void PaintDebugBoundaryTreeAll(bool flag);
-    static void DFSAllChild(const RefPtr<UINode>& root, std::vector<RefPtr<UINode>>& res);
-    static void GetBestBreakPoint(RefPtr<UINode>& breakPointChild, RefPtr<UINode>& breakPointParent);
+    // virtual void PaintDebugBoundaryTreeAll(bool flag);
+    // static void DFSAllChild(const RefPtr<UINode>& root, std::vector<RefPtr<UINode>>& res);
+    // static void GetBestBreakPoint(RefPtr<UINode>& breakPointChild, RefPtr<UINode>& breakPointParent);
 
-    virtual bool HasVirtualNodeAccessibilityProperty()
-    {
-        return false;
-    }
+    // virtual bool HasVirtualNodeAccessibilityProperty()
+    // {
+    //     return false;
+    // }
 
-    void AddFlag(uint32_t flag)
-    {
-        nodeFlag_ |= flag;
-    }
+    // void AddFlag(uint32_t flag)
+    // {
+    //     nodeFlag_ |= flag;
+    // }
 
-    bool IsNodeHasFlag(uint32_t flag) const
-    {
-        return (flag & nodeFlag_) == flag;
-    }
+    // bool IsNodeHasFlag(uint32_t flag) const
+    // {
+    //     return (flag & nodeFlag_) == flag;
+    // }
 
-    void SetAccessibilityNodeVirtual()
-    {
-        isAccessibilityVirtualNode_ = true;
-        for (auto& it : GetChildren()) {
-            it->SetAccessibilityNodeVirtual();
-        }
-    }
+    // void SetAccessibilityNodeVirtual()
+    // {
+    //     isAccessibilityVirtualNode_ = true;
+    //     for (auto& it : GetChildren()) {
+    //         it->SetAccessibilityNodeVirtual();
+    //     }
+    // }
 
-    bool IsAccessibilityVirtualNode() const
-    {
-        return isAccessibilityVirtualNode_;
-    }
+    // bool IsAccessibilityVirtualNode() const
+    // {
+    //     return isAccessibilityVirtualNode_;
+    // }
 
-    void SetAccessibilityVirtualNodeParent(const RefPtr<UINode>& parent)
-    {
-        parentForAccessibilityVirtualNode_ = parent;
-        for (auto& it : GetChildren()) {
-            it->SetAccessibilityVirtualNodeParent(parent);
-        }
-    }
+    // void SetAccessibilityVirtualNodeParent(const RefPtr<UINode>& parent)
+    // {
+    //     parentForAccessibilityVirtualNode_ = parent;
+    //     for (auto& it : GetChildren()) {
+    //         it->SetAccessibilityVirtualNodeParent(parent);
+    //     }
+    // }
 
-    WeakPtr<UINode> GetVirtualNodeParent() const
-    {
-        return parentForAccessibilityVirtualNode_;
-    }
+    // WeakPtr<UINode> GetVirtualNodeParent() const
+    // {
+    //     return parentForAccessibilityVirtualNode_;
+    // }
 
-    bool IsFirstVirtualNode() const
-    {
-        return isFirstAccessibilityVirtualNode_;
-    }
+    // bool IsFirstVirtualNode() const
+    // {
+    //     return isFirstAccessibilityVirtualNode_;
+    // }
 
-    void SetFirstAccessibilityVirtualNode()
-    {
-        isFirstAccessibilityVirtualNode_ = true;
-    }
+    // void SetFirstAccessibilityVirtualNode()
+    // {
+    //     isFirstAccessibilityVirtualNode_ = true;
+    // }
 
-    void SetRootNodeId(int32_t rootNodeId)
-    {
-        rootNodeId_ = rootNodeId;
-    }
+    // void SetRootNodeId(int32_t rootNodeId)
+    // {
+    //     rootNodeId_ = rootNodeId;
+    // }
 
-    int32_t GetRootNodeId() const
-    {
-        return rootNodeId_;
-    }
+    // int32_t GetRootNodeId() const
+    // {
+    //     return rootNodeId_;
+    // }
 
-    bool RootNodeIsPage() const
-    {
-        return rootNodeType_ == RootNodeType::PAGE_ETS_TAG;
-    }
+    // bool RootNodeIsPage() const
+    // {
+    //     return rootNodeType_ == RootNodeType::PAGE_ETS_TAG;
+    // }
 
-    void SetRootNodeType(RootNodeType rootNodeType)
-    {
-        rootNodeType_ = rootNodeType;
-    }
+    // void SetRootNodeType(RootNodeType rootNodeType)
+    // {
+    //     rootNodeType_ = rootNodeType;
+    // }
 
-    RootNodeType GetRootNodeType() const
-    {
-        return rootNodeType_;
-    }
+    // RootNodeType GetRootNodeType() const
+    // {
+    //     return rootNodeType_;
+    // }
 
-    virtual void ClearSubtreeLayoutAlgorithm(bool includeSelf = true, bool clearEntireTree = false);
+    // virtual void ClearSubtreeLayoutAlgorithm(bool includeSelf = true, bool clearEntireTree = false);
 
-    void GetPageNodeCountAndDepth(int32_t* count, int32_t* depth);
+    // void GetPageNodeCountAndDepth(int32_t* count, int32_t* depth);
 
-    virtual void RegisterUpdateJSInstanceCallback(std::function<void(int32_t)>&& callback)
-    {
-        updateJSInstanceCallback_ = std::move(callback);
-    }
+    // virtual void RegisterUpdateJSInstanceCallback(std::function<void(int32_t)>&& callback)
+    // {
+    //     updateJSInstanceCallback_ = std::move(callback);
+    // }
 
     int32_t GetInstanceId() const
     {
         return instanceId_;
     }
 
-    virtual void SetGeometryTransitionInRecursive(bool isGeometryTransitionIn)
-    {
-        for (const auto& child : GetChildren()) {
-            child->SetGeometryTransitionInRecursive(isGeometryTransitionIn);
-        }
-    }
+    // virtual void SetGeometryTransitionInRecursive(bool isGeometryTransitionIn)
+    // {
+    //     for (const auto& child : GetChildren()) {
+    //         child->SetGeometryTransitionInRecursive(isGeometryTransitionIn);
+    //     }
+    // }
 
-    virtual void SetOnNodeDestroyCallback(std::function<void(int32_t)>&& destroyCallback)
-    {
-        destroyCallback_ = std::move(destroyCallback);
-    }
+    // virtual void SetOnNodeDestroyCallback(std::function<void(int32_t)>&& destroyCallback)
+    // {
+    //     destroyCallback_ = std::move(destroyCallback);
+    // }
 
-    virtual bool HasOnNodeDestroyCallback()
-    {
-        return destroyCallback_ != nullptr;
-    }
+    // virtual bool HasOnNodeDestroyCallback()
+    // {
+    //     return destroyCallback_ != nullptr;
+    // }
 
     virtual void FireOnNodeDestroyCallback()
     {
@@ -726,98 +727,98 @@ public:
         destroyCallback_(GetId());
     }
 
-    bool IsAllowAddChildBelowModalUec() const
-    {
-        return isAllowAddChildBelowModalUec_;
-    }
+    // bool IsAllowAddChildBelowModalUec() const
+    // {
+    //     return isAllowAddChildBelowModalUec_;
+    // }
 
-    void SetIsAllowAddChildBelowModalUec(bool isAllowAddChildBelowModalUec)
-    {
-        isAllowAddChildBelowModalUec_ = isAllowAddChildBelowModalUec;
-    }
+    // void SetIsAllowAddChildBelowModalUec(bool isAllowAddChildBelowModalUec)
+    // {
+    //     isAllowAddChildBelowModalUec_ = isAllowAddChildBelowModalUec;
+    // }
 
-    void SetBuilderFunc(std::function<void()>&& lazyBuilderFunc)
-    {
-        lazyBuilderFunc_ = lazyBuilderFunc;
-    }
+    // void SetBuilderFunc(std::function<void()>&& lazyBuilderFunc)
+    // {
+    //     lazyBuilderFunc_ = lazyBuilderFunc;
+    // }
 
-    std::function<void()> GetBuilderFunc() const
-    {
-        return lazyBuilderFunc_;
-    }
+    // std::function<void()> GetBuilderFunc() const
+    // {
+    //     return lazyBuilderFunc_;
+    // }
 
-    void SetUpdateNodeFunc(std::function<void(int32_t, RefPtr<UINode>&)>&& updateNodeFunc)
-    {
-        updateNodeFunc_ = updateNodeFunc;
-    }
+    // void SetUpdateNodeFunc(std::function<void(int32_t, RefPtr<UINode>&)>&& updateNodeFunc)
+    // {
+    //     updateNodeFunc_ = updateNodeFunc;
+    // }
 
-    std::function<void(int32_t, RefPtr<UINode>&)> GetUpdateNodeFunc()
-    {
-        return updateNodeFunc_;
-    }
+    // std::function<void(int32_t, RefPtr<UINode>&)> GetUpdateNodeFunc()
+    // {
+    //     return updateNodeFunc_;
+    // }
 
-    void SetUpdateNodeConfig(std::function<void()>&& updateNodeConfig)
-    {
-        updateNodeConfig_ = updateNodeConfig;
-    }
+    // void SetUpdateNodeConfig(std::function<void()>&& updateNodeConfig)
+    // {
+    //     updateNodeConfig_ = updateNodeConfig;
+    // }
 
-    std::function<void()> GetUpdateNodeConfig()
-    {
-        return updateNodeConfig_;
-    }
+    // std::function<void()> GetUpdateNodeConfig()
+    // {
+    //     return updateNodeConfig_;
+    // }
 
-    virtual void GetInspectorValue();
-    virtual void NotifyWebPattern(bool isRegister);
-    void GetContainerComponentText(std::u16string& text);
+    // virtual void GetInspectorValue();
+    // virtual void NotifyWebPattern(bool isRegister);
+    // void GetContainerComponentText(std::u16string& text);
 
-    enum class NotificationType : int32_t {
-        START_CHANGE_POSITION = 0,
-        END_CHANGE_POSITION = 1,
-        START_AND_END_CHANGE_POSITION = 2
-    };
-    /**
-     * @brief For a DataChange happened in child [id], notify the corresponding change position to parent.
-     *
-     * @param changeIdx change index in child [id].
-     * @param count change of item count.
-     * @param id the accessibilityId of child who call this function.
-     * @param notificationType the type of notification.
-     */
-    virtual void NotifyChange(int32_t changeIdx, int32_t count, int64_t id, NotificationType notificationType);
+    // enum class NotificationType : int32_t {
+    //     START_CHANGE_POSITION = 0,
+    //     END_CHANGE_POSITION = 1,
+    //     START_AND_END_CHANGE_POSITION = 2
+    // };
+    // /**
+    //  * @brief For a DataChange happened in child [id], notify the corresponding change position to parent.
+    //  *
+    //  * @param changeIdx change index in child [id].
+    //  * @param count change of item count.
+    //  * @param id the accessibilityId of child who call this function.
+    //  * @param notificationType the type of notification.
+    //  */
+    // virtual void NotifyChange(int32_t changeIdx, int32_t count, int64_t id, NotificationType notificationType);
 
-    int32_t GetThemeScopeId() const;
-    void SetThemeScopeId(int32_t themeScopeId);
-    virtual void UpdateThemeScopeId(int32_t themeScopeId);
-    virtual void UpdateThemeScopeUpdate(int32_t themeScopeId);
-    virtual void OnThemeScopeUpdate(int32_t themeScopeId) {}
-    void AllowUseParentTheme(bool isAllow);
-    bool IsAllowUseParentTheme() const;
-    ColorMode GetLocalColorMode() const;
+    // int32_t GetThemeScopeId() const;
+    // void SetThemeScopeId(int32_t themeScopeId);
+    // virtual void UpdateThemeScopeId(int32_t themeScopeId);
+    // virtual void UpdateThemeScopeUpdate(int32_t themeScopeId);
+    // virtual void OnThemeScopeUpdate(int32_t themeScopeId) {}
+    // void AllowUseParentTheme(bool isAllow);
+    // bool IsAllowUseParentTheme() const;
+    // ColorMode GetLocalColorMode() const;
 
-    // Used to mark freeze and block dirty mark.
-    virtual void SetFreeze(bool isFreeze, bool isForceUpdateFreezeVaule = false);
-    bool IsFreeze() const
-    {
-        return isFreeze_;
-    }
+    // // Used to mark freeze and block dirty mark.
+    // virtual void SetFreeze(bool isFreeze, bool isForceUpdateFreezeVaule = false);
+    // bool IsFreeze() const
+    // {
+    //     return isFreeze_;
+    // }
 
-    bool IsCNode() const
-    {
-        return isCNode_;
-    }
+    // bool IsCNode() const
+    // {
+    //     return isCNode_;
+    // }
 
-    void setIsCNode(bool createByCapi)
-    {
-        isCNode_ = createByCapi;
-    }
+    // void setIsCNode(bool createByCapi)
+    // {
+    //     isCNode_ = createByCapi;
+    // }
 
-    virtual RefPtr<UINode> GetCurrentPageRootNode()
-    {
-        return nullptr;
-    }
+    // virtual RefPtr<UINode> GetCurrentPageRootNode()
+    // {
+    //     return nullptr;
+    // }
 
-    virtual void AddCustomProperty(const std::string& key, const std::string& value) {}
-    virtual void RemoveCustomProperty(const std::string& key) {}
+    // virtual void AddCustomProperty(const std::string& key, const std::string& value) {}
+    // virtual void RemoveCustomProperty(const std::string& key) {}
 
 protected:
     std::list<RefPtr<UINode>>& ModifyChildren()
@@ -825,37 +826,37 @@ protected:
         return children_;
     }
 
-    virtual void OnGenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList)
-    {
-        for (const auto& child : GetChildren()) {
-            child->OnGenerateOneDepthVisibleFrame(visibleList);
-        }
-    }
+    // virtual void OnGenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleList)
+    // {
+    //     for (const auto& child : GetChildren()) {
+    //         child->OnGenerateOneDepthVisibleFrame(visibleList);
+    //     }
+    // }
 
-    virtual void OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
+    // virtual void OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList);
 
-    virtual void OnGenerateOneDepthVisibleFrameWithOffset(
-        std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
+    // virtual void OnGenerateOneDepthVisibleFrameWithOffset(
+    //     std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset);
 
-    virtual void OnGenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& allList)
-    {
-        for (const auto& child : GetChildren()) {
-            child->OnGenerateOneDepthAllFrame(allList);
-        }
-    }
+    // virtual void OnGenerateOneDepthAllFrame(std::list<RefPtr<FrameNode>>& allList)
+    // {
+    //     for (const auto& child : GetChildren()) {
+    //         child->OnGenerateOneDepthAllFrame(allList);
+    //     }
+    // }
 
-    virtual void AfterMountToParent() {}
-    virtual void OnContextAttached() {}
-    // dump self info.
-    virtual void DumpInfo() {}
-    virtual void DumpInfo(std::unique_ptr<JsonValue>& json) {}
-    virtual void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) {}
-    virtual void DumpAdvanceInfo() {}
-    virtual void DumpAdvanceInfo(std::unique_ptr<JsonValue>& json) {}
-    virtual void DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData = false) {}
-    virtual bool CheckAutoSave()
-    {
-        return false;
+    // virtual void AfterMountToParent() {}
+    // virtual void OnContextAttached() {}
+    // // dump self info.
+    // virtual void DumpInfo() {}
+    // virtual void DumpInfo(std::unique_ptr<JsonValue>& json) {}
+    // virtual void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) {}
+    // virtual void DumpAdvanceInfo() {}
+    // virtual void DumpAdvanceInfo(std::unique_ptr<JsonValue>& json) {}
+    // virtual void DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData = false) {}
+    // virtual bool CheckAutoSave()
+    // {
+    //     return false;
     }
     // Mount to the main tree to display.
     virtual void OnAttachToMainTree(bool recursive = false);
@@ -866,26 +867,26 @@ protected:
     virtual void UpdateChildrenFreezeState(bool isFreeze, bool isForceUpdateFreezeVaule = false);
 
     // run offscreen process.
-    virtual void OnOffscreenProcess(bool recursive) {}
+    // virtual void OnOffscreenProcess(bool recursive) {}
 
     bool isRemoving_ = false;
 
     virtual bool RemoveImmediately() const;
     void ResetParent();
-    static void RemoveFromParentCleanly(const RefPtr<UINode>& child, const RefPtr<UINode>& parent);
+    // static void RemoveFromParentCleanly(const RefPtr<UINode>& child, const RefPtr<UINode>& parent);
 
     // update visible change signal to children
-    void UpdateChildrenVisible(VisibleType preVisibility, VisibleType currentVisibility) const;
+    // void UpdateChildrenVisible(VisibleType preVisibility, VisibleType currentVisibility) const;
 
     void CollectRemovedChildren(const std::list<RefPtr<UINode>>& children,
         std::list<int32_t>& removedElmtId, bool isEntry);
     void CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>& removedElmtId);
 
-    bool needCallChildrenUpdate_ = true;
+    // bool needCallChildrenUpdate_ = true;
 
     bool layoutSeperately_ = false;
 
-    virtual void PaintDebugBoundary(bool flag) {}
+    // virtual void PaintDebugBoundary(bool flag) {}
 
     void TraversingCheck(RefPtr<UINode> node = nullptr, bool withAbort = false);
 
@@ -897,7 +898,7 @@ protected:
      * @param changeIdx change index in child [id].
      * @param id the accessibilityId of child.
      */
-    int32_t CalcAbsPosition(int32_t changeIdx, int64_t id) const;
+    // int32_t CalcAbsPosition(int32_t changeIdx, int64_t id) const;
 
 private:
     void DoAddChild(std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently = false,
@@ -907,7 +908,7 @@ private:
     std::list<RefPtr<UINode>> children_;
     // disappearingChild、index、branchId
     std::list<std::tuple<RefPtr<UINode>, uint32_t, int32_t>> disappearingChildren_;
-    std::unique_ptr<PerformanceCheckNode> nodeInfo_;
+    // std::unique_ptr<PerformanceCheckNode> nodeInfo_;
     WeakPtr<UINode> parent_;
     std::string tag_ = "UINode";
     int32_t depth_ = 1;
@@ -929,8 +930,8 @@ private:
     bool isTraversing_ = false;
     bool isAllowUseParentTheme_ = true;
     NodeStatus nodeStatus_ = NodeStatus::NORMAL_NODE;
-    RootNodeType rootNodeType_ = RootNodeType::PAGE_ETS_TAG;
-    RefPtr<ExportTextureInfo> exportTextureInfo_;
+    // RootNodeType rootNodeType_ = RootNodeType::PAGE_ETS_TAG;
+    // RefPtr<ExportTextureInfo> exportTextureInfo_;
     int32_t instanceId_ = -1;
     uint32_t nodeFlag_ { 0 };
 
@@ -941,26 +942,26 @@ private:
     bool isCNode_ = false;
     bool isAllowAddChildBelowModalUec_ = true;
 
-    std::function<void(int32_t)> updateJSInstanceCallback_;
-    std::function<void()> lazyBuilderFunc_;
-    std::function<void(int32_t, RefPtr<UINode>&)> updateNodeFunc_;
-    std::function<void()> updateNodeConfig_;
+    // std::function<void(int32_t)> updateJSInstanceCallback_;
+    // std::function<void()> lazyBuilderFunc_;
+    // std::function<void(int32_t, RefPtr<UINode>&)> updateNodeFunc_;
+    // std::function<void()> updateNodeConfig_;
 
-    std::string debugLine_;
-    std::string viewId_;
+    // std::string debugLine_;
+    // std::string viewId_;
     void* externalData_ = nullptr;
     std::function<void(int32_t)> destroyCallback_;
     // Other components cannot be masked above the modal uiextension,
     // except for the modal uiextension
     // Used to mark modal uiextension count below the root node
     int32_t modalUiextensionCount_ = 0;
-    bool isAccessibilityVirtualNode_ = false;
-    WeakPtr<UINode> parentForAccessibilityVirtualNode_;
-    bool isFirstAccessibilityVirtualNode_ = false;
-    // the flag to block dirty mark.
-    bool isFreeze_ = false;
-    friend class RosenRenderContext;
-    ACE_DISALLOW_COPY_AND_MOVE(UINode);
+    // bool isAccessibilityVirtualNode_ = false;
+    // WeakPtr<UINode> parentForAccessibilityVirtualNode_;
+    // bool isFirstAccessibilityVirtualNode_ = false;
+    // // the flag to block dirty mark.
+    // bool isFreeze_ = false;
+    // friend class RosenRenderContext;
+    // ACE_DISALLOW_COPY_AND_MOVE(UINode);
 };
 
 } // namespace OHOS::Ace::NG
