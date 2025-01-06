@@ -36,7 +36,9 @@ void PurgeMallocCache()
 #endif
 }
 
-bool MemoryMonitor::isEnable_ = SystemProperties::GetIsUseMemoryMonitor();
+// [TODO] enable MemoryMonitor
+// bool MemoryMonitor::isEnable_ = SystemProperties::GetIsUseMemoryMonitor();
+bool MemoryMonitor::isEnable_ = false;
 
 class MemoryMonitorImpl : public MemoryMonitor {
 public:
@@ -89,18 +91,21 @@ public:
     void Dump() const final
     {
         if (!IsEnable()) {
-            DumpLog::GetInstance().Print(0, "Set `persist.ace.memorymonitor.enabled = 1` to enable this feature");
+            // [TODO]
+            // DumpLog::GetInstance().Print(0, "Set `persist.ace.memorymonitor.enabled = 1` to enable this feature");
             return;
         }
         std::lock_guard<std::mutex> lock(mutex_);
         std::string out = "total = " + std::to_string(total_) + ", count = " + std::to_string(count_);
-        DumpLog::GetInstance().Print(0, out);
+        // [TODO]
+        // DumpLog::GetInstance().Print(0, out);
         for (auto&& [typeName, info] : typeMap_) {
             if (info.total == 0) {
                 continue;
             }
             out = typeName + ": total = " + std::to_string(info.total) + ", count = " + std::to_string(info.count);
-            DumpLog::GetInstance().Print(1, out);
+            // [TODO]
+            // DumpLog::GetInstance().Print(1, out);
         }
     }
 

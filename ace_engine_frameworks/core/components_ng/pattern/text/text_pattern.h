@@ -69,13 +69,15 @@ struct SpanNodeInfo {
 };
 
 // // TextPattern is the base class for text render node to perform paint text.
-class TextPattern : public virtual Pattern,
-                    public TextDragBase,
-                    public TextBase,
-                    public TextGestureSelector,
-                    public Magnifier,
-                    public LayoutInfoInterface {
-    DECLARE_ACE_TYPE(TextPattern, Pattern, TextDragBase, TextBase, TextGestureSelector, Magnifier);
+// class TextPattern : public virtual Pattern,
+//                     public TextDragBase,
+//                     public TextBase,
+//                     public TextGestureSelector,
+//                     public Magnifier,
+//                     public LayoutInfoInterface {
+//     DECLARE_ACE_TYPE(TextPattern, Pattern, TextDragBase, TextBase, TextGestureSelector, Magnifier);
+class TextPattern : public virtual Pattern {
+    DECLARE_ACE_TYPE(TextPattern, Pattern);
 
 public:
     TextPattern()
@@ -85,7 +87,7 @@ public:
         // pManager_ = AceType::MakeRefPtr<ParagraphManager>();
     }
 
-//     ~TextPattern() override;
+    ~TextPattern() override;
 // [TODO] all properties and methods below
 //     SelectionInfo GetSpansInfo(int32_t start, int32_t end, GetSpansMethod method);
 //     std::list<ResultObject> GetSpansInfoInStyledString(int32_t start, int32_t end);

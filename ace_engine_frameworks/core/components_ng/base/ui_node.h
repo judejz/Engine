@@ -86,8 +86,8 @@ public:
     // Tree operation start.
     virtual void AddChild(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
         bool addDefaultTransition = false, bool addModalUiextension = false);
-    void AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
-    void AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
+    // void AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
+    // void AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
 
     std::list<RefPtr<UINode>>::iterator RemoveChild(const RefPtr<UINode>& child, bool allowTransition = false);
     int32_t RemoveChildAndReturnIndex(const RefPtr<UINode>& child);
@@ -112,7 +112,7 @@ public:
     [[deprecated]] void AttachToMainTree(bool recursive = false);
     void AttachToMainTree(bool recursive, PipelineContext* context);
     void DetachFromMainTree(bool recursive = false);
-    virtual void FireCustomDisappear();
+    // virtual void FireCustomDisappear();
     // void UpdateConfigurationUpdate(const ConfigurationChange& configurationChange);
     // virtual void OnConfigurationUpdate(const ConfigurationChange& configurationChange) {}
 
@@ -136,7 +136,7 @@ public:
     // }
 
     int32_t TotalChildCount() const;
-    virtual void UpdateGeometryTransition();
+    // virtual void UpdateGeometryTransition();
 
     // Returns index in the flatten tree structure
     // of the node with given id and type
@@ -174,10 +174,10 @@ public:
 
     // int32_t GetChildIndexById(int32_t id);
 
-    RefPtr<UINode> GetParent() const
-    {
-        return parent_.Upgrade();
-    }
+    // RefPtr<UINode> GetParent() const
+    // {
+    //     return parent_.Upgrade();
+    // }
 
     // void SetNeedCallChildrenUpdate(bool needCallChildrenUpdate)
     // {
@@ -580,7 +580,7 @@ public:
     NodeStatus GetNodeStatus() const;
     void UpdateNodeStatus(NodeStatus nodeStatus);
     // void SetIsRootBuilderNode(bool isRootBuilderNode);
-    // bool GetIsRootBuilderNode() const;
+    bool GetIsRootBuilderNode() const;
 
     // bool IsArkTsFrameNode() const
     // {
@@ -845,7 +845,7 @@ protected:
     //     }
     // }
 
-    // virtual void AfterMountToParent() {}
+    virtual void AfterMountToParent() {}
     // virtual void OnContextAttached() {}
     // // dump self info.
     // virtual void DumpInfo() {}
@@ -864,7 +864,7 @@ protected:
     virtual void OnAttachToBuilderNode(NodeStatus nodeStatus) {}
 
     virtual void OnFreezeStateChange() {}
-    virtual void UpdateChildrenFreezeState(bool isFreeze, bool isForceUpdateFreezeVaule = false);
+    // virtual void UpdateChildrenFreezeState(bool isFreeze, bool isForceUpdateFreezeVaule = false);
 
     // run offscreen process.
     // virtual void OnOffscreenProcess(bool recursive) {}
@@ -903,7 +903,8 @@ protected:
 private:
     void DoAddChild(std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently = false,
         bool addDefaultTransition = false);
-    bool CanAddChildWhenTopNodeIsModalUec(std::list<RefPtr<UINode>>::iterator& curIter);
+    // [TODO]
+    // bool CanAddChildWhenTopNodeIsModalUec(std::list<RefPtr<UINode>>::iterator& curIter);
 
     std::list<RefPtr<UINode>> children_;
     // disappearingChild、index、branchId

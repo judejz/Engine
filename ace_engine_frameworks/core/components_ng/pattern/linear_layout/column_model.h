@@ -39,7 +39,7 @@ public:
     // virtual void CreateWithWrap() = 0;
     virtual void SetAlignItems(FlexAlign flexAlign) = 0;
     virtual void SetJustifyContent(FlexAlign flexAlign) = 0;
-    virtual void SetIsReverse(bool isReverse) = 0;
+    // virtual void SetIsReverse(bool isReverse) = 0;
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LINEAR_LAYOUT_COLUMN_MODEL_H

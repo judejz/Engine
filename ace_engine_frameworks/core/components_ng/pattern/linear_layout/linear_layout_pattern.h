@@ -90,30 +90,32 @@ public:
         return (measuredAddress_ && layoutedAddress_ && (measuredAddress_.value() == layoutedAddress_.value()));
     }
 
-    void DumpInfo() override
-    {
-        DumpLog::GetInstance().AddDesc(std::string("FlexMeasureLayoutPaired: ")
-                                           .append(std::to_string(static_cast<int>(GetMeasureLayoutPaired())).c_str()));
-        DumpLog::GetInstance().AddDesc(std::string("FlexFrontSpace: ")
-                                           .append(std::to_string(layoutResult_.frontSpace).c_str())
-                                           .append(std::string(" FlexBetweenSpace: "))
-                                           .append(std::to_string(layoutResult_.betweenSpace).c_str()));
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto layoutProperty = DynamicCast<LinearLayoutProperty>(host->GetLayoutProperty());
-        CHECK_NULL_VOID(layoutProperty);
-        auto space = layoutProperty->GetSpace();
-        if (space.has_value()) {
-            DumpLog::GetInstance().AddDesc(std::string("space: ").append(space.value().ToString().c_str()));
-        }
-    }
+// [TODO]
+    // void DumpInfo() override
+    // {
+    //     DumpLog::GetInstance().AddDesc(std::string("FlexMeasureLayoutPaired: ")
+    //                                        .append(std::to_string(static_cast<int>(GetMeasureLayoutPaired())).c_str()));
+    //     DumpLog::GetInstance().AddDesc(std::string("FlexFrontSpace: ")
+    //                                        .append(std::to_string(layoutResult_.frontSpace).c_str())
+    //                                        .append(std::string(" FlexBetweenSpace: "))
+    //                                        .append(std::to_string(layoutResult_.betweenSpace).c_str()));
+    //     auto host = GetHost();
+    //     CHECK_NULL_VOID(host);
+    //     auto layoutProperty = DynamicCast<LinearLayoutProperty>(host->GetLayoutProperty());
+    //     CHECK_NULL_VOID(layoutProperty);
+    //     auto space = layoutProperty->GetSpace();
+    //     if (space.has_value()) {
+    //         DumpLog::GetInstance().AddDesc(std::string("space: ").append(space.value().ToString().c_str()));
+    //     }
+    // }
 
-    void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) override
-    {
-        json->Put("FlexMeasureLayoutPaired", GetMeasureLayoutPaired());
-        json->Put("FlexFrontSpace", static_cast<double>(layoutResult_.frontSpace));
-        json->Put("FlexBetweenSpace", static_cast<double>(layoutResult_.betweenSpace));
-    }
+    // [TODO]
+    // void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) override
+    // {
+    //     json->Put("FlexMeasureLayoutPaired", GetMeasureLayoutPaired());
+    //     json->Put("FlexFrontSpace", static_cast<double>(layoutResult_.frontSpace));
+    //     json->Put("FlexBetweenSpace", static_cast<double>(layoutResult_.betweenSpace));
+    // }
 
 private:
     bool isVertical_ = false;

@@ -17,6 +17,8 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
+#include "core/components_v2/inspector/inspector_constants.h" // [TODO] remove this line
+
 
 namespace OHOS::Ace::NG {
 
@@ -68,25 +70,25 @@ void ColumnModelNG::SetJustifyContent(FlexAlign flexAlign)
     ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign);
 }
 
-void ColumnModelNG::SetIsReverse(bool isReverse)
-{
-    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse);
-}
+// void ColumnModelNG::SetIsReverse(bool isReverse)
+// {
+//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse);
+// }
 
-void ColumnModelNG::SetIsReverse(FrameNode* frameNode, bool isReverse)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse, frameNode);
-}
+// void ColumnModelNG::SetIsReverse(FrameNode* frameNode, bool isReverse)
+// {
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse, frameNode);
+// }
 
-void ColumnModelNG::SetJustifyContent(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign, frameNode);
-}
+// void ColumnModelNG::SetJustifyContent(FrameNode* frameNode, FlexAlign flexAlign)
+// {
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign, frameNode);
+// }
 
-void ColumnModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign, frameNode);
-}
+// void ColumnModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign flexAlign)
+// {
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign, frameNode);
+// }
 
 // FlexAlign ColumnModelNG::GetJustifyContent(FrameNode* frameNode)
 // {
