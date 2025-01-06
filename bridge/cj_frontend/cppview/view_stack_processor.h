@@ -22,7 +22,7 @@
 // #include "core/event/ace_event_handler.h"
 
 #include <cstdint>
-#include "ace_engine_frameworks/base/utils/macros.h"
+#include "base/utils/macros.h"
 
 namespace OHOS::Ace::Framework {
 

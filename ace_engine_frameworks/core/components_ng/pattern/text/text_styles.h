@@ -16,6 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_STYLES_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_STYLES_H
 
+#include <list> // [TODO] remove this line 
+
+// [TODO]
 #include "core/components/common/properties/text_style.h"
 // #include "core/components/text/text_theme.h"
 // #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
@@ -193,7 +196,7 @@ struct FontStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(MaxFontScale, float);
 //      [TODO]
 //     void UpdateColorByResourceId();
-// };
+};
 
 struct TextLineStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(LineHeight, Dimension);

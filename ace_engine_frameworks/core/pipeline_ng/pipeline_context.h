@@ -76,7 +76,7 @@ using FrameCallbackFuncFromCAPI = std::function<void(uint64_t nanoTimestamp, uin
 class ACE_FORCE_EXPORT PipelineContext : public PipelineBase {
     DECLARE_ACE_TYPE(NG::PipelineContext, PipelineBase);
 
-// public:
+public:
 //     [TODO] restore later
 //     using SurfaceChangedCallbackMap =
 //         std::unordered_map<int32_t, std::function<void(int32_t, int32_t, int32_t, int32_t, WindowSizeChangeReason)>>;
@@ -1106,7 +1106,7 @@ class ACE_FORCE_EXPORT PipelineContext : public PipelineBase {
 //     void StartFoldStatusDelayTask(FoldStatus foldStatus);
 //     void PostKeyboardAvoidTask();
 
-// private:
+private:
 //     void ExecuteSurfaceChangedCallbacks(int32_t newWidth, int32_t newHeight, WindowSizeChangeReason type);
 
 //     void FlushWindowStateChangedCallback(bool isShow);
@@ -1364,7 +1364,7 @@ class ACE_FORCE_EXPORT PipelineContext : public PipelineBase {
 // private:
 //     PipelineContext* pipeline_ = nullptr;
 //     bool isLayouting_ = false;
-// };
-// } // namespace OHOS::Ace::NG
+};
+} // namespace OHOS::Ace::NG
 
 // #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
