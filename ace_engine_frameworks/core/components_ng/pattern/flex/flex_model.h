@@ -22,7 +22,7 @@
 
 #include "base/utils/macros.h"
 #include "core/components/common/layout/constants.h"
-#include "frameworks/base/geometry/dimension.h"
+#include "base/geometry/dimension.h"
 
 namespace OHOS::Ace {
 
@@ -64,8 +64,8 @@ public:
     // virtual void SetWrapAlignment(WrapAlignment value) = 0;
 
     // [TODO]
-    // virtual void SetHasHeight() = 0;
-    // virtual void SetHasWidth() = 0;
+    virtual void SetHasHeight() = 0;
+    virtual void SetHasWidth() = 0;
     // virtual void SetFlexWidth() = 0;
     // virtual void SetFlexHeight() = 0;
 

@@ -367,7 +367,7 @@ private:
 //     std::function<void()> enabledFunc_;
 
     ACE_DISALLOW_COPY_AND_MOVE(EventHub);
-// };
+};
 
 // [TODO]
 // class TextCommonEvent : public BaseEventInfo {

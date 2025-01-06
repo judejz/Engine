@@ -90,7 +90,7 @@ public:
     static TextModel* GetInstance();
     virtual ~TextModel() = default;
 
-    // virtual void Create(const std::u16string& content) {};
+    virtual void Create(const std::u16string& content) {};
     virtual void Create(const std::string& content) {};
     // [TODO]
 //     virtual void Create(const RefPtr<SpanStringBase>& spanString) = 0;

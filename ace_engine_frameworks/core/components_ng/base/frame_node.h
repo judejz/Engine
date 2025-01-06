@@ -13,14 +13,15 @@
 //  * limitations under the License.
 //  */
 
-// #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H
-// #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H
+#ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H
+#define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H
 
 #include <functional>
 #include <list>
 #include <utility>
 // #include <mutex>
 
+// [TODO]
 // #include "base/geometry/ng/offset_t.h"
 // #include "base/geometry/ng/point_t.h"
 // #include "base/geometry/ng/rect_t.h"
@@ -88,42 +89,43 @@ struct DirtySwapConfig;
 //     RectF paintRectWithTransform;
 // };
 
-// // FrameNode will display rendering region in the screen.
-// class ACE_FORCE_EXPORT FrameNode : public UINode, public LayoutWrapper {
-//     DECLARE_ACE_TYPE(FrameNode, UINode, LayoutWrapper);
+// FrameNode will display rendering region in the screen.
+class ACE_FORCE_EXPORT FrameNode : public UINode, public LayoutWrapper {
+    DECLARE_ACE_TYPE(FrameNode, UINode, LayoutWrapper);
 
 private:
 //     class FrameProxy;
 
-// public:
-//     // create a new child element with new element tree.
-//     static RefPtr<FrameNode> CreateFrameNodeWithTree(
-//         const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern);
+public:
+    // create a new child element with new element tree.
+    static RefPtr<FrameNode> CreateFrameNodeWithTree(
+        const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern);
 
-//     static RefPtr<FrameNode> GetOrCreateFrameNode(
-//         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
+    static RefPtr<FrameNode> GetOrCreateFrameNode(
+        const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
 
-//     static RefPtr<FrameNode> GetOrCreateCommonNode(const std::string& tag, int32_t nodeId, bool isLayoutNode,
-//         const std::function<RefPtr<Pattern>(void)>& patternCreator);
+    static RefPtr<FrameNode> GetOrCreateCommonNode(const std::string& tag, int32_t nodeId, bool isLayoutNode,
+        const std::function<RefPtr<Pattern>(void)>& patternCreator);
 
-//     // create a new element with new pattern.
-//     static RefPtr<FrameNode> CreateFrameNode(
-//         const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false);
+    // create a new element with new pattern.
+    static RefPtr<FrameNode> CreateFrameNode(
+        const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot = false);
 
-//     static RefPtr<FrameNode> CreateCommonNode(const std::string& tag, int32_t nodeId, bool isLayoutNode,
-//         const RefPtr<Pattern>& pattern, bool isRoot = false);
+    static RefPtr<FrameNode> CreateCommonNode(const std::string& tag, int32_t nodeId, bool isLayoutNode,
+        const RefPtr<Pattern>& pattern, bool isRoot = false);
 
-//     // get element with nodeId from node map.
-//     static RefPtr<FrameNode> GetFrameNode(const std::string& tag, int32_t nodeId);
+    // get element with nodeId from node map.
+    static RefPtr<FrameNode> GetFrameNode(const std::string& tag, int32_t nodeId);
 
-//     static void ProcessOffscreenNode(const RefPtr<FrameNode>& node, bool needRemainActive = false);
-//     // avoid use creator function, use CreateFrameNode
+    static void ProcessOffscreenNode(const RefPtr<FrameNode>& node, bool needRemainActive = false);
+    // avoid use creator function, use CreateFrameNode
 
-//     FrameNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern,
-//         bool isRoot = false, bool isLayoutNode = false);
+    FrameNode(const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern,
+        bool isRoot = false, bool isLayoutNode = false);
 
-//     ~FrameNode() override;
+    ~FrameNode() override;
 
+// [TODO]
 //     int32_t FrameCount() const override
 //     {
 //         return 1;
@@ -178,7 +180,7 @@ private:
 //         return frameChildren_;
 //     }
 
-//     void InitializePatternAndContext();
+    void InitializePatternAndContext();
 
 //     virtual void MarkModifyDone();
 
@@ -281,12 +283,12 @@ private:
 
 //     void SetGeometryNode(const RefPtr<GeometryNode>& node);
 
-//     const RefPtr<RenderContext>& GetRenderContext() const
-//     {
-//         return renderContext_;
-//     }
+    // const RefPtr<RenderContext>& GetRenderContext() const
+    // {
+    //     return renderContext_;
+    // }
 
-//     const RefPtr<Pattern>& GetPattern() const;
+    const RefPtr<Pattern>& GetPattern() const;
 
 //     template<typename T>
 //     T* GetPatternPtr() const
@@ -294,11 +296,11 @@ private:
 //         return reinterpret_cast<T*>(RawPtr(pattern_));
 //     }
 
-//     template<typename T>
-//     RefPtr<T> GetPattern() const
-//     {
-//         return DynamicCast<T>(pattern_);
-//     }
+    template<typename T>
+    RefPtr<T> GetPattern() const
+    {
+        return DynamicCast<T>(pattern_);
+    }
 
 //     template<typename T>
 //     RefPtr<T> GetAccessibilityProperty() const
@@ -306,17 +308,17 @@ private:
 //         return DynamicCast<T>(accessibilityProperty_);
 //     }
 
-//     template<typename T>
-//     T* GetLayoutPropertyPtr() const
-//     {
-//         return reinterpret_cast<T*>(RawPtr(layoutProperty_));
-//     }
+    template<typename T>
+    T* GetLayoutPropertyPtr() const
+    {
+        return reinterpret_cast<T*>(RawPtr(layoutProperty_));
+    }
 
-//     template<typename T>
-//     RefPtr<T> GetLayoutProperty() const
-//     {
-//         return DynamicCast<T>(layoutProperty_);
-//     }
+    template<typename T>
+    RefPtr<T> GetLayoutProperty() const
+    {
+        return DynamicCast<T>(layoutProperty_);
+    }
 
 //     template<typename T>
 //     T* GetPaintPropertyPtr() const
@@ -330,11 +332,11 @@ private:
 //         return DynamicCast<T>(paintProperty_);
 //     }
 
-//     template<typename T>
-//     RefPtr<T> GetEventHub() const
-//     {
-//         return DynamicCast<T>(eventHub_);
-//     }
+    template<typename T>
+    RefPtr<T> GetEventHub() const
+    {
+        return DynamicCast<T>(eventHub_);
+    }
 
 //     RefPtr<GestureEventHub> GetOrCreateGestureEventHub() const
 //     {
@@ -392,7 +394,7 @@ private:
 
 //     void AnimateHoverEffect(bool isHovered) const;
 
-//     bool IsAtomicNode() const override;
+    bool IsAtomicNode() const override;
 
 //     void MarkNeedSyncRenderTree(bool needRebuild = false) override;
 
@@ -523,7 +525,7 @@ private:
 //         AccessibilityEventType eventType, std::string textAnnouncedForAccessibility);
 //     void MarkNeedRenderOnly();
 
-//     void OnDetachFromMainTree(bool recursive, PipelineContext* context) override;
+    void OnDetachFromMainTree(bool recursive, PipelineContext* context) override;
 //     void OnAttachToMainTree(bool recursive) override;
 //     void OnAttachToBuilderNode(NodeStatus nodeStatus) override;
 //     bool RenderCustomChild(int64_t deadline) override;
@@ -791,10 +793,10 @@ private:
 //         layoutProperty_->SetHost(WeakClaim(this));
 //     }
 
-//     const RefPtr<LayoutProperty>& GetLayoutProperty() const override
-//     {
-//         return layoutProperty_;
-//     }
+    const RefPtr<LayoutProperty>& GetLayoutProperty() const override
+    {
+        return layoutProperty_;
+    }
 
 //     RefPtr<LayoutWrapper> GetOrCreateChildByIndex(
 //         uint32_t index, bool addToRenderTree = true, bool isCache = false) override;
@@ -821,10 +823,10 @@ private:
 //     void DoSetActiveChildRange(
 //         int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, bool showCache = false) override;
 //     void RecycleItemsByIndex(int32_t start, int32_t end) override;
-//     const std::string& GetHostTag() const override
-//     {
-//         return GetTag();
-//     }
+    const std::string& GetHostTag() const override
+    {
+        return GetTag();
+    }
 
 //     void UpdateFocusState();
 //     bool SelfOrParentExpansive();
@@ -898,15 +900,15 @@ private:
 
 //     virtual std::vector<RectF> GetResponseRegionList(const RectF& rect, int32_t sourceType);
 
-//     bool IsFirstBuilding() const
-//     {
-//         return isFirstBuilding_;
-//     }
+    bool IsFirstBuilding() const
+    {
+        return isFirstBuilding_;
+    }
 
-//     void MarkBuildDone()
-//     {
-//         isFirstBuilding_ = false;
-//     }
+    void MarkBuildDone()
+    {
+        isFirstBuilding_ = false;
+    }
 
 //     Matrix4 GetLocalMatrix() const
 //     {
@@ -993,7 +995,7 @@ private:
 //     void GetVisibleRectWithClip(RectF& visibleRect, RectF& visibleInnerRect, RectF& frameRect) const;
 
 //     void AttachContext(PipelineContext* context, bool recursive = false) override;
-//     void DetachContext(bool recursive = false) override;
+    void DetachContext(bool recursive = false) override;
 
 //     void SetExposureProcessor(const RefPtr<Recorder::ExposureProcessor>& processor);
 
@@ -1210,13 +1212,13 @@ private:
 //         return lastHostParentOffsetToWindow_;
 //     }
 
-// protected:
+protected:
 //     void DumpInfo() override;
-//     std::unordered_map<std::string, std::function<void()>> destroyCallbacksMap_;
+    std::unordered_map<std::string, std::function<void()>> destroyCallbacksMap_;
 //     void DumpInfo(std::unique_ptr<JsonValue>& json) override;
 //     void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) override;
 
-// private:
+private:
 //     void MarkDirtyNode(
 //         bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
 //     OPINC_TYPE_E IsOpIncValidNode(const SizeF& boundary, int32_t childNumber = 0);
@@ -1250,7 +1252,7 @@ private:
 //     bool IsMeasureBoundary();
 //     bool IsRenderBoundary();
 
-//     bool OnRemoveFromParent(bool allowTransition) override;
+    bool OnRemoveFromParent(bool allowTransition) override;
 //     bool RemoveImmediately() const override;
 
 //     bool IsPaintRectWithTransformValid();
@@ -1360,11 +1362,11 @@ private:
 //     std::function<void(float, float)> ndkFontUpdateCallback_;
 //     RefPtr<AccessibilityProperty> accessibilityProperty_;
 //     bool hasAccessibilityVirtualNode_ = false;
-//     RefPtr<LayoutProperty> layoutProperty_;
+    RefPtr<LayoutProperty> layoutProperty_;
 //     RefPtr<PaintProperty> paintProperty_;
 //     RefPtr<RenderContext> renderContext_ = RenderContext::Create();
-//     RefPtr<EventHub> eventHub_;
-//     RefPtr<Pattern> pattern_;
+    RefPtr<EventHub> eventHub_;
+    RefPtr<Pattern> pattern_;
 
 //     RefPtr<ExtensionHandler> extensionHandler_;
 
@@ -1375,8 +1377,8 @@ private:
 //     std::shared_ptr<OffsetF> lastHostParentOffsetToWindow_;
 //     std::unique_ptr<RectF> lastFrameNodeRect_;
 //     std::set<std::string> allowDrop_;
-//     const static std::set<std::string> layoutTags_;
-//     std::function<void()> removeCustomProperties_;
+    const static std::set<std::string> layoutTags_;
+    std::function<void()> removeCustomProperties_;
 //     std::function<std::string(const std::string& key)> getCustomProperty_;
 //     std::optional<RectF> viewPort_;
 //     NG::DragDropInfo dragPreviewInfo_;
@@ -1402,7 +1404,7 @@ private:
 //     bool accessibilityVisible_ = true;
 //     bool isResponseRegion_ = false;
 //     bool isLayoutComplete_ = false;
-//     bool isFirstBuilding_ = true;
+    bool isFirstBuilding_ = true;
 
 //     double lastVisibleRatio_ = 0.0;
 //     double lastInnerVisibleRatio_ = 0.0;
@@ -1441,7 +1443,7 @@ private:
 //     bool checkboxFlag_ = false;
 //     bool isDisallowDropForcedly_ = false;
 //     bool isGeometryTransitionIn_ = false;
-//     bool isLayoutNode_ = false;
+    bool isLayoutNode_ = false;
 //     bool isCalculateInnerVisibleRectClip_ = false;
 //     bool dragHitTestBlock_ = false;
 
@@ -1488,7 +1490,7 @@ private:
 
 //     RefPtr<Kit::FrameNode> kitNode_;
 //     ACE_DISALLOW_COPY_AND_MOVE(FrameNode);
-// };
-// } // namespace OHOS::Ace::NG
+};
+} // namespace OHOS::Ace::NG
 
-// #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_FRAME_NODE_H

@@ -31,6 +31,8 @@
 // #include "core/components_ng/layout/layout_property.h"
 // #include "core/gestures/gesture_processor.h"
 // #include "core/pipeline/base/render_context.h"
+#include "core/pipeline/base/element_register.h" // [TODO] remove this line
+#include "core/common/container_consts.h" // [TODO] remove this line
 
 #define ACE_UPDATE_LAYOUT_PROPERTY(target, name, value)                         \
     do {                                                                        \
@@ -494,8 +496,8 @@ private:
 
     RefPtr<UINode> customTitleNode_;
     RefPtr<UINode> customButtonNode_;
-
-    RefPtr<GestureProcessor> gestureStack_;
+    // [TODO]
+    // RefPtr<GestureProcessor> gestureStack_;
 
     std::string viewKey_;
     std::stack<size_t> keyStack_;
@@ -514,8 +516,8 @@ private:
 
     // elmtId to account get access to
     ElementIdType accountGetAccessToNodeId_ = ElementRegister::UndefinedElementId;
-
-    AnimationOption implicitAnimationOption_;
+    // [TODO]
+    // AnimationOption implicitAnimationOption_;
 
     ACE_DISALLOW_COPY_AND_MOVE(ViewStackProcessor);
 };

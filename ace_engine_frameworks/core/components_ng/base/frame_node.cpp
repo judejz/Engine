@@ -22,8 +22,8 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
 #endif
-#include "ui/view/frame_node.h"
-#include "ui/view/pattern.h"
+// #include "ui/view/frame_node.h"
+// #include "ui/view/pattern.h"
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
@@ -44,12 +44,14 @@
 // #include "core/common/recorder/event_recorder.h"
 // #include "core/common/recorder/node_data_cache.h"
 // #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
+#include "core/components_ng/pattern/pattern.h" // [TODO] remove this line
 // #include "core/components_ng/pattern/stage/page_pattern.h"
 #ifdef WINDOW_SCENE_SUPPORTED
 #include "core/components_ng/pattern/ui_extension/dynamic_component/dynamic_component_manager.h"
 #endif
 // #include "core/components_ng/syntax/lazy_for_each_node.h"
 // #include "core/components_ng/syntax/repeat_virtual_scroll_node.h"
+#include "core/components_ng/pipeline_context.h" // [TODO] remove this line
 
 
 namespace {
@@ -448,17 +450,20 @@ FrameNode::FrameNode(
     // paintProperty_ = pattern->CreatePaintProperty();
     layoutProperty_ = pattern->CreateLayoutProperty();
     eventHub_ = pattern->CreateEventHub();
+    // [TODO]
     // accessibilityProperty_ = pattern->CreateAccessibilityProperty();
     // first create make layout property dirty.
     layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
     layoutProperty_->SetHost(WeakClaim(this));
     layoutSeperately_ = true;
-    paintProperty_->SetHost(WeakClaim(this));
+    // [TODO]
+    //paintProperty_->SetHost(WeakClaim(this));
 }
 
 FrameNode::~FrameNode()
 {
-    ResetPredictNodes();
+    // [TODO]
+    // ResetPredictNodes();
     for (const auto& destroyCallback : destroyCallbacksMap_) {
         if (destroyCallback.second) {
             destroyCallback.second();
@@ -471,8 +476,10 @@ FrameNode::~FrameNode()
 
     pattern_->DetachFromFrameNode(this);
     if (IsOnMainTree()) {
-        OnDetachFromMainTree(false, GetContextWithCheck());
+        // OnDetachFromMainTree(false, GetContextWithCheck()); [TODO] uncomment this line and remove next line
+        OnDetachFromMainTree(false, nullptr);
     }
+        // [TODO]
     // if (eventHub_) {
     //     eventHub_->ClearOnAreaChangedInnerCallbacks();
     //     if (eventHub_->HasVisibleAreaCallback(true) || eventHub_->HasVisibleAreaCallback(false)) {
@@ -1413,8 +1420,8 @@ void FrameNode::OnDetachFromMainTree(bool recursive, PipelineContext* context)
     pattern_->OnDetachFromMainTree();
     // [TODO]
     // eventHub_->OnDetachClear();
-    CHECK_NULL_VOID(renderContext_);
-    renderContext_->OnNodeDisappear(recursive);
+    //CHECK_NULL_VOID(renderContext_);
+    //renderContext_->OnNodeDisappear(recursive);
     if (context) {
         const auto& safeAreaManager = context->GetSafeAreaManager();
         if (safeAreaManager) {
@@ -2333,12 +2340,12 @@ void FrameNode::OnDetachFromMainTree(bool recursive, PipelineContext* context)
     pattern_->OnMountToParentDone();
 }
 
-// void FrameNode::AfterMountToParent()
-// {
-//     if (pattern_) {
-//         pattern_->AfterMountToParent();
-//     }
-// }
+void FrameNode::AfterMountToParent()
+{
+    if (pattern_) {
+        pattern_->AfterMountToParent();
+    }
+}
 
 // void FrameNode::FlushUpdateAndMarkDirty()
 // {

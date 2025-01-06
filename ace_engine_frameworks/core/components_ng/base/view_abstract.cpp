@@ -5284,4 +5284,4 @@ void ViewAbstract::ClearWidthOrHeight(bool isWidth)
 //     frameNode->RemoveCustomProperty(key);
 // }
 
-// } // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace::NG

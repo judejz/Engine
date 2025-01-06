@@ -102,7 +102,7 @@ public:
     // RefPtr<FocusHub> GetFirstFocusHubChild() const;
 
     // Only for the currently loaded children, do not expand.
-    void GetCurrentChildrenFocusHub(std::list<RefPtr<FocusHub>>& focusNodes);
+    // void GetCurrentChildrenFocusHub(std::list<RefPtr<FocusHub>>& focusNodes);
 
     // void GetFocusChildren(std::list<RefPtr<FrameNode>>& children) const;
     void Clean(bool cleanDirectly = false, bool allowTransition = false, int32_t branchId = -1);
@@ -857,7 +857,7 @@ protected:
     // virtual bool CheckAutoSave()
     // {
     //     return false;
-    }
+    // }
     // Mount to the main tree to display.
     virtual void OnAttachToMainTree(bool recursive = false);
     virtual void OnDetachFromMainTree(bool recursive = false, PipelineContext* context = nullptr);

@@ -123,10 +123,11 @@ public:
         return false;
     }
 
-    virtual std::optional<RenderContext::ContextParam> GetContextParam() const
-    {
-        return std::nullopt;
-    }
+    // [TODO]
+    // virtual std::optional<RenderContext::ContextParam> GetContextParam() const
+    // {
+    //     return std::nullopt;
+    // }
 
     void DetachFromFrameNode(FrameNode* frameNode)
     {
@@ -274,7 +275,7 @@ public:
 
     virtual void OnMountToParentDone() {}
 
-//     virtual void AfterMountToParent() {}
+    virtual void AfterMountToParent() {}
 
 //     virtual void OnSensitiveStyleChange(bool isSensitive) {}
 
