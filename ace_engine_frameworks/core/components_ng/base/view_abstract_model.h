@@ -26,7 +26,7 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
-// #include "core/components/common/layout/position_param.h"
+#include "core/components/common/layout/position_param.h"
 // #include "core/components/common/properties/alignment.h"
 // #include "core/components/common/properties/blend_mode.h"
 // #include "core/components/common/properties/popup_param.h"
@@ -51,24 +51,25 @@
 
 namespace OHOS::Ace {
 
-using ClickEventFunc = std::function<void(const ClickInfo* info)>;
-using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
-using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
-using BiasPair = std::pair<float, float>;
-enum class ResponseType : int32_t {
-    RIGHT_CLICK = 0,
-    LONG_PRESS,
-};
+// using ClickEventFunc = std::function<void(const ClickInfo* info)>;
+// using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
+// using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
+// using BiasPair = std::pair<float, float>;
+// enum class ResponseType : int32_t {
+//     RIGHT_CLICK = 0,
+//     LONG_PRESS,
+// };
 
 class ACE_FORCE_EXPORT ViewAbstractModel {
 public:
     static ViewAbstractModel* GetInstance();
     virtual ~ViewAbstractModel() = default;
 
-//     // basic size
+    // basic size
     virtual void SetWidth(const CalcDimension& width) = 0;
     virtual void SetHeight(const CalcDimension& height) = 0;
     virtual void ClearWidthOrHeight(bool isWidth) = 0;
+    // [TODO] all methods below
 //     virtual void SetMinWidth(const CalcDimension& minWidth) = 0;
 //     virtual void SetMinHeight(const CalcDimension& minHeight) = 0;
 //     virtual void SetMaxWidth(const CalcDimension& maxWidth) = 0;

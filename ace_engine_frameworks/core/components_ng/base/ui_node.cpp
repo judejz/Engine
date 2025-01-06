@@ -14,11 +14,12 @@
  */
 #include "core/components_ng/base/ui_node.h"
 
-#include "base/log/ace_checker.h"
-#include "base/log/dump_log.h"
-#include "bridge/common/utils/engine_helper.h"
+// [TODO]
+// #include "base/log/ace_checker.h"
+// #include "base/log/dump_log.h"
+// #include "bridge/common/utils/engine_helper.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_ng/token_theme/token_theme_storage.h"
+// #include "core/components_ng/token_theme/token_theme_storage.h"
 
 namespace OHOS::Ace::NG {
 

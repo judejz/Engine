@@ -1963,4 +1963,4 @@ void LayoutProperty::ClearUserDefinedIdealSize(bool clearWidth, bool clearHeight
 //     borderImageProperty->SetEdgeOutset(BorderImageDirection::RIGHT, rightOutset);
 //     target->UpdateBorderImage(borderImageProperty);
 // }
-// } // namespace OHOS::Ace::NG
+} // namespace OHOS::Ace::NG

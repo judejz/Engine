@@ -87,7 +87,7 @@ public:
     // void SetVisualState(VisualState state) override
     // {
     //     ViewStackProcessor::GetInstance()->SetVisualState(state);
-    }
+    // }
 
     void StartGetAccessRecordingFor(int32_t elmtId) override
     {

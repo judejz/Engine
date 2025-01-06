@@ -19,7 +19,7 @@
 #include <regex>
 
 #include "base/utils/utils.h"
-#include "core/common/resource/resource_manager.h"
+// #include "core/common/resource/resource_manager.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -69,10 +69,12 @@ unsigned long int HandleIncorrectColor(const std::string& newColorStr)
     char* end = nullptr;
     unsigned long int value = strtoul(newColorStr.c_str(), &end, COLOR_STRING_BASE);
     if (errno == ERANGE) {
-        LOGE("%{public}s is out of range.", newColorStr.c_str());
+        // [TODO]
+        // LOGE("%{public}s is out of range.", newColorStr.c_str());
     }
     if (value == 0 && end == newColorStr.c_str()) {
-        LOGW("input %{public}s can not be converted to number, use default color：0x00000000.", newColorStr.c_str());
+        // [TODO]
+        // LOGW("input %{public}s can not be converted to number, use default color：0x00000000.", newColorStr.c_str());
     }
     return value;
 }
@@ -213,9 +215,10 @@ Color Color::ColorFromString(const std::string& str)
 {
     static const int32_t colorStrLen = 9;
     static const int32_t offset = 4;
-
+ 
     if (str.length() != colorStrLen || str.find('#') != 0) {
-        LOGE("UITree |ERROR| invalid %{public}s", str.c_str());
+        // [TODO]
+        // LOGE("UITree |ERROR| invalid %{public}s", str.c_str());
         return Color::BLACK;
     }
 
@@ -561,26 +564,27 @@ bool Color::MatchColorWithRGBA(const std::string& colorStr, Color& color)
     return false;
 }
 
-bool Color::MatchColorSpecialString(const std::string& colorStr, Color& color)
-{
-    static const LinearMapNode<Color> colorTable[] = {
-        { "black", Color(0xff000000) },
-        { "blue", Color(0xff0000ff) },
-        { "gray", Color(0xffc0c0c0) },
-        { "green", Color(0xff00ff00) },
-        { "red", Color(0xffff0000) },
-        { "transparent", Color(0x00000000) },
-        { "white", Color(0xffffffff) },
-    };
+// [TODO]
+// bool Color::MatchColorSpecialString(const std::string& colorStr, Color& color)
+// {
+//     static const LinearMapNode<Color> colorTable[] = {
+//         { "black", Color(0xff000000) },
+//         { "blue", Color(0xff0000ff) },
+//         { "gray", Color(0xffc0c0c0) },
+//         { "green", Color(0xff00ff00) },
+//         { "red", Color(0xffff0000) },
+//         { "transparent", Color(0x00000000) },
+//         { "white", Color(0xffffffff) },
+//     };
 
-    int64_t colorIndex = BinarySearchFindIndex(colorTable, ArraySize(colorTable), colorStr.c_str());
-    if (colorIndex != -1) {
-        color = colorTable[colorIndex].value;
-        return true;
-    }
+//     int64_t colorIndex = BinarySearchFindIndex(colorTable, ArraySize(colorTable), colorStr.c_str());
+//     if (colorIndex != -1) {
+//         color = colorTable[colorIndex].value;
+//         return true;
+//     }
 
-    return false;
-}
+//     return false;
+// }
 
 // bool Color::ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor)
 // {

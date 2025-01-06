@@ -22,7 +22,8 @@
 #if !defined(WINDOWS_PLATFORM) and !defined(MAC_PLATFORM) and !defined(IOS_PLATFORM) and !defined(LINUX_PLATFORM)
 #include <malloc.h>
 #endif
-#include "base/log/dump_log.h"
+// [TODO]
+//#include "base/log/dump_log.h"
 
 namespace OHOS::Ace {
 
