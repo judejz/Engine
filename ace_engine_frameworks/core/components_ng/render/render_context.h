@@ -167,27 +167,27 @@ public:
 
 //     virtual void OnModifyDone() {}
 
-    enum class ContextType : int8_t {
-        CANVAS,
-        ROOT,
-        SURFACE,
-        EFFECT,
-        EXTERNAL,
-        INCREMENTAL_CANVAS,
-        HARDWARE_SURFACE,
-#ifdef RENDER_EXTRACT_SUPPORTED
-        HARDWARE_TEXTURE,
-#endif
-    };
+//     enum class ContextType : int8_t {
+//         CANVAS,
+//         ROOT,
+//         SURFACE,
+//         EFFECT,
+//         EXTERNAL,
+//         INCREMENTAL_CANVAS,
+//         HARDWARE_SURFACE,
+// #ifdef RENDER_EXTRACT_SUPPORTED
+//         HARDWARE_TEXTURE,
+// #endif
+//     };
 
-    enum class PatternType : int8_t {
-        DEFAULT,
-        VIDEO,
-        XCOM,
-#ifdef PLATFORM_VIEW_SUPPORTED
-        PLATFORM_VIEW,
-#endif
-    };
+//     enum class PatternType : int8_t {
+//         DEFAULT,
+//         VIDEO,
+//         XCOM,
+// #ifdef PLATFORM_VIEW_SUPPORTED
+//         PLATFORM_VIEW,
+// #endif
+//     };
 //     struct ContextParam {
 //         ContextType type;
 //         std::optional<std::string> surfaceName;
@@ -196,7 +196,7 @@ public:
 
 //     virtual void InitContext(bool isRoot, const std::optional<ContextParam>& param) {}
 
-    virtual void InitContext(bool isRoot, const std::optional<ContextParam>& param, bool isLayoutNode) {}
+    // virtual void InitContext(bool isRoot, const std::optional<ContextParam>& param, bool isLayoutNode) {}
 
 //     virtual void SetSurfaceChangedCallBack(
 //         const std::function<void(float, float, float, float)>& callback) {}
@@ -265,7 +265,7 @@ public:
 //     {
 //         oneCenterTransition_ = value;
 //     }
-    virtual void OnNodeDisappear(bool recursive) {}
+    // virtual void OnNodeDisappear(bool recursive) {}
 //     virtual void OnNodeAppear(bool recursive) {}
 //     virtual bool HasTransitionOutAnimation() const
 //     {

@@ -104,6 +104,7 @@ ViewAbstractModel* ViewAbstractModel::GetInstance()
 {
     static NG::ViewAbstractModelNG instance;
     return &instance;
+// [TODO]
 // #ifdef NG_BUILD
 //     static NG::ViewAbstractModelNG instance;
 //     return &instance;

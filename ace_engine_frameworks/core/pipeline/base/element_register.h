@@ -22,8 +22,9 @@
 #include <list>
 #include <functional>
 #include "base/memory/referenced.h"
-// [TODO]
-// #include "frameworks/base/memory/ace_type.h"
+#include "base/memory/ace_type.h"
+#include "core/components_ng/base/ui_node.h" // [TODO] remove this line
+// [TODO] uncommnet below:
 // #include "frameworks/core/components_ng/animation/geometry_transition.h"
 
 // [TODO]
@@ -137,11 +138,12 @@ public:
         return lastestElementId_;
     }
 
-    RefPtr<NG::FrameNode> GetAttachedFrameNodeById(const std::string& key);
+    // [TODO]
+    // RefPtr<NG::FrameNode> GetAttachedFrameNodeById(const std::string& key);
 
-    void AddFrameNodeByInspectorId(const std::string& key, const WeakPtr<NG::FrameNode>& node);
+    // void AddFrameNodeByInspectorId(const std::string& key, const WeakPtr<NG::FrameNode>& node);
 
-    void RemoveFrameNodeByInspectorId(const std::string& key, int32_t nodeId);
+    // void RemoveFrameNodeByInspectorId(const std::string& key, int32_t nodeId);
 
 private:
     // private constructor

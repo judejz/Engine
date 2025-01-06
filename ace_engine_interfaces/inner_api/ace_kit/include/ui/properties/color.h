@@ -149,7 +149,8 @@ public:
     static bool MatchColorHexString(const std::string& colorStr);
     static bool MatchColorWithMagic(std::string& colorStr, uint32_t maskAlpha, Color& color);
     static bool MatchColorWithMagicMini(std::string& colorStr, uint32_t maskAlpha, Color& color);
-    static bool MatchColorSpecialString(const std::string& colorStr, Color& color);
+    // [TODO]
+    // static bool MatchColorSpecialString(const std::string& colorStr, Color& color);
 
     std::string ToString() const;
 
@@ -163,8 +164,9 @@ private:
     static Color ConvertLinearToGamma(double alpha, double linearRed, double linearGreen, double linearBlue);
     static bool MatchColorWithRGB(const std::string& colorStr, Color& color);
     static bool MatchColorWithRGBA(const std::string& colorStr, Color& color);
-    static bool ParseUintColorString(const std::string& colorStr, Color& color);
-    static bool ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor);
+    // [TODO]
+    // static bool ParseUintColorString(const std::string& colorStr, Color& color);
+    // static bool ParseUintColorString(const std::string& colorStr, Color& color, const Color& defaultColor);
     static bool IsRGBValid(int value);
     static bool IsOpacityValid(double value);
     static bool FastCheckColorType(const std::string& colorStr, const std::string& expectPrefix,
