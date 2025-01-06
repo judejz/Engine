@@ -1133,7 +1133,7 @@ public:
 
 //     void NotifyChange(int32_t changeIdx, int32_t count, int64_t id, NotificationType notificationType) override;
 
-//     void ChildrenUpdatedFrom(int32_t index);
+    void ChildrenUpdatedFrom(int32_t index);
 //     int32_t GetChildrenUpdated() const
 //     {
 //         return childrenUpdatedFrom_;
@@ -1478,7 +1478,7 @@ private:
 //     FrameNodeChangeInfoFlag changeInfoFlag_ = FRAME_NODE_CHANGE_INFO_NONE;
 //     std::optional<RectF> syncedFramePaintRect_;
 
-//     int32_t childrenUpdatedFrom_ = -1;
+    int32_t childrenUpdatedFrom_ = -1;
 //     VisibleAreaChangeTriggerReason visibleAreaChangeTriggerReason_ = VisibleAreaChangeTriggerReason::IDLE;
 //     float preOpacity_ = 1.0f;
 

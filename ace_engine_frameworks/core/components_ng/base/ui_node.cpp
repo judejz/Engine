@@ -18,8 +18,12 @@
 // #include "base/log/ace_checker.h"
 // #include "base/log/dump_log.h"
 // #include "bridge/common/utils/engine_helper.h"
+#include "core/common/container.h" // [TODO] remove this line
+#include "core/components_ng/base/view_stack_processor.h" // [TODO] remove this line
 #include "core/components_ng/pattern/text/text_layout_property.h"
 // #include "core/components_ng/token_theme/token_theme_storage.h"
+#include "core/components_v2/inspector/inspector_constants.h" // [TODO] remove this line
+#include "core/pipeline_ng/pipeline_context.h" // [TODO] remove this line
 
 namespace OHOS::Ace::NG {
 
@@ -62,7 +66,7 @@ UINode::~UINode()
         }
     } while (false);
 #endif
-
+    // [TODO]
     // if (!removeSilently_) {
     //     ElementRegister::GetInstance()->RemoveItem(nodeId_);
     // } else {
@@ -74,15 +78,16 @@ UINode::~UINode()
     if (!onMainTree_) {
         return;
     }
-    if (context_) {
-        context_->RemoveAttachedNode(this);
-    }
+    // if (context_) {
+    //     context_->RemoveAttachedNode(this);
+    // }
     onMainTree_ = false;
     if (nodeStatus_ == NodeStatus::BUILDER_NODE_ON_MAINTREE) {
         nodeStatus_ = NodeStatus::BUILDER_NODE_OFF_MAINTREE;
     }
 }
 
+// [TODO]
 // void UINode::AttachContext(PipelineContext* context, bool recursive)
 // {
 //     CHECK_NULL_VOID(context);
@@ -141,35 +146,36 @@ void UINode::AddChild(const RefPtr<UINode>& child, int32_t slot,
     DoAddChild(it, child, silently, addDefaultTransition);
 }
 
-bool UINode::CanAddChildWhenTopNodeIsModalUec(std::list<RefPtr<UINode>>::iterator& curIter)
-{
-    if (children_.empty()) {
-        return true;
+// [TODO]
+// bool UINode::CanAddChildWhenTopNodeIsModalUec(std::list<RefPtr<UINode>>::iterator& curIter)
+// {
+//     if (children_.empty()) {
+//         return true;
+//     }
+
+    // auto preIter = curIter;
+    // preIter--;
+    // // Gernerally, uiContent instance is allowwd to have multiple modalUecs.
+    // // Therefore, need to check all modalUec's isAllowAddChildBelowModalUec.
+    // while (preIter != children_.begin()) {
+    //     if (preIter == children_.end()) {
+    //         break;
+    //     }
+
+        // if ((*preIter)->GetTag() != V2::MODAL_PAGE_TAG) {
+        //     break;
+        // }
+
+        // if (!(*preIter)->IsAllowAddChildBelowModalUec()) {
+        //     return false;
+        // }
+
+        // curIter--;
+        // preIter--;
     }
 
-    auto preIter = curIter;
-    preIter--;
-    // Gernerally, uiContent instance is allowwd to have multiple modalUecs.
-    // Therefore, need to check all modalUec's isAllowAddChildBelowModalUec.
-    while (preIter != children_.begin()) {
-        if (preIter == children_.end()) {
-            break;
-        }
-
-        if ((*preIter)->GetTag() != V2::MODAL_PAGE_TAG) {
-            break;
-        }
-
-        if (!(*preIter)->IsAllowAddChildBelowModalUec()) {
-            return false;
-        }
-
-        curIter--;
-        preIter--;
-    }
-
-    return true;
-}
+    // return true;
+// }
 
 // void UINode::AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode)
 // {
@@ -194,28 +200,28 @@ bool UINode::CanAddChildWhenTopNodeIsModalUec(std::list<RefPtr<UINode>>::iterato
 //     DoAddChild(it, child, false);
 // }
 
-void UINode::AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode)
-{
-    CHECK_NULL_VOID(child);
-    CHECK_NULL_VOID(siblingNode);
-    auto it = std::find(children_.begin(), children_.end(), child);
-    if (it != children_.end()) {
-        LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s child nodeId nodeId "
-             "%{public}d",
-            (*it)->GetId(), child->GetTag().c_str(), child->GetId());
-        return;
-    }
-    // remove from disappearing children
-    RemoveDisappearingChild(child);
-    auto siblingNodeIter = std::find(children_.begin(), children_.end(), siblingNode);
-    if (siblingNodeIter != children_.end()) {
-        DoAddChild(siblingNodeIter, child, false);
-        return;
-    }
-    it = children_.begin();
-    std::advance(it, -1);
-    DoAddChild(it, child, false);
-}
+// void UINode::AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode)
+// {
+//     CHECK_NULL_VOID(child);
+//     CHECK_NULL_VOID(siblingNode);
+//     auto it = std::find(children_.begin(), children_.end(), child);
+//     if (it != children_.end()) {
+//         LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s child nodeId nodeId "
+//              "%{public}d",
+//             (*it)->GetId(), child->GetTag().c_str(), child->GetId());
+//         return;
+//     }
+//     // remove from disappearing children
+//     RemoveDisappearingChild(child);
+//     auto siblingNodeIter = std::find(children_.begin(), children_.end(), siblingNode);
+//     if (siblingNodeIter != children_.end()) {
+//         DoAddChild(siblingNodeIter, child, false);
+//         return;
+//     }
+//     it = children_.begin();
+//     std::advance(it, -1);
+//     DoAddChild(it, child, false);
+// }
 
 void UINode::TraversingCheck(RefPtr<UINode> node, bool withAbort)
 {
@@ -400,7 +406,8 @@ void UINode::ResetParent()
 {
     parent_.Reset();
     SetDepth(1);
-    UpdateThemeScopeId(0);
+    // [TODO]
+    // UpdateThemeScopeId(0);
 }
 
 namespace {
@@ -479,20 +486,21 @@ void UINode::DoAddChild(
         return;
     }
     children_.insert(it, child);
-
-    if (IsAccessibilityVirtualNode()) {
-        auto parentVirtualNode = GetVirtualNodeParent().Upgrade();
-        if (parentVirtualNode) {
-            child->SetAccessibilityNodeVirtual();
-            child->SetAccessibilityVirtualNodeParent(parentVirtualNode);
-        }
-    }
+    // [TODO]
+    // if (IsAccessibilityVirtualNode()) {
+    //     auto parentVirtualNode = GetVirtualNodeParent().Upgrade();
+    //     if (parentVirtualNode) {
+    //         child->SetAccessibilityNodeVirtual();
+    //         child->SetAccessibilityVirtualNodeParent(parentVirtualNode);
+    //     }
+    // }
 
     child->SetParent(Claim(this));
-    auto themeScopeId = GetThemeScopeId();
-    if (child->IsAllowUseParentTheme() && child->GetThemeScopeId() != themeScopeId) {
-        child->UpdateThemeScopeId(themeScopeId);
-    }
+    // [TODO]
+    // auto themeScopeId = GetThemeScopeId();
+    // if (child->IsAllowUseParentTheme() && child->GetThemeScopeId() != themeScopeId) {
+    //     child->UpdateThemeScopeId(themeScopeId);
+    // }
     child->SetDepth(GetDepth() + 1);
     if (nodeStatus_ != NodeStatus::NORMAL_NODE) {
         child->UpdateNodeStatus(nodeStatus_);
@@ -501,7 +509,8 @@ void UINode::DoAddChild(
     if (!silently && onMainTree_) {
         child->AttachToMainTree(!addDefaultTransition, context_);
     }
-    MarkNeedSyncRenderTree(true);
+    // [TODO]
+    // MarkNeedSyncRenderTree(true);
 }
 
 // void UINode::GetBestBreakPoint(RefPtr<UINode>& breakPointChild, RefPtr<UINode>& breakPointParent)
@@ -678,7 +687,8 @@ void UINode::AttachToMainTree(bool recursive, PipelineContext* context)
         return;
     }
     // the context should not be nullptr.
-    AttachContext(context, false);
+    // [TODO]
+    // AttachContext(context, false);
     onMainTree_ = true;
     if (nodeStatus_ == NodeStatus::BUILDER_NODE_OFF_MAINTREE) {
         nodeStatus_ = NodeStatus::BUILDER_NODE_ON_MAINTREE;
@@ -690,11 +700,12 @@ void UINode::AttachToMainTree(bool recursive, PipelineContext* context)
     for (const auto& child : GetChildren()) {
         child->AttachToMainTree(isRecursive, context);
     }
-    if (context && context->IsOpenInvisibleFreeze()) {
-        auto parent = GetParent();
-        // if it does not has parent, reset the flag.
-        SetFreeze(parent ? parent->isFreeze_ : false);
-    }
+    // [TODO]
+    // if (context && context->IsOpenInvisibleFreeze()) {
+    //     auto parent = GetParent();
+    //     // if it does not has parent, reset the flag.
+    //     SetFreeze(parent ? parent->isFreeze_ : false);
+    // }
 }
 
 [[deprecated]] void UINode::AttachToMainTree(bool recursive)
@@ -1664,22 +1675,24 @@ void UINode::UpdateNodeStatus(NodeStatus nodeStatus)
 //     isRootBuilderNode_ = isRootBuilderNode;
 // }
 
-// bool UINode::GetIsRootBuilderNode() const
-// {
-//     return isRootBuilderNode_;
-// }
+bool UINode::GetIsRootBuilderNode() const
+{
+    return isRootBuilderNode_;
+}
 
 // // Collects  all the child elements of "children" in a recursive manner
 // // Fills the "removedElmtId" list with the collected child elements
 void UINode::CollectRemovedChildren(const std::list<RefPtr<UINode>>& children,
     std::list<int32_t>& removedElmtId, bool isEntry)
 {
-    auto greatOrEqualApi13 = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_THIRTEEN);
+    // [TODO]
+    // auto greatOrEqualApi13 = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_THIRTEEN);
     for (auto const& child : children) {
         bool needByTransition = child->IsDisappearing();
-        if (greatOrEqualApi13) {
-            needByTransition = isEntry && child->IsDisappearing() && child->GetInspectorIdValue("") != "";
-        }
+        // [TODO]
+        // if (greatOrEqualApi13) {
+        //     needByTransition = isEntry && child->IsDisappearing() && child->GetInspectorIdValue("") != "";
+        // }
         if (!needByTransition && child->GetTag() != V2::RECYCLE_VIEW_ETS_TAG && !child->GetIsRootBuilderNode()) {
             CollectRemovedChild(child, removedElmtId);
         }

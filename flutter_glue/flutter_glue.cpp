@@ -9,6 +9,7 @@
 
 #include <cangjie/include/Cangjie.h>
 
+#include "base/utils/utf_helper.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
@@ -86,9 +87,9 @@ void createFlutterRenderNode(const RefPtr<FrameNode> frameNode, int32_t depth)
         auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
         TextAttributes textAttributes;
         textAttributes.framenodeId = frameNode->GetId();
-        textAttributes.textStr = textLayoutProperty->GetContentValue().c_str();
+        textAttributes.textStr = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
         textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
-        textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).ToColor().GetValue();
+        textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
         createFlutterText(textAttributes);
     }
     if (tag == "Column") {

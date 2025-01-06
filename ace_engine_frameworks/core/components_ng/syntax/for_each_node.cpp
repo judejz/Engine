@@ -16,6 +16,7 @@
 #include "core/components_ng/syntax/for_each_node.h"
 
 #include "core/components_ng/pattern/list/list_item_pattern.h"
+#include "core/pipeline/base/element_register.h" // [TODO] remove this line
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -122,13 +123,13 @@ void ForEachNode::CompareAndUpdateChildren()
     std::swap(children, tempChildren_);
 
     MappingChildWithId(oldIdsSet, additionalChildComps, oldNodeByIdMap_);
-
-    ACE_SCOPED_TRACE("ForEachNode::Update Id[%d] preIds[%zu] newIds[%zu] tempOldIdsSet[%zu] additionalChildComps[%zu]",
-        GetId(), tempIds_.size(), ids_.size(), tempOldIdsSet_.size(), additionalChildComps.size());
+    // [TODO]
+    // ACE_SCOPED_TRACE("ForEachNode::Update Id[%d] preIds[%zu] newIds[%zu] tempOldIdsSet[%zu] additionalChildComps[%zu]",
+    //     GetId(), tempIds_.size(), ids_.size(), tempOldIdsSet_.size(), additionalChildComps.size());
 
     if (IsOnMainTree()) {
         for (const auto& newChild : additionalChildComps) {
-            newChild->AttachToMainTree(false, GetContext());
+            newChild->AttachToMainTree(false, nullptr); // [TODO] recover second argument from 'nullptr' to 'GetContext()'
         }
     }
 
@@ -215,7 +216,7 @@ void ForEachNode::FinishRepeatRender(std::list<int32_t>& removedElmtId)
 
     if (IsOnMainTree()) {
         for (const auto& child : children) {
-            child->AttachToMainTree(false, GetContext());
+            child->AttachToMainTree(false, nullptr); //[TODO] recover second argument from 'nullptr' to 'GetContext()'
         }
     }
 

@@ -15,7 +15,7 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 
-// #include "core/components_ng/base/group_node.h"
+#include "core/components_ng/base/group_node.h"
 #include "core/components_ng/syntax/for_each_node.h"
 #include "core/components_ng/syntax/if_else_node.h"
 
@@ -155,11 +155,12 @@ RefPtr<UINode> ViewStackProcessor::Finish()
     auto frameNode = AceType::DynamicCast<FrameNode>(element);
     if (frameNode) {
         frameNode->MarkBuildDone();
-        frameNode->MarkModifyDone();
-        auto renderContext = frameNode->GetRenderContext();
-        if (renderContext) {
-            renderContext->SetNeedDebugBoundary(true);
-        }
+        // [TODO]
+        // frameNode->MarkModifyDone();
+        // auto renderContext = frameNode->GetRenderContext();
+        // if (renderContext) {
+        //     renderContext->SetNeedDebugBoundary(true);
+        // }
     }
     // ForEach Partial Update Path.
     if (AceType::InstanceOf<ForEachNode>(element)) {
@@ -202,7 +203,7 @@ bool ViewStackProcessor::IsCurrentVisualStateProcess()
     // [TODO]
     // CHECK_NULL_RETURN(eventHub, false);
     // auto result = eventHub->IsCurrentStateOn(visualState_.value());
-    return result;
+    return true;
 }
 
 void ViewStackProcessor::PushKey(const std::string& key)

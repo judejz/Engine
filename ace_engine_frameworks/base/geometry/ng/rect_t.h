@@ -23,8 +23,9 @@
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/point_t.h"
 #include "base/geometry/ng/size_t.h"
-#include "base/log/log.h"
-#include "base/utils/string_utils.h"
+// [TODO]
+//#include "base/log/log.h"
+//#include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
 namespace OHOS::Ace::NG {
@@ -387,37 +388,37 @@ public:
         std::string output = ss.str();
         return output;
     }
-
+    // [TODO] uncomment below
     // for example str = RectT (0.00, 0.00) - [0.00 x 0.00]
-    static RectT FromString(const std::string& str)
-    {
-        static const int32_t valueSize = 4;
+    // static RectT FromString(const std::string& str)
+    // {
+        // static const int32_t valueSize = 4;
 
-        std::vector<T> vals;
-        std::string val;
-        for (auto& it : str) {
-            if ((it >= '0' && it <= '9') || (it == '.' && !val.empty())) {
-                val += it;
-            } else {
-                if (!val.empty()) {
-                    vals.emplace_back(StringUtils::StringToFloat(val));
-                    val.clear();
-                }
-            }
-        }
+        // std::vector<T> vals;
+        // std::string val;
+        // for (auto& it : str) {
+        //     if ((it >= '0' && it <= '9') || (it == '.' && !val.empty())) {
+        //         val += it;
+        //     } else {
+        //         if (!val.empty()) {
+        //             vals.emplace_back(StringUtils::StringToFloat(val));
+        //             val.clear();
+        //         }
+        //     }
+        // }
 
-        if (vals.size() != valueSize) {
-            LOGE("UITree |ERROR| invalid str=%{public}s", str.c_str());
-            return RectT();
-        }
+        // if (vals.size() != valueSize) {
+        //     LOGE("UITree |ERROR| invalid str=%{public}s", str.c_str());
+        //     return RectT();
+        // }
 
-        int32_t index = 0;
-        T x = vals[index++];
-        T y = vals[index++];
-        T width = vals[index++];
-        T height = vals[index++];
-        return RectT(x, y, width, height);
-    }
+        // int32_t index = 0;
+        // T x = vals[index++];
+        // T y = vals[index++];
+        // T width = vals[index++];
+        // T height = vals[index++];
+        // return RectT(x, y, width, height);
+    // }
 
     std::string ToBounds() const
     {

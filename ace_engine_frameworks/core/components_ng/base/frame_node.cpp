@@ -5922,11 +5922,11 @@ void FrameNode::DetachContext(bool recursive)
 //     }
 // }
 
-// // for Grid refresh GridItems
-// void FrameNode::ChildrenUpdatedFrom(int32_t index)
-// {
-//     childrenUpdatedFrom_ = childrenUpdatedFrom_ >= 0 ? std::min(index, childrenUpdatedFrom_) : index;
-// }
+// for Grid refresh GridItems
+void FrameNode::ChildrenUpdatedFrom(int32_t index)
+{
+    childrenUpdatedFrom_ = childrenUpdatedFrom_ >= 0 ? std::min(index, childrenUpdatedFrom_) : index;
+}
 
 // void FrameNode::OnThemeScopeUpdate(int32_t themeScopeId)
 // {

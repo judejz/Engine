@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/text/text_model_ng.h"
 
 // #include "base/geometry/dimension.h"
-// #include "base/utils/utf_helper.h"
+#include "base/utils/utf_helper.h"
 // #include "core/components/common/properties/alignment.h"
 // #include "core/components/common/properties/text_style.h"
 // #include "core/components_ng/base/frame_node.h"
@@ -35,7 +35,7 @@ constexpr float DEFAULT_OPACITY = 0.2;
 void TextModelNG::Create(const std::u16string& content)
 {
     auto* stack = ViewStackProcessor::GetInstance();
-    // CHECK_NULL_VOID(stack);
+    CHECK_NULL_VOID(stack);
     auto nodeId = stack->ClaimNodeId();
     // [TODO] add trace?
 //     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::TEXT_ETS_TAG, nodeId);
@@ -44,7 +44,6 @@ void TextModelNG::Create(const std::u16string& content)
     stack->Push(frameNode);
 
     ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, Content, content);
-    // [TODO] add draggable? 
 //     // set draggable for framenode
 //     if (frameNode->IsFirstBuilding()) {
 //         auto pipeline = frameNode->GetContext();
@@ -63,11 +62,10 @@ void TextModelNG::Create(const std::u16string& content)
 //     textPattern->ClearSelectionMenu();
 }
 
-// [TODO] all methods below :
-// void TextModelNG::Create(const std::string& content)
-// {
-//     Create(UtfUtils::Str8ToStr16(content));
-// }
+void TextModelNG::Create(const std::string& content)
+{
+    Create(UtfUtils::Str8ToStr16(content));
+}
 
 // void TextModelNG::Create(const RefPtr<SpanStringBase>& spanBase)
 // {
@@ -195,10 +193,10 @@ void TextModelNG::SetItalicFontStyle(Ace::FontStyle value)
 //     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextLayoutProperty, ItalicFontStyle, value, frameNode);
 // }
 
-void TextModelNG::SetFontWeight(FrameNode* frameNode, Ace::FontWeight value)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextLayoutProperty, FontWeight, value, frameNode);
-}
+// void TextModelNG::SetFontWeight(FrameNode* frameNode, Ace::FontWeight value)
+// {
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextLayoutProperty, FontWeight, value, frameNode);
+// }
 
 // void TextModelNG::SetVariableFontWeight(FrameNode* frameNode, int32_t value)
 // {
@@ -220,10 +218,10 @@ void TextModelNG::SetFontWeight(FrameNode* frameNode, Ace::FontWeight value)
 //     ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, MaxFontScale, value);
 // }
 
-// void TextModelNG::SetFontWeight(Ace::FontWeight value)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, FontWeight, value);
-// }
+void TextModelNG::SetFontWeight(Ace::FontWeight value)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, FontWeight, value);
+}
 
 // void TextModelNG::SetVariableFontWeight(int32_t value)
 // {
