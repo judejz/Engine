@@ -177,30 +177,30 @@ public:
     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(Content, std::u16string, PROPERTY_UPDATE_MEASURE);
 public:
     // [TODO]
-//     void UpdateContent(const std::string& value)
-//     {
-//         UpdateContent(UtfUtils::Str8ToStr16(value));
-//     }
-//     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CopyOption, CopyOptions, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(AdaptFontSizeStep, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CursorColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedBackgroundColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextSelectableMode, TextSelectableMode, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsAnimationNeeded, bool, PROPERTY_UPDATE_NORMAL);
+    // void UpdateContent(const std::string& value)
+    // {
+    //     UpdateContent(UtfUtils::Str8ToStr16(value));
+    // }
+    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CopyOption, CopyOptions, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(AdaptFontSizeStep, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CursorColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SelectedBackgroundColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextSelectableMode, TextSelectableMode, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsAnimationNeeded, bool, PROPERTY_UPDATE_NORMAL);
 
-//     // placeholder
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(Placeholder, std::u16string, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_PROPERTY_GROUP(PlaceholderFontStyle, FontStyle);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
-//         PlaceholderFontStyle, FontSize, PlaceholderFontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
-//         PlaceholderFontStyle, TextColor, PlaceholderTextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
-//         PlaceholderFontStyle, ItalicFontStyle, PlaceholderItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
-//         PlaceholderFontStyle, FontWeight, PlaceholderFontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
-    ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
-        PlaceholderFontStyle, FontFamily, PlaceholderFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
+    // // placeholder
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(Placeholder, std::u16string, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_PROPERTY_GROUP(PlaceholderFontStyle, FontStyle);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
+    //     PlaceholderFontStyle, FontSize, PlaceholderFontSize, Dimension, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
+    //     PlaceholderFontStyle, TextColor, PlaceholderTextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
+    //     PlaceholderFontStyle, ItalicFontStyle, PlaceholderItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
+    //     PlaceholderFontStyle, FontWeight, PlaceholderFontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
+    //     PlaceholderFontStyle, FontFamily, PlaceholderFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
 
 //     // symbol
 //     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(SymbolSourceInfo, SymbolSourceInfo, PROPERTY_UPDATE_MEASURE);

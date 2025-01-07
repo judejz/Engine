@@ -206,9 +206,9 @@ public:
 //         MarkDirtyNode(extraFlag);
 //     }
 
-//     [[deprecated]] void OnMountToParentDone();
+    [[deprecated]] void OnMountToParentDone();
 
-//     void AfterMountToParent() override;
+    void AfterMountToParent() override;
 
 //     bool GetIsLayoutNode();
 
