@@ -51,7 +51,7 @@
 #endif
 // #include "core/components_ng/syntax/lazy_for_each_node.h"
 // #include "core/components_ng/syntax/repeat_virtual_scroll_node.h"
-#include "core/components_ng/pipeline_context.h" // [TODO] remove this line
+#include "core/pipeline_ng/pipeline_context.h" // [TODO] remove this line
 
 
 namespace {
@@ -548,10 +548,10 @@ RefPtr<FrameNode> FrameNode::GetFrameNode(const std::string& tag, int32_t nodeId
     CHECK_NULL_RETURN(frameNode, nullptr);
     if (frameNode->GetTag() != tag) {
         ElementRegister::GetInstance()->RemoveItemSilently(nodeId);
-        auto parent = frameNode->GetParent();
-        if (parent) {
-            parent->RemoveChild(frameNode);
-        }
+        // auto parent = frameNode->GetParent();
+        // if (parent) {
+        //     parent->RemoveChild(frameNode);
+        // }
         return nullptr;
     }
     return frameNode;

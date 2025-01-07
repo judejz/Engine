@@ -172,7 +172,7 @@ void UINode::AddChild(const RefPtr<UINode>& child, int32_t slot,
 
         // curIter--;
         // preIter--;
-    }
+    // }
 
     // return true;
 // }

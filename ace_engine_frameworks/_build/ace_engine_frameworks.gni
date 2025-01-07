@@ -28,7 +28,7 @@ ace_engine_fw_out_dir = "$root_out_dir/framework/ace_engine_frameworks"
 ace_engine_fw_out_dir_abs = rebase_path(ace_engine_fw_out_dir)
 
 # include dir
-ace_engine_intfs_include_dir = "//framework/ace_engine_frameworks/inner_api/ace_kit/include"
+ace_engine_intfs_include_dir = "//framework/ace_engine_interfaces/inner_api/ace_kit/include"
 
 # config defines
 ace_common_defines = [ "ACE_LOG_TAG=\"Ace\"" ]

@@ -16,7 +16,7 @@
 #include "core/common/container.h"
 
 #include "core/common/ace_engine.h"
-#include "core/common/plugin_scope.h" // [TODO] remove this line
+#include "core/common/container_scope.h" // [TODO] remove this line
 #ifdef PLUGIN_COMPONENT_SUPPORTED
 #include "core/common/plugin_manager.h"
 #endif

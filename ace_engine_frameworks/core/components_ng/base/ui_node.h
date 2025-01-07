@@ -174,20 +174,20 @@ public:
 
     // int32_t GetChildIndexById(int32_t id);
 
-    // RefPtr<UINode> GetParent() const
-    // {
-    //     return parent_.Upgrade();
-    // }
+    RefPtr<UINode> GetParent() const
+    {
+        return parent_.Upgrade();
+    }
 
     // void SetNeedCallChildrenUpdate(bool needCallChildrenUpdate)
     // {
     //     needCallChildrenUpdate_ = needCallChildrenUpdate;
     // }
 
-    // void SetParent(const WeakPtr<UINode>& parent)
-    // {
-    //     parent_ = parent;
-    // }
+    void SetParent(const WeakPtr<UINode>& parent)
+    {
+        parent_ = parent;
+    }
     // Tree operation end.
 
     // performance.
@@ -199,7 +199,7 @@ public:
 
     // When FrameNode creates a layout task, the corresponding LayoutWrapper tree is created, and UINode needs to update
     // the corresponding LayoutWrapper tree node at this time like add self wrapper to wrapper tree.
-    virtual void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout);
+    //virtual void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout);
 
     // bool IsAutoFillContainerNode();
     // void DumpViewDataPageNodes(
