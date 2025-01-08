@@ -51,7 +51,7 @@
 #endif
 // #include "core/components_ng/syntax/lazy_for_each_node.h"
 // #include "core/components_ng/syntax/repeat_virtual_scroll_node.h"
-#include "core/components_ng/pipeline_context.h" // [TODO] remove this line
+#include "core/pipeline_ng/pipeline_context.h" // [TODO] remove this line
 
 
 namespace {
