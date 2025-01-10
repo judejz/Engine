@@ -1,0 +1,10 @@
+import("../_build/ace_engine_frameworks.gni")
+
+# build source files of ace engine base
+ace_source_set("ace_base") {
+  sources = [
+    "$base_src_root/memory/memory_monitor.cpp",
+    "$base_src_root/utils/lifecycle_checkable.cpp",
+    "$base_src_root/utils/utf_helper.cpp",
+  ]
+}
