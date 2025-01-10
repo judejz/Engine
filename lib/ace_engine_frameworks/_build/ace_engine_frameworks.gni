@@ -1,0 +1,117 @@
+# Copyright (c) 2024 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# --------------------------------------------------------------------------------
+# refer to 'foundation/arkui/ace_engine/ace_config.gni' to add necessary configurations
+# --------------------------------------------------------------------------------
+
+import("//build/config/ohos/config.gni")
+
+# source dir
+# corresponding to dir of OpenHarmony: `foundation/arkui/ace_engine/frameworks`
+ace_engine_fw_src_root = "//framework/ace_engine_frameworks"
+base_src_root = "$ace_engine_fw_src_root/base"
+core_src_root = "$ace_engine_fw_src_root/core"
+
+# output dir
+ace_engine_fw_out_dir = "$root_out_dir/framework/ace_engine_frameworks"
+ace_engine_fw_out_dir_abs = rebase_path(ace_engine_fw_out_dir)
+
+# include dir
+ace_engine_intfs_include_dir = "//framework/ace_engine_interfaces/inner_api/ace_kit/include"
+
+# config defines
+ace_common_defines = [ "ACE_LOG_TAG=\"Ace\"" ]
+if (use_hilog) {
+  ace_common_defines += [ "USE_HILOG" ]
+}
+
+# define and build source files of ace_engine/c++ files
+template("ace_source_set") {
+  assert(defined(invoker.sources), "Sources must be defined")
+
+  source_set(target_name) {
+    configs += [ "${ace_engine_fw_src_root}/_build:ace_config" ]
+
+    include_dirs = []
+    if (defined(invoker.include_dirs)) {
+      include_dirs = invoker.include_dirs
+    }
+
+    deps = []
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+
+    sources = invoker.sources
+  }
+}
+
+# build shared library from ace_engine/c++ files
+template("ace_shared_library") {
+  assert(defined(invoker.sources) || defined(invoker.deps),
+    "Sources or dependent targets must be defined")
+
+  shared_library(target_name) {
+    configs += [ "${ace_engine_fw_src_root}/_build:ace_config" ]
+
+    include_dirs = []
+    if (defined(invoker.include_dirs)) {
+      include_dirs = invoker.include_dirs
+    }
+
+    deps = []
+    if (defined(invoker.deps)) {
+      deps = invoker.deps
+    }
+
+    sources = []
+    if (defined(invoker.sources)) {
+      sources = invoker.sources
+    }
+
+    ldflags = []
+    if (defined(invoker.ldflags)) {
+      ldflags = invoker.ldflags
+    }
+
+    libs = []
+    if (defined(invoker.libs)) {
+      libs = invoker.libs
+    }
+    if (is_ohos) {
+      if (current_cpu == "arm" || current_cpu == "arm64") {
+        libs += [ "unwind" ]
+      }
+      libs += [ rebase_path(libclang_rt_file) ]
+      if (target_name != "libpcre2" && target_name != "libselinux" &&
+          target_name != "libsec_shared" && target_name != "libsepol") {
+        libs += [ "c++_shared" ]
+      }
+
+      if (use_hilog) {
+        libs += [ "hilog_ndk.z" ]
+        ldflags += [ "-L", rebase_path("//third_party/hilog") ]
+      }
+    }
+
+    output_dir = root_out_dir
+    if (defined(invoker.output_dir)) {
+      output_dir = invoker.output_dir
+    }
+    output_name = target_name
+    if (defined(invoker.output_name)) {
+      output_name = invoker.output_name
+    }
+  }
+}
