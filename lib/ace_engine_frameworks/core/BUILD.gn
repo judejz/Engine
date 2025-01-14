@@ -23,6 +23,9 @@ ace_source_set("ace_core") {
     # components_v2
     "$core_src_root/components_v2/inspector/inspector_constants.cpp",
 
+    # image
+    "$core_src_root/image/image_source_info.cpp",
+
     # pipeline
     "$core_src_root/pipeline/base/element_register.cpp",
   ]

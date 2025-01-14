@@ -20,6 +20,7 @@ ace_source_set("ffi") {
     # cj ffi
     "interfaces/cj_ffi/cj_column_ffi.cpp",
     "interfaces/cj_ffi/cj_container_base_ffi.cpp",
+    "interfaces/cj_ffi/cj_image_ffi.cpp",
     "interfaces/cj_ffi/cj_text_ffi.cpp",
     "interfaces/cj_ffi/cj_view_abstract_ffi.cpp",
     "interfaces/cj_ffi/cj_view_stack_processor_ffi.cpp",
