@@ -24,27 +24,28 @@ void RowModelNG::Create(const std::optional<Dimension>& space, AlignDeclaration*
 {
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::ROW_ETS_TAG, nodeId);
+    // [TODO] add trace
+    // ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::ROW_ETS_TAG, nodeId);
     auto frameNode = FrameNode::GetOrCreateFrameNode(
         V2::ROW_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<LinearLayoutPattern>(false); });
     stack->Push(frameNode);
     ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, FlexDirection, FlexDirection::ROW);
-
-    CHECK_NULL_VOID(space);
-    if (GreatOrEqual(space->Value(), 0.0)) {
-        ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value());
-    }
+    // [TODO] need add
+    // CHECK_NULL_VOID(space);
+    // if (GreatOrEqual(space->Value(), 0.0)) {
+        // ACE_UPDATE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value());
+    // }
 }
-
-void RowModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension>& space)
-{
-    CHECK_NULL_VOID(space);
-    if (GreatOrEqual(space->Value(), 0.0)) {
-        ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value(), frameNode);
-    } else {
-        LOGE("Column: the space value is illegal due to space is less than zero");
-    }
-}
+// [TODO]
+// void RowModelNG::SetSpace(FrameNode* frameNode, const std::optional<Dimension>& space)
+// {
+//     CHECK_NULL_VOID(space);
+//     if (GreatOrEqual(space->Value(), 0.0)) {
+//         ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, Space, space.value(), frameNode);
+//     } else {
+//         LOGE("Column: the space value is illegal due to space is less than zero");
+//     }
+// }
 
 RefPtr<FrameNode> RowModelNG::CreateFrameNode(int32_t nodeId)
 {
@@ -71,35 +72,35 @@ void RowModelNG::SetIsReverse(bool isReverse)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse);
 }
+// [TODO]
+// void RowModelNG::SetIsReverse(FrameNode* frameNode, bool isReverse)
+// {
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse, frameNode);
+// }
 
-void RowModelNG::SetIsReverse(FrameNode* frameNode, bool isReverse)
-{
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(FlexLayoutProperty, IsReverse, isReverse, frameNode);
-}
+// void RowModelNG::SetJustifyContent(FrameNode* frameNode, FlexAlign flexAlign)
+// {
+//     CHECK_NULL_VOID(frameNode);
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign, frameNode);
+// }
 
-void RowModelNG::SetJustifyContent(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, MainAxisAlign, flexAlign, frameNode);
-}
+// void RowModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign flexAlign)
+// {
+//     CHECK_NULL_VOID(frameNode);
+//     ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign, frameNode);
+// }
 
-void RowModelNG::SetAlignItems(FrameNode* frameNode, FlexAlign flexAlign)
-{
-    CHECK_NULL_VOID(frameNode);
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(LinearLayoutProperty, CrossAxisAlign, flexAlign, frameNode);
-}
+// FlexAlign RowModelNG::GetJustifyContent(FrameNode* frameNode)
+// {
+//     FlexAlign value = FlexAlign::AUTO;
+//     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, MainAxisAlign, value, frameNode, value);
+//     return value;
+// }
 
-FlexAlign RowModelNG::GetJustifyContent(FrameNode* frameNode)
-{
-    FlexAlign value = FlexAlign::AUTO;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, MainAxisAlign, value, frameNode, value);
-    return value;
-}
-
-FlexAlign RowModelNG::GetAlignItems(FrameNode* frameNode)
-{
-    FlexAlign value = FlexAlign::CENTER;
-    ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, CrossAxisAlign, value, frameNode, value);
-    return value;
-}
+// FlexAlign RowModelNG::GetAlignItems(FrameNode* frameNode)
+// {
+//     FlexAlign value = FlexAlign::CENTER;
+//     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(LinearLayoutProperty, CrossAxisAlign, value, frameNode, value);
+//     return value;
+// }
 } // namespace OHOS::Ace::NG
