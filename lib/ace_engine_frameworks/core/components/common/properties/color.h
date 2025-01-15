@@ -20,7 +20,7 @@
 #include <string>
 
 #include "base/utils/macros.h"
-// #include "base/utils/string_utils.h"
+#include "base/utils/string_utils.h"
 
 #include "ui/properties/color.h"
 #include "ui/properties/linear_color.h"
