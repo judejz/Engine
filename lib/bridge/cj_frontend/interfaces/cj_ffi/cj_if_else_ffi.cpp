@@ -14,11 +14,14 @@
  */
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_if_else_ffi.h"
 
+// [TODO]
+// #include "core/common/container.h"
 
-#include "core/common/container.h"
+#include "core/components_ng/syntax/if_else_model.h" // [TODO] remove this line
 
 using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+// [TODO]
+// using namespace OHOS::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkIfElseCreate()

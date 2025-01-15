@@ -369,7 +369,7 @@ public:
     // virtual void OnRecycle();
     // virtual void OnReuse();
 
-    // virtual bool MarkRemoving();
+    virtual bool MarkRemoving();
 
     bool IsOnMainTree() const
     {

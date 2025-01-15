@@ -16,6 +16,7 @@
 #include "core/components_ng/syntax/if_else_node.h"
 
 #include "core/components_ng/base/frame_node.h"
+#include "core/pipeline/base/element_register.h" // [TODO] remove this line
 
 namespace OHOS::Ace::NG {
 
@@ -63,8 +64,9 @@ RefPtr<IfElseNode> IfElseNode::GetOrCreateIfElseNode(int32_t nodeId)
 void IfElseNode::SetBranchId(int32_t value, std::list<int32_t>& removedElmtId)
 {
     branchIdChanged_ = (branchId_ != value);
-    TAG_LOGD(AceLogTag::ACE_IF, "IfElse(%{public}d).SetBranchId branchIdChanged_: %{public}d",
-        GetId(), branchIdChanged_);
+    // [TODO]
+    // TAG_LOGD(AceLogTag::ACE_IF, "IfElse(%{public}d).SetBranchId branchIdChanged_: %{public}d",
+    //     GetId(), branchIdChanged_);
     if (branchIdChanged_) {
         // collect elmtIds of all children and their children up to CustomNode object
         // these will be removed, but possibly with a delay if their is an animation
@@ -75,35 +77,37 @@ void IfElseNode::SetBranchId(int32_t value, std::list<int32_t>& removedElmtId)
     }
 }
 
-void IfElseNode::FlushUpdateAndMarkDirty()
-{
-    if (branchIdChanged_) {
-        auto parent = GetParent();
-        while (parent) {
-            auto frameNode = AceType::DynamicCast<FrameNode>(parent);
-            if (frameNode) {
-                frameNode->ChildrenUpdatedFrom(0);
-                break;
-            }
-            parent = parent->GetParent();
-        }
-        // mark parent dirty to flush measure.
-        MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
-    }
-    branchIdChanged_ = false;
-}
+// [TODO]
+// void IfElseNode::FlushUpdateAndMarkDirty()
+// {
+//     if (branchIdChanged_) {
+//         auto parent = GetParent();
+//         while (parent) {
+//             auto frameNode = AceType::DynamicCast<FrameNode>(parent);
+//             if (frameNode) {
+//                 frameNode->ChildrenUpdatedFrom(0);
+//                 break;
+//             }
+//             parent = parent->GetParent();
+//         }
+//         // mark parent dirty to flush measure.
+//         MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
+//     }
+//     branchIdChanged_ = false;
+// }
 
-bool IfElseNode::TryRetake(const std::string& id)
-{
-    auto node = GetDisappearingChildById(id, branchId_);
-    if (node) {
-        ACE_SCOPED_TRACE("IfElse TryRetake validate.");
-        AddChild(node);
-        // for geometryTransition, let all reused children call UpdateGeometryTransition.
-        LayoutProperty::UpdateAllGeometryTransition(node);
-        return true;
-    }
-    return false;
-}
+// [TODO]
+// bool IfElseNode::TryRetake(const std::string& id)
+// {
+//     auto node = GetDisappearingChildById(id, branchId_);
+//     if (node) {
+//         ACE_SCOPED_TRACE("IfElse TryRetake validate.");
+//         AddChild(node);
+//         // for geometryTransition, let all reused children call UpdateGeometryTransition.
+//         LayoutProperty::UpdateAllGeometryTransition(node);
+//         return true;
+//     }
+//     return false;
+// }
 
 } // namespace OHOS::Ace::NG

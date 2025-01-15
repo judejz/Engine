@@ -30,7 +30,8 @@ public:
     void Pop() override;
     void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId) override;
     int32_t GetBranchId() override;
-    bool CanRetake(const std::string& id) override;
+    // [TODO]
+    // bool CanRetake(const std::string& id) override;
 };
 } // namespace OHOS::Ace
 
