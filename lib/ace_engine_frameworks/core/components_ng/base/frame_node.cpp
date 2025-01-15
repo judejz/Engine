@@ -3772,27 +3772,29 @@ bool FrameNode::IsAtomicNode() const
 //     }
 // }
 
-// bool FrameNode::MarkRemoving()
-// {
-//     bool pendingRemove = false;
-//     if (!layoutProperty_ || !geometryNode_) {
-//         return pendingRemove;
-//     }
+bool FrameNode::MarkRemoving()
+{
+    bool pendingRemove = false;
+    // [TODO] need geometry ?
+    // if (!layoutProperty_ || !geometryNode_) {
+    //     return pendingRemove;
+    // }
 
-//     isRemoving_ = true;
+    isRemoving_ = true;
 
-//     const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
-//     if (geometryTransition != nullptr) {
-//         geometryTransition->Build(WeakClaim(this), false);
-//         pendingRemove = true;
-//     }
+    // [TODO] need geometry ?
+    // const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
+    // if (geometryTransition != nullptr) {
+    //     geometryTransition->Build(WeakClaim(this), false);
+    //     pendingRemove = true;
+    // }
 
-//     const auto children = GetChildren();
-//     for (const auto& child : children) {
-//         pendingRemove = child->MarkRemoving() || pendingRemove;
-//     }
-//     return pendingRemove;
-// }
+    const auto children = GetChildren();
+    for (const auto& child : children) {
+        pendingRemove = child->MarkRemoving() || pendingRemove;
+    }
+    return pendingRemove;
+}
 
 // void FrameNode::AddHotZoneRect(const DimensionRect& hotZoneRect) const
 // {
