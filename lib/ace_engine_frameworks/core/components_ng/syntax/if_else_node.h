@@ -50,9 +50,11 @@ public:
         return branchId_;
     }
 
-    void FlushUpdateAndMarkDirty() override;
+    // [TODO]
+    // void FlushUpdateAndMarkDirty() override;
 
-    bool TryRetake(const std::string& id);
+    // [TODO]
+    // bool TryRetake(const std::string& id);
 
 private:
 
