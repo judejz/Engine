@@ -332,35 +332,36 @@ std::list<RefPtr<UINode>>::iterator UINode::RemoveChild(const RefPtr<UINode>& ch
 //     DoAddChild(iter, newNode, false, false);
 // }
 
-// void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
-// {
-//     int32_t index = 0;
+void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
+{
+    int32_t index = 0;
 
-//     auto children = GetChildren();
-//     for (const auto& child : children) {
-//         // traverse down the child subtree to mark removing and find needs to hold subtree, if found add it to pending
-//         if (!cleanDirectly && child->MarkRemoving()) {
-//             ElementRegister::GetInstance()->AddPendingRemoveNode(child);
-//         }
-//         // If the child is undergoing a disappearing transition, rather than simply removing it, we should move it to
-//         // the disappearing children. This ensures that the child remains alive and the tree hierarchy is preserved
-//         // until the transition has finished. We can then perform the necessary cleanup after the transition is
-//         // complete.
-//         if (child->OnRemoveFromParent(allowTransition)) {
-//             // OnRemoveFromParent returns true means the child can be removed from tree immediately.
-//             RemoveDisappearingChild(child);
-//         } else {
-//             // else move child into disappearing children, skip syncing render tree
-//             AddDisappearingChild(child, index, branchId);
-//         }
-//         ++index;
-//     }
+    auto children = GetChildren();
+    for (const auto& child : children) {
+        // traverse down the child subtree to mark removing and find needs to hold subtree, if found add it to pending
+        if (!cleanDirectly && child->MarkRemoving()) {
+            ElementRegister::GetInstance()->AddPendingRemoveNode(child);
+        }
+        // If the child is undergoing a disappearing transition, rather than simply removing it, we should move it to
+        // the disappearing children. This ensures that the child remains alive and the tree hierarchy is preserved
+        // until the transition has finished. We can then perform the necessary cleanup after the transition is
+        // complete.
+        if (child->OnRemoveFromParent(allowTransition)) {
+            // OnRemoveFromParent returns true means the child can be removed from tree immediately.
+            RemoveDisappearingChild(child);
+        } else {
+            // else move child into disappearing children, skip syncing render tree
+            AddDisappearingChild(child, index, branchId);
+        }
+        ++index;
+    }
 
-//     if (tag_ != V2::JS_IF_ELSE_ETS_TAG) {
-//         children_.clear();
-//     }
-//     MarkNeedSyncRenderTree(true);
-// }
+    if (tag_ != V2::JS_IF_ELSE_ETS_TAG) {
+        children_.clear();
+    }
+    // [TODO]
+    // MarkNeedSyncRenderTree(true);
+}
 
 void UINode::MountToParent(const RefPtr<UINode>& parent,
     int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
@@ -1402,16 +1403,16 @@ int32_t UINode::TotalChildCount() const
 //     return { false, count };
 // }
 
-// bool UINode::MarkRemoving()
-// {
-//     bool pendingRemove = false;
-//     isRemoving_ = true;
-//     const auto children = GetChildren();
-//     for (const auto& child : children) {
-//         pendingRemove = child->MarkRemoving() || pendingRemove;
-//     }
-//     return pendingRemove;
-// }
+bool UINode::MarkRemoving()
+{
+    bool pendingRemove = false;
+    isRemoving_ = true;
+    const auto children = GetChildren();
+    for (const auto& child : children) {
+        pendingRemove = child->MarkRemoving() || pendingRemove;
+    }
+    return pendingRemove;
+}
 
 void UINode::SetChildrenInDestroying()
 {

@@ -558,7 +558,7 @@ public:
 //     void FireColorNDKCallback();
 //     void FireFontNDKCallback(const ConfigurationChange& configurationChange);
 
-//     bool MarkRemoving() override;
+    bool MarkRemoving() override;
 
 //     void AddHotZoneRect(const DimensionRect& hotZoneRect) const;
 //     void RemoveLastHotZoneRect() const;
