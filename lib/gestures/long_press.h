@@ -1,0 +1,137 @@
+#ifndef LONG_PRESS_H
+#define LONG_PRESS_H
+
+#include <functional>
+#include <optional>
+#include <memory>
+#include <string>
+
+#include "offset.h"
+#include "velocity_tracker.h"
+#include "recognizer.h"
+namespace flutter {
+
+constexpr int kPrimaryButton = 1;
+constexpr int kSecondaryButton = 2;
+constexpr int kTertiaryButton = 4;
+class LongPressDownDetails {
+public:
+    LongPressDownDetails(const Offset& globalPosition = Offset::Zero(), 
+                         const std::optional<Offset>& localPosition = std::nullopt,
+                         PointerDeviceKind kind = PointerDeviceKind::Unknown)
+        : globalPosition(globalPosition), 
+          localPosition(localPosition.value_or(globalPosition)), 
+          kind(kind) {}
+
+    Offset globalPosition;
+    Offset localPosition;
+    PointerDeviceKind kind;
+};
+
+class LongPressStartDetails {
+public:
+    LongPressStartDetails(const Offset& globalPosition = Offset::Zero(), 
+                          const std::optional<Offset>& localPosition = std::nullopt)
+        : globalPosition(globalPosition), 
+          localPosition(localPosition.value_or(globalPosition)) {}
+
+    Offset globalPosition;
+    Offset localPosition;
+};
+
+class LongPressMoveUpdateDetails {
+public:
+    LongPressMoveUpdateDetails(const Offset& globalPosition = Offset::Zero(), 
+                               const std::optional<Offset>& localPosition = std::nullopt,
+                               const Offset& offsetFromOrigin = Offset::Zero(),
+                               const std::optional<Offset>& localOffsetFromOrigin = std::nullopt)
+        : globalPosition(globalPosition), 
+          localPosition(localPosition.value_or(globalPosition)), 
+          offsetFromOrigin(offsetFromOrigin), 
+          localOffsetFromOrigin(localOffsetFromOrigin.value_or(offsetFromOrigin)) {}
+
+    Offset globalPosition;
+    Offset localPosition;
+    Offset offsetFromOrigin;
+    Offset localOffsetFromOrigin;
+};
+
+class LongPressEndDetails {
+public:
+    LongPressEndDetails(const Offset& globalPosition = Offset::Zero(), 
+                        const std::optional<Offset>& localPosition = std::nullopt,
+                        const Velocity& velocity = Velocity::zero)
+        : globalPosition(globalPosition), 
+          localPosition(localPosition.value_or(globalPosition)), 
+          velocity(velocity) {}
+
+    Offset globalPosition;
+    Offset localPosition;
+    Velocity velocity;
+};
+
+class LongPressGestureRecognizer : public PrimaryPointerGestureRecognizer {
+public:
+    using GestureLongPressDownCallback = std::function<void(const LongPressDownDetails&)>;
+    using GestureLongPressCancelCallback = std::function<void()>;
+    using GestureLongPressCallback = std::function<void()>;
+    using GestureLongPressStartCallback = std::function<void(const LongPressStartDetails&)>;
+    using GestureLongPressMoveUpdateCallback = std::function<void(const LongPressMoveUpdateDetails&)>;
+    using GestureLongPressUpCallback = std::function<void()>;
+    using GestureLongPressEndCallback = std::function<void(const LongPressEndDetails&)>;
+
+    LongPressGestureRecognizer(
+        std::optional<Duration> duration = std::nullopt,
+        std::optional<double> preAcceptSlopTolerance = std::nullopt,
+        std::optional<double> postAcceptSlopTolerance = std::nullopt,
+        std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
+        std::optional<std::string> debugOwner = std::nullopt,
+        std::optional<std::function<bool(int)>> allowedButtonsFilter = std::nullopt
+    );
+
+    bool isPointerAllowed(const PointerDownEvent& event) override;
+    void didExceedDeadline() override;
+    void handlePrimaryPointer(const PointerEvent& event) override;
+    void resolve(GestureDisposition disposition) override;
+    void acceptGesture(int pointer) override;
+    std::string debugDescription() const override;
+
+    GestureLongPressDownCallback* onLongPressDown = nullptr;
+    GestureLongPressCancelCallback* onLongPressCancel = nullptr;
+    GestureLongPressCallback* onLongPress = nullptr;
+    GestureLongPressStartCallback* onLongPressStart = nullptr;
+    GestureLongPressMoveUpdateCallback* onLongPressMoveUpdate = nullptr;
+    GestureLongPressUpCallback* onLongPressUp = nullptr;
+    GestureLongPressEndCallback* onLongPressEnd = nullptr;
+
+    GestureLongPressDownCallback* onSecondaryLongPressDown = nullptr;
+    GestureLongPressCancelCallback* onSecondaryLongPressCancel = nullptr;
+    GestureLongPressCallback* onSecondaryLongPress = nullptr;
+    GestureLongPressStartCallback* onSecondaryLongPressStart = nullptr;
+    GestureLongPressMoveUpdateCallback* onSecondaryLongPressMoveUpdate = nullptr;
+    GestureLongPressUpCallback* onSecondaryLongPressUp = nullptr;
+    GestureLongPressEndCallback* onSecondaryLongPressEnd = nullptr;
+
+    GestureLongPressDownCallback* onTertiaryLongPressDown = nullptr;
+    GestureLongPressCancelCallback* onTertiaryLongPressCancel = nullptr;
+    GestureLongPressCallback* onTertiaryLongPress = nullptr;
+    GestureLongPressStartCallback* onTertiaryLongPressStart = nullptr;
+    GestureLongPressMoveUpdateCallback* onTertiaryLongPressMoveUpdate = nullptr;
+    GestureLongPressUpCallback* onTertiaryLongPressUp = nullptr;
+    GestureLongPressEndCallback* onTertiaryLongPressEnd = nullptr;
+
+private:
+    void _checkLongPressDown(const PointerDownEvent& event);
+    void _checkLongPressCancel();
+    void _checkLongPressStart();
+    void _checkLongPressMoveUpdate(const PointerEvent& event);
+    void _checkLongPressEnd(const PointerEvent& event);
+    void _reset();
+
+    bool _longPressAccepted = false;
+    std::optional<OffsetPair> _longPressOrigin;
+    std::optional<int> _initialButtons;
+    std::unique_ptr<VelocityTracker> _velocityTracker;
+};
+} // namespace flutter
+#endif // LONG_PRESS_H
