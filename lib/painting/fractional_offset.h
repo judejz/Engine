@@ -1,0 +1,47 @@
+#ifndef FRACTIONAL_OFFSET_H
+#define FRACTIONAL_OFFSET_H
+
+#include <string>
+#include <cmath>
+#include <iostream>
+#include <sstream>
+#include <iomanip>
+#include "alignment.h"
+namespace keels {
+class FractionalOffset : public Alignment {
+public:
+    FractionalOffset(double dx, double dy);
+
+    static FractionalOffset fromOffsetAndSize(double offsetX, double offsetY, double sizeWidth, double sizeHeight);
+    static FractionalOffset fromOffsetAndRect(double offsetX, double offsetY, double rectX, double rectY, double rectWidth, double rectHeight);
+
+    double getDx() const;
+    double getDy() const;
+
+    static const FractionalOffset topLeft;
+    static const FractionalOffset topCenter;
+    static const FractionalOffset topRight;
+    static const FractionalOffset centerLeft;
+    static const FractionalOffset center;
+    static const FractionalOffset centerRight;
+    static const FractionalOffset bottomLeft;
+    static const FractionalOffset bottomCenter;
+    static const FractionalOffset bottomRight;
+
+    AlignmentGeometry* operator-(const AlignmentGeometry& other) const;
+    AlignmentGeometry* operator+(const AlignmentGeometry& other) const;
+    AlignmentGeometry* operator-() const override;
+    AlignmentGeometry* operator*(double other) const override;
+    AlignmentGeometry* operator/(double other) const override;
+    AlignmentGeometry* operator/(int other) const override;
+    AlignmentGeometry* operator%(double other) const override;
+
+    static FractionalOffset lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
+
+    std::string toString() const override;
+
+private:
+    static double lerpDouble(double a, double b, double t);
+};
+} // namespace keels
+#endif // FRACTIONAL_OFFSET_H
