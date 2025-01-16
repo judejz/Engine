@@ -56,7 +56,7 @@ class ImageGenerator {
   /// @brief   Returns basic information about the contents of the encoded
   ///          image. This information can almost always be collected by just
   ///          interpreting the header of a decoded image.
-  /// @return  Size and color information describing the image.
+  /// @return  flutter::Size and color information describing the image.
   /// @note    This method is executed on the UI thread and used for layout
   ///          purposes by the framework, and so this method should not perform
   ///          long synchronous tasks.

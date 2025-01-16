@@ -1,0 +1,333 @@
+#include "borders.h"
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <iostream>
+#include <string>
+#include <vector>
+namespace keels {
+const BorderSide BorderSide::none = BorderSide("transparent", 0.0, BorderStyle::none);
+
+BorderSide::BorderSide(const std::string& color, double width, BorderStyle style, double strokeAlign)
+    : color_(color), width_(width), style_(style), strokeAlign_(strokeAlign) {
+    assert(width >= 0.0);
+}
+
+BorderSide BorderSide::merge(const BorderSide& a, const BorderSide& b) {
+    assert(canMerge(a, b));
+    const bool aIsNone = a.style_ == BorderStyle::none && a.width_ == 0.0;
+    const bool bIsNone = b.style_ == BorderStyle::none && b.width_ == 0.0;
+    if (aIsNone && bIsNone) {
+        return BorderSide::none;
+    }
+    if (aIsNone) {
+        return b;
+    }
+    if (bIsNone) {
+        return a;
+    }
+    assert(a.color_ == b.color_);
+    assert(a.style_ == b.style_);
+    return BorderSide(a.color_, a.width_ + b.width_, a.style_, std::max(a.strokeAlign_, b.strokeAlign_));
+}
+
+BorderSide BorderSide::lerp(const BorderSide& a, const BorderSide& b, double t) {
+    if (a == b) {
+        return a;
+    }
+    if (t == 0.0) {
+        return a;
+    }
+    if (t == 1.0) {
+        return b;
+    }
+    const double width = lerpDouble(a.width_, b.width_, t);
+    if (width < 0.0) {
+        return BorderSide::none;
+    }
+    if (a.style_ == b.style_ && a.strokeAlign_ == b.strokeAlign_) {
+        return BorderSide(lerpColor(a.color_, b.color_, t), width, a.style_, a.strokeAlign_);
+    }
+    const std::string colorA = (a.style_ == BorderStyle::solid) ? a.color_ : "transparent";
+    const std::string colorB = (b.style_ == BorderStyle::solid) ? b.color_ : "transparent";
+    if (a.strokeAlign_ != b.strokeAlign_) {
+        return BorderSide(lerpColor(colorA, colorB, t), width, a.style_, lerpDouble(a.strokeAlign_, b.strokeAlign_, t));
+    }
+    return BorderSide(lerpColor(colorA, colorB, t), width, a.style_, a.strokeAlign_);
+}
+
+double BorderSide::getStrokeInset() const {
+    return width_ * (1 - (1 + strokeAlign_) / 2);
+}
+
+double BorderSide::getStrokeOutset() const {
+    return width_ * (1 + strokeAlign_) / 2;
+}
+
+double BorderSide::getStrokeOffset() const {
+    return width_ * strokeAlign_;
+}
+
+bool BorderSide::operator==(const BorderSide& other) const {
+    return color_ == other.color_ && width_ == other.width_ && style_ == other.style_ && strokeAlign_ == other.strokeAlign_;
+}
+
+bool BorderSide::operator!=(const BorderSide& other) const {
+    return !(*this == other);
+}
+
+std::ostream& operator<<(std::ostream& os, const BorderSide& side) {
+    os << "BorderSide(color: " << side.color_ << ", width: " << side.width_ << ", style: " << (side.style_ == BorderStyle::solid ? "solid" : "none") << ", strokeAlign: " << side.strokeAlign_ << ")";
+    return os;
+}
+
+double BorderSide::lerpDouble(double a, double b, double t) {
+    return a + (b - a) * t;
+}
+
+std::string BorderSide::lerpColor(const std::string& a, const std::string& b, double t) {
+    // Simple color interpolation for demonstration purposes
+    return a; // In a real implementation, interpolate the color values
+}
+
+bool BorderSide::canMerge(const BorderSide& a, const BorderSide& b) {
+    if ((a.style_ == BorderStyle::none && a.width_ == 0.0) ||
+        (b.style_ == BorderStyle::none && b.width_ == 0.0)) {
+        return true;
+    }
+    return a.style_ == b.style_ && a.color_ == b.color_;
+}
+
+std::string BorderSide::toString() const {
+    return "BorderSide(color: " + color_ + ", width: " + std::to_string(width_) + ")";
+}
+
+BorderSide BorderSide::scale(double t) const {
+    return BorderSide(color_, width_ * t, style_, strokeAlign_);
+}
+
+std::string ShapeBorder::getDimensions() const {
+    return "0";
+}
+
+ShapeBorder* ShapeBorder::add(ShapeBorder* other, bool reversed) {
+    return nullptr;
+}
+
+ShapeBorder* ShapeBorder::operator+(ShapeBorder* other) {
+    return add(other) ? add(other) : (other->add(this, true) ? other->add(this, true) : new _CompoundBorder({other, this}));
+}
+
+ShapeBorder* ShapeBorder::lerpFrom(ShapeBorder* a, double t) {
+    if (a == nullptr) {
+        return scale(t);
+    }
+    return nullptr;
+}
+
+ShapeBorder* ShapeBorder::lerpTo(ShapeBorder* b, double t) {
+    if (b == nullptr) {
+        return scale(1.0 - t);
+    }
+    return nullptr;
+}
+
+ShapeBorder* ShapeBorder::lerp(ShapeBorder* a, ShapeBorder* b, double t) {
+    if (a == b) {
+        return a;
+    }
+    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return result ? result : (t < 0.5 ? a : b);
+}
+
+void ShapeBorder::paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const {
+    assert(!preferPaintInterior() && "preferPaintInterior returns true but paintInterior is not implemented.");
+    assert(false && "preferPaintInterior returns false, so it is an error to call its paintInterior method.");
+}
+
+bool ShapeBorder::preferPaintInterior() const {
+    return false;
+}
+
+std::string ShapeBorder::toString() const {
+    return "ShapeBorder()";
+}
+
+bool ShapeBorder::operator==(const ShapeBorder& other) const {
+    // Implement equality operator
+    return false;
+}
+
+bool ShapeBorder::operator!=(const ShapeBorder& other) const {
+    return !(*this == other);
+}
+
+OutlinedBorder::OutlinedBorder(const BorderSide& side) : side_(side) {}
+
+std::string OutlinedBorder::getDimensions() const {
+    return std::to_string(std::max(side_.getStrokeInset(), 0.0));
+}
+
+OutlinedBorder* OutlinedBorder::copyWith(const BorderSide& side) {
+    return new OutlinedBorder(side);
+}
+
+ShapeBorder* OutlinedBorder::scale(double t) {
+    return new OutlinedBorder(side_.lerp(side_, BorderSide::none, t));
+}
+
+ShapeBorder* OutlinedBorder::lerpFrom(ShapeBorder* a, double t) {
+    if (a == nullptr) {
+        return scale(t);
+    }
+    return nullptr;
+}
+
+ShapeBorder* OutlinedBorder::lerpTo(ShapeBorder* b, double t) {
+    if (b == nullptr) {
+        return scale(1.0 - t);
+    }
+    return nullptr;
+}
+
+OutlinedBorder* OutlinedBorder::lerp(OutlinedBorder* a, OutlinedBorder* b, double t) {
+    if (a == b) {
+        return a;
+    }
+    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return static_cast<OutlinedBorder*>(result ? result : (t < 0.5 ? a : b));
+}
+
+std::string OutlinedBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
+    return "OuterPath";
+}
+
+std::string OutlinedBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
+    return "InnerPath";
+}
+
+void OutlinedBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {
+}
+
+std::string OutlinedBorder::toString() const {
+    return "OutlinedBorder(side: " + side_.toString() + ")";
+}
+
+_CompoundBorder::_CompoundBorder(const std::vector<ShapeBorder*>& borders) : borders_(borders) {
+    assert(borders_.size() >= 2);
+    assert(std::none_of(borders_.begin(), borders_.end(), [](ShapeBorder* border) { return dynamic_cast<_CompoundBorder*>(border); }));
+}
+
+std::string _CompoundBorder::getDimensions() const {
+    std::string dimensions = "0";
+    for (const auto& border : borders_) {
+        dimensions = std::to_string(std::max(std::stod(dimensions), std::stod(border->getDimensions())));
+    }
+    return dimensions;
+}
+
+ShapeBorder* _CompoundBorder::add(ShapeBorder* other, bool reversed) {
+    std::vector<ShapeBorder*> mergedBorders = borders_;
+    if (reversed) {
+        mergedBorders.push_back(other);
+    } else {
+        mergedBorders.insert(mergedBorders.begin(), other);
+    }
+    return new _CompoundBorder(mergedBorders);
+}
+
+ShapeBorder* _CompoundBorder::scale(double t) {
+    std::vector<ShapeBorder*> scaledBorders;
+    for (const auto& border : borders_) {
+        scaledBorders.push_back(border->scale(t));
+    }
+    return new _CompoundBorder(scaledBorders);
+}
+
+ShapeBorder* _CompoundBorder::lerpFrom(ShapeBorder* a, double t) {
+    return _CompoundBorder::lerp(a, this, t);
+}
+
+ShapeBorder* _CompoundBorder::lerpTo(ShapeBorder* b, double t) {
+    return _CompoundBorder::lerp(this, b, t);
+}
+
+_CompoundBorder* _CompoundBorder::lerp(ShapeBorder* a, ShapeBorder* b, double t) {
+    assert(a || b); // Not really necessary, but all call sites currently intend this.
+    std::vector<ShapeBorder*> aList = a ? std::vector<ShapeBorder*>{a} : std::vector<ShapeBorder*>{};
+    std::vector<ShapeBorder*> bList = b ? std::vector<ShapeBorder*>{b} : std::vector<ShapeBorder*>{};
+    std::vector<ShapeBorder*> results;
+    int length = std::max(aList.size(), bList.size());
+    for (int index = 0; index < length; index += 1) {
+        ShapeBorder* localA = (static_cast<size_t>(index) < aList.size()) ? aList[index] : nullptr;
+        ShapeBorder* localB = (static_cast<size_t>(index) < bList.size()) ? bList[index] : nullptr;
+        if (localA && localB) {
+            ShapeBorder* localResult = localA->lerpTo(localB, t) ? localA->lerpTo(localB, t) : localB->lerpFrom(localA, t);
+            if (localResult) {
+                results.push_back(localResult);
+                continue;
+            }
+        }
+        if (localB) {
+            results.push_back(localB->scale(t));
+        }
+        if (localA) {
+            results.push_back(localA->scale(1.0 - t));
+        }
+    }
+    return new _CompoundBorder(results);
+}
+
+std::string _CompoundBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
+    std::string innerPath = rect;
+    for (int index = 0; static_cast<size_t>(index) < borders_.size() - 1; index += 1) {
+        innerPath = borders_[index]->getInnerPath(innerPath, textDirection);
+    }
+    return borders_.back()->getInnerPath(innerPath, textDirection);
+}
+
+std::string _CompoundBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
+    return borders_.front()->getOuterPath(rect, textDirection);
+}
+
+void _CompoundBorder::paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const {
+    borders_.front()->paintInterior(canvas, rect, paint, textDirection);
+}
+
+bool _CompoundBorder::preferPaintInterior() const {
+    return std::all_of(borders_.begin(), borders_.end(), [](ShapeBorder* border) { return border->preferPaintInterior(); });
+}
+
+void _CompoundBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {
+    for (const auto& border : borders_) {
+        border->paint(canvas, rect, textDirection);
+    }
+}
+
+bool _CompoundBorder::operator==(const _CompoundBorder& other) const {
+    if (this == &other) {
+        return true;
+    }
+    if (borders_.size() != other.borders_.size()) {
+        return false;
+    }
+    for (size_t i = 0; i < borders_.size(); ++i) {
+        if (*borders_[i] != *other.borders_[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool _CompoundBorder::operator!=(const _CompoundBorder& other) const {
+    return !(*this == other);
+}
+
+std::string _CompoundBorder::toString() const {
+    std::string result;
+    for (const auto& border : borders_) {
+        result += border->toString() + " + ";
+    }
+    return result.substr(0, result.size() - 3);
+}
+} // namespace keels
