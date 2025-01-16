@@ -11,17 +11,24 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
+import("//build/config/cxx.gni")
 
-ace_source_set("ffi") {
+framework_source_set("ffi") {
+  include_dirs = [
+    "//framework/napi_interfaces/inner_api/cjffi/native",
+    "//framework/commonlibrary_c_utils/include",
+  ]
+
   sources = [
     "cppview/view_stack_processor.cpp",
 
     # cj ffi
+    "interfaces/cj_ffi/cj_button_ffi.cpp",
     "interfaces/cj_ffi/cj_column_ffi.cpp",
     "interfaces/cj_ffi/cj_container_base_ffi.cpp",
     "interfaces/cj_ffi/cj_if_else_ffi.cpp",
     "interfaces/cj_ffi/cj_image_ffi.cpp",
+    "interfaces/cj_ffi/cj_interactable_view_ffi.cpp",
     "interfaces/cj_ffi/cj_row_ffi.cpp",
     "interfaces/cj_ffi/cj_text_ffi.cpp",
     "interfaces/cj_ffi/cj_view_abstract_ffi.cpp",

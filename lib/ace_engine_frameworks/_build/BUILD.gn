@@ -40,3 +40,10 @@ config("ace_config") {
     "-Os",
   ]
 }
+
+group("ace_engine") {
+  deps = [
+    "$ace_engine_fw_src_root/core:ace_core",
+    "$ace_engine_fw_src_root/base:ace_base",
+  ]
+}
