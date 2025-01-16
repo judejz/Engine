@@ -2,6 +2,23 @@
 #define FLUTTER_GLUE_H
 
 #include <stdint.h>
+#include <map>
+#include <string>
+#include <functional>
+
+#include "base/utils/utf_helper.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_v2/inspector/inspector_constants.h"
+#include "core/pipeline/base/element_register.h"
+
+#define LOG_DOMAIN 0x03D00
+#define LOG_TAG "flutter_glue"
+#include <hilog/log.h>
+
+using namespace OHOS::Ace;
+using namespace OHOS::Ace::NG;
 
 #define DART_API extern "C" __attribute__((visibility("default"))) __attribute__((used))
 
@@ -43,6 +60,17 @@ void createFlutterText(TextAttributes textAttributes);
 void createFlutterColumn(ColumnAttributes columnAttributes);
 void createFlutterRow(RowAttributes rowAttributes);
 void createFlutterRoot();
+
+void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth);
+void processRootNode(const RefPtr<FrameNode>& frameNode);
+void processTextNode(const RefPtr<FrameNode>& frameNode);
+void processColumnNode(const RefPtr<FrameNode>& frameNode);
+void processRowNode(const RefPtr<FrameNode>& frameNode);
+void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth);
+
+// Map and function pointer type for node processing
+using NodeProcessor = std::function<void(const RefPtr<FrameNode>&)>;
+extern std::map<std::string, NodeProcessor> nodeProcessors;
 
 DART_API void startup();
 DART_API void rerender();

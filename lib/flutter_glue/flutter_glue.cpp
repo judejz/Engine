@@ -9,19 +9,13 @@
 
 #include <cangjie/include/Cangjie.h>
 
-#include "base/utils/utf_helper.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/base/ui_node.h"
-#include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_v2/inspector/inspector_constants.h"
-#include "core/pipeline/base/element_register.h"
-
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
-
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
+// Initialize the node processors map
+std::map<std::string, NodeProcessor> nodeProcessors = {
+    {"root", processRootNode},
+    {"Text", processTextNode},
+    {"Column", processColumnNode},
+    {"Row", processRowNode}
+};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -81,7 +75,8 @@ void createFlutterRoot()
     }
 }
 
-void createFlutterRenderNode(const RefPtr<FrameNode> frameNode, int32_t depth)
+// Process child nodes recursively
+void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth)
 {
     const auto &children = frameNode->GetChildren();
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
@@ -90,76 +85,102 @@ void createFlutterRenderNode(const RefPtr<FrameNode> frameNode, int32_t depth)
         OH_LOG_INFO(LOG_APP, "Create text");
         createFlutterRenderNode(curFrameNode, depth + 1);
     }
+}
+
+// Process root node
+void processRootNode(const RefPtr<FrameNode>& frameNode)
+{
+    createFlutterRoot();
+}
+
+// Process text node
+void processTextNode(const RefPtr<FrameNode>& frameNode)
+{
+    auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
+    TextAttributes textAttributes;
+    textAttributes.framenodeId = frameNode->GetId();
+    textAttributes.textStr = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
+    textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
+    textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
+    createFlutterText(textAttributes);
+}
+
+// Process column node
+void processColumnNode(const RefPtr<FrameNode>& frameNode)
+{
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = 0;
+    double userHeight = 0;
+    if (height == std::nullopt) {
+        userHeight = std::numeric_limits<double>::max();
+    } else {
+        userHeight = height.value().GetDimension().Value();
+    }
+    if (width == std::nullopt) {
+        userWidth = std::numeric_limits<double>::max();
+    } else {
+        userWidth = width.value().GetDimension().Value();
+    }
+    ColumnAttributes columnAttributes;
+    columnAttributes.framenodeId = frameNode->GetId();
+    columnAttributes.width = userWidth;
+    columnAttributes.height = userHeight;
+    columnAttributes.backgroundColor = 0;
+    createFlutterColumn(columnAttributes);
+}
+
+// Process row node
+void processRowNode(const RefPtr<FrameNode>& frameNode)
+{
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = 0;
+    double userHeight = 0;
+    if (height == std::nullopt) {
+        userHeight = std::numeric_limits<double>::max();
+    } else {
+        userHeight = height.value().GetDimension().Value();
+    }
+    if (width == std::nullopt) {
+        userWidth = std::numeric_limits<double>::max();
+    } else {
+        userWidth = width.value().GetDimension().Value();
+    }
+    RowAttributes rowAttributes;
+    rowAttributes.framenodeId = frameNode->GetId();
+    rowAttributes.width = userWidth;
+    rowAttributes.height = userHeight;
+    rowAttributes.backgroundColor = 0;
+    createFlutterRow(rowAttributes);
+}
+
+// Refactored createFlutterRenderNode using map and function pointers
+void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth)
+{
+    processChildNodes(frameNode, depth);
     OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);
     setDepth(depth);
-    auto tag = frameNode->GetHostTag();
-    if (tag == "root") {
-        createFlutterRoot();
-    }
-    if (tag == "Text") {
-        auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
-        TextAttributes textAttributes;
-        textAttributes.framenodeId = frameNode->GetId();
-        textAttributes.textStr = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
-        textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
-        textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
-        createFlutterText(textAttributes);
-    }
-    if (tag == "Column") {
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        std::optional<CalcLength> height = std::nullopt;
-        std::optional<CalcLength> width = std::nullopt;
-        auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
-        if (layoutConstraint && layoutConstraint->selfIdealSize) {
-            height = layoutConstraint->selfIdealSize->Height();
-            width = layoutConstraint->selfIdealSize->Width();
-        }
-        double userWidth = 0;
-        double userHeight = 0;
-        if (height == std::nullopt) {
-            userHeight = std::numeric_limits<double>::max();
-        } else {
-            userHeight = height.value().GetDimension().Value();
-        }
-        if (width == std::nullopt) {
-            userWidth = std::numeric_limits<double>::max();
-        } else {
-            userWidth = width.value().GetDimension().Value();
-        }
-        ColumnAttributes columnAttributes;
-        columnAttributes.framenodeId = frameNode->GetId();
-        columnAttributes.width = userWidth;
-        columnAttributes.height = userHeight;
-        columnAttributes.backgroundColor = 0;
-        createFlutterColumn(columnAttributes);
-    }
-    if (tag == "Row") {
-        auto layoutProperty = frameNode->GetLayoutProperty();
-        std::optional<CalcLength> height = std::nullopt;
-        std::optional<CalcLength> width = std::nullopt;
-        auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
-        if (layoutConstraint && layoutConstraint->selfIdealSize) {
-            height = layoutConstraint->selfIdealSize->Height();
-            width = layoutConstraint->selfIdealSize->Width();
-        }
-        double userWidth = 0;
-        double userHeight = 0;
-        if (height == std::nullopt) {
-            userHeight = std::numeric_limits<double>::max();
-        } else {
-            userHeight = height.value().GetDimension().Value();
-        }
-        if (width == std::nullopt) {
-            userWidth = std::numeric_limits<double>::max();
-        } else {
-            userWidth = width.value().GetDimension().Value();
-        }
-        RowAttributes rowAttributes;
-        rowAttributes.framenodeId = frameNode->GetId();
-        rowAttributes.width = userWidth;
-        rowAttributes.height = userHeight;
-        rowAttributes.backgroundColor = 0;
-        createFlutterRow(rowAttributes);
+
+    // Get the node's tag and process it using the map
+    std::string tag = frameNode->GetHostTag();
+    auto it = nodeProcessors.find(tag);
+    if (it != nodeProcessors.end()) {
+        it->second(frameNode); // Call the corresponding processor function
+    } else {
+        OH_LOG_INFO(LOG_APP, "Unknown node type: %{public}s", tag.c_str());
     }
 }
 
