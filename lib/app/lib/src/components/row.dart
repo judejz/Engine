@@ -1,0 +1,61 @@
+import 'package:flutter/rendering.dart';
+import 'package:ffi/ffi.dart';
+import 'dart:ffi';
+
+import 'root_box.dart';
+
+final class RowAttributes extends Struct {
+  @Int32()
+  external int framenodeId;
+  @Double()
+  external double width;
+  @Double()
+  external double height;
+  @Uint32()
+  external int backgroundColor;
+}
+
+typedef RegCreateRowCall = Void Function(RowAttributes);
+typedef RegistCreateRowCall = Void Function(
+    Pointer<NativeFunction<RegCreateRowCall>>);
+typedef CppRegCreateRowCall = void Function(
+    Pointer<NativeFunction<RegCreateRowCall>>);
+
+void createRow(RowAttributes rowAttributes) {
+  print("dart createRow");
+  List<RenderBox> subComponentList = [];
+  RenderBox? subComponent = null;
+  for (RenderObject obj in objLists[lastDepth]) {
+    subComponent = obj as RenderBox;
+    subComponentList.add(subComponent);
+  }
+  final rowWidth = rowAttributes.width;
+  final rowHeight = rowAttributes.height;
+  final backgroundColor = rowAttributes.backgroundColor;
+  Color rowBackgroundcolor = Color(backgroundColor);
+  objLists[curDepth].add(
+    RenderConstrainedBox(
+      additionalConstraints: BoxConstraints.tightFor(width: rowWidth, height: rowHeight),
+      child: RenderDecoratedBox(
+        decoration: BoxDecoration(color: rowBackgroundcolor),
+        child: RenderFlex(
+          direction: Axis.horizontal,
+          textDirection: TextDirection.ltr,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: subComponentList,
+        )
+      )
+    )
+  );
+}
+
+class RowRegister {
+  RowRegister(this.nativeApi) {}
+  final DynamicLibrary nativeApi;
+  void init() {
+    CppRegCreateRowCall regCreateRowCall =
+        nativeApi.lookupFunction<RegistCreateRowCall, CppRegCreateRowCall>(
+            "registerCreateRow");
+    regCreateRowCall(Pointer.fromFunction(createRow));
+  }
+}
