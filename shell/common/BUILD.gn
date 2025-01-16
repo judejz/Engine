@@ -145,6 +145,7 @@ source_set("common") {
     "//flutter/common/graphics",
     "//flutter/flow",
     "//flutter/fml",
+    "//flutter/lib/gestures",
     "//flutter/lib/ui",
     "//flutter/runtime",
     "//flutter/shell/common:base64",
