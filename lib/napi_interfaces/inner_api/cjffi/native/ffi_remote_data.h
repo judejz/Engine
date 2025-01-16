@@ -46,7 +46,7 @@ public:
     //     std::lock_guard<std::mutex> lock(mtx);
     //     return ffiDataStore_[id];
     // }
- 
+
     sptr<RemoteData> GetRemoteData(int64_t id)
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -175,6 +175,7 @@ public:
  *      3. native: ~FFIData
  *      4. cj: RemoteData.onDestroyed
  */
+
 // [TODO]
 // class FFI_EXPORT FFIData : public TypeBase, public RefBase {
 //     DECL_TYPE(FFIData, TypeBase)

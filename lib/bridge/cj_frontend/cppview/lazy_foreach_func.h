@@ -20,8 +20,8 @@
 #include <memory>
 
 #include "base/utils/macros.h"
-// [TODO]
-// #include "ffi_remote_data.h"
+#include "ffi_remote_data.h"
+// #include "napi_interfaces/inner_api/cjffi/native/ffi_remote_data.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 namespace OHOS {
@@ -29,24 +29,20 @@ namespace Ace {
 namespace Framework {
 
 class CJDataChangeListener;
-// [TODO]
-class ACE_EXPORT LazyForEachFuncs {
 
+class ACE_EXPORT LazyForEachFuncs : public FFI::RemoteData {
+    CJ_REMOTE_CLASS(LazyForEachFuncs)
+
+public :
+    // std::string GenerateKey(int64_t index);
+    // void GenerateItem(int64_t index);
+    // int64_t GetTotalCount();
+    // void RegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
+    // void UnRegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
+    // void MarkLazyForEachProcess(const std::string& key);
+    // void ResetLazyForEachProcess();
+    // void RemoveChildGroupById(const std::string& composedId);
 };
-// [TODO] FFI::RemoteData define in api
-// class ACE_EXPORT LazyForEachFuncs : public FFI::RemoteData {
-//     CJ_REMOTE_CLASS(LazyForEachFuncs)
-
-// public :
-//     std::string GenerateKey(int64_t index);
-//     void GenerateItem(int64_t index);
-//     int64_t GetTotalCount();
-//     void RegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
-//     void UnRegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
-//     void MarkLazyForEachProcess(const std::string& key);
-//     void ResetLazyForEachProcess();
-//     void RemoveChildGroupById(const std::string& composedId);
-// };
 
 } // namespace Framework
 } // namespace Ace
