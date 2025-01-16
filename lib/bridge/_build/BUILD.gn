@@ -13,17 +13,21 @@
 
 import("../_build/bridge.gni")
 import("//build/config/ohos/config.gni")
-import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
 
-ace_shared_library("cj_frontend_ffi") {
+import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
+import("//framework/napi_interfaces/_build/napi_interfaces.gni")
+
+framework_shared_library("cj_frontend_ffi") {
   deps = [
     # source files in bridge
     "${bridge_src_root}/cj_frontend:ffi",
     "${bridge_src_root}/declarative_frontend:js_view",
 
     # source files from ace_engine
-    "${ace_engine_fw_src_root}/core:ace_core",
-    "${ace_engine_fw_src_root}/base:ace_base",
+    "${ace_engine_fw_src_root}/_build:ace_engine",
+
+    # source files from napi 
+    "${napi_intfs_src_root}/_build:cjffi",
   ]
 
   output_dir = bridge_out_dir

@@ -1,7 +1,7 @@
 import("../_build/ace_engine_frameworks.gni")
 
 # build source files of ace engine core
-ace_source_set("ace_core") {
+framework_source_set("ace_core") {
   deps = [
     # components_ng. There're many source files so we use deps
     "$core_src_root/components_ng/base:base",
