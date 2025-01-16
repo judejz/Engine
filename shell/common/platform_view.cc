@@ -34,6 +34,13 @@ void PlatformView::DispatchPlatformMessage(
 
 void PlatformView::DispatchPointerDataPacket(
     std::unique_ptr<PointerDataPacket> packet) {
+  if (gesture_detector_) {
+      size_t num_pointers = packet->GetLength();
+      for (size_t i = 0; i < num_pointers; i++) {
+          PointerData pointer_data = packet->GetPointerData(i);
+          gesture_detector_->HandlePointerEvent(pointer_data);
+      }
+  }
   delegate_.OnPlatformViewDispatchPointerDataPacket(
       pointer_data_packet_converter_.Convert(std::move(packet)));
 }
