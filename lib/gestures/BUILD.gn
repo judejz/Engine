@@ -1,69 +1,104 @@
-# Copyright 2013 The Flutter Authors. All rights reserved.
+# Copyright (c) 2025 Huawei Device Co., Ltd.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//flutter/build/zip_bundle.gni")
 import("//flutter/common/config.gni")
-import("//flutter/impeller/tools/impeller.gni")
-import("//flutter/shell/config.gni")
 import("//flutter/testing/testing.gni")
 
-if (is_fuchsia) {
-  import("//flutter/tools/fuchsia/gn-sdk/src/gn_configs.gni")
-}
-
 source_set("gestures") {
-  cflags = [
-    # Dart gives us doubles. Skia and Impeller work in floats.
-    # If Dart gives us a double > FLT_MAX or < -FLT_MAX, implicit conversion
-    # will convert it to either inf/-inf or FLT_MAX/-FLT_MAX (undefined
-    # behavior). This can result in surprising and difficult to debug behavior
-    # for Flutter application developers, so it should be explicitly handled
-    # via SafeNarrow.
-    "-Wimplicit-float-conversion",
+  sources = [
+    "gesture_detector.cc",
+    "gesture_detector.h",
+    "gesture_settings.cc",
+    "gesture_settings.h",
+    "pointer_router.cc",
+    "pointer_router.h",
+    # "pointer_event.cc",
+    "pointer_event.h",
+    "offset.h",
+    "matrix4.h",
+    "velocity_tracker.h",
+    "velocity_tracker.cc",
+    "duration.h",
+    "lsq_solver.h",
+    "recognizer.h",
+    "recognizer.cc",
+    "arena.h",
+    "arena.cc",
+    "gesture_types.h",
+    "utils.h",
+    "long_press.cc",
+    "long_press.h",
+    "gesture_binding.cc",
+    "gesture_binding.h",
+    "hit_test.cc",
+    "hit_test.h",
+    "pointer_signal_resolver.cc",
+    "pointer_signal_resolver.h",
+    "platform_dispatcher.cc",
+    "platform_dispatcher.h",
+  ]
+  
+
+  public_deps = [
+    "//flutter/fml",
+    "//flutter/lib/ui",
   ]
 
-  if (is_win) {
-    # This causes build failures in third_party dependencies on Windows.
-    cflags += [ "-Wno-implicit-int-float-conversion" ]
-  }
-
-  sources = [
+  deps = ["//flutter/lib/ui:ui"]
+  include_dirs = [
+    "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
+    "//flutter/lib/ui/window/",
   ]
 
   public_configs = [ "//flutter:config" ]
 
-  public_deps = [
-    "//flutter/flow",
-    "//flutter/shell/common:display",
-    "//flutter/shell/common:platform_message_handler",
-    "//flutter/skia/modules/skparagraph",
-    "//flutter/third_party/txt",
-  ]
-
-  deps = [
-    "//flutter/common",
-    "//flutter/fml",
-    "//flutter/third_party/rapidjson",
-    "//third_party/zlib:zlib",
-  ]
+  if (is_ios || is_mac) {
+    frameworks = [ "CoreGraphics.framework" ]
+  }
 }
 
-
 if (enable_unittests) {
-
-  executable("gestures_unittests") {
+  source_set("gestures_unittests_lib") {
     testonly = true
 
-    public_configs = [ "//flutter:export_dynamic_symbols" ]
-
-    sources = [
+    sources = [ 
+      "gesture_detector_unittests.cc",
+      "pointer_router_unittests.cc",
+      "velocity_tracker_unittests.cc",
     ]
 
     deps = [
-      ":foundation",
+      ":gestures",
       "//flutter/common",
+      "//flutter/shell/common",
+      "//flutter/third_party/tonic",
+      "//flutter/testing",
+      "//third_party/googletest:gtest",
+    ]
+  }
+
+  # 添加可执行目标
+  executable("gestures_unittests") {
+    testonly = true
+
+    deps = [
+      ":gestures_unittests_lib",
+      "$dart_src/runtime/bin:elf_loader",
+      "//flutter/common",
+      "//flutter/impeller",
+      "//flutter/lib/snapshot",
+      "//flutter/shell/common:shell_test_fixture_sources",
       "//flutter/testing",
       "//flutter/testing:dart",
+      "//flutter/testing:fixture_test",
+      "//flutter/third_party/tonic",
     ]
+
+    # 如果需要额外的编译器标志
+    if (is_win) {
+      configs += [ "//flutter:flutter_windows_config" ]
+    }
   }
 }
