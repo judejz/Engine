@@ -3,6 +3,11 @@ import("napi_interfaces.gni")
 framework_source_set("cjffi") {
   sources = [
     # native
-    "$cjffi_src_root/native/cj_fn_invoker.cpp"
+    "$cjffi_src_root/native/cj_fn_invoker.cpp",
+    "$cjffi_src_root/native/ffi_remote_data.cpp",
+  ]
+
+  include_dirs = [
+    "//framework/commonlibrary_c_utils/base/include",
   ]
 }

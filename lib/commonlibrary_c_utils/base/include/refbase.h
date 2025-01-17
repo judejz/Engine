@@ -47,10 +47,10 @@ namespace OHOS {
 #define INITIAL_PRIMARY_VALUE (1 << 28)
 
 class RefBase;
-// [TODO]
-// #if ((defined DEBUG_REFBASE) && (!defined PRINT_TRACK_AT_ONCE))
-// class RefTracker;
-// #endif
+
+#if ((defined DEBUG_REFBASE) && (!defined PRINT_TRACK_AT_ONCE))
+class RefTracker;
+#endif
 
 /**
  * @ingroup SmartPointer
@@ -67,226 +67,225 @@ class RefBase;
  * @note The preceding descriptions are valid only when smart pointers
  * are properly used.
  */
-// [TODO]
-// class RefCounter {
-// public:
-//     /**
-//      * @brief Callback function used to destroy the corresponding
-//      * RefBase object.
-//      */
-//     using RefPtrCallback = std::function<void()>;
-//     friend class RefBase;
+class RefCounter {
+public:
+    /**
+     * @brief Callback function used to destroy the corresponding
+     * RefBase object.
+     */
+    using RefPtrCallback = std::function<void()>;
+    friend class RefBase;
 
-//     RefCounter();
+    RefCounter();
 
-//     explicit RefCounter(RefCounter *counter);
+    explicit RefCounter(RefCounter *counter);
 
-//     RefCounter &operator=(const RefCounter &counter);
+    RefCounter &operator=(const RefCounter &counter);
 
-//     virtual ~RefCounter();
+    virtual ~RefCounter();
 
-//     /**
-//      * @brief Sets the callback function.
-//      *
-//      * @param callback Callback function used to delete
-//      * the corresponding RefBase object.
-//      */
-//     void SetCallback(const RefPtrCallback& callback);
+    /**
+     * @brief Sets the callback function.
+     *
+     * @param callback Callback function used to delete
+     * the corresponding RefBase object.
+     */
+    void SetCallback(const RefPtrCallback& callback);
 
-//     /**
-//      * @brief Removes the current callback function by setting it to a `nullptr`.
-//      */
-//     void RemoveCallback();
+    /**
+     * @brief Removes the current callback function by setting it to a `nullptr`.
+     */
+    void RemoveCallback();
 
-//     /**
-//      * @brief Gets the count of references to the RefCounter object.
-//      *
-//      * @return Count of references to the RefCounter object.
-//      */
-//     int GetRefCount();
+    /**
+     * @brief Gets the count of references to the RefCounter object.
+     *
+     * @return Count of references to the RefCounter object.
+     */
+    int GetRefCount();
 
-//     /**
-//      * @brief Increments the count of references to the RefCounter object by 1.
-//      */
-//     void IncRefCount();
+    /**
+     * @brief Increments the count of references to the RefCounter object by 1.
+     */
+    void IncRefCount();
 
-//     /**
-//      * @brief Decrements the count of references to the RefCounter object by 1.
-//      *
-//      * Once the count reaches 0 after being decremented,
-//      * `delete this` will be called to deallocate this RefCounter object.
-//      */
-//     void DecRefCount();
+    /**
+     * @brief Decrements the count of references to the RefCounter object by 1.
+     *
+     * Once the count reaches 0 after being decremented,
+     * `delete this` will be called to deallocate this RefCounter object.
+     */
+    void DecRefCount();
 
-//     /**
-//      * @brief Checks if the pointer to the callback function is a `nullptr`.
-//      *
-//      * @return `true` if the callback function is a `nullptr`;
-//      * `false` otherwise.
-//      */
-//     bool IsRefPtrValid();
+    /**
+     * @brief Checks if the pointer to the callback function is a `nullptr`.
+     *
+     * @return `true` if the callback function is a `nullptr`;
+     * `false` otherwise.
+     */
+    bool IsRefPtrValid();
 
-//     /**
-//      * @brief Increments the count of strong references to the
-//      * corresponding RefBase object by 1.
-//      *
-//      * @return Original count before increment.
-//      */
-//     int IncStrongRefCount(const void *objectId);
+    /**
+     * @brief Increments the count of strong references to the
+     * corresponding RefBase object by 1.
+     *
+     * @return Original count before increment.
+     */
+    int IncStrongRefCount(const void *objectId);
 
-//     /**
-//      * @brief Decrements the count of strong references to the
-//      * corresponding RefBase object by 1.
-//      *
-//      * @return Original count before decrement.
-//      * @note If the strong reference never exists,
-//      * decrement will be ineffective.
-//      */
-//     int DecStrongRefCount(const void *objectId);
+    /**
+     * @brief Decrements the count of strong references to the
+     * corresponding RefBase object by 1.
+     *
+     * @return Original count before decrement.
+     * @note If the strong reference never exists,
+     * decrement will be ineffective.
+     */
+    int DecStrongRefCount(const void *objectId);
 
-//     /**
-//      * @brief Gets the count of strong references to the
-//      * corresponding RefBase object.
-//      *
-//      * @return Count of strong references.
-//      */
-//     int GetStrongRefCount();
+    /**
+     * @brief Gets the count of strong references to the
+     * corresponding RefBase object.
+     *
+     * @return Count of strong references.
+     */
+    int GetStrongRefCount();
 
-//     /**
-//      * @brief Increments the count weak references to the
-//      * corresponding RefBase object by 1.
-//      *
-//      * @return Original count before increment.
-//      */
-//     int IncWeakRefCount(const void *objectId);
+    /**
+     * @brief Increments the count weak references to the
+     * corresponding RefBase object by 1.
+     *
+     * @return Original count before increment.
+     */
+    int IncWeakRefCount(const void *objectId);
 
-//     /**
-//      * @brief Decrements the count of weak references to the
-//      * corresponding RefBase object by 1.
-//      *
-//      * @return Original (before decrement) value of atomicWeak_.
-//      * @note If the count reaches 0 after being decremented, the
-//      * corresponding RefBase object with no strong reference ever,
-//      * or the RefBase object with 0 strong reference but an extended
-//      * 'life time', will be deallocated.
-//      */
-//     int DecWeakRefCount(const void *objectId);
+    /**
+     * @brief Decrements the count of weak references to the
+     * corresponding RefBase object by 1.
+     *
+     * @return Original (before decrement) value of atomicWeak_.
+     * @note If the count reaches 0 after being decremented, the
+     * corresponding RefBase object with no strong reference ever,
+     * or the RefBase object with 0 strong reference but an extended
+     * 'life time', will be deallocated.
+     */
+    int DecWeakRefCount(const void *objectId);
 
-//     /**
-//      * @brief Gets the count of weak references to the
-//      * corresponding RefBase object.
-//      *
-//      * @return Count of weak references.
-//      */
-//     int GetWeakRefCount();
+    /**
+     * @brief Gets the count of weak references to the
+     * corresponding RefBase object.
+     *
+     * @return Count of weak references.
+     */
+    int GetWeakRefCount();
 
-//     /**
-//      * @brief Sets the number of attempts to increment.
-//      */
-//     void SetAttemptAcquire();
+    /**
+     * @brief Sets the number of attempts to increment.
+     */
+    void SetAttemptAcquire();
 
-//     /**
-//      * @brief Get the current times of attempts,this interface is only for IPC use.
-//      */
-//     int GetAttemptAcquire();
+    /**
+     * @brief Get the current times of attempts,this interface is only for IPC use.
+     */
+    int GetAttemptAcquire();
 
-//     /**
-//      * @brief Check if the number of attempts is greater than 0.
-//      *
-//      * @return `true` if the number of attempts is greater than 0;
-//      * `false` otherwise.
-//      */
-//     bool IsAttemptAcquireSet();
+    /**
+     * @brief Check if the number of attempts is greater than 0.
+     *
+     * @return `true` if the number of attempts is greater than 0;
+     * `false` otherwise.
+     */
+    bool IsAttemptAcquireSet();
 
-//     /**
-//      * @brief Clears number of attempts to increment.
-//      */
-//     void ClearAttemptAcquire();
+    /**
+     * @brief Clears number of attempts to increment.
+     */
+    void ClearAttemptAcquire();
 
-//     /**
-//      * @brief Attempts to increment the count of strong references to the
-//      * corresponding RefBase object by 1.
-//      *
-//      * @param outCount If the attempt success, the original value
-//      * (before increment) of the count will be stored here.
-//      * @return `true` if the attempt is successful; `false` otherwise.
-//      */
-//     bool AttemptIncStrongRef(const void *objectId, int &outCount);
+    /**
+     * @brief Attempts to increment the count of strong references to the
+     * corresponding RefBase object by 1.
+     *
+     * @param outCount If the attempt success, the original value
+     * (before increment) of the count will be stored here.
+     * @return `true` if the attempt is successful; `false` otherwise.
+     */
+    bool AttemptIncStrongRef(const void *objectId, int &outCount);
 
-//     // Only for IPC use.
-//     /**
-//      * @brief Attempts to increment the count of strong references to the
-//      * the corresponding RefBase object by 1 (simplified).
-//      *
-//      * @return `true` if the attempt is successful; `false` otherwise.
-//      * @note Only for IPC use.
-//      */
-//     bool AttemptIncStrong(const void *objectId);
+    // Only for IPC use.
+    /**
+     * @brief Attempts to increment the count of strong references to the
+     * the corresponding RefBase object by 1 (simplified).
+     *
+     * @return `true` if the attempt is successful; `false` otherwise.
+     * @note Only for IPC use.
+     */
+    bool AttemptIncStrong(const void *objectId);
 
-//     /**
-//      * @brief Checks if the corresponding RefBase object
-//      * has an extended life-time.
-//      *
-//      * @return `true` if success; `false` otherwise.
-//      */
-//     bool IsLifeTimeExtended();
+    /**
+     * @brief Checks if the corresponding RefBase object
+     * has an extended life-time.
+     *
+     * @return `true` if success; `false` otherwise.
+     */
+    bool IsLifeTimeExtended();
 
-//     /**
-//      * @brief Extends the life-time of corresponding RefBase object.
-//      *
-//      * This allows the corresponding object keep alive
-//      * even if there is no strong reference.
-//      * @note The RefBase object will be deallocated
-//      * if the count of weak references also reaches 0.
-//      */
-//     void ExtendObjectLifetime();
+    /**
+     * @brief Extends the life-time of corresponding RefBase object.
+     *
+     * This allows the corresponding object keep alive
+     * even if there is no strong reference.
+     * @note The RefBase object will be deallocated
+     * if the count of weak references also reaches 0.
+     */
+    void ExtendObjectLifetime();
 
-// #ifdef OHOS_PLATFORM
-//     using CanPromote = std::function<bool()>;
+#ifdef OHOS_PLATFORM
+    using CanPromote = std::function<bool()>;
 
-//     void SetCanPromote(const CanPromote& canPromote);
+    void SetCanPromote(const CanPromote& canPromote);
 
-//     void RemoveCanPromote();
+    void RemoveCanPromote();
 
-//     bool IsCanPromoteValid();
-// #endif
+    bool IsCanPromoteValid();
+#endif
 
-// #if ((defined DEBUG_REFBASE) && (!defined TRACK_ALL))
-//     /**
-//      * @brief Enables tracking. It is applicable to debugging only.
-//      */
-//     void EnableTracker();
-// #endif
+#if ((defined DEBUG_REFBASE) && (!defined TRACK_ALL))
+    /**
+     * @brief Enables tracking. It is applicable to debugging only.
+     */
+    void EnableTracker();
+#endif
 
-// private:
-//     void DebugRefBase(const void *objectId);
+private:
+    void DebugRefBase(const void *objectId);
 
-//     std::atomic<int> atomicStrong_; // = (num of sptr) or Initial-value
-//     std::atomic<int> atomicWeak_; // = (num of sptr)+(num of WeakRefCounter)
-//     std::atomic<int> atomicRefCount_; // = (num of WeakRefCounter) + 1
-//     std::atomic<unsigned int> atomicFlags_; // Life-time extended flag
-//     std::atomic<int> atomicAttempt_; // Number of attempts
-//     RefPtrCallback callback_ = nullptr; // Callback function to deallocate the corresponding RefBase object
-//     static constexpr unsigned int FLAG_EXTEND_LIFE_TIME = 0x00000002; // Extended life-time bit to be set via logic-OR
-// #ifdef OHOS_PLATFORM
-//     CanPromote canPromote_ = nullptr;
-// #endif
-// #ifdef DEBUG_REFBASE
-// #ifdef TRACK_ALL
-//     bool enableTrack = true;
-// #else
-//     bool enableTrack = false;
-// #endif
-//     std::mutex trackerMutex;  // To ensure refTracker be thread-safe
-// #ifdef PRINT_TRACK_AT_ONCE
-//     void PrintRefs(const void* objectId);
-// #else
-//     RefTracker* refTracker = nullptr;
-//     void GetNewTrace(const void* objectId);
-//     void PrintTracker();
-// #endif
-// #endif
-// };
+    std::atomic<int> atomicStrong_; // = (num of sptr) or Initial-value
+    std::atomic<int> atomicWeak_; // = (num of sptr)+(num of WeakRefCounter)
+    std::atomic<int> atomicRefCount_; // = (num of WeakRefCounter) + 1
+    std::atomic<unsigned int> atomicFlags_; // Life-time extended flag
+    std::atomic<int> atomicAttempt_; // Number of attempts
+    RefPtrCallback callback_ = nullptr; // Callback function to deallocate the corresponding RefBase object
+    static constexpr unsigned int FLAG_EXTEND_LIFE_TIME = 0x00000002; // Extended life-time bit to be set via logic-OR
+#ifdef OHOS_PLATFORM
+    CanPromote canPromote_ = nullptr;
+#endif
+#ifdef DEBUG_REFBASE
+#ifdef TRACK_ALL
+    bool enableTrack = true;
+#else
+    bool enableTrack = false;
+#endif
+    std::mutex trackerMutex;  // To ensure refTracker be thread-safe
+#ifdef PRINT_TRACK_AT_ONCE
+    void PrintRefs(const void* objectId);
+#else
+    RefTracker* refTracker = nullptr;
+    void GetNewTrace(const void* objectId);
+    void PrintTracker();
+#endif
+#endif
+};
 
 /**
  * @ingroup SmartPointer
@@ -299,73 +298,72 @@ class RefBase;
  * target and its RefCounter object are deallocated. The WeakRefCounter
  * object can remain alive even if the referenced target is deallocated.
  */
-// [TODO]
-// class WeakRefCounter {
-// public:
-//     /**
-//      * @brief Constructs a WeakRefCounter object.
-//      *
-//      * @param counter Pointer to corresponding RefCounter object.
-//      * @param cookie Pointer to corresponding RefBase object.
-//      */
-//     WeakRefCounter(RefCounter *counter, void *cookie);
+class WeakRefCounter {
+public:
+    /**
+     * @brief Constructs a WeakRefCounter object.
+     *
+     * @param counter Pointer to corresponding RefCounter object.
+     * @param cookie Pointer to corresponding RefBase object.
+     */
+    WeakRefCounter(RefCounter *counter, void *cookie);
 
-//     virtual ~WeakRefCounter();
+    virtual ~WeakRefCounter();
 
-//     /**
-//      * @brief Gets the current pointer to the corresponding RefBase object.
-//      *
-//      * @return A void pointer to the RefBase object.
-//      * If the corresponding object is not alive, a `nullptr` will be returned.
-//      * @note A void pointer means that you should cast it to the real type,
-//      * since it can be any subclass of RefBase.
-//      */
-//     void *GetRefPtr();
+    /**
+     * @brief Gets the current pointer to the corresponding RefBase object.
+     *
+     * @return A void pointer to the RefBase object.
+     * If the corresponding object is not alive, a `nullptr` will be returned.
+     * @note A void pointer means that you should cast it to the real type,
+     * since it can be any subclass of RefBase.
+     */
+    void *GetRefPtr();
 
-//     /**
-//      * @brief Increments the count of references to this WeakRefCounter object.
-//      *
-//      * @note This count is different from the count of weak references
-//      * in RefCounter. It is equal to the count of wptrs directly
-//      * referenced to this WeakRefCount object.
-//      * @see RefCounter
-//      */
-//     void IncWeakRefCount(const void *objectId);
+    /**
+     * @brief Increments the count of references to this WeakRefCounter object.
+     *
+     * @note This count is different from the count of weak references
+     * in RefCounter. It is equal to the count of wptrs directly
+     * referenced to this WeakRefCount object.
+     * @see RefCounter
+     */
+    void IncWeakRefCount(const void *objectId);
 
-//     /**
-//      * @brief Decrements the count of references to this WeakRefCounter object.
-//      *
-//      * @note This WeakRefCounter object will be deallocated when this count
-//      * reaches 0.
-//      */
-//     void DecWeakRefCount(const void *objectId);
+    /**
+     * @brief Decrements the count of references to this WeakRefCounter object.
+     *
+     * @note This WeakRefCounter object will be deallocated when this count
+     * reaches 0.
+     */
+    void DecWeakRefCount(const void *objectId);
 
-//     /**
-//      * @brief Gets the count recorded by this WeakRefCounter object.
-//      *
-//      * @return Count recorded by this WeakRefCounter object.
-//      * @note The count is different from that in RefCounter.
-//      * @see RefCounter::GetWeakRefCount()
-//      */
-//     int GetWeakRefCount() const;
+    /**
+     * @brief Gets the count recorded by this WeakRefCounter object.
+     *
+     * @return Count recorded by this WeakRefCounter object.
+     * @note The count is different from that in RefCounter.
+     * @see RefCounter::GetWeakRefCount()
+     */
+    int GetWeakRefCount() const;
 
-//     /**
-//      * @brief Attempts to increment the count of strong references to
-//      * the corresponding RefBase object (to promote a wptr to a sptr).
-//      *
-//      * @return `true` after a success increment.
-//      */
-//     bool AttemptIncStrongRef(const void *objectId);
+    /**
+     * @brief Attempts to increment the count of strong references to
+     * the corresponding RefBase object (to promote a wptr to a sptr).
+     *
+     * @return `true` after a success increment.
+     */
+    bool AttemptIncStrongRef(const void *objectId);
 
-// private:
-//     std::atomic<int> atomicWeak_; // Count of references to this
-//                                   // WeakRefCounter object
-//                                   // The value is equal to the count of wptrs
-//                                   // that references this WeakRefCounter object.
-//     RefCounter *refCounter_ = nullptr; // Reference to the RefCounter object of
-//                                        // the corresponding RefBase object
-//     void *cookie_ = nullptr; // Pointer to the corresponding RefBase object
-// };
+private:
+    std::atomic<int> atomicWeak_; // Count of references to this
+                                  // WeakRefCounter object
+                                  // The value is equal to the count of wptrs
+                                  // that references this WeakRefCounter object.
+    RefCounter *refCounter_ = nullptr; // Reference to the RefCounter object of
+                                       // the corresponding RefBase object
+    void *cookie_ = nullptr; // Pointer to the corresponding RefBase object
+};
 
 /**
  * @ingroup SmartPointer
@@ -419,192 +417,191 @@ public:
      */
     virtual void RefPtrCallback();
 
-// [TODO]
-//     /**
-//      * @brief Extends the life time of the RefBase object.
-//      *
-//      * @note The object whose life time has been extended will not be
-//      * deallocated if the count of weak references, instead of strong
-//      * references, reaches 0.
-//      */
-//     void ExtendObjectLifetime();
+    /**
+     * @brief Extends the life time of the RefBase object.
+     *
+     * @note The object whose life time has been extended will not be
+     * deallocated if the count of weak references, instead of strong
+     * references, reaches 0.
+     */
+    void ExtendObjectLifetime();
 
-//     /**
-//      * @brief Increments the count of strong references.
-//      *
-//      * `OnFirstStrongRef()`, which is an empty function by default,
-//      * will be called when the first strong reference is established.
-//      *
-//      * @note This function automatically increments the count of weak
-//      * references meanwhile.
-//      */
-//     void IncStrongRef(const void *objectId);
+    /**
+     * @brief Increments the count of strong references.
+     *
+     * `OnFirstStrongRef()`, which is an empty function by default,
+     * will be called when the first strong reference is established.
+     *
+     * @note This function automatically increments the count of weak
+     * references meanwhile.
+     */
+    void IncStrongRef(const void *objectId);
 
-//     /**
-//      * @brief Decrements the count of strong references.
-//      *
-//      * If the life time is not extended, this object will be deallocated
-//      * when the count of strong references reaches 0.\n
-//      * `OnLastStrongRef()`, which is an empty function by default,
-//      * will be called when the last strong reference is deleted.
-//      */
-//     void DecStrongRef(const void *objectId);
+    /**
+     * @brief Decrements the count of strong references.
+     *
+     * If the life time is not extended, this object will be deallocated
+     * when the count of strong references reaches 0.\n
+     * `OnLastStrongRef()`, which is an empty function by default,
+     * will be called when the last strong reference is deleted.
+     */
+    void DecStrongRef(const void *objectId);
 
-//     /**
-//      * @brief Gets the count of strong references.
-//      *
-//      * @return Count of strong references. The value is 0 if the
-//      * corresponding RefCounter object does not exist.
-//      * @note This function is valid only when corresponding RefCounter
-//      * object exists.
-//      */
-//     int GetSptrRefCount();
+    /**
+     * @brief Gets the count of strong references.
+     *
+     * @return Count of strong references. The value is 0 if the
+     * corresponding RefCounter object does not exist.
+     * @note This function is valid only when corresponding RefCounter
+     * object exists.
+     */
+    int GetSptrRefCount();
 
-//    /**
-//     * @brief Creates a weak reference to this RefBase object.
-//     *
-//     * @param cookie Void pointer to this RefBase object.
-//     * @return Pointer to the newly created WeakRefCounter object.
-//     * @note Use this function with related functions of wptr.
-//     * Do not use it independently.
-//     */
-//     WeakRefCounter *CreateWeakRef(void *cookie);
+   /**
+    * @brief Creates a weak reference to this RefBase object.
+    *
+    * @param cookie Void pointer to this RefBase object.
+    * @return Pointer to the newly created WeakRefCounter object.
+    * @note Use this function with related functions of wptr.
+    * Do not use it independently.
+    */
+    WeakRefCounter *CreateWeakRef(void *cookie);
 
-//     /**
-//      * @brief Gets the pointer to corresponding counter object.
-//      *
-//      * @return Pointer to the counter object.
-//      */
-//     RefCounter *GetRefCounter() const;
+    /**
+     * @brief Gets the pointer to corresponding counter object.
+     *
+     * @return Pointer to the counter object.
+     */
+    RefCounter *GetRefCounter() const;
 
-//     /**
-//      * @brief Increments the count of weak references.
-//      *
-//      * @note This function is valid only when corresponding RefCounter
-//      * object exists.
-//      */
-//     void IncWeakRef(const void *objectId);
+    /**
+     * @brief Increments the count of weak references.
+     *
+     * @note This function is valid only when corresponding RefCounter
+     * object exists.
+     */
+    void IncWeakRef(const void *objectId);
 
-//     /**
-//      * @brief Decrements the count of weak references.
-//      *
-//      * @note This function is valid only when corresponding RefCounter
-//      * object exists.
-//      */
-//     void DecWeakRef(const void *objectId);
+    /**
+     * @brief Decrements the count of weak references.
+     *
+     * @note This function is valid only when corresponding RefCounter
+     * object exists.
+     */
+    void DecWeakRef(const void *objectId);
 
-//     /**
-//      * @brief Gets the count of weak references.
-//      *
-//      * @return Count of weak references. The value is 0 if the corresponding
-//      * RefCounter object does not exist.
-//      */
-//     int GetWptrRefCount();
+    /**
+     * @brief Gets the count of weak references.
+     *
+     * @return Count of weak references. The value is 0 if the corresponding
+     * RefCounter object does not exist.
+     */
+    int GetWptrRefCount();
 
-//     /**
-//      * @brief Attempts to increment the count of strong references.
-//      *
-//      * `OnFirstStrongRef()`, which is an empty function by default, will be
-//      * called when the first strong reference is established.
-//      *
-//      * @return `true` if the increment is successful; `false` otherwise.
-//      * @note The count of attempts will increment by 1
-//      * after a successful increment.
-//      */
-//     bool AttemptAcquire(const void *objectId);
+    /**
+     * @brief Attempts to increment the count of strong references.
+     *
+     * `OnFirstStrongRef()`, which is an empty function by default, will be
+     * called when the first strong reference is established.
+     *
+     * @return `true` if the increment is successful; `false` otherwise.
+     * @note The count of attempts will increment by 1
+     * after a successful increment.
+     */
+    bool AttemptAcquire(const void *objectId);
 
-//     /**
-//      * @brief Check attempt acquire is setted,this interface is only for IPC use.
-//      * This interface must come after the RefBase::AttemptIncStrong or RefBase::AttemptAcquire function,
-//      * And ensuring thread safety in multi-threaded scenarios.
-//      *
-//      * @note This fuction is extracted from `IncStrongRef()`
-//      * It is only for IPC use.
-//      */
-//     void CheckIsAttemptAcquireSet(const void *objectId);
+    /**
+     * @brief Check attempt acquire is setted,this interface is only for IPC use.
+     * This interface must come after the RefBase::AttemptIncStrong or RefBase::AttemptAcquire function,
+     * And ensuring thread safety in multi-threaded scenarios.
+     *
+     * @note This fuction is extracted from `IncStrongRef()`
+     * It is only for IPC use.
+     */
+    void CheckIsAttemptAcquireSet(const void *objectId);
 
-//     /**
-//      * @brief Attempts to increment the count of strong references.
-//      *
-//      * `OnFirstStrongRef()`, which is an empty function by default, will be
-//      * called when the first strong reference is established.
-//      * @return `true` if the increment is successful; `false` otherwise.
-//      * @note Use this function in the copy constructor of sptr in scenario of
-//      * interaction between sptr and wptr. Avoid using it independently.
-//      */
-//     bool AttemptIncStrongRef(const void *objectId);
+    /**
+     * @brief Attempts to increment the count of strong references.
+     *
+     * `OnFirstStrongRef()`, which is an empty function by default, will be
+     * called when the first strong reference is established.
+     * @return `true` if the increment is successful; `false` otherwise.
+     * @note Use this function in the copy constructor of sptr in scenario of
+     * interaction between sptr and wptr. Avoid using it independently.
+     */
+    bool AttemptIncStrongRef(const void *objectId);
 
-//     // Only for IPC use.
-//     /**
-//      * @brief Attempts to increment the count of strong references.
-//      *
-//      * @return `true` if the increment is successful; `false` otherwise.
-//      * @note If the operation is successful, the count of successful attempts
-//      * will increment by 1.
-//      * @note This function is a simplified version of `AttemptAcquire`.
-//      * It is only for IPC use.
-//      */
-//     bool AttemptIncStrong(const void *objectId);
+    // Only for IPC use.
+    /**
+     * @brief Attempts to increment the count of strong references.
+     *
+     * @return `true` if the increment is successful; `false` otherwise.
+     * @note If the operation is successful, the count of successful attempts
+     * will increment by 1.
+     * @note This function is a simplified version of `AttemptAcquire`.
+     * It is only for IPC use.
+     */
+    bool AttemptIncStrong(const void *objectId);
 
-//     /**
-//      * @brief Checks if the count of successful attempts is greater than 0.
-//      *
-//      * @return `true` if the count of successful attempts is greater than 0;
-//      * `false` if the count of successful attempts is not greater than 0
-//      * or the corresponding RefCounter object does not exist.
-//      */
-//     bool IsAttemptAcquireSet();
+    /**
+     * @brief Checks if the count of successful attempts is greater than 0.
+     *
+     * @return `true` if the count of successful attempts is greater than 0;
+     * `false` if the count of successful attempts is not greater than 0
+     * or the corresponding RefCounter object does not exist.
+     */
+    bool IsAttemptAcquireSet();
 
-//     /**
-//      * @brief Checks if the life time of this RefBase object has been extended.
-//      *
-//      * @return `true` if the life time of this RefBase object has been extended;
-//      * `false` if the RefBase object has a normal life time or the corresponding
-//      * RefCounter object does not exist.
-//      */
-//     bool IsExtendLifeTimeSet();
+    /**
+     * @brief Checks if the life time of this RefBase object has been extended.
+     *
+     * @return `true` if the life time of this RefBase object has been extended;
+     * `false` if the RefBase object has a normal life time or the corresponding
+     * RefCounter object does not exist.
+     */
+    bool IsExtendLifeTimeSet();
 
-//     /**
-//      * @brief Called when the first strong reference is established.
-//      *
-//      * @note It is an empty function by default.
-//      */
-//     virtual void OnFirstStrongRef(const void *);
+    /**
+     * @brief Called when the first strong reference is established.
+     *
+     * @note It is an empty function by default.
+     */
+    virtual void OnFirstStrongRef(const void *);
 
-//     /**
-//      * @brief Called when the last strong reference is deleted.
-//      *
-//      * @note It is an empty function by default.
-//      */
-//     virtual void OnLastStrongRef(const void *);
+    /**
+     * @brief Called when the last strong reference is deleted.
+     *
+     * @note It is an empty function by default.
+     */
+    virtual void OnLastStrongRef(const void *);
 
-//     /**
-//      * @brief Called when the last weak reference is deleted.
-//      *
-//      * @note It is an empty function by default.
-//      */
-//     virtual void OnLastWeakRef(const void *);
+    /**
+     * @brief Called when the last weak reference is deleted.
+     *
+     * @note It is an empty function by default.
+     */
+    virtual void OnLastWeakRef(const void *);
 
-//     /**
-//      * @brief Called when `wptr::Promote()` is invoked.
-//      *
-//      * @return `true` if success; `false` otherwise.
-//      */
-//     virtual bool OnAttemptPromoted(const void *);
+    /**
+     * @brief Called when `wptr::Promote()` is invoked.
+     *
+     * @return `true` if success; `false` otherwise.
+     */
+    virtual bool OnAttemptPromoted(const void *);
 
-//     /**
-//      * @brief Enables tracking of the RefBase object. This function will
-//      * be implemented only if DEBUG_REFBASE, but not TRACK_ALL, is defined.
-//      */
-//     void EnableTracker();
+    /**
+     * @brief Enables tracking of the RefBase object. This function will
+     * be implemented only if DEBUG_REFBASE, but not TRACK_ALL, is defined.
+     */
+    void EnableTracker();
 
-// #ifdef OHOS_PLATFORM
-//     virtual bool CanPromote();
-// #endif
+#ifdef OHOS_PLATFORM
+    virtual bool CanPromote();
+#endif
 
-// private:
-//     RefCounter *refs_ = nullptr; // Pointer to the corresponding reference
-//                                  // counter of this RefBase object
+private:
+    RefCounter *refs_ = nullptr; // Pointer to the corresponding reference
+                                 // counter of this RefBase object
 };
 
 template <typename T>

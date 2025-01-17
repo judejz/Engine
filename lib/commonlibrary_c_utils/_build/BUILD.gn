@@ -1,0 +1,11 @@
+import("commonlibrary_c_utils.gni")
+
+framework_source_set("c_utils") {
+  sources = [
+    "$c_utils_root/base/src/refbase.cpp"
+  ]
+
+  include_dirs = [
+    "$c_utils_root/base/include"
+  ]
+}

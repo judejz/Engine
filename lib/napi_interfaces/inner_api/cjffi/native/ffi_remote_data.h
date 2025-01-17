@@ -91,18 +91,17 @@ private:
     // int FFIDataIdSafeIncrease();
 };
 
-// [TODO]
-// #define CJ_REMOTE_CLASS(className)                               \
-//     DECL_TYPE(className, RemoteData)                           \
-// public:                                                        \
-//     friend class RefBase;                                      \
-//     friend class RemoteData;                                   \
-//     DISALLOW_COPY_AND_MOVE(className);                         \
-//     className() = delete;                                      \
-//                                                                \
-// protected:                                                     \
-//     explicit className(int64_t id) : OHOS::FFI::RemoteData(id) \
-//     {}
+#define CJ_REMOTE_CLASS(className)                               \
+    DECL_TYPE(className, RemoteData)                           \
+public:                                                        \
+    friend class RefBase;                                      \
+    friend class RemoteData;                                   \
+    DISALLOW_COPY_AND_MOVE(className);                         \
+    className() = delete;                                      \
+                                                               \
+protected:                                                     \
+    explicit className(int64_t id) : OHOS::FFI::RemoteData(id) \
+    {}
 
 /**
  * a reference of cj FFIData object.
