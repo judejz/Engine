@@ -9,107 +9,124 @@
 
 #include <cangjie/include/Cangjie.h>
 
-#include "base/utils/utf_helper.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/base/ui_node.h"
-#include "core/components_ng/pattern/text/text_layout_property.h"
-#include "core/components_v2/inspector/inspector_constants.h"
-#include "core/pipeline/base/element_register.h"
+// Initialize the node processors map
+std::map<std::string, NodeProcessor> nodeProcessors = {
+    {"root", processRootNode},
+    {"Text", processTextNode},
+    {"Column", processColumnNode},
+    {"Row", processRowNode}
+};
 
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
-
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
-
-DART_API void registerSetDepth(void (*callback)(int32_t depth)) {
-  OH_LOG_INFO(LOG_APP, "registerSetDepth cpp");
-  setDepth = callback;
+DART_API void registerSetDepth(void (*callback)(int32_t depth))
+{
+    OH_LOG_INFO(LOG_APP, "registerSetDepth cpp");
+    setDepth = callback;
 }
 
-DART_API void registerCreateText(
-    void (*callback)(TextAttributes textAttributes)) {
-  OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
-  createTextRec = callback;
+DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
+    createTextRec = callback;
 }
 
-DART_API void registerCreateColumn(
-    void (*callback)(ColumnAttributes columnAttributes)) {
-  OH_LOG_INFO(LOG_APP, "registerCreateColumn cpp");
-  createColumnRec = callback;
+DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateColumn cpp");
+    createColumnRec = callback;
 }
 
-DART_API void registerCreateRoot(void (*callback)()) {
-  OH_LOG_INFO(LOG_APP, "registerCreateRoot cpp");
-  createRootRec = callback;
+DART_API void registerCreateRow(void (*callback)(RowAttributes RowAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateRow cpp");
+    createRowRec = callback;
 }
 
-void createFlutterText(TextAttributes textAttributes) {
-  if (createTextRec != nullptr) {
-    createTextRec(textAttributes);
-  }
+DART_API void registerCreateRoot(void (*callback)())
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateRoot cpp");
+    createRootRec = callback;
 }
 
-void createFlutterColumn(ColumnAttributes columnAttributes) {
-  if (createColumnRec != nullptr) {
-    createColumnRec(columnAttributes);
-  }
+void createFlutterText(TextAttributes textAttributes)
+{
+    if (createTextRec != nullptr) {
+        createTextRec(textAttributes);
+    }
 }
 
-void createFlutterRoot() {
-  if (createRootRec != nullptr) {
-    createRootRec();
-  }
+void createFlutterColumn(ColumnAttributes columnAttributes)
+{
+    if (createColumnRec != nullptr) {
+        createColumnRec(columnAttributes);
+    }
 }
 
-void createFlutterRenderNode(const RefPtr<FrameNode> frameNode, int32_t depth) {
-  const auto& children = frameNode->GetChildren();
-  for (auto iter = children.begin(); iter != children.end(); ++iter) {
-    auto& child = *iter;
-    auto curFrameNode = AceType::DynamicCast<FrameNode>(child);
-    OH_LOG_INFO(LOG_APP, "Create text");
-    createFlutterRenderNode(curFrameNode, depth + 1);
-  }
-  OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);
-  setDepth(depth);
-  auto tag = frameNode->GetHostTag();
-  if (tag == "root") {
+void createFlutterRow(RowAttributes rowAttributes)
+{
+    if (createRowRec != nullptr) {
+        createRowRec(rowAttributes);
+    }
+}
+
+void createFlutterRoot()
+{
+    if (createRootRec != nullptr) {
+        createRootRec();
+    }
+}
+
+// Process child nodes recursively
+void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth)
+{
+    const auto &children = frameNode->GetChildren();
+    for (auto iter = children.begin(); iter != children.end(); ++iter) {
+        auto &child = *iter;
+        auto curFrameNode = AceType::DynamicCast<FrameNode>(child);
+        OH_LOG_INFO(LOG_APP, "Create text");
+        createFlutterRenderNode(curFrameNode, depth + 1);
+    }
+}
+
+// Process root node
+void processRootNode(const RefPtr<FrameNode>& frameNode)
+{
     createFlutterRoot();
-  }
-  if (tag == "Text") {
-    auto textLayoutProperty =
-        frameNode->GetLayoutProperty<TextLayoutProperty>();
+}
+
+// Process text node
+void processTextNode(const RefPtr<FrameNode>& frameNode)
+{
+    auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
     TextAttributes textAttributes;
     textAttributes.framenodeId = frameNode->GetId();
-    textAttributes.textStr =
-        UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
-    textAttributes.fontSize =
-        textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
-    textAttributes.fontColor =
-        textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
+    textAttributes.textStr = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
+    textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
+    textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
     createFlutterText(textAttributes);
-  }
-  if (tag == "Column") {
+}
+
+// Process column node
+void processColumnNode(const RefPtr<FrameNode>& frameNode)
+{
     auto layoutProperty = frameNode->GetLayoutProperty();
     std::optional<CalcLength> height = std::nullopt;
     std::optional<CalcLength> width = std::nullopt;
-    auto&& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
     if (layoutConstraint && layoutConstraint->selfIdealSize) {
-      height = layoutConstraint->selfIdealSize->Height();
-      width = layoutConstraint->selfIdealSize->Width();
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
     }
     double userWidth = 0;
     double userHeight = 0;
     if (height == std::nullopt) {
-      userHeight = std::numeric_limits<double>::max();
+        userHeight = std::numeric_limits<double>::max();
     } else {
-      userHeight = height.value().GetDimension().Value();
+        userHeight = height.value().GetDimension().Value();
     }
     if (width == std::nullopt) {
-      userWidth = std::numeric_limits<double>::max();
+        userWidth = std::numeric_limits<double>::max();
     } else {
-      userWidth = width.value().GetDimension().Value();
+        userWidth = width.value().GetDimension().Value();
     }
     ColumnAttributes columnAttributes;
     columnAttributes.framenodeId = frameNode->GetId();
@@ -117,49 +134,100 @@ void createFlutterRenderNode(const RefPtr<FrameNode> frameNode, int32_t depth) {
     columnAttributes.height = userHeight;
     columnAttributes.backgroundColor = 0;
     createFlutterColumn(columnAttributes);
-  }
 }
 
-void createFlutterRenderTree() {
-  auto rootNode =
-      ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(0);
-  createFlutterRenderNode(rootNode, 0);
+// Process row node
+void processRowNode(const RefPtr<FrameNode>& frameNode)
+{
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = 0;
+    double userHeight = 0;
+    if (height == std::nullopt) {
+        userHeight = std::numeric_limits<double>::max();
+    } else {
+        userHeight = height.value().GetDimension().Value();
+    }
+    if (width == std::nullopt) {
+        userWidth = std::numeric_limits<double>::max();
+    } else {
+        userWidth = width.value().GetDimension().Value();
+    }
+    RowAttributes rowAttributes;
+    rowAttributes.framenodeId = frameNode->GetId();
+    rowAttributes.width = userWidth;
+    rowAttributes.height = userHeight;
+    rowAttributes.backgroundColor = 0;
+    createFlutterRow(rowAttributes);
 }
 
-constexpr const char* CJ_LIB_PATH = "libsimple_ui.so";
-constexpr const char* CJ_FUNC = "BuildMyView";
-constexpr const char* RE_RENDER = "Rerender";
+// Refactored createFlutterRenderNode using map and function pointers
+void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth)
+{
+    processChildNodes(frameNode, depth);
+    OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);
+    setDepth(depth);
 
-DART_API void init_and_load() {
-  RuntimeParam param = {};
-  if (InitCJRuntime(&param) != E_OK) {
-    OH_LOG_INFO(LOG_APP, "failed to init");
-  }
-  if (LoadCJLibraryWithInit(CJ_LIB_PATH) != E_OK) {
-    OH_LOG_INFO(LOG_APP, "failed to load");
-  }
+    // Get the node's tag and process it using the map
+    std::string tag = frameNode->GetHostTag();
+    auto it = nodeProcessors.find(tag);
+    if (it != nodeProcessors.end()) {
+        it->second(frameNode); // Call the corresponding processor function
+    } else {
+        OH_LOG_INFO(LOG_APP, "Unknown node type: %{public}s", tag.c_str());
+    }
 }
 
-DART_API void finish_and_unload() {
-  UnloadCJLibrary(CJ_LIB_PATH);
-  FiniCJRuntime();
+void createFlutterRenderTree()
+{
+    auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(0);
+    createFlutterRenderNode(rootNode, 0);
 }
 
-DART_API void startup() {
-  void* cj_func = FindCJSymbol(CJ_LIB_PATH, CJ_FUNC);
-  if (cj_func == nullptr) {
-    OH_LOG_INFO(LOG_APP, "empty cj_func\n");
-  }
-  ((void (*)())cj_func)();
+constexpr const char *CJ_LIB_PATH = "libsimple_ui.so";
+constexpr const char *CJ_FUNC = "BuildMyView";
+constexpr const char *RE_RENDER = "Rerender";
 
-  createFlutterRenderTree();
-  createFlutterRoot();
+DART_API void init_and_load()
+{
+    RuntimeParam param = {};
+    if (InitCJRuntime(&param) != E_OK) {
+        OH_LOG_INFO(LOG_APP, "failed to init");
+    }
+    if (LoadCJLibraryWithInit(CJ_LIB_PATH) != E_OK) {
+        OH_LOG_INFO(LOG_APP, "failed to load");
+    }
 }
 
-DART_API void rerender() {
-  void* cj_func = FindCJSymbol(CJ_LIB_PATH, RE_RENDER);
-  if (cj_func == nullptr) {
-    OH_LOG_INFO(LOG_APP, "failed to find.\n");
-  }
-  ((void (*)())cj_func)();
+DART_API void finish_and_unload()
+{
+    UnloadCJLibrary(CJ_LIB_PATH);
+    FiniCJRuntime();
+}
+
+DART_API void startup()
+{
+    void *cj_func = FindCJSymbol(CJ_LIB_PATH, CJ_FUNC);
+    if (cj_func == nullptr) {
+        OH_LOG_INFO(LOG_APP, "empty cj_func\n");
+    }
+    ((void (*)())cj_func)();
+
+    createFlutterRenderTree();
+    createFlutterRoot();
+}
+
+DART_API void rerender()
+{
+    void *cj_func = FindCJSymbol(CJ_LIB_PATH, RE_RENDER);
+    if (cj_func == nullptr) {
+        OH_LOG_INFO(LOG_APP, "failed to find.\n");
+    }
+    ((void (*)())cj_func)();
 }
