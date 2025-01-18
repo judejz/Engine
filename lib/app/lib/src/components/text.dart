@@ -14,17 +14,6 @@ final class TextAttributes extends Struct {
   external int fontColor;
 }
 
-// final class ColumnAttributes extends Struct {
-//   @Int32()
-//   external int framenodeId;
-//   @Double()
-//   external double width;
-//   @Double()
-//   external double height;
-//   @Uint32()
-//   external int backgroundColor;
-// }
-
 typedef RegCreateTextCall = Void Function(TextAttributes);
 typedef RegistCreateTextCall = Void Function(
     Pointer<NativeFunction<RegCreateTextCall>>);
