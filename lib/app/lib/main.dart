@@ -12,7 +12,8 @@ import 'src/components/text.dart';
 import 'src/components/column.dart';
 import 'src/components/row.dart';
 // [TODO] uncomment this line:
-// import 'src/components/image.dart';
+import 'src/components/image.dart';
+import 'src/helpers/image_create.dart';
 
 import 'binding.dart';
 import 'dart:ffi';
@@ -25,11 +26,9 @@ typedef CppStartCall = void Function();
 
 typedef RegCreateRootCall = Void Function();
 typedef RegistCreateRootCall = Void Function(
-    Pointer<NativeFunction<RegCreateRootCall>>
-);
+    Pointer<NativeFunction<RegCreateRootCall>>);
 typedef CppRegCreateRootCall = void Function(
-    Pointer<NativeFunction<RegCreateRootCall>>
-);
+    Pointer<NativeFunction<RegCreateRootCall>>);
 
 typedef SetDepthCall = Void Function(Int32 depth);
 typedef RegSetDepth = Void Function(Pointer<NativeFunction<SetDepthCall>>);
@@ -45,29 +44,40 @@ void setDepth(int depth) {
 
 void createRoot() {
   print("dart createRoot");
-  // We use ViewRenderingFlutterBinding to attach the render tree to the window.
-  root = ViewRenderingFlutterBinding(
-    // The root of our render tree is a RenderPositionedBox, which centers its
-    // child both vertically and horizontally.
-    root: RenderPositionedBox(
-      child: objLists[0][0] as RenderBox,
-    ),
+  RenderBox rootRenderObject = RenderPositionedBox(
+    child: objLists[0][0] as RenderBox,
   );
+  RenderView firstView = RenderView(
+      view: RendererBinding.instance.platformDispatcher.implicitView!,
+      child: rootRenderObject);
+  // firstView.prepareInitialFrame();
+  // 获取默认的 RenderView（第一个视图）
+  (root! as RenderingFlutterBinding).addRenderView(firstView);
+  final defaultRenderView =
+      (root! as RenderingFlutterBinding).renderViews.first;
+  defaultRenderView
+      .attach((root! as RenderingFlutterBinding).rootPipelineOwner);
+  defaultRenderView.prepareInitialFrame();
+
+  (root! as RenderingFlutterBinding).scheduleFrame();
   objLists[0].clear();
 }
-
 
 void main() {
   print("dart main start");
   DynamicLibrary nativeApi = DynamicLibrary.open("libflutter_glue.so");
 
   print("found glue so file");
-  CppRegSetDepth regSetDepth = 
+  CppRegSetDepth regSetDepth =
       nativeApi.lookupFunction<RegSetDepth, CppRegSetDepth>("registerSetDepth");
   regSetDepth(Pointer.fromFunction(setDepth));
 
-  CppRegCreateRootCall regCreateRoot = 
-      nativeApi.lookupFunction<RegistCreateRootCall, CppRegCreateRootCall>("registerCreateRoot");
+  // Initialize RenderingFlutterBinding
+  root = RenderingFlutterBinding.ensureInitialized();
+
+  CppRegCreateRootCall regCreateRoot =
+      nativeApi.lookupFunction<RegistCreateRootCall, CppRegCreateRootCall>(
+          "registerCreateRoot");
   print("regist dart createRoot");
   regCreateRoot(Pointer.fromFunction(createRoot));
 
@@ -81,8 +91,8 @@ void main() {
   rowRegister.init();
 
   // [TODO] uncomment this line:
-  // ImageRegister imageRegister = ImageRegister(nativeApi);
-  // imageRegister.init();
+  ImageRegister imageRegister = ImageRegister(nativeApi);
+  imageRegister.init();
 
   CppInitCall initCall =
       nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");

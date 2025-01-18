@@ -14,17 +14,6 @@ final class TextAttributes extends Struct {
   external int fontColor;
 }
 
-// final class ColumnAttributes extends Struct {
-//   @Int32()
-//   external int framenodeId;
-//   @Double()
-//   external double width;
-//   @Double()
-//   external double height;
-//   @Uint32()
-//   external int backgroundColor;
-// }
-
 typedef RegCreateTextCall = Void Function(TextAttributes);
 typedef RegistCreateTextCall = Void Function(
     Pointer<NativeFunction<RegCreateTextCall>>);
@@ -32,6 +21,9 @@ typedef CppRegCreateTextCall = void Function(
     Pointer<NativeFunction<RegCreateTextCall>>);
 
 void createText(TextAttributes textAttributes) {
+  print("dart createText");
+  print("curDepth: $curDepth");
+  print("lastDepth: $lastDepth");
   final textString = textAttributes.textStr.toDartString();
   final textFontSize = textAttributes.fontSize;
   final textFontColor = textAttributes.fontColor;
