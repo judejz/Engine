@@ -362,10 +362,10 @@ public:
 //         return content->GetRect().GetSize();
 //     }
 
-//     RefPtr<FrameNode> GetHost() const
-//     {
-//         return frameNode_.Upgrade();
-//     }
+    RefPtr<FrameNode> GetHost() const
+    {
+        return frameNode_.Upgrade();
+    }
 
 //     int32_t GetHostInstanceId() const
 //     {
