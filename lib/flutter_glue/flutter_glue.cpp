@@ -10,12 +10,11 @@
 #include <cangjie/include/Cangjie.h>
 
 // Initialize the node processors map
-std::map<std::string, NodeProcessor> nodeProcessors = {
-    {"root", processRootNode},
-    {"Text", processTextNode},
-    {"Column", processColumnNode},
-    {"Row", processRowNode}
-};
+std::map<std::string, NodeProcessor> nodeProcessors = {{"root", processRootNode},
+                                                       {"Text", processTextNode},
+                                                       {"Column", processColumnNode},
+                                                       {"Row", processRowNode},
+                                                       {"IfElse", processIfElseNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -39,6 +38,12 @@ DART_API void registerCreateRow(void (*callback)(RowAttributes RowAttributes))
 {
     OH_LOG_INFO(LOG_APP, "registerCreateRow cpp");
     createRowRec = callback;
+}
+
+DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes IfElseAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
+    createIfElseRec = callback;
 }
 
 DART_API void registerCreateRoot(void (*callback)())
@@ -76,26 +81,25 @@ void createFlutterRoot()
 }
 
 // Process child nodes recursively
-void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth)
+void processChildNodes(const RefPtr<UINode> &node, int32_t depth)
 {
-    const auto &children = frameNode->GetChildren();
+    const auto &children = node->GetChildren();
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
-        auto &child = *iter;
-        auto curFrameNode = AceType::DynamicCast<FrameNode>(child);
-        OH_LOG_INFO(LOG_APP, "Create text");
-        createFlutterRenderNode(curFrameNode, depth + 1);
+        OH_LOG_INFO(LOG_APP, "Create child");
+        createFlutterRenderNode(*iter, depth + 1);
     }
 }
 
 // Process root node
-void processRootNode(const RefPtr<FrameNode>& frameNode)
+void processRootNode(const RefPtr<UINode> &node)
 {
     createFlutterRoot();
 }
 
 // Process text node
-void processTextNode(const RefPtr<FrameNode>& frameNode)
+void processTextNode(const RefPtr<UINode> &node)
 {
+    auto frameNode = AceType::DynamicCast<FrameNode>(node);
     auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
     TextAttributes textAttributes;
     textAttributes.framenodeId = frameNode->GetId();
@@ -106,8 +110,9 @@ void processTextNode(const RefPtr<FrameNode>& frameNode)
 }
 
 // Process column node
-void processColumnNode(const RefPtr<FrameNode>& frameNode)
+void processColumnNode(const RefPtr<UINode> &node)
 {
+    auto frameNode = AceType::DynamicCast<FrameNode>(node);
     auto layoutProperty = frameNode->GetLayoutProperty();
     std::optional<CalcLength> height = std::nullopt;
     std::optional<CalcLength> width = std::nullopt;
@@ -137,8 +142,9 @@ void processColumnNode(const RefPtr<FrameNode>& frameNode)
 }
 
 // Process row node
-void processRowNode(const RefPtr<FrameNode>& frameNode)
+void processRowNode(const RefPtr<UINode> &node)
 {
+    auto frameNode = AceType::DynamicCast<FrameNode>(node);
     auto layoutProperty = frameNode->GetLayoutProperty();
     std::optional<CalcLength> height = std::nullopt;
     std::optional<CalcLength> width = std::nullopt;
@@ -167,18 +173,28 @@ void processRowNode(const RefPtr<FrameNode>& frameNode)
     createFlutterRow(rowAttributes);
 }
 
-// Refactored createFlutterRenderNode using map and function pointers
-void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth)
+// Process row node
+void processIfElseNode(const RefPtr<UINode> &node)
 {
-    processChildNodes(frameNode, depth);
+    // auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
+    IfElseAttributes ifElseAttributes;
+    rowAttributes.framenodeId = node->GetId();
+    rowAttributes.branch = 0;
+    createFlutterIfElse(ifElseAttributes);
+}
+
+// Refactored createFlutterRenderNode using map and function pointers
+void createFlutterRenderNode(const RefPtr<UINode> &node, int32_t depth)
+{
+    processChildNodes(node, depth);
     OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);
     setDepth(depth);
 
     // Get the node's tag and process it using the map
-    std::string tag = frameNode->GetHostTag();
+    std::string tag = node->GetTag();
     auto it = nodeProcessors.find(tag);
     if (it != nodeProcessors.end()) {
-        it->second(frameNode); // Call the corresponding processor function
+        it->second(node); // Call the corresponding processor function
     } else {
         OH_LOG_INFO(LOG_APP, "Unknown node type: %{public}s", tag.c_str());
     }
@@ -186,7 +202,7 @@ void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth)
 
 void createFlutterRenderTree()
 {
-    auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(0);
+    auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<UINode>(0);
     createFlutterRenderNode(rootNode, 0);
 }
 
