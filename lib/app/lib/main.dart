@@ -6,16 +6,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/material.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
-
 import 'src/components/root_box.dart';
 import 'src/components/text.dart';
 import 'src/components/column.dart';
 import 'src/components/row.dart';
-// [TODO] uncomment this line:
+import 'src/components/if_else.dart';
 import 'src/components/image.dart';
-import 'src/helpers/image_create.dart';
-
-import 'binding.dart';
 import 'dart:ffi';
 
 typedef InitCall = Void Function();
@@ -44,22 +40,18 @@ void setDepth(int depth) {
 
 void createRoot() {
   print("dart createRoot");
-  RenderBox rootRenderObject = RenderPositionedBox(
-    child: objLists[0][0] as RenderBox,
-  );
   RenderView firstView = RenderView(
       view: RendererBinding.instance.platformDispatcher.implicitView!,
-      child: rootRenderObject);
-  // firstView.prepareInitialFrame();
-  // 获取默认的 RenderView（第一个视图）
+      child: objLists[0][0] as RenderBox);
+  // get first RenderView from global binding
   (root! as RenderingFlutterBinding).addRenderView(firstView);
   final defaultRenderView =
       (root! as RenderingFlutterBinding).renderViews.first;
   defaultRenderView
       .attach((root! as RenderingFlutterBinding).rootPipelineOwner);
   defaultRenderView.prepareInitialFrame();
-
   (root! as RenderingFlutterBinding).scheduleFrame();
+
   objLists[0].clear();
 }
 
@@ -71,9 +63,6 @@ void main() {
   CppRegSetDepth regSetDepth =
       nativeApi.lookupFunction<RegSetDepth, CppRegSetDepth>("registerSetDepth");
   regSetDepth(Pointer.fromFunction(setDepth));
-
-  // Initialize RenderingFlutterBinding
-  root = RenderingFlutterBinding.ensureInitialized();
 
   CppRegCreateRootCall regCreateRoot =
       nativeApi.lookupFunction<RegistCreateRootCall, CppRegCreateRootCall>(
@@ -87,6 +76,9 @@ void main() {
   ColumnRegister columnRegister = ColumnRegister(nativeApi);
   columnRegister.init();
 
+  IfElseRegister ifElseRegister = IfElseRegister(nativeApi);
+  ifElseRegister.init();
+
   RowRegister rowRegister = RowRegister(nativeApi);
   rowRegister.init();
 
@@ -99,6 +91,10 @@ void main() {
   print("init CJ");
   initCall();
 
+  // provide instance for binding
+  root = RenderingFlutterBinding.ensureInitialized();
+
+  // formating app from FrameNode tree, done by Cangjie runtime
   CppStartCall startCall =
       nativeApi.lookupFunction<StartCall, CppStartCall>("startup");
   print("start CJ");
