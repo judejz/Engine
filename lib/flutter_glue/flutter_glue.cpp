@@ -10,12 +10,11 @@
 #include <cangjie/include/Cangjie.h>
 
 // Initialize the node processors map
-std::map<std::string, NodeProcessor> nodeProcessors = {
-    {"root", processRootNode},
-    {"Text", processTextNode},
-    {"Column", processColumnNode},
-    {"Row", processRowNode}
-};
+std::unordered_map<std::string, NodeProcessor> nodeProcessors = {{"root", processRootNode},
+                                                                 {"Text", processTextNode},
+                                                                 {"Column", processColumnNode},
+                                                                 {"Row", processRowNode},
+                                                                 {"Image", processImageNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -35,10 +34,16 @@ DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttri
     createColumnRec = callback;
 }
 
-DART_API void registerCreateRow(void (*callback)(RowAttributes RowAttributes))
+DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes))
 {
     OH_LOG_INFO(LOG_APP, "registerCreateRow cpp");
     createRowRec = callback;
+}
+
+DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateImage cpp");
+    createImageRec = callback;
 }
 
 DART_API void registerCreateRoot(void (*callback)())
@@ -68,6 +73,13 @@ void createFlutterRow(RowAttributes rowAttributes)
     }
 }
 
+void createFlutterImage(ImageAttributes imageAttributes)
+{
+    if (createImageRec != nullptr) {
+        createImageRec(imageAttributes);
+    }
+}
+
 void createFlutterRoot()
 {
     if (createRootRec != nullptr) {
@@ -76,25 +88,24 @@ void createFlutterRoot()
 }
 
 // Process child nodes recursively
-void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth)
+void processChildNodes(const RefPtr<FrameNode> &frameNode, int32_t depth)
 {
     const auto &children = frameNode->GetChildren();
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
         auto &child = *iter;
         auto curFrameNode = AceType::DynamicCast<FrameNode>(child);
-        OH_LOG_INFO(LOG_APP, "Create text");
         createFlutterRenderNode(curFrameNode, depth + 1);
     }
 }
 
 // Process root node
-void processRootNode(const RefPtr<FrameNode>& frameNode)
+void processRootNode(const RefPtr<FrameNode> &frameNode)
 {
     createFlutterRoot();
 }
 
 // Process text node
-void processTextNode(const RefPtr<FrameNode>& frameNode)
+void processTextNode(const RefPtr<FrameNode> &frameNode)
 {
     auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
     TextAttributes textAttributes;
@@ -106,7 +117,7 @@ void processTextNode(const RefPtr<FrameNode>& frameNode)
 }
 
 // Process column node
-void processColumnNode(const RefPtr<FrameNode>& frameNode)
+void processColumnNode(const RefPtr<FrameNode> &frameNode)
 {
     auto layoutProperty = frameNode->GetLayoutProperty();
     std::optional<CalcLength> height = std::nullopt;
@@ -137,7 +148,7 @@ void processColumnNode(const RefPtr<FrameNode>& frameNode)
 }
 
 // Process row node
-void processRowNode(const RefPtr<FrameNode>& frameNode)
+void processRowNode(const RefPtr<FrameNode> &frameNode)
 {
     auto layoutProperty = frameNode->GetLayoutProperty();
     std::optional<CalcLength> height = std::nullopt;
@@ -167,8 +178,42 @@ void processRowNode(const RefPtr<FrameNode>& frameNode)
     createFlutterRow(rowAttributes);
 }
 
+// Process image node
+void processImageNode(const RefPtr<FrameNode> &frameNode)
+{
+    auto imageLayoutProperty = frameNode->GetLayoutProperty<ImageLayoutProperty>();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto &&layoutConstraint = imageLayoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = 0;
+    double userHeight = 0;
+    if (height == std::nullopt) {
+        userHeight = std::numeric_limits<double>::max();
+    } else {
+        userHeight = height.value().GetDimension().Value();
+    }
+    if (width == std::nullopt) {
+        userWidth = std::numeric_limits<double>::max();
+    } else {
+        userWidth = width.value().GetDimension().Value();
+    }
+    ImageAttributes imageAttributes;
+    imageAttributes.framenodeId = frameNode->GetId();
+    imageAttributes.width = userWidth;
+    imageAttributes.height = userHeight;
+    imageAttributes.imageSource =
+        imageLayoutProperty->GetImageSourceInfoValue(ImageSourceInfo("images/icon.png", "", ""))
+            .GetSrc()
+            .c_str();
+    createFlutterImage(imageAttributes);
+}
+
 // Refactored createFlutterRenderNode using map and function pointers
-void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth)
+void createFlutterRenderNode(const RefPtr<FrameNode> &frameNode, int32_t depth)
 {
     processChildNodes(frameNode, depth);
     OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);

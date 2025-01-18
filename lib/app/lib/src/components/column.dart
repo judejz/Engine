@@ -23,6 +23,8 @@ typedef CppRegCreateColumnCall = void Function(
 
 void createColumn(ColumnAttributes columnAttributes) {
   print("dart createColumn");
+  print("curDepth: $curDepth");
+  print("lastDepth: $lastDepth");
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
   for (RenderObject obj in objLists[lastDepth]) {

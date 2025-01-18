@@ -21,10 +21,10 @@
 // [TODO]
 // #include "base/geometry/offset.h"
 // #include "base/image/pixel_map.h"
-// #include "base/memory/referenced.h"
+#include "base/memory/referenced.h"
 // #include "core/animation/animator.h"
 // #include "core/animation/picture_animation.h"
-// #include "core/components/common/layout/constants.h"
+#include "core/components/common/layout/constants.h"
 // #include "core/components/declaration/image/image_animator_declaration.h"
 // #include "core/components_ng/event/click_event.h"
 // #include "core/components_ng/manager/select_overlay/selection_host.h"
@@ -72,10 +72,10 @@ public:
 
     // RefPtr<NodePaintMethod> CreateNodePaintMethod() override;
 
-    // RefPtr<LayoutProperty> CreateLayoutProperty() override
-    // {
-    //     return MakeRefPtr<ImageLayoutProperty>();
-    // }
+    RefPtr<LayoutProperty> CreateLayoutProperty() override
+    {
+        return MakeRefPtr<ImageLayoutProperty>();
+    }
 
     // RefPtr<PaintProperty> CreatePaintProperty() override
     // {
@@ -306,10 +306,10 @@ public:
         return imageType_ == ImageType::ANIMATION;
     }
 
-    // bool IsAtomicNode() const override
-    // {
-    //     return true;
-    // }
+    bool IsAtomicNode() const override
+    {
+        return true;
+    }
 
     // bool AllowVisibleAreaCheck() const override;
 

@@ -2,7 +2,7 @@
 #define FLUTTER_GLUE_H
 
 #include <stdint.h>
-#include <map>
+#include <unordered_map>
 #include <string>
 #include <functional>
 
@@ -10,6 +10,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -43,34 +44,45 @@ typedef struct {
     uint32_t fontColor;
 } TextAttributes;
 
+typedef struct {
+    int32_t framenodeId;
+    const char *imageSource;
+    double width;
+    double height;
+} ImageAttributes;
+
 extern "C" {
 void (*setDepth)(int32_t depth);
 void (*createTextRec)(TextAttributes textAttributes);
 void (*createColumnRec)(ColumnAttributes columnAttributes);
 void (*createRowRec)(RowAttributes rowAttributes);
+void (*createImageRec)(ImageAttributes imageAttributes);
 void (*createRootRec)();
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth));
 DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes));
 DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes));
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes));
+DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes));
 DART_API void registerCreateRoot(void (*callback)());
 
 void createFlutterText(TextAttributes textAttributes);
 void createFlutterColumn(ColumnAttributes columnAttributes);
 void createFlutterRow(RowAttributes rowAttributes);
+void createFlutterImage(ImageAttributes imageAttributes);
 void createFlutterRoot();
 
-void processChildNodes(const RefPtr<FrameNode>& frameNode, int32_t depth);
-void processRootNode(const RefPtr<FrameNode>& frameNode);
-void processTextNode(const RefPtr<FrameNode>& frameNode);
-void processColumnNode(const RefPtr<FrameNode>& frameNode);
-void processRowNode(const RefPtr<FrameNode>& frameNode);
-void createFlutterRenderNode(const RefPtr<FrameNode>& frameNode, int32_t depth);
+void processChildNodes(const RefPtr<FrameNode> &frameNode, int32_t depth);
+void processRootNode(const RefPtr<FrameNode> &frameNode);
+void processTextNode(const RefPtr<FrameNode> &frameNode);
+void processColumnNode(const RefPtr<FrameNode> &frameNode);
+void processRowNode(const RefPtr<FrameNode> &frameNode);
+void processImageNode(const RefPtr<FrameNode> &frameNode);
+void createFlutterRenderNode(const RefPtr<FrameNode> &frameNode, int32_t depth);
 
 // Map and function pointer type for node processing
-using NodeProcessor = std::function<void(const RefPtr<FrameNode>&)>;
-extern std::map<std::string, NodeProcessor> nodeProcessors;
+using NodeProcessor = std::function<void(const RefPtr<FrameNode> &)>;
+extern std::unordered_map<std::string, NodeProcessor> nodeProcessors;
 
 DART_API void startup();
 DART_API void rerender();
