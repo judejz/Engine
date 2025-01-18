@@ -127,12 +127,12 @@ public:
 //         return status_ == Status::DRAGGING;
 //     }
 
-//     bool IsAtomicNode() const override
-//     {
-//         auto host = GetHost();
-//         CHECK_NULL_RETURN(host, false);
-//         return host->GetTag() == V2::SYMBOL_ETS_TAG;
-//     }
+    bool IsAtomicNode() const override
+    {
+        auto host = GetHost();
+        CHECK_NULL_RETURN(host, false);
+        return host->GetTag() == V2::SYMBOL_ETS_TAG;
+    }
 
 //     bool IsTextNode() const
 //     {
