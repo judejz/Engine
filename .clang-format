@@ -5,8 +5,163 @@ BasedOnStyle: Chromium
 # 'vector<vector<int> >' in existing files gets formatted to
 # 'vector<vector<int>>'. ('Auto' means that clang-format will only use
 # 'int>>' if the file already contains at least one such instance.)
+Language: Cpp
 Standard: Cpp11
 SortIncludes: true
+# BasedOnStyle:  LLVM
+# Offset for access specifiers (public, private, etc.)
+AccessModifierOffset: -4
+# Alignment after open brackets (open parentheses, open angle brackets, open square brackets)
+AlignAfterOpenBracket: Align
+# Align consecutive assignments
+AlignConsecutiveAssignments: false
+# Align consecutive declarations
+AlignConsecutiveDeclarations: false
+# Left-align escaped newlines (using backslash for line breaks)
+AlignEscapedNewlinesLeft: true
+# Horizontally align operands in binary and ternary expressions
+AlignOperands: true
+# Align trailing comments
+AlignTrailingComments: true
+# Allow all parameters of a function declaration to be placed on the next line
+AllowAllParametersOfDeclarationOnNextLine: false
+# Allow short blocks to be placed on the same line
+AllowShortBlocksOnASingleLine: false
+# Allow short case labels to be placed on the same line
+AllowShortCaseLabelsOnASingleLine: false
+# Allow short functions to be placed on the same line: None, InlineOnly (defined in class), Empty (empty functions), Inline (defined in class, empty functions), All
+AllowShortFunctionsOnASingleLine: Empty
+# Allow short if statements to remain on the same line
+AllowShortIfStatementsOnASingleLine: false
+# Allow short loops to remain on the same line
+AllowShortLoopsOnASingleLine: false
+# Always break after the return type in function definitions (deprecated)
+AlwaysBreakAfterDefinitionReturnType: None
+# Always break after the return type: None, All, TopLevel (top-level functions, excluding those in classes), AllDefinitions (all definitions, excluding declarations), TopLevelDefinitions (all top-level function definitions)
+AlwaysBreakAfterReturnType: None
+# Always break before multiline string literals
+AlwaysBreakBeforeMultilineStrings: true
+# Always break after template declarations
+AlwaysBreakTemplateDeclarations: false
+# If false, function arguments must either all be on the same line or each on its own line
+BinPackArguments: true
+# If false, all parameters must either all be on the same line or each on its own line
+BinPackParameters: false
+# Brace wrapping, only effective when BreakBeforeBraces is set to Custom
+BraceWrapping:
+  AfterClass: false
+  AfterControlStatement: false
+  AfterEnum: false
+  AfterFunction: true
+  AfterNamespace: false
+  AfterObjCDeclaration: false
+  AfterStruct: false
+  AfterUnion: false
+  BeforeCatch: false
+  BeforeElse: false
+  IndentBraces: false
+# Break before binary operators: None (break after operator), NonAssignment (break before non-assignment operators), All (break before all operators)
+BreakBeforeBinaryOperators: None
+# Break before braces: Attach (always attach braces to surrounding context), Linux (similar to Attach, except for function, namespace, and class definitions), Mozilla (similar to Attach, except for enum, function, and record definitions), Stroustrup (similar to Attach, except for function definitions, catch, and else), Allman (always break before braces), GNU (always break before braces, with extra indentation for control statement braces), WebKit (break before functions), Custom
+BreakBeforeBraces: Custom
+# Break before ternary operators
+BreakBeforeTernaryOperators: true
+# Break constructor initializers before commas
+BreakConstructorInitializersBeforeComma: false
+# Column limit, 0 means no limit
+ColumnLimit: 120
+# Regular expression describing comments with special meaning that should not be split into multiple lines or otherwise altered
+CommentPragmas: "^ IWYU pragma:"
+# Constructor initializers either all on one line or each on its own line
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+# Indentation width for constructor initializers
+ConstructorInitializerIndentWidth: 4
+# Indentation width for continuation lines
+ContinuationIndentWidth: 4
+# Remove spaces after '{' and before '}' in C++11 list initialization
+Cpp11BracedListStyle: true
+# Derive pointer and reference alignment from the most common usage
+DerivePointerAlignment: false
+# Disable formatting
+DisableFormat: false
+# Automatically detect if function calls and definitions are formatted with one parameter per line (Experimental)
+ExperimentalAutoDetectBinPacking: false
+# Macros that should be interpreted as foreach loops rather than function calls
+ForEachMacros: [foreach, Q_FOREACH, BOOST_FOREACH]
+# Sort #includes, with matched regular expressions having corresponding priority, unmatched defaults to INT_MAX (lower priority means sorted earlier), negative priorities can be defined to ensure certain #includes are always at the top
+IncludeCategories:
+  - Regex: '^"(llvm|llvm-c|clang|clang-c)/'
+    Priority: 2
+  - Regex: '^(<|"(gtest|isl|json)/)'
+    Priority: 3
+  - Regex: ".*"
+    Priority: 1
+# Indent case labels
+IndentCaseLabels: true
+# Indentation width
+IndentWidth: 4
+# Indent function names when function return types are wrapped
+IndentWrappedFunctionNames: true
+# Preserve empty lines at the start of blocks
+KeepEmptyLinesAtTheStartOfBlocks: true
+# Regular expression for macros that start a block
+MacroBlockBegin: ""
+# Regular expression for macros that end a block
+MacroBlockEnd: ""
+# Maximum number of consecutive empty lines to keep
+MaxEmptyLinesToKeep: 1
+# Namespace indentation: None, Inner (indent content inside nested namespaces), All
+NamespaceIndentation: None
+# Indentation width for ObjC blocks
+ObjCBlockIndentWidth: 4
+# Add a space after @property in ObjC
+ObjCSpaceAfterProperty: false
+# Add a space before protocol lists in ObjC
+ObjCSpaceBeforeProtocolList: true
+# Penalty for breaking before the first call parameter
+PenaltyBreakBeforeFirstCallParameter: 19
+# Penalty for introducing a line break within a comment
+PenaltyBreakComment: 300
+# Penalty for breaking before the first <<
+PenaltyBreakFirstLessLess: 120
+# Penalty for introducing a line break within a string literal
+PenaltyBreakString: 1000
+# Penalty for each character beyond the column limit
+PenaltyExcessCharacter: 1000000
+# Penalty for putting the return type of a function on its own line
+PenaltyReturnTypeOnItsOwnLine: 6000
+# Pointer and reference alignment: Left, Right, Middle
+PointerAlignment: Right
+# Allow reflowing comments
+ReflowComments: true
+# Allow sorting #includes
+SortIncludes: false
+# Add a space after C-style casts
+SpaceAfterCStyleCast: false
+# Add a space before assignment operators
+SpaceBeforeAssignmentOperators: true
+# Add a space before open parentheses: Never, ControlStatements, Always
+SpaceBeforeParens: ControlStatements
+# Add spaces inside empty parentheses
+SpaceInEmptyParentheses: false
+# Number of spaces to add before trailing comments (only for //)
+SpacesBeforeTrailingComments: 1
+# Add spaces after < and before > in angle brackets
+SpacesInAngles: false
+# Add spaces inside container literals (ObjC and JavaScript arrays and dictionaries, etc.)
+SpacesInContainerLiterals: true
+# Add spaces inside C-style cast parentheses
+SpacesInCStyleCastParentheses: false
+# Add spaces after ( and before ) in parentheses
+SpacesInParentheses: false
+# Add spaces after [ and before ] in square brackets, lambda expressions and unspecified size array declarations are not affected
+SpacesInSquareBrackets: false
+# Standard: Cpp03, Cpp11, Auto
+Standard: Cpp11
+# Tab width
+TabWidth: 4
+# Use tab characters: Never, ForIndentation, ForContinuationAndIndentation, Always
+UseTab: Never
 ---
 Language: ObjC
 ColumnLimit: 100
