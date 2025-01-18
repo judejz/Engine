@@ -21,6 +21,8 @@ import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
 ace_source_set("pattern") {
   sources = [
     "button/button_model_ng.cpp",
+    "divider/divider_model_ng.cpp",
+    # "divider/divider_pattern.cpp",
     "image/image_model_ng.cpp",
     "image/image_pattern.cpp",
     "linear_layout/column_model_ng.cpp",

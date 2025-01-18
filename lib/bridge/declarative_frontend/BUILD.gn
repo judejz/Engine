@@ -17,6 +17,7 @@ ace_source_set("js_view") {
   sources = [
     "js_view/js_button.cpp",
     "js_view/js_column.cpp",
+    "js_view/js_divider.cpp",
     "js_view/js_flex.cpp",
     "js_view/js_if_else.cpp",
     "js_view/js_image.cpp",
