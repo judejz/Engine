@@ -32,7 +32,7 @@
 // #include "base/view_data/view_data_wrap.h"
 // #include "core/common/resource/resource_configuration.h"
 // #include "core/components_ng/event/focus_hub.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/export_texture_info/export_texture_info.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 // #include "core/components_ng/layout/layout_wrapper_node.h"
@@ -191,7 +191,7 @@ public:
     // Tree operation end.
 
     // performance.
-    // PipelineContext* GetContext() const;
+    PipelineContext* GetContext() const;
     // PipelineContext* GetAttachedContext() const;
     // PipelineContext* GetContextWithCheck();
 

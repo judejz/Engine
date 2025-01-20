@@ -1,20 +1,20 @@
-// /*
-//  * Copyright (c) 2022-2024 Huawei Device Co., Ltd.
-//  * Licensed under the Apache License, Version 2.0 (the "License");
-//  * you may not use this file except in compliance with the License.
-//  * You may obtain a copy of the License at
-//  *
-//  *     http://www.apache.org/licenses/LICENSE-2.0
-//  *
-//  * Unless required by applicable law or agreed to in writing, software
-//  * distributed under the License is distributed on an "AS IS" BASIS,
-//  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-//  * See the License for the specific language governing permissions and
-//  * limitations under the License.
-//  */
+/*
+ * Copyright (c) 2022-2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
-// #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
-// #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
+#ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
+#define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
 
 #include <cstdint>
 #include <functional>
@@ -103,7 +103,7 @@ public:
 
     static PipelineContext* GetCurrentContextPtrSafely();
 
-    static PipelineContext* GetCurrentContextPtrSafelyWithCheck();
+//     static PipelineContext* GetCurrentContextPtrSafelyWithCheck();
 
 
 //     static RefPtr<PipelineContext> GetMainPipelineContext();
@@ -172,7 +172,8 @@ public:
 //     // remove schedule task by id.
 //     void RemoveScheduleTask(uint32_t id) override;
 
-//     void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false) override;
+//     void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false,
+//         bool isEventsPassThrough = false) override;
 
 //     void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node) override;
 
@@ -188,7 +189,7 @@ public:
 //     void OnAxisEvent(const AxisEvent& event, const RefPtr<NG::FrameNode>& node) override;
 
 //     // Called by view when touch event received.
-//     void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false) override;
+//     void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false, bool isEventsPassThrough = false) override;
 
 // #if defined(SUPPORT_TOUCH_TARGET_TEST)
 //     // Used to determine whether the touched frameNode is the target
@@ -368,9 +369,10 @@ public:
 
 //     bool IsWindowSceneConsumed();
 
-//     void UpdateSystemSafeArea(const SafeAreaInsets& systemSafeArea) override;
-//     void UpdateCutoutSafeArea(const SafeAreaInsets& cutoutSafeArea) override;
-//     void UpdateNavSafeArea(const SafeAreaInsets& navSafeArea) override;
+//     void UpdateSystemSafeArea(const SafeAreaInsets& systemSafeArea, bool checkSystemWindow = false) override;
+//     void UpdateCutoutSafeArea(const SafeAreaInsets& cutoutSafeArea, bool checkSystemWindow = false) override;
+//     void UpdateNavSafeArea(const SafeAreaInsets& navSafeArea, bool checkSystemWindow = false) override;
+
 //     void UpdateOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type) override;
 
 //     float GetPageAvoidOffset() override;
@@ -417,6 +419,8 @@ public:
 //     virtual SafeAreaInsets GetSafeArea() const;
 
 //     virtual SafeAreaInsets GetSafeAreaWithoutProcess() const;
+
+//     virtual SafeAreaInsets GetScbSafeArea() const;
 
 //     const RefPtr<FullScreenManager>& GetFullScreenManager();
 
@@ -670,31 +674,34 @@ public:
 //         transformHintChangedCallbackMap_.erase(callbackId);
 //     }
 
-//     void SetMouseStyleHoldNode(int32_t id)
+//     bool SetMouseStyleHoldNode(int32_t id)
 //     {
-//         CHECK_NULL_VOID(eventManager_);
+//         CHECK_NULL_RETURN(eventManager_, false);
 //         auto mouseStyleManager = eventManager_->GetMouseStyleManager();
 //         if (mouseStyleManager) {
-//             mouseStyleManager->SetMouseStyleHoldNode(id);
+//             return mouseStyleManager->SetMouseStyleHoldNode(id);
 //         }
+//         return false;
 //     }
 
-//     void FreeMouseStyleHoldNode(int32_t id)
+//     bool FreeMouseStyleHoldNode(int32_t id)
 //     {
-//         CHECK_NULL_VOID(eventManager_);
+//         CHECK_NULL_RETURN(eventManager_, false);
 //         auto mouseStyleManager = eventManager_->GetMouseStyleManager();
 //         if (mouseStyleManager) {
-//             mouseStyleManager->FreeMouseStyleHoldNode(id);
+//             return mouseStyleManager->FreeMouseStyleHoldNode(id);
 //         }
+//         return false;
 //     }
 
-//     void FreeMouseStyleHoldNode()
+//     bool FreeMouseStyleHoldNode()
 //     {
-//         CHECK_NULL_VOID(eventManager_);
+//         CHECK_NULL_RETURN(eventManager_, false);
 //         auto mouseStyleManager = eventManager_->GetMouseStyleManager();
 //         if (mouseStyleManager) {
-//             mouseStyleManager->FreeMouseStyleHoldNode();
+//             return mouseStyleManager->FreeMouseStyleHoldNode();
 //         }
+//         return false;
 //     }
 
 //     void MarkNeedFlushMouseEvent(MockFlushEventType type = MockFlushEventType::EXECUTE)
@@ -1068,7 +1075,8 @@ public:
 
 //     void SetHostParentOffsetToWindow(const Offset& offset);
 
-// protected:
+protected:
+// [TODO]
 //     void StartWindowSizeChangeAnimate(int32_t width, int32_t height, WindowSizeChangeReason type,
 //         const std::shared_ptr<Rosen::RSTransaction>& rsTransaction = nullptr);
 //     void StartWindowMaximizeAnimation(
@@ -1107,6 +1115,7 @@ public:
 //     void PostKeyboardAvoidTask();
 
 private:
+// [TODO]
 //     void ExecuteSurfaceChangedCallbacks(int32_t newWidth, int32_t newHeight, WindowSizeChangeReason type);
 
 //     void FlushWindowStateChangedCallback(bool isShow);
@@ -1161,6 +1170,7 @@ private:
 
 //     void RegisterFocusCallback();
 //     void DumpFocus(bool hasJson) const;
+//     void DumpResLoadError() const;
 //     void DumpInspector(const std::vector<std::string>& params, bool hasJson) const;
 //     void DumpElement(const std::vector<std::string>& params, bool hasJson) const;
 //     void DumpData(const RefPtr<FrameNode>& node, const std::vector<std::string>& params, bool hasJson) const;
@@ -1231,10 +1241,10 @@ private:
 //     FoldDisplayModeChangedCallbackMap foldDisplayModeChangedCallbackMap_;
 //     TransformHintChangedCallbackMap transformHintChangedCallbackMap_;
 
-    bool isOnAreaChangeNodesCacheVaild_ = false;
+//     bool isOnAreaChangeNodesCacheVaild_ = false;
 //     std::vector<FrameNode*> onAreaChangeNodesCache_;
-    std::unordered_set<int32_t> onAreaChangeNodeIds_;
-    std::unordered_set<int32_t> onVisibleAreaChangeNodeIds_;
+//     std::unordered_set<int32_t> onAreaChangeNodeIds_;
+//     std::unordered_set<int32_t> onVisibleAreaChangeNodeIds_;
 //     std::unordered_map<int32_t, std::vector<MouseEvent>> historyMousePointsById_;
 //     std::unordered_map<int32_t, std::vector<DragPointerEvent>> historyPointsEventById_;
 //     RefPtr<AccessibilityManagerNG> accessibilityManagerNG_;
@@ -1246,7 +1256,7 @@ private:
 //     RefPtr<FocusManager> focusManager_;
 //     RefPtr<SharedOverlayManager> sharedTransitionManager_;
 // #ifdef WINDOW_SCENE_SUPPORTED
-//     RefPtr<UIExtensionManager> uiExtensionManager_;
+//     RefPtr<UIExtensionManager> uiExtensionManager_ = MakeRefPtr<UIExtensionManager>();
 // #endif
     RefPtr<SafeAreaManager> safeAreaManager_ = MakeRefPtr<SafeAreaManager>();
 //     RefPtr<FrameRateManager> frameRateManager_ = MakeRefPtr<FrameRateManager>();
@@ -1350,7 +1360,7 @@ private:
 
 //     friend class ScopedLayout;
 //     friend class FormGestureManager;
-// };
+};
 
 // /**
 //  * @description: only protect isLayouting_ flag in pipeline and
@@ -1364,7 +1374,7 @@ private:
 // private:
 //     PipelineContext* pipeline_ = nullptr;
 //     bool isLayouting_ = false;
-};
+// };
 } // namespace OHOS::Ace::NG
 
-// #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PIPELINE_NG_CONTEXT_H

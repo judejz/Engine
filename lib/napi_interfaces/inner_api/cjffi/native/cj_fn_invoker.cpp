@@ -30,11 +30,11 @@
 // } // namespace
 
 // [TODO] methods below :
-// CJFFIFnInvoker* CJFFIFnInvoker::GetInstance()
-// {
-//     static CJFFIFnInvoker instance;
-//     return &instance;
-// }
+CJFFIFnInvoker* CJFFIFnInvoker::GetInstance()
+{
+    static CJFFIFnInvoker instance;
+    return &instance;
+}
 
 const FFIAtCPackage& CJFFIFnInvoker::GetCJFuncs()
 {

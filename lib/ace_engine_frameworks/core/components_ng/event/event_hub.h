@@ -24,7 +24,7 @@
 #include "base/utils/noncopyable.h"
 // [TODO]
 // #include "core/components_ng/event/focus_hub.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/event/input_event_hub.h"
 #include "core/components_ng/event/state_style_manager.h"
 
@@ -72,16 +72,16 @@ public:
         keyboardShortcut_.clear();
     };
 
-//     [TODO]
-//     const RefPtr<GestureEventHub>& GetOrCreateGestureEventHub();
+    const RefPtr<GestureEventHub>& GetOrCreateGestureEventHub();
 
-//     virtual RefPtr<GestureEventHub> CreateGestureEventHub()
-//     {
-//         return MakeRefPtr<GestureEventHub>(WeakClaim(this));
-//     }
+    virtual RefPtr<GestureEventHub> CreateGestureEventHub()
+    {
+        return MakeRefPtr<GestureEventHub>(WeakClaim(this));
+    }
 
-//     const RefPtr<GestureEventHub>& GetGestureEventHub() const;
-//     void SetGestureEventHub(const RefPtr<GestureEventHub>& gestureEventHub);
+    const RefPtr<GestureEventHub>& GetGestureEventHub() const;
+    void SetGestureEventHub(const RefPtr<GestureEventHub>& gestureEventHub);
+//     [TODO] all methods below :
 //     const RefPtr<InputEventHub>& GetOrCreateInputEventHub();
 //     const RefPtr<InputEventHub>& GetInputEventHub() const;
 //     const RefPtr<FocusHub>& GetOrCreateFocusHub(FocusType type = FocusType::DISABLE, bool focusable = false,
@@ -316,7 +316,7 @@ protected:
 private:
 //     [TODO]
 //     WeakPtr<FrameNode> host_;
-//     RefPtr<GestureEventHub> gestureEventHub_;
+    RefPtr<GestureEventHub> gestureEventHub_;
 //     RefPtr<InputEventHub> inputEventHub_;
 //     RefPtr<FocusHub> focusHub_;
 //     RefPtr<StateStyleManager> stateStyleMgr_;

@@ -26,7 +26,7 @@
 // #include "core/animation/picture_animation.h"
 // #include "core/components/common/layout/constants.h"
 // #include "core/components/declaration/image/image_animator_declaration.h"
-// #include "core/components_ng/event/click_event.h"
+#include "core/components_ng/event/click_event.h"
 // #include "core/components_ng/manager/select_overlay/selection_host.h"
 // #include "core/components_ng/pattern/image/image_dfx.h"
 // #include "core/components_ng/pattern/image/image_event_hub.h"
@@ -38,7 +38,7 @@
 #include "core/components_ng/pattern/pattern.h"
 // #include "core/components_ng/manager/select_overlay/select_overlay_client.h"
 // #include "core/components_ng/render/canvas_image.h"
-// #include "core/image/image_source_info.h"
+#include "core/image/image_source_info.h"
 // #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace OHOS::Ace {

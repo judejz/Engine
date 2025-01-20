@@ -18,8 +18,8 @@
 #include "cj_lambda.h"
 
 // [TODO]
-// #include "core/components_ng/base/view_abstract_model_ng.h"
-// #include "core/components_ng/base/view_stack_model.h"
+#include "core/components_ng/base/view_abstract_model_ng.h"
+#include "core/components_ng/base/view_stack_model.h"
 // #ifndef _NON_OHOS_
 // #include "pixel_map_impl.h"
 
@@ -118,7 +118,8 @@ void FfiOHOSAceFrameworkInteractableViewOnClick(void (*callback)(CJClickInfo cli
         CJArea cjArea {};
         CJPosition cjPosition {};
         CJPosition cjGlobalPosition {};
-        AssambleCJClickInfo(event, cjClickInfo, cjEventTarget, cjArea, cjPosition, cjGlobalPosition);
+        // [TODO]
+        // AssambleCJClickInfo(event, cjClickInfo, cjEventTarget, cjArea, cjPosition, cjGlobalPosition);
         ffiOnClick(cjClickInfo);
     };
     ViewAbstractModel::GetInstance()->SetOnClick(std::move(lambda), nullptr);

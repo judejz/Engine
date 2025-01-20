@@ -143,7 +143,7 @@ inline std::string ToString(const EllipsisMode& ellipsisMode)
 }
 } // namespace StringUtils
 
-enum class WordBreak { NORMAL = 0, BREAK_ALL, BREAK_WORD };
+enum class WordBreak { NORMAL = 0, BREAK_ALL, BREAK_WORD, HYPHENATION };
 extern const std::vector<WordBreak> WORD_BREAK_TYPES;
 extern const std::vector<LineBreakStrategy> LINE_BREAK_STRATEGY_TYPES;
 namespace StringUtils {
@@ -153,6 +153,7 @@ inline std::string ToString(const WordBreak& wordBreak)
         { WordBreak::NORMAL, "NORMAL" },
         { WordBreak::BREAK_ALL, "BREAK_ALL" },
         { WordBreak::BREAK_WORD, "BREAK_WORD" },
+        { WordBreak::HYPHENATION, "HYPHENATION" },
     };
     auto iter = BinarySearchFindIndex(table, ArraySize(table), wordBreak);
     return iter != -1 ? table[iter].value : "";
@@ -229,6 +230,7 @@ struct PlaceholderRun {
     float baseline_offset = 0.0f;
 };
 
+// [TODO] all below :
 // struct TextBackgroundStyle {
 //     std::optional<Color> backgroundColor;
 //     std::optional<NG::BorderRadiusProperty> backgroundRadius;
@@ -253,14 +255,16 @@ struct PlaceholderRun {
 //     }
 // };
 
-// class ACE_EXPORT TextStyle final {
-// public:
-//     TextStyle() = default;
-//     TextStyle(const std::vector<std::string>& fontFamilies, double fontSize, FontWeight fontWeight, FontStyle fontStyle,
-//         const Color& textColor);
-//     TextStyle(double fontSize) : fontSize_(fontSize) {}
-//     ~TextStyle() = default;
+class ACE_EXPORT TextStyle final {
+public:
+    TextStyle() = default;
+    // [TODO]
+    // TextStyle(const std::vector<std::string>& fontFamilies, double fontSize, FontWeight fontWeight, FontStyle fontStyle,
+    //     const Color& textColor);
+    TextStyle(double fontSize) : fontSize_(fontSize) {}
+    ~TextStyle() = default;
 
+// [TODO] all methods below :
 //     bool operator==(const TextStyle& rhs) const;
 //     bool operator!=(const TextStyle& rhs) const;
 
@@ -349,10 +353,10 @@ struct PlaceholderRun {
 //         return minFontScale_;
 //     }
 
-//     FontWeight GetFontWeight() const
-//     {
-//         return fontWeight_;
-//     }
+    FontWeight GetFontWeight() const
+    {
+        return fontWeight_;
+    }
 
 //     void SetFontWeight(FontWeight fontWeight)
 //     {
@@ -777,14 +781,15 @@ struct PlaceholderRun {
 //     std::string ToString() const;
 //     void UpdateColorByResourceId();
 
-// private:
+private:
+// [TODO] all fields below :
 //     std::vector<std::string> fontFamilies_;
 //     std::list<std::pair<std::string, int32_t>> fontFeatures_;
 //     std::vector<Dimension> preferFontSizes_;
 //     std::vector<TextSizeGroup> preferTextSizeGroups_;
 //     std::vector<Shadow> textShadows_;
 //     // use 14px for normal font size.
-//     Dimension fontSize_ { 14, DimensionUnit::PX };
+    Dimension fontSize_ { 14, DimensionUnit::PX };
 //     Dimension adaptMinFontSize_;
 //     Dimension adaptMaxFontSize_;
 //     Dimension adaptFontSizeStep_;
@@ -794,7 +799,7 @@ struct PlaceholderRun {
 //     Dimension textIndent_ { 0.0f, DimensionUnit::PX };
 //     Dimension letterSpacing_;
 //     Dimension lineSpacing_;
-//     FontWeight fontWeight_ { FontWeight::NORMAL };
+    FontWeight fontWeight_ { FontWeight::NORMAL };
 //     FontStyle fontStyle_ { FontStyle::NORMAL };
 //     TextBaseline textBaseline_ { TextBaseline::ALPHABETIC };
 //     TextOverflow textOverflow_ { TextOverflow::CLIP };
@@ -830,7 +835,7 @@ struct PlaceholderRun {
 //     bool heightOnly_ = false;
 //     std::u16string ellipsis_;
 //     std::string locale_;
-// };
+};
 
 namespace StringUtils {
 
@@ -867,6 +872,7 @@ inline FontWeight StringToFontWeight(const std::string& weight, FontWeight defau
 inline WordBreak StringToWordBreak(const std::string& wordBreak)
 {
     static const LinearMapNode<WordBreak> wordBreakTable[] = {
+        { "hyphenation", WordBreak::HYPHENATION },
         { "break-all", WordBreak::BREAK_ALL },
         { "break-word", WordBreak::BREAK_WORD },
         { "normal", WordBreak::NORMAL },

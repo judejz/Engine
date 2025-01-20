@@ -43,7 +43,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/event/event_hub.h"
 // #include "core/components_ng/event/focus_hub.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/event/input_event_hub.h"
 // #include "core/components_ng/event/target_component.h"
 #include "core/components_ng/layout/layout_property.h"
@@ -94,6 +94,7 @@ class ACE_FORCE_EXPORT FrameNode : public UINode, public LayoutWrapper {
     DECLARE_ACE_TYPE(FrameNode, UINode, LayoutWrapper);
 
 private:
+// [TODO]
 //     class FrameProxy;
 
 public:
@@ -338,10 +339,10 @@ public:
         return DynamicCast<T>(eventHub_);
     }
 
-//     RefPtr<GestureEventHub> GetOrCreateGestureEventHub() const
-//     {
-//         return eventHub_->GetOrCreateGestureEventHub();
-//     }
+    RefPtr<GestureEventHub> GetOrCreateGestureEventHub() const
+    {
+        return eventHub_->GetOrCreateGestureEventHub();
+    }
 
 //     RefPtr<InputEventHub> GetOrCreateInputEventHub() const
 //     {
@@ -497,15 +498,15 @@ public:
 
 //     void AdjustGridOffset();
 
-//     bool IsInternal() const
-//     {
-//         return isInternal_;
-//     }
+    bool IsInternal() const
+    {
+        return isInternal_;
+    }
 
-//     void SetInternal()
-//     {
-//         isInternal_ = true;
-//     }
+    void SetInternal()
+    {
+        isInternal_ = true;
+    }
 
 //     int32_t GetAllDepthChildrenCount();
 
@@ -1417,7 +1418,7 @@ private:
 
 //     // internal node such as Text in Button CreateWithLabel
 //     // should not seen by preview inspector or accessibility
-//     bool isInternal_ = false;
+    bool isInternal_ = false;
 
 //     std::string nodeName_;
 
