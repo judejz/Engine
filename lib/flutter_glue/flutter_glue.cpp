@@ -73,6 +73,13 @@ void createFlutterRow(RowAttributes rowAttributes)
     }
 }
 
+void createFlutterIfElse(IfElseAttributes ifElseAttributes)
+{
+    if (createIfElseRec != nullptr) {
+        createIfElseRec(ifElseAttributes);
+    }
+}
+
 void createFlutterRoot()
 {
     if (createRootRec != nullptr) {
@@ -178,8 +185,8 @@ void processIfElseNode(const RefPtr<UINode> &node)
 {
     // auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
     IfElseAttributes ifElseAttributes;
-    rowAttributes.framenodeId = node->GetId();
-    rowAttributes.branch = 0;
+    ifElseAttributes.framenodeId = node->GetId();
+    ifElseAttributes.branch = 0;
     createFlutterIfElse(ifElseAttributes);
 }
 
