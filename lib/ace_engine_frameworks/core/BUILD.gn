@@ -1,10 +1,11 @@
 import("../_build/ace_engine_frameworks.gni")
 
 # build source files of ace engine core
-framework_source_set("ace_core") {
+ace_source_set("ace_core") {
   deps = [
     # components_ng. There're many source files so we use deps
     "$core_src_root/components_ng/base:base",
+    "$core_src_root/components_ng/event:event",
     "$core_src_root/components_ng/pattern:pattern",
     "$core_src_root/components_ng/syntax:syntax",
     "$core_src_root/components_ng/layout:layout",
@@ -28,5 +29,9 @@ framework_source_set("ace_core") {
 
     # pipeline
     "$core_src_root/pipeline/base/element_register.cpp",
+    "$core_src_root/pipeline/pipeline_base.cpp",
+
+    # pipeline_ng
+    "$core_src_root/pipeline_ng/pipeline_context.cpp",
   ]
 }

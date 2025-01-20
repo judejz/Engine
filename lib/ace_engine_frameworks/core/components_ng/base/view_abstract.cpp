@@ -1123,18 +1123,19 @@ void ViewAbstract::ClearWidthOrHeight(bool isWidth)
 //     frameNode->ClearUserOnAreaChange();
 // }
 
-// void ViewAbstract::SetOnClick(GestureEventFunc&& clickEventFunc, double distanceThreshold)
-// {
-//     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-//     CHECK_NULL_VOID(frameNode);
-//     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
-//     CHECK_NULL_VOID(gestureHub);
-//     gestureHub->SetUserOnClick(std::move(clickEventFunc), distanceThreshold);
+void ViewAbstract::SetOnClick(GestureEventFunc&& clickEventFunc, double distanceThreshold)
+{
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    CHECK_NULL_VOID(frameNode);
+    auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+    CHECK_NULL_VOID(gestureHub);
+    gestureHub->SetUserOnClick(std::move(clickEventFunc), distanceThreshold);
 
-//     auto focusHub = frameNode->GetOrCreateFocusHub();
-//     CHECK_NULL_VOID(focusHub);
-//     focusHub->SetFocusable(true, false);
-// }
+    // [TODO] support Focus
+    // auto focusHub = frameNode->GetOrCreateFocusHub();
+    // CHECK_NULL_VOID(focusHub);
+    // focusHub->SetFocusable(true, false);
+}
 
 // void ViewAbstract::SetOnGestureJudgeBegin(GestureJudgeFunc&& gestureJudgeFunc)
 // {

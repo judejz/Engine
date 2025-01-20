@@ -324,7 +324,7 @@ public:
     static int32_t CurrentIdSafely();
     // static int32_t CurrentIdSafelyWithCheck();
     static RefPtr<Container> Current();
-    // static RefPtr<Container> CurrentSafely();
+    static RefPtr<Container> CurrentSafely();
     // static RefPtr<Container> CurrentSafelyWithCheck();
     // static RefPtr<Container> GetContainer(int32_t containerId);
     // static RefPtr<Container> GetActive();

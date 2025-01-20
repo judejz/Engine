@@ -27,14 +27,15 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
 #include "core/components/common/layout/position_param.h"
+// [TODO]
 // #include "core/components/common/properties/alignment.h"
 // #include "core/components/common/properties/blend_mode.h"
 // #include "core/components/common/properties/popup_param.h"
 // #include "core/components/common/properties/shared_transition_option.h"
 // #include "core/components_ng/base/modifier.h"
-// #include "core/components_ng/base/view_abstract.h"
+#include "core/components_ng/base/view_abstract.h"
 // #include "core/components_ng/event/focus_box.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/pattern/menu/menu_pattern.h"
 // #include "core/components_ng/pattern/overlay/content_cover_param.h"
 // #include "core/components_ng/pattern/overlay/modal_style.h"
@@ -46,12 +47,13 @@
 // #include "core/event/key_event.h"
 // #include "core/event/mouse_event.h"
 // #include "core/event/touch_event.h"
-// #include "core/gestures/gesture_info.h"
-// #include "core/image/image_source_info.h"
+#include "core/gestures/click_info.h" // [TODO] remove this line
+#include "core/gestures/gesture_info.h"
+#include "core/image/image_source_info.h"
 
 namespace OHOS::Ace {
 
-// using ClickEventFunc = std::function<void(const ClickInfo* info)>;
+using ClickEventFunc = std::function<void(const ClickInfo* info)>;
 // using RemoteCallback = std::function<void(const BaseEventInfo* info)>;
 // using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
 // using BiasPair = std::pair<float, float>;
@@ -256,9 +258,9 @@ public:
 //     virtual void SetUseShadowBatching(bool useShadowBatching) = 0;
 //     virtual void SetFreeze(bool freeze) = 0;
 
-//     // event
-//     virtual void SetOnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc,
-//         double distanceThreshold = std::numeric_limits<double>::infinity()) = 0;
+    // event
+    virtual void SetOnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc,
+        double distanceThreshold = std::numeric_limits<double>::infinity()) = 0;
 //     virtual void SetOnGestureJudgeBegin(NG::GestureJudgeFunc&& gestureJudgeFunc) = 0;
 //     virtual void SetOnTouchIntercept(NG::TouchInterceptFunc&& touchInterceptFunc) = 0;
 //     virtual void SetShouldBuiltInRecognizerParallelWith(

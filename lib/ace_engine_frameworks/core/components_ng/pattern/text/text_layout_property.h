@@ -18,11 +18,11 @@
 
 #include <string>
 
-// #include "base/utils/utf_helper.h"
+// [TODO]
+#include "base/utils/utf_helper.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/layout/layout_property.h"
-// [TODO]
 // #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 // #include "core/components_ng/pattern/symbol/symbol_source_info.h"
 #include "core/components_ng/pattern/text/text_styles.h"
@@ -73,15 +73,16 @@ public:                                                                     \
 
 class InspectorFilter;
 
-struct TextMarqueeOptions {
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStart, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStep, double);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeLoop, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeDirection, MarqueeDirection);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeDelay, int32_t);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeFadeout, bool);
-    ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStartPolicy, MarqueeStartPolicy);
-};
+// [TODO]
+// struct TextMarqueeOptions {
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStart, bool);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStep, double);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeLoop, int32_t);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeDirection, MarqueeDirection);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeDelay, int32_t);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeFadeout, bool);
+//     ACE_DEFINE_PROPERTY_GROUP_ITEM(TextMarqueeStartPolicy, MarqueeStartPolicy);
+// };
 
 class ACE_EXPORT TextLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(TextLayoutProperty, LayoutProperty);
@@ -177,10 +178,10 @@ public:
     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(Content, std::u16string, PROPERTY_UPDATE_MEASURE);
 public:
     // [TODO]
-    // void UpdateContent(const std::string& value)
-    // {
-    //     UpdateContent(UtfUtils::Str8ToStr16(value));
-    // }
+    void UpdateContent(const std::string& value)
+    {
+        UpdateContent(UtfUtils::Str8DebugToStr16(value));
+    }
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CopyOption, CopyOptions, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(AdaptFontSizeStep, Dimension, PROPERTY_UPDATE_MEASURE_SELF);
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(CursorColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
@@ -202,38 +203,37 @@ public:
     // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderFontStyle, FontFamily, PlaceholderFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
 
-//     // symbol
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(SymbolSourceInfo, SymbolSourceInfo, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
-//         FontStyle, SymbolColorList, std::vector<Color>, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
-//         FontStyle, SymbolRenderingStrategy, uint32_t, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, SymbolEffectStrategy, uint32_t, PROPERTY_UPDATE_MEASURE_SELF);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
-//         FontStyle, SymbolEffectOptions, SymbolEffectOptions, PROPERTY_UPDATE_MEASURE_SELF);
-//     // fontscale
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, MinFontScale, float, PROPERTY_UPDATE_MEASURE);
-//     ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, MaxFontScale, float, PROPERTY_UPDATE_MEASURE);
+    // // symbol
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITHOUT_GROUP(SymbolSourceInfo, SymbolSourceInfo, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
+    //     FontStyle, SymbolColorList, std::vector<Color>, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
+    //     FontStyle, SymbolRenderingStrategy, uint32_t, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, SymbolEffectStrategy, uint32_t, PROPERTY_UPDATE_MEASURE_SELF);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(
+    //     FontStyle, SymbolEffectOptions, SymbolEffectOptions, PROPERTY_UPDATE_MEASURE_SELF);
+    // // fontscale
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, MinFontScale, float, PROPERTY_UPDATE_MEASURE);
+    // ACE_DEFINE_TEXT_PROPERTY_ITEM_WITH_GROUP(FontStyle, MaxFontScale, float, PROPERTY_UPDATE_MEASURE);
 
-
-//     // for XTS inspector
-//     std::string InspectorGetTextFont() const
-//     {
-//         TextStyle font;
-//         if (GetFontFamily().has_value()) {
-//             font.SetFontFamilies(GetFontFamily().value());
-//         }
-//         if (GetFontSize().has_value()) {
-//             font.SetFontSize(GetFontSize().value());
-//         }
-//         if (GetItalicFontStyle().has_value()) {
-//             font.SetFontStyle(GetItalicFontStyle().value());
-//         }
-//         if (GetFontWeight().has_value()) {
-//             font.SetFontWeight(GetFontWeight().value());
-//         }
-//         return V2::GetTextStyleInJson(font);
-//     }
+    // // for XTS inspector
+    // std::string InspectorGetTextFont() const
+    // {
+    //     TextStyle font;
+    //     if (GetFontFamily().has_value()) {
+    //         font.SetFontFamilies(GetFontFamily().value());
+    //     }
+    //     if (GetFontSize().has_value()) {
+    //         font.SetFontSize(GetFontSize().value());
+    //     }
+    //     if (GetItalicFontStyle().has_value()) {
+    //         font.SetFontStyle(GetItalicFontStyle().value());
+    //     }
+    //     if (GetFontWeight().has_value()) {
+    //         font.SetFontWeight(GetFontWeight().value());
+    //     }
+    //     return V2::GetTextStyleInJson(font);
+    // }
     std::string GetCopyOptionString() const;
 
     void UpdateTextColorByRender(const Color &value)
@@ -254,6 +254,7 @@ public:
 
     // Used to mark whether a paragraph needs to be recreated for Measure.
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(NeedReCreateParagraph, bool);
+
     // [TODO]
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(TextColorFlagByUser, bool, PROPERTY_UPDATE_NORMAL);
 

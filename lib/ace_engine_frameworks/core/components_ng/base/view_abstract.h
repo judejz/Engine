@@ -40,16 +40,17 @@
 // #include "core/components/common/properties/shadow.h"
 // #include "core/components/common/properties/shared_transition_option.h"
 // #include "core/components_ng/event/focus_box.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/pattern/menu/menu_pattern.h"
 // #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/calc_length.h"
 // #include "core/components_ng/property/gradient_property.h"
-// #include "core/components_ng/property/measure_property.h"
+#include "core/components_ng/property/measure_property.h"
 // #include "core/components_ng/property/menu_property.h"
 // #include "core/components_ng/property/overlay_property.h"
 // #include "core/components_ng/property/progress_mask_property.h"
 // #include "core/components_ng/property/transition_property.h"
+#include "core/gestures/gesture_event.h" // [TODO] remove this line
 
 namespace OHOS::Ace::NG {
 // struct OptionParam {
@@ -276,9 +277,9 @@ public:
 
 //     static void SetTransformMatrix(const Matrix4 &matrix);
 
-//     // event
-//     static void SetOnClick(GestureEventFunc &&clickEventFunc,
-//         double distanceThreshold = std::numeric_limits<double>::infinity());
+    // event
+    static void SetOnClick(GestureEventFunc &&clickEventFunc,
+        double distanceThreshold = std::numeric_limits<double>::infinity());
 //     static void SetOnGestureJudgeBegin(GestureJudgeFunc &&gestureJudgeFunc);
 //     static void SetOnTouchIntercept(TouchInterceptFunc &&touchInterceptFunc);
 //     static void SetShouldBuiltInRecognizerParallelWith(
