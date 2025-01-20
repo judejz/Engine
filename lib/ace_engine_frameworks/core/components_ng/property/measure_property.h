@@ -31,7 +31,7 @@
 // #include "core/common/ace_application_info.h"
 // #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/calc_length.h"
-// #include "core/pipeline/pipeline_base.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace::NG {
 const std::string BORDERZERO = "0.0";
@@ -186,19 +186,19 @@ struct MeasureProperty {
     std::optional<CalcSize> maxSize;
     std::optional<CalcSize> selfIdealSize;
 
-//     [TODO] method below: 
-//     void Reset()
-//     {
-//         minSize.reset();
-//         maxSize.reset();
-//         selfIdealSize.reset();
-//     }
+    // [TODO] methods below :
+    // void Reset()
+    // {
+    //     minSize.reset();
+    //     maxSize.reset();
+    //     selfIdealSize.reset();
+    // }
 
-//     bool operator==(const MeasureProperty& measureProperty) const
-//     {
-//         return (minSize == measureProperty.minSize) && (maxSize == measureProperty.maxSize) &&
-//                (selfIdealSize == measureProperty.selfIdealSize);
-//     }
+    // bool operator==(const MeasureProperty& measureProperty) const
+    // {
+    //     return (minSize == measureProperty.minSize) && (maxSize == measureProperty.maxSize) &&
+    //            (selfIdealSize == measureProperty.selfIdealSize);
+    // }
 
     bool UpdateSelfIdealSizeWithCheck(const CalcSize& size)
     {
@@ -368,152 +368,135 @@ struct MeasureProperty {
 //     }
 };
 
-// template<typename T>
-// struct PaddingPropertyT {
-//     std::optional<T> left;
-//     std::optional<T> right;
-//     std::optional<T> top;
-//     std::optional<T> bottom;
-//     std::optional<T> start;
-//     std::optional<T> end;
+template<typename T>
+struct PaddingPropertyT {
+    std::optional<T> left;
+    std::optional<T> right;
+    std::optional<T> top;
+    std::optional<T> bottom;
+    std::optional<T> start;
+    std::optional<T> end;
 
-//     void SetEdges(const T& padding)
-//     {
-//         left = padding;
-//         right = padding;
-//         top = padding;
-//         bottom = padding;
-//     }
+    void SetEdges(const T& padding)
+    {
+        left = padding;
+        right = padding;
+        top = padding;
+        bottom = padding;
+    }
 
-//     void SetEdges(const T& leftValue, const T& rightValue, const T& topValue, const T& bottomValue)
-//     {
-//         left = leftValue;
-//         right = rightValue;
-//         top = topValue;
-//         bottom = bottomValue;
-//     }
+    void SetEdges(const T& leftValue, const T& rightValue, const T& topValue, const T& bottomValue)
+    {
+        left = leftValue;
+        right = rightValue;
+        top = topValue;
+        bottom = bottomValue;
+    }
 
-//     bool operator==(const PaddingPropertyT& value) const
-//     {
-//         return (left == value.left) && (right == value.right) && (top == value.top) && (bottom == value.bottom);
-//     }
+    bool operator==(const PaddingPropertyT& value) const
+    {
+        return (left == value.left) && (right == value.right) && (top == value.top) && (bottom == value.bottom);
+    }
 
-//     bool operator!=(const PaddingPropertyT& value) const
-//     {
-//         return !(*this == value);
-//     }
+    bool operator!=(const PaddingPropertyT& value) const
+    {
+        return !(*this == value);
+    }
 
-//     bool UpdateWithCheck(const PaddingPropertyT& value)
-//     {
-//         if (value.start.has_value() || value.end.has_value()) {
-//             return UpdateLocalizedPadding(value);
-//         }
-//         start.reset();
-//         end.reset();
-//         if (*this != value) {
-//             left = value.left;
-//             right = value.right;
-//             top = value.top;
-//             bottom = value.bottom;
-//             return true;
-//         }
-//         return false;
-//     }
+    bool UpdateWithCheck(const PaddingPropertyT& value)
+    {
+        if (value.start.has_value() || value.end.has_value()) {
+            return UpdateLocalizedPadding(value);
+        }
+        start.reset();
+        end.reset();
+        if (*this != value) {
+            left = value.left;
+            right = value.right;
+            top = value.top;
+            bottom = value.bottom;
+            return true;
+        }
+        return false;
+    }
 
-//     bool UpdateLocalizedPadding(const PaddingPropertyT& value)
-//     {
-//         bool needUpdate = false;
-//         if (value.start.has_value() && start != value.start) {
-//             start = value.start;
-//             needUpdate = true;
-//         }
-//         if (value.end.has_value() && end != value.end) {
-//             end = value.end;
-//             needUpdate = true;
-//         }
-//         if (value.top.has_value() && top != value.top && (value.start.has_value() || value.end.has_value())) {
-//             top = value.top;
-//             needUpdate = true;
-//         }
-//         if (value.bottom.has_value() && bottom != value.bottom && (value.start.has_value() || value.end.has_value())) {
-//             bottom = value.bottom;
-//             needUpdate = true;
-//         }
-//         checkNeedReset(value);
-//         return needUpdate;
-//     }
+    bool UpdateLocalizedPadding(const PaddingPropertyT& value)
+    {
+        bool needUpdate = false;
+        if (value.start.has_value() && start != value.start) {
+            start = value.start;
+            needUpdate = true;
+        }
+        if (value.end.has_value() && end != value.end) {
+            end = value.end;
+            needUpdate = true;
+        }
+        if (value.top.has_value() && top != value.top) {
+            top = value.top;
+            needUpdate = true;
+        }
+        if (value.bottom.has_value() && bottom != value.bottom) {
+            bottom = value.bottom;
+            needUpdate = true;
+        }
+        return needUpdate;
+    }
 
-//     void checkNeedReset(const PaddingPropertyT& value)
-//     {
-//         auto isGreatThanFourteen =
-//             AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_FOURTEEN);
-//         if (!value.start.has_value() && start.has_value() && isGreatThanFourteen) {
-//             start.reset();
-//         }
-//         if (!value.end.has_value() && end.has_value() && isGreatThanFourteen) {
-//             end.reset();
-//         }
-//         if (!value.top.has_value() && top.has_value() && isGreatThanFourteen) {
-//             top.reset();
-//         }
-//         if (!value.bottom.has_value() && bottom.has_value() && isGreatThanFourteen) {
-//             bottom.reset();
-//         }
-//     }
+    // [TODO] methods below :
+    // std::string ToString() const
+    // {
+    //     std::string str;
+    //     str.append("[").append(left.has_value() ? left->ToString() : "NA");
+    //     str.append(",").append(right.has_value() ? right->ToString() : "NA");
+    //     str.append(",").append(top.has_value() ? top->ToString() : "NA");
+    //     str.append(",").append(bottom.has_value() ? bottom->ToString() : "NA").append("]");
+    //     return str;
+    // }
+    // std::string ToJsonString() const
+    // {
+    //     if (top == right && right == bottom && bottom == left) {
+    //         if (top.has_value()) {
+    //             return top->ToString();
+    //         }
+    //         return "0.0";
+    //     }
+    //     auto jsonValue = JsonUtil::Create(true);
+    //     jsonValue->Put("top", top.has_value() ? top->ToString().c_str() : T{}.ToString().c_str());
+    //     jsonValue->Put("right", right.has_value() ? right->ToString().c_str() : T{}.ToString().c_str());
+    //     jsonValue->Put("bottom", bottom.has_value() ? bottom->ToString().c_str() : T{}.ToString().c_str());
+    //     jsonValue->Put("left", left.has_value() ? left->ToString().c_str() : T{}.ToString().c_str());
+    //     return jsonValue->ToString();
+    // }
 
-//     std::string ToString() const
-//     {
-//         std::string str;
-//         str.append("[").append(left.has_value() ? left->ToString() : "NA");
-//         str.append(",").append(right.has_value() ? right->ToString() : "NA");
-//         str.append(",").append(top.has_value() ? top->ToString() : "NA");
-//         str.append(",").append(bottom.has_value() ? bottom->ToString() : "NA").append("]");
-//         return str;
-//     }
-//     std::string ToJsonString() const
-//     {
-//         if (top == right && right == bottom && bottom == left) {
-//             if (top.has_value()) {
-//                 return top->ToString();
-//             }
-//             return "0.0";
-//         }
-//         auto jsonValue = JsonUtil::Create(true);
-//         jsonValue->Put("top", top.has_value() ? top->ToString().c_str() : T{}.ToString().c_str());
-//         jsonValue->Put("right", right.has_value() ? right->ToString().c_str() : T{}.ToString().c_str());
-//         jsonValue->Put("bottom", bottom.has_value() ? bottom->ToString().c_str() : T{}.ToString().c_str());
-//         jsonValue->Put("left", left.has_value() ? left->ToString().c_str() : T{}.ToString().c_str());
-//         return jsonValue->ToString();
-//     }
+    // static PaddingPropertyT FromJsonString(const std::string& str)
+    // {
+    //     PaddingPropertyT property;
 
-//     static PaddingPropertyT FromJsonString(const std::string& str)
-//     {
-//         PaddingPropertyT property;
+    //     if (str.empty()) {
+    //         LOGE("UITree |ERROR| empty string");
+    //         return property;
+    //     }
 
-//         if (str.empty()) {
-//             LOGE("UITree |ERROR| empty string");
-//             return property;
-//         }
+    //     if (str[0] >= '0' && str[0] <= '9') {
+    //         property.top = property.right = property.bottom = property.left = T::FromString(str);
+    //     } else if (str[0] == '{') {
+    //         auto json = JsonUtil::ParseJsonString(str);
+    //         if (!json->IsValid()) {
+    //             return property;
+    //         }
+    //         property.top = T::FromString(json->GetString("top"));
+    //         property.right = T::FromString(json->GetString("right"));
+    //         property.bottom = T::FromString(json->GetString("bottom"));
+    //         property.left = T::FromString(json->GetString("left"));
+    //     } else {
+    //         LOGE("UITree |ERROR| invalid str=%{public}s", str.c_str());
+    //     }
 
-//         if (str[0] >= '0' && str[0] <= '9') {
-//             property.top = property.right = property.bottom = property.left = T::FromString(str);
-//         } else if (str[0] == '{') {
-//             auto json = JsonUtil::ParseJsonString(str);
-//             if (!json->IsValid()) {
-//                 return property;
-//             }
-//             property.top = T::FromString(json->GetString("top"));
-//             property.right = T::FromString(json->GetString("right"));
-//             property.bottom = T::FromString(json->GetString("bottom"));
-//             property.left = T::FromString(json->GetString("left"));
-//         } else {
-//             LOGE("UITree |ERROR| invalid str=%{public}s", str.c_str());
-//         }
+    //     return property;
+    // }
+};
 
-//         return property;
-//     }
-// };
-
+// [TODO] methods below :
 // template<>
 // struct PaddingPropertyT<float> {
 //     std::optional<float> left;
@@ -678,7 +661,7 @@ struct MeasureProperty {
 //     }
 // };
 
-// using PaddingProperty = PaddingPropertyT<CalcLength>;
+using PaddingProperty = PaddingPropertyT<CalcLength>;
 // using MarginProperty = PaddingProperty;
 // using PaddingPropertyF = PaddingPropertyT<float>;
 // using MarginPropertyF = PaddingPropertyT<float>;

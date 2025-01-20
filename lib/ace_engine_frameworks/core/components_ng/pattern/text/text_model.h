@@ -30,7 +30,7 @@
 // #include "core/components/box/drag_drop_event.h"
 #include "core/components/common/properties/color.h"
 // #include "core/components/hyperlink/hyperlink_theme.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/pattern/text/layout_info_interface.h"
 // #include "core/components_ng/pattern/text/text_menu_extension.h"
 // [TODO]
@@ -97,6 +97,7 @@ public:
 //     virtual void SetFont(const Font& value) = 0;
     virtual void SetFontSize(const Dimension& value) = 0;
     virtual void SetTextColor(const Color& value) = 0;
+//     virtual void ResetTextColor() = 0;
 //     virtual void SetTextShadow(const std::vector<Shadow>& value) = 0;
     virtual void SetItalicFontStyle(Ace::FontStyle value) = 0;
     virtual void SetFontWeight(FontWeight value) = 0;

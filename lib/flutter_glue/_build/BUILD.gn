@@ -14,7 +14,7 @@
 import("//build/config/cxx.gni")
 import("//framework/bridge/_build/bridge.gni")
 
-framework_shared_library("flutter_glue") {
+ace_shared_library("flutter_glue") {
   sources = [
     "../flutter_glue.cpp"
   ]

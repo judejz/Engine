@@ -179,28 +179,29 @@ public:
      */
     int GetWeakRefCount();
 
-    /**
-     * @brief Sets the number of attempts to increment.
-     */
-    void SetAttemptAcquire();
+// [TODO] methods below :
+//     /**
+//      * @brief Sets the number of attempts to increment.
+//      */
+//     void SetAttemptAcquire();
 
-    /**
-     * @brief Get the current times of attempts,this interface is only for IPC use.
-     */
-    int GetAttemptAcquire();
+//     /**
+//      * @brief Get the current times of attempts,this interface is only for IPC use.
+//      */
+//     int GetAttemptAcquire();
 
-    /**
-     * @brief Check if the number of attempts is greater than 0.
-     *
-     * @return `true` if the number of attempts is greater than 0;
-     * `false` otherwise.
-     */
-    bool IsAttemptAcquireSet();
+//     /**
+//      * @brief Check if the number of attempts is greater than 0.
+//      *
+//      * @return `true` if the number of attempts is greater than 0;
+//      * `false` otherwise.
+//      */
+//     bool IsAttemptAcquireSet();
 
-    /**
-     * @brief Clears number of attempts to increment.
-     */
-    void ClearAttemptAcquire();
+//     /**
+//      * @brief Clears number of attempts to increment.
+//      */
+//     void ClearAttemptAcquire();
 
     /**
      * @brief Attempts to increment the count of strong references to the
@@ -212,15 +213,15 @@ public:
      */
     bool AttemptIncStrongRef(const void *objectId, int &outCount);
 
-    // Only for IPC use.
-    /**
-     * @brief Attempts to increment the count of strong references to the
-     * the corresponding RefBase object by 1 (simplified).
-     *
-     * @return `true` if the attempt is successful; `false` otherwise.
-     * @note Only for IPC use.
-     */
-    bool AttemptIncStrong(const void *objectId);
+//     // Only for IPC use.
+//     /**
+//      * @brief Attempts to increment the count of strong references to the
+//      * the corresponding RefBase object by 1 (simplified).
+//      *
+//      * @return `true` if the attempt is successful; `false` otherwise.
+//      * @note Only for IPC use.
+//      */
+//     bool AttemptIncStrong(const void *objectId);
 
     /**
      * @brief Checks if the corresponding RefBase object
@@ -230,35 +231,36 @@ public:
      */
     bool IsLifeTimeExtended();
 
-    /**
-     * @brief Extends the life-time of corresponding RefBase object.
-     *
-     * This allows the corresponding object keep alive
-     * even if there is no strong reference.
-     * @note The RefBase object will be deallocated
-     * if the count of weak references also reaches 0.
-     */
-    void ExtendObjectLifetime();
+//     /**
+//      * @brief Extends the life-time of corresponding RefBase object.
+//      *
+//      * This allows the corresponding object keep alive
+//      * even if there is no strong reference.
+//      * @note The RefBase object will be deallocated
+//      * if the count of weak references also reaches 0.
+//      */
+//     void ExtendObjectLifetime();
 
-#ifdef OHOS_PLATFORM
-    using CanPromote = std::function<bool()>;
+// #ifdef OHOS_PLATFORM
+//     using CanPromote = std::function<bool()>;
 
-    void SetCanPromote(const CanPromote& canPromote);
+//     void SetCanPromote(const CanPromote& canPromote);
 
-    void RemoveCanPromote();
+//     void RemoveCanPromote();
 
-    bool IsCanPromoteValid();
-#endif
+//     bool IsCanPromoteValid();
+// #endif
 
-#if ((defined DEBUG_REFBASE) && (!defined TRACK_ALL))
-    /**
-     * @brief Enables tracking. It is applicable to debugging only.
-     */
-    void EnableTracker();
-#endif
+// #if ((defined DEBUG_REFBASE) && (!defined TRACK_ALL))
+//     /**
+//      * @brief Enables tracking. It is applicable to debugging only.
+//      */
+//     void EnableTracker();
+// #endif
 
 private:
-    void DebugRefBase(const void *objectId);
+// [TODO] all below :
+//     void DebugRefBase(const void *objectId);
 
     std::atomic<int> atomicStrong_; // = (num of sptr) or Initial-value
     std::atomic<int> atomicWeak_; // = (num of sptr)+(num of WeakRefCounter)
@@ -267,24 +269,24 @@ private:
     std::atomic<int> atomicAttempt_; // Number of attempts
     RefPtrCallback callback_ = nullptr; // Callback function to deallocate the corresponding RefBase object
     static constexpr unsigned int FLAG_EXTEND_LIFE_TIME = 0x00000002; // Extended life-time bit to be set via logic-OR
-#ifdef OHOS_PLATFORM
-    CanPromote canPromote_ = nullptr;
-#endif
-#ifdef DEBUG_REFBASE
-#ifdef TRACK_ALL
-    bool enableTrack = true;
-#else
-    bool enableTrack = false;
-#endif
-    std::mutex trackerMutex;  // To ensure refTracker be thread-safe
-#ifdef PRINT_TRACK_AT_ONCE
-    void PrintRefs(const void* objectId);
-#else
-    RefTracker* refTracker = nullptr;
-    void GetNewTrace(const void* objectId);
-    void PrintTracker();
-#endif
-#endif
+// #ifdef OHOS_PLATFORM
+//     CanPromote canPromote_ = nullptr;
+// #endif
+// #ifdef DEBUG_REFBASE
+// #ifdef TRACK_ALL
+//     bool enableTrack = true;
+// #else
+//     bool enableTrack = false;
+// #endif
+//     std::mutex trackerMutex;  // To ensure refTracker be thread-safe
+// #ifdef PRINT_TRACK_AT_ONCE
+//     void PrintRefs(const void* objectId);
+// #else
+//     RefTracker* refTracker = nullptr;
+//     void GetNewTrace(const void* objectId);
+//     void PrintTracker();
+// #endif
+// #endif
 };
 
 /**
@@ -417,14 +419,15 @@ public:
      */
     virtual void RefPtrCallback();
 
-    /**
-     * @brief Extends the life time of the RefBase object.
-     *
-     * @note The object whose life time has been extended will not be
-     * deallocated if the count of weak references, instead of strong
-     * references, reaches 0.
-     */
-    void ExtendObjectLifetime();
+// [TODO] all methods below :
+//     /**
+//      * @brief Extends the life time of the RefBase object.
+//      *
+//      * @note The object whose life time has been extended will not be
+//      * deallocated if the count of weak references, instead of strong
+//      * references, reaches 0.
+//      */
+//     void ExtendObjectLifetime();
 
     /**
      * @brief Increments the count of strong references.
@@ -447,15 +450,15 @@ public:
      */
     void DecStrongRef(const void *objectId);
 
-    /**
-     * @brief Gets the count of strong references.
-     *
-     * @return Count of strong references. The value is 0 if the
-     * corresponding RefCounter object does not exist.
-     * @note This function is valid only when corresponding RefCounter
-     * object exists.
-     */
-    int GetSptrRefCount();
+//     /**
+//      * @brief Gets the count of strong references.
+//      *
+//      * @return Count of strong references. The value is 0 if the
+//      * corresponding RefCounter object does not exist.
+//      * @note This function is valid only when corresponding RefCounter
+//      * object exists.
+//      */
+//     int GetSptrRefCount();
 
    /**
     * @brief Creates a weak reference to this RefBase object.
@@ -467,12 +470,12 @@ public:
     */
     WeakRefCounter *CreateWeakRef(void *cookie);
 
-    /**
-     * @brief Gets the pointer to corresponding counter object.
-     *
-     * @return Pointer to the counter object.
-     */
-    RefCounter *GetRefCounter() const;
+//     /**
+//      * @brief Gets the pointer to corresponding counter object.
+//      *
+//      * @return Pointer to the counter object.
+//      */
+//     RefCounter *GetRefCounter() const;
 
     /**
      * @brief Increments the count of weak references.
@@ -490,76 +493,76 @@ public:
      */
     void DecWeakRef(const void *objectId);
 
-    /**
-     * @brief Gets the count of weak references.
-     *
-     * @return Count of weak references. The value is 0 if the corresponding
-     * RefCounter object does not exist.
-     */
-    int GetWptrRefCount();
+//     /**
+//      * @brief Gets the count of weak references.
+//      *
+//      * @return Count of weak references. The value is 0 if the corresponding
+//      * RefCounter object does not exist.
+//      */
+//     int GetWptrRefCount();
 
-    /**
-     * @brief Attempts to increment the count of strong references.
-     *
-     * `OnFirstStrongRef()`, which is an empty function by default, will be
-     * called when the first strong reference is established.
-     *
-     * @return `true` if the increment is successful; `false` otherwise.
-     * @note The count of attempts will increment by 1
-     * after a successful increment.
-     */
-    bool AttemptAcquire(const void *objectId);
+//     /**
+//      * @brief Attempts to increment the count of strong references.
+//      *
+//      * `OnFirstStrongRef()`, which is an empty function by default, will be
+//      * called when the first strong reference is established.
+//      *
+//      * @return `true` if the increment is successful; `false` otherwise.
+//      * @note The count of attempts will increment by 1
+//      * after a successful increment.
+//      */
+//     bool AttemptAcquire(const void *objectId);
 
-    /**
-     * @brief Check attempt acquire is setted,this interface is only for IPC use.
-     * This interface must come after the RefBase::AttemptIncStrong or RefBase::AttemptAcquire function,
-     * And ensuring thread safety in multi-threaded scenarios.
-     *
-     * @note This fuction is extracted from `IncStrongRef()`
-     * It is only for IPC use.
-     */
-    void CheckIsAttemptAcquireSet(const void *objectId);
+//     /**
+//      * @brief Check attempt acquire is setted,this interface is only for IPC use.
+//      * This interface must come after the RefBase::AttemptIncStrong or RefBase::AttemptAcquire function,
+//      * And ensuring thread safety in multi-threaded scenarios.
+//      *
+//      * @note This fuction is extracted from `IncStrongRef()`
+//      * It is only for IPC use.
+//      */
+//     void CheckIsAttemptAcquireSet(const void *objectId);
 
-    /**
-     * @brief Attempts to increment the count of strong references.
-     *
-     * `OnFirstStrongRef()`, which is an empty function by default, will be
-     * called when the first strong reference is established.
-     * @return `true` if the increment is successful; `false` otherwise.
-     * @note Use this function in the copy constructor of sptr in scenario of
-     * interaction between sptr and wptr. Avoid using it independently.
-     */
-    bool AttemptIncStrongRef(const void *objectId);
+//     /**
+//      * @brief Attempts to increment the count of strong references.
+//      *
+//      * `OnFirstStrongRef()`, which is an empty function by default, will be
+//      * called when the first strong reference is established.
+//      * @return `true` if the increment is successful; `false` otherwise.
+//      * @note Use this function in the copy constructor of sptr in scenario of
+//      * interaction between sptr and wptr. Avoid using it independently.
+//      */
+//     bool AttemptIncStrongRef(const void *objectId);
 
-    // Only for IPC use.
-    /**
-     * @brief Attempts to increment the count of strong references.
-     *
-     * @return `true` if the increment is successful; `false` otherwise.
-     * @note If the operation is successful, the count of successful attempts
-     * will increment by 1.
-     * @note This function is a simplified version of `AttemptAcquire`.
-     * It is only for IPC use.
-     */
-    bool AttemptIncStrong(const void *objectId);
+//     // Only for IPC use.
+//     /**
+//      * @brief Attempts to increment the count of strong references.
+//      *
+//      * @return `true` if the increment is successful; `false` otherwise.
+//      * @note If the operation is successful, the count of successful attempts
+//      * will increment by 1.
+//      * @note This function is a simplified version of `AttemptAcquire`.
+//      * It is only for IPC use.
+//      */
+//     bool AttemptIncStrong(const void *objectId);
 
-    /**
-     * @brief Checks if the count of successful attempts is greater than 0.
-     *
-     * @return `true` if the count of successful attempts is greater than 0;
-     * `false` if the count of successful attempts is not greater than 0
-     * or the corresponding RefCounter object does not exist.
-     */
-    bool IsAttemptAcquireSet();
+//     /**
+//      * @brief Checks if the count of successful attempts is greater than 0.
+//      *
+//      * @return `true` if the count of successful attempts is greater than 0;
+//      * `false` if the count of successful attempts is not greater than 0
+//      * or the corresponding RefCounter object does not exist.
+//      */
+//     bool IsAttemptAcquireSet();
 
-    /**
-     * @brief Checks if the life time of this RefBase object has been extended.
-     *
-     * @return `true` if the life time of this RefBase object has been extended;
-     * `false` if the RefBase object has a normal life time or the corresponding
-     * RefCounter object does not exist.
-     */
-    bool IsExtendLifeTimeSet();
+//     /**
+//      * @brief Checks if the life time of this RefBase object has been extended.
+//      *
+//      * @return `true` if the life time of this RefBase object has been extended;
+//      * `false` if the RefBase object has a normal life time or the corresponding
+//      * RefCounter object does not exist.
+//      */
+//     bool IsExtendLifeTimeSet();
 
     /**
      * @brief Called when the first strong reference is established.
@@ -575,29 +578,29 @@ public:
      */
     virtual void OnLastStrongRef(const void *);
 
-    /**
-     * @brief Called when the last weak reference is deleted.
-     *
-     * @note It is an empty function by default.
-     */
-    virtual void OnLastWeakRef(const void *);
+//     /**
+//      * @brief Called when the last weak reference is deleted.
+//      *
+//      * @note It is an empty function by default.
+//      */
+//     virtual void OnLastWeakRef(const void *);
 
-    /**
-     * @brief Called when `wptr::Promote()` is invoked.
-     *
-     * @return `true` if success; `false` otherwise.
-     */
-    virtual bool OnAttemptPromoted(const void *);
+//     /**
+//      * @brief Called when `wptr::Promote()` is invoked.
+//      *
+//      * @return `true` if success; `false` otherwise.
+//      */
+//     virtual bool OnAttemptPromoted(const void *);
 
-    /**
-     * @brief Enables tracking of the RefBase object. This function will
-     * be implemented only if DEBUG_REFBASE, but not TRACK_ALL, is defined.
-     */
-    void EnableTracker();
+//     /**
+//      * @brief Enables tracking of the RefBase object. This function will
+//      * be implemented only if DEBUG_REFBASE, but not TRACK_ALL, is defined.
+//      */
+//     void EnableTracker();
 
-#ifdef OHOS_PLATFORM
-    virtual bool CanPromote();
-#endif
+// #ifdef OHOS_PLATFORM
+//     virtual bool CanPromote();
+// #endif
 
 private:
     RefCounter *refs_ = nullptr; // Pointer to the corresponding reference

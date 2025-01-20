@@ -15,14 +15,16 @@
 
 #include "core/components_ng/pattern/button/button_model_ng.h"
 
+// [TODO]
 #include "base/utils/utils.h"
 #include "core/components/button/button_theme.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/button/button_event_hub.h"
+// #include "core/components_ng/pattern/button/button_event_hub.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
+#include "core/pipeline_ng/pipeline_context.h" // [TODO] remove this line
 
 namespace OHOS::Ace::NG {
 // [TODO] all methods below :
@@ -200,47 +202,50 @@ void ButtonModelNG::SetFontFamily(const std::vector<std::string>& fontFamily)
 void ButtonModelNG::CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren)
 {
     CreateWithLabel(para.label.value());
-    SetTypeAndStateEffect(para.type, para.stateEffect);
-    SetButtonStyle(para.buttonStyleMode);
-    SetControlSize(para.controlSize);
-    SetRole(para.buttonRole);
+    // [TODO] some properties
+    // SetTypeAndStateEffect(para.type, para.stateEffect);
+    // SetButtonStyle(para.buttonStyleMode);
+    // SetControlSize(para.controlSize);
+    // SetRole(para.buttonRole);
 }
 
-// void ButtonModelNG::CreateWithLabel(const std::string& label)
-// {
-//     auto* stack = ViewStackProcessor::GetInstance();
-//     auto nodeId = stack->ClaimNodeId();
-//     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::BUTTON_ETS_TAG, nodeId);
-//     auto buttonNode = FrameNode::GetOrCreateFrameNode(
-//         V2::BUTTON_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
-//     CHECK_NULL_VOID(buttonNode);
-//     if (buttonNode->GetChildren().empty()) {
-//         auto textNode = FrameNode::CreateFrameNode(
-//             V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
-//         CHECK_NULL_VOID(textNode);
-//         textNode->SetInternal();
-//         SetTextDefaultStyle(textNode, label);
-//         buttonNode->AddChild(textNode);
-//     }
-//     auto buttonAccessibilityProperty = buttonNode->GetAccessibilityProperty<AccessibilityProperty>();
-//     CHECK_NULL_VOID(buttonAccessibilityProperty);
-//     buttonAccessibilityProperty->SetText(label);
-//     stack->Push(buttonNode);
-//     ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, Label, label);
-//     auto layoutProperty = buttonNode->GetLayoutProperty();
-//     CHECK_NULL_VOID(layoutProperty);
-//     if (layoutProperty->GetPaddingProperty()) {
-//         return;
-//     }
-//     auto context = PipelineBase::GetCurrentContextSafely();
-//     CHECK_NULL_VOID(context);
-//     auto buttonTheme = context->GetTheme<ButtonTheme>();
-//     CHECK_NULL_VOID(buttonTheme);
-//     auto padding = buttonTheme->GetPadding();
-//     PaddingProperty defaultPadding = { CalcLength(padding.Left()), CalcLength(padding.Right()),
-//         CalcLength(padding.Top()), CalcLength(padding.Bottom()), std::nullopt, std::nullopt };
-//     ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, Padding, defaultPadding);
-// }
+void ButtonModelNG::CreateWithLabel(const std::string& label)
+{
+    auto* stack = ViewStackProcessor::GetInstance();
+    auto nodeId = stack->ClaimNodeId();
+    // [TODO]
+    // ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::BUTTON_ETS_TAG, nodeId);
+    auto buttonNode = FrameNode::GetOrCreateFrameNode(
+        V2::BUTTON_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<ButtonPattern>(); });
+    CHECK_NULL_VOID(buttonNode);
+    if (buttonNode->GetChildren().empty()) {
+        auto textNode = FrameNode::CreateFrameNode(
+            V2::TEXT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<TextPattern>());
+        CHECK_NULL_VOID(textNode);
+        textNode->SetInternal();
+        SetTextDefaultStyle(textNode, label);
+        buttonNode->AddChild(textNode);
+    }
+    // [TODO]
+    // auto buttonAccessibilityProperty = buttonNode->GetAccessibilityProperty<AccessibilityProperty>();
+    // CHECK_NULL_VOID(buttonAccessibilityProperty);
+    // buttonAccessibilityProperty->SetText(label);
+    stack->Push(buttonNode);
+    ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, Label, label);
+    auto layoutProperty = buttonNode->GetLayoutProperty();
+    CHECK_NULL_VOID(layoutProperty);
+    if (layoutProperty->GetPaddingProperty()) {
+        return;
+    }
+    auto context = PipelineBase::GetCurrentContextSafely();
+    CHECK_NULL_VOID(context);
+    auto buttonTheme = context->GetTheme<ButtonTheme>();
+    CHECK_NULL_VOID(buttonTheme);
+    auto padding = buttonTheme->GetPadding();
+    PaddingProperty defaultPadding = { CalcLength(padding.Left()), CalcLength(padding.Right()),
+        CalcLength(padding.Top()), CalcLength(padding.Bottom()), std::nullopt, std::nullopt };
+    ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, Padding, defaultPadding);
+}
 
 // void ButtonModelNG::SetLabel(FrameNode* frameNode, const char* label)
 // {
@@ -436,22 +441,24 @@ void ButtonModelNG::Create(const CreateWithPara& para, std::list<RefPtr<Componen
 //     buttonEventHub->SetStateEffect(stateEffect.value_or(true));
 // }
 
-// void ButtonModelNG::SetTextDefaultStyle(const RefPtr<FrameNode>& textNode, const std::string& label)
-// {
-//     CHECK_NULL_VOID(textNode);
-//     auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
-//     CHECK_NULL_VOID(textLayoutProperty);
-//     auto context = textNode->GetContext();
-//     CHECK_NULL_VOID(context);
-//     auto buttonTheme = context->GetTheme<ButtonTheme>();
-//     CHECK_NULL_VOID(buttonTheme);
-//     auto textStyle = buttonTheme->GetTextStyle();
-//     textLayoutProperty->UpdateContent(label);
-//     textLayoutProperty->UpdateTextOverflow(TextOverflow::ELLIPSIS);
-//     textLayoutProperty->UpdateMaxLines(buttonTheme->GetTextMaxLines());
-//     textLayoutProperty->UpdateFontWeight(textStyle.GetFontWeight());
-//     textLayoutProperty->UpdateAdaptFontSizeStep(Dimension(1.0, DimensionUnit::FP));
-// }
+void ButtonModelNG::SetTextDefaultStyle(const RefPtr<FrameNode>& textNode, const std::string& label)
+{
+    CHECK_NULL_VOID(textNode);
+    auto textLayoutProperty = textNode->GetLayoutProperty<TextLayoutProperty>();
+    CHECK_NULL_VOID(textLayoutProperty);
+    auto context = textNode->GetContext();
+    CHECK_NULL_VOID(context);
+    auto buttonTheme = context->GetTheme<ButtonTheme>();
+    CHECK_NULL_VOID(buttonTheme);
+    auto textStyle = buttonTheme->GetTextStyle();
+    textLayoutProperty->UpdateContent(label);
+    // [TODO]
+    // textLayoutProperty->UpdateTextOverflow(TextOverflow::ELLIPSIS);
+    // textLayoutProperty->UpdateMaxLines(buttonTheme->GetTextMaxLines());
+    textLayoutProperty->UpdateFontWeight(textStyle.GetFontWeight());
+    // [TODO]
+    // textLayoutProperty->UpdateAdaptFontSizeStep(Dimension(1.0, DimensionUnit::FP));
+}
 
 // void ButtonModelNG::SetFontSize(FrameNode* frameNode, const Dimension& fontSize)
 // {

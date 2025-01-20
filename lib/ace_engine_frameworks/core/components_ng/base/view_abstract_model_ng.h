@@ -33,14 +33,14 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model.h"
 // #include "core/components_ng/base/view_stack_processor.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "core/components_ng/pattern/menu/menu_pattern.h"
 // #include "core/components_ng/property/border_property.h"
 // #include "core/components_ng/property/calc_length.h"
-// #include "core/components_ng/property/measure_property.h"
+#include "core/components_ng/property/measure_property.h"
 // #include "core/components_ng/property/overlay_property.h"
 // #include "core/components_ng/property/property.h"
-// #include "core/image/image_source_info.h"
+#include "core/image/image_source_info.h"
 // #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -914,10 +914,10 @@ public:
 //         ViewAbstract::SetClickEffectLevel(level, scaleValue);
 //     }
 
-//     void SetOnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc, double distanceThreshold) override
-//     {
-//         ViewAbstract::SetOnClick(std::move(tapEventFunc), distanceThreshold);
-//     }
+    void SetOnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc, double distanceThreshold) override
+    {
+        ViewAbstract::SetOnClick(std::move(tapEventFunc), distanceThreshold);
+    }
 
 //     void SetOnGestureJudgeBegin(NG::GestureJudgeFunc&& gestureJudgeFunc) override
 //     {

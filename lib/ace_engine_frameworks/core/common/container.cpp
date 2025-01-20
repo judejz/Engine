@@ -30,45 +30,45 @@ int32_t Container::CurrentId()
     return ContainerScope::CurrentId();
 }
 
-// [TODO]
-// int32_t Container::SafelyId()
-// {
-//     uint32_t containerCount = ContainerScope::ContainerCount();
-//     if (containerCount == 0) {
-//         return INSTANCE_ID_UNDEFINED;
-//     }
-//     if (containerCount == 1) {
-//         return ContainerScope::SingletonId();
-//     }
-//     int32_t currentId = ContainerScope::RecentActiveId();
-//     if (currentId >= 0) {
-//         return currentId;
-//     }
-//     currentId = ContainerScope::RecentForegroundId();
-//     if (currentId >= 0) {
-//         return currentId;
-//     }
-//     return ContainerScope::DefaultId();
-// }
+// [TODO] all methods below :
+int32_t Container::SafelyId()
+{
+    uint32_t containerCount = ContainerScope::ContainerCount();
+    if (containerCount == 0) {
+        return INSTANCE_ID_UNDEFINED;
+    }
+    if (containerCount == 1) {
+        return ContainerScope::SingletonId();
+    }
+    int32_t currentId = ContainerScope::RecentActiveId();
+    if (currentId >= 0) {
+        return currentId;
+    }
+    currentId = ContainerScope::RecentForegroundId();
+    if (currentId >= 0) {
+        return currentId;
+    }
+    return ContainerScope::DefaultId();
+}
 
-// int32_t Container::CurrentIdSafely()
-// {
-//     int32_t currentId = ContainerScope::CurrentId();
-//     if (currentId >= 0) {
-//         return currentId;
-//     }
-//     return SafelyId();
-// }
+int32_t Container::CurrentIdSafely()
+{
+    int32_t currentId = ContainerScope::CurrentId();
+    if (currentId >= 0) {
+        return currentId;
+    }
+    return SafelyId();
+}
 
 RefPtr<Container> Container::Current()
 {
     return AceEngine::Get().GetContainer(ContainerScope::CurrentId());
 }
 
-// RefPtr<Container> Container::CurrentSafely()
-// {
-//     return AceEngine::Get().GetContainer(Container::CurrentIdSafely());
-// }
+RefPtr<Container> Container::CurrentSafely()
+{
+    return AceEngine::Get().GetContainer(Container::CurrentIdSafely());
+}
 
 // RefPtr<Container> Container::CurrentSafelyWithCheck()
 // {

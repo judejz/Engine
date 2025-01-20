@@ -87,10 +87,10 @@ public:
 //         return magicItemProperty_;
 //     }
 
-//     const std::unique_ptr<PaddingProperty>& GetPaddingProperty() const
-//     {
-//         return padding_;
-//     }
+    const std::unique_ptr<PaddingProperty>& GetPaddingProperty() const
+    {
+        return padding_;
+    }
 
 //     const std::unique_ptr<PaddingProperty>& GetSafeAreaPaddingProperty() const
 //     {
@@ -145,7 +145,7 @@ public:
 //     }
 
 //     void LocalizedPaddingOrMarginChange(const PaddingProperty& value, std::unique_ptr<PaddingProperty>& padding);
-//     void UpdatePadding(const PaddingProperty& value);
+    void UpdatePadding(const PaddingProperty& value);
 //     void UpdateSafeAreaPadding(const PaddingProperty& value);
 //     void ResetSafeAreaPadding();
 
@@ -427,7 +427,7 @@ private:
 
     std::unique_ptr<MeasureProperty> calcLayoutConstraint_;
 //     std::unique_ptr<PaddingProperty> safeAreaPadding_;
-//     std::unique_ptr<PaddingProperty> padding_;
+    std::unique_ptr<PaddingProperty> padding_;
 //     std::unique_ptr<MarginProperty> margin_;
 //     std::optional<MarginPropertyF> marginResult_;
 

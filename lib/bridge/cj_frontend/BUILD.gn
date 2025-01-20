@@ -13,10 +13,13 @@
 
 import("//build/config/cxx.gni")
 
-framework_source_set("ffi") {
+import("//framework/napi_interfaces/_build/napi_interfaces.gni")
+import("//framework/commonlibrary_c_utils/_build/commonlibrary_c_utils.gni")
+
+ace_source_set("ffi") {
   include_dirs = [
-    "//framework/napi_interfaces/inner_api/cjffi/native",
-    "//framework/commonlibrary_c_utils/include",
+    "$cjffi_src_root/native",
+    "$c_utils_base_include",
   ]
 
   sources = [
