@@ -22,6 +22,14 @@
 #include "core/components_ng/pattern/button/button_request_data.h"
 
 namespace OHOS::Ace {
+// [TODO] 
+// Replace this ugly fake definition with a real one if 'Component' is really used by
+// methods ButtonModelNG::CreateWithLabel and ButtonModelNG::Create. Or remove it if
+// 'Component' is not actually used.
+class ACE_EXPORT Component : public virtual AceType {
+    DECLARE_ACE_TYPE(Component, AceType);
+};
+
 class ACE_FORCE_EXPORT ButtonModel {
 public:
     static ButtonModel* GetInstance();

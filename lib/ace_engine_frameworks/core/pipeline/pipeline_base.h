@@ -26,7 +26,8 @@
 #include <unordered_map>
 #include <utility>
 
-// #include "base/geometry/dimension.h"
+// [TODO]
+#include "base/geometry/dimension.h"
 // #include "base/resource/asset_manager.h"
 // #include "base/resource/data_provider_manager.h"
 // #include "base/resource/shared_image_manager.h"
@@ -43,18 +44,18 @@
 // #include "core/common/thp_extra_manager.h"
 // #include "core/common/thread_checker.h"
 // #include "core/common/window_animation_config.h"
-// #include "core/components/common/layout/constants.h"
+#include "core/components/common/layout/constants.h"
 // #include "core/components/common/properties/animation_option.h"
-// #include "core/components/theme/theme_manager.h"
+#include "core/components/theme/theme_manager.h"
 // #include "core/components_ng/pattern/ui_extension/ui_extension_config.h"
 // #include "core/components_ng/property/safe_area_insets.h"
 // #include "core/event/axis_event.h"
 // #include "core/event/key_event.h"
 // #include "core/event/mouse_event.h"
 // #include "core/event/rotation_event.h"
-// #include "core/event/touch_event.h"
+#include "core/event/touch_event.h"
 // #include "core/event/pointer_event.h"
-// #include "core/gestures/gesture_info.h"
+#include "core/gestures/gesture_info.h"
 // #include "core/image/image_cache.h"
 // #include "core/pipeline/container_window_manager.h"
 // #include "core/components_ng/manager/display_sync/ui_display_sync_manager.h"
@@ -90,6 +91,7 @@ class FontManager;
 class ManagerInterface;
 class NavigationController;
 enum class FrontendType;
+// [TODO]
 // using SharePanelCallback = std::function<void(const std::string& bundleName, const std::string& abilityName)>;
 // using AceVsyncCallback = std::function<void(uint64_t, uint32_t)>;
 
@@ -107,8 +109,9 @@ public:
 
     static RefPtr<PipelineBase> GetCurrentContext();
 
-//     static RefPtr<PipelineBase> GetCurrentContextSafely();
+    static RefPtr<PipelineBase> GetCurrentContextSafely();
 
+// [TODO]
 //     static RefPtr<PipelineBase> GetCurrentContextSafelyWithCheck();
 
 //     static RefPtr<PipelineBase> GetMainPipelineContext();
@@ -176,10 +179,12 @@ public:
 //     virtual void RemoveScheduleTask(uint32_t id) = 0;
 
 //     // Called by view when touch event received.
-//     virtual void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false) = 0;
+//     virtual void OnTouchEvent(const TouchEvent& point, bool isSubPipe = false, bool isEventsPassThrough = false) = 0;
 
 //     // Called by ohos AceContainer when touch event received.
-//     virtual void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false) {}
+//     virtual void OnTouchEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node, bool isSubPipe = false,
+//         bool isEventsPassThrough = false)
+//     {}
 
 //     virtual void OnAccessibilityHoverEvent(const TouchEvent& point, const RefPtr<NG::FrameNode>& node) {}
 
@@ -1039,11 +1044,12 @@ public:
 //     Rect GetCurrentWindowRect() const;
 
 //     using SafeAreaInsets = NG::SafeAreaInsets;
-//     virtual void UpdateSystemSafeArea(const SafeAreaInsets& systemSafeArea) {}
 
-//     virtual void UpdateCutoutSafeArea(const SafeAreaInsets& cutoutSafeArea) {}
+//     virtual void UpdateSystemSafeArea(const SafeAreaInsets& systemSafeArea, bool checkSceneBoardWindow = false) {}
 
-//     virtual void UpdateNavSafeArea(const SafeAreaInsets& navSafeArea) {}
+//     virtual void UpdateCutoutSafeArea(const SafeAreaInsets& cutoutSafeArea, bool checkSceneBoardWindow = false) {}
+
+//     virtual void UpdateNavSafeArea(const SafeAreaInsets& navSafeArea, bool checkSceneBoardWindow = false) {}
 
 //     virtual void UpdateOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type) {}
 
@@ -1470,7 +1476,8 @@ public:
 
 //     virtual void SetEnableSwipeBack(bool isEnable) {}
 
-// protected:
+protected:
+// [TODO]
 //     virtual bool MaybeRelease() override;
 //     void TryCallNextFrameLayoutCallback()
 //     {
@@ -1566,9 +1573,9 @@ public:
 //     RefPtr<ImageCache> imageCache_;
 //     RefPtr<SharedImageManager> sharedImageManager_;
 //     mutable std::shared_mutex imageMtx_;
-//     mutable std::shared_mutex themeMtx_;
+    mutable std::shared_mutex themeMtx_;
     mutable std::mutex destructMutex_;
-//     RefPtr<ThemeManager> themeManager_;
+    RefPtr<ThemeManager> themeManager_;
 //     RefPtr<DataProviderManagerInterface> dataProviderManager_;
 //     RefPtr<FontManager> fontManager_;
 //     RefPtr<ManagerInterface> textFieldManager_;
@@ -1617,7 +1624,8 @@ public:
 
 //     SerializedGesture serializedGesture_;
 //     RefPtr<NG::THPExtraManager> thpExtraMgr_;
-// private:
+private:
+// [TODO]
 //     void DumpFrontend() const;
 //     double ModifyKeyboardHeight(double keyboardHeight) const;
 //     StatusBarEventHandler statusBarBgColorEventHandler_;

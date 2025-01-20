@@ -1128,20 +1128,20 @@ void UINode::OnAttachToMainTree(bool)
 //     }
 // }
 
-// PipelineContext* UINode::GetContext() const
-// {
-//     PipelineContext* context = nullptr;
-//     if (context_) {
-//         context = context_;
-//     } else {
-//         if (externalData_) {
-//             context = PipelineContext::GetCurrentContextPtrSafelyWithCheck();
-//         } else {
-//             context = PipelineContext::GetCurrentContextPtrSafely();
-//         }
-//     }
-//     return context;
-// }
+PipelineContext* UINode::GetContext() const
+{
+    PipelineContext* context = nullptr;
+    if (context_) {
+        context = context_;
+    } else {
+        if (externalData_) {
+            context = PipelineContext::GetCurrentContextPtrSafelyWithCheck();
+        } else {
+            context = PipelineContext::GetCurrentContextPtrSafely();
+        }
+    }
+    return context;
+}
 
 // PipelineContext* UINode::GetAttachedContext() const
 // {

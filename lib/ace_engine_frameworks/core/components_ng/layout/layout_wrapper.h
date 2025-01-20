@@ -34,7 +34,7 @@
 // #include "core/components_ng/property/geometry_property.h"
 // #include "core/components_ng/property/layout_constraint.h"
 // #include "core/components_ng/property/magic_layout_property.h"
-// #include "core/components_ng/property/measure_property.h"
+#include "core/components_ng/property/measure_property.h"
 // #include "core/components_ng/property/position_property.h"
 #include "core/components_ng/property/property.h"
 // #include "core/components_v2/inspector/inspector_constants.h"

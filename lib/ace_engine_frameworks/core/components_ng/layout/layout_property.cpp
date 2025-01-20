@@ -15,12 +15,12 @@
 
 #include "core/components_ng/layout/layout_property.h"
 
-// [TODO]
-// #include "core/pipeline_ng/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 namespace {
-// safeaAreaPadding does not provide default param
+// [TODO]
+// // safeaAreaPadding does not provide default param
 // struct DefaultPaddingBorderParam {
 //     float horizontalPadding = 0.0f;
 //     float verticalPadding = 0.0f;
@@ -1002,15 +1002,15 @@ void LayoutProperty::SetHost(const WeakPtr<FrameNode>& host)
 //     }
 // }
 
-// void LayoutProperty::UpdatePadding(const PaddingProperty& value)
-// {
-//     if (!padding_) {
-//         padding_ = std::make_unique<PaddingProperty>();
-//     }
-//     if (padding_->UpdateWithCheck(value)) {
-//         propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_LAYOUT | PROPERTY_UPDATE_MEASURE;
-//     }
-// }
+void LayoutProperty::UpdatePadding(const PaddingProperty& value)
+{
+    if (!padding_) {
+        padding_ = std::make_unique<PaddingProperty>();
+    }
+    if (padding_->UpdateWithCheck(value)) {
+        propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_LAYOUT | PROPERTY_UPDATE_MEASURE;
+    }
+}
 
 // void LayoutProperty::UpdateSafeAreaPadding(const PaddingProperty& value)
 // {

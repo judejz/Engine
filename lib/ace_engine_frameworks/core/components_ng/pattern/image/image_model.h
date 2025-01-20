@@ -30,7 +30,7 @@
 #include "core/components/common/properties/color.h"
 // #include "core/components/declaration/image/image_animator_declaration.h"
 // #include "core/components/image/image_event.h"
-// #include "core/components_ng/event/gesture_event_hub.h"
+#include "core/components_ng/event/gesture_event_hub.h"
 // #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace OHOS::Ace {

@@ -15,16 +15,18 @@
 
 #include "core/pipeline/pipeline_base.h"
 
+// [TODO]
 // #include "base/log/ace_tracker.h"
 // #include "base/log/dump_log.h"
 // #include "base/log/event_report.h"
 // #include "base/subwindow/subwindow_manager.h"
 // #include "core/common/ace_engine.h"
+#include "core/common/container.h" // [TODO] remove this line
 // #include "core/common/font_manager.h"
 // #include "core/common/manager_interface.h"
 // #include "core/common/window.h"
 // #include "core/components/common/layout/constants.h"
-// #include "core/components/container_modal/container_modal_constants.h"
+#include "core/components/container_modal/container_modal_constants.h"
 // #include "core/components/custom_paint/render_custom_paint.h"
 // #include "core/components_ng/render/animation_utils.h"
 // #include "core/image/image_provider.h"
@@ -106,12 +108,12 @@ RefPtr<PipelineBase> PipelineBase::GetCurrentContext()
     return currentContainer->GetPipelineContext();
 }
 
-// RefPtr<PipelineBase> PipelineBase::GetCurrentContextSafely()
-// {
-//     auto currentContainer = Container::CurrentSafely();
-//     CHECK_NULL_RETURN(currentContainer, nullptr);
-//     return currentContainer->GetPipelineContext();
-// }
+RefPtr<PipelineBase> PipelineBase::GetCurrentContextSafely()
+{
+    auto currentContainer = Container::CurrentSafely();
+    CHECK_NULL_RETURN(currentContainer, nullptr);
+    return currentContainer->GetPipelineContext();
+}
 
 // RefPtr<PipelineBase> PipelineBase::GetCurrentContextSafelyWithCheck()
 // {

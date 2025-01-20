@@ -16,8 +16,9 @@ import("//build/config/ohos/config.gni")
 
 import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
 import("//framework/napi_interfaces/_build/napi_interfaces.gni")
+import("//framework/commonlibrary_c_utils/_build/commonlibrary_c_utils.gni")
 
-framework_shared_library("cj_frontend_ffi") {
+ace_shared_library("cj_frontend_ffi") {
   deps = [
     # source files in bridge
     "${bridge_src_root}/cj_frontend:ffi",
@@ -28,6 +29,17 @@ framework_shared_library("cj_frontend_ffi") {
 
     # source files from napi
     "${napi_intfs_src_root}/_build:cjffi",
+
+    # source files from commonlibrary_c_utils
+    "${c_utils_root}/_build:c_utils",
+  ]
+
+  libs = [
+    "c_utils",
+  ]
+
+  ldflags = [
+    "-L$c_utils_out_dir_abs",
   ]
 
   output_dir = bridge_out_dir

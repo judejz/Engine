@@ -24,7 +24,7 @@ using namespace OHOS::Ace::Framework;
 namespace {
 // [TODO]
 // const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
-// const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
+const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 // const std::vector<ButtonType> BUTTON_TYPES = { ButtonType::NORMAL, ButtonType::CAPSULE, ButtonType::CIRCLE };
 } // namespace
 
@@ -134,7 +134,8 @@ void FfiOHOSAceFrameworkButtonSetWidth(double width, int32_t unit)
 void FfiOHOSAceFrameworkButtonSetFontStyle(int32_t fontStyle)
 {
     if (!Utils::CheckParamsValid(fontStyle, FONT_STYLES.size())) {
-        LOGE("invalid value for font style");
+        // [TODO]
+        // LOGE("invalid value for font style");
         return;
     }
     ButtonModel::GetInstance()->SetFontStyle(FONT_STYLES[fontStyle]);
