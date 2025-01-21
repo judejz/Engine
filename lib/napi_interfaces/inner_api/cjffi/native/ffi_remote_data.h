@@ -46,7 +46,7 @@ public:
     //     std::lock_guard<std::mutex> lock(mtx);
     //     return ffiDataStore_[id];
     // }
- 
+
     sptr<RemoteData> GetRemoteData(int64_t id)
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -91,18 +91,17 @@ private:
     // int FFIDataIdSafeIncrease();
 };
 
-// [TODO]
-// #define CJ_REMOTE_CLASS(className)                               \
-//     DECL_TYPE(className, RemoteData)                           \
-// public:                                                        \
-//     friend class RefBase;                                      \
-//     friend class RemoteData;                                   \
-//     DISALLOW_COPY_AND_MOVE(className);                         \
-//     className() = delete;                                      \
-//                                                                \
-// protected:                                                     \
-//     explicit className(int64_t id) : OHOS::FFI::RemoteData(id) \
-//     {}
+#define CJ_REMOTE_CLASS(className)                               \
+    DECL_TYPE(className, RemoteData)                           \
+public:                                                        \
+    friend class RefBase;                                      \
+    friend class RemoteData;                                   \
+    DISALLOW_COPY_AND_MOVE(className);                         \
+    className() = delete;                                      \
+                                                               \
+protected:                                                     \
+    explicit className(int64_t id) : OHOS::FFI::RemoteData(id) \
+    {}
 
 /**
  * a reference of cj FFIData object.
@@ -175,6 +174,7 @@ public:
  *      3. native: ~FFIData
  *      4. cj: RemoteData.onDestroyed
  */
+
 // [TODO]
 // class FFI_EXPORT FFIData : public TypeBase, public RefBase {
 //     DECL_TYPE(FFIData, TypeBase)

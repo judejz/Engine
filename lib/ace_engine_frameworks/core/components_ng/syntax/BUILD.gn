@@ -22,5 +22,7 @@ ace_source_set("syntax") {
     "for_each_node.cpp",
     "if_else_model_ng.cpp",
     "if_else_node.cpp",
+    # "lazy_for_each_builder.cpp",
+    # "lazy_for_each_node.cpp",
   ]
 }
