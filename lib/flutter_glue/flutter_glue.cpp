@@ -110,7 +110,9 @@ void processTextNode(const RefPtr<UINode> &node)
     auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
     TextAttributes textAttributes;
     textAttributes.framenodeId = frameNode->GetId();
-    textAttributes.textStr = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue()).c_str();
+    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+    std::string utf8_string = convert.to_bytes(textLayoutProperty->GetContentValue());
+    textAttributes.textStr = utf8_string.c_str();
     textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
     textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
     createFlutterText(textAttributes);
@@ -183,10 +185,10 @@ void processRowNode(const RefPtr<UINode> &node)
 // Process row node
 void processIfElseNode(const RefPtr<UINode> &node)
 {
-    // auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
+    auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
     IfElseAttributes ifElseAttributes;
-    ifElseAttributes.framenodeId = node->GetId();
-    ifElseAttributes.branch = 0;
+    ifElseAttributes.framenodeId = ifElseNode->GetId();
+    ifElseAttributes.branch = ifElseNode->GetBranchId();
     createFlutterIfElse(ifElseAttributes);
 }
 

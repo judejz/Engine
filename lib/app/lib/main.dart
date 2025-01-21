@@ -58,9 +58,6 @@ void createRoot() {
 }
 
 void main() {
-  root = RenderingFlutterBinding.ensureInitialized();
-
-  createRoot();
   print("dart main start");
   DynamicLibrary nativeApi = DynamicLibrary.open("libflutter_glue.so");
 
@@ -95,6 +92,8 @@ void main() {
       nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");
   print("init CJ");
   initCall();
+
+  root = RenderingFlutterBinding.ensureInitialized();
 
   CppStartCall startCall =
       nativeApi.lookupFunction<StartCall, CppStartCall>("startup");

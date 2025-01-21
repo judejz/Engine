@@ -10,6 +10,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -20,33 +21,32 @@
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::NG;
 
-#define DART_API \
-  extern "C" __attribute__((visibility("default"))) __attribute__((used))
+#define DART_API extern "C" __attribute__((visibility("default"))) __attribute__((used))
 
 typedef struct {
-  int32_t framenodeId;
-  double width;
-  double height;
-  uint32_t backgroundColor;
+    int32_t framenodeId;
+    double width;
+    double height;
+    uint32_t backgroundColor;
 } ColumnAttributes;
 
 typedef struct {
-  int32_t framenodeId;
-  double width;
-  double height;
-  uint32_t backgroundColor;
+    int32_t framenodeId;
+    double width;
+    double height;
+    uint32_t backgroundColor;
 } RowAttributes;
 
 typedef struct {
-  int32_t framenodeId;
-  const char* textStr;
-  double fontSize;
-  uint32_t fontColor;
+    int32_t framenodeId;
+    const char *textStr;
+    double fontSize;
+    uint32_t fontColor;
 } TextAttributes;
 
 typedef struct {
-  int32_t framenodeId;
-  uint32_t branch;
+    int32_t framenodeId;
+    int32_t branch;
 } IfElseAttributes;
 
 extern "C" {
@@ -58,13 +58,10 @@ void (*createIfElseRec)(IfElseAttributes ifElseAttributes);
 void (*createRootRec)();
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth));
-DART_API void registerCreateText(
-    void (*callback)(TextAttributes textAttributes));
-DART_API void registerCreateColumn(
-    void (*callback)(ColumnAttributes columnAttributes));
+DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes));
+DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes));
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes));
-DART_API void registerCreateIfElse(
-    void (*callback)(IfElseAttributes ifElseAttributes));
+DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes ifElseAttributes));
 DART_API void registerCreateRoot(void (*callback)());
 
 void createFlutterText(TextAttributes textAttributes);
@@ -73,16 +70,16 @@ void createFlutterRow(RowAttributes rowAttributes);
 void createFlutterIfElse(IfElseAttributes ifElseAttributes);
 void createFlutterRoot();
 
-void processChildNodes(const RefPtr<UINode>& frameNode, int32_t depth);
-void processRootNode(const RefPtr<UINode>& node);
-void processTextNode(const RefPtr<UINode>& node);
-void processColumnNode(const RefPtr<UINode>& node);
-void processRowNode(const RefPtr<UINode>& node);
-void processIfElseNode(const RefPtr<UINode>& node);
-void createFlutterRenderNode(const RefPtr<UINode>& frameNode, int32_t depth);
+void processChildNodes(const RefPtr<UINode> &frameNode, int32_t depth);
+void processRootNode(const RefPtr<UINode> &node);
+void processTextNode(const RefPtr<UINode> &node);
+void processColumnNode(const RefPtr<UINode> &node);
+void processRowNode(const RefPtr<UINode> &node);
+void processIfElseNode(const RefPtr<UINode> &node);
+void createFlutterRenderNode(const RefPtr<UINode> &frameNode, int32_t depth);
 
 // Map and function pointer type for node processing
-using NodeProcessor = std::function<void(const RefPtr<UINode>&)>;
+using NodeProcessor = std::function<void(const RefPtr<UINode> &)>;
 extern std::map<std::string, NodeProcessor> nodeProcessors;
 
 DART_API void startup();

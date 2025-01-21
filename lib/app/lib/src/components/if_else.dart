@@ -45,22 +45,19 @@ void createIfElseBranch(int framenodeId, int branchId) {
     return;
   }
 
-  // DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glur.z.so');
-  // CppCreateIfElseBranchCall createIfElseBranchCall = nativeApi.lookupFunction<
-  //     CreateIfElseBranchCall, CppCreateIfElseBranchCall>('createIfElseBranch');
-  // createIfElseBranchCall(framenodeId, branchId);
-  RenderBox result = objLists[curDepth].last as RenderBox;
-  objLists[curDepth].removeLast();
+  RenderBox result = objLists[lastDepth].last as RenderBox;
+  objLists[lastDepth].removeLast();
 
   IfElseObject obj = ifElseObjs[framenodeId]!;
   obj.branchs[branchId] = result;
   obj._curBranch = branchId;
 }
 
-IfElseObject createIfElseObj(IfElseAttributes ifElseAttribute) {
+void createIfElseObj(IfElseAttributes ifElseAttribute) {
   IfElseObject ifElseObject = IfElseObject();
   ifElseObjs[ifElseAttribute.framenodeId] = ifElseObject;
-  return ifElseObject;
+  createIfElseBranch(ifElseAttribute.framenodeId, ifElseAttribute.branch);
+  objLists[curDepth].add(ifElseObject);
 }
 
 /// 自定义 ParentData 类，存储子组件的布局信息
@@ -205,58 +202,59 @@ class IfElseObject extends RenderBox
   }
 }
 
-// 以下为debug 用，单独验证RenderObject工程正确性
-int selectBranch = 0;
-void onTap() {
-  if (selectBranch == 0) {
-    print('Set Branch to 1');
-    selectBranch = 1;
-  } else {
-    print('Set Branch to 0');
-    selectBranch = 0;
-  }
-}
-
-void simIfElseProj() {
-  ButtonCreater creater = ButtonCreater();
-  final button = creater.createButton(onTap);
-
-  final ifElseAttribute = calloc<IfElseAttributes>().ref;
-  ifElseAttribute.framenodeId = 1;
-  ifElseAttribute.branch = 1;
-  IfElseObject ifElseObject = createIfElseObj(ifElseAttribute);
-
-  objLists[0] = [];
-  objLists[0].add(RenderParagraph(
-    TextSpan(
-      text: 'test',
-      style: TextStyle(
-        fontSize: 50,
-        color: Colors.red,
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  ));
-  createIfElseBranch(1, 0);
-
-  objLists[0].add(RenderParagraph(
-    TextSpan(
-      text: 'branch',
-      style: TextStyle(
-        fontSize: 50,
-        color: Colors.blue,
-      ),
-    ),
-    textDirection: TextDirection.ltr,
-  ));
-  createIfElseBranch(1, 1);
-
-  List<RenderBox> contents = [ifElseObject, button];
-  RenderFlex flex = RenderFlex(
-      direction: Axis.vertical,
-      textDirection: TextDirection.ltr,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: contents);
-
-  objLists[0].add(flex);
-}
+// // 以下为debug 用，单独验证RenderObject工程正确性
+// int selectBranch = 0;
+// void onTap() {
+//   if (selectBranch == 0) {
+//     print('Set Branch to 1');
+//     selectBranch = 1;
+//   } else {
+//     print('Set Branch to 0');
+//     selectBranch = 0;
+//   }
+// }
+// 
+// void simIfElseProj() {
+//   ButtonCreater creater = ButtonCreater();
+//   final button = creater.createButton(onTap);
+// 
+//   final ifElseAttribute = calloc<IfElseAttributes>().ref;
+//   ifElseAttribute.framenodeId = 1;
+//   ifElseAttribute.branch = 1;
+//   IfElseObject ifElseObject = createIfElseObj(ifElseAttribute);
+// 
+//   objLists[0] = [];
+//   objLists[0].add(RenderParagraph(
+//     TextSpan(
+//       text: 'test',
+//       style: TextStyle(
+//         fontSize: 50,
+//         color: Colors.red,
+//       ),
+//     ),
+//     textDirection: TextDirection.ltr,
+//   ));
+//   createIfElseBranch(1, 0);
+// 
+//   objLists[0].add(RenderParagraph(
+//     TextSpan(
+//       text: 'branch',
+//       style: TextStyle(
+//         fontSize: 50,
+//         color: Colors.blue,
+//       ),
+//     ),
+//     textDirection: TextDirection.ltr,
+//   ));
+//   createIfElseBranch(1, 1);
+// 
+//   List<RenderBox> contents = [ifElseObject, button];
+//   RenderFlex flex = RenderFlex(
+//       direction: Axis.vertical,
+//       textDirection: TextDirection.ltr,
+//       mainAxisAlignment: MainAxisAlignment.center,
+//       children: contents);
+// 
+//   objLists[0].add(flex);
+// }
+// 
