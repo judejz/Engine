@@ -121,8 +121,7 @@ void processTextNode(const RefPtr<UINode> &node)
     auto textLayoutProperty = frameNode->GetLayoutProperty<TextLayoutProperty>();
     TextAttributes textAttributes;
     textAttributes.framenodeId = frameNode->GetId();
-    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
-    std::string utf8_string = convert.to_bytes(textLayoutProperty->GetContentValue());
+    std::string utf8_string = UtfUtils::Str16ToStr8(textLayoutProperty->GetContentValue());
     textAttributes.textStr = utf8_string.c_str();
     textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
     textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
