@@ -17,10 +17,6 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
-
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::NG;
 
@@ -84,6 +80,7 @@ void (*createColumnRec)(ColumnAttributes columnAttributes);
 void (*createRowRec)(RowAttributes rowAttributes);
 void (*createImageRec)(ImageAttributes imageAttributes);
 void (*createIfElseRec)(IfElseAttributes ifElseAttributes);
+void (*setIfElseBranchRec)(int32_t nodeId, int32_t branch);
 void (*createButtonRec)(ButtonAttributes buttonAttributes);
 void (*createLazyForEachRec)(LazyForEachAttributes lazyForEachAttributes);
 void (*createRootRec)();
@@ -95,6 +92,7 @@ DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttri
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes));
 DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes));
 DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes ifElseAttributes));
+DART_API void registerSetIfBranchElse(void (*callback)(int32_t nodeId, int32_t branch));
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes));
 DART_API void buttonOnClick(int nodeId);
 DART_API void registerCreateLazyForEach(void (*callback)(LazyForEachAttributes lazyForEachAttributes));
@@ -118,6 +116,7 @@ void processColumnNode(const RefPtr<UINode> &node);
 void processRowNode(const RefPtr<UINode> &node);
 void processImageNode(const RefPtr<UINode> &frameNode);
 void processIfElseNode(const RefPtr<UINode> &node);
+DART_API void processIfElseBranchNode(int nodeId);
 void processButtonNode(const RefPtr<UINode> &node);
 void processLazyForEachNode(const RefPtr<UINode> &node);
 void createFlutterRenderNode(const RefPtr<UINode> &frameNode, int32_t depth);

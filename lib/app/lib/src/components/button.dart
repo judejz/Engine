@@ -20,6 +20,8 @@ typedef CppRegCreateButtonCall = void Function(
     Pointer<NativeFunction<RegCreateButtonCall>>);
 typedef OnTapFuncType = Void Function(Int32 nodeId);
 typedef DartOnTapFuncType = void Function(int nodeId);
+typedef RerenderFuncType = Void Function();
+typedef DartRerenderFuncType = void Function();
 
 // register button creater to c++
 class ButtonRegister {
@@ -51,6 +53,8 @@ class ButtonRegister {
   static void onTap(int nodeId) {
     print('onTap');
     buttonOnClickCall!(nodeId);
+    DartRerenderFuncType rerenderFunc = buttonNativeApi!.lookupFunction<RerenderFuncType, DartRerenderFuncType>("rerender");
+    rerenderFunc();
   }
 }
 
