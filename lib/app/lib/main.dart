@@ -110,8 +110,8 @@ void main() {
   ImageRegister imageRegister = ImageRegister(nativeApi);
   imageRegister.init();
 
-  // ButtonRegister buttonRegister = ButtonRegister(nativeApi);
-  // buttonRegister.init();
+  ButtonRegister buttonRegister = ButtonRegister(nativeApi);
+  buttonRegister.init();
 
   CppInitCall initCall =
       nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");
