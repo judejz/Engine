@@ -35,7 +35,7 @@ namespace OHOS::Ace::NG {
 //     "HitTestMode.None",
 // };
 
-GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(eventHub) {}
+GestureEventHub::GestureEventHub(const WeakPtr<EventHub> &eventHub) : eventHub_(eventHub) {}
 
 // [TODO] all methods below :
 // RefPtr<FrameNode> GestureEventHub::GetFrameNode() const
@@ -80,7 +80,8 @@ GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(
 //     }
 
 //     ProcessTouchTestHierarchy(
-//         coordinateOffset, touchRestrict, innerRecognizers, finalResult, touchId, targetComponent, responseLinkResult);
+//         coordinateOffset, touchRestrict, innerRecognizers, finalResult, touchId, targetComponent,
+//         responseLinkResult);
 
 //     return false;
 // }
@@ -125,7 +126,8 @@ GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(
 //     return false;
 // }
 
-// bool GestureEventHub::ProcessDragEventTouchTestHit(const OffsetF& coordinateOffset, const TouchRestrict& touchRestrict,
+// bool GestureEventHub::ProcessDragEventTouchTestHit(const OffsetF& coordinateOffset, const TouchRestrict&
+// touchRestrict,
 //     TouchTestResult& innerTargets, TouchTestResult& finalResult, int32_t touchId, const PointF& localPoint,
 //     const RefPtr<TargetComponent>& targetComponent, ResponseLinkResult& responseLinkResult)
 // {
@@ -205,8 +207,8 @@ GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(
 // }
 
 // void GestureEventHub::ProcessParallelPriorityGesture(const Offset& offset, int32_t touchId,
-//     const RefPtr<TargetComponent>& targetComponent, const RefPtr<FrameNode>& host, RefPtr<NGGestureRecognizer>& current,
-//     std::list<RefPtr<NGGestureRecognizer>>& recognizers, int32_t& parallelIndex)
+//     const RefPtr<TargetComponent>& targetComponent, const RefPtr<FrameNode>& host, RefPtr<NGGestureRecognizer>&
+//     current, std::list<RefPtr<NGGestureRecognizer>>& recognizers, int32_t& parallelIndex)
 // {
 //     if (current) {
 //         recognizers.push_front(current);
@@ -234,7 +236,8 @@ GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(
 
 // void GestureEventHub::ProcessExternalExclusiveRecognizer(const Offset& offset, int32_t touchId,
 //     const RefPtr<TargetComponent>& targetComponent, const RefPtr<FrameNode>& host, GesturePriority priority,
-//     RefPtr<NGGestureRecognizer>& current, std::list<RefPtr<NGGestureRecognizer>>& recognizers, int32_t& exclusiveIndex)
+//     RefPtr<NGGestureRecognizer>& current, std::list<RefPtr<NGGestureRecognizer>>& recognizers, int32_t&
+//     exclusiveIndex)
 // {
 //     if (current) {
 //         if (priority == GesturePriority::Low) {
@@ -309,7 +312,8 @@ GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(
 //         auto priority = recognizer->GetPriority();
 //         std::list<RefPtr<NGGestureRecognizer>> recognizers { 1, recognizer };
 //         if (priority == GesturePriority::Parallel) {
-//             ProcessParallelPriorityGesture(offset, touchId, targetComponent, host, current, recognizers, parallelIndex);
+//             ProcessParallelPriorityGesture(offset, touchId, targetComponent, host, current, recognizers,
+//             parallelIndex);
 //         } else {
 //             ProcessExternalExclusiveRecognizer(
 //                 offset, touchId, targetComponent, host, priority, current, recognizers, exclusiveIndex);
@@ -474,7 +478,7 @@ void GestureEventHub::CheckClickActuator()
     // }
 }
 
-void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double distanceThreshold)
+void GestureEventHub::SetUserOnClick(GestureEventFunc &&clickEvent, double distanceThreshold)
 {
     CheckClickActuator();
     if (parallelCombineClick) {
@@ -492,6 +496,17 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
         // clickRecognizer->SetDistanceThreshold(distanceThreshold);
         // clickEventActuator_->AddDistanceThreshold(distanceThreshold);
     }
+}
+
+RefPtr<ClickEvent> GestureEventHub::GetUserOnClick()
+{
+    if (parallelCombineClick) {
+        // [TODO]
+    } else {
+        // [TODO]
+        return clickEventActuator_->GetUserCallback();
+    }
+    return RefPtr<ClickEvent>();
 }
 
 // void GestureEventHub::SetNodeClickDistance(double distanceThreshold)
@@ -600,7 +615,8 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
 // }
 
 // template<typename T>
-// const RefPtr<T> GestureEventHub::AccessibilityRecursionSearchRecognizer(const RefPtr<NGGestureRecognizer>& recognizer)
+// const RefPtr<T> GestureEventHub::AccessibilityRecursionSearchRecognizer(const RefPtr<NGGestureRecognizer>&
+// recognizer)
 // {
 //     auto CheckRecognizer = [](const RefPtr<NGGestureRecognizer>& recognizer) {
 //         const auto re = AceType::DynamicCast<ClickRecognizer>(recognizer);
@@ -617,7 +633,8 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
 //     if (re != nullptr && CheckRecognizer(recognizer)) {
 //         return re;
 //     } else if (AceType::DynamicCast<RecognizerGroup>(recognizer) != nullptr) {
-//         for (const auto& recognizerElement : AceType::DynamicCast<RecognizerGroup>(recognizer)->GetGroupRecognizer()) {
+//         for (const auto& recognizerElement : AceType::DynamicCast<RecognizerGroup>(recognizer)->GetGroupRecognizer())
+//         {
 //             const auto& tmpRecognizer = AccessibilityRecursionSearchRecognizer<T>(recognizerElement);
 //             if (tmpRecognizer != nullptr) {
 //                 return tmpRecognizer;
@@ -844,7 +861,8 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
 
 //     auto originalDragEventActuator = gestureEventHub->dragEventActuator_;
 //     if (originalDragEventActuator) {
-//         dragEventActuator_ = MakeRefPtr<DragEventActuator>(WeakClaim(this), originalDragEventActuator->GetDirection(),
+//         dragEventActuator_ = MakeRefPtr<DragEventActuator>(WeakClaim(this),
+//         originalDragEventActuator->GetDirection(),
 //             originalDragEventActuator->GetFingers(), originalDragEventActuator->GetDistance());
 //         dragEventActuator_->CopyDragEvent(originalDragEventActuator);
 //         InitDragDropEvent();
@@ -1120,7 +1138,8 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
 //     const RefPtr<PanEvent>& panEvent, PanDirection direction, int32_t fingers, Dimension distance)
 // {
 //     if (!panEventActuator_) {
-//         panEventActuator_ = MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
+//         panEventActuator_ = MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers,
+//         distance.ConvertToPx());
 //     }
 //     panEventActuator_->ReplacePanEvent(panEvent);
 // }
@@ -1129,7 +1148,8 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
 //     const RefPtr<PanEvent>& panEvent, PanDirection direction, int32_t fingers, Dimension distance)
 // {
 //     if (!panEventActuator_ || direction.type != panEventActuator_->GetDirection().type) {
-//         panEventActuator_ = MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers, distance.ConvertToPx());
+//         panEventActuator_ = MakeRefPtr<PanEventActuator>(WeakClaim(this), direction, fingers,
+//         distance.ConvertToPx());
 //     }
 //     panEventActuator_->AddPanEvent(panEvent);
 // }
