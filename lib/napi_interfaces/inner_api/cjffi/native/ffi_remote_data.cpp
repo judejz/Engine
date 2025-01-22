@@ -16,7 +16,6 @@
 #include "ffi_remote_data.h"
 
 #include <cinttypes>
-
 // [TODO]
 // #include "hilog/log_cpp.h"
 
@@ -128,6 +127,7 @@ int64_t RemoteData::GetID() const
     return id_;
 }
 
+// [TODO]
 // FFIData::~FFIData()
 // {
 //     auto cjFunc = CJFFIFnInvoker::GetInstance()->GetCJFuncs().atCOHOSFFIReleaseRemoteData;
