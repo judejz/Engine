@@ -79,55 +79,64 @@ void createRoot() {
 
 void main() {
   print("dart main start");
-  DynamicLibrary nativeApi = DynamicLibrary.open("libflutter_glue.so");
+  try {
+    DynamicLibrary nativeApi = DynamicLibrary.open("libflutter_glue.so");
 
-  print("found glue so file");
-  CppRegSetDepth regSetDepth =
-      nativeApi.lookupFunction<RegSetDepth, CppRegSetDepth>("registerSetDepth");
-  regSetDepth(Pointer.fromFunction(setDepth));
+    print("found glue so file");
+    CppRegSetDepth regSetDepth =
+        nativeApi.lookupFunction<RegSetDepth, CppRegSetDepth>("registerSetDepth");
+    regSetDepth(Pointer.fromFunction(setDepth));
 
-  CppRegCreateRootCall regCreateRoot =
-      nativeApi.lookupFunction<RegistCreateRootCall, CppRegCreateRootCall>(
-          "registerCreateRoot");
-  print("regist dart createRoot");
-  regCreateRoot(Pointer.fromFunction(createRoot));
+    CppRegCreateRootCall regCreateRoot =
+        nativeApi.lookupFunction<RegistCreateRootCall, CppRegCreateRootCall>(
+            "registerCreateRoot");
+    print("regist dart createRoot");
+    regCreateRoot(Pointer.fromFunction(createRoot));
 
-  TextRegister textRegister = TextRegister(nativeApi);
-  textRegister.init();
+    TextRegister textRegister = TextRegister(nativeApi);
+    textRegister.init();
 
-  DividerRegister dividerRegister = DividerRegister(nativeApi);
-  dividerRegister.init();
+    DividerRegister dividerRegister = DividerRegister(nativeApi);
+    dividerRegister.init();
 
-  ColumnRegister columnRegister = ColumnRegister(nativeApi);
-  columnRegister.init();
+    ColumnRegister columnRegister = ColumnRegister(nativeApi);
+    columnRegister.init();
 
-  IfElseRegister ifElseRegister = IfElseRegister(nativeApi);
-  ifElseRegister.init();
+    IfElseRegister ifElseRegister = IfElseRegister(nativeApi);
+    ifElseRegister.init();
 
-  RowRegister rowRegister = RowRegister(nativeApi);
-  rowRegister.init();
+    RowRegister rowRegister = RowRegister(nativeApi);
+    rowRegister.init();
 
-  ImageRegister imageRegister = ImageRegister(nativeApi);
-  imageRegister.init();
+    ImageRegister imageRegister = ImageRegister(nativeApi);
+    imageRegister.init();
 
-  // ButtonRegister buttonRegister = ButtonRegister(nativeApi);
-  // buttonRegister.init();
+    ButtonRegister buttonRegister = ButtonRegister(nativeApi);
+    buttonRegister.init();
 
-  LazyForEachRegister lazyForEachRegister = LazyForEachRegister(nativeApi);
-  lazyForEachRegister.init();
+    LazyForEachRegister lazyForEachRegister = LazyForEachRegister(nativeApi);
+    lazyForEachRegister.init();
 
-  CppInitCall initCall =
-      nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");
-  print("init CJ");
-  initCall();
+    CppInitCall initCall =
+        nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");
+    print("init CJ");
+    initCall();
 
-  // provide instance for binding
-  root = RenderingFlutterBinding.ensureInitialized();
+    // provide instance for binding
+    root = RenderingFlutterBinding.ensureInitialized();
+    // Provide a callback function for rerender
+    (root! as RenderingFlutterBinding).addPersistentFrameCallback((Duration timeStamp) {
+      CppInitCall rerenderFunc = nativeApi.lookupFunction<InitCall, CppInitCall>("rerender");
+      rerenderFunc();
+    });
 
-  // formating app from FrameNode tree, done by Cangjie runtime
-  CppStartCall startCall =
-      nativeApi.lookupFunction<StartCall, CppStartCall>("startup");
-  print("start CJ");
-  startCall();
-  print("end CJ");
+    // formating app from FrameNode tree, done by Cangjie runtime
+    CppStartCall startCall =
+        nativeApi.lookupFunction<StartCall, CppStartCall>("startup");
+    print("start CJ");
+    startCall();
+    print("end CJ");
+  } catch (e) {
+    print('main Error: %e');
+  }
 }
