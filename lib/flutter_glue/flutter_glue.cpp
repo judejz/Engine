@@ -11,8 +11,9 @@
 
 // Initialize the node processors map
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
-    {"root", processRootNode}, {"Text", processTextNode},   {"Column", processColumnNode},
-    {"Row", processRowNode},   {"Image", processImageNode}, {"IfElse", processIfElseNode}};
+    {"root", processRootNode},    {V2::TEXT_ETS_TAG, processTextNode}, {"Column", processColumnNode},
+    {"Row", processRowNode},      {"Image", processImageNode},         {"IfElse", processIfElseNode},
+    {"Button", processButtonNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -48,6 +49,12 @@ DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes IfElseAttri
 {
     OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
     createIfElseRec = callback;
+}
+
+DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateButton cpp");
+    createButtonRec = callback;
 }
 
 DART_API void registerCreateRoot(void (*callback)())
@@ -91,6 +98,13 @@ void createFlutterIfElse(IfElseAttributes ifElseAttributes)
     }
 }
 
+void createFlutterButton(ButtonAttributes buttonAttributes)
+{
+    if (createButtonRec != nullptr) {
+        createButtonRec(buttonAttributes);
+    }
+}
+
 void createFlutterRoot()
 {
     if (createRootRec != nullptr) {
@@ -101,6 +115,9 @@ void createFlutterRoot()
 // Process child nodes recursively
 void processChildNodes(const RefPtr<UINode> &node, int32_t depth)
 {
+    if (node->GetTag() == "Button") {
+        return;
+    }
     const auto &children = node->GetChildren();
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
         OH_LOG_INFO(LOG_APP, "Create child");
@@ -235,15 +252,43 @@ void processIfElseNode(const RefPtr<UINode> &node)
     createFlutterIfElse(ifElseAttributes);
 }
 
+std::unordered_map<int, std::function<void()>> onClickFuncMap;
+
+// Process button node
+void processButtonNode(const RefPtr<UINode> &node)
+{
+    auto buttonNode = AceType::DynamicCast<FrameNode>(node);
+    ButtonAttributes buttonAttributes;
+    buttonAttributes.framenodeId = buttonNode->GetId();
+
+    auto buttonLayoutProperty = buttonNode->GetLayoutPropertyPtr<ButtonLayoutProperty>();
+    buttonAttributes.textStr = buttonLayoutProperty->GetLabelValue("Default").c_str();
+    createFlutterButton(buttonAttributes);
+}
+
+DART_API void buttonOnClick(int nodeId)
+{
+    auto frameNode = ElementRegister::GetInstance()->GetSpecificItemById<FrameNode>(nodeId);
+    if (frameNode == nullptr || frameNode->GetTag() != "Button") {
+        return;
+    }
+    auto gestureHub = frameNode->GetEventHub<EventHub>()->GetGestureEventHub();
+    auto onClickFunc = gestureHub->GetUserOnClick();
+    GestureEvent gestureEvent;
+    if (onClickFunc != nullptr) {
+        onClickFunc->operator()(gestureEvent);
+    }
+}
+
 // Refactored createFlutterRenderNode using map and function pointers
 void createFlutterRenderNode(const RefPtr<UINode> &node, int32_t depth)
 {
     processChildNodes(node, depth);
-    OH_LOG_INFO(LOG_APP, "depth: %{public}d", depth);
     setDepth(depth);
 
     // Get the node's tag and process it using the map
     std::string tag = node->GetTag();
+    OH_LOG_INFO(LOG_APP, "createFlutterRenderNode: depth: %{public}d, tag: %{public}s", depth, tag.c_str());
     auto it = nodeProcessors.find(tag);
     if (it != nodeProcessors.end()) {
         it->second(node); // Call the corresponding processor function
