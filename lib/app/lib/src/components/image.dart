@@ -22,13 +22,17 @@ typedef CppRegCreateImageCall = void Function(
     Pointer<NativeFunction<RegCreateImageCall>>);
 
 void createImage(ImageAttributes imageAttributes) {
+  print("dart createImage");
+  print("curDepth: $curDepth");
+  print("lastDepth: $lastDepth");
   final imageSource = imageAttributes.imageSource.toDartString();
   final imageHeight = imageAttributes.height;
   final imageWidth = imageAttributes.width;
-  final image = ImageCreater.network(
-      imageSource,
-      cacheHeight: imageHeight.toInt(),
-      cacheWidth: imageWidth.toInt(),);
+  final image = ImageCreater.asset(
+    imageSource,
+    cacheHeight: imageHeight.toInt(),
+    cacheWidth: imageWidth.toInt(),
+  );
   image.init();
   objLists[curDepth].add(image.build());
 }

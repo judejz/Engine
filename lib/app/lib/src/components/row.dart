@@ -23,6 +23,8 @@ typedef CppRegCreateRowCall = void Function(
 
 void createRow(RowAttributes rowAttributes) {
   print("dart createRow");
+  print("curDepth: $curDepth");
+  print("lastDepth: $lastDepth");
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
   for (RenderObject obj in objLists[lastDepth]) {
