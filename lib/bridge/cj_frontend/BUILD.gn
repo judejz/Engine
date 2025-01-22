@@ -29,6 +29,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_button_ffi.cpp",
     "interfaces/cj_ffi/cj_column_ffi.cpp",
     "interfaces/cj_ffi/cj_container_base_ffi.cpp",
+    "interfaces/cj_ffi/cj_divider_ffi.cpp",
     "interfaces/cj_ffi/cj_if_else_ffi.cpp",
     "interfaces/cj_ffi/cj_image_ffi.cpp",
     "interfaces/cj_ffi/cj_interactable_view_ffi.cpp",
