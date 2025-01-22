@@ -40,18 +40,37 @@ void setDepth(int depth) {
 
 void createRoot() {
   print("dart createRoot");
+
+  // Create the root RenderObject with a white background and a positioned child
+  RenderBox rootRenderObject = RenderDecoratedBox(
+      decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
+      child: RenderPositionedBox(
+        child: objLists[0][0] as RenderBox,
+      ));
+
+  // Create the first RenderView with the root RenderObject
   RenderView firstView = RenderView(
       view: RendererBinding.instance.platformDispatcher.implicitView!,
-      child: objLists[0][0] as RenderBox);
-  // get first RenderView from global binding
+      child: rootRenderObject);
+
+  // Add the first RenderView to the RenderingFlutterBinding
   (root! as RenderingFlutterBinding).addRenderView(firstView);
+
+  // Get the default RenderView (the first view in the list)
   final defaultRenderView =
       (root! as RenderingFlutterBinding).renderViews.first;
+
+  // Attach the default RenderView to the root PipelineOwner
   defaultRenderView
       .attach((root! as RenderingFlutterBinding).rootPipelineOwner);
+
+  // Prepare the initial frame for rendering
   defaultRenderView.prepareInitialFrame();
+
+  // Schedule a frame to render the UI
   (root! as RenderingFlutterBinding).scheduleFrame();
 
+  // Clear the first list of objects after setup
   objLists[0].clear();
 }
 
