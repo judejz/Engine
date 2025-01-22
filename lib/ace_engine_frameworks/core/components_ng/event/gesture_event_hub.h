@@ -42,7 +42,7 @@ namespace OHOS::Ace {
 struct DragNotifyMsg;
 class UnifiedData;
 class Subwindow;
-}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 // [TODO] all definitions below :
@@ -125,7 +125,7 @@ class EventHub;
 // The gesture event hub is mainly used to handle common gesture events.
 class ACE_FORCE_EXPORT GestureEventHub : public Referenced {
 public:
-    explicit GestureEventHub(const WeakPtr<EventHub>& eventHub);
+    explicit GestureEventHub(const WeakPtr<EventHub> &eventHub);
     ~GestureEventHub() override = default;
 
     // [TODO] methods below :
@@ -158,8 +158,9 @@ public:
     // bool ActClick(std::shared_ptr<JsonValue> secComphandle = nullptr);
     void CheckClickActuator();
     // // Set by user define, which will replace old one.
-    void SetUserOnClick(GestureEventFunc&& clickEvent,
-        double distanceThreshold = std::numeric_limits<double>::infinity());
+    void SetUserOnClick(GestureEventFunc &&clickEvent,
+                        double distanceThreshold = std::numeric_limits<double>::infinity());
+    RefPtr<ClickEvent> GetUserOnClick();
     // void SetNodeClickDistance(double distanceThreshold = std::numeric_limits<double>::infinity());
     //  // Set by JS FrameNode.
     // void SetJSFrameNodeOnClick(GestureEventFunc&& clickEvent);
@@ -187,7 +188,8 @@ public:
     // bool IsLongClickable() const;
     // void SetRedirectClick(bool redirectClick);
     // bool ActLongClick();
-    // void SetLongPressEvent(const RefPtr<LongPressEvent>& event, bool isForDrag = false, bool isDisableMouseLeft = false,
+    // void SetLongPressEvent(const RefPtr<LongPressEvent>& event, bool isForDrag = false, bool isDisableMouseLeft =
+    // false,
     //     int32_t duration = 500);
     // // Set by user define, which will replace old one.
     // void SetPanEvent(const RefPtr<PanEvent>& panEvent, PanDirection direction, int32_t fingers, Dimension distance);
@@ -195,8 +197,8 @@ public:
     // void RemovePanEvent(const RefPtr<PanEvent>& panEvent);
     // void SetPanEventType(GestureTypeName typeName);
     // // Set by user define, which will replace old one.
-    // void SetDragEvent(const RefPtr<DragEvent>& dragEvent, PanDirection direction, int32_t fingers, Dimension distance);
-    // void SetCustomDragEvent(
+    // void SetDragEvent(const RefPtr<DragEvent>& dragEvent, PanDirection direction, int32_t fingers, Dimension
+    // distance); void SetCustomDragEvent(
     //     const RefPtr<DragEvent>& dragEvent, PanDirection direction, int32_t fingers, Dimension distance);
     // bool HasDragEvent() const;
     // // the return value means prevents event bubbling.
@@ -251,7 +253,8 @@ public:
     // OnDragCallbackCore GetDragCallback(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub);
     // void GenerateMousePixelMap(const GestureEvent& info);
     // OffsetF GetPixelMapOffset(
-    //     const GestureEvent& info, const SizeF& size, const float scale = 1.0f, const RectF& innerRect = RectF()) const;
+    //     const GestureEvent& info, const SizeF& size, const float scale = 1.0f, const RectF& innerRect = RectF())
+    //     const;
     // void CalcFrameNodeOffsetAndSize(const RefPtr<FrameNode> frameNode, bool isMenuShow);
     // OffsetF GetDragPreviewInitPositionToScreen(const RefPtr<PipelineBase>& context, PreparedInfoForDrag& data);
     // int32_t GetBadgeNumber(const RefPtr<UnifiedData>& unifiedData);
@@ -306,16 +309,17 @@ public:
     // void SetNotMouseDragGatherPixelMaps();
     // void FireCustomerOnDragEnd(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub);
     // void SetMouseDragMonitorState(bool state);
-// #if defined(PIXEL_MAP_SUPPORTED)
-//     static void PrintBuilderNode(const RefPtr<UINode>& customNode);
-//     static void PrintIfImageNode(
-//         const RefPtr<UINode>& builderNode, int32_t depth, bool& hasImageNode, std::list<RefPtr<FrameNode>>& imageNodes);
-//     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
-//     bool StartDragForCustomBuilderSync(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-//         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
-//     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-//         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
-// #endif
+    // #if defined(PIXEL_MAP_SUPPORTED)
+    //     static void PrintBuilderNode(const RefPtr<UINode>& customNode);
+    //     static void PrintIfImageNode(
+    //         const RefPtr<UINode>& builderNode, int32_t depth, bool& hasImageNode, std::list<RefPtr<FrameNode>>&
+    //         imageNodes);
+    //     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
+    //     bool StartDragForCustomBuilderSync(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
+    //         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
+    //     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
+    //         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
+    // #endif
     // void SetMenuPreviewScale(float menuPreviewScale);
     // float GetMenuPreviewScale() const;
     // void SetBindMenuStatus(bool setIsShow, bool isShow, MenuPreviewMode previewMode);
@@ -346,7 +350,8 @@ private:
 
     // OnAccessibilityEventFunc GetOnAccessibilityEventFunc();
 
-    // void OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context, const RefPtr<FrameNode> frameNode,
+    // void OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context, const RefPtr<FrameNode>
+    // frameNode,
     //     DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
     // void StartVibratorByDrag(const RefPtr<FrameNode>& frameNode);
     // void UpdateExtraInfo(const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson,
