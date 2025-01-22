@@ -13,7 +13,7 @@
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
     {"root", processRootNode},    {"Text", processTextNode}, {"Column", processColumnNode},
     {"Row", processRowNode},      {"Image", processImageNode},         {"IfElse", processIfElseNode},
-    {"Button", processButtonNode}, {"Divider", processDividerNode}};
+    {"Button", processButtonNode}, {"Divider", processDividerNode}, {"LazyForEach", processLazyForEachNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -61,6 +61,12 @@ DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttri
 {
     OH_LOG_INFO(LOG_APP, "registerCreateButton cpp");
     createButtonRec = callback;
+}
+
+DART_API void registerCreateLazyForEach(void (*callback)(LazyForEachAttributes lazyForEachAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateLazyForEach cpp");
+    createLazyForEachRec = callback;
 }
 
 DART_API void registerCreateRoot(void (*callback)())
@@ -115,6 +121,13 @@ void createFlutterButton(ButtonAttributes buttonAttributes)
 {
     if (createButtonRec != nullptr) {
         createButtonRec(buttonAttributes);
+    }
+}
+
+void createFlutterLazyForEach(LazyForEachAttributes lazyForEachAttributes)
+{
+    if (createLazyForEachRec != nullptr) {
+        createLazyForEachRec(lazyForEachAttributes);
     }
 }
 
@@ -327,6 +340,15 @@ DART_API void buttonOnClick(int nodeId)
     }
 }
 
+// Process LazyForEach node
+void processLazyForEachNode(const RefPtr<UINode> &node)
+{
+    auto lazyForEachNode = AceType::DynamicCast<LazyForEachNode>(node);
+    LazyForEachAttributes lazyForEachAttributes;
+    lazyForEachAttributes.framenodeId = lazyForEachNode->GetId();
+    createFlutterLazyForEach(lazyForEachAttributes);
+}
+
 // Refactored createFlutterRenderNode using map and function pointers
 void createFlutterRenderNode(const RefPtr<UINode> &node, int32_t depth)
 {
@@ -348,6 +370,13 @@ void createFlutterRenderTree()
 {
     auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<UINode>(0);
     createFlutterRenderNode(rootNode, 0);
+}
+
+DART_API void createLazyForEachChild(int32_t nodeId, int32_t index)
+{
+    auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<LazyForEachNode>(nodeId);
+    auto childNode = rootNode->GetFrameChildByIndex(index, true);
+    createFlutterRenderNode(childNode, 0);
 }
 
 constexpr const char *CJ_LIB_PATH = "libsimple_ui.so";
