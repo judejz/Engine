@@ -49,6 +49,7 @@ void createRow(RowAttributes rowAttributes) {
       )
     )
   );
+  objLists[lastDepth].clear();
 }
 
 class RowRegister {

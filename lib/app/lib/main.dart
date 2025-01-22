@@ -12,6 +12,7 @@ import 'src/components/column.dart';
 import 'src/components/row.dart';
 import 'src/components/if_else.dart';
 import 'src/components/image.dart';
+import 'src/components/lazy_for_each.dart';
 import 'dart:ffi';
 
 typedef InitCall = Void Function();
@@ -101,9 +102,11 @@ void main() {
   RowRegister rowRegister = RowRegister(nativeApi);
   rowRegister.init();
 
-  // [TODO] uncomment this line:
   ImageRegister imageRegister = ImageRegister(nativeApi);
   imageRegister.init();
+
+  LazyForEachRegister lazyForEachRegister = LazyForEachRegister(nativeApi);
+  lazyForEachRegister.init();
 
   CppInitCall initCall =
       nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");

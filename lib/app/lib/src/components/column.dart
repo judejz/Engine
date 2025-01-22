@@ -49,6 +49,7 @@ void createColumn(ColumnAttributes columnAttributes) {
       )
     )
   );
+  objLists[lastDepth].clear();
 }
 
 class ColumnRegister {
