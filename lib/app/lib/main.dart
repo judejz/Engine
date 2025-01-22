@@ -12,6 +12,7 @@ import 'src/components/column.dart';
 import 'src/components/row.dart';
 import 'src/components/if_else.dart';
 import 'src/components/image.dart';
+import 'src/components/button.dart';
 import 'dart:ffi';
 
 typedef InitCall = Void Function();
@@ -104,6 +105,9 @@ void main() {
   // [TODO] uncomment this line:
   ImageRegister imageRegister = ImageRegister(nativeApi);
   imageRegister.init();
+
+  ButtonRegister buttonRegister = ButtonRegister(nativeApi);
+  buttonRegister.init();
 
   CppInitCall initCall =
       nativeApi.lookupFunction<InitCall, CppInitCall>("init_and_load");
