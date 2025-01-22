@@ -33,15 +33,15 @@ class GestureEventHub;
 class ClickEvent : public AceType {
     DECLARE_ACE_TYPE(ClickEvent, AceType)
 public:
-    explicit ClickEvent(GestureEventFunc&& callback) : callback_(std::move(callback)) {}
+    explicit ClickEvent(GestureEventFunc &&callback) : callback_(std::move(callback)) {}
     ~ClickEvent() override = default;
 
-    const GestureEventFunc& GetGestureEventFunc() const
+    const GestureEventFunc &GetGestureEventFunc() const
     {
         return callback_;
     }
 
-    void operator()(GestureEvent& info) const
+    void operator()(GestureEvent &info) const
     {
         if (callback_) {
             callback_(info);
@@ -79,12 +79,17 @@ private:
 class ACE_EXPORT ClickEventActuator : public GestureEventActuator {
     DECLARE_ACE_TYPE(ClickEventActuator, GestureEventActuator)
 public:
-    explicit ClickEventActuator(const WeakPtr<GestureEventHub>& gestureEventHub);
+    explicit ClickEventActuator(const WeakPtr<GestureEventHub> &gestureEventHub);
     ~ClickEventActuator() override = default;
 
-    void SetUserCallback(GestureEventFunc&& callback)
+    void SetUserCallback(GestureEventFunc &&callback)
     {
         userCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
+    }
+
+    RefPtr<ClickEvent> GetUserCallback()
+    {
+        return userCallback_;
     }
 
     // [TODO] methods below :
@@ -186,7 +191,7 @@ public:
     //         clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
     //     }
     // }
-    
+
 private:
     // [TODO] fields below :
     WeakPtr<GestureEventHub> gestureEventHub_;
