@@ -34,6 +34,7 @@ public:
     virtual void Pop() = 0;
     virtual void SetBranchId(int32_t value, std::list<int32_t>& removedElmtId) = 0;
     virtual int32_t GetBranchId() = 0;
+    virtual int32_t GetNodeId() = 0;
     // [TODO]
     // virtual bool CanRetake(const std::string& id) = 0;
 };

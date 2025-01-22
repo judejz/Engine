@@ -49,6 +49,13 @@ int32_t IfElseModelNG::GetBranchId()
     return node->GetBranchId();
 }
 
+int32_t IfElseModelNG::GetNodeId()
+{
+    auto* stack = ViewStackProcessor::GetInstance();
+    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
+    CHECK_NULL_RETURN(node, -1);
+    return node->GetId();
+}
 // [TODO]
 // bool IfElseModelNG::CanRetake(const std::string& id)
 // {
