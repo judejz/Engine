@@ -26,6 +26,10 @@
 #include "rapidjson/document.h"
 #include "rapidjson/stringbuffer.h"
 
+#ifdef ENABLE_RUN_CAPSULE
+#include "flutter/runtime/capsule.h"
+#endif
+
 namespace flutter {
 
 class Scene;
@@ -157,6 +161,12 @@ class RuntimeController : public PlatformConfigurationClient {
       std::optional<std::string> dart_entrypoint_library,
       const std::vector<std::string>& dart_entrypoint_args,
       std::unique_ptr<IsolateConfiguration> isolate_configuration);
+
+#ifdef ENABLE_RUN_CAPSULE
+  [[nodiscard]] bool LaunchCapsule(
+      const Settings& settings,
+      const fml::closure& create_callback);
+#endif
 
   //----------------------------------------------------------------------------
   /// @brief      Clone the runtime controller. Launching an isolate with a
@@ -649,6 +659,11 @@ class RuntimeController : public PlatformConfigurationClient {
   fml::RefPtr<const DartSnapshot> isolate_snapshot_;
   std::function<void(int64_t)> idle_notification_callback_;
   PlatformData platform_data_;
+
+#ifdef ENABLE_RUN_CAPSULE
+  std::weak_ptr<keels::Capsule> root_capsule_;
+#endif
+
   std::weak_ptr<DartIsolate> root_isolate_;
   std::weak_ptr<DartIsolate> spawning_isolate_;
   std::optional<uint32_t> root_isolate_return_code_;

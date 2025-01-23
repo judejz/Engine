@@ -42,6 +42,12 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
     tonic::Float64List matrix4(matrix4_handle);
     pushTransform(layer_handle, matrix4, oldLayer);
   }
+
+#ifdef ENABLE_RUN_CAPSULE
+  fml::RefPtr<EngineLayer> pushTransform2(const SkM44 &sk_matrix,
+                     const fml::RefPtr<EngineLayer>& oldLayer=nullptr);
+#endif
+
   void pushTransform(Dart_Handle layer_handle,
                      tonic::Float64List& matrix4,
                      const fml::RefPtr<EngineLayer>& oldLayer);
@@ -49,6 +55,16 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
                   double dx,
                   double dy,
                   const fml::RefPtr<EngineLayer>& oldLayer);
+
+#ifdef ENABLE_RUN_CAPSULE
+  fml::RefPtr<EngineLayer> pushClipRect2(double left,
+                    double right,
+                    double top,
+                    double bottom,
+                    flutter::Clip clipBehavior,
+                    const fml::RefPtr<EngineLayer>& oldLayer=nullptr);
+#endif
+
   void pushClipRect(Dart_Handle layer_handle,
                     double left,
                     double right,
@@ -120,6 +136,10 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
   void setRasterizerTracingThreshold(uint32_t frameInterval);
   void setCheckerboardRasterCacheImages(bool checkerboard);
   void setCheckerboardOffscreenLayers(bool checkerboard);
+
+#ifdef ENABLE_RUN_CAPSULE
+  fml::RefPtr<Scene> build2();
+#endif
 
   void build(Dart_Handle scene_handle);
 

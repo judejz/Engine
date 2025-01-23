@@ -19,6 +19,20 @@
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
 
+#ifdef ENABLE_RUN_CAPSULE
+#include "flutter/runtime/capsule.h"
+#include "flutter/fml/make_copyable.h"
+#include "flutter/lib/ui/text.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/ui/text/paragraph_builder.h"
+#include "flutter/lib/ui/painting/picture_recorder.h"
+#include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/ui/compositing/scene_builder.h"
+#include "flutter/lib/ui/geometry.h"
+#include "flutter/lib/ui/painting.h"
+#include "flutter/lib/ui/helloworld.h"
+#endif
+
 namespace flutter {
 
 RuntimeController::RuntimeController(RuntimeDelegate& p_client,
@@ -329,11 +343,20 @@ bool RuntimeController::DispatchSemanticsAction(int32_t node_id,
   return false;
 }
 
+#ifdef ENABLE_RUN_CAPSULE
+PlatformConfiguration*
+RuntimeController::GetPlatformConfigurationIfAvailable() {
+  auto ptr = root_capsule_.lock();
+  return ptr ? ptr->platform_configuration() : nullptr;
+}
+
+#else
 PlatformConfiguration*
 RuntimeController::GetPlatformConfigurationIfAvailable() {
   std::shared_ptr<DartIsolate> root_isolate = root_isolate_.lock();
   return root_isolate ? root_isolate->platform_configuration() : nullptr;
 }
+#endif
 
 // |PlatformConfigurationClient|
 std::string RuntimeController::DefaultRouteName() {
@@ -354,8 +377,13 @@ void RuntimeController::Render(int64_t view_id,
                                Scene* scene,
                                double width,
                                double height) {
+#ifdef ENABLE_RUN_CAPSULE
+  const ViewportMetrics* view_metrics = 
+      keels::PlatformDispatcher::instance().GetPlatformConfiguration()->GetMetrics(view_id);
+#else
   const ViewportMetrics* view_metrics =
       UIDartState::Current()->platform_configuration()->GetMetrics(view_id);
+#endif
   if (view_metrics == nullptr) {
     return;
   }
@@ -453,6 +481,33 @@ tonic::DartErrorHandleType RuntimeController::GetLastError() {
   std::shared_ptr<DartIsolate> root_isolate = root_isolate_.lock();
   return root_isolate ? root_isolate->GetLastError() : tonic::kNoError;
 }
+
+#ifdef ENABLE_RUN_CAPSULE
+bool RuntimeController::LaunchCapsule(
+      const Settings& settings,
+      const fml::closure& create_callback) {
+  auto ptr = keels::Capsule::CreateRunningCapsule(settings, std::make_unique<PlatformConfiguration>(this),create_callback);
+  if(ptr.lock()) {
+    root_capsule_ = ptr;
+  }
+  if (auto* platform_configuration = GetPlatformConfigurationIfAvailable()) {
+    keels::PlatformDispatcher::instance().SetPlatformConfiguration(platform_configuration);
+    if (!FlushRuntimeStateToIsolate()) {
+      FML_DLOG(ERROR) << "Could not set up initial isolate state.";
+    }
+  } else {
+    FML_DCHECK(false) << "RuntimeController created without window binding.";
+  }
+  
+  //================================= run capsule main ===================
+
+  auto view = keels::PlatformDispatcher::instance().implicitView();
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
+      keels::Helloworld();
+  }));
+  return true;
+}
+#endif
 
 bool RuntimeController::LaunchRootIsolate(
     const Settings& settings,

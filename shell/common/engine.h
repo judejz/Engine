@@ -460,6 +460,9 @@ class Engine final : public RuntimeDelegate, PointerDataDispatcher::Delegate {
   ///
   [[nodiscard]] RunStatus Run(RunConfiguration configuration);
 
+#ifdef ENABLE_RUN_CAPSULE
+  [[nodiscard]] RunStatus RunCapsule(RunConfiguration configuration);
+#endif
   //----------------------------------------------------------------------------
   /// @brief      Tears down an existing root isolate, reuses the components of
   ///             that isolate and attempts to launch a new isolate using the
