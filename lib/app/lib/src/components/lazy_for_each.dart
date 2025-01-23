@@ -93,13 +93,23 @@ RenderBox createLazyForEachRenderObject(int nodeId) {
 
 // 创建单个列表项的 RenderBox
 RenderBox _createListItem(int nodeId, int index) {
-  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glur.so');
+  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glue.so');
   CppCreateLazyForEachChildCall createLazyForEachChildCall =
       nativeApi.lookupFunction<CreateLazyForEachChildCall,
           CppCreateLazyForEachChildCall>('createLazyForEachChild');
   createLazyForEachChildCall(nodeId, index);
   RenderBox result = objLists[curDepth].last as RenderBox;
   objLists[curDepth].removeLast();
+  // RenderBox result = RenderParagraph(
+  //   TextSpan(
+  //     text: "text",
+  //     style: TextStyle(
+  //       fontSize: 30,
+  //       color: Colors.black,
+  //     ),
+  //   ),
+  //   textDirection: TextDirection.ltr,
+  // );
   return result;
 }
 
@@ -110,10 +120,9 @@ RenderBox _createRenderView(int nodeId, offset) {
     return item;
   });
 
-  final ViewportOffset viewportOffset = ViewportOffset.zero();
   final RenderViewport viewport = RenderViewport(
     crossAxisDirection: AxisDirection.right,
-    offset: viewportOffset,
+    offset: offset,
     cacheExtent: 0.0,
     children: [sliverListManager.getRenderSliverList()],
   );

@@ -34,7 +34,11 @@ void createImage(ImageAttributes imageAttributes) {
     cacheWidth: imageWidth.toInt(),
   );
   image.init();
-  objLists[curDepth].add(image.build());
+  RenderBox result = RenderConstrainedBox(
+    additionalConstraints: BoxConstraints.tightFor(width: imageWidth, height: imageHeight),
+    child: image.build(),
+  );
+  objLists[curDepth].add(result);
 }
 
 class ImageRegister {
