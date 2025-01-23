@@ -4,6 +4,10 @@
 
 #include "flutter/lib/ui/window/platform_configuration.h"
 
+#ifdef ENABLE_RUN_CAPSULE
+#include "flutter/lib/ui/platform_dispatcher.h"
+#endif
+
 #include <cstring>
 
 #include "flutter/common/constants.h"
@@ -86,6 +90,16 @@ void PlatformConfiguration::DidCreateIsolate() {
                       Dart_GetField(library, tonic::ToDart("_reportTimings")));
 }
 
+#ifdef ENABLE_RUN_CAPSULE
+void PlatformConfiguration::AddView(int64_t view_id,
+                                    const ViewportMetrics& view_metrics) {
+  auto [view_iterator, insertion_happened] =
+      metrics_.emplace(view_id, view_metrics);
+  FML_DCHECK(insertion_happened);
+
+  keels::PlatformDispatcher::instance().AddView(view_id, view_metrics);
+}
+#else
 void PlatformConfiguration::AddView(int64_t view_id,
                                     const ViewportMetrics& view_metrics) {
   auto [view_iterator, insertion_happened] =
@@ -123,6 +137,7 @@ void PlatformConfiguration::AddView(int64_t view_id,
           tonic::ToDart(view_metrics.display_id),
       }));
 }
+#endif
 
 bool PlatformConfiguration::RemoveView(int64_t view_id) {
   if (view_id == kFlutterImplicitViewId) {
@@ -148,6 +163,21 @@ bool PlatformConfiguration::RemoveView(int64_t view_id) {
   return true;
 }
 
+#ifdef ENABLE_RUN_CAPSULE
+bool PlatformConfiguration::UpdateViewMetrics(
+    int64_t view_id,
+    const ViewportMetrics& view_metrics) {
+  auto found_iter = metrics_.find(view_id);
+  if (found_iter == metrics_.end()) {
+    return false;
+  }
+
+  found_iter->second = view_metrics;
+
+  keels::PlatformDispatcher::instance().UpdateViewMetrics(view_id, view_metrics);
+  return true;
+}
+#else
 bool PlatformConfiguration::UpdateViewMetrics(
     int64_t view_id,
     const ViewportMetrics& view_metrics) {
@@ -191,6 +221,7 @@ bool PlatformConfiguration::UpdateViewMetrics(
       }));
   return true;
 }
+#endif
 
 void PlatformConfiguration::UpdateDisplays(
     const std::vector<DisplayData>& displays) {
@@ -367,6 +398,26 @@ void PlatformConfiguration::DispatchSemanticsAction(int32_t node_id,
        args_handle}));
 }
 
+#ifdef ENABLE_RUN_CAPSULE
+
+void PlatformConfiguration::BeginFrame(fml::TimePoint frameTime,
+                                       uint64_t frame_number) {
+  int64_t microseconds = (frameTime - fml::TimePoint()).ToMicroseconds();
+  auto &begin_frame = keels::PlatformDispatcher::instance().GetOnBeginFrame();
+  auto &update_frame_date = keels::PlatformDispatcher::instance().GetOnUpdateFrameData();
+  if(begin_frame) {
+    begin_frame(microseconds);
+  }
+  if(update_frame_date) {
+    update_frame_date(microseconds);
+  }
+  auto &draw_frame = keels::PlatformDispatcher::instance().GetOnDrawFrame();
+  if(draw_frame) {
+    draw_frame();
+  }
+}
+
+#else
 void PlatformConfiguration::BeginFrame(fml::TimePoint frameTime,
                                        uint64_t frame_number) {
   TRACE_EVENT0("flutter", "PlatformConfiguration::BeginFrame");
@@ -391,6 +442,7 @@ void PlatformConfiguration::BeginFrame(fml::TimePoint frameTime,
   TRACE_EVENT0("flutter", "PlatformConfiguration::draw_frame_");
   tonic::CheckAndHandleError(tonic::DartInvokeVoid(draw_frame_.Get()));
 }
+#endif
 
 void PlatformConfiguration::ReportTimings(std::vector<int64_t> timings) {
   std::shared_ptr<tonic::DartState> dart_state =
