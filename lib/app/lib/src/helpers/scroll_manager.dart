@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 
 import 'restoration.dart';
 import 'ticker.dart';
+// import 'scroll_physics.dart';
 
 // from Scrollable and ScrollableState
 /// A widget that manages scrolling in one dimension and informs the [Viewport]
@@ -515,7 +516,7 @@ class ScrollManager
       controller ?? ScrollController();
 
   @override
-  AxisDirection get axisDirection => axisDirection;
+  AxisDirection get axisDirection => oriAxisDirection;
 
   @override
   TickerProvider get vsync => this;
@@ -1048,6 +1049,7 @@ class ScrollManager
   void init() {
     _updatePosition();
     setCanDrag(true);
+    _devicePixelRatio = 1.0;
   }
 }
 
