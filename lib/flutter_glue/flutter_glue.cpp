@@ -11,8 +11,8 @@
 
 // Initialize the node processors map
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
-    {"root", processRootNode},    {"Text", processTextNode}, {"Column", processColumnNode},
-    {"Row", processRowNode},      {"Image", processImageNode},         {"IfElse", processIfElseNode},
+    {"root", processRootNode},     {"Text", processTextNode},       {"Column", processColumnNode},
+    {"Row", processRowNode},       {"Image", processImageNode},     {"IfElse", processIfElseNode},
     {"Button", processButtonNode}, {"Divider", processDividerNode}, {"LazyForEach", processLazyForEachNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))

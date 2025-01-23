@@ -265,9 +265,11 @@ class ScrollManager
   /// Determined by the [oriAxisDirection].
   Axis get axis => axisDirectionToAxis(oriAxisDirection);
 
+  // TODO:
   // @override
   // ScrollableState createState() => ScrollableState();
 
+  // TODO:
   // @override
   // void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   //   super.debugFillProperties(properties);
@@ -515,7 +517,7 @@ class ScrollManager
       controller ?? ScrollController();
 
   @override
-  AxisDirection get axisDirection => axisDirection;
+  AxisDirection get axisDirection => oriAxisDirection;
 
   @override
   TickerProvider get vsync => this;
@@ -533,6 +535,7 @@ class ScrollManager
   // BuildContext get storageContext => context;
   BuildContext get storageContext => _gestureDetectorKey.currentContext!;
 
+  // TODO: unusable
   // @override
   // String? get restorationId => restorationId;
   final _RestorableScrollOffset _persistedScrollOffset =
@@ -552,6 +555,7 @@ class ScrollManager
     if (physics != null) {
       _physics = physics!.applyTo(_physics);
     } else if (scrollBehavior != null) {
+      // TODO:
       // _physics = scrollBehavior!.getScrollPhysics(context).applyTo(_physics);
       _physics = _physics!.applyTo(_physics);
     }
@@ -590,6 +594,7 @@ class ScrollManager
     ServicesBinding.instance.restorationManager.flushData();
   }
 
+  // TODO:
   // @override
   // void initState() {
   //   if (controller == null) {
@@ -598,6 +603,7 @@ class ScrollManager
   //   super.initState();
   // }
 
+  // TODO:
   // @override
   // void didChangeDependencies() {
   //   _mediaQueryGestureSettings = MediaQuery.maybeGestureSettingsOf(context);
@@ -632,6 +638,7 @@ class ScrollManager
   //   return controller?.runtimeType != oldWidget.controller?.runtimeType;
   // }
 
+  // TODO:
   // @override
   // void didUpdateWidget(Scrollable oldWidget) {
   //   super.didUpdateWidget(oldWidget);
@@ -663,6 +670,7 @@ class ScrollManager
   //   }
   // }
 
+  // TODO:
   // @override
   // void dispose() {
   //   if (controller != null) {
@@ -780,6 +788,7 @@ class ScrollManager
     }
     _lastCanDrag = value;
     _lastAxisDirection = axis;
+    // TODO:
     // if (_gestureDetectorKey.currentState != null) {
     //   _gestureDetectorKey.currentState!
     //       .replaceGestureRecognizers(_gestureRecognizers);
@@ -935,6 +944,7 @@ class ScrollManager
     return false;
   }
 
+  // TODO:
   // Widget _buildChrome(BuildContext context, Widget child) {
   //   final ScrollableDetails details = ScrollableDetails(
   //     direction: widget.axisDirection,
@@ -951,6 +961,7 @@ class ScrollManager
 
   // // DESCRIPTION
 
+  // TODO:
   // @override
   // Widget build(BuildContext context) {
   //   assert(_position != null);
@@ -1048,6 +1059,7 @@ class ScrollManager
   void init() {
     _updatePosition();
     setCanDrag(true);
+    _devicePixelRatio = 1.0;
   }
 }
 
