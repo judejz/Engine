@@ -246,6 +246,7 @@ mixin RenderRestorationMixin {
       _properties[property] = listener;
     }
 
+    // TODO:
     // assert(
     //   property._restorationId == restorationId &&
     //       property._owner == this &&
@@ -310,6 +311,7 @@ mixin RenderRestorationMixin {
     }
   }
 
+  // TODO:
   // @override
   // void didUpdateWidget(S oldWidget) {
   //   super.didUpdateWidget(oldWidget);
@@ -350,6 +352,7 @@ mixin RenderRestorationMixin {
   bool _firstRestorePending = true;
   RestorationBucket? _currentParent;
 
+  // TODO:
   // @override
   // void didChangeDependencies() {
   //   super.didChangeDependencies();
@@ -379,6 +382,7 @@ mixin RenderRestorationMixin {
     restoreState(oldBucket, _firstRestorePending);
     _firstRestorePending = false;
 
+    // TODO:
     // assert(() {
     //   if (_debugPropertiesWaitingForReregistration!.isNotEmpty) {
     //     throw FlutterError.fromParts(<DiagnosticsNode>[
@@ -468,6 +472,7 @@ mixin RenderRestorationMixin {
     // property._unregister();
   }
 
+  // TODO:
   // @override
   // void dispose() {
   //   _properties
