@@ -71,7 +71,7 @@ public:
 
     // int32_t GetTotalCountOfOriginalDataset();
 
-    // std::pair<std::string, RefPtr<UINode>> GetChildByIndex(int32_t index, bool needBuild, bool isCache = false);
+    std::pair<std::string, RefPtr<UINode>> GetChildByIndex(int32_t index, bool needBuild, bool isCache = false);
 
     // void ExpandChildrenOnInitial()
     // {
@@ -161,7 +161,7 @@ public:
 
     // void UpdateMoveFromTo(int32_t from, int32_t to);
     // void ResetMoveFromTo();
-    // int32_t ConvertFormToIndex(int32_t index);
+    int32_t ConvertFormToIndex(int32_t index);
 
     // void SetFlagForGeneratedItem(PropertyChangeFlag propertyChangeFlag)
     // {
@@ -310,8 +310,8 @@ protected:
     //     return false;
     // }
 
-    // virtual LazyForEachChild OnGetChildByIndex(
-    //     int32_t index, std::unordered_map<std::string, LazyForEachCacheChild>& cachedItems) = 0;
+    virtual LazyForEachChild OnGetChildByIndex(
+        int32_t index, std::unordered_map<std::string, LazyForEachCacheChild>& cachedItems) = 0;
     
     // virtual LazyForEachChild OnGetChildByIndexNew(int32_t index,
     //     std::map<int32_t, LazyForEachChild>& cachedItems,
@@ -344,7 +344,7 @@ private:
     //     {"exchange", OP::EXCHANGE},
     //     {"reload", OP::RELOAD}};
     // std::list<int32_t> outOfBoundaryNodes_;
-    // std::optional<std::pair<int32_t, int32_t>> moveFromTo_;
+    std::optional<std::pair<int32_t, int32_t>> moveFromTo_;
 
     // int32_t startIndex_ = -1;
     // int32_t endIndex_ = -1;
@@ -356,7 +356,7 @@ private:
     // int32_t historicalTotalCount_ = 0;
     // bool needTransition = false;
     // bool isLoop_ = false;
-    // bool useNewInterface_ = false;
+    bool useNewInterface_ = false;
     ACE_DISALLOW_COPY_AND_MOVE(LazyForEachBuilder);
 };
 } // namespace OHOS::Ace::NG

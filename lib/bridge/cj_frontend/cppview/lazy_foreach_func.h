@@ -34,13 +34,13 @@ class ACE_EXPORT LazyForEachFuncs : public FFI::RemoteData {
     CJ_REMOTE_CLASS(LazyForEachFuncs)
 
 public :
-    // std::string GenerateKey(int64_t index);
-    // void GenerateItem(int64_t index);
+    std::string GenerateKey(int64_t index);
+    void GenerateItem(int64_t index);
     // int64_t GetTotalCount();
     // void RegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
     // void UnRegisterListenerFunc(const sptr<CJDataChangeListener>& listener);
-    // void MarkLazyForEachProcess(const std::string& key);
-    // void ResetLazyForEachProcess();
+    void MarkLazyForEachProcess(const std::string& key);
+    void ResetLazyForEachProcess();
     // void RemoveChildGroupById(const std::string& composedId);
 };
 

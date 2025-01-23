@@ -39,7 +39,7 @@ RefPtr<LazyForEachNode> LazyForEachNode::GetOrCreateLazyForEachNode(
     node = MakeRefPtr<LazyForEachNode>(nodeId, forEachBuilder);
     ElementRegister::GetInstance()->AddUINode(node);
     // [TODO]
-    node->RegisterBuilderListener();
+    // node->RegisterBuilderListener();
     return node;
 }
 
@@ -318,47 +318,54 @@ RefPtr<LazyForEachNode> LazyForEachNode::CreateLazyForEachNode(
 //     }
 // }
 
-// RefPtr<UINode> LazyForEachNode::GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
-// {
-//     ACE_SYNTAX_SCOPED_TRACE("LazyForEach.GetFrameChildByIndex index[%d] needBuild[%d] isCache[%d] addToRenderTree[%d]",
-//         static_cast<int32_t>(index), static_cast<int32_t>(needBuild),
-//         static_cast<int32_t>(isCache), static_cast<int32_t>(addToRenderTree));
-//     if (index >= static_cast<uint32_t>(FrameCount())) {
-//         return nullptr;
-//     }
-//     auto child = builder_->GetChildByIndex(index, needBuild, isCache);
-//     if (!child.second) {
-//         return nullptr;
-//     }
-//     child.second->UpdateThemeScopeId(GetThemeScopeId());
-//     if (isCache) {
-//         child.second->SetParent(WeakClaim(this));
-//         child.second->SetJSViewActive(false, true);
-//         return child.second->GetFrameChildByIndex(0, needBuild);
-//     }
-//     if (isActive_) {
-//         child.second->SetJSViewActive(true, true);
-//     }
-//     if (addToRenderTree) {
-//         child.second->SetActive(true);
-//     }
-//     if (child.second->GetDepth() != GetDepth() + 1) {
-//         child.second->SetDepth(GetDepth() + 1);
-//     }
-//     MarkNeedSyncRenderTree();
-//     tempChildren_.clear();
-//     tempChildren_.swap(children_);
-//     child.second->SetParent(WeakClaim(this));
-//     if (IsOnMainTree()) {
-//         child.second->AttachToMainTree(false, GetContext());
-//     }
-//     PostIdleTask();
-//     auto childNode = child.second->GetFrameChildByIndex(0, needBuild);
-//     if (onMoveEvent_) {
-//         InitDragManager(AceType::DynamicCast<FrameNode>(childNode));
-//     }
-//     return childNode;
-// }
+RefPtr<UINode> LazyForEachNode::GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
+{
+    // [TODO]
+    // ACE_SYNTAX_SCOPED_TRACE("LazyForEach.GetFrameChildByIndex index[%d] needBuild[%d] isCache[%d] addToRenderTree[%d]",
+    //     static_cast<int32_t>(index), static_cast<int32_t>(needBuild),
+    //     static_cast<int32_t>(isCache), static_cast<int32_t>(addToRenderTree));
+    if (index >= static_cast<uint32_t>(FrameCount())) {
+        return nullptr;
+    }
+    auto child = builder_->GetChildByIndex(index, needBuild, isCache);
+    if (!child.second) {
+        return nullptr;
+    }
+    // [TODO]
+    // child.second->UpdateThemeScopeId(GetThemeScopeId());
+    if (isCache) {
+        child.second->SetParent(WeakClaim(this));
+        // [TODO]
+        // child.second->SetJSViewActive(false, true);
+        return child.second->GetFrameChildByIndex(0, needBuild);
+    }
+    // [TODO]
+    // if (isActive_) {
+    //     child.second->SetJSViewActive(true, true);
+    // }
+    if (addToRenderTree) {
+        child.second->SetActive(true);
+    }
+    if (child.second->GetDepth() != GetDepth() + 1) {
+        child.second->SetDepth(GetDepth() + 1);
+    }
+    // [TODO]
+    // MarkNeedSyncRenderTree();
+    tempChildren_.clear();
+    tempChildren_.swap(children_);
+    child.second->SetParent(WeakClaim(this));
+    if (IsOnMainTree()) {
+        child.second->AttachToMainTree(false, GetContext());
+    }
+    // [TODO]
+    // PostIdleTask();
+    auto childNode = child.second->GetFrameChildByIndex(0, needBuild);
+    if (onMoveEvent_) {
+        // [TODO]
+        // InitDragManager(AceType::DynamicCast<FrameNode>(childNode));
+    }
+    return childNode;
+}
 
 // int32_t LazyForEachNode::GetIndexByUINode(const RefPtr<UINode>& uiNode) const
 // {

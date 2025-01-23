@@ -55,10 +55,10 @@ public:
         isRegisterListener_ = false;
     }
 
-    // bool IsAtomicNode() const override
-    // {
-    //     return false;
-    // }
+    bool IsAtomicNode() const override
+    {
+        return false;
+    }
 
     // int32_t FrameCount() const override
     // {
@@ -113,8 +113,8 @@ public:
     // void MarkNeedSyncRenderTree(bool needRebuild = false) override;
 
     // void BuildAllChildren();
-    // RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
-    //     bool addToRenderTree = false) override;
+    RefPtr<UINode> GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache = false,
+        bool addToRenderTree = false) override;
     // void DoRemoveChildInRenderTree(uint32_t index, bool isAll) override;
     // void DoSetActiveChildRange(
     //     int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd, bool showCache = false) override;
@@ -238,8 +238,8 @@ private:
     bool isRegisterListener_ = false;
     // bool isLoop_ = false;
 
-    // mutable std::list<RefPtr<UINode>> tempChildren_;
-    // mutable std::list<RefPtr<UINode>> children_;
+    mutable std::list<RefPtr<UINode>> tempChildren_;
+    mutable std::list<RefPtr<UINode>> children_;
     // mutable bool needPredict_ = false;
     // bool needMarkParent_ = true;
     // bool isActive_ = true;

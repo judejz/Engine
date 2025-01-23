@@ -16,7 +16,7 @@
 #include "bridge/cj_frontend/cppview/lazy_foreach_func.h"
 // [TODO]
 // #include "bridge/cj_frontend/cppview/data_change_listener.h"
-// #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
+#include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -25,31 +25,33 @@ using namespace OHOS::Ace::Framework;
 using namespace std;
 
 namespace OHOS::Ace::Framework {
+string LazyForEachFuncs::GenerateKey(int64_t index)
+{
+    auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
+    if (!funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateKey) {
+        // [TODO]
+        // LOGE("Failed to invoke cj function: LazyForEachFuncs GenerateKey, return empty id!");
+        return "";
+    }
+    auto cstr = funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateKey(GetID(), index);
+    std::string res = cstr.value;
+    cstr.free(cstr.value);
+    return res;
+}
+
+void LazyForEachFuncs::GenerateItem(int64_t index)
+{
+    auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
+    void (*cjFunc)(int64_t, int64_t) = funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateItem;
+    if (!cjFunc) {
+        // [TODO]
+        // LOGE("Failed to invoke cj function: LazyForEachFuncs GenerateItem!");
+        return;
+    }
+    cjFunc(GetID(), index);
+}
+
 // [TODO]
-// string LazyForEachFuncs::GenerateKey(int64_t index)
-// {
-//     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
-//     if (!funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateKey) {
-//         LOGE("Failed to invoke cj function: LazyForEachFuncs GenerateKey, return empty id!");
-//         return "";
-//     }
-//     auto cstr = funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateKey(GetID(), index);
-//     std::string res = cstr.value;
-//     cstr.free(cstr.value);
-//     return res;
-// }
-
-// void LazyForEachFuncs::GenerateItem(int64_t index)
-// {
-//     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
-//     void (*cjFunc)(int64_t, int64_t) = funcs.atCOHOSAceFrameworkLazyForEachFuncsGenerateItem;
-//     if (!cjFunc) {
-//         LOGE("Failed to invoke cj function: LazyForEachFuncs GenerateItem!");
-//         return;
-//     }
-//     cjFunc(GetID(), index);
-// }
-
 // int64_t LazyForEachFuncs::GetTotalCount()
 // {
 //     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
@@ -84,27 +86,29 @@ namespace OHOS::Ace::Framework {
 //     cjFunc(GetID(), listener->GetID());
 // }
 
-// void LazyForEachFuncs::MarkLazyForEachProcess(const std::string& key)
-// {
-//     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
-//     auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsMarkLazy;
-//     if (!cjFunc) {
-//         LOGE("Failed to invoke cj function: LazyForEachFuncs MarkLazy!");
-//         return;
-//     }
-//     cjFunc(GetID(), key.c_str());
-// }
+void LazyForEachFuncs::MarkLazyForEachProcess(const std::string& key)
+{
+    auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
+    auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsMarkLazy;
+    if (!cjFunc) {
+        // [TODO]
+        // LOGE("Failed to invoke cj function: LazyForEachFuncs MarkLazy!");
+        return;
+    }
+    cjFunc(GetID(), key.c_str());
+}
 
-// void LazyForEachFuncs::ResetLazyForEachProcess()
-// {
-//     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
-//     auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsResetLazy;
-//     if (!cjFunc) {
-//         LOGE("Failed to invoke cj function: LazyForEachFuncs ResetLazy!");
-//         return;
-//     }
-//     cjFunc(GetID());
-// }
+void LazyForEachFuncs::ResetLazyForEachProcess()
+{
+    auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
+    auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsResetLazy;
+    if (!cjFunc) {
+        // [TODO]
+        // LOGE("Failed to invoke cj function: LazyForEachFuncs ResetLazy!");
+        return;
+    }
+    cjFunc(GetID());
+}
 
 // void LazyForEachFuncs::RemoveChildGroupById(const std::string& composedId)
 // {

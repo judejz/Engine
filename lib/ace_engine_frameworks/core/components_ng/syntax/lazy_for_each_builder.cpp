@@ -14,48 +14,51 @@
  */
 
 #include "core/components_ng/syntax/lazy_for_each_builder.h"
-#include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
+// [TODO]
+// #include "core/components_ng/pattern/recycle_view/recycle_dummy_node.h"
 
 namespace OHOS::Ace::NG {
-    // std::pair<std::string, RefPtr<UINode>> LazyForEachBuilder::GetChildByIndex(
-    //     int32_t index, bool needBuild, bool isCache)
-    // {
-    //     auto iter = cachedItems_.find(index);
-    //     if (iter != cachedItems_.end()) {
-    //         if (iter->second.second) {
-    //             return iter->second;
-    //         }
-    //         auto keyIter = expiringItem_.find(iter->second.first);
-    //         if (keyIter != expiringItem_.end() && keyIter->second.second) {
-    //             if (!isCache) {
-    //                 iter->second.second = keyIter->second.second;
-    //                 expiringItem_.erase(keyIter);
-    //                 return iter->second;
-    //             } else {
-    //                 return { keyIter->first, keyIter->second.second };
-    //             }
-    //         }
-    //     }
+    std::pair<std::string, RefPtr<UINode>> LazyForEachBuilder::GetChildByIndex(
+        int32_t index, bool needBuild, bool isCache)
+    {
+        auto iter = cachedItems_.find(index);
+        if (iter != cachedItems_.end()) {
+            if (iter->second.second) {
+                return iter->second;
+            }
+            auto keyIter = expiringItem_.find(iter->second.first);
+            if (keyIter != expiringItem_.end() && keyIter->second.second) {
+                if (!isCache) {
+                    iter->second.second = keyIter->second.second;
+                    expiringItem_.erase(keyIter);
+                    return iter->second;
+                } else {
+                    return { keyIter->first, keyIter->second.second };
+                }
+            }
+        }
 
-    //     if (needBuild) {
-    //         ACE_SCOPED_TRACE("Builder:BuildLazyItem [%d]", index);
-    //         std::pair<std::string, RefPtr<UINode>> itemInfo;
-    //         if (useNewInterface_) {
-    //             itemInfo = OnGetChildByIndexNew(ConvertFormToIndex(index), cachedItems_, expiringItem_);
-    //         } else {
-    //             itemInfo = OnGetChildByIndex(ConvertFormToIndex(index), expiringItem_);
-    //         }
-    //         CHECK_NULL_RETURN(itemInfo.second, itemInfo);
-    //         if (isCache) {
-    //             expiringItem_.emplace(itemInfo.first, LazyForEachCacheChild(index, itemInfo.second));
-    //             cachedItems_[index] = LazyForEachChild(itemInfo.first, nullptr);
-    //         } else {
-    //             cachedItems_[index] = itemInfo;
-    //         }
-    //         return itemInfo;
-    //     }
-    //     return {};
-    // }
+        if (needBuild) {
+            // [TODO]
+            // ACE_SCOPED_TRACE("Builder:BuildLazyItem [%d]", index);
+            std::pair<std::string, RefPtr<UINode>> itemInfo;
+            if (useNewInterface_) {
+                // [TODO]
+                // itemInfo = OnGetChildByIndexNew(ConvertFormToIndex(index), cachedItems_, expiringItem_);
+            } else {
+                itemInfo = OnGetChildByIndex(ConvertFormToIndex(index), expiringItem_);
+            }
+            CHECK_NULL_RETURN(itemInfo.second, itemInfo);
+            if (isCache) {
+                expiringItem_.emplace(itemInfo.first, LazyForEachCacheChild(index, itemInfo.second));
+                cachedItems_[index] = LazyForEachChild(itemInfo.first, nullptr);
+            } else {
+                cachedItems_[index] = itemInfo;
+            }
+            return itemInfo;
+        }
+        return {};
+    }
 
     // void LazyForEachBuilder::OnDataReloaded()
     // {
@@ -834,22 +837,22 @@ namespace OHOS::Ace::NG {
     //     moveFromTo_.reset();
     // }
 
-    // int32_t LazyForEachBuilder::ConvertFormToIndex(int32_t index)
-    // {
-    //     if (!moveFromTo_) {
-    //         return index;
-    //     }
-    //     if (moveFromTo_.value().second == index) {
-    //         return moveFromTo_.value().first;
-    //     }
-    //     if (moveFromTo_.value().first <= index && index < moveFromTo_.value().second) {
-    //         return index + 1;
-    //     }
-    //     if (moveFromTo_.value().second < index && index <= moveFromTo_.value().first) {
-    //         return index - 1;
-    //     }
-    //     return index;
-    // }
+    int32_t LazyForEachBuilder::ConvertFormToIndex(int32_t index)
+    {
+        if (!moveFromTo_) {
+            return index;
+        }
+        if (moveFromTo_.value().second == index) {
+            return moveFromTo_.value().first;
+        }
+        if (moveFromTo_.value().first <= index && index < moveFromTo_.value().second) {
+            return index + 1;
+        }
+        if (moveFromTo_.value().second < index && index <= moveFromTo_.value().first) {
+            return index - 1;
+        }
+        return index;
+    }
 
     // void LazyForEachBuilder::RemoveAllChild()
     // {

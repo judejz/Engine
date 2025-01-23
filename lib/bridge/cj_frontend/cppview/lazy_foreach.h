@@ -36,15 +36,15 @@ namespace Framework {
 class ACE_EXPORT CJLazyForEachBuilder : public NG::LazyForEachBuilder, public LazyForEachActuator {
     DECLARE_ACE_TYPE(CJLazyForEachBuilder, NG::LazyForEachBuilder, LazyForEachActuator)
 public:
-    // explicit CJLazyForEachBuilder(sptr<LazyForEachFuncs>&& cjBuilder) : cjBuilder_(cjBuilder) {}
+    explicit CJLazyForEachBuilder(sptr<LazyForEachFuncs>&& cjBuilder) : cjBuilder_(cjBuilder) {}
     // [TODO]
     // int32_t OnGetTotalCount() override
     // {
     //     return cjBuilder_->GetTotalCount();
     // }
     // void OnExpandChildrenOnInitialInNG() override;
-    // std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndex(
-    //     int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems) override;
+    std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndex(
+        int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems) override;
     // std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndexNew(int32_t index,
     //     std::map<int32_t, NG::LazyForEachChild>& cachedItems,
     //     std::unordered_map<std::string, NG::LazyForEachCacheChild>& expiringItems) override;
@@ -62,7 +62,7 @@ public:
     //     std::unordered_map<std::string, NG::LazyForEachCacheChild>& cachedItems) override {}
 
 private:
-    // sptr<LazyForEachFuncs> cjBuilder_;
+    sptr<LazyForEachFuncs> cjBuilder_;
     // wptr<CJDataChangeListener> weakListenerManager_;
 };
 

@@ -453,8 +453,8 @@ public:
 //     virtual void ScrollToFocusNodeIndex(int32_t index) {}
 
 //     // out of viewport or visible is none or gone.
-//     virtual void OnInActive() {}
-//     virtual void OnActive() {}
+    virtual void OnInActive() {}
+    virtual void OnActive() {}
 
 //     // called by window life cycle.
 //     virtual void OnWindowShow() {}
