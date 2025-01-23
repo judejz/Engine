@@ -130,4 +130,39 @@ void main() {
   print("start CJ");
   startCall();
   print("end CJ");
+
+  // // provide instance for binding
+  // root = RenderingFlutterBinding.ensureInitialized();
+
+  // // Create the root RenderObject with a white background and a positioned child
+  // RenderBox rootRenderObject = RenderDecoratedBox(
+  //     decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
+  //     child: RenderPositionedBox(
+  //       child: createLazyForEachRenderObject(0),
+  //     ));
+
+  // // Create the first RenderView with the root RenderObject
+  // RenderView firstView = RenderView(
+  //     view: RendererBinding.instance.platformDispatcher.implicitView!,
+  //     child: rootRenderObject);
+
+  // // Add the first RenderView to the RenderingFlutterBinding
+  // (root! as RenderingFlutterBinding).addRenderView(firstView);
+
+  // // Get the default RenderView (the first view in the list)
+  // final defaultRenderView =
+  //     (root! as RenderingFlutterBinding).renderViews.first;
+
+  // // Attach the default RenderView to the root PipelineOwner
+  // defaultRenderView
+  //     .attach((root! as RenderingFlutterBinding).rootPipelineOwner);
+
+  // // Prepare the initial frame for rendering
+  // defaultRenderView.prepareInitialFrame();
+
+  // // Schedule a frame to render the UI
+  // (root! as RenderingFlutterBinding).scheduleFrame();
+
+  // // Clear the first list of objects after setup
+  // objLists[0].clear();
 }

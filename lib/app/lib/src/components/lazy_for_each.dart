@@ -93,13 +93,55 @@ RenderBox createLazyForEachRenderObject(int nodeId) {
 
 // 创建单个列表项的 RenderBox
 RenderBox _createListItem(int nodeId, int index) {
-  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glur.so');
+  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glue.so');
   CppCreateLazyForEachChildCall createLazyForEachChildCall =
       nativeApi.lookupFunction<CreateLazyForEachChildCall,
           CppCreateLazyForEachChildCall>('createLazyForEachChild');
   createLazyForEachChildCall(nodeId, index);
   RenderBox result = objLists[curDepth].last as RenderBox;
   objLists[curDepth].removeLast();
+  // RenderBox result = RenderParagraph(
+  //   TextSpan(
+  //     text: "text",
+  //     style: TextStyle(
+  //       fontSize: 30,
+  //       color: Colors.black,
+  //     ),
+  //   ),
+  //   textDirection: TextDirection.ltr,
+  // );
+  // RenderBox textBox = RenderParagraph(
+  //   TextSpan(
+  //     text: "text",
+  //     style: TextStyle(
+  //       fontSize: 30,
+  //       color: Colors.black,
+  //     ),
+  //   ),
+  //   textDirection: TextDirection.ltr,
+  // );
+  // final image = ImageCreater.asset(
+  //   'images/icon.png',
+  //   cacheHeight: 40,
+  //   cacheWidth: 40,
+  // );
+  // image.init();
+  // RenderBox imageBox = RenderConstrainedBox(
+  //   additionalConstraints: BoxConstraints.tightFor(width: 40.0, height: 40.0),
+  //   child: image.build(),
+  // );
+  // RenderBox result = RenderConstrainedBox(
+  //     additionalConstraints: BoxConstraints.tightFor(width: 100, height: 100),
+  //     child: RenderDecoratedBox(
+  //       decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
+  //       child: RenderFlex(
+  //         direction: Axis.vertical,
+  //         textDirection: TextDirection.ltr,
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [textBox, imageBox],
+  //       )
+  //     )
+  //   );
   return result;
 }
 
@@ -110,10 +152,9 @@ RenderBox _createRenderView(int nodeId, offset) {
     return item;
   });
 
-  final ViewportOffset viewportOffset = ViewportOffset.zero();
   final RenderViewport viewport = RenderViewport(
     crossAxisDirection: AxisDirection.right,
-    offset: viewportOffset,
+    offset: offset,
     cacheExtent: 0.0,
     children: [sliverListManager.getRenderSliverList()],
   );
@@ -205,7 +246,13 @@ class SliverListChildManager extends RenderSliverBoxChildManager {
     double? leadingScrollOffset,
     double? trailingScrollOffset,
   }) {
-    const double itemExtent = 50.0;
-    return childCount * itemExtent;
+    assert(lastIndex! >= firstIndex!);
+    final int reifiedCount = lastIndex! - firstIndex! + 1;
+    final double averageExtent = (trailingScrollOffset! - leadingScrollOffset!) / reifiedCount;
+    if (lastIndex == childCount - 1) {
+      return trailingScrollOffset! + averageExtent;
+    }
+    final int remainingCount = childCount - lastIndex - 1;
+    return trailingScrollOffset + averageExtent * remainingCount;
   }
 }
