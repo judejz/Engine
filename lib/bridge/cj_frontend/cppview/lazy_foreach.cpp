@@ -35,30 +35,30 @@ namespace OHOS::Ace::Framework {
 //     }
 // }
 
-// std::pair<std::string, RefPtr<NG::UINode>> CJLazyForEachBuilder::OnGetChildByIndex(
-//     int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems)
-// {
-//     std::pair<std::string, RefPtr<NG::UINode>> result;
-//     auto key = cjBuilder_->GenerateKey(index);
-//     auto cachedIter = cachedItems.find(key);
-//     if (cachedIter != cachedItems.end()) {
-//         result.first = key;
-//         result.second = cachedIter->second.second;
-//         return result;
-//     }
-//     NG::ScopedViewStackProcessor scopedViewStackProcessor;
-//     auto* viewStack = ViewStackModel::GetInstance();
-//     cjBuilder_->MarkLazyForEachProcess(key);
-//     viewStack->PushKey(key);
-//     cjBuilder_->GenerateItem(index);
-//     viewStack->PopKey();
-//     cjBuilder_->ResetLazyForEachProcess();
-//     result.first = key;
-//     auto view = ViewStackModel::GetInstance()->Finish();
-//     result.second = AceType::DynamicCast<NG::UINode>(view);
+std::pair<std::string, RefPtr<NG::UINode>> CJLazyForEachBuilder::OnGetChildByIndex(
+    int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems)
+{
+    std::pair<std::string, RefPtr<NG::UINode>> result;
+    auto key = cjBuilder_->GenerateKey(index);
+    auto cachedIter = cachedItems.find(key);
+    if (cachedIter != cachedItems.end()) {
+        result.first = key;
+        result.second = cachedIter->second.second;
+        return result;
+    }
+    NG::ScopedViewStackProcessor scopedViewStackProcessor;
+    auto* viewStack = ViewStackModel::GetInstance();
+    cjBuilder_->MarkLazyForEachProcess(key);
+    viewStack->PushKey(key);
+    cjBuilder_->GenerateItem(index);
+    viewStack->PopKey();
+    cjBuilder_->ResetLazyForEachProcess();
+    result.first = key;
+    auto view = ViewStackModel::GetInstance()->Finish();
+    result.second = AceType::DynamicCast<NG::UINode>(view);
 
-//     return result;
-// }
+    return result;
+}
 
 // std::pair<std::string, RefPtr<NG::UINode>> CJLazyForEachBuilder::OnGetChildByIndexNew(int32_t index,
 //     std::map<int32_t, NG::LazyForEachChild>& cachedItems,

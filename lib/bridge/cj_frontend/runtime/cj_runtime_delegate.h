@@ -16,6 +16,8 @@
 #ifndef ACE_FRAMEWORKDELEGATE_H
 #define ACE_FRAMEWORKDELEGATE_H
 
+#include "base/utils/macros.h"
+#include "base/utils/noncopyable.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 
 namespace OHOS::Ace::Framework {
@@ -46,11 +48,11 @@ public:
         return atCPackage_;
     }
 
-    bool LoadAppEntry(const std::string& name);
-    bool CheckLoadCJLibrary();
+    // bool LoadAppEntry(const std::string& name);
+    // bool CheckLoadCJLibrary();
 
-    void* LoadCJLibrary(const char* dlName);
-    void* GetUIScheduler();
+    // void* LoadCJLibrary(const char* dlName);
+    // void* GetUIScheduler();
 
 private:
     bool LoadAtCPackage();

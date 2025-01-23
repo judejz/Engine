@@ -23,8 +23,8 @@
 #include <unordered_map>
 
 // [TODO]
-// #include "base/geometry/ng/point_t.h"
-// #include "base/geometry/ng/size_t.h"
+#include "base/geometry/ng/point_t.h"
+#include "base/geometry/ng/size_t.h"
 // #include "base/log/ace_performance_check.h"
 #include "base/memory/ace_type.h"
 // #include "base/memory/referenced.h"
@@ -37,7 +37,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 // #include "core/components_ng/layout/layout_wrapper_node.h"
 // #include "core/components_ng/property/accessibility_property.h"
-// #include "core/event/touch_event.h"
+#include "core/event/touch_event.h"
 
 namespace OHOS::Ace::NG {
 class AccessibilityProperty;
@@ -76,6 +76,7 @@ public:
     // In ets UI compiler, the atomic node does not Add Pop function, only have Create function.
     virtual bool IsAtomicNode() const = 0;
 
+    // [TODO] all methods below :
     // virtual void AttachContext(PipelineContext* context, bool recursive = false);
     virtual void DetachContext(bool recursive = false);
 
@@ -199,7 +200,7 @@ public:
 
     // When FrameNode creates a layout task, the corresponding LayoutWrapper tree is created, and UINode needs to update
     // the corresponding LayoutWrapper tree node at this time like add self wrapper to wrapper tree.
-    //virtual void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout);
+    // virtual void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout);
 
     // bool IsAutoFillContainerNode();
     // void DumpViewDataPageNodes(
@@ -359,9 +360,9 @@ public:
 
     // virtual void OnNotifyMemoryLevel(int32_t level) {}
 
-    // virtual void SetActive(bool active, bool needRebuildRenderContext = false);
+    virtual void SetActive(bool active, bool needRebuildRenderContext = false);
 
-    // virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false);
+    // virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false, bool isReuse = false);
 
     // virtual void TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility);
 
@@ -820,6 +821,14 @@ public:
     // virtual void AddCustomProperty(const std::string& key, const std::string& value) {}
     // virtual void RemoveCustomProperty(const std::string& key) {}
 
+    /**
+     * flag used by Repeat virtual scroll
+     * to mark a child UINode of RepeatVirtualScroll as either allowing or not allowing
+     * adding a @ReusableV2 @ComponentV2 CustomNode
+     * allowReusableV2Descendant_ default value is true
+     */
+    void SetAllowReusableV2Descendant(bool allow);
+    bool IsAllowReusableV2Descendant() const;
 protected:
     std::list<RefPtr<UINode>>& ModifyChildren()
     {
@@ -961,6 +970,7 @@ private:
     // bool isFirstAccessibilityVirtualNode_ = false;
     // // the flag to block dirty mark.
     // bool isFreeze_ = false;
+    // bool allowReusableV2Descendant_ = true;
     // friend class RosenRenderContext;
     // ACE_DISALLOW_COPY_AND_MOVE(UINode);
 };

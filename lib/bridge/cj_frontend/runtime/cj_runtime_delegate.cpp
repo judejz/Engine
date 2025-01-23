@@ -15,7 +15,8 @@
 
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
-#include "cj_environment.h"
+// [TODO]
+// #include "cj_environment.h"
 
 using namespace OHOS::Ace::Framework;
 
@@ -25,20 +26,21 @@ constexpr int64_t VERIFY_VERSION = 10000;
 
 CJRuntimeDelegate* CJRuntimeDelegate::instance_ = nullptr;
 
-void* CJRuntimeDelegate::LoadCJLibrary(const char* dlName)
-{
-    return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
-}
+// [TODO] methods below :
+// void* CJRuntimeDelegate::LoadCJLibrary(const char* dlName)
+// {
+//     return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
+// }
 
-bool CJRuntimeDelegate::CheckLoadCJLibrary()
-{
-    return CJEnvironment::GetInstance()->CheckLoadCJLibrary();
-}
+// bool CJRuntimeDelegate::CheckLoadCJLibrary()
+// {
+//     return CJEnvironment::GetInstance()->CheckLoadCJLibrary();
+// }
 
-void* CJRuntimeDelegate::GetUIScheduler()
-{
-    return CJEnvironment::GetInstance()->GetUIScheduler();
-}
+// void* CJRuntimeDelegate::GetUIScheduler()
+// {
+//     return CJEnvironment::GetInstance()->GetUIScheduler();
+// }
 
 void CJRuntimeDelegate::RegisterCJFuncs(AtCPackage funcs)
 {
@@ -59,13 +61,13 @@ bool CJRuntimeDelegate::LoadAtCPackage()
     return result;
 }
 
-bool CJRuntimeDelegate::LoadAppEntry(const std::string& name)
-{
-    if (!atCPackageLoaded_ && !LoadAtCPackage()) {
-        return false;
-    }
-    bool result = false;
-    AtCOHOSAceFrameworkCJInstanceLoadEntryParams params(name.c_str(), &result);
-    atCPackage_.atCOHOSAceFrameworkCJInstanceLoadEntry(&params);
-    return result;
-}
+// bool CJRuntimeDelegate::LoadAppEntry(const std::string& name)
+// {
+//     if (!atCPackageLoaded_ && !LoadAtCPackage()) {
+//         return false;
+//     }
+//     bool result = false;
+//     AtCOHOSAceFrameworkCJInstanceLoadEntryParams params(name.c_str(), &result);
+//     atCPackage_.atCOHOSAceFrameworkCJInstanceLoadEntry(&params);
+//     return result;
+// }

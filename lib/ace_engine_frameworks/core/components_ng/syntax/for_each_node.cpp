@@ -264,38 +264,38 @@ void ForEachNode::SetOnMove(std::function<void(int32_t, int32_t)>&& onMove)
     onMoveEvent_ = onMove;
 }
 
-void ForEachNode::MoveData(int32_t from, int32_t to)
-{
-    if (from == to) {
-        return;
-    }
+// void ForEachNode::MoveData(int32_t from, int32_t to)
+// {
+//     if (from == to) {
+//         return;
+//     }
 
-    auto idIter = ids_.begin();
-    std::advance(idIter, from);
-    auto id = *idIter;
-    ids_.erase(idIter);
-    idIter = ids_.begin();
-    std::advance(idIter, to);
-    ids_.insert(idIter, id);
+//     auto idIter = ids_.begin();
+//     std::advance(idIter, from);
+//     auto id = *idIter;
+//     ids_.erase(idIter);
+//     idIter = ids_.begin();
+//     std::advance(idIter, to);
+//     ids_.insert(idIter, id);
 
-    auto& children = ModifyChildren();
-    auto fromIter = children.begin();
-    std::advance(fromIter, from);
-    auto child = *fromIter;
-    TraversingCheck(child);
-    children.erase(fromIter);
-    auto toIter = children.begin();
-    std::advance(toIter, to);
-    children.insert(toIter, child);
-    // [TODO]
-    // MarkNeedSyncRenderTree(true);
-    // MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
-}
+//     auto& children = ModifyChildren();
+//     auto fromIter = children.begin();
+//     std::advance(fromIter, from);
+//     auto child = *fromIter;
+//     TraversingCheck(child);
+//     children.erase(fromIter);
+//     auto toIter = children.begin();
+//     std::advance(toIter, to);
+//     children.insert(toIter, child);
+//     // [TODO]
+//     // MarkNeedSyncRenderTree(true);
+//     // MarkNeedFrameFlushDirty(PROPERTY_UPDATE_MEASURE_SELF_AND_PARENT | PROPERTY_UPDATE_BY_CHILD_REQUEST);
+// }
 
-RefPtr<FrameNode> ForEachNode::GetFrameNode(int32_t index)
-{
-    return AceType::DynamicCast<FrameNode>(GetFrameChildByIndex(index, false, false));
-}
+// RefPtr<FrameNode> ForEachNode::GetFrameNode(int32_t index)
+// {
+//     return AceType::DynamicCast<FrameNode>(GetFrameChildByIndex(index, false, false));
+// }
 
 void ForEachNode::InitDragManager(const RefPtr<UINode>& child)
 {

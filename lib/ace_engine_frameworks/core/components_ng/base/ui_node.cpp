@@ -107,6 +107,7 @@ UINode::~UINode()
 void UINode::DetachContext(bool recursive)
 {
     CHECK_NULL_VOID(context_);
+    // [TODO]
     // context_->DetachNode(Claim(this));
     context_ = nullptr;
     instanceId_ = INSTANCE_ID_UNDEFINED;
@@ -131,6 +132,7 @@ void UINode::AddChild(const RefPtr<UINode>& child, int32_t slot,
     it = children_.begin();
     std::advance(it, slot);
     if (!addModalUiextension && modalUiextensionCount_ > 0) {
+        // [TODO]
         // bool canAddChild = CanAddChildWhenTopNodeIsModalUec(it);
         // if (!canAddChild) {
         //     LOGW("Current Node(id: %{public}d) is prohibited add child(tag %{public}s, id: %{public}d), "
@@ -141,7 +143,6 @@ void UINode::AddChild(const RefPtr<UINode>& child, int32_t slot,
         //     LOGI("Child(tag %{public}s, id: %{public}d) must under modalUec, which count is: %{public}d",
         //         child->GetTag().c_str(), child->GetId(), modalUiextensionCount_);
         // }
-        return; 
     }
     DoAddChild(it, child, silently, addDefaultTransition);
 }
@@ -233,7 +234,7 @@ void UINode::TraversingCheck(RefPtr<UINode> node, bool withAbort)
         } else {
             // [TODO]
             // LOGF("Try to remove all the children of node [%{public}s][%{public}d] when its children is traversing",
-                // GetTag().c_str(), GetId());
+            //     GetTag().c_str(), GetId());
         }
         // [TODO]
         // OHOS::Ace::LogBacktrace();
@@ -1329,14 +1330,14 @@ int32_t UINode::TotalChildCount() const
 //     return exportTextureInfo_ && exportTextureInfo_->GetCurrentRenderType() == NodeRenderType::RENDER_TYPE_TEXTURE;
 // }
 
-// void UINode::SetActive(bool active, bool needRebuildRenderContext)
-// {
-//     for (const auto& child : GetChildren()) {
-//         child->SetActive(active, needRebuildRenderContext);
-//     }
-// }
+void UINode::SetActive(bool active, bool needRebuildRenderContext)
+{
+    for (const auto& child : GetChildren()) {
+        child->SetActive(active, needRebuildRenderContext);
+    }
+}
 
-// void UINode::SetJSViewActive(bool active, bool isLazyForEachNode)
+// void UINode::SetJSViewActive(bool active, bool isLazyForEachNode, bool isReuse)
 // {
 //     for (const auto& child : GetChildren()) {
 //         auto customNode = AceType::DynamicCast<CustomNode>(child);
@@ -1345,10 +1346,10 @@ int32_t UINode::TotalChildCount() const
 //             return;
 //         }
 //         if (customNode) {
-//             customNode->SetJSViewActive(active);
+//             customNode->SetJSViewActive(active, isLazyForEachNode, isReuse);
 //             continue;
 //         }
-//         child->SetJSViewActive(active);
+//         child->SetJSViewActive(active, isLazyForEachNode, isReuse);
 //     }
 // }
 
@@ -1682,8 +1683,8 @@ bool UINode::GetIsRootBuilderNode() const
     return isRootBuilderNode_;
 }
 
-// // Collects  all the child elements of "children" in a recursive manner
-// // Fills the "removedElmtId" list with the collected child elements
+// Collects  all the child elements of "children" in a recursive manner
+// Fills the "removedElmtId" list with the collected child elements
 void UINode::CollectRemovedChildren(const std::list<RefPtr<UINode>>& children,
     std::list<int32_t>& removedElmtId, bool isEntry)
 {
@@ -1827,6 +1828,7 @@ void UINode::CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>
 
 // void UINode::SetThemeScopeId(int32_t themeScopeId)
 // {
+//     LOGD("WithTheme SetThemeScopeId %{public}d", themeScopeId);
 //     themeScopeId_ = themeScopeId;
 //     auto children = GetChildren();
 //     for (const auto& child : children) {
@@ -1842,6 +1844,7 @@ void UINode::CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>
 //     if (GetThemeScopeId() == themeScopeId) {
 //         return;
 //     }
+//     LOGD("WithTheme UpdateThemeScopeId old:%{public}d new:%{public}d", GetThemeScopeId(), themeScopeId);
 //     themeScopeId_ = themeScopeId;
 //     OnThemeScopeUpdate(themeScopeId);
 //     auto children = GetChildren();
@@ -1886,4 +1889,13 @@ void UINode::CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>
 //     return theme ? theme->GetColorMode() : ColorMode::COLOR_MODE_UNDEFINED;
 // }
 
+// void UINode::SetAllowReusableV2Descendant(bool allow)
+// {
+//     allowReusableV2Descendant_ = allow;
+// }
+
+// bool UINode::IsAllowReusableV2Descendant() const
+// {
+//     return allowReusableV2Descendant_;
+// }
 } // namespace OHOS::Ace::NG

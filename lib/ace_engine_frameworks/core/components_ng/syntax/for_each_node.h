@@ -70,8 +70,8 @@ public:
     }
 
     void SetOnMove(std::function<void(int32_t, int32_t)>&& onMove);
-    void MoveData(int32_t from, int32_t to) override;
-    RefPtr<FrameNode> GetFrameNode(int32_t index) override;
+    // void MoveData(int32_t from, int32_t to) override;
+    // RefPtr<FrameNode> GetFrameNode(int32_t index) override;
     void InitDragManager(const RefPtr<UINode>& childNode);
     void InitAllChildrenDragManager(bool init);
     void MappingChildWithId(std::unordered_set<std::string>& oldIdsSet, std::list<RefPtr<UINode>>& additionalChildComps,

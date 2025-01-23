@@ -19,23 +19,23 @@
 #include <functional>
 #include <list>
 #include <utility>
-// #include <mutex>
+#include <mutex>
 
 // [TODO]
-// #include "base/geometry/ng/offset_t.h"
-// #include "base/geometry/ng/point_t.h"
-// #include "base/geometry/ng/rect_t.h"
-// #include "base/geometry/ng/vector.h"
-// #include "base/memory/ace_type.h"
-// #include "base/memory/referenced.h"
+#include "base/geometry/ng/offset_t.h"
+#include "base/geometry/ng/point_t.h"
+#include "base/geometry/ng/rect_t.h"
+#include "base/geometry/ng/vector.h"
+#include "base/memory/ace_type.h"
+#include "base/memory/referenced.h"
 // #include "base/thread/cancelable_callback.h"
 // #include "base/thread/task_executor.h"
-// #include "base/utils/macros.h"
-// #include "base/utils/utils.h"
+#include "base/utils/macros.h"
+#include "base/utils/utils.h"
 // #include "core/accessibility/accessibility_utils.h"
 // #include "core/common/recorder/exposure_processor.h"
 // #include "core/common/resource/resource_configuration.h"
-// #include "core/components/common/layout/constants.h"
+#include "core/components/common/layout/constants.h"
 // #include "core/components_ng/base/extension_handler.h"
 // #include "core/components_ng/base/frame_scene_status.h"
 // #include "core/components_ng/base/geometry_node.h"
@@ -50,13 +50,14 @@
 // #include "core/components_ng/property/accessibility_property.h"
 // #include "core/components_ng/property/flex_property.h"
 // #include "core/components_ng/property/layout_constraint.h"
-// #include "core/components_ng/property/property.h"
+#include "core/components_ng/property/property.h"
 // #include "core/components_ng/render/paint_property.h"
 // #include "core/components_ng/render/paint_wrapper.h"
 #include "core/components_ng/render/render_context.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 // #include "core/components_v2/inspector/inspector_node.h"
 
+// [TODO]
 // namespace OHOS::Accessibility {
 // class AccessibilityElementInfo;
 // class AccessibilityEventInfo;
@@ -436,7 +437,7 @@ public:
 
 //     void FromJson(const std::unique_ptr<JsonValue>& json) override;
 
-//     RefPtr<FrameNode> GetAncestorNodeOfFrame(bool checkBoundary = false) const;
+    RefPtr<FrameNode> GetAncestorNodeOfFrame(bool checkBoundary = false) const;
 
 //     std::string& GetNodeName()
 //     {
@@ -840,7 +841,7 @@ public:
 //         return isActive_;
 //     }
 
-//     void SetActive(bool active = true, bool needRebuildRenderContext = false) override;
+    void SetActive(bool active = true, bool needRebuildRenderContext = false) override;
 
 //     bool GetAccessibilityVisible() const
 //     {
@@ -962,10 +963,10 @@ public:
 
 //     bool GetMonopolizeEvents() const;
 
-//     bool IsWindowBoundary() const
-//     {
-//         return isWindowBoundary_;
-//     }
+    bool IsWindowBoundary() const
+    {
+        return isWindowBoundary_;
+    }
 
 //     void SetWindowBoundary(bool isWindowBoundary = true)
 //     {
@@ -1150,6 +1151,10 @@ public:
 //     void AddExtraCustomProperty(const std::string& key, void* extraData);
 //     void* GetExtraCustomProperty(const std::string& key) const;
 //     void RemoveExtraCustomProperty(const std::string& key);
+//     bool GetCustomPropertyByKey(const std::string& key, std::string& value);
+//     void AddNodeDestroyCallback(const std::string& callbackKey, std::function<void()>&& callback);
+//     void RemoveNodeDestroyCallback(const std::string& callbackKey);
+    void FireOnExtraNodeDestroyCallback();
 
 //     LayoutConstraintF GetLayoutConstraint() const;
 
@@ -1214,12 +1219,14 @@ public:
 //     }
 
 protected:
+// [TODO]
 //     void DumpInfo() override;
     std::unordered_map<std::string, std::function<void()>> destroyCallbacksMap_;
 //     void DumpInfo(std::unique_ptr<JsonValue>& json) override;
 //     void DumpSimplifyInfo(std::unique_ptr<JsonValue>& json) override;
 
 private:
+// [TODO]
 //     void MarkDirtyNode(
 //         bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag = PROPERTY_UPDATE_NORMAL);
 //     OPINC_TYPE_E IsOpIncValidNode(const SizeF& boundary, int32_t childNumber = 0);
@@ -1401,7 +1408,7 @@ private:
 
 //     // for container, this flag controls only the last child in touch area is consuming event.
 //     bool exclusiveEventForChild_ = false;
-//     bool isActive_ = false;
+    bool isActive_ = false;
 //     bool accessibilityVisible_ = true;
 //     bool isResponseRegion_ = false;
 //     bool isLayoutComplete_ = false;
@@ -1427,7 +1434,7 @@ private:
 //     bool draggable_ = false;
 //     bool userSet_ = false;
 //     bool customerSet_ = false;
-//     bool isWindowBoundary_ = false;
+    bool isWindowBoundary_ = false;
 //     uint8_t suggestOpIncByte_ = 0;
 //     uint64_t getCacheNanoTime_ = 0;
 //     RectF prePaintRect_;
@@ -1456,11 +1463,14 @@ private:
 
 //     std::unordered_map<std::string, int32_t> sceneRateMap_;
 
-//     DragPreviewOption previewOption_ { true, false, false, false, false, false, true, false, { .isShowBadge = true } };
+//     DragPreviewOption previewOption_ { true, false, false, false, false, false, true,
+//         false, true, false, { .isShowBadge = true } };
 
 //     std::unordered_map<std::string, std::string> customPropertyMap_;
 
 //     std::unordered_map<std::string, void*> extraCustomPropertyMap_;
+
+    std::map<std::string, std::function<void()>> destroyCallbacks_;
 
 //     RefPtr<Recorder::ExposureProcessor> exposureProcessor_;
 
@@ -1490,7 +1500,7 @@ private:
 //     mutable std::shared_mutex colorModeCallbackMutex_;
 
 //     RefPtr<Kit::FrameNode> kitNode_;
-//     ACE_DISALLOW_COPY_AND_MOVE(FrameNode);
+    ACE_DISALLOW_COPY_AND_MOVE(FrameNode);
 };
 } // namespace OHOS::Ace::NG
 

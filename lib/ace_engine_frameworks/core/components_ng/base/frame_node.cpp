@@ -22,34 +22,33 @@
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
 #endif
+// [TODO]
 // #include "ui/view/frame_node.h"
 // #include "ui/view/pattern.h"
-#include "base/memory/ace_type.h"
-#include "base/memory/referenced.h"
-#include "base/utils/utils.h"
 
-// #include "base/geometry/ng/offset_t.h"
-// #include "base/geometry/ng/point_t.h"
+#include "base/geometry/ng/offset_t.h"
+#include "base/geometry/ng/point_t.h"
 // #include "base/log/ace_performance_monitor.h"
 // #include "base/log/ace_trace.h"
 // #include "base/log/dump_log.h"
 // #include "base/log/log_wrapper.h"
-
+#include "base/memory/ace_type.h"
+#include "base/memory/referenced.h"
 // #include "base/thread/cancelable_callback.h"
 // #include "base/thread/task_executor.h"
 // #include "base/utils/system_properties.h"
 // #include "base/utils/time_util.h"
+#include "base/utils/utils.h"
 // #include "core/common/ace_application_info.h"
-// #include "core/common/container.h"
+#include "core/common/container.h"
 // #include "core/common/recorder/event_recorder.h"
 // #include "core/common/recorder/node_data_cache.h"
-// #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
-#include "core/components_ng/pattern/pattern.h" // [TODO] remove this line
+#include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 // #include "core/components_ng/pattern/stage/page_pattern.h"
 #ifdef WINDOW_SCENE_SUPPORTED
 #include "core/components_ng/pattern/ui_extension/dynamic_component/dynamic_component_manager.h"
 #endif
-// #include "core/components_ng/syntax/lazy_for_each_node.h"
+#include "core/components_ng/syntax/lazy_for_each_node.h"
 // #include "core/components_ng/syntax/repeat_virtual_scroll_node.h"
 #include "core/pipeline_ng/pipeline_context.h" // [TODO] remove this line
 
@@ -92,6 +91,7 @@ namespace OHOS::Ace::NG {
 const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
     "__Common__", "Swiper", "Grid", "GridItem", "page", "stage", "FormComponent", "Tabs", "TabContent" };
 
+// [TODO]
 // class FrameNode::FrameProxy final : public RecursiveLock {
 // public:
 //     struct FrameChildNode {
@@ -444,7 +444,7 @@ FrameNode::FrameNode(
     : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
 {
     isLayoutNode_ = isLayoutNode;
-    // [TODO] 
+    // [TODO]
     // frameProxy_ = std::make_unique<FrameProxy>(this);
     // renderContext_->InitContext(IsRootNode(), pattern_->GetContextParam(), isLayoutNode);
     // paintProperty_ = pattern->CreatePaintProperty();
@@ -457,7 +457,7 @@ FrameNode::FrameNode(
     layoutProperty_->SetHost(WeakClaim(this));
     layoutSeperately_ = true;
     // [TODO]
-    //paintProperty_->SetHost(WeakClaim(this));
+    // paintProperty_->SetHost(WeakClaim(this));
 }
 
 FrameNode::~FrameNode()
@@ -509,6 +509,7 @@ FrameNode::~FrameNode()
     //     pipeline->RemoveFrameNodeChangeListener(GetId());
     // }
     FireOnNodeDestroyCallback();
+    FireOnExtraNodeDestroyCallback();
 }
 
 // RefPtr<FrameNode> FrameNode::CreateFrameNodeWithTree(
@@ -1420,8 +1421,8 @@ void FrameNode::OnDetachFromMainTree(bool recursive, PipelineContext* context)
     pattern_->OnDetachFromMainTree();
     // [TODO]
     // eventHub_->OnDetachClear();
-    //CHECK_NULL_VOID(renderContext_);
-    //renderContext_->OnNodeDisappear(recursive);
+    // CHECK_NULL_VOID(renderContext_);
+    // renderContext_->OnNodeDisappear(recursive);
     if (context) {
         const auto& safeAreaManager = context->GetSafeAreaManager();
         if (safeAreaManager) {
@@ -1983,38 +1984,40 @@ void FrameNode::OnDetachFromMainTree(bool recursive, PipelineContext* context)
 //     }
 // }
 
-// void FrameNode::SetActive(bool active, bool needRebuildRenderContext)
-// {
-//     bool activeChanged = false;
-//     if (active && !isActive_) {
-//         pattern_->OnActive();
-//         isActive_ = true;
-//         activeChanged = true;
-//     }
-//     if (!active && isActive_) {
-//         pattern_->OnInActive();
-//         isActive_ = false;
-//         activeChanged = true;
-//     }
-//     CHECK_NULL_VOID(activeChanged);
-//     auto parent = GetAncestorNodeOfFrame();
-//     if (parent) {
-//         parent->MarkNeedSyncRenderTree();
-//         if (needRebuildRenderContext) {
-//             auto pipeline = GetContext();
-//             CHECK_NULL_VOID(pipeline);
-//             auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
-//                 auto parent = weak.Upgrade();
-//                 CHECK_NULL_VOID(parent);
-//                 parent->RebuildRenderContextTree();
-//             };
-//             pipeline->AddAfterLayoutTask(task);
-//         }
-//     }
-//     if (isActive_ && SystemProperties::GetDeveloperModeOn()) {
-//         PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
-//     }
-// }
+void FrameNode::SetActive(bool active, bool needRebuildRenderContext)
+{
+    bool activeChanged = false;
+    if (active && !isActive_) {
+        pattern_->OnActive();
+        isActive_ = true;
+        activeChanged = true;
+    }
+    if (!active && isActive_) {
+        pattern_->OnInActive();
+        isActive_ = false;
+        activeChanged = true;
+    }
+    CHECK_NULL_VOID(activeChanged);
+    auto parent = GetAncestorNodeOfFrame();
+    if (parent) {
+        // [TODO]
+        // parent->MarkNeedSyncRenderTree();
+        // if (needRebuildRenderContext) {
+        //     auto pipeline = GetContext();
+        //     CHECK_NULL_VOID(pipeline);
+        //     auto task = [weak = AceType::WeakClaim(AceType::RawPtr(parent))]() {
+        //         auto parent = weak.Upgrade();
+        //         CHECK_NULL_VOID(parent);
+        //         parent->RebuildRenderContextTree();
+        //     };
+        //     pipeline->AddAfterLayoutTask(task);
+        // }
+    }
+    // [TODO]
+    // if (isActive_ && SystemProperties::GetDeveloperModeOn()) {
+    //     PaintDebugBoundary(SystemProperties::GetDebugBoundaryEnabled());
+    // }
+}
 
 // void FrameNode::SetGeometryNode(const RefPtr<GeometryNode>& node)
 // {
@@ -2394,21 +2397,21 @@ void FrameNode::AfterMountToParent()
 //     pipeline->AddDirtyFreezeNode(this);
 // }
 
-// RefPtr<FrameNode> FrameNode::GetAncestorNodeOfFrame(bool checkBoundary) const
-// {
-//     if (checkBoundary && IsWindowBoundary()) {
-//         return nullptr;
-//     }
-//     auto parent = GetParent();
-//     while (parent) {
-//         auto parentFrame = DynamicCast<FrameNode>(parent);
-//         if (parentFrame) {
-//             return parentFrame;
-//         }
-//         parent = parent->GetParent();
-//     }
-//     return nullptr;
-// }
+RefPtr<FrameNode> FrameNode::GetAncestorNodeOfFrame(bool checkBoundary) const
+{
+    if (checkBoundary && IsWindowBoundary()) {
+        return nullptr;
+    }
+    auto parent = GetParent();
+    while (parent) {
+        auto parentFrame = DynamicCast<FrameNode>(parent);
+        if (parentFrame) {
+            return parentFrame;
+        }
+        parent = parent->GetParent();
+    }
+    return nullptr;
+}
 
 // RefPtr<FrameNode> FrameNode::GetPageNode()
 // {
@@ -3812,6 +3815,7 @@ bool FrameNode::OnRemoveFromParent(bool allowTransition)
 {
     // kick out transition animation if needed, wont re-entry if already detached.
     DetachFromMainTree(!allowTransition);
+    // [TODO]
     // auto context = GetRenderContext();
     // CHECK_NULL_RETURN(context, false);
     if (!allowTransition || RemoveImmediately()) {
@@ -5932,6 +5936,8 @@ void FrameNode::ChildrenUpdatedFrom(int32_t index)
 
 // void FrameNode::OnThemeScopeUpdate(int32_t themeScopeId)
 // {
+//     TAG_LOGD(AceLogTag::ACE_DEFAULT_DOMAIN, "WithTheme Node(%{public}s/%{public}d) OnThemeScopeUpdate id:%{public}d",
+//         GetTag().c_str(), GetId(), themeScopeId);
 //     if (pattern_->OnThemeScopeUpdate(themeScopeId)) {
 //         MarkDirtyNode(PROPERTY_UPDATE_RENDER);
 //     }
@@ -6267,4 +6273,37 @@ void FrameNode::ChildrenUpdatedFrom(int32_t index)
 // {
 //     kitNode_ = node;
 // }
+
+// bool FrameNode::GetCustomPropertyByKey(const std::string& key, std::string& value)
+// {
+//     auto iter = customPropertyMap_.find(key);
+//     if (iter != customPropertyMap_.end()) {
+//         value = iter->second;
+//         return true;
+//     }
+//     return false;
+// }
+
+// void FrameNode::AddNodeDestroyCallback(const std::string& callbackKey, std::function<void()>&& callback)
+// {
+//     if (!callback) {
+//         return;
+//     }
+//     destroyCallbacks_[callbackKey] = std::move(callback);
+// }
+
+// void FrameNode::RemoveNodeDestroyCallback(const std::string& callbackKey)
+// {
+//     auto iter = destroyCallbacks_.find(callbackKey);
+//     if (iter != destroyCallbacks_.end()) {
+//         destroyCallbacks_.erase(iter);
+//     }
+// }
+
+void FrameNode::FireOnExtraNodeDestroyCallback()
+{
+    for (const auto& callback : destroyCallbacks_) {
+        callback.second();
+    }
+}
 } // namespace OHOS::Ace::NG
