@@ -93,7 +93,7 @@ RenderBox createLazyForEachRenderObject(int nodeId) {
 
 // 创建单个列表项的 RenderBox
 RenderBox _createListItem(int nodeId, int index) {
-  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glur.so');
+  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glue.so');
   CppCreateLazyForEachChildCall createLazyForEachChildCall =
       nativeApi.lookupFunction<CreateLazyForEachChildCall,
           CppCreateLazyForEachChildCall>('createLazyForEachChild');
@@ -110,10 +110,9 @@ RenderBox _createRenderView(int nodeId, offset) {
     return item;
   });
 
-  final ViewportOffset viewportOffset = ViewportOffset.zero();
   final RenderViewport viewport = RenderViewport(
     crossAxisDirection: AxisDirection.right,
-    offset: viewportOffset,
+    offset: offset,
     cacheExtent: 0.0,
     children: [sliverListManager.getRenderSliverList()],
   );
@@ -205,7 +204,13 @@ class SliverListChildManager extends RenderSliverBoxChildManager {
     double? leadingScrollOffset,
     double? trailingScrollOffset,
   }) {
-    const double itemExtent = 50.0;
-    return childCount * itemExtent;
+    assert(lastIndex! >= firstIndex!);
+    final int reifiedCount = lastIndex! - firstIndex! + 1;
+    final double averageExtent = (trailingScrollOffset! - leadingScrollOffset!) / reifiedCount;
+    if (lastIndex == childCount - 1) {
+      return trailingScrollOffset! + averageExtent;
+    }
+    final int remainingCount = childCount - lastIndex - 1;
+    return trailingScrollOffset + averageExtent * remainingCount;
   }
 }
