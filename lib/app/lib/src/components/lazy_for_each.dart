@@ -100,6 +100,16 @@ RenderBox _createListItem(int nodeId, int index) {
   createLazyForEachChildCall(nodeId, index);
   RenderBox result = objLists[curDepth].last as RenderBox;
   objLists[curDepth].removeLast();
+  // RenderBox result = RenderParagraph(
+  //   TextSpan(
+  //     text: "text",
+  //     style: TextStyle(
+  //       fontSize: 30,
+  //       color: Colors.black,
+  //     ),
+  //   ),
+  //   textDirection: TextDirection.ltr,
+  // );
   return result;
 }
 
@@ -110,10 +120,9 @@ RenderBox _createRenderView(int nodeId, offset) {
     return item;
   });
 
-  final ViewportOffset viewportOffset = ViewportOffset.zero();
   final RenderViewport viewport = RenderViewport(
     crossAxisDirection: AxisDirection.right,
-    offset: viewportOffset,
+    offset: offset,
     cacheExtent: 0.0,
     children: [sliverListManager.getRenderSliverList()],
   );

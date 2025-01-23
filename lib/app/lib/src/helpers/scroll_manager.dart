@@ -515,7 +515,7 @@ class ScrollManager
       controller ?? ScrollController();
 
   @override
-  AxisDirection get axisDirection => axisDirection;
+  AxisDirection get axisDirection => oriAxisDirection;
 
   @override
   TickerProvider get vsync => this;
@@ -1048,6 +1048,7 @@ class ScrollManager
   void init() {
     _updatePosition();
     setCanDrag(true);
+    _devicePixelRatio = 1.0;
   }
 }
 
