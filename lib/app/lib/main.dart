@@ -8,6 +8,7 @@ import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'src/components/root_box.dart';
 import 'src/components/text.dart';
+import 'src/components/divider.dart';
 import 'src/components/column.dart';
 import 'src/components/row.dart';
 import 'src/components/if_else.dart';
@@ -92,6 +93,9 @@ void main() {
 
   TextRegister textRegister = TextRegister(nativeApi);
   textRegister.init();
+
+  DividerRegister dividerRegister = DividerRegister(nativeApi);
+  dividerRegister.init();
 
   ColumnRegister columnRegister = ColumnRegister(nativeApi);
   columnRegister.init();

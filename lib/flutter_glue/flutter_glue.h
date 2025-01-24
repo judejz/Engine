@@ -11,6 +11,7 @@
 #include "core/components_ng/pattern/button/button_layout_property.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/divider/divider_layout_property.h"
 #include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
@@ -47,6 +48,14 @@ typedef struct {
 
 typedef struct {
     int32_t framenodeId;
+    double width;
+    double height;
+    double thickness;
+    uint32_t color;
+} DividerAttributes;
+
+typedef struct {
+    int32_t framenodeId;
     const char *imageSource;
     double width;
     double height;
@@ -65,6 +74,7 @@ typedef struct {
 extern "C" {
 void (*setDepth)(int32_t depth);
 void (*createTextRec)(TextAttributes textAttributes);
+void (*createDividerRec)(DividerAttributes dividerAttributes);
 void (*createColumnRec)(ColumnAttributes columnAttributes);
 void (*createRowRec)(RowAttributes rowAttributes);
 void (*createImageRec)(ImageAttributes imageAttributes);
@@ -74,6 +84,7 @@ void (*createRootRec)();
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth));
 DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes));
+DART_API void registerCreateDivider(void (*callback)(DividerAttributes dividerAttributes));
 DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes));
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes));
 DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes));
@@ -83,6 +94,7 @@ DART_API void buttonOnClick(int nodeId);
 DART_API void registerCreateRoot(void (*callback)());
 
 void createFlutterText(TextAttributes textAttributes);
+void createFlutterDivider(DividerAttributes dividerAttributes);
 void createFlutterColumn(ColumnAttributes columnAttributes);
 void createFlutterRow(RowAttributes rowAttributes);
 void createFlutterImage(ImageAttributes imageAttributes);
@@ -93,6 +105,7 @@ void createFlutterRoot();
 void processChildNodes(const RefPtr<UINode> &frameNode, int32_t depth);
 void processRootNode(const RefPtr<UINode> &node);
 void processTextNode(const RefPtr<UINode> &node);
+void processDividerNode(const RefPtr<UINode> &node);
 void processColumnNode(const RefPtr<UINode> &node);
 void processRowNode(const RefPtr<UINode> &node);
 void processImageNode(const RefPtr<UINode> &frameNode);

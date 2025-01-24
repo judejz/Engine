@@ -13,7 +13,7 @@
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
     {"root", processRootNode},    {"Text", processTextNode}, {"Column", processColumnNode},
     {"Row", processRowNode},      {"Image", processImageNode},         {"IfElse", processIfElseNode},
-    {"Button", processButtonNode}};
+    {"Button", processButtonNode}, {"Divider", processDividerNode}};
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
@@ -25,6 +25,12 @@ DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes)
 {
     OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
     createTextRec = callback;
+}
+
+DART_API void registerCreateDivider(void (*callback)(DividerAttributes dividerAttributes))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
+    createDividerRec = callback;
 }
 
 DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes))
@@ -67,6 +73,13 @@ void createFlutterText(TextAttributes textAttributes)
 {
     if (createTextRec != nullptr) {
         createTextRec(textAttributes);
+    }
+}
+
+void createFlutterDivider(DividerAttributes dividerAttributes)
+{
+    if (createDividerRec != nullptr) {
+        createDividerRec(dividerAttributes);
     }
 }
 
@@ -143,6 +156,40 @@ void processTextNode(const RefPtr<UINode> &node)
     textAttributes.fontSize = textLayoutProperty->GetFontSizeValue(Dimension(14.0f)).Value();
     textAttributes.fontColor = textLayoutProperty->GetTextColorValue(Color::BLACK).GetValue();
     createFlutterText(textAttributes);
+}
+
+// Process divider node
+void processDividerNode(const RefPtr<UINode> &node)
+{
+    auto frameNode = AceType::DynamicCast<FrameNode>(node);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto &&layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = 0;
+    double userHeight = 0;
+    if (height == std::nullopt) {
+        userHeight = 10.0;
+    } else {
+        userHeight = height.value().GetDimension().Value();
+    }
+    if (width == std::nullopt) {
+        userWidth = std::numeric_limits<double>::max();
+    } else {
+        userWidth = width.value().GetDimension().Value();
+    }
+    auto dividerLayoutProperty = frameNode->GetLayoutProperty<DividerLayoutProperty>();
+    DividerAttributes dividerAttributes;
+    dividerAttributes.framenodeId = frameNode->GetId();
+    dividerAttributes.height = userHeight;
+    dividerAttributes.width = userWidth;
+    dividerAttributes.thickness = dividerLayoutProperty->GetStrokeWidthValue(Dimension(2.0f)).Value();
+    dividerAttributes.color = Color::BLACK.GetValue();
+    createFlutterDivider(dividerAttributes);
 }
 
 // Process column node
