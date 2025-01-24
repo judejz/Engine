@@ -21,6 +21,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/syntax/if_else_node.h"
 #include "flutter_glue/flutter_glue.h"
+#include "bridge/cj_frontend/interfaces/dart_ffi/dart_notifier.h"
 
 using namespace OHOS::Ace;
 // [TODO]
@@ -50,9 +51,8 @@ int32_t FfiOHOSAceFrameworkIfElseGetBranchId()
 
 void FfiOHOSAceFrameworkIfElseSetBranchIdCallDart() {
     // FIXME: should be called in IfElseModel::Pop, add a pointer on FrameNode pointing to RenderObject
-    auto* stack = ViewStackProcessor::GetInstance();
-    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
-    CHECK_NULL_VOID(node);
-    processIfElseBranchNode(node);
+    auto nodeId =  IfElseModel::GetInstance()->GetNodeId();
+    auto branchId =  IfElseModel::GetInstance()->GetBranchId();
+    notifyFlutterIfElseBranch(nodeId, branchId); 
 }
 }

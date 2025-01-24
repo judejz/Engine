@@ -108,19 +108,12 @@ void createFlutterIfElse(IfElseAttributes ifElseAttributes)
     }
 }
 
-void setFlutterIfElseBranch(int32_t nodeId, int32_t branch)
-{
-    if (setIfElseBranchRec != nullptr) {
-        setIfElseBranchRec(nodeId, branch);
-    }
-}
-
-void createFlutterIfElse(IfElseAttributes ifElseAttributes)
-{
-    if (createIfElseRec != nullptr) {
-        createIfElseRec(ifElseAttributes);
-    }
-}
+// void setFlutterIfElseBranch(int32_t nodeId, int32_t branch)
+// {
+//     if (setIfElseBranchRec != nullptr) {
+//         setIfElseBranchRec(nodeId, branch);
+//     }
+// }
 
 void createFlutterButton(ButtonAttributes buttonAttributes)
 {
@@ -279,15 +272,14 @@ void processIfElseNode(const RefPtr<UINode> &node)
 // Set IfElse branch node
 void processIfElseBranchNode(const RefPtr<UINode> &node)
 {
-    int tempDepth = cur
     const auto &children = node->GetChildren();
     int depth = 0;
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
         OH_LOG_INFO(LOG_APP, "Create IfElse branch node");
         createFlutterRenderNode(*iter, depth + 1);
     }
-    auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
-    setFlutterIfElseBranch(ifElseNode->GetId(), ifElseNode->GetBranchId());
+    // auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
+    // setFlutterIfElseBranch(ifElseNode->GetId(), ifElseNode->GetBranchId());
 }
 
 std::unordered_map<int, std::function<void()>> onClickFuncMap;

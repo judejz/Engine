@@ -25,25 +25,44 @@ typedef RegistSetIfElseBranchCall = Void Function(
     Pointer<NativeFunction<SetIfElseBranchCall>>);
 typedef DartRegSetIfElseBranchCall = void Function(
     Pointer<NativeFunction<SetIfElseBranchCall>>);
+typedef CreateIfElseBranchCall = Void Function(Int32, Int32);
+typedef DartCreateIfElseBranchCall = void Function(int, int);
 
 // recording of all IfElse components, for ffi calling
 Map<int, IfElseObject> ifElseObjs = <int, IfElseObject>{};
 
 class IfElseRegister {
-  IfElseRegister(this.nativeApi) {}
-  final DynamicLibrary nativeApi;
+  IfElseRegister(DynamicLibrary api) {nativeApi = api;}
+  static DynamicLibrary? nativeApi = null;
+  static DartCreateIfElseBranchCall? createIfElseBranchCall = null;
 
   // regist createIfElseObj to c++ for IfElse creation
   void init() {
-    CppRegCreateIfElseCall regCreateIfElseCall = nativeApi.lookupFunction<
+    CppRegCreateIfElseCall regCreateIfElseCall = nativeApi!.lookupFunction<
         RegistCreateIfElseCall, CppRegCreateIfElseCall>("registerCreateIfElse");
     regCreateIfElseCall(Pointer.fromFunction(createIfElseObj));
 
-    // function provided to c++ for setting branch
-    DartRegSetIfElseBranchCall regSetIfElseBranchCall = nativeApi.lookupFunction<
-        RegistSetIfElseBranchCall, DartRegSetIfElseBranchCall>("registerCreateIfElse");
-    regSetIfElseBranchCall(Pointer.fromFunction(setIfElseBranch));
+    // function provided to c++ for branch change notify
+    final DynamicLibrary ffiApi = DynamicLibrary.open("libflutter_glue.so");;
+    DartRegSetIfElseBranchCall registerNotifyIfElseBranch = ffiApi.lookupFunction<
+        RegistSetIfElseBranchCall, DartRegSetIfElseBranchCall>("registerNotifyIfElseBranch");
+    registerNotifyIfElseBranch(Pointer.fromFunction(notifyBranchChange));
+
+    // // function provided to c++ for creating and setting branch
+    // DartRegSetIfElseBranchCall regSetIfElseBranchCall = nativeApi!.lookupFunction<
+    //     RegistSetIfElseBranchCall, DartRegSetIfElseBranchCall>("registerCreateIfElse");
+    // regSetIfElseBranchCall(Pointer.fromFunction(setIfElseBranch));
+
+    createIfElseBranchCall = nativeApi!.lookupFunction<
+        CreateIfElseBranchCall, DartCreateIfElseBranchCall>("processIfElseBranchNode");
   }
+}
+
+void notifyBranchChange(int nodeId, int branchId) {
+  // call c++ to create RenderObj from IfElse Node
+  IfElseRegister.createIfElseBranchCall!(nodeId, branchId);
+  // setBranch and attch subnode to IfElseNode
+  setIfElseBranch(nodeId, branchId);
 }
 
 // set branch for specified IfElse component, and create branch content if needed
