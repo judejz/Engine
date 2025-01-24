@@ -87,6 +87,11 @@ public:
         userCallback_ = MakeRefPtr<ClickEvent>(std::move(callback));
     }
 
+    RefPtr<ClickEvent> GetUserCallback()
+    {
+        return userCallback_;
+    }
+
     // [TODO] methods below :
     // void ClearUserCallback()
     // {
@@ -186,7 +191,7 @@ public:
     //         clickRecognizer_ = MakeRefPtr<ClickRecognizer>();
     //     }
     // }
-    
+
 private:
     // [TODO] fields below :
     WeakPtr<GestureEventHub> gestureEventHub_;

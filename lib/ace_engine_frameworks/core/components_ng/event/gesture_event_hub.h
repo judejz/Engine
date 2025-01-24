@@ -159,7 +159,8 @@ public:
     void CheckClickActuator();
     // // Set by user define, which will replace old one.
     void SetUserOnClick(GestureEventFunc&& clickEvent,
-        double distanceThreshold = std::numeric_limits<double>::infinity());
+                        double distanceThreshold = std::numeric_limits<double>::infinity());
+    RefPtr<ClickEvent> GetUserOnClick();
     // void SetNodeClickDistance(double distanceThreshold = std::numeric_limits<double>::infinity());
     //  // Set by JS FrameNode.
     // void SetJSFrameNodeOnClick(GestureEventFunc&& clickEvent);
@@ -306,16 +307,16 @@ public:
     // void SetNotMouseDragGatherPixelMaps();
     // void FireCustomerOnDragEnd(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub);
     // void SetMouseDragMonitorState(bool state);
-// #if defined(PIXEL_MAP_SUPPORTED)
-//     static void PrintBuilderNode(const RefPtr<UINode>& customNode);
-//     static void PrintIfImageNode(
+    // #if defined(PIXEL_MAP_SUPPORTED)
+    //     static void PrintBuilderNode(const RefPtr<UINode>& customNode);
+    //     static void PrintIfImageNode(
 //         const RefPtr<UINode>& builderNode, int32_t depth, bool& hasImageNode, std::list<RefPtr<FrameNode>>& imageNodes);
-//     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
-//     bool StartDragForCustomBuilderSync(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-//         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
-//     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
-//         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
-// #endif
+    //     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
+    //     bool StartDragForCustomBuilderSync(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
+    //         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
+    //     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
+    //         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
+    // #endif
     // void SetMenuPreviewScale(float menuPreviewScale);
     // float GetMenuPreviewScale() const;
     // void SetBindMenuStatus(bool setIsShow, bool isShow, MenuPreviewMode previewMode);
