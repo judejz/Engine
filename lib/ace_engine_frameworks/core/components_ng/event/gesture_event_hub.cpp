@@ -494,6 +494,17 @@ void GestureEventHub::SetUserOnClick(GestureEventFunc&& clickEvent, double dista
     }
 }
 
+RefPtr<ClickEvent> GestureEventHub::GetUserOnClick()
+{
+    if (parallelCombineClick) {
+        // [TODO]
+    } else {
+        // [TODO]
+        return clickEventActuator_->GetUserCallback();
+    }
+    return RefPtr<ClickEvent>();
+}
+
 // void GestureEventHub::SetNodeClickDistance(double distanceThreshold)
 // {
 //     CheckClickActuator();
