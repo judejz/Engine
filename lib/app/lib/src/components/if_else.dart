@@ -20,8 +20,11 @@ typedef RegistCreateIfElseCall = Void Function(
     Pointer<NativeFunction<RegCreateIfElseCall>>);
 typedef CppRegCreateIfElseCall = void Function(
     Pointer<NativeFunction<RegCreateIfElseCall>>);
-typedef CreateIfElseBranchCall = Void Function(Int32, Int32);
-typedef CppCreateIfElseBranchCall = void Function(int, int);
+typedef SetIfElseBranchCall = Void Function(Int32, Int32);
+typedef RegistSetIfElseBranchCall = Void Function(
+    Pointer<NativeFunction<SetIfElseBranchCall>>);
+typedef DartRegSetIfElseBranchCall = void Function(
+    Pointer<NativeFunction<SetIfElseBranchCall>>);
 
 // recording of all IfElse components, for ffi calling
 Map<int, IfElseObject> ifElseObjs = <int, IfElseObject>{};
@@ -35,32 +38,39 @@ class IfElseRegister {
     CppRegCreateIfElseCall regCreateIfElseCall = nativeApi.lookupFunction<
         RegistCreateIfElseCall, CppRegCreateIfElseCall>("registerCreateIfElse");
     regCreateIfElseCall(Pointer.fromFunction(createIfElseObj));
+
+    // function provided to c++ for setting branch
+    DartRegSetIfElseBranchCall regSetIfElseBranchCall = nativeApi.lookupFunction<
+        RegistSetIfElseBranchCall, DartRegSetIfElseBranchCall>("registerCreateIfElse");
+    regSetIfElseBranchCall(Pointer.fromFunction(setIfElseBranch));
   }
 }
 
-// create a branch for specified IfElse component
+// set branch for specified IfElse component, and create branch content if needed
 // framenodeId is the index of IfElse component
 // branchId is targeted branch number
-void createIfElseBranch(int framenodeId, int branchId) {
+void setIfElseBranch(int framenodeId, int branchId) {
   print("dart createIfElseBranch");
   if (!ifElseObjs.containsKey(framenodeId)) {
     print("dart createIfElseBranch no coresponding IfElse Object");
     return;
   }
 
-  RenderBox result = objLists[lastDepth].last as RenderBox;
-  objLists[lastDepth].removeLast();
-
   IfElseObject obj = ifElseObjs[framenodeId]!;
-  obj.branchs[branchId] = result;
-  obj._curBranch = branchId;
+  if (!obj.branchs.containsKey(branchId)) {
+    RenderBox result = objLists[lastDepth].last as RenderBox;
+    objLists[lastDepth].removeLast();
+    obj.branchs[branchId] = result;
+  }
+  obj.curBranch = branchId;
 }
+
 
 // create a IfElse component
 void createIfElseObj(IfElseAttributes ifElseAttribute) {
   IfElseObject ifElseObject = IfElseObject();
   ifElseObjs[ifElseAttribute.framenodeId] = ifElseObject;
-  createIfElseBranch(ifElseAttribute.framenodeId, ifElseAttribute.branch);
+  setIfElseBranch(ifElseAttribute.framenodeId, ifElseAttribute.branch);
   objLists[curDepth].add(ifElseObject);
 }
 
@@ -77,14 +87,10 @@ class IfElseObject extends RenderBox
     branchs = branchArg ?? <int, RenderObject>{};
   }
 
+  // FIXME: when to cache branch
   Map<int, RenderObject> branchs = <int, RenderObject>{};
 
-  int get curBranch => _curBranch;
-  set curBranch(int cur) {
-    _curBranch = cur;
-  }
-
-  int _curBranch = -1;
+  int curBranch = -1;
   int _lastBranch = -1;
 
   @override
@@ -105,22 +111,17 @@ class IfElseObject extends RenderBox
 
   // update children and mark dirty
   void _updateChildren(RenderBox newChild) {
-    // changing render tree in layout process, mark dirty in next frame
-    // TODO: change to markNeedsLayout when branch changed
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      // remove original child
-      RenderBox? child = firstChild;
-      while (child != null) {
-        final ContainerParentData childParentData =
-            child.parentData as ContainerParentData;
-        remove(child);
-        child = childParentData.nextSibling;
-      }
+    // remove original child
+    RenderBox? child = firstChild;
+    while (child != null) {
+      final ContainerParentData childParentData =
+          child.parentData as ContainerParentData;
+      remove(child);
+      child = childParentData.nextSibling;
+    }
 
-      // add new child
-      add(newChild);
-      markNeedsLayout(); // mark layout dirty in next frame
-    });
+    // add new child
+    add(newChild);
   }
 
   void _updateChildSpacing(RenderBox child, double newSpacing) {
@@ -131,23 +132,20 @@ class IfElseObject extends RenderBox
 
   // checkout child component when branch is changed
   void updateChildIfNecessary() {
-    // TODO: need keep origin when branch not changed
-    // TODO: find branch change trigger
-    // if (curBranch == _lastBranch) {
-    //   return;
-    // }
+    if (curBranch == _lastBranch) {
+      return;
+    }
     _lastBranch = curBranch;
     if (!branchs.containsKey(curBranch)) {
       return;
     }
     _updateChildren(branchs[curBranch] as RenderBox);
+    markNeedsLayout(); // mark layout dirty in next frame
   }
 
   @override
   void performLayout() {
-    // TODO: need a better place to calculate child
-    // curBranch = selectBranch;
-    updateChildIfNecessary();
+    // updateChildIfNecessary();
 
     double xOffset = 0;
     double yOffset = 0; // y axis offset for child

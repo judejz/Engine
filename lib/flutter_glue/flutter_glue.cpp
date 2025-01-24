@@ -98,6 +98,13 @@ void createFlutterIfElse(IfElseAttributes ifElseAttributes)
     }
 }
 
+void createFlutterIfElse(IfElseAttributes ifElseAttributes)
+{
+    if (createIfElseRec != nullptr) {
+        createIfElseRec(ifElseAttributes);
+    }
+}
+
 void createFlutterButton(ButtonAttributes buttonAttributes)
 {
     if (createButtonRec != nullptr) {

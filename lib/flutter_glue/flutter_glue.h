@@ -69,6 +69,7 @@ void (*createColumnRec)(ColumnAttributes columnAttributes);
 void (*createRowRec)(RowAttributes rowAttributes);
 void (*createImageRec)(ImageAttributes imageAttributes);
 void (*createIfElseRec)(IfElseAttributes ifElseAttributes);
+void (*setIfElseBranchRec)(int32_t nodeId, int32_t branch);
 void (*createButtonRec)(ButtonAttributes buttonAttributes);
 void (*createRootRec)();
 
