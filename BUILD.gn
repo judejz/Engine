@@ -16,6 +16,7 @@ import("$dart_src/build/dart/copy_tree.gni")
 # using it. https://github.com/flutter/flutter/issues/113303
 declare_args() {
   full_dart_sdk = false
+  enable_run_capsule = false
 }
 
 config("config") {
