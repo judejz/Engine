@@ -16,10 +16,6 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
-
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::NG;
 
@@ -90,6 +86,7 @@ DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttri
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes));
 DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes));
 DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes ifElseAttributes));
+DART_API void registerSetIfBranchElse(void (*callback)(int32_t nodeId, int32_t branch));
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes));
 DART_API void buttonOnClick(int nodeId);
 DART_API void registerCreateRoot(void (*callback)());
@@ -100,6 +97,7 @@ void createFlutterColumn(ColumnAttributes columnAttributes);
 void createFlutterRow(RowAttributes rowAttributes);
 void createFlutterImage(ImageAttributes imageAttributes);
 void createFlutterIfElse(IfElseAttributes ifElseAttributes);
+void setFlutterIfElseBranch(int32_t nodeId, int32_t branch);
 void createFlutterButton(ButtonAttributes buttonAttributes);
 void createFlutterRoot();
 
@@ -111,6 +109,7 @@ void processColumnNode(const RefPtr<UINode> &node);
 void processRowNode(const RefPtr<UINode> &node);
 void processImageNode(const RefPtr<UINode> &frameNode);
 void processIfElseNode(const RefPtr<UINode> &node);
+void processIfElseBranchNode(const RefPtr<UINode> &node);
 void processButtonNode(const RefPtr<UINode> &node);
 void createFlutterRenderNode(const RefPtr<UINode> &frameNode, int32_t depth);
 
