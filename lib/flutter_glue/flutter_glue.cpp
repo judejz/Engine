@@ -9,6 +9,10 @@
 
 #include <cangjie/include/Cangjie.h>
 
+#define LOG_DOMAIN 0x03D00
+#define LOG_TAG "flutter_glue"
+#include <hilog/log.h>
+
 // Initialize the node processors map
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
     {"root", processRootNode},    {V2::TEXT_ETS_TAG, processTextNode}, {"Column", processColumnNode},
@@ -49,6 +53,12 @@ DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes IfElseAttri
 {
     OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
     createIfElseRec = callback;
+}
+
+DART_API void registerSetIfElseBranch(void (*callback)(int32_t nodeId, int32_t branch))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
+    setIfElseBranchRec = callback;
 }
 
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes))
@@ -95,6 +105,13 @@ void createFlutterIfElse(IfElseAttributes ifElseAttributes)
 {
     if (createIfElseRec != nullptr) {
         createIfElseRec(ifElseAttributes);
+    }
+}
+
+void setFlutterIfElseBranch(int32_t nodeId, int32_t branch)
+{
+    if (setIfElseBranchRec != nullptr) {
+        setIfElseBranchRec(nodeId, branch);
     }
 }
 
@@ -257,6 +274,20 @@ void processIfElseNode(const RefPtr<UINode> &node)
     ifElseAttributes.framenodeId = ifElseNode->GetId();
     ifElseAttributes.branch = ifElseNode->GetBranchId();
     createFlutterIfElse(ifElseAttributes);
+}
+
+// Set IfElse branch node
+void processIfElseBranchNode(const RefPtr<UINode> &node)
+{
+    int tempDepth = cur
+    const auto &children = node->GetChildren();
+    int depth = 0;
+    for (auto iter = children.begin(); iter != children.end(); ++iter) {
+        OH_LOG_INFO(LOG_APP, "Create IfElse branch node");
+        createFlutterRenderNode(*iter, depth + 1);
+    }
+    auto ifElseNode = AceType::DynamicCast<IfElseNode>(node);
+    setFlutterIfElseBranch(ifElseNode->GetId(), ifElseNode->GetBranchId());
 }
 
 std::unordered_map<int, std::function<void()>> onClickFuncMap;

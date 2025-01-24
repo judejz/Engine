@@ -25,6 +25,8 @@ CJ_EXPORT void FfiOHOSAceFrameworkIfElseCreate();
 CJ_EXPORT void FfiOHOSAceFrameworkIfElsePop();
 CJ_EXPORT void FfiOHOSAceFrameworkIfElseSetBranchId(int32_t value);
 CJ_EXPORT int32_t FfiOHOSAceFrameworkIfElseGetBranchId();
+// FIXME: should be called in Pop, add a pointer on FrameNode pointing to RenderObject
+CJ_EXPORT void FfiOHOSAceFrameworkIfElseSetBranchIdCallDart();
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_IF_ELSE_FFI_H

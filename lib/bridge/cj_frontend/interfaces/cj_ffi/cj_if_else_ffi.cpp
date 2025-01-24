@@ -18,6 +18,9 @@
 // #include "core/common/container.h"
 
 #include "core/components_ng/syntax/if_else_model.h" // [TODO] remove this line
+#include "core/components_ng/base/view_stack_processor.h"
+#include "core/components_ng/syntax/if_else_node.h"
+#include "flutter_glue/flutter_glue.h"
 
 using namespace OHOS::Ace;
 // [TODO]
@@ -43,5 +46,13 @@ void FfiOHOSAceFrameworkIfElseSetBranchId(int32_t value)
 int32_t FfiOHOSAceFrameworkIfElseGetBranchId()
 {
     return IfElseModel::GetInstance()->GetBranchId();
+}
+
+void FfiOHOSAceFrameworkIfElseSetBranchIdCallDart() {
+    // FIXME: should be called in IfElseModel::Pop, add a pointer on FrameNode pointing to RenderObject
+    auto* stack = ViewStackProcessor::GetInstance();
+    auto node = AceType::DynamicCast<IfElseNode>(stack->GetMainElementNode());
+    CHECK_NULL_VOID(node);
+    processIfElseBranchNode(node);
 }
 }
