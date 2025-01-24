@@ -5,6 +5,8 @@
 import("//flutter/common/config.gni")
 import("//flutter/testing/testing.gni")
 
+enable_run_capsule=false
+
 source_set("test_font") {
   sources = [
     "test_font_data.cc",
