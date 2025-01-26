@@ -51,16 +51,16 @@
    
    c) 编辑 `.gclient` 文件：
    ```
-    solutions = [
-      {
-        "managed": False,
-        "name": "src/flutter",
-        "url": "git@gitcode.com:Keels/Engine.git@main",
-        "custom_deps": {},
-        "deps_file": "DEPS",
-        "safesync_url": "",
-      },
-    ]
+   solutions = [
+     {
+       "managed": False,
+       "name": "src/flutter",
+       "url": "git@gitcode.com:Keels/Engine.git@main",
+       "custom_deps": {},
+       "deps_file": "DEPS",
+       "safesync_url": "",
+     },
+   ]
    ```
 
 3. 同步代码：在 `engine` 目录中执行 `gclient sync` 命令；这里会同步engine源码、官方packages仓，还有执行ohos_setup任务；
