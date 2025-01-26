@@ -37,11 +37,11 @@ class ACE_EXPORT CJLazyForEachBuilder : public NG::LazyForEachBuilder, public La
     DECLARE_ACE_TYPE(CJLazyForEachBuilder, NG::LazyForEachBuilder, LazyForEachActuator)
 public:
     explicit CJLazyForEachBuilder(sptr<LazyForEachFuncs>&& cjBuilder) : cjBuilder_(cjBuilder) {}
-    // [TODO]
-    // int32_t OnGetTotalCount() override
-    // {
-    //     return cjBuilder_->GetTotalCount();
-    // }
+    int32_t OnGetTotalCount() override
+    {
+        return cjBuilder_->GetTotalCount();
+    }
+    // [TODO] methods below :
     // void OnExpandChildrenOnInitialInNG() override;
     std::pair<std::string, RefPtr<NG::UINode>> OnGetChildByIndex(
         int32_t index, std::unordered_map<std::string, std::pair<int32_t, RefPtr<NG::UINode>>>& cachedItems) override;

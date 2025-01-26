@@ -16,8 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 
-// [TODO] remove comments below:
-// #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
+#include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
@@ -28,79 +27,81 @@ void FfiOHOSAceFrameworkRegisterCJFuncs(AtCPackage cjFuncs)
     CJRuntimeDelegate::GetInstance()->RegisterCJFuncs(cjFuncs);
 }
 
-int64_t FfiGeneralSizeOfPointer()
-{
-    return sizeof(void*);
-}
+// [TODO]
+// int64_t FfiGeneralSizeOfPointer()
+// {
+//     return sizeof(void*);
+// }
 }
 
 namespace OHOS::Ace {
-void TransformNativeTouchLocationInfo(
-    CJTouchInfo* sources, const std::list<OHOS::Ace::TouchLocationInfo>& touchLocationInfoList)
-{
-    int id = 0;
-    for (const OHOS::Ace::TouchLocationInfo& touchLocationInfo : touchLocationInfoList) {
-        auto& ffiTouches = sources[id];
-        ffiTouches.type = static_cast<uint8_t>(touchLocationInfo.GetTouchType());
-        ffiTouches.fingerId = touchLocationInfo.GetFingerId();
-        auto& globalLoc = touchLocationInfo.GetGlobalLocation();
-        ffiTouches.globalX = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetX());
-        ffiTouches.globalY = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetY());
-        auto& localLoc = touchLocationInfo.GetLocalLocation();
-        ffiTouches.localX = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetX());
-        ffiTouches.localY = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetY());
-        id++;
-    }
-}
+// [TODO]
+// void TransformNativeTouchLocationInfo(
+//     CJTouchInfo* sources, const std::list<OHOS::Ace::TouchLocationInfo>& touchLocationInfoList)
+// {
+//     int id = 0;
+//     for (const OHOS::Ace::TouchLocationInfo& touchLocationInfo : touchLocationInfoList) {
+//         auto& ffiTouches = sources[id];
+//         ffiTouches.type = static_cast<uint8_t>(touchLocationInfo.GetTouchType());
+//         ffiTouches.fingerId = touchLocationInfo.GetFingerId();
+//         auto& globalLoc = touchLocationInfo.GetGlobalLocation();
+//         ffiTouches.globalX = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetX());
+//         ffiTouches.globalY = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetY());
+//         auto& localLoc = touchLocationInfo.GetLocalLocation();
+//         ffiTouches.localX = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetX());
+//         ffiTouches.localY = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetY());
+//         id++;
+//     }
+// }
 
-void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<OHOS::Ace::FingerInfo>& fingerInfoList)
-{
-    int id = 0;
-    for (const OHOS::Ace::FingerInfo& fingerInfo : fingerInfoList) {
-        auto& ffiFingers = sources[id];
-        ffiFingers.id = fingerInfo.fingerId_;
-        auto& globalLoc = fingerInfo.globalLocation_;
-        ffiFingers.globalX = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetX());
-        ffiFingers.globalY = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetY());
-        auto& localLoc = fingerInfo.localLocation_;
-        ffiFingers.localX = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetX());
-        ffiFingers.localY = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetY());
-        id++;
-    }
-}
+// void TransformNativeCJFingerInfo(CJFingerInfo* sources, const std::list<OHOS::Ace::FingerInfo>& fingerInfoList)
+// {
+//     int id = 0;
+//     for (const OHOS::Ace::FingerInfo& fingerInfo : fingerInfoList) {
+//         auto& ffiFingers = sources[id];
+//         ffiFingers.id = fingerInfo.fingerId_;
+//         auto& globalLoc = fingerInfo.globalLocation_;
+//         ffiFingers.globalX = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetX());
+//         ffiFingers.globalY = PipelineBase::Px2VpWithCurrentDensity(globalLoc.GetY());
+//         auto& localLoc = fingerInfo.localLocation_;
+//         ffiFingers.localX = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetX());
+//         ffiFingers.localY = PipelineBase::Px2VpWithCurrentDensity(localLoc.GetY());
+//         id++;
+//     }
+// }
 
-void AssambleCJEventTarget(
-    const OHOS::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition)
-{
-    area.width = eventTarget.area.GetWidth().ConvertToVp();
-    area.height = eventTarget.area.GetHeight().ConvertToVp();
-    const auto& localOffset = eventTarget.area.GetOffset();
-    const auto& origin = eventTarget.origin;
-    position.x = localOffset.GetX().ConvertToVp();
-    position.y = localOffset.GetY().ConvertToVp();
-    globalPosition.x = origin.GetX().ConvertToVp() + localOffset.GetX().ConvertToVp();
-    globalPosition.y = origin.GetX().ConvertToVp() + localOffset.GetY().ConvertToVp();
-}
+// void AssambleCJEventTarget(
+//     const OHOS::Ace::EventTarget& eventTarget, CJArea& area, CJPosition& position, CJPosition& globalPosition)
+// {
+//     area.width = eventTarget.area.GetWidth().ConvertToVp();
+//     area.height = eventTarget.area.GetHeight().ConvertToVp();
+//     const auto& localOffset = eventTarget.area.GetOffset();
+//     const auto& origin = eventTarget.origin;
+//     position.x = localOffset.GetX().ConvertToVp();
+//     position.y = localOffset.GetY().ConvertToVp();
+//     globalPosition.x = origin.GetX().ConvertToVp() + localOffset.GetX().ConvertToVp();
+//     globalPosition.y = origin.GetX().ConvertToVp() + localOffset.GetY().ConvertToVp();
+// }
 
-void AssambleCJClickInfo(const OHOS::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
-    CJArea& area, CJPosition& position, CJPosition& globalPosition)
-{
-    AssambleCJEventTarget(event.GetTarget(), area, position, globalPosition);
-    area.position = &position;
-    area.globalPosition = &globalPosition;
-    eventTarget.area = &area;
-    clickInfo.target = &eventTarget;
-    clickInfo.timestamp = event.GetTimeStamp().time_since_epoch().count();
-    Offset globalOffset = event.GetGlobalLocation();
-    Offset localOffset = event.GetLocalLocation();
-    Offset screenOffset = event.GetScreenLocation();
-    double currtDensity = PipelineBase::GetCurrentDensity();
-    clickInfo.x = localOffset.GetX() / currtDensity;
-    clickInfo.y = localOffset.GetY() / currtDensity;
-    clickInfo.windowX = globalOffset.GetX() / currtDensity;
-    clickInfo.windowY = globalOffset.GetY() / currtDensity;
-    clickInfo.displayX = screenOffset.GetX() / currtDensity;
-    clickInfo.displayY = screenOffset.GetY() / currtDensity;
-    clickInfo.source = static_cast<int32_t>(event.GetSourceDevice());
-}
+// void AssambleCJClickInfo(const OHOS::Ace::GestureEvent& event, CJClickInfo& clickInfo, CJEventTarget& eventTarget,
+//     CJArea& area, CJPosition& position, CJPosition& globalPosition)
+// {
+//     AssambleCJEventTarget(event.GetTarget(), area, position, globalPosition);
+//     area.position = &position;
+//     area.globalPosition = &globalPosition;
+//     eventTarget.area = &area;
+//     clickInfo.target = &eventTarget;
+//     clickInfo.timestamp = event.GetTimeStamp().time_since_epoch().count();
+//     Offset globalOffset = event.GetGlobalLocation();
+//     Offset localOffset = event.GetLocalLocation();
+//     Offset screenOffset = event.GetScreenLocation();
+//     double currtDensity = PipelineBase::GetCurrentDensity();
+//     clickInfo.x = localOffset.GetX() / currtDensity;
+//     clickInfo.y = localOffset.GetY() / currtDensity;
+//     clickInfo.windowX = globalOffset.GetX() / currtDensity;
+//     clickInfo.windowY = globalOffset.GetY() / currtDensity;
+//     clickInfo.displayX = screenOffset.GetX() / currtDensity;
+//     clickInfo.displayY = screenOffset.GetY() / currtDensity;
+//     clickInfo.source = static_cast<int32_t>(event.GetSourceDevice());
+// }
 } // namespace OHOS::Ace

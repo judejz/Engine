@@ -50,16 +50,16 @@ void CJRuntimeDelegate::RegisterCJFuncs(AtCPackage funcs)
     }
 }
 
-bool CJRuntimeDelegate::LoadAtCPackage()
-{
-    if (!atCPackageLoaded_) {
-        return false;
-    }
-    bool result = false;
-    AtCOHOSAceFrameworkCJInstanceInitializeParams params(0, VERIFY_VERSION, &atCPackage_, &result);
-    atCPackage_.atCOHOSAceFrameworkCJInstanceInitialize(&params);
-    return result;
-}
+// bool CJRuntimeDelegate::LoadAtCPackage()
+// {
+//     if (!atCPackageLoaded_) {
+//         return false;
+//     }
+//     bool result = false;
+//     AtCOHOSAceFrameworkCJInstanceInitializeParams params(0, VERIFY_VERSION, &atCPackage_, &result);
+//     atCPackage_.atCOHOSAceFrameworkCJInstanceInitialize(&params);
+//     return result;
+// }
 
 // bool CJRuntimeDelegate::LoadAppEntry(const std::string& name)
 // {

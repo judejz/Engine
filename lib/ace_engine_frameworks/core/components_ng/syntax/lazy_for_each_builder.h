@@ -59,10 +59,10 @@ public:
     LazyForEachBuilder() = default;
     ~LazyForEachBuilder() override = default;
 
-    // int32_t GetTotalCount()
-    // {
-    //     return OnGetTotalCount();
-    // }
+    int32_t GetTotalCount()
+    {
+        return OnGetTotalCount();
+    }
 
     // void UpdateHistoricalTotalCount(int32_t count)
     // {
@@ -301,7 +301,7 @@ public:
     // }
 
 protected:
-    // virtual int32_t OnGetTotalCount() = 0;
+    virtual int32_t OnGetTotalCount() = 0;
 
     // virtual void OnItemDeleted(UINode* node, const std::string& key) {};
 
