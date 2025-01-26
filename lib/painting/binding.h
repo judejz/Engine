@@ -9,9 +9,19 @@
 #include <future>
 #include "image_cache.h"
 #include "shader_warm_up.h"
+#include "flutter/shell/platform/common/geometry.h"
 #include "flutter/lib/ui/painting/codec.h"
+#include "flutter/lib/ui/painting/image_decoder.h"
+#include "flutter/lib/ui/painting/image_decoder_skia.h"
+#include "flutter/shell/common/platform_view.h"
 
 namespace keels {
+
+struct TargetImageSize {
+    int width;
+    int height;
+};
+
 class BindingBase {
 public:
     virtual void initInstances() {}
@@ -38,7 +48,12 @@ public:
     void removeListener(std::function<void()> listener) override;
 
 private:
-    std::vector<std::function<void()>> _systemFontsCallbacks;
+    struct Listener {
+        size_t id;
+        std::function<void()> callback;
+    };
+    std::vector<Listener> _systemFontsCallbacks;
+    static std::atomic_size_t _nextId;
 };
 
 class PaintingBinding : public ServicesBinding {
@@ -52,7 +67,7 @@ public:
     std::future<flutter::Codec> instantiateImageCodecFromBuffer(
         flutter::ImmutableBuffer buffer, int cacheWidth = 0, int cacheHeight = 0, bool allowUpscaling = false);
     std::future<flutter::Codec> instantiateImageCodecWithSize(
-        flutter::ImmutableBuffer buffer, std::function<flutter::TargetImageSize(const flutter::Size&)> getTargetSize);
+        flutter::ImmutableBuffer buffer, std::function<TargetImageSize(const flutter::Size&)> getTargetSize);
     void evict(const std::string& asset) override;
     void handleMemoryPressure() override;
     Listenable& systemFonts();
@@ -62,6 +77,8 @@ private:
     static PaintingBinding* _instance;
     ImageCache _imageCache;
     _SystemFontsNotifier _systemFonts;
+    std::unique_ptr<flutter::ImageDecoder> image_decoder_;
+    fml::WeakPtr<flutter::PlatformView> platform_view_;
 };
 
 } // namespace keels

@@ -75,7 +75,7 @@ void ScaleGestureRecognizer::handlePointerCancel(const flutter::PointerData& eve
   pointers_.erase(event.pointer);
 
   if (has_started_ && onScaleEnd_) {
-    onScaleEnd_(ScaleEndDetails(Velocity::zero()));
+    onScaleEnd_(ScaleEndDetails(Velocity::zero));
   }
   reset();
 }
@@ -84,9 +84,9 @@ void ScaleGestureRecognizer::reset() {
   has_started_ = false;
   pointers_.clear();
   initial_span_ = 0.0;
-  initial_span_vector_ = Offset::zero();
-  focal_point_ = Offset::zero();
-  start_focal_point_ = Offset::zero();
+  initial_span_vector_ = Offset::zero;
+  focal_point_ = Offset::zero;
+  start_focal_point_ = Offset::zero;
   velocity_tracker_.reset();
 }
 

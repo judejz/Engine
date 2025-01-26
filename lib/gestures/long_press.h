@@ -6,7 +6,8 @@
 #include <memory>
 #include <string>
 
-#include "offset.h"
+// #include "offset.h"
+#include "flutter/lib/base/geometry.h"
 #include "velocity_tracker.h"
 #include "recognizer.h"
 namespace keels {
@@ -16,7 +17,7 @@ constexpr int kSecondaryButton = 2;
 constexpr int kTertiaryButton = 4;
 class LongPressDownDetails {
 public:
-    LongPressDownDetails(const Offset& globalPosition = Offset::Zero(), 
+    LongPressDownDetails(const Offset& globalPosition = Offset::zero, 
                          const std::optional<Offset>& localPosition = std::nullopt,
                          PointerDeviceKind kind = PointerDeviceKind::Unknown)
         : globalPosition(globalPosition), 
@@ -30,7 +31,7 @@ public:
 
 class LongPressStartDetails {
 public:
-    LongPressStartDetails(const Offset& globalPosition = Offset::Zero(), 
+    LongPressStartDetails(const Offset& globalPosition = Offset::zero, 
                           const std::optional<Offset>& localPosition = std::nullopt)
         : globalPosition(globalPosition), 
           localPosition(localPosition.value_or(globalPosition)) {}
@@ -41,9 +42,9 @@ public:
 
 class LongPressMoveUpdateDetails {
 public:
-    LongPressMoveUpdateDetails(const Offset& globalPosition = Offset::Zero(), 
+    LongPressMoveUpdateDetails(const Offset& globalPosition = Offset::zero, 
                                const std::optional<Offset>& localPosition = std::nullopt,
-                               const Offset& offsetFromOrigin = Offset::Zero(),
+                               const Offset& offsetFromOrigin = Offset::zero,
                                const std::optional<Offset>& localOffsetFromOrigin = std::nullopt)
         : globalPosition(globalPosition), 
           localPosition(localPosition.value_or(globalPosition)), 
@@ -58,7 +59,7 @@ public:
 
 class LongPressEndDetails {
 public:
-    LongPressEndDetails(const Offset& globalPosition = Offset::Zero(), 
+    LongPressEndDetails(const Offset& globalPosition = Offset::zero, 
                         const std::optional<Offset>& localPosition = std::nullopt,
                         const Velocity& velocity = Velocity::zero)
         : globalPosition(globalPosition), 

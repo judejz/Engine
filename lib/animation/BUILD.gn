@@ -21,7 +21,7 @@ source_set("animation") {
   public_deps = [
     "//flutter/fml",
     "//flutter/lib/ui",
-    "//flutter/lib/gestures:gestures",
+    "//flutter/lib/base:base",
   ]
 
   deps = [

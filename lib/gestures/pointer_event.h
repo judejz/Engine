@@ -4,7 +4,8 @@
 #include <memory>
 #include <chrono>
 #include "matrix4.h"
-#include "offset.h"
+// #include "offset.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
 
@@ -74,7 +75,7 @@ public:
         if (!transform) {
             return position;
         }
-        Vector3 position3 = {position.GetX(), position.GetY(), 0.0};
+        Vector3 position3 = {position.dx(), position.dy(), 0.0};
         Vector3 transformed3 = transform->perspectiveTransform(position3);
         return {transformed3.x, transformed3.y};
     }

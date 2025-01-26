@@ -16,7 +16,7 @@ source_set("gestures") {
     "pointer_router.h",
     # "pointer_event.cc",
     "pointer_event.h",
-    "offset.h",
+    #"offset.h",
     "matrix4.h",
     "velocity_tracker.h",
     "velocity_tracker.cc",
@@ -46,7 +46,10 @@ source_set("gestures") {
     "//flutter/lib/ui",
   ]
 
-  deps = ["//flutter/lib/ui:ui"]
+  deps = [
+    "//flutter/lib/ui:ui",
+    "//flutter/lib/base:base",
+  ]
   include_dirs = [
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",

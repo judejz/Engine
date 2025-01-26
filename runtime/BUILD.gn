@@ -89,7 +89,7 @@ source_set("runtime") {
     "skia_concurrent_executor.h",
   ]
 
-  if (enable_run_capsule) {
+  if (false) {
     defines += ["ENABLE_RUN_CAPSULE"]
     sources += [
       "capsule.cc",

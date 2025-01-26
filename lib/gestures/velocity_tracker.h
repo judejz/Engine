@@ -9,7 +9,8 @@
 #include <chrono>
 #include <cassert>
 
-#include "offset.h"
+// #include "offset.h"
+#include "flutter/lib/base/geometry.h"
 #include "duration.h"
 #include "pointer_event.h"
 
@@ -37,12 +38,12 @@ public:
     Velocity clampMagnitude(double minValue, double maxValue) const {
         assert(minValue >= 0.0);
         assert(maxValue >= 0.0 && maxValue >= minValue);
-        double valueSquared = pixelsPerSecond.DistanceSquared();
+        double valueSquared = pixelsPerSecond.distanceSquared();
         if (valueSquared > maxValue * maxValue) {
-            return Velocity((pixelsPerSecond / pixelsPerSecond.GetDistance()) * maxValue);
+            return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * maxValue);
         }
         if (valueSquared < minValue * minValue) {
-            return Velocity((pixelsPerSecond / pixelsPerSecond.GetDistance()) * minValue);
+            return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * minValue);
         }
         return *this;
     }
@@ -56,7 +57,7 @@ public:
     }
 
     std::string toString() const {
-        return "Velocity(" + std::to_string(pixelsPerSecond.GetY()) + ", " + std::to_string(pixelsPerSecond.GetY()) + ")";
+        return "Velocity(" + std::to_string(pixelsPerSecond.dy()) + ", " + std::to_string(pixelsPerSecond.dy()) + ")";
     }
 };
 
@@ -71,7 +72,7 @@ public:
     Offset offset;
 
     std::string toString() const {
-        return "VelocityEstimate(" + std::to_string(pixelsPerSecond.GetX()) + ", " + std::to_string(pixelsPerSecond.GetY()) + 
+        return "VelocityEstimate(" + std::to_string(pixelsPerSecond.dx()) + ", " + std::to_string(pixelsPerSecond.dy()) + 
                "; offset: " + offset.toString() + ", duration: " + duration.toString() + 
                ", confidence: " + std::to_string(confidence) + ")";
     }
