@@ -51,19 +51,20 @@ void LazyForEachFuncs::GenerateItem(int64_t index)
     cjFunc(GetID(), index);
 }
 
-// [TODO]
-// int64_t LazyForEachFuncs::GetTotalCount()
-// {
-//     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
-//     auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsGetTotalCount;
-//     if (!cjFunc) {
-//         LOGE("Failed to invoke cj function: LazyForEachFuncs GetTotalCount, return 0!");
-//         return 0;
-//     }
-//     int64_t count = cjFunc(GetID());
-//     return count;
-// }
+int64_t LazyForEachFuncs::GetTotalCount()
+{
+    auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();
+    auto cjFunc = funcs.atCOHOSAceFrameworkLazyForEachFuncsGetTotalCount;
+    if (!cjFunc) {
+        // [TODO]
+        // LOGE("Failed to invoke cj function: LazyForEachFuncs GetTotalCount, return 0!");
+        return 0;
+    }
+    int64_t count = cjFunc(GetID());
+    return count;
+}
 
+// [TODO]
 // void LazyForEachFuncs::RegisterListenerFunc(const sptr<CJDataChangeListener>& listener)
 // {
 //     auto funcs = CJRuntimeDelegate::GetInstance()->GetCJFuncs();

@@ -4761,13 +4761,13 @@ bool FrameNode::OnRemoveFromParent(bool allowTransition)
 //     needSyncRenderTree_ = true;
 // }
 
-// RefPtr<UINode> FrameNode::GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
-// {
-//     if (index != 0) {
-//         return nullptr;
-//     }
-//     return Claim(this);
-// }
+RefPtr<UINode> FrameNode::GetFrameChildByIndex(uint32_t index, bool needBuild, bool isCache, bool addToRenderTree)
+{
+    if (index != 0) {
+        return nullptr;
+    }
+    return Claim(this);
+}
 
 // RefPtr<UINode> FrameNode::GetFrameChildByIndexWithoutExpanded(uint32_t index)
 // {

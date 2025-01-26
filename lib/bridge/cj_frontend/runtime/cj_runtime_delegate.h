@@ -48,6 +48,7 @@ public:
         return atCPackage_;
     }
 
+    // [TODO]
     // bool LoadAppEntry(const std::string& name);
     // bool CheckLoadCJLibrary();
 
@@ -55,7 +56,8 @@ public:
     // void* GetUIScheduler();
 
 private:
-    bool LoadAtCPackage();
+    // [TODO]
+    // bool LoadAtCPackage();
 
     AtCPackage atCPackage_;
     bool atCPackageLoaded_ = false;
