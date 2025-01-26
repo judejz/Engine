@@ -1,4 +1,5 @@
 #include "fractional_offset.h"
+#include "painting_utils.h"
 namespace keels {
 FractionalOffset::FractionalOffset(double dx, double dy) : Alignment(dx * 2.0 - 1.0, dy * 2.0 - 1.0) {}
 
@@ -73,9 +74,5 @@ std::string FractionalOffset::toString() const {
     std::ostringstream oss;
     oss << std::fixed << std::setprecision(1) << "FractionalOffset(" << getDx() << ", " << getDy() << ")";
     return oss.str();
-}
-
-double FractionalOffset::lerpDouble(double a, double b, double t) {
-    return a + (b - a) * t;
 }
 } // namespace keels

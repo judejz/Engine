@@ -6,7 +6,11 @@
 #include <vector>
 #include <cassert>
 #include <cmath>
+#include "painting_utils.h"
+#include "color.h"
+
 namespace keels {
+
 enum class BorderStyle {
     none,
     solid
@@ -14,17 +18,20 @@ enum class BorderStyle {
 
 class BorderSide {
 public:
-    BorderSide(const std::string& color = "black", double width = 1.0, BorderStyle style = BorderStyle::solid, double strokeAlign = -1.0);
+    BorderSide(const Color& color = Color(0xFF000000), double width = 1.0, BorderStyle style = BorderStyle::solid, double strokeAlign = -1.0);
 
     static BorderSide merge(const BorderSide& a, const BorderSide& b);
     static BorderSide lerp(const BorderSide& a, const BorderSide& b, double t);
 
-    std::string color_;
+    Color color_;
     double width_;
     BorderStyle style_;
     double strokeAlign_;
 
     static const BorderSide none;
+    static double strokeAlignInside;
+    static double strokeAlignCenter;
+    static double strokeAlignOutside;
 
     static bool canMerge(const BorderSide& a, const BorderSide& b);
 
@@ -34,6 +41,7 @@ public:
 
     bool operator==(const BorderSide& other) const;
     bool operator!=(const BorderSide& other) const;
+    BorderSide operator+(const BorderSide& other) const;
 
     friend std::ostream& operator<<(std::ostream& os, const BorderSide& side);
 
@@ -41,8 +49,7 @@ public:
     BorderSide scale(double t) const;
 
 private:
-    static double lerpDouble(double a, double b, double t);
-    static std::string lerpColor(const std::string& a, const std::string& b, double t);
+    static Color lerpColor(const Color& a, const Color& b, double t);
 };
 
 enum class BorderType {
@@ -150,16 +157,16 @@ public:
     std::string toString() const override;
 };
 
-// Helper function for lerpDouble
-double lerpDouble(double a, double b, double t);
 } // namespace keels
+
 // Custom hash specialization for BorderSide
 namespace std {
     template <>
     struct hash<keels::BorderSide> {
         size_t operator()(const keels::BorderSide& side) const {
-            return hash<string>()(side.color_) ^ hash<double>()(side.width_) ^ hash<int>()(static_cast<int>(side.style_)) ^ hash<double>()(side.strokeAlign_);
+            return hash<keels::Color>()(side.color_) ^ hash<double>()(side.width_) ^ hash<int>()(static_cast<int>(side.style_)) ^ hash<double>()(side.strokeAlign_);
         }
     };
 }
+
 #endif // BORDERS_H

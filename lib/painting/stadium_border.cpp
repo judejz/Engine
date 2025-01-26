@@ -160,9 +160,4 @@ std::string _StadiumToRoundedRectangleBorder::toString() const {
 BorderType _StadiumToRoundedRectangleBorder::getBorderType() const {
     return BorderType::StadiumToRoundedRectangle;
 }
-
-// Helper function for lerpDouble
-double lerpDouble(double a, double b, double t) {
-    return a + (b - a) * t;
-}
 } // namespace keels
