@@ -49,8 +49,8 @@ bool withinTolerance(double actual, double expected) {
 }
 
 bool checkVelocity(const Velocity& actual, const Offset& expected) {
-    return withinTolerance(actual.pixelsPerSecond.GetX(), expected.GetX()) &&
-           withinTolerance(actual.pixelsPerSecond.GetY(), expected.GetY());
+    return withinTolerance(actual.pixelsPerSecond.dx(), expected.dx()) &&
+           withinTolerance(actual.pixelsPerSecond.dy(), expected.dy());
 }
 
 TEST(VelocityTrackerTest, GivesExpectedResults) {
@@ -95,13 +95,13 @@ TEST(VelocityTrackerTest, NoDataVelocityEstimation) {
 
 TEST(VelocityTrackerTest, AssumeZeroVelocityWhenNoRecentSamples) {
     VelocityTracker tracker(PointerDeviceKind::Touch);
-    Offset position = Offset::Zero();
+    Offset position = Offset::zero;
     auto time = std::chrono::milliseconds(0);
     const Offset positionDelta = Offset(0, -1);
     const auto durationDelta = std::chrono::seconds(1);
 
     for (int i = 0; i < 10; i++) {
-        position += positionDelta;
+        position = position + positionDelta;
         time += durationDelta;
         tracker.addPosition(Duration(time), position);
     }
@@ -109,7 +109,7 @@ TEST(VelocityTrackerTest, AssumeZeroVelocityWhenNoRecentSamples) {
     // Simulate time passing
     std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
-    EXPECT_EQ(tracker.getVelocity().pixelsPerSecond, Offset::Zero());
+    EXPECT_EQ(tracker.getVelocity().pixelsPerSecond, Offset::zero);
 }
 
 } // namespace keels

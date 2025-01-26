@@ -9,7 +9,7 @@ namespace keels {
 // Mock a simple PointerEvent derived class
 class MockPointerEvent : public PointerEvent {
 public:
-    MockPointerEvent(int pointer, Offset position = Offset::Zero(), Offset delta = Offset::Zero())
+    MockPointerEvent(int pointer, Offset position = Offset::zero, Offset delta = Offset::zero)
         : PointerEvent() {
             this->pointer = pointer;
             this->position = position;
@@ -23,7 +23,7 @@ public:
 
         if (transform) {
             // Convert Offset to std::array<double, 4>
-            std::array<double, 4> localPositionArray = {localPosition.GetX(), localPosition.GetY(), 0.0, 1.0};
+            std::array<double, 4> localPositionArray = {localPosition.dx(), localPosition.dy(), 0.0, 1.0};
 
             // Apply the transformation matrix to position and localPosition
             auto transformedLocalPosition = transform->transform(localPositionArray);

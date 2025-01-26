@@ -1,0 +1,52 @@
+# Copyright (c) 2025 Huawei Device Co., Ltd.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//flutter/build/zip_bundle.gni")
+import("//flutter/common/config.gni")
+import("//flutter/testing/testing.gni")
+
+source_set("base") {
+  sources = [
+    "geometry.cc",
+    "geometry.h",
+  ]
+}
+
+if (enable_unittests) {
+  source_set("base_unittests_lib") {
+    testonly = true
+
+    sources = []
+
+    deps = [
+      ":base",
+      "//flutter/common",
+      "//flutter/shell/common",
+      "//flutter/third_party/tonic",
+      "//flutter/testing",
+      "//third_party/googletest:gtest",
+    ]
+  }
+
+  executable("base_unittests") {
+    testonly = true
+    
+    deps = [
+      ":base_unittests_lib",
+      "$dart_src/runtime/bin:elf_loader",
+      "//flutter/common",
+      "//flutter/impeller",
+      "//flutter/lib/snapshot",
+      "//flutter/shell/common:shell_test_fixture_sources",
+      "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/testing:fixture_test",
+      "//flutter/third_party/tonic",
+    ]
+
+    if (is_win) {
+      configs += [ "//flutter:flutter_windows_config" ]
+    }
+  }
+}

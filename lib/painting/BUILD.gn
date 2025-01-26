@@ -32,10 +32,10 @@ source_set("painting") {
     "imageProvider.h",
     "strutStyle.cc",
     "strutStyle.h",
-    "colors.cc",
-    "colors.h",
-    # "circleBorder.cpp",
-    # "circleBorder.h",
+    #"colors.cc",
+    #"colors.h",
+    #"circle_border.cpp",
+    #"circle_border.h",
     "border_radius.cc",
     "border_radius.h",
     "text_scaler.cc",
@@ -66,13 +66,15 @@ source_set("painting") {
     "image_cache.h",
     "shader_warm_up.cc",
     "shader_warm_up.h",
+    "color.cc",
+    "color.h",
   ]
   
 
   public_deps = [
     "//flutter/fml",
     "//flutter/lib/ui",
-    "//flutter/lib/gestures:gestures",
+    "//flutter/lib/base:base",
   ]
 
   deps = [
@@ -101,7 +103,13 @@ if (enable_unittests) {
   source_set("painting_unittests_lib") {
     testonly = true
 
-    sources = []
+    sources = [
+      "alignment_unittests.cc",
+      "border_radius_unittests.cc",
+      "border_unittests.cc",
+      "box_fit_unittests.cc",
+      "edge_insets_unittests.cc"
+    ]
 
     deps = [
       ":painting",
