@@ -4,6 +4,8 @@ import 'dart:ffi';
 
 import 'root_box.dart';
 
+import '../helpers/semantics.dart'; // [TODO] temporary solution to fix constrains for lazyforeach
+
 final class ColumnAttributes extends Struct {
   @Int32()
   external int framenodeId;
@@ -33,22 +35,34 @@ void createColumn(ColumnAttributes columnAttributes) {
   }
   final columnWidth = columnAttributes.width;
   final columnHeight = columnAttributes.height;
+  print("columnWidth:${columnWidth}");
+  print("columnHeight:${columnHeight}");
+
+  // [TODO] temporary solution to fix constrains for lazyforeach
+  bool onlyLazyForEach = subComponentList.length == 1 &&
+      subComponentList.last is RenderScrollSemantics;
+  if (onlyLazyForEach) {
+    subComponentList.add(RenderConstrainedBox(
+        additionalConstraints:
+            BoxConstraints.tightFor(width: columnWidth, height: columnHeight),
+        child: subComponentList.last));
+    subComponentList.removeAt(0);
+  }
+
   final backgroundColor = columnAttributes.backgroundColor;
   Color columnBackgroundcolor = Color(backgroundColor);
-  objLists[curDepth].add(
-    RenderConstrainedBox(
-      additionalConstraints: BoxConstraints.tightFor(width: columnWidth, height: columnHeight),
+  objLists[curDepth].add(RenderConstrainedBox(
+      additionalConstraints:
+          BoxConstraints.tightFor(width: columnWidth, height: columnHeight),
       child: RenderDecoratedBox(
-        decoration: BoxDecoration(color: columnBackgroundcolor),
-        child: RenderFlex(
-          direction: Axis.vertical,
-          textDirection: TextDirection.ltr,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: subComponentList,
-        )
-      )
-    )
-  );
+          decoration: BoxDecoration(color: columnBackgroundcolor),
+          child: RenderFlex(
+            direction: Axis.vertical,
+            textDirection: TextDirection.ltr,
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: subComponentList,
+          ))));
   objLists[lastDepth].clear();
 }
 
@@ -56,9 +70,8 @@ class ColumnRegister {
   ColumnRegister(this.nativeApi) {}
   final DynamicLibrary nativeApi;
   void init() {
-    CppRegCreateColumnCall regCreateColumnCall =
-        nativeApi.lookupFunction<RegistCreateColumnCall, CppRegCreateColumnCall>(
-            "registerCreateColumn");
+    CppRegCreateColumnCall regCreateColumnCall = nativeApi.lookupFunction<
+        RegistCreateColumnCall, CppRegCreateColumnCall>("registerCreateColumn");
     regCreateColumnCall(Pointer.fromFunction(createColumn));
   }
 }

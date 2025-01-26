@@ -47,6 +47,7 @@ void createRoot() {
       decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
       child: RenderPositionedBox(
         child: objLists[0][0] as RenderBox,
+        // child: createLazyForEachRenderObject(nodeId))
       ));
 
   // Create the first RenderView with the root RenderObject

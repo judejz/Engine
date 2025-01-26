@@ -93,7 +93,7 @@ RenderBox createLazyForEachRenderObject(int nodeId) {
 
 // 创建单个列表项的 RenderBox
 RenderBox _createListItem(int nodeId, int index) {
-  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glur.so');
+  DynamicLibrary nativeApi = DynamicLibrary.open('libflutter_glue.so');
   CppCreateLazyForEachChildCall createLazyForEachChildCall =
       nativeApi.lookupFunction<CreateLazyForEachChildCall,
           CppCreateLazyForEachChildCall>('createLazyForEachChild');
@@ -181,17 +181,22 @@ class SliverListChildManager extends RenderSliverBoxChildManager {
 
   @override
   void createChild(int index, {required RenderBox? after}) {
+    print("createChild");
+    print("index:${index}, _children.length:${_children.length}");
     assert(index >= 0 && index <= _children.length);
     final RenderBox newChild = builder(index);
     final SliverMultiBoxAdaptorParentData parentData =
         SliverMultiBoxAdaptorParentData();
     parentData.index = index;
     newChild.parentData = parentData;
+    print("${newChild}");
     if (index == _children.length) {
       _children.add(newChild);
+      print("newChild added");
     } else {
       assert(_children[index] == null);
       _children[index] = newChild;
+      print("newChild assigned");
     }
     list!.insert(newChild, after: index == 0 ? null : _children[index - 1]);
   }
