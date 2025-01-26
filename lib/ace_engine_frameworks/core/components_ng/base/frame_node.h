@@ -865,8 +865,8 @@ public:
 //         int32_t cacheCount = 0, const std::optional<LayoutConstraintF>& itemConstraint = std::nullopt) override;
 
 //     void SyncGeometryNode(bool needSyncRsNode, const DirtySwapConfig& config);
-//     RefPtr<UINode> GetFrameChildByIndex(
-//         uint32_t index, bool needBuild, bool isCache = false, bool addToRenderTree = false) override;
+    RefPtr<UINode> GetFrameChildByIndex(
+        uint32_t index, bool needBuild, bool isCache = false, bool addToRenderTree = false) override;
 //     RefPtr<UINode> GetFrameChildByIndexWithoutExpanded(uint32_t index) override;
 //     bool CheckNeedForceMeasureAndLayout() override;
 
