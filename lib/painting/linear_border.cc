@@ -118,7 +118,7 @@ std::string LinearBorder::getOuterPath(const std::string& rect, const std::strin
     return "Rect(" + rect + ")";
 }
 
-static void drawEdge(const std::string& rect, const std::string& color) {
+static void drawEdge(const std::string& rect, const Color& color) {
     // TODO: Implement drawEdge
 }
 

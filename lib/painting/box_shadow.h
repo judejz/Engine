@@ -6,25 +6,9 @@
 #include <cassert>
 #include <vector>
 #include <string>
-#include "colors.h"
+#include "color.h"
+#include "flutter/lib/base/geometry.h"
 namespace keels {
-class Offset {
-public:
-    double dx;
-    double dy;
-
-    Offset(double dx, double dy);
-
-    Offset operator*(double factor) const;
-
-    static Offset lerp(const Offset& a, const Offset& b, double t);
-
-    bool operator==(const Offset& other) const;
-    bool operator!=(const Offset& other) const;
-
-    friend std::ostream& operator<<(std::ostream& os, const Offset& offset);
-};
-
 enum class BlurStyle {
     normal,
     solid,
@@ -53,7 +37,7 @@ public:
     double spreadRadius;
     BlurStyle blurStyle;
 
-    BoxShadow(const Color& color, const Offset& offset, double blurRadius, double spreadRadius, BlurStyle blurStyle);
+    BoxShadow(const Color& color, const Offset& offset, double blurRadius, double spreadRadius = 0.0, BlurStyle blurStyle = BlurStyle::normal);
     virtual ~BoxShadow() = default;
 
     BoxShadow* scale(double factor) const override;
@@ -65,7 +49,7 @@ public:
     bool operator==(const BoxShadow& other) const;
     bool operator!=(const BoxShadow& other) const;
 
-    friend std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow);
+    // friend std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow);
 };
 } // namespace keels
 #endif // BOX_SHADOW_H

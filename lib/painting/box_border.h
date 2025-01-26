@@ -6,6 +6,7 @@
 #include <cmath>
 #include <iostream>
 #include <typeinfo>
+#include "edge_insets.h"
 namespace keels {
 enum class BoxShape {
     rectangle,
@@ -24,8 +25,8 @@ public:
 
     ShapeBorder* scale(double t) override = 0;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override = 0;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override = 0;
+    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
+    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override = 0;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override = 0;
@@ -53,10 +54,15 @@ protected:
 
 class Border : public BoxBorder {
 public:
-    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none);
-
+    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none); 
+    static Border fromBorderSide(const BorderSide& side);
+    static Border symmetric(const BorderSide& side1, const BorderSide& side2);
+    static Border merge(const Border& a, const Border& b);
+    Border operator+(const Border& other) const;
     BorderSide getTop() const override { return top_; }
     BorderSide getBottom() const override { return bottom_; }
+    BorderSide getRight() const { return right_; }
+    BorderSide getLeft() const { return left_; }
     bool isUniform() const override;
 
     ShapeBorder* add(ShapeBorder* other, bool reversed = false) override;
@@ -83,6 +89,13 @@ public:
     virtual BorderType getBorderType() const override {
         return BorderType::Border;
     }
+
+    static Border all(double width, BorderStyle style = BorderStyle::solid, double strokeAlign = -1.0) {
+        BorderSide side(Color(0xFF000000), width, style, strokeAlign);
+        return Border(side, side, side, side);
+    }
+
+    EdgeInsets dimensions() const;
 
 private:
     BorderSide top_;
@@ -128,6 +141,8 @@ public:
     virtual BorderType getBorderType() const override {
         return BorderType::BorderDirectional;
     }
+
+    EdgeInsetsDirectional dimensions() const;
 
 private:
     BorderSide top_;

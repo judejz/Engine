@@ -1,11 +1,15 @@
 #ifndef CIRCLE_BORDER_H
 #define CIRCLE_BORDER_H
 
-#include "borders.h"
 #include <iostream>
 #include <algorithm>
 #include <vector>
 #include <utility>
+#include <string>
+#include "flutter/lib/base/geometry.h"
+#include "alignment.h"
+#include "borders.h"
+
 namespace keels {
 class CircleBorder : public OutlinedBorder {
 public:
@@ -17,17 +21,20 @@ public:
 
     ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
 
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
+    // Rect getInnerPath(const Rect& rect, const TextDirection& textDirection) const override;
+
+    // Rect getOuterPath(const Rect& rect, const TextDirection& textDirection) const override;
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
+    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
 
-    void paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const override;
+    void paintInterior(const std::string& canvas, const Rect& rect, const std::string& paint, const TextDirection& textDirection) const override;
 
     bool getPreferPaintInterior() const;
 
     CircleBorder copyWith(const BorderSide& side, double eccentricity) const;
 
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
+    void paint(const std::string& canvas, const Rect& rect, const TextDirection& textDirection) const override;
 
     bool operator==(const CircleBorder& other) const;
 
@@ -42,7 +49,7 @@ public:
 
 private:
     double eccentricity;
-    std::pair<double, double> _adjustRect(const std::pair<double, double>& rect) const;
+    Rect _adjustRect(const Rect& rect) const;
 };
 } // namespace keels
 #endif // CIRCLE_BORDER_H
