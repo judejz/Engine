@@ -39,9 +39,6 @@ public:
     static FractionalOffset lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
 
     std::string toString() const override;
-
-private:
-    static double lerpDouble(double a, double b, double t);
 };
 } // namespace keels
 #endif // FRACTIONAL_OFFSET_H

@@ -150,6 +150,32 @@ int Border::getHashCode() const {
     return std::hash<BorderSide>()(top_) ^ std::hash<BorderSide>()(right_) ^ std::hash<BorderSide>()(bottom_) ^ std::hash<BorderSide>()(left_);
 }
 
+Border Border::fromBorderSide(const BorderSide& side) {
+    return Border(side, side, side, side);
+}
+
+Border Border::symmetric(const BorderSide& side1, const BorderSide& side2) {
+    return Border(side2, side1, side2, side1);
+}
+
+Border Border::merge(const Border& a, const Border& b) {
+    return Border(
+        BorderSide::merge(a.top_, b.top_),
+        BorderSide::merge(a.right_, b.right_),
+        BorderSide::merge(a.bottom_, b.bottom_),
+        BorderSide::merge(a.left_, b.left_)
+    );
+}
+
+Border Border::operator+(const Border& other) const {
+    return Border(
+        top_ + other.top_,
+        right_ + other.right_,
+        bottom_ + other.bottom_,
+        left_ + other.left_
+    );
+}
+
 std::string Border::toString() const {
     if (isUniform()) {
         return "Border.all(" + top_.toString() + ")";

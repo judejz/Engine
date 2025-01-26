@@ -32,8 +32,8 @@ source_set("painting") {
     "imageProvider.h",
     "strutStyle.cc",
     "strutStyle.h",
-    "colors.cc",
-    "colors.h",
+    #"colors.cc",
+    #"colors.h",
     # "circleBorder.cpp",
     # "circleBorder.h",
     "border_radius.cc",
@@ -66,6 +66,10 @@ source_set("painting") {
     "image_cache.h",
     "shader_warm_up.cc",
     "shader_warm_up.h",
+    "painting_utils.h",
+    "painting_utils.cc",
+    "color.cc",
+    "color.h",
   ]
   
 
@@ -101,7 +105,11 @@ if (enable_unittests) {
   source_set("painting_unittests_lib") {
     testonly = true
 
-    sources = []
+    sources = [
+      "alignment_unittests.cc",
+      "border_radius_unittests.cc",
+      "borders_unittests.cc"
+    ]
 
     deps = [
       ":painting",

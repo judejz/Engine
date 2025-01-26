@@ -53,10 +53,15 @@ protected:
 
 class Border : public BoxBorder {
 public:
-    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none);
-
+    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none); 
+    static Border fromBorderSide(const BorderSide& side);
+    static Border symmetric(const BorderSide& side1, const BorderSide& side2);
+    static Border merge(const Border& a, const Border& b);
+    Border operator+(const Border& other) const;
     BorderSide getTop() const override { return top_; }
     BorderSide getBottom() const override { return bottom_; }
+    BorderSide getRight() const { return right_; }
+    BorderSide getLeft() const { return left_; }
     bool isUniform() const override;
 
     ShapeBorder* add(ShapeBorder* other, bool reversed = false) override;

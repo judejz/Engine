@@ -1,0 +1,79 @@
+#include "color.h"
+namespace keels {
+Color Color::lerp(const Color& a, const Color& b, double t) {
+    uint32_t aValue = a.getValue();
+    uint32_t bValue = b.getValue();
+    uint32_t result = static_cast<uint32_t>((1.0 - t) * aValue + t * bValue);
+    return Color(result);
+}
+
+Color Color::fromARGB(int a, int r, int g, int b) {
+    return Color((a << 24) | (r << 16) | (g << 8) | b);
+}
+
+Color Color::fromRGBO(int r, int g, int b, double opacity) {
+    int a = static_cast<int>(opacity * 255);
+    return fromARGB(a, r, g, b);
+}
+
+Color Color::fromHSV(double h, double s, double v) {
+    int i = static_cast<int>(h * 6);
+    double f = h * 6 - i;
+    double p = v * (1 - s);
+    double q = v * (1 - f * s);
+    double t = v * (1 - (1 - f) * s);
+
+    switch (i % 6) {
+        case 0: return fromRGBO(static_cast<int>(v * 255), static_cast<int>(t * 255), static_cast<int>(p * 255), 1.0);
+        case 1: return fromRGBO(static_cast<int>(q * 255), static_cast<int>(v * 255), static_cast<int>(p * 255), 1.0);
+        case 2: return fromRGBO(static_cast<int>(p * 255), static_cast<int>(v * 255), static_cast<int>(t * 255), 1.0);
+        case 3: return fromRGBO(static_cast<int>(p * 255), static_cast<int>(q * 255), static_cast<int>(v * 255), 1.0);
+        case 4: return fromRGBO(static_cast<int>(t * 255), static_cast<int>(p * 255), static_cast<int>(v * 255), 1.0);
+        case 5: return fromRGBO(static_cast<int>(v * 255), static_cast<int>(p * 255), static_cast<int>(q * 255), 1.0);
+        default: return fromRGBO(0, 0, 0, 1.0);
+    }
+}
+
+Color Color::fromAHSV(int a, double h, double s, double v) {
+    Color rgb = fromHSV(h, s, v);
+    return fromARGB(a, rgb.getValue() >> 16 & 0xFF, rgb.getValue() >> 8 & 0xFF, rgb.getValue() & 0xFF);
+}
+
+Color Color::fromHSL(double h, double s, double l) {
+    double r, g, b;
+
+    if (s == 0) {
+        r = g = b = l; // achromatic
+    } else {
+        double q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        double p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1.0 / 3.0);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1.0 / 3.0);
+    }
+
+    return fromRGBO(static_cast<int>(r * 255), static_cast<int>(g * 255), static_cast<int>(b * 255), 1.0);
+}
+
+Color Color::fromAHSL(int a, double h, double s, double l) {
+    Color rgb = fromHSL(h, s, l);
+    return fromARGB(a, rgb.getValue() >> 16 & 0xFF, rgb.getValue() >> 8 & 0xFF, rgb.getValue() & 0xFF);
+}
+
+double Color::hue2rgb(double p, double q, double t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1.0 / 6.0) return p + (q - p) * 6 * t;
+    if (t < 1.0 / 2.0) return q;
+    if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6;
+    return p;
+}
+
+bool Color::operator==(const Color& other) const {
+    return value == other.value;
+}
+
+bool Color::operator!=(const Color& other) const {
+    return value != other.value;
+}
+} // namespace keels

@@ -221,7 +221,7 @@ source_set("ui") {
     deps += [ "//flutter/impeller/scene" ]
   }
 
-  if (enable_run_capsule) {
+  if (false) {
     defines += ["ENABLE_RUN_CAPSULE"]
     sources += [
       "geometry.h",

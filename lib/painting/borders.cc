@@ -5,10 +5,12 @@
 #include <iostream>
 #include <string>
 #include <vector>
-namespace keels {
-const BorderSide BorderSide::none = BorderSide("transparent", 0.0, BorderStyle::none);
 
-BorderSide::BorderSide(const std::string& color, double width, BorderStyle style, double strokeAlign)
+namespace keels {
+
+const BorderSide BorderSide::none = BorderSide(Color(0x00000000), 0.0, BorderStyle::none);
+
+BorderSide::BorderSide(const Color& color, double width, BorderStyle style, double strokeAlign)
     : color_(color), width_(width), style_(style), strokeAlign_(strokeAlign) {
     assert(width >= 0.0);
 }
@@ -48,8 +50,8 @@ BorderSide BorderSide::lerp(const BorderSide& a, const BorderSide& b, double t) 
     if (a.style_ == b.style_ && a.strokeAlign_ == b.strokeAlign_) {
         return BorderSide(lerpColor(a.color_, b.color_, t), width, a.style_, a.strokeAlign_);
     }
-    const std::string colorA = (a.style_ == BorderStyle::solid) ? a.color_ : "transparent";
-    const std::string colorB = (b.style_ == BorderStyle::solid) ? b.color_ : "transparent";
+    const Color colorA = (a.style_ == BorderStyle::solid) ? a.color_ : Color(0x00000000);
+    const Color colorB = (b.style_ == BorderStyle::solid) ? b.color_ : Color(0x00000000);
     if (a.strokeAlign_ != b.strokeAlign_) {
         return BorderSide(lerpColor(colorA, colorB, t), width, a.style_, lerpDouble(a.strokeAlign_, b.strokeAlign_, t));
     }
@@ -76,18 +78,22 @@ bool BorderSide::operator!=(const BorderSide& other) const {
     return !(*this == other);
 }
 
+BorderSide BorderSide::operator+(const BorderSide& other) const {
+    // Combine the colors, widths, and styles
+    Color combinedColor = Color::lerp(color_, other.color_, 0.5);
+    double combinedWidth = (width_ + other.width_) / 2.0;
+    BorderStyle combinedStyle = (style_ == other.style_) ? style_ : BorderStyle::solid; // Simple combination logic
+
+    return BorderSide(combinedColor, combinedWidth, combinedStyle);
+}
+
 std::ostream& operator<<(std::ostream& os, const BorderSide& side) {
-    os << "BorderSide(color: " << side.color_ << ", width: " << side.width_ << ", style: " << (side.style_ == BorderStyle::solid ? "solid" : "none") << ", strokeAlign: " << side.strokeAlign_ << ")";
+    os << "BorderSide(color: " << side.color_.getValue() << ", width: " << side.width_ << ", style: " << (side.style_ == BorderStyle::solid ? "solid" : "none") << ", strokeAlign: " << side.strokeAlign_ << ")";
     return os;
 }
 
-double BorderSide::lerpDouble(double a, double b, double t) {
-    return a + (b - a) * t;
-}
-
-std::string BorderSide::lerpColor(const std::string& a, const std::string& b, double t) {
-    // Simple color interpolation for demonstration purposes
-    return a; // In a real implementation, interpolate the color values
+Color BorderSide::lerpColor(const Color& a, const Color& b, double t) {
+    return Color::lerp(a, b, t);
 }
 
 bool BorderSide::canMerge(const BorderSide& a, const BorderSide& b) {
@@ -99,7 +105,7 @@ bool BorderSide::canMerge(const BorderSide& a, const BorderSide& b) {
 }
 
 std::string BorderSide::toString() const {
-    return "BorderSide(color: " + color_ + ", width: " + std::to_string(width_) + ")";
+    return "BorderSide(color: " + std::to_string(color_.getValue()) + ", width: " + std::to_string(width_) + ")";
 }
 
 BorderSide BorderSide::scale(double t) const {
@@ -330,4 +336,5 @@ std::string _CompoundBorder::toString() const {
     }
     return result.substr(0, result.size() - 3);
 }
+
 } // namespace keels
