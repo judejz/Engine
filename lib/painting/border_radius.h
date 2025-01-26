@@ -24,6 +24,12 @@ public:
     bool operator==(const Radius& other) const;
     bool operator!=(const Radius& other) const;
     friend std::ostream& operator<<(std::ostream& os, const Radius& radius);
+
+    static constexpr Radius elliptical(double x, double y);
+
+    static constexpr Radius circular(double radius);
+
+    static const Radius zero;
 };
 
 class Rect {
