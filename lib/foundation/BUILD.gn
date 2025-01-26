@@ -28,6 +28,29 @@ source_set("foundation") {
   }
 
   sources = [
+
+    "timeline.h",
+    "timeline.cc",
+    "binding.h",
+    "binding.cc",
+    "change_notifier.h",
+    "change_notifier.cc",
+    "memory_allocations.h",
+    "memory_allocations.cc",
+    "assertions.h",
+    "assertions.cc",
+    "licenses.h",
+    "licenses.cc",
+    "annotations.h",
+    "annotations.cc",
+    "diagnostics.h",
+    "diagnostics.cc",
+    "key.h",
+    "key.cc",
+    "serialization.h",
+    "serialization.cc",
+    "stack_frame.h",
+    "stack_frame.cc",
     "debug.h",
     "debug.cc"
   ]
@@ -62,7 +85,14 @@ if (enable_unittests) {
     sources = []
 
     if (is_debug) {
-      sources += ["debug_unittest.cc"]
+      sources += [
+        "licenses_unittest.cc",
+        "annotations_unittest.cc",
+        "key_unittest.cc",
+        "serialization_unittest.cc",
+        "stack_frame_unittest.cc",
+        "debug_unittest.cc"
+      ]
     }
 
     deps = [
