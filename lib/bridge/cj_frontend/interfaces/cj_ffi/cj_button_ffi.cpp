@@ -79,10 +79,10 @@ void FfiOHOSAceFrameworkButtonSetFontWeight(const char* fontWeight)
     ButtonModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(fontWeight));
 }
 
-// void FfiOHOSAceFrameworkButtonSetFontColor(uint32_t color)
-// {
-//     ButtonModel::GetInstance()->SetFontColor(Color(color));
-// }
+void FfiOHOSAceFrameworkButtonSetFontColor(uint32_t color)
+{
+    ButtonModel::GetInstance()->SetFontColor(Color(color));
+}
 
 // void FfiOHOSAceFrameworkButtonSetRadius(double radius, int32_t unit)
 // {

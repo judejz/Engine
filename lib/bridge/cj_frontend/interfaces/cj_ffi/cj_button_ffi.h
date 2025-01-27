@@ -24,7 +24,7 @@ extern "C" {
 // [TODO]
 // CJ_EXPORT void FfiOHOSAceFrameworkButtonCreateWithChild();
 CJ_EXPORT void FfiOHOSAceFrameworkButtonCreateWithLabel(const char* label);
-// CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontColor(uint32_t color);
+CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontColor(uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontSize(double fontSize, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontStyle(int32_t fontStyle);
 CJ_EXPORT void FfiOHOSAceFrameworkButtonSetFontWeight(const char* fontWeight);
