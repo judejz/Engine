@@ -48,11 +48,12 @@ void ButtonModelNG::SetFontFamily(const std::vector<std::string>& fontFamily)
     ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, FontFamily, fontFamily);
 }
 
-// void ButtonModelNG::SetFontColor(const Color& textColor)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, FontColor, textColor);
-//     ACE_UPDATE_RENDER_CONTEXT(ForegroundColor, textColor);
-// }
+void ButtonModelNG::SetFontColor(const Color& textColor)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(ButtonLayoutProperty, FontColor, textColor);
+    // [TODO]
+    // ACE_UPDATE_RENDER_CONTEXT(ForegroundColor, textColor);
+}
 
 // void ButtonModelNG::SetType(const int value)
 // {

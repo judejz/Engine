@@ -40,7 +40,7 @@ public:
     void SetFontWeight(const Ace::FontWeight& fontWeight) override;
     void SetFontStyle(const Ace::FontStyle& fontStyle) override;
     void SetFontFamily(const std::vector<std::string>& fontFamily) override;
-    // void SetFontColor(const Color& textColor) override;
+    void SetFontColor(const Color& textColor) override;
     // void SetType(const int value) override;
     // void SetStateEffect(const bool stateEffect) override;
     // void SetLabelStyle(ButtonParameters& buttonParameters) override;

@@ -40,7 +40,7 @@ public:
     virtual void SetFontWeight(const Ace::FontWeight& fontWeight) = 0;
     virtual void SetFontStyle(const Ace::FontStyle& fontStyle) = 0;
     virtual void SetFontFamily(const std::vector<std::string>& fontFamily) = 0;
-    // virtual void SetFontColor(const Color& textColor) = 0;
+    virtual void SetFontColor(const Color& textColor) = 0;
     // virtual void SetType(const int value) = 0;
     // virtual void SetStateEffect(const bool stateEffect) = 0;
     // virtual void SetLabelStyle(ButtonParameters& buttonParameters) {}
