@@ -33,7 +33,7 @@ source_set("animation") {
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
     "//flutter/shell/platform/common",
-    "//flutter/lib/gestures",
+    "//flutter/lib/gestures/include",
   ]
 
   public_configs = [ "//flutter:config" ]

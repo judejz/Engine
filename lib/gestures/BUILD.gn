@@ -8,38 +8,54 @@ import("//flutter/testing/testing.gni")
 
 source_set("gestures") {
   sources = [
-    "gesture_detector.cc",
-    "gesture_detector.h",
-    "gesture_settings.cc",
-    "gesture_settings.h",
-    "pointer_router.cc",
-    "pointer_router.h",
-    # "pointer_event.cc",
-    "pointer_event.h",
-    "offset.h",
-    "matrix4.h",
-    "velocity_tracker.h",
-    "velocity_tracker.cc",
-    "duration.h",
-    "lsq_solver.h",
-    "recognizer.h",
-    "recognizer.cc",
-    "arena.h",
-    "arena.cc",
-    "gesture_types.h",
-    "utils.h",
-    "long_press.cc",
-    "long_press.h",
-    "gesture_binding.cc",
-    "gesture_binding.h",
-    "hit_test.cc",
-    "hit_test.h",
-    "pointer_signal_resolver.cc",
-    "pointer_signal_resolver.h",
-    "platform_dispatcher.cc",
-    "platform_dispatcher.h",
+    "src/arena.cc",
+    # "src/compound_gesture.cc",
+    # "src/double_tap.cc",
+    # "src/drag.cc",
+    # "src/drag_details.cc",
+    # "src/gesture_arena_manager.cc",
+    "src/gesture_binding.cc",
+    "src/gesture_detector.cc",
+    # "src/gesture_lock.cc",
+    "src/gesture_settings.cc",
+    # "src/gesture_team.cc",
+    "src/hit_test.cc",
+    "src/long_press.cc",
+    # "src/pan.cc",
+    "src/platform_dispatcher.cc",
+    "src/pointer_router.cc",
+    "src/pointer_signal_resolver.cc",
+    "src/recognizer.cc",
+    # "src/scale.cc",
+    # "src/tap.cc",
+    "src/velocity_tracker.cc",
+
+    "include/arena.h",
+    # "include/drag.h",
+    # "include/drag_details.h",
+    "include/duration.h",
+    # "include/events.h",
+    # "include/gesture_arena_manager.h",
+    "include/gesture_binding.h",
+    "include/gesture_detector.h",
+    # "include/gesture_lock.h",
+    "include/gesture_settings.h",
+    "include/gesture_types.h",
+    "include/hit_test.h",
+    "include/long_press.h",
+    "include/lsq_solver.h",
+    "include/matrix4.h",
+    "include/offset.h",
+    "include/platform_dispatcher.h",
+    "include/pointer_event.h",
+    "include/pointer_router.h",
+    "include/pointer_signal_resolver.h",
+    "include/recognizer.h",
+    # "include/scale.h",
+    # "include/tap.h",
+    "include/utils.h",
+    "include/velocity_tracker.h"
   ]
-  
 
   public_deps = [
     "//flutter/fml",
@@ -48,6 +64,7 @@ source_set("gestures") {
 
   deps = ["//flutter/lib/ui:ui"]
   include_dirs = [
+    "//flutter/lib/gestures/include/",
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
   ]
@@ -63,10 +80,10 @@ if (enable_unittests) {
   source_set("gestures_unittests_lib") {
     testonly = true
 
-    sources = [ 
-      "gesture_detector_unittests.cc",
-      "pointer_router_unittests.cc",
-      "velocity_tracker_unittests.cc",
+    sources = [
+      "ut/gesture_detector_unittests.cc",
+      "ut/pointer_router_unittests.cc",
+      "ut/velocity_tracker_unittests.cc"
     ]
 
     deps = [
@@ -76,6 +93,10 @@ if (enable_unittests) {
       "//flutter/third_party/tonic",
       "//flutter/testing",
       "//third_party/googletest:gtest",
+    ]
+
+    include_dirs = [
+      "//flutter/lib/gestures/include/",
     ]
   }
 
