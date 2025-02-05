@@ -8,38 +8,35 @@ import("//flutter/testing/testing.gni")
 
 source_set("gestures") {
   sources = [
-    "gesture_detector.cc",
-    "gesture_detector.h",
-    "gesture_settings.cc",
-    "gesture_settings.h",
-    "pointer_router.cc",
-    "pointer_router.h",
-    # "pointer_event.cc",
-    "pointer_event.h",
-    "offset.h",
-    "matrix4.h",
-    "velocity_tracker.h",
-    "velocity_tracker.cc",
-    "duration.h",
-    "lsq_solver.h",
-    "recognizer.h",
-    "recognizer.cc",
-    "arena.h",
     "arena.cc",
-    "gesture_types.h",
-    "utils.h",
-    "long_press.cc",
-    "long_press.h",
-    "gesture_binding.cc",
-    "gesture_binding.h",
+    "gesture_detector.cc",
+    "gesture_settings.cc",
     "hit_test.cc",
-    "hit_test.h",
-    "pointer_signal_resolver.cc",
-    "pointer_signal_resolver.h",
+    "long_press.cc",
     "platform_dispatcher.cc",
+    "pointer_router.cc",
+    "pointer_signal_resolver.cc",
+    "recognizer.cc",
+    "velocity_tracker.cc",
+    "arena.h",
+    "duration.h",
+    "gesture_binding.h",
+    "gesture_detector.h",
+    "gesture_settings.h",
+    "gesture_types.h",
+    "hit_test.h",
+    "long_press.h",
+    "lsq_solver.h",
+    "matrix4.h",
+    "offset.h",
     "platform_dispatcher.h",
+    "pointer_event.h",
+    "pointer_router.h",
+    "pointer_signal_resolver.h",
+    "recognizer.h",
+    "utils.h",
+    "velocity_tracker.h"
   ]
-  
 
   public_deps = [
     "//flutter/fml",
@@ -48,6 +45,7 @@ source_set("gestures") {
 
   deps = ["//flutter/lib/ui:ui"]
   include_dirs = [
+    "//flutter/lib/gestures/",
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
   ]
@@ -63,10 +61,10 @@ if (enable_unittests) {
   source_set("gestures_unittests_lib") {
     testonly = true
 
-    sources = [ 
-      "gesture_detector_unittests.cc",
-      "pointer_router_unittests.cc",
-      "velocity_tracker_unittests.cc",
+    sources = [
+      "ut/gesture_detector_unittests.cc",
+      "ut/pointer_router_unittests.cc",
+      "ut/velocity_tracker_unittests.cc"
     ]
 
     deps = [
@@ -76,6 +74,10 @@ if (enable_unittests) {
       "//flutter/third_party/tonic",
       "//flutter/testing",
       "//third_party/googletest:gtest",
+    ]
+
+    include_dirs = [
+      "//flutter/lib/gestures/",
     ]
   }
 
