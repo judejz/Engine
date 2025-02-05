@@ -60,10 +60,10 @@ public:
         return false;
     }
 
-    // int32_t FrameCount() const override
-    // {
-    //     return builder_ ? builder_->GetTotalCount() : 0;
-    // }
+    int32_t FrameCount() const override
+    {
+        return builder_ ? builder_->GetTotalCount() : 0;
+    }
 
     // void AdjustLayoutWrapperTree(const RefPtr<LayoutWrapperNode>& parent, bool forceMeasure, bool forceLayout) override;
 
