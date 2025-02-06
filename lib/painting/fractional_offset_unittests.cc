@@ -7,13 +7,13 @@ TEST(FractionalOffsetTest, ControlTest) {
     const FractionalOffset b(1.25, 0.75);
 
     EXPECT_EQ(a, FractionalOffset(0.5, 0.25));
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(-a), FractionalOffset(-0.5, -0.25));
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a - b), FractionalOffset(-0.75, -0.5));
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a + b), FractionalOffset(1.75, 1.0));
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a * 2.0), FractionalOffset::centerRight);
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a / 2.0), FractionalOffset(0.25, 0.125));
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a / 2), FractionalOffset::topLeft);
-    EXPECT_EQ(*static_cast<const FractionalOffset*>(a % 5.0), FractionalOffset(0.5, 0.25));
+    EXPECT_EQ(*(-a), FractionalOffset(-0.5, -0.25));
+    EXPECT_EQ(*(a - b), FractionalOffset(-0.75, -0.5));
+    EXPECT_EQ(*(a + b), FractionalOffset(1.75, 1.0));
+    EXPECT_EQ(*(a * 2.0), FractionalOffset::centerRight);
+    EXPECT_EQ(*(a / 2.0), FractionalOffset(0.25, 0.125));
+    EXPECT_EQ(*(a / 2), FractionalOffset::topLeft);
+    EXPECT_EQ(*(a % 5.0), FractionalOffset(0.5, 0.25));
 }
 
 TEST(FractionalOffsetTest, Lerp) {

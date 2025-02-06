@@ -34,89 +34,96 @@ std::string toStringWithPrecision(double value, int precision) {
     return oss.str();
 }
 
-AlignmentGeometry* AlignmentGeometry::lerp(const AlignmentGeometry* a, const AlignmentGeometry* b, double t) {
-    if (a == b) {
-        return const_cast<AlignmentGeometry*>(a);
+std::shared_ptr<AlignmentGeometry> AlignmentGeometry::lerp(const AlignmentGeometry* a, const AlignmentGeometry* b, double t) {
+    if (a == nullptr && b == nullptr) {
+        return nullptr;
     }
+
     if (a == nullptr) {
         return b->operator*(t);
     }
+
     if (b == nullptr) {
         return a->operator*(1.0 - t);
     }
+
     if (a->getType() == AlignmentType::Alignment && b->getType() == AlignmentType::Alignment) {
         return Alignment::lerp(static_cast<const Alignment*>(a), static_cast<const Alignment*>(b), t);
     }
     if (a->getType() == AlignmentType::AlignmentDirectional && b->getType() == AlignmentType::AlignmentDirectional) {
         return AlignmentDirectional::lerp(static_cast<const AlignmentDirectional*>(a), static_cast<const AlignmentDirectional*>(b), t);
     }
-    return new _MixedAlignment(
+    return std::make_shared<_MixedAlignment>(
         lerpDouble(a->getX(), b->getX(), t),
         lerpDouble(a->getStart(), b->getStart(), t),
         lerpDouble(a->getY(), b->getY(), t)
     );
 }
 
-AlignmentGeometry* Alignment::add(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> Alignment::add(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::Alignment) {
-        return new Alignment(x_ + other.getX(), y_ + other.getY());
+        return std::make_shared<Alignment>(x_ + other.getX(), y_ + other.getY());
     }
-    return new _MixedAlignment(
+    return std::make_shared<_MixedAlignment>(
         x_ + other.getX(),
         0.0 + other.getStart(),
         y_ + other.getY()
     );
 }
 
-AlignmentGeometry* Alignment::operator-(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> Alignment::operator-(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::Alignment) {
-        return new Alignment(x_ - other.getX(), y_ - other.getY());
+        return std::make_shared<Alignment>(x_ - other.getX(), y_ - other.getY());
     }
-    return new _MixedAlignment(
+    return std::make_shared<_MixedAlignment>(
         x_ - other.getX(),
         0.0 - other.getStart(),
         y_ - other.getY()
     );
 }
 
-AlignmentGeometry* Alignment::operator+(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> Alignment::operator+(const AlignmentGeometry& other) const {
     return add(other);
 }
 
-AlignmentGeometry* Alignment::operator-() const {
-    return new Alignment(-x_, -y_);
+std::shared_ptr<AlignmentGeometry> Alignment::operator-() const {
+    return std::make_shared<Alignment>(-x_, -y_);
 }
 
-AlignmentGeometry* Alignment::operator*(double other) const {
-    return new Alignment(x_ * other, y_ * other);
+std::shared_ptr<AlignmentGeometry> Alignment::operator*(double other) const {
+    return std::make_shared<Alignment>(x_ * other, y_ * other);
 }
 
-AlignmentGeometry* Alignment::operator/(double other) const {
-    return new Alignment(x_ / other, y_ / other);
+std::shared_ptr<AlignmentGeometry> Alignment::operator/(double other) const {
+    return std::make_shared<Alignment>(x_ / other, y_ / other);
 }
 
-AlignmentGeometry* Alignment::operator/(int other) const {
-    return new Alignment(static_cast<int>(x_) / other, static_cast<int>(y_) / other);
+std::shared_ptr<AlignmentGeometry> Alignment::operator/(int other) const {
+    return std::make_shared<Alignment>(static_cast<int>(x_) / other, static_cast<int>(y_) / other);
 }
 
-AlignmentGeometry* Alignment::operator%(double other) const {
-    return new Alignment(std::fmod(x_, other), std::fmod(y_, other));
+std::shared_ptr<AlignmentGeometry> Alignment::operator%(double other) const {
+    return std::make_shared<Alignment>(std::fmod(x_, other), std::fmod(y_, other));
 }
 
-Alignment* Alignment::lerp(const Alignment* a, const Alignment* b, double t) {
+std::shared_ptr<Alignment> Alignment::lerp(const Alignment* a, const Alignment* b, double t) {
     if (a == nullptr && b == nullptr) {
         return nullptr;
     }
-    if (a == b) {
-        return const_cast<Alignment*>(a);
-    }
+
     if (a == nullptr) {
-        return new Alignment(lerpDouble(0.0, b->getX(), t), lerpDouble(0.0, b->getY(), t));
+        return std::make_shared<Alignment>(lerpDouble(0.0, b->getX(), t), lerpDouble(0.0, b->getY(), t));
     }
+
     if (b == nullptr) {
-        return new Alignment(lerpDouble(a->getX(), 0.0, t), lerpDouble(a->getY(), 0.0, t));
+        return std::make_shared<Alignment>(lerpDouble(a->getX(), 0.0, t), lerpDouble(a->getY(), 0.0, t));
     }
-    return new Alignment(lerpDouble(a->getX(), b->getX(), t), lerpDouble(a->getY(), b->getY(), t));
+
+    if (a == b) {
+        return std::make_shared<Alignment>(*static_cast<const Alignment*>(a));
+    }
+
+    return std::make_shared<Alignment>(lerpDouble(a->getX(), b->getX(), t), lerpDouble(a->getY(), b->getY(), t));
 }
 
 Alignment Alignment::resolve(TextDirection direction) const {
@@ -162,63 +169,66 @@ int Alignment::hashCode() const {
     return std::hash<double>()(x_) ^ std::hash<double>()(y_);
 }
 
-AlignmentGeometry* AlignmentDirectional::add(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::add(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::AlignmentDirectional) {
-        return new AlignmentDirectional(start_ + other.getStart(), y_ + other.getY());
+        return std::make_shared<AlignmentDirectional>(start_ + other.getStart(), y_ + other.getY());
     }
-    return new _MixedAlignment(
+    return std::make_shared<_MixedAlignment>(
         0.0 + other.getX(),
         start_ + other.getStart(),
         y_ + other.getY()
     );
 }
 
-AlignmentGeometry* AlignmentDirectional::operator-(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator-(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::AlignmentDirectional) {
-        return new AlignmentDirectional(start_ - other.getStart(), y_ - other.getY());
+        return std::make_shared<AlignmentDirectional>(start_ - other.getStart(), y_ - other.getY());
     }
-    return new _MixedAlignment(
+    return std::make_shared<_MixedAlignment>(
         0.0 - other.getX(),
         start_ - other.getStart(),
         y_ - other.getY()
     );
 }
 
-AlignmentGeometry* AlignmentDirectional::operator+(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator+(const AlignmentGeometry& other) const {
     return add(other);
 }
 
-AlignmentGeometry* AlignmentDirectional::operator-() const {
-    return new AlignmentDirectional(-start_, -y_);
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator-() const {
+    return std::make_shared<AlignmentDirectional>(-start_, -y_);
 }
 
-AlignmentGeometry* AlignmentDirectional::operator*(double other) const {
-    return new AlignmentDirectional(start_ * other, y_ * other);
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator*(double other) const {
+    return std::make_shared<AlignmentDirectional>(start_ * other, y_ * other);
 }
 
-AlignmentGeometry* AlignmentDirectional::operator/(double other) const {
-    return new AlignmentDirectional(start_ / other, y_ / other);
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator/(double other) const {
+    return std::make_shared<AlignmentDirectional>(start_ / other, y_ / other);
 }
 
-AlignmentGeometry* AlignmentDirectional::operator/(int other) const {
-    return new AlignmentDirectional(static_cast<int>(start_) / other, static_cast<int>(y_) / other);
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator/(int other) const {
+    return std::make_shared<AlignmentDirectional>(static_cast<int>(start_) / other, static_cast<int>(y_) / other);
 }
 
-AlignmentGeometry* AlignmentDirectional::operator%(double other) const {
-    return new AlignmentDirectional(std::fmod(start_, other), std::fmod(y_, other));
+std::shared_ptr<AlignmentGeometry> AlignmentDirectional::operator%(double other) const {
+    return std::make_shared<AlignmentDirectional>(std::fmod(start_, other), std::fmod(y_, other));
 }
 
-AlignmentDirectional* AlignmentDirectional::lerp(const AlignmentDirectional* a, const AlignmentDirectional* b, double t) {
-    if (a == b) {
-        return const_cast<AlignmentDirectional*>(a);
+std::shared_ptr<AlignmentDirectional> AlignmentDirectional::lerp(const AlignmentDirectional* a, const AlignmentDirectional* b, double t) {
+    if (a == nullptr && b == nullptr) {
+        return nullptr;
     }
     if (a == nullptr) {
-        return new AlignmentDirectional(lerpDouble(0.0, b->getStart(), t), lerpDouble(0.0, b->getY(), t));
+        return std::make_shared<AlignmentDirectional>(lerpDouble(0.0, b->getStart(), t), lerpDouble(0.0, b->getY(), t));
     }
     if (b == nullptr) {
-        return new AlignmentDirectional(lerpDouble(a->getStart(), 0.0, t), lerpDouble(a->getY(), 0.0, t));
+        return std::make_shared<AlignmentDirectional>(lerpDouble(a->getStart(), 0.0, t), lerpDouble(a->getY(), 0.0, t));
     }
-    return new AlignmentDirectional(lerpDouble(a->getStart(), b->getStart(), t), lerpDouble(a->getY(), b->getY(), t));
+    if (a == b) {
+        return std::make_shared<AlignmentDirectional>(*a);
+    }
+    return std::make_shared<AlignmentDirectional>(lerpDouble(a->getStart(), b->getStart(), t), lerpDouble(a->getY(), b->getY(), t));
 }
 
 Alignment AlignmentDirectional::resolve(TextDirection direction) const {
@@ -240,7 +250,7 @@ std::string AlignmentDirectional::toString() const {
     if (start_ == 1.0 && y_ == -1.0) {
         return "AlignmentDirectional.topEnd";
     }
-    if (start_ == -1.0 && y_ == 0.0) {
+        if (start_ == -1.0 && y_ == 0.0) {
         return "AlignmentDirectional.centerStart";
     }
     if (start_ == 0.0 && y_ == 0.0) {
@@ -269,48 +279,48 @@ int AlignmentDirectional::hashCode() const {
     return std::hash<double>()(start_) ^ std::hash<double>()(y_);
 }
 
-AlignmentGeometry* _MixedAlignment::add(const AlignmentGeometry& other) const {
-    return new _MixedAlignment(
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::add(const AlignmentGeometry& other) const {
+    return std::make_shared<_MixedAlignment>(
         x_ + other.getX(),
         start_ + other.getStart(),
         y_ + other.getY()
     );
 }
 
-AlignmentGeometry* _MixedAlignment::operator-(const AlignmentGeometry& other) const {
-    return new _MixedAlignment(
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator-(const AlignmentGeometry& other) const {
+    return std::make_shared<_MixedAlignment>(
         x_ - other.getX(),
         start_ - other.getStart(),
         y_ - other.getY()
     );
 }
 
-AlignmentGeometry* _MixedAlignment::operator+(const AlignmentGeometry& other) const {
-    return new _MixedAlignment(
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator+(const AlignmentGeometry& other) const {
+    return std::make_shared<_MixedAlignment>(
         x_ + other.getX(),
         start_ + other.getStart(),
         y_ + other.getY()
     );
 }
 
-AlignmentGeometry* _MixedAlignment::operator-() const {
-    return new _MixedAlignment(-x_, -start_, -y_);
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator-() const {
+    return std::make_shared<_MixedAlignment>(-x_, -start_, -y_);
 }
 
-AlignmentGeometry* _MixedAlignment::operator*(double other) const {
-    return new _MixedAlignment(x_ * other, start_ * other, y_ * other);
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator*(double other) const {
+    return std::make_shared<_MixedAlignment>(x_ * other, start_ * other, y_ * other);
 }
 
-AlignmentGeometry* _MixedAlignment::operator/(double other) const {
-    return new _MixedAlignment(x_ / other, start_ / other, y_ / other);
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator/(double other) const {
+    return std::make_shared<_MixedAlignment>(x_ / other, start_ / other, y_ / other);
 }
 
-AlignmentGeometry* _MixedAlignment::operator/(int other) const {
-    return new _MixedAlignment(static_cast<int>(x_) / other, static_cast<int>(start_) / other, static_cast<int>(y_) / other);
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator/(int other) const {
+    return std::make_shared<_MixedAlignment>(static_cast<int>(x_) / other, static_cast<int>(start_) / other, static_cast<int>(y_) / other);
 }
 
-AlignmentGeometry* _MixedAlignment::operator%(double other) const {
-    return new _MixedAlignment(std::fmod(x_, other), std::fmod(start_, other), std::fmod(y_, other));
+std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator%(double other) const {
+    return std::make_shared<_MixedAlignment>(std::fmod(x_, other), std::fmod(start_, other), std::fmod(y_, other));
 }
 
 Alignment _MixedAlignment::resolve(TextDirection direction) const {

@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
+#include <memory>
 #include "alignment.h"
 
 namespace keels {
@@ -29,19 +30,19 @@ public:
     static const FractionalOffset bottomCenter;
     static const FractionalOffset bottomRight;
 
-    AlignmentGeometry* operator-(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator+(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-() const override;
-    AlignmentGeometry* operator*(double other) const override;
-    AlignmentGeometry* operator/(double other) const override;
-    AlignmentGeometry* operator/(int other) const override;
-    AlignmentGeometry* operator%(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator+(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-() const override;
+    std::shared_ptr<AlignmentGeometry> operator*(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(int other) const override;
+    std::shared_ptr<AlignmentGeometry> operator%(double other) const override;
 
-    static FractionalOffset* lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
+    static std::shared_ptr<FractionalOffset> lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
 
     std::string toString() const override;
 
-    AlignmentType getType() const override { return AlignmentType::Fractional; } 
+    AlignmentType getType() const override { return AlignmentType::Fractional; }
     bool operator==(const FractionalOffset& other) const;
 };
 } // namespace keels
