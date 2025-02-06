@@ -57,14 +57,17 @@ ShapeBorder* Border::add(ShapeBorder* other, bool reversed) {
 
 ShapeBorder* Border::scale(double t) {
     return new Border(
-        top_.lerp(top_, BorderSide::none, t),
-        right_.lerp(right_, BorderSide::none, t),
-        bottom_.lerp(bottom_, BorderSide::none, t),
-        left_.lerp(left_, BorderSide::none, t)
+        top_.scale(t),
+        right_.scale(t),
+        bottom_.scale(t),
+        left_.scale(t)
     );
 }
 
 ShapeBorder* Border::lerpFrom(ShapeBorder* a, double t) {
+    if (a == nullptr) {
+        return scale(t);
+    }
     if (a->getBorderType() == BorderType::Border) {
         Border* aBorder = static_cast<Border*>(a);
         return new Border(
@@ -78,6 +81,9 @@ ShapeBorder* Border::lerpFrom(ShapeBorder* a, double t) {
 }
 
 ShapeBorder* Border::lerpTo(ShapeBorder* b, double t) {
+    if (b == nullptr) {
+        return scale(1.0 - t);
+    }
     if (b->getBorderType() == BorderType::Border) {
         Border* bBorder = static_cast<Border*>(b);
         return new Border(
@@ -150,6 +156,32 @@ int Border::getHashCode() const {
     return std::hash<BorderSide>()(top_) ^ std::hash<BorderSide>()(right_) ^ std::hash<BorderSide>()(bottom_) ^ std::hash<BorderSide>()(left_);
 }
 
+Border Border::fromBorderSide(const BorderSide& side) {
+    return Border(side, side, side, side);
+}
+
+Border Border::symmetric(const BorderSide& side1, const BorderSide& side2) {
+    return Border(side2, side1, side2, side1);
+}
+
+Border Border::merge(const Border& a, const Border& b) {
+    return Border(
+        BorderSide::merge(a.top_, b.top_),
+        BorderSide::merge(a.right_, b.right_),
+        BorderSide::merge(a.bottom_, b.bottom_),
+        BorderSide::merge(a.left_, b.left_)
+    );
+}
+
+Border Border::operator+(const Border& other) const {
+    return Border(
+        top_ + other.top_,
+        right_ + other.right_,
+        bottom_ + other.bottom_,
+        left_ + other.left_
+    );
+}
+
 std::string Border::toString() const {
     if (isUniform()) {
         return "Border.all(" + top_.toString() + ")";
@@ -162,6 +194,10 @@ std::string Border::toString() const {
     if (!result.empty()) result.pop_back(); // Remove trailing comma
     result += ")";
     return result;
+}
+
+EdgeInsets Border::dimensions() const {
+    return EdgeInsets(left_.getStrokeInset(), top_.getStrokeInset(), right_.getStrokeInset(), bottom_.getStrokeInset());
 }
 
 BorderDirectional::BorderDirectional(const BorderSide& top, const BorderSide& start, const BorderSide& end, const BorderSide& bottom)
@@ -324,4 +360,23 @@ std::string BorderDirectional::toString() const {
     result += ")";
     return result;
 }
+
+EdgeInsetsDirectional BorderDirectional::dimensions() const {
+    return EdgeInsetsDirectional(start_.getStrokeInset(), top_.getStrokeInset(), end_.getStrokeInset(), bottom_.getStrokeInset());
+}
+
+ ShapeBorder* BoxBorder::lerpFrom(ShapeBorder* a, double t) {
+        if (a == nullptr) {
+            return scale(t);
+        }
+        return nullptr;
+    }
+
+    ShapeBorder* BoxBorder::lerpTo(ShapeBorder* b, double t) {
+        if (b == nullptr) {
+            return scale(1.0 - t);
+        }
+        return nullptr;
+    }
+
 } // namespace keels

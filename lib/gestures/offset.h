@@ -22,10 +22,10 @@ public:
     }
 
     // Gets the x coordinate
-    double GetX() const { return x_; }
+    double dx() const { return x_; }
 
     // Gets the y coordinate
-    double GetY() const { return y_; }
+    double dy() const { return y_; }
 
     // Sets the x coordinate
     void SetX(double x) { x_ = x; }
@@ -40,13 +40,13 @@ public:
     void AddY(double y) { y_ += y; }
 
     // Calculates the distance to another point
-    double GetDistance(const Offset& other) const {
+    double distance(const Offset& other) const {
         double dx = x_ - other.x_;
         double dy = y_ - other.y_;
         return std::sqrt(dx * dx + dy * dy);
     }
 
-    double GetDistance() const {
+    double distance() const {
         return std::sqrt(x_ * x_ + y_ * y_);
     }
 
@@ -125,8 +125,14 @@ public:
         return ss.str();
     }
 
-    double DistanceSquared() const {
+    double distanceSquared() const {
         return x_ * x_ + y_ * y_;
+    }
+
+    static Offset lerp(const Offset& a, const Offset& b, double t) {
+        double dx = a.x_ + t * (b.x_ - a.x_);
+        double dy = a.y_ + t * (b.y_ - a.y_);
+        return Offset(dx, dy);
     }
 
     int hashCode() const {

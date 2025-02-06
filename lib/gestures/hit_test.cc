@@ -31,7 +31,7 @@ OffsetTransformPart::OffsetTransformPart(const Offset& offset) : offset_(offset)
 
 Matrix4 OffsetTransformPart::multiply(const Matrix4& rhs) const {
     Matrix4 result = rhs;
-    result.leftTranslate(offset_.GetX(), offset_.GetY(), 0.0);
+    result.leftTranslate(offset_.dx(), offset_.dy(), 0.0);
     return result;
 }
 

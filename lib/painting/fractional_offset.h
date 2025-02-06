@@ -7,6 +7,7 @@
 #include <sstream>
 #include <iomanip>
 #include "alignment.h"
+
 namespace keels {
 class FractionalOffset : public Alignment {
 public:
@@ -28,20 +29,21 @@ public:
     static const FractionalOffset bottomCenter;
     static const FractionalOffset bottomRight;
 
-    AlignmentGeometry* operator-(const AlignmentGeometry& other) const;
-    AlignmentGeometry* operator+(const AlignmentGeometry& other) const;
+    AlignmentGeometry* operator-(const AlignmentGeometry& other) const override;
+    AlignmentGeometry* operator+(const AlignmentGeometry& other) const override;
     AlignmentGeometry* operator-() const override;
     AlignmentGeometry* operator*(double other) const override;
     AlignmentGeometry* operator/(double other) const override;
     AlignmentGeometry* operator/(int other) const override;
     AlignmentGeometry* operator%(double other) const override;
 
-    static FractionalOffset lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
+    static FractionalOffset* lerp(const FractionalOffset* a, const FractionalOffset* b, double t);
 
     std::string toString() const override;
 
-private:
-    static double lerpDouble(double a, double b, double t);
+    AlignmentType getType() const override { return AlignmentType::Fractional; } 
+    bool operator==(const FractionalOffset& other) const;
 };
 } // namespace keels
+
 #endif // FRACTIONAL_OFFSET_H
