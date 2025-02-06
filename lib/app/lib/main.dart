@@ -120,6 +120,11 @@ void main() {
 
   // provide instance for binding
   root = RenderingFlutterBinding.ensureInitialized();
+  // Provide a callback function for rerender
+  (root! as RenderingFlutterBinding).addPersistentFrameCallback((Duration timeStamp) {
+    CppInitCall rerenderFunc = nativeApi.lookupFunction<InitCall, CppInitCall>("rerender");
+    rerenderFunc();
+  });
 
   // formating app from FrameNode tree, done by Cangjie runtime
   CppStartCall startCall =
