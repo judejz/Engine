@@ -76,7 +76,7 @@ std::future<flutter::Codec> PaintingBinding::instantiateImageCodecFromBuffer(
 
 // std::future<flutter::Codec> PaintingBinding::instantiateImageCodecWithSize(
 //     flutter::ImmutableBuffer buffer,
-//     std::function<TargetImageSize(const flutter::Size&)> getTargetSize) 
+//     std::function<TargetImageSize(const Size&)> getTargetSize) 
 // {
 //     sk_sp<SkData> sk_data = buffer.data();
     
@@ -84,7 +84,7 @@ std::future<flutter::Codec> PaintingBinding::instantiateImageCodecFromBuffer(
 //     auto descriptor = flutter::ImageDescriptor::Make(std::move(generator));
     
 //     SkISize raw_size = descriptor->get_info().dimensions();
-//     flutter::Size source_size{
+//     Size source_size{
 //         static_cast<double>(raw_size.width()),
 //         static_cast<double>(raw_size.height())
 //     };

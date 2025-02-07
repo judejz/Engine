@@ -30,56 +30,60 @@ const FractionalOffset FractionalOffset::bottomLeft = FractionalOffset(0.0, 1.0)
 const FractionalOffset FractionalOffset::bottomCenter = FractionalOffset(0.5, 1.0);
 const FractionalOffset FractionalOffset::bottomRight = FractionalOffset(1.0, 1.0);
 
-AlignmentGeometry* FractionalOffset::operator-(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator-(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::Fractional) {
         const FractionalOffset* fo = static_cast<const FractionalOffset*>(&other);
-        return new FractionalOffset(getDx() - fo->getDx(), getDy() - fo->getDy());
+        return std::make_shared<FractionalOffset>(getDx() - fo->getDx(), getDy() - fo->getDy());
     }
     return Alignment::operator-(other);
 }
 
-AlignmentGeometry* FractionalOffset::operator+(const AlignmentGeometry& other) const {
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator+(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::Fractional) {
         const FractionalOffset* fo = static_cast<const FractionalOffset*>(&other);
-        return new FractionalOffset(getDx() + fo->getDx(), getDy() + fo->getDy());
+        return std::make_shared<FractionalOffset>(getDx() + fo->getDx(), getDy() + fo->getDy());
     }
     return Alignment::operator+(other);
 }
 
-AlignmentGeometry* FractionalOffset::operator-() const {
-    return new FractionalOffset(-getDx(), -getDy());
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator-() const {
+    return std::make_shared<FractionalOffset>(-getDx(), -getDy());
 }
 
-AlignmentGeometry* FractionalOffset::operator*(double other) const {
-    return new FractionalOffset(getDx() * other, getDy() * other);
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator*(double other) const {
+    return std::make_shared<FractionalOffset>(getDx() * other, getDy() * other);
 }
 
-AlignmentGeometry* FractionalOffset::operator/(double other) const {
-    return new FractionalOffset(getDx() / other, getDy() / other);
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator/(double other) const {
+    return std::make_shared<FractionalOffset>(getDx() / other, getDy() / other);
 }
 
-AlignmentGeometry* FractionalOffset::operator/(int other) const {
-    return new FractionalOffset((static_cast<int>(getDx() / other)), static_cast<int>(getDy() / other));
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator/(int other) const {
+    return std::make_shared<FractionalOffset>(static_cast<int>(getDx() / other), static_cast<int>(getDy() / other));
 }
 
-AlignmentGeometry* FractionalOffset::operator%(double other) const {
-    return new FractionalOffset(std::fmod(getDx(), other), std::fmod(getDy(), other));
+std::shared_ptr<AlignmentGeometry> FractionalOffset::operator%(double other) const {
+    return std::make_shared<FractionalOffset>(std::fmod(getDx(), other), std::fmod(getDy(), other));
 }
 
-FractionalOffset* FractionalOffset::lerp(const FractionalOffset* a, const FractionalOffset* b, double t) {
-    if (a == nullptr && b == nullptr) {
+std::shared_ptr<FractionalOffset> FractionalOffset::lerp(
+    const std::shared_ptr<const FractionalOffset>& a,
+    const std::shared_ptr<const FractionalOffset>& b,
+    double t
+) {
+    if (!a && !b) {
         return nullptr;
     }
-    if (a == b) {
-        return new FractionalOffset(*a);
+    if (a && b && a->operator==(*b)) {
+        return std::make_shared<FractionalOffset>(*a);
     }
-    if (a == nullptr) {
-        return new FractionalOffset(lerpDouble(0.5, b->getDx(), t), lerpDouble(0.5, b->getDy(), t));
+    if (!a) {
+        return std::make_shared<FractionalOffset>(lerpDouble(0.5, b->getDx(), t), lerpDouble(0.5, b->getDy(), t));
     }
-    if (b == nullptr) {
-        return new FractionalOffset(lerpDouble(a->getDx(), 0.5, t), lerpDouble(a->getDy(), 0.5, t));
+    if (!b) {
+        return std::make_shared<FractionalOffset>(lerpDouble(a->getDx(), 0.5, t), lerpDouble(a->getDy(), 0.5, t));
     }
-    return new FractionalOffset(lerpDouble(a->getDx(), b->getDx(), t), lerpDouble(a->getDy(), b->getDy(), t));
+    return std::make_shared<FractionalOffset>(lerpDouble(a->getDx(), b->getDx(), t), lerpDouble(a->getDy(), b->getDy(), t));
 }
 
 std::string FractionalOffset::toString() const {

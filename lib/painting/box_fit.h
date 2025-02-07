@@ -5,7 +5,7 @@
 #include <cmath>
 #include <cassert>
 #include <string>
-#include "flutter/shell/platform/common/geometry.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
 enum class BoxFit {
@@ -20,10 +20,10 @@ enum class BoxFit {
 
 class FittedSizes {
 public:
-    flutter::Size source;
-    flutter::Size destination;
+    Size source;
+    Size destination;
 
-    FittedSizes(const flutter::Size& source, const flutter::Size& destination)
+    FittedSizes(const Size& source, const Size& destination)
         : source(source), destination(destination) {}
 
     bool operator==(const FittedSizes& other) const {
@@ -40,6 +40,6 @@ public:
     }
 };
 
-FittedSizes applyBoxFit(BoxFit fit, const flutter::Size& inputSize, const flutter::Size& outputSize);
+FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSize);
 } // namespace keels
 #endif // BOX_FIT_H

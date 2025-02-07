@@ -1,17 +1,20 @@
 #include "box_border.h"
+#include <memory>
+
 namespace keels {
+
 BoxBorder::BoxBorder(const BorderSide& side) : ShapeBorder() {}
 
 void BoxBorder::_paintUniformBorderWithRadius(const std::string& canvas, const std::string& rect, const BorderSide& side, const std::string& borderRadius) {
-    // TODO:Placeholder for the _paintUniformBorderWithRadius method implementation
+    // TODO: Placeholder for the _paintUniformBorderWithRadius method implementation
 }
 
 void BoxBorder::_paintUniformBorderWithCircle(const std::string& canvas, const std::string& rect, const BorderSide& side) {
-    // TODO:Placeholder for the _paintUniformBorderWithCircle method implementation
+    // TODO: Placeholder for the _paintUniformBorderWithCircle method implementation
 }
 
 void BoxBorder::_paintUniformBorderWithRectangle(const std::string& canvas, const std::string& rect, const BorderSide& side) {
-    // TODO:Placeholder for the _paintUniformBorderWithRectangle method implementation
+    // TODO: Placeholder for the _paintUniformBorderWithRectangle method implementation
 }
 
 Border::Border(const BorderSide& top, const BorderSide& right, const BorderSide& bottom, const BorderSide& left)
@@ -37,14 +40,14 @@ bool Border::_strokeAlignIsUniform() const {
     return left_.strokeAlign_ == top_.strokeAlign_ && bottom_.strokeAlign_ == top_.strokeAlign_ && right_.strokeAlign_ == top_.strokeAlign_;
 }
 
-ShapeBorder* Border::add(ShapeBorder* other, bool reversed) {
+std::shared_ptr<ShapeBorder> Border::add(std::shared_ptr<ShapeBorder> other, bool reversed) {
     if (other->getBorderType() == BorderType::Border) {
-        Border* otherBorder = static_cast<Border*>(other);
+        auto otherBorder = std::static_pointer_cast<Border>(other);
         if (BorderSide::canMerge(top_, otherBorder->top_) &&
             BorderSide::canMerge(right_, otherBorder->right_) &&
             BorderSide::canMerge(bottom_, otherBorder->bottom_) &&
             BorderSide::canMerge(left_, otherBorder->left_)) {
-            return new Border(
+            return std::make_shared<Border>(
                 BorderSide::merge(top_, otherBorder->top_),
                 BorderSide::merge(right_, otherBorder->right_),
                 BorderSide::merge(bottom_, otherBorder->bottom_),
@@ -55,8 +58,8 @@ ShapeBorder* Border::add(ShapeBorder* other, bool reversed) {
     return nullptr;
 }
 
-ShapeBorder* Border::scale(double t) {
-    return new Border(
+std::shared_ptr<ShapeBorder> Border::scale(double t) {
+    return std::make_shared<Border>(
         top_.scale(t),
         right_.scale(t),
         bottom_.scale(t),
@@ -64,13 +67,13 @@ ShapeBorder* Border::scale(double t) {
     );
 }
 
-ShapeBorder* Border::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> Border::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
     if (a->getBorderType() == BorderType::Border) {
-        Border* aBorder = static_cast<Border*>(a);
-        return new Border(
+        auto aBorder = std::static_pointer_cast<Border>(a);
+        return std::make_shared<Border>(
             BorderSide::lerp(aBorder->top_, top_, t),
             BorderSide::lerp(aBorder->right_, right_, t),
             BorderSide::lerp(aBorder->bottom_, bottom_, t),
@@ -80,13 +83,13 @@ ShapeBorder* Border::lerpFrom(ShapeBorder* a, double t) {
     return BoxBorder::lerpFrom(a, t);
 }
 
-ShapeBorder* Border::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> Border::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
     if (b->getBorderType() == BorderType::Border) {
-        Border* bBorder = static_cast<Border*>(b);
-        return new Border(
+        auto bBorder = std::static_pointer_cast<Border>(b);
+        return std::make_shared<Border>(
             BorderSide::lerp(top_, bBorder->top_, t),
             BorderSide::lerp(right_, bBorder->right_, t),
             BorderSide::lerp(bottom_, bBorder->bottom_, t),
@@ -106,7 +109,7 @@ std::string Border::getOuterPath(const std::string& rect, const std::string& tex
 }
 
 void Border::paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const {
-    // TODO:Placeholder for the paintInterior method implementation
+    // TODO: Placeholder for the paintInterior method implementation
 }
 
 bool Border::preferPaintInterior() const {
@@ -223,14 +226,14 @@ bool BorderDirectional::_strokeAlignIsUniform() const {
     return start_.strokeAlign_ == top_.strokeAlign_ && bottom_.strokeAlign_ == top_.strokeAlign_ && end_.strokeAlign_ == top_.strokeAlign_;
 }
 
-ShapeBorder* BorderDirectional::add(ShapeBorder* other, bool reversed) {
+std::shared_ptr<ShapeBorder> BorderDirectional::add(std::shared_ptr<ShapeBorder> other, bool reversed) {
     if (other->getBorderType() == BorderType::BorderDirectional) {
-        BorderDirectional* otherBorder = static_cast<BorderDirectional*>(other);
+        auto otherBorder = std::static_pointer_cast<BorderDirectional>(other);
         if (BorderSide::canMerge(top_, otherBorder->top_) &&
             BorderSide::canMerge(start_, otherBorder->start_) &&
             BorderSide::canMerge(end_, otherBorder->end_) &&
             BorderSide::canMerge(bottom_, otherBorder->bottom_)) {
-            return new BorderDirectional(
+            return std::make_shared<            BorderDirectional>(
                 BorderSide::merge(top_, otherBorder->top_),
                 BorderSide::merge(start_, otherBorder->start_),
                 BorderSide::merge(end_, otherBorder->end_),
@@ -241,8 +244,8 @@ ShapeBorder* BorderDirectional::add(ShapeBorder* other, bool reversed) {
     return nullptr;
 }
 
-ShapeBorder* BorderDirectional::scale(double t) {
-    return new BorderDirectional(
+std::shared_ptr<ShapeBorder> BorderDirectional::scale(double t) {
+    return std::make_shared<BorderDirectional>(
         top_.lerp(top_, BorderSide::none, t),
         start_.lerp(start_, BorderSide::none, t),
         end_.lerp(end_, BorderSide::none, t),
@@ -250,10 +253,10 @@ ShapeBorder* BorderDirectional::scale(double t) {
     );
 }
 
-ShapeBorder* BorderDirectional::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> BorderDirectional::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a->getBorderType() == BorderType::BorderDirectional) {
-        BorderDirectional* aBorder = static_cast<BorderDirectional*>(a);
-        return new BorderDirectional(
+        auto aBorder = std::static_pointer_cast<BorderDirectional>(a);
+        return std::make_shared<BorderDirectional>(
             BorderSide::lerp(aBorder->top_, top_, t),
             BorderSide::lerp(aBorder->start_, start_, t),
             BorderSide::lerp(aBorder->end_, end_, t),
@@ -263,10 +266,10 @@ ShapeBorder* BorderDirectional::lerpFrom(ShapeBorder* a, double t) {
     return BoxBorder::lerpFrom(a, t);
 }
 
-ShapeBorder* BorderDirectional::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> BorderDirectional::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b->getBorderType() == BorderType::BorderDirectional) {
-        BorderDirectional* bBorder = static_cast<BorderDirectional*>(b);
-        return new BorderDirectional(
+        auto bBorder = std::static_pointer_cast<BorderDirectional>(b);
+        return std::make_shared<BorderDirectional>(
             BorderSide::lerp(top_, bBorder->top_, t),
             BorderSide::lerp(start_, bBorder->start_, t),
             BorderSide::lerp(end_, bBorder->end_, t),
@@ -365,18 +368,18 @@ EdgeInsetsDirectional BorderDirectional::dimensions() const {
     return EdgeInsetsDirectional(start_.getStrokeInset(), top_.getStrokeInset(), end_.getStrokeInset(), bottom_.getStrokeInset());
 }
 
- ShapeBorder* BoxBorder::lerpFrom(ShapeBorder* a, double t) {
-        if (a == nullptr) {
-            return scale(t);
-        }
-        return nullptr;
+std::shared_ptr<ShapeBorder> BoxBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
+    if (a == nullptr) {
+        return scale(t);
     }
+    return nullptr;
+}
 
-    ShapeBorder* BoxBorder::lerpTo(ShapeBorder* b, double t) {
-        if (b == nullptr) {
-            return scale(1.0 - t);
-        }
-        return nullptr;
+std::shared_ptr<ShapeBorder> BoxBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
+    if (b == nullptr) {
+        return scale(1.0 - t);
     }
+    return nullptr;
+}
 
 } // namespace keels

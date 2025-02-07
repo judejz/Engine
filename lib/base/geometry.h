@@ -71,7 +71,7 @@ public:
 
 class Size : public OffsetBase {
 public:
-    Size(double width, double height);
+    Size(double width=0.0, double height=0.0);
     Size(const Size& source);
 
     static const Size square(double dimension);
