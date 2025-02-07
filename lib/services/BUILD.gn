@@ -1,0 +1,101 @@
+# Copyright 2013 The Flutter Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//flutter/common/config.gni")
+import("//flutter/impeller/tools/impeller.gni")
+import("//flutter/shell/config.gni")
+import("//flutter/testing/testing.gni")
+
+if (is_fuchsia) {
+  import("//flutter/tools/fuchsia/gn-sdk/src/gn_configs.gni")
+}
+
+source_set("services") {
+  cflags = [
+    # Dart gives us doubles. Skia and Impeller work in floats.
+    # If Dart gives us a double > FLT_MAX or < -FLT_MAX, implicit conversion
+    # will convert it to either inf/-inf or FLT_MAX/-FLT_MAX (undefined
+    # behavior). This can result in surprising and difficult to debug behavior
+    # for Flutter application developers, so it should be explicitly handled
+    # via SafeNarrow.
+    "-Wimplicit-float-conversion",
+  ]
+
+  if (is_win) {
+    # This causes build failures in third_party dependencies on Windows.
+    cflags += [ "-Wno-implicit-int-float-conversion" ]
+  }
+
+  sources = [
+    "autofill.h",
+    "binary_messenger.h",
+    "binding.h",
+    "hardware_keyboard.h",
+    "keyboard_key.h",
+    "message_codec.h",
+    "message_codecs.h",
+    "mouse_cursor.h",
+    "platform_channel.h",
+    "raw_keyboard.h",
+    "restoration.h",
+    "system_chrome.h",
+    "text_editing.h",
+    "text_input.h",
+    "tmpclass.h",
+    "weak.h",
+    "autofill.cc",
+    "binding.cc",
+    "hardware_keyboard.cc",
+    "message_codec.cc",
+    "message_codecs.cc",
+    "mouse_cursor.cc",
+    "platform_channel.cc",
+    "raw_keyboard.cc",
+    "restoration.cc",
+    "system_channels.h",
+    "system_channels.cc",
+    "system_chrome.cc",
+    "text_editing.cc",
+    "text_input.cc",
+    "weak.cc",
+  ]
+
+  public_configs = [ "//flutter:config" ]
+
+  public_deps = [
+    "//flutter/flow",
+    "//flutter/shell/common:display",
+    "//flutter/shell/common:platform_message_handler",
+    "//flutter/skia/modules/skparagraph",
+    "//flutter/third_party/txt",
+  ]
+
+  deps = [
+    "//flutter/common",
+    "//flutter/fml",
+    "//flutter/third_party/rapidjson",
+    "//third_party/zlib:zlib",
+  ]
+}
+
+
+if (enable_unittests) {
+
+  executable("services_unittests") {
+    testonly = true
+
+    public_configs = [ "//flutter:export_dynamic_symbols" ]
+
+    sources = [
+      "autofill_unittest.cc"
+    ]
+
+    deps = [
+      ":services",
+      "//flutter/common",
+      "//flutter/testing",
+      "//flutter/testing:dart",
+    ]
+  }
+}
