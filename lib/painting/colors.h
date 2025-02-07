@@ -6,60 +6,157 @@
 #include <cmath>
 #include <cassert>
 #include <algorithm>
+#include "color.h"
 namespace keels {
-class Color {
-public:
-    int red;
-    int green;
-    int blue;
-    int alpha;
-
-    Color(int red, int green, int blue, int alpha);
-    static Color lerp(const Color& a, const Color& b, double t);
-    bool operator==(const Color& other) const;
-    bool operator!=(const Color& other) const;
-    friend std::ostream& operator<<(std::ostream& os, const Color& color);
-};
-
 class HSVColor {
 public:
+    HSVColor(double alpha, double hue, double saturation, double value)
+        : alpha(alpha), hue(hue), saturation(saturation), value(value) {}
+
+    static HSVColor fromColor(const Color& color);
+    Color toColor() const;
+
+    HSVColor withAlpha(double newAlpha) const {
+        return HSVColor(newAlpha, hue, saturation, value);
+    }
+
+    HSVColor withHue(double newHue) const {
+        return HSVColor(alpha, newHue, saturation, value);
+    }
+
+    HSVColor withSaturation(double newSaturation) const {
+        return HSVColor(alpha, hue, newSaturation, value);
+    }
+
+    HSVColor withValue(double newValue) const {
+        return HSVColor(alpha, hue, saturation, newValue);
+    }
+
+    static std::optional<HSVColor> lerp(const HSVColor* a, const HSVColor* b, double t);
+
+    bool operator==(const HSVColor& other) const;
+
     double alpha;
     double hue;
     double saturation;
     double value;
-    Color color;
+};
 
-    HSVColor(double alpha, double hue, double saturation, double value);
+class HSLColor {
+public:
+    HSLColor(double alpha, double hue, double saturation, double lightness)
+        : alpha(alpha), hue(hue), saturation(saturation), lightness(lightness) {}
 
-    HSVColor withAlpha(double alpha) const;
-    HSVColor withHue(double hue) const;
-    HSVColor withSaturation(double saturation) const;
-    HSVColor withValue(double value) const;
+    static HSLColor fromColor(const Color& color);
+    Color toColor() const;
 
-    void updateRGB();
+    HSLColor withAlpha(double newAlpha) const {
+        return HSLColor(newAlpha, hue, saturation, lightness);
+    }
 
-    static HSVColor lerp(const HSVColor& a, const HSVColor& b, double t);
+    HSLColor withHue(double newHue) const {
+        return HSLColor(alpha, newHue, saturation, lightness);
+    }
 
-    bool operator==(const HSVColor& other) const;
-    bool operator!=(const HSVColor& other) const;
+    HSLColor withSaturation(double newSaturation) const {
+        return HSLColor(alpha, hue, newSaturation, lightness);
+    }
 
-    friend std::ostream& operator<<(std::ostream& os, const HSVColor& color);
+    HSLColor withLightness(double newLightness) const {
+        return HSLColor(alpha, hue, saturation, newLightness);
+    }
+
+    static std::optional<HSLColor> lerp(const HSLColor* a, const HSLColor* b, double t);
+
+    bool operator==(const HSLColor& other) const;
+
+    double alpha;
+    double hue;
+    double saturation;
+    double lightness;
 };
 
 template <typename T>
 class ColorSwatch {
 public:
+    ColorSwatch(const Color& primary, const std::unordered_map<T, Color>& swatch)
+        : primary(primary), swatch(swatch) {}
+
+    const Color* operator[](T index) const {
+        auto it = swatch.find(index);
+        return it != swatch.end() ? &it->second : nullptr;
+    }
+
+    bool operator==(const ColorSwatch& other) const {
+        // return primary == other.primary && swatch == other.swatch;
+        if (primary != other.primary) {
+            return false;
+        }
+        if (swatch.size() != other.swatch.size()) {
+            return false;
+        }
+        for (const auto& pair : swatch) {
+            auto it = other.swatch.find(pair.first);
+            if (it == other.swatch.end() || pair.second != it->second) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    ColorSwatch<T> withAlpha(int newAlpha) const {
+        Color newPrimary = primary.withAlpha(newAlpha);
+        std::unordered_map<T, Color> newSwatch;
+        for (const auto& pair : swatch) {
+            newSwatch[pair.first] = pair.second.withAlpha(newAlpha);
+        }
+        return ColorSwatch<T>(newPrimary, newSwatch);
+    }
+
+
+    static std::optional<ColorSwatch<T>> lerp(const ColorSwatch<T>* a, const ColorSwatch<T>* b, double t) {
+        if (!a && !b) {
+            return std::nullopt;
+        }
+
+        auto lerpColor = [](const Color* c1, const Color* c2, double t) -> Color {
+            if(!c1 && !c2) return Color(0,0,0,0);
+            if (!c1) {
+                return c2->withAlpha(static_cast<int>(c2->getAlpha() * t));
+            }
+            if (!c2) {
+                return c1->withAlpha(static_cast<int>(c1->getAlpha() * (1.0 - t)));
+            }
+            return Color::lerp(c1, c2, t).value();
+        };
+
+        Color newPrimary = lerpColor(a ? &a->primary : nullptr, b ? &b->primary : nullptr, t);
+
+        std::unordered_map<T, Color> newSwatch;
+
+            if(a){
+                for (const auto& pair : a->swatch) {
+                    const T& key = pair.first;
+                    const Color& colorA = pair.second;
+                    const Color* colorB = (b && b->swatch.count(key)) ? &b->swatch.at(key) : nullptr;
+                    newSwatch[key] = lerpColor(&colorA, colorB, t);
+                }
+            }
+            if(b){
+            for(const auto& pair : b->swatch){
+                const T& key = pair.first;
+                    if(!a || a->swatch.find(key) == a->swatch.end()){
+                        newSwatch[key] = lerpColor(nullptr, &pair.second, t);
+                    }
+            }
+            }
+
+
+        return ColorSwatch<T>(newPrimary, newSwatch);
+}
+
     Color primary;
-    std::map<T, Color> swatch;
-
-    ColorSwatch(const Color& primary, const std::map<T, Color>& swatch);
-
-    Color operator[](const T& index) const;
-
-    bool operator==(const ColorSwatch& other) const;
-    bool operator!=(const ColorSwatch& other) const;
-
-    friend std::ostream& operator<<(std::ostream& os, const ColorSwatch<T>& swatch);
+    std::unordered_map<T, Color> swatch;
 };
 } // namespace keels
 #endif // COLORS_H

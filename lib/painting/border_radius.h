@@ -5,6 +5,7 @@
 #include <cmath>
 #include <functional>
 #include <iostream>
+#include <memory>
 #include "flutter/lib/base/geometry.h"
 #include "alignment.h"
 
@@ -30,20 +31,22 @@ public:
     virtual Radius bottomStart() const = 0;
     virtual Radius bottomEnd() const = 0;
 
-    virtual BorderRadiusGeometry* subtract(const BorderRadiusGeometry& other) const = 0;
-    virtual BorderRadiusGeometry* add(const BorderRadiusGeometry& other) const = 0;
-    virtual BorderRadiusGeometry* negate() const = 0;
-    virtual BorderRadiusGeometry* scale(double factor) const = 0;
-    virtual BorderRadiusGeometry* divide(double factor) const = 0;
-    virtual BorderRadiusGeometry* integerDivide(double factor) const = 0;
-    virtual BorderRadiusGeometry* modulus(double factor) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> subtract(const BorderRadiusGeometry& other) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> add(const BorderRadiusGeometry& other) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> negate() const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> scale(double factor) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> divide(double factor) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> integerDivide(double factor) const = 0;
+    virtual std::shared_ptr<BorderRadiusGeometry> modulus(double factor) const = 0;
 
     virtual std::string toString() const = 0;
     virtual bool operator==(const BorderRadiusGeometry& other) const = 0;
     virtual int hashCode() const = 0;
 
-    static BorderRadiusGeometry* lerp(const BorderRadiusGeometry* a, const BorderRadiusGeometry* b, double t);
-    virtual BorderRadius* resolve(TextDirection direction) const = 0;
+    static std::shared_ptr<BorderRadiusGeometry> lerp(std::shared_ptr<BorderRadiusGeometry> a,
+                                                      std::shared_ptr<BorderRadiusGeometry> b,
+                                                      double t);
+    virtual std::shared_ptr<BorderRadius> resolve(TextDirection direction) const = 0;
     virtual BorderRadiusType getType() const = 0;
 };
 
@@ -61,19 +64,19 @@ public:
     Radius bottomStart() const override;
     Radius bottomEnd() const override;
 
-    BorderRadiusGeometry* subtract(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* add(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* negate() const override;
-    BorderRadiusGeometry* scale(double factor) const override;
-    BorderRadiusGeometry* divide(double factor) const override;
-    BorderRadiusGeometry* integerDivide(double factor) const override;
-    BorderRadiusGeometry* modulus(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> subtract(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> add(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> negate() const override;
+    std::shared_ptr<BorderRadiusGeometry> scale(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> divide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> integerDivide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> modulus(double factor) const override;
 
     std::string toString() const override;
     bool operator==(const BorderRadiusGeometry& other) const override;
     int hashCode() const override;
 
-    BorderRadius* resolve(TextDirection direction) const override;
+    std::shared_ptr<BorderRadius> resolve(TextDirection direction) const override;
 
     BorderRadius copyWith(const Radius& topLeft, const Radius& topRight, const Radius& bottomLeft, const Radius& bottomRight) const;
     BorderRadiusType getType() const override;
@@ -98,19 +101,19 @@ public:
     Radius bottomStart() const override;
     Radius bottomEnd() const override;
 
-    BorderRadiusGeometry* subtract(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* add(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* negate() const override;
-    BorderRadiusGeometry* scale(double factor) const override;
-    BorderRadiusGeometry* divide(double factor) const override;
-    BorderRadiusGeometry* integerDivide(double factor) const override;
-    BorderRadiusGeometry* modulus(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> subtract(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> add(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> negate() const override;
+    std::shared_ptr<BorderRadiusGeometry> scale(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> divide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> integerDivide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> modulus(double factor) const override;
 
     std::string toString() const override;
     bool operator==(const BorderRadiusGeometry& other) const override;
     int hashCode() const override;
 
-    BorderRadius* resolve(TextDirection direction) const override;
+    std::shared_ptr<BorderRadius> resolve(TextDirection direction) const override;
     BorderRadiusType getType() const override;
 
 private:
@@ -142,19 +145,19 @@ public:
     Radius bottomStart() const override;
     Radius bottomEnd() const override;
 
-    BorderRadiusGeometry* subtract(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* add(const BorderRadiusGeometry& other) const override;
-    BorderRadiusGeometry* negate() const override;
-    BorderRadiusGeometry* scale(double factor) const override;
-    BorderRadiusGeometry* divide(double factor) const override;
-    BorderRadiusGeometry* integerDivide(double factor) const override;
-    BorderRadiusGeometry* modulus(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> subtract(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> add(const BorderRadiusGeometry& other) const override;
+    std::shared_ptr<BorderRadiusGeometry> negate() const override;
+    std::shared_ptr<BorderRadiusGeometry> scale(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> divide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> integerDivide(double factor) const override;
+    std::shared_ptr<BorderRadiusGeometry> modulus(double factor) const override;
 
     std::string toString() const override;
     bool operator==(const BorderRadiusGeometry& other) const override;
     int hashCode() const override;
 
-    BorderRadius* resolve(TextDirection direction) const override;
+    std::shared_ptr<BorderRadius> resolve(TextDirection direction) const override;
     BorderRadiusType getType() const override;
 
 private:

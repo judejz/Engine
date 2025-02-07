@@ -1,133 +1,186 @@
 #include "colors.h"
 namespace keels {
-Color::Color(int red, int green, int blue, int alpha)
-    : red(red), green(green), blue(blue), alpha(alpha) {}
 
-bool Color::operator==(const Color& other) const {
-    return red == other.red && green == other.green && blue == other.blue && alpha == other.alpha;
+double dartFmod(double a, double b) {
+    double result = std::fmod(a, b);
+    if (result < 0 && b > 0) {
+        result += b;
+    } else if (result > 0 && b < 0){
+         result += b;
+    }
+    return result;
+}   
+
+// Helper function to calculate hue
+double _getHue(double red, double green, double blue, double max, double delta) {
+    double hue = 0.0;
+    if (max == 0.0) {
+        hue = 0.0;
+    } else if (max == red) {
+        hue = 60.0 * dartFmod(((green - blue) / delta), 6.0);
+    } else if (max == green) {
+        hue = 60.0 * (((blue - red) / delta) + 2.0);
+    } else if (max == blue) {
+        hue = 60.0 * (((red - green) / delta) + 4.0);
+    }
+    hue = std::isnan(hue) ? 0.0 : hue;
+    return dartFmod(hue, 360.0);
 }
 
-bool Color::operator!=(const Color& other) const {
-    return !(*this == other);
-}
-
-Color Color::lerp(const Color& a, const Color& b, double t) {
-    int red = static_cast<int>(a.red + t * (b.red - a.red));
-    int green = static_cast<int>(a.green + t * (b.green - a.green));
-    int blue = static_cast<int>(a.blue + t * (b.blue - a.blue));
-    int alpha = static_cast<int>(a.alpha + t * (b.alpha - a.alpha));
-    return Color(red, green, blue, alpha);
-}
-
-std::ostream& operator<<(std::ostream& os, const Color& color) {
-    os << "Color(" << color.red << ", " << color.green << ", " << color.blue << ", " << color.alpha << ")";
-    return os;
-}
-
-HSVColor::HSVColor(double alpha, double hue, double saturation, double value)
-    : alpha(alpha), hue(hue), saturation(saturation), value(value), color(0, 0, 0, static_cast<int>(alpha * 255)) {
-    assert(alpha >= 0.0 && alpha <= 1.0);
-    assert(hue >= 0.0 && hue <= 360.0);
-    assert(saturation >= 0.0 && saturation <= 1.0);
-    assert(value >= 0.0 && value <= 1.0);
-    updateRGB();
-}
-
-HSVColor HSVColor::withAlpha(double alpha) const {
-    return HSVColor(alpha, hue, saturation, value);
-}
-
-HSVColor HSVColor::withHue(double hue) const {
-    return HSVColor(this->alpha, hue, saturation, value);
-}
-
-HSVColor HSVColor::withSaturation(double saturation) const {
-    return HSVColor(this->alpha, hue, saturation, value);
-}
-
-HSVColor HSVColor::withValue(double value) const {
-    return HSVColor(this->alpha, hue, saturation, value);
-}
-
-void HSVColor::updateRGB() {
-    double chroma = saturation * value;
-    double secondary = chroma * (1.0 - std::abs(std::fmod(hue / 60.0, 2.0) - 1.0));
-    double match = value - chroma;
+// Helper function to create a Color from hue
+Color _colorFromHue(double alpha, double hue, double chroma, double secondary, double match) {
+    double red = 0.0, green = 0.0, blue = 0.0;
 
     if (hue < 60.0) {
-        color.red = static_cast<int>((chroma + match) * 255);
-        color.green = static_cast<int>((secondary + match) * 255);
-        color.blue = static_cast<int>(match * 255);
+        red = chroma;
+        green = secondary;
+        blue = 0.0;
     } else if (hue < 120.0) {
-        color.red = static_cast<int>((secondary + match) * 255);
-        color.green = static_cast<int>((chroma + match) * 255);
-        color.blue = static_cast<int>(match * 255);
+        red = secondary;
+        green = chroma;
+        blue = 0.0;
     } else if (hue < 180.0) {
-        color.red = static_cast<int>(match * 255);
-        color.green = static_cast<int>((chroma + match) * 255);
-        color.blue = static_cast<int>((secondary + match) * 255);
+        red = 0.0;
+        green = chroma;
+        blue = secondary;
     } else if (hue < 240.0) {
-        color.red = static_cast<int>(match * 255);
-        color.green = static_cast<int>((secondary + match) * 255);
-        color.blue = static_cast<int>((chroma + match) * 255);
+        red = 0.0;
+        green = secondary;
+        blue = chroma;
     } else if (hue < 300.0) {
-        color.red = static_cast<int>((secondary + match) * 255);
-        color.green = static_cast<int>(match * 255);
-        color.blue = static_cast<int>((chroma + match) * 255);
+        red = secondary;
+        green = 0.0;
+        blue = chroma;
     } else {
-        color.red = static_cast<int>((chroma + match) * 255);
-        color.green = static_cast<int>(match * 255);
-        color.blue = static_cast<int>((secondary + match) * 255);
+        red = chroma;
+        green = 0.0;
+        blue = secondary;
     }
+
+    return Color(
+        std::round(alpha * 255),
+        std::round((red + match) * 255),
+        std::round((green + match) * 255),
+        std::round((blue + match) * 255)
+    );
 }
 
-HSVColor HSVColor::lerp(const HSVColor& a, const HSVColor& b, double t) {
-    double alpha = std::clamp(a.alpha + t * (b.alpha - a.alpha), 0.0, 1.0);
-    double hue = std::fmod(a.hue + t * (b.hue - a.hue), 360.0);
-    double saturation = std::clamp(a.saturation + t * (b.saturation - a.saturation), 0.0, 1.0);
-    double value = std::clamp(a.value + t * (b.value - a.value), 0.0, 1.0);
-    return HSVColor(alpha, hue, saturation, value);
+// HSVColor implementation
+HSVColor HSVColor::fromColor(const Color& color) {
+    double red = color.getRed() / 255.0;
+    double green = color.getGreen() / 255.0;
+    double blue = color.getBlue() / 255.0;
+
+    double max = std::max(red, std::max(green, blue));
+    double min = std::min(red, std::min(green, blue));
+    double delta = max - min;
+
+    double alpha = color.getAlpha() / 255.0;
+    double hue = _getHue(red, green, blue, max, delta);
+    double saturation = max == 0.0 ? 0.0 : delta / max;
+
+    return HSVColor(alpha, hue, saturation, max);
+}
+
+Color HSVColor::toColor() const {
+    double chroma = saturation * value;
+    double secondary = chroma * (1.0 - std::abs(dartFmod((hue / 60.0), 2.0) - 1.0));
+    double match = value - chroma;
+
+    return _colorFromHue(alpha, hue, chroma, secondary, match);
+}
+
+std::optional<HSVColor> HSVColor::lerp(const HSVColor* a, const HSVColor* b, double t) {
+    if (a == b) {
+        return a ? std::make_optional(*a) : std::nullopt;
+    }
+    if (!a) {
+        return b->withAlpha(b->alpha * t);
+    }
+    if (!b) {
+        return a->withAlpha(a->alpha * (1.0 - t));
+    }
+
+    double newAlpha = std::clamp(a->alpha + (b->alpha - a->alpha) * t, 0.0, 1.0);
+    double newHue = dartFmod(a->hue + (b->hue - a->hue) * t, 360.0);
+    double newSaturation = std::clamp(a->saturation + (b->saturation - a->saturation) * t, 0.0, 1.0);
+    double newValue = std::clamp(a->value + (b->value - a->value) * t, 0.0, 1.0);
+
+    return HSVColor(newAlpha, newHue, newSaturation, newValue);
 }
 
 bool HSVColor::operator==(const HSVColor& other) const {
-    return alpha == other.alpha && hue == other.hue && saturation == other.saturation && value == other.value;
+    return alpha == other.alpha &&
+           hue == other.hue &&
+           saturation == other.saturation &&
+           value == other.value;
 }
 
-bool HSVColor::operator!=(const HSVColor& other) const {
-    return !(*this == other);
-}
-
-std::ostream& operator<<(std::ostream& os, const HSVColor& color) {
-    os << "HSVColor(" << color.alpha << ", " << color.hue << ", " << color.saturation << ", " << color.value << ")";
-    return os;
-}
-
-template <typename T>
-ColorSwatch<T>::ColorSwatch(const Color& primary, const std::map<T, Color>& swatch)
-    : primary(primary), swatch(swatch) {}
-
-template <typename T>
-Color ColorSwatch<T>::operator[](const T& index) const {
-    auto it = swatch.find(index);
-    if (it != swatch.end()) {
-        return it->second;
+double clampDouble(double value, double minVal, double maxVal) {
+    if (std::isnan(value)) {
+        return value;
     }
-    return Color(0, 0, 0, 0); // Return black if index is not found
+    if (std::isnan(minVal)) {
+        minVal = -std::numeric_limits<double>::infinity();
+    }
+    if (std::isnan(maxVal)) {
+        maxVal = std::numeric_limits<double>::infinity();
+    }
+
+    return std::min(std::max(value, minVal), maxVal);
 }
 
-template <typename T>
-bool ColorSwatch<T>::operator==(const ColorSwatch& other) const {
-    return primary == other.primary && swatch == other.swatch;
+// HSLColor implementation
+HSLColor HSLColor::fromColor(const Color& color) {
+    double red = color.getRed() / 255.0;
+    double green = color.getGreen() / 255.0;
+    double blue = color.getBlue() / 255.0;
+
+    double max = std::max(red, std::max(green, blue));
+    double min = std::min(red, std::min(green, blue));
+    double delta = max - min;
+
+    double alpha = color.getAlpha() / 255.0;
+    // precision may be lost when converting from int to double
+    double hue = std::round(_getHue(red, green, blue, max, delta));
+    double lightness = (max + min) / 2.0;
+    double saturation = lightness == 1.0 ? 0.0 : clampDouble(delta / (1.0 - std::abs(2.0 * lightness - 1.0)), 0.0, 1.0);
+
+    return HSLColor(alpha, hue, saturation, lightness);
 }
 
-template <typename T>
-bool ColorSwatch<T>::operator!=(const ColorSwatch& other) const {
-    return !(*this == other);
+Color HSLColor::toColor() const {
+    double chroma = (1.0 - std::abs(2.0 * lightness - 1.0)) * saturation;
+    double secondary = chroma * (1.0 - std::abs(dartFmod((hue / 60.0), 2.0) - 1.0));
+    double match = lightness - chroma / 2.0;
+
+    return _colorFromHue(alpha, hue, chroma, secondary, match);
 }
 
-template <typename T>
-std::ostream& operator<<(std::ostream& os, const ColorSwatch<T>& swatch) {
-    os << "ColorSwatch(primary value: " << swatch.primary << ")";
-    return os;
+std::optional<HSLColor> HSLColor::lerp(const HSLColor* a, const HSLColor* b, double t) {
+    if (a == b) {
+        return a ? std::make_optional(*a) : std::nullopt;
+    }
+    if (!a) {
+        return b->withAlpha(b->alpha * t);
+    }
+    if (!b) {
+        return a->withAlpha(a->alpha * (1.0 - t));
+    }
+
+    double newAlpha = std::clamp(a->alpha + (b->alpha - a->alpha) * t, 0.0, 1.0);
+    double newHue = dartFmod(a->hue + (b->hue - a->hue) * t, 360.0);
+    double newSaturation = std::clamp(a->saturation + (b->saturation - a->saturation) * t, 0.0, 1.0);
+    double newLightness = std::clamp(a->lightness + (b->lightness - a->lightness) * t, 0.0, 1.0);
+
+    return HSLColor(newAlpha, newHue, newSaturation, newLightness);
 }
+
+bool HSLColor::operator==(const HSLColor& other) const {
+    return alpha == other.alpha &&
+           hue == other.hue &&
+           saturation == other.saturation &&
+           lightness == other.lightness;
+}
+
 } // namespace keels

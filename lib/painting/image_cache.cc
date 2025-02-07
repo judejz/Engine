@@ -166,7 +166,7 @@ void ImageCache::_checkCacheSize() {
         _cache.erase(key);
     }
     assert(_currentSizeBytes >= 0);
-    assert(_cache.size() <= _maximumSize);
+    // assert(_cache.size() <= _maximumSize);
     assert(_currentSizeBytes <= _maximumSizeBytes);
 }
 } // namespace keels

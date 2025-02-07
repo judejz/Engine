@@ -4,6 +4,8 @@
 #include <string>
 #include <cmath>
 #include <cassert>
+#include <memory>
+
 namespace keels {
 enum class TextDirection {
     ltr,
@@ -23,16 +25,16 @@ class AlignmentGeometry {
 public:
     virtual ~AlignmentGeometry() = default;
 
-    virtual AlignmentGeometry* add(const AlignmentGeometry& other) const = 0;
-    virtual AlignmentGeometry* operator-(const AlignmentGeometry& other) const = 0;
-    virtual AlignmentGeometry* operator+(const AlignmentGeometry& other) const = 0;
-    virtual AlignmentGeometry* operator-() const = 0;
-    virtual AlignmentGeometry* operator*(double other) const = 0;
-    virtual AlignmentGeometry* operator/(double other) const = 0;
-    virtual AlignmentGeometry* operator/(int other) const = 0; // Integer division
-    virtual AlignmentGeometry* operator%(double other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> add(const AlignmentGeometry& other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator-(const AlignmentGeometry& other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator+(const AlignmentGeometry& other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator-() const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator*(double other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator/(double other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator/(int other) const = 0;
+    virtual std::shared_ptr<AlignmentGeometry> operator%(double other) const = 0;
 
-    static AlignmentGeometry* lerp(const AlignmentGeometry* a, const AlignmentGeometry* b, double t);
+    static std::shared_ptr<AlignmentGeometry> lerp(const std::shared_ptr<AlignmentGeometry>& a, const std::shared_ptr<AlignmentGeometry>& b, double t);
 
     virtual Alignment resolve(TextDirection direction) const = 0;
 
@@ -62,16 +64,16 @@ public:
     static const Alignment bottomCenter;
     static const Alignment bottomRight;
 
-    AlignmentGeometry* add(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator+(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-() const override;
-    AlignmentGeometry* operator*(double other) const override;
-    AlignmentGeometry* operator/(double other) const override;
-    AlignmentGeometry* operator/(int other) const override; // Integer division
-    AlignmentGeometry* operator%(double other) const override;
+    std::shared_ptr<AlignmentGeometry> add(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator+(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-() const override;
+    std::shared_ptr<AlignmentGeometry> operator*(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(int other) const override;
+    std::shared_ptr<AlignmentGeometry> operator%(double other) const override;
 
-    static Alignment* lerp(const Alignment* a, const Alignment* b, double t);
+    static std::shared_ptr<Alignment> lerp(const std::shared_ptr<Alignment>& a, const std::shared_ptr<Alignment>& b, double t);
 
     Alignment resolve(TextDirection direction) const override;
 
@@ -105,16 +107,16 @@ public:
     static const AlignmentDirectional bottomCenter;
     static const AlignmentDirectional bottomEnd;
 
-    AlignmentGeometry* add(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator+(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-() const override;
-    AlignmentGeometry* operator*(double other) const override;
-    AlignmentGeometry* operator/(double other) const override;
-    AlignmentGeometry* operator/(int other) const override; // Integer division
-    AlignmentGeometry* operator%(double other) const override;
+    std::shared_ptr<AlignmentGeometry> add(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator+(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-() const override;
+    std::shared_ptr<AlignmentGeometry> operator*(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(int other) const override;
+    std::shared_ptr<AlignmentGeometry> operator%(double other) const override;
 
-    static AlignmentDirectional* lerp(const AlignmentDirectional* a, const AlignmentDirectional* b, double t);
+    static std::shared_ptr<AlignmentDirectional> lerp(const std::shared_ptr<AlignmentDirectional>& a, const std::shared_ptr<AlignmentDirectional>& b, double t);
 
     Alignment resolve(TextDirection direction) const override;
 
@@ -138,14 +140,14 @@ class _MixedAlignment : public AlignmentGeometry {
 public:
     _MixedAlignment(double x, double start, double y) : x_(x), start_(start), y_(y) {}
 
-    AlignmentGeometry* add(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator+(const AlignmentGeometry& other) const override;
-    AlignmentGeometry* operator-() const override;
-    AlignmentGeometry* operator*(double other) const override;
-    AlignmentGeometry* operator/(double other) const override;
-    AlignmentGeometry* operator/(int other) const override;
-    AlignmentGeometry* operator%(double other) const override;
+    std::shared_ptr<AlignmentGeometry> add(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator+(const AlignmentGeometry& other) const override;
+    std::shared_ptr<AlignmentGeometry> operator-() const override;
+    std::shared_ptr<AlignmentGeometry> operator*(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(double other) const override;
+    std::shared_ptr<AlignmentGeometry> operator/(int other) const override;
+    std::shared_ptr<AlignmentGeometry> operator%(double other) const override;
 
     Alignment resolve(TextDirection direction) const override;
 

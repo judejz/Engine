@@ -23,7 +23,6 @@ enum class EdgeType {
 };
 
 class EdgeInsets; // Forward declaration
-
 class EdgeInsetsGeometry {
 public:
     virtual ~EdgeInsetsGeometry() = default;
@@ -40,19 +39,19 @@ public:
     virtual double vertical() const = 0;
     virtual double along(Axis axis) const = 0;
     virtual SkSize collapsedSize() const = 0;
-    virtual EdgeInsetsGeometry* flipped() const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> flipped() const = 0;
     virtual SkSize inflateSize(const SkSize& size) const = 0;
     virtual SkSize deflateSize(const SkSize& size) const = 0;
-    virtual EdgeInsetsGeometry* subtract(const EdgeInsetsGeometry& other) const = 0;
-    virtual EdgeInsetsGeometry* add(const EdgeInsetsGeometry& other) const = 0;
-    virtual EdgeInsetsGeometry* clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const = 0;
-    virtual EdgeInsetsGeometry* operator+(const EdgeInsetsGeometry& other) const = 0;
-    virtual EdgeInsetsGeometry* operator-(const EdgeInsetsGeometry& other) const = 0;
-    virtual EdgeInsetsGeometry* operator-() const = 0;
-    virtual EdgeInsetsGeometry* operator*(double other) const = 0;
-    virtual EdgeInsetsGeometry* operator/(double other) const = 0;
-    virtual EdgeInsetsGeometry* operator/(int other) const = 0;
-    virtual EdgeInsetsGeometry* operator%(double other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> subtract(const EdgeInsetsGeometry& other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> add(const EdgeInsetsGeometry& other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator+(const EdgeInsetsGeometry& other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator-(const EdgeInsetsGeometry& other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator-() const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator*(double other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator/(double other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator/(int other) const = 0;
+    virtual std::shared_ptr<EdgeInsetsGeometry> operator%(double other) const = 0;
     virtual std::string toString() const = 0;
     virtual bool operator==(const EdgeInsetsGeometry& other) const = 0;
     virtual bool operator!=(const EdgeInsetsGeometry& other) const = 0;
@@ -61,8 +60,8 @@ public:
 
     virtual EdgeInsets resolve(TextDirection direction) const = 0;
 
-    static EdgeInsetsGeometry* lerp(const EdgeInsetsGeometry* a, const EdgeInsetsGeometry* b, double t);
-    virtual EdgeInsetsGeometry* clone() const = 0;
+    static std::shared_ptr<EdgeInsetsGeometry> lerp(const std::shared_ptr<EdgeInsetsGeometry>& a, const std::shared_ptr<EdgeInsetsGeometry>& b, double t);
+    virtual std::shared_ptr<EdgeInsetsGeometry> clone() const = 0;
 };
 
 class EdgeInsets : public EdgeInsetsGeometry {
@@ -86,19 +85,19 @@ public:
     double vertical() const override;
     double along(Axis axis) const override;
     SkSize collapsedSize() const override;
-    EdgeInsetsGeometry* flipped() const override;
+    std::shared_ptr<EdgeInsetsGeometry> flipped() const override;
     SkSize inflateSize(const SkSize& size) const override;
     SkSize deflateSize(const SkSize& size) const override;
-    EdgeInsetsGeometry* subtract(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* add(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
-    EdgeInsetsGeometry* operator+(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-() const override;
-    EdgeInsetsGeometry* operator*(double other) const override;
-    EdgeInsetsGeometry* operator/(double other) const override;
-    EdgeInsetsGeometry* operator/(int other) const override;
-    EdgeInsetsGeometry* operator%(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> subtract(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> add(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator+(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-() const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator*(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(int other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator%(double other) const override;
     std::string toString() const override;
     bool operator==(const EdgeInsetsGeometry& other) const override;
     bool operator!=(const EdgeInsetsGeometry& other) const override;
@@ -106,7 +105,7 @@ public:
     int hashCode() const override;
 
     EdgeInsets resolve(TextDirection direction) const override;
-    EdgeInsetsGeometry* clone() const override;
+    std::shared_ptr<EdgeInsetsGeometry> clone() const override;
     Rect inflateRect(const Rect& rect) const;
     Rect deflateRect(const Rect& rect) const;
     EdgeInsets copyWith(double left, double top, double right, double bottom) const;
@@ -135,19 +134,19 @@ public:
     double vertical() const override;
     double along(Axis axis) const override;
     SkSize collapsedSize() const override;
-    EdgeInsetsGeometry* flipped() const override;
+    std::shared_ptr<EdgeInsetsGeometry> flipped() const override;
     SkSize inflateSize(const SkSize& size) const override;
     SkSize deflateSize(const SkSize& size) const override;
-    EdgeInsetsGeometry* subtract(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* add(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
-    EdgeInsetsGeometry* operator+(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-() const override;
-    EdgeInsetsGeometry* operator*(double other) const override;
-    EdgeInsetsGeometry* operator/(double other) const override;
-    EdgeInsetsGeometry* operator/(int other) const override;
-    EdgeInsetsGeometry* operator%(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> subtract(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> add(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator+(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-() const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator*(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(int other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator%(double other) const override;
     std::string toString() const override;
     bool operator==(const EdgeInsetsGeometry& other) const override;
     bool operator!=(const EdgeInsetsGeometry& other) const override;
@@ -155,7 +154,7 @@ public:
     int hashCode() const override;
 
     EdgeInsets resolve(TextDirection direction) const override;
-    EdgeInsetsGeometry* clone() const override;
+    std::shared_ptr<EdgeInsetsGeometry> clone() const override;
     EdgeInsetsDirectional copyWith(double start, double top, double end, double bottom) const;
 
 private:
@@ -181,19 +180,19 @@ public:
     double vertical() const override;
     double along(Axis axis) const override;
     SkSize collapsedSize() const override;
-    EdgeInsetsGeometry* flipped() const override;
+    std::shared_ptr<EdgeInsetsGeometry> flipped() const override;
     SkSize inflateSize(const SkSize& size) const override;
     SkSize deflateSize(const SkSize& size) const override;
-    EdgeInsetsGeometry* subtract(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* add(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
-    EdgeInsetsGeometry* operator+(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-(const EdgeInsetsGeometry& other) const override;
-    EdgeInsetsGeometry* operator-() const override;
-    EdgeInsetsGeometry* operator*(double other) const override;
-    EdgeInsetsGeometry* operator/(double other) const override;
-    EdgeInsetsGeometry* operator/(int other) const override;
-    EdgeInsetsGeometry* operator%(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> subtract(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> add(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator+(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-(const EdgeInsetsGeometry& other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator-() const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator*(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(double other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator/(int other) const override;
+    std::shared_ptr<EdgeInsetsGeometry> operator%(double other) const override;
     std::string toString() const override;
     bool operator==(const EdgeInsetsGeometry& other) const override;
     bool operator!=(const EdgeInsetsGeometry& other) const override;
@@ -201,7 +200,7 @@ public:
     int hashCode() const override;
 
     EdgeInsets resolve(TextDirection direction) const override;
-    EdgeInsetsGeometry* clone() const override;
+    std::shared_ptr<EdgeInsetsGeometry> clone() const override;
 
 private:
     double left_;
@@ -211,7 +210,5 @@ private:
     double top_;
     double bottom_;
 };
-
 } // namespace keels
-
 #endif // EDGE_INSETS_H

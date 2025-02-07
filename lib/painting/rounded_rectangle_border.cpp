@@ -2,38 +2,43 @@
 #include <cmath>
 #include <functional>
 #include <string>
+#include <memory>
+
 namespace keels {
+
 RoundedRectangleBorder::RoundedRectangleBorder(const BorderSide& side, const std::string& borderRadius)
     : OutlinedBorder(side), borderRadius_(borderRadius) {}
 
-ShapeBorder* RoundedRectangleBorder::scale(double t) {
-    return new RoundedRectangleBorder(side_.lerp(side_, BorderSide::none, t), std::to_string(std::stod(borderRadius_) * t));
+std::shared_ptr<ShapeBorder> RoundedRectangleBorder::scale(double t) {
+    return std::make_shared<RoundedRectangleBorder>(side_.lerp(side_, BorderSide::none, t), std::to_string(std::stod(borderRadius_) * t));
 }
 
-ShapeBorder* RoundedRectangleBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> RoundedRectangleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
-    return new RoundedRectangleBorder(
-        side_.lerp(static_cast<RoundedRectangleBorder*>(a)->side_, side_, t),
-        std::to_string(lerpDouble(std::stod(static_cast<RoundedRectangleBorder*>(a)->borderRadius_), std::stod(borderRadius_), t)));
+    auto aCast = std::static_pointer_cast<RoundedRectangleBorder>(a);
+    return std::make_shared<RoundedRectangleBorder>(
+        side_.lerp(aCast->side_, side_, t),
+        std::to_string(lerpDouble(std::stod(aCast->borderRadius_), std::stod(borderRadius_), t)));
 }
 
-ShapeBorder* RoundedRectangleBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> RoundedRectangleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
-    return new RoundedRectangleBorder(
-        side_.lerp(side_, static_cast<RoundedRectangleBorder*>(b)->side_, t),
-        std::to_string(lerpDouble(std::stod(borderRadius_), std::stod(static_cast<RoundedRectangleBorder*>(b)->borderRadius_), t)));
+    auto bCast = std::static_pointer_cast<RoundedRectangleBorder>(b);
+    return std::make_shared<RoundedRectangleBorder>(
+        side_.lerp(side_, bCast->side_, t),
+        std::to_string(lerpDouble(std::stod(borderRadius_), std::stod(bCast->borderRadius_), t)));
 }
 
-RoundedRectangleBorder* RoundedRectangleBorder::lerp(RoundedRectangleBorder* a, RoundedRectangleBorder* b, double t) {
+std::shared_ptr<RoundedRectangleBorder> RoundedRectangleBorder::lerp(std::shared_ptr<RoundedRectangleBorder> a, std::shared_ptr<RoundedRectangleBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<RoundedRectangleBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<RoundedRectangleBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string RoundedRectangleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -59,38 +64,40 @@ BorderType RoundedRectangleBorder::getBorderType() const {
 _RoundedRectangleToCircleBorder::_RoundedRectangleToCircleBorder(const BorderSide& side, const std::string& borderRadius, double circularity, double eccentricity)
     : OutlinedBorder(side), borderRadius_(borderRadius), circularity_(circularity), eccentricity_(eccentricity) {}
 
-ShapeBorder* _RoundedRectangleToCircleBorder::scale(double t) {
-    return new _RoundedRectangleToCircleBorder(side_.lerp(side_, BorderSide::none, t), std::to_string(std::stod(borderRadius_) * t), lerpDouble(circularity_, 1.0, t), lerpDouble(eccentricity_, 1.0, t));
+std::shared_ptr<ShapeBorder> _RoundedRectangleToCircleBorder::scale(double t) {
+    return std::make_shared<_RoundedRectangleToCircleBorder>(side_.lerp(side_, BorderSide::none, t), std::to_string(std::stod(borderRadius_) * t), lerpDouble(circularity_, 1.0, t), lerpDouble(eccentricity_, 1.0, t));
 }
 
-ShapeBorder* _RoundedRectangleToCircleBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> _RoundedRectangleToCircleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
-    return new _RoundedRectangleToCircleBorder(
-        side_.lerp(static_cast<_RoundedRectangleToCircleBorder*>(a)->side_, side_, t),
-        std::to_string(lerpDouble(std::stod(static_cast<_RoundedRectangleToCircleBorder*>(a)->borderRadius_), std::stod(borderRadius_), t)),
-        lerpDouble(static_cast<_RoundedRectangleToCircleBorder*>(a)->circularity_, circularity_, t),
-        lerpDouble(static_cast<_RoundedRectangleToCircleBorder*>(a)->eccentricity_, eccentricity_, t));
+    auto aCast = std::static_pointer_cast<_RoundedRectangleToCircleBorder>(a);
+    return std::make_shared<_RoundedRectangleToCircleBorder>(
+        side_.lerp(aCast->side_, side_, t),
+        std::to_string(lerpDouble(std::stod(aCast->borderRadius_), std::stod(borderRadius_), t)),
+        lerpDouble(aCast->circularity_, circularity_, t),
+        lerpDouble(aCast->eccentricity_, eccentricity_, t));
 }
 
-ShapeBorder* _RoundedRectangleToCircleBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> _RoundedRectangleToCircleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
-    return new _RoundedRectangleToCircleBorder(
-        side_.lerp(side_, static_cast<_RoundedRectangleToCircleBorder*>(b)->side_, t),
-        std::to_string(lerpDouble(std::stod(borderRadius_), std::stod(static_cast<_RoundedRectangleToCircleBorder*>(b)->borderRadius_), t)),
-        lerpDouble(circularity_, static_cast<_RoundedRectangleToCircleBorder*>(b)->circularity_, t),
-        lerpDouble(eccentricity_, static_cast<_RoundedRectangleToCircleBorder*>(b)->eccentricity_, t));
+    auto bCast = std::static_pointer_cast<_RoundedRectangleToCircleBorder>(b);
+    return std::make_shared<_RoundedRectangleToCircleBorder>(
+        side_.lerp(side_, bCast->side_, t),
+        std::to_string(lerpDouble(std::stod(borderRadius_), std::stod(bCast->borderRadius_), t)),
+        lerpDouble(circularity_, bCast->circularity_, t),
+        lerpDouble(eccentricity_, bCast->eccentricity_, t));
 }
 
-_RoundedRectangleToCircleBorder* _RoundedRectangleToCircleBorder::lerp(_RoundedRectangleToCircleBorder* a, _RoundedRectangleToCircleBorder* b, double t) {
+std::shared_ptr<_RoundedRectangleToCircleBorder> _RoundedRectangleToCircleBorder::lerp(std::shared_ptr<_RoundedRectangleToCircleBorder> a, std::shared_ptr<_RoundedRectangleToCircleBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<_RoundedRectangleToCircleBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<_RoundedRectangleToCircleBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string _RoundedRectangleToCircleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -112,4 +119,5 @@ std::string _RoundedRectangleToCircleBorder::toString() const {
 BorderType _RoundedRectangleToCircleBorder::getBorderType() const {
     return BorderType::RoundedRectangleToCircle;
 }
+
 } // namespace keels

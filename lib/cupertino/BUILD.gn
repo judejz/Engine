@@ -45,6 +45,9 @@ source_set("cupertino") {
 }
 
 if (enable_unittests) {
+  test_fixtures("cupertino_fixtures") {
+    fixtures = []
+  }
   source_set("cupertino_unittests_lib") {
     testonly = true
 
@@ -52,6 +55,7 @@ if (enable_unittests) {
 
     deps = [
       ":cupertino",
+      ":cupertino_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/third_party/tonic",

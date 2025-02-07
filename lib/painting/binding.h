@@ -67,7 +67,7 @@ public:
     std::future<flutter::Codec> instantiateImageCodecFromBuffer(
         flutter::ImmutableBuffer buffer, int cacheWidth = 0, int cacheHeight = 0, bool allowUpscaling = false);
     std::future<flutter::Codec> instantiateImageCodecWithSize(
-        flutter::ImmutableBuffer buffer, std::function<TargetImageSize(const flutter::Size&)> getTargetSize);
+        flutter::ImmutableBuffer buffer, std::function<TargetImageSize(const Size&)> getTargetSize);
     void evict(const std::string& asset) override;
     void handleMemoryPressure() override;
     Listenable& systemFonts();

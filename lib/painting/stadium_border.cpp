@@ -2,33 +2,36 @@
 #include <cmath>
 #include <functional>
 #include <string>
+#include <memory>
+
 namespace keels {
+
 StadiumBorder::StadiumBorder(const BorderSide& side) : OutlinedBorder(side) {}
 
-ShapeBorder* StadiumBorder::scale(double t) {
-    return new StadiumBorder(side_.lerp(side_, BorderSide::none, t));
+std::shared_ptr<ShapeBorder> StadiumBorder::scale(double t) {
+    return std::make_shared<StadiumBorder>(side_.lerp(side_, BorderSide::none, t));
 }
 
-ShapeBorder* StadiumBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> StadiumBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
     return nullptr;
 }
 
-ShapeBorder* StadiumBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> StadiumBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
     return nullptr;
 }
 
-StadiumBorder* StadiumBorder::lerp(StadiumBorder* a, StadiumBorder* b, double t) {
+std::shared_ptr<StadiumBorder> StadiumBorder::lerp(std::shared_ptr<StadiumBorder> a, std::shared_ptr<StadiumBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<StadiumBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<StadiumBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string StadiumBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -54,36 +57,38 @@ BorderType StadiumBorder::getBorderType() const {
 _StadiumToCircleBorder::_StadiumToCircleBorder(const BorderSide& side, double circularity, double eccentricity)
     : OutlinedBorder(side), circularity_(circularity), eccentricity_(eccentricity) {}
 
-ShapeBorder* _StadiumToCircleBorder::scale(double t) {
-    return new _StadiumToCircleBorder(side_.lerp(side_, BorderSide::none, t), lerpDouble(circularity_, 1.0, t), lerpDouble(eccentricity_, 1.0, t));
+std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::scale(double t) {
+    return std::make_shared<_StadiumToCircleBorder>(side_.lerp(side_, BorderSide::none, t), lerpDouble(circularity_, 1.0, t), lerpDouble(eccentricity_, 1.0, t));
 }
 
-ShapeBorder* _StadiumToCircleBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
-    return new _StadiumToCircleBorder(
-        side_.lerp(static_cast<_StadiumToCircleBorder*>(a)->side_, side_, t),
-        lerpDouble(static_cast<_StadiumToCircleBorder*>(a)->circularity_, circularity_, t),
-        lerpDouble(static_cast<_StadiumToCircleBorder*>(a)->eccentricity_, eccentricity_, t));
+    auto aCast = std::static_pointer_cast<_StadiumToCircleBorder>(a);
+    return std::make_shared<_StadiumToCircleBorder>(
+        side_.lerp(aCast->side_, side_, t),
+        lerpDouble(aCast->circularity_, circularity_, t),
+        lerpDouble(aCast->eccentricity_, eccentricity_, t));
 }
 
-ShapeBorder* _StadiumToCircleBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
-    return new _StadiumToCircleBorder(
-        side_.lerp(side_, static_cast<_StadiumToCircleBorder*>(b)->side_, t),
-        lerpDouble(circularity_, static_cast<_StadiumToCircleBorder*>(b)->circularity_, t),
-        lerpDouble(eccentricity_, static_cast<_StadiumToCircleBorder*>(b)->eccentricity_, t));
+    auto bCast = std::static_pointer_cast<_StadiumToCircleBorder>(b);
+    return std::make_shared<_StadiumToCircleBorder>(
+        side_.lerp(side_, bCast->side_, t),
+        lerpDouble(circularity_, bCast->circularity_, t),
+        lerpDouble(eccentricity_, bCast->eccentricity_, t));
 }
 
-_StadiumToCircleBorder* _StadiumToCircleBorder::lerp(_StadiumToCircleBorder* a, _StadiumToCircleBorder* b, double t) {
+std::shared_ptr<_StadiumToCircleBorder> _StadiumToCircleBorder::lerp(std::shared_ptr<_StadiumToCircleBorder> a, std::shared_ptr<_StadiumToCircleBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<_StadiumToCircleBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<_StadiumToCircleBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string _StadiumToCircleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -109,36 +114,38 @@ BorderType _StadiumToCircleBorder::getBorderType() const {
 _StadiumToRoundedRectangleBorder::_StadiumToRoundedRectangleBorder(const BorderSide& side, const std::string& borderRadius, double rectilinearity)
     : OutlinedBorder(side), borderRadius_(borderRadius), rectilinearity_(rectilinearity) {}
 
-ShapeBorder* _StadiumToRoundedRectangleBorder::scale(double t) {
-    return new _StadiumToRoundedRectangleBorder(side_.lerp(side_, BorderSide::none, t), borderRadius_, lerpDouble(rectilinearity_, 1.0, t));
+std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::scale(double t) {
+    return std::make_shared<_StadiumToRoundedRectangleBorder>(side_.lerp(side_, BorderSide::none, t), borderRadius_, lerpDouble(rectilinearity_, 1.0, t));
 }
 
-ShapeBorder* _StadiumToRoundedRectangleBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
-    return new _StadiumToRoundedRectangleBorder(
-        side_.lerp(static_cast<_StadiumToRoundedRectangleBorder*>(a)->side_, side_, t),
+    auto aCast = std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(a);
+    return std::make_shared<_StadiumToRoundedRectangleBorder>(
+        side_.lerp(aCast->side_, side_, t),
         borderRadius_,
-        lerpDouble(static_cast<_StadiumToRoundedRectangleBorder*>(a)->rectilinearity_, rectilinearity_, t));
+        lerpDouble(aCast->rectilinearity_, rectilinearity_, t));
 }
 
-ShapeBorder* _StadiumToRoundedRectangleBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
-    return new _StadiumToRoundedRectangleBorder(
-        side_.lerp(side_, static_cast<_StadiumToRoundedRectangleBorder*>(b)->side_, t),
+    auto bCast = std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(b);
+    return std::make_shared<_StadiumToRoundedRectangleBorder>(
+        side_.lerp(side_, bCast->side_, t),
         borderRadius_,
-        lerpDouble(rectilinearity_, static_cast<_StadiumToRoundedRectangleBorder*>(b)->rectilinearity_, t));
+        lerpDouble(rectilinearity_, bCast->rectilinearity_, t));
 }
 
-_StadiumToRoundedRectangleBorder* _StadiumToRoundedRectangleBorder::lerp(_StadiumToRoundedRectangleBorder* a, _StadiumToRoundedRectangleBorder* b, double t) {
+std::shared_ptr<_StadiumToRoundedRectangleBorder> _StadiumToRoundedRectangleBorder::lerp(std::shared_ptr<_StadiumToRoundedRectangleBorder> a, std::shared_ptr<_StadiumToRoundedRectangleBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<_StadiumToRoundedRectangleBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string _StadiumToRoundedRectangleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -160,4 +167,5 @@ std::string _StadiumToRoundedRectangleBorder::toString() const {
 BorderType _StadiumToRoundedRectangleBorder::getBorderType() const {
     return BorderType::StadiumToRoundedRectangle;
 }
+
 } // namespace keels

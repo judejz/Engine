@@ -6,10 +6,14 @@
 #include <vector>
 #include <cassert>
 #include <cmath>
-// #include "painting_utils.h"
-#include "flutter/lib/base/geometry.h"
+#include <memory>
 #include "alignment.h"
 #include "color.h"
+#include "edge_insets.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/painting/paint.h"
+#include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/ui/painting/path.h"
 
 namespace keels {
 
@@ -49,6 +53,9 @@ public:
 
     std::string toString() const;
     BorderSide scale(double t) const;
+    BorderSide copyWith(const Color& color = Color(0xFF000000), double width = 1.0,
+                        BorderStyle style = BorderStyle::solid, double strokeAlign = -1.0) const;
+    // Paint toPaint() const;
 
 private:
     static Color lerpColor(const Color& a, const Color& b, double t);
@@ -66,22 +73,23 @@ enum class BorderType {
     BorderDirectional,
     LinearBorder,
     Circle,
+    None,
 };
 
 class ShapeBorder {
 public:
     virtual ~ShapeBorder() = default;
 
-    virtual std::string getDimensions() const;
-    virtual ShapeBorder* add(ShapeBorder* other, bool reversed = false);
-    ShapeBorder* operator+(ShapeBorder* other);
+    virtual std::shared_ptr<EdgeInsetsGeometry> getDimensions() const;
+    virtual std::shared_ptr<ShapeBorder> add(std::shared_ptr<ShapeBorder> other, bool reversed = false);
+    std::shared_ptr<ShapeBorder> operator+(std::shared_ptr<ShapeBorder> other);
 
-    virtual ShapeBorder* scale(double t) = 0;
+    virtual std::shared_ptr<ShapeBorder> scale(double t) = 0;
 
-    virtual ShapeBorder* lerpFrom(ShapeBorder* a, double t);
-    virtual ShapeBorder* lerpTo(ShapeBorder* b, double t);
+    virtual std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t);
+    virtual std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t);
 
-    static ShapeBorder* lerp(ShapeBorder* a, ShapeBorder* b, double t);
+    static std::shared_ptr<ShapeBorder> lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t);
 
     virtual std::string getOuterPath(const std::string& rect, const std::string& textDirection) const = 0;
     virtual std::string getInnerPath(const std::string& rect, const std::string& textDirection) const = 0;
@@ -91,7 +99,7 @@ public:
 
     virtual void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const = 0;
     virtual BorderType getBorderType() const {
-        return BorderType::Outlined;
+        return BorderType::None;
     }
 
     virtual std::string toString() const;
@@ -104,18 +112,18 @@ class OutlinedBorder : public ShapeBorder {
 public:
     OutlinedBorder(const BorderSide& side = BorderSide::none);
 
-    std::string getDimensions() const override;
+    std::shared_ptr<EdgeInsetsGeometry> getDimensions() const override;
 
     BorderSide side_;
 
-    OutlinedBorder* copyWith(const BorderSide& side);
+    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side);
 
-    ShapeBorder* scale(double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static OutlinedBorder* lerp(OutlinedBorder* a, OutlinedBorder* b, double t);
+    static std::shared_ptr<OutlinedBorder> lerp(std::shared_ptr<OutlinedBorder> a, std::shared_ptr<OutlinedBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -130,20 +138,20 @@ public:
 
 class _CompoundBorder : public ShapeBorder {
 public:
-    _CompoundBorder(const std::vector<ShapeBorder*>& borders);
+    _CompoundBorder(const std::vector<std::shared_ptr<ShapeBorder>>& borders);
 
-    std::vector<ShapeBorder*> borders_;
+    std::vector<std::shared_ptr<ShapeBorder>> borders_;
 
-    std::string getDimensions() const override;
+    std::shared_ptr<EdgeInsetsGeometry> getDimensions() const override;
 
-    ShapeBorder* add(ShapeBorder* other, bool reversed = false) override;
+    std::shared_ptr<ShapeBorder> add(std::shared_ptr<ShapeBorder> other, bool reversed = false) override;
 
-    ShapeBorder* scale(double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static _CompoundBorder* lerp(ShapeBorder* a, ShapeBorder* b, double t);
+    static std::shared_ptr<_CompoundBorder> lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t);
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
