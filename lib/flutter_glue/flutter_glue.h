@@ -13,6 +13,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
 #include "core/components_ng/syntax/if_else_node.h"
+#include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -71,6 +72,10 @@ typedef struct {
     const char *textStr;
 } ButtonAttributes;
 
+typedef struct {
+    int32_t framenodeId;
+} LazyForEachAttributes;
+
 extern "C" {
 void (*setDepth)(int32_t depth);
 void (*createTextRec)(TextAttributes textAttributes);
@@ -80,6 +85,7 @@ void (*createRowRec)(RowAttributes rowAttributes);
 void (*createImageRec)(ImageAttributes imageAttributes);
 void (*createIfElseRec)(IfElseAttributes ifElseAttributes);
 void (*createButtonRec)(ButtonAttributes buttonAttributes);
+void (*createLazyForEachRec)(LazyForEachAttributes lazyForEachAttributes);
 void (*createRootRec)();
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth));
@@ -91,6 +97,7 @@ DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttribut
 DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes ifElseAttributes));
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes));
 DART_API void buttonOnClick(int nodeId);
+DART_API void registerCreateLazyForEach(void (*callback)(LazyForEachAttributes lazyForEachAttributes));
 DART_API void registerCreateRoot(void (*callback)());
 
 void createFlutterText(TextAttributes textAttributes);
@@ -100,6 +107,7 @@ void createFlutterRow(RowAttributes rowAttributes);
 void createFlutterImage(ImageAttributes imageAttributes);
 void createFlutterIfElse(IfElseAttributes ifElseAttributes);
 void createFlutterButton(ButtonAttributes buttonAttributes);
+void createFlutterLazyForEach(LazyForEachAttributes lazyForEachAttributes);
 void createFlutterRoot();
 
 void processChildNodes(const RefPtr<UINode> &frameNode, int32_t depth);
@@ -111,11 +119,14 @@ void processRowNode(const RefPtr<UINode> &node);
 void processImageNode(const RefPtr<UINode> &frameNode);
 void processIfElseNode(const RefPtr<UINode> &node);
 void processButtonNode(const RefPtr<UINode> &node);
+void processLazyForEachNode(const RefPtr<UINode> &node);
 void createFlutterRenderNode(const RefPtr<UINode> &frameNode, int32_t depth);
 
 // Map and function pointer type for node processing
 using NodeProcessor = std::function<void(const RefPtr<UINode> &)>;
 extern std::unordered_map<std::string, NodeProcessor> nodeProcessors;
+
+DART_API void createLazyForEachChild(int32_t nodeId, int32_t index);
 
 DART_API void startup();
 DART_API void rerender();
