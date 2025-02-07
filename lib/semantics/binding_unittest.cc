@@ -34,6 +34,13 @@ TEST(SemanticsBindingTest, SetSemanticsEnabled) {
     ASSERT_FALSE(binding.semanticsEnabled());
 }
 
+TEST(SemanticsBindingTest, HandleSemanticsActionEvent) {
+    SemanticsBinding& binding = SemanticsBinding::instance();
+    SemanticsActionEvent event;
+
+    binding.handleSemanticsActionEvent(event);
+}
+
 TEST(SemanticsBindingTest, AccessibilityFeatures) {
     SemanticsBinding& binding = SemanticsBinding::instance();
 
