@@ -26,4 +26,5 @@ enum class SpringType {
     overDamped
 };
 } // namespace keels
+
 #endif // SPRING_SIMULATION_H

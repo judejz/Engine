@@ -4,7 +4,7 @@
 #include <string>
 #include <cstdint>
 #include <cmath>
-#include "flutter/shell/platform/common/geometry.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
 enum class PlaceholderAlignment {
@@ -24,14 +24,14 @@ enum class TextBaseline {
 class PlaceholderDimensions {
 public:
     PlaceholderDimensions(
-        flutter::Size size,
+        Size size,
         PlaceholderAlignment alignment,
         double baselineOffset = 0.0,
         TextBaseline baseline = TextBaseline::alphabetic
     );
 
     static const PlaceholderDimensions empty;
-    flutter::Size size;
+    Size size;
     PlaceholderAlignment alignment;
     double baselineOffset;
     TextBaseline baseline;

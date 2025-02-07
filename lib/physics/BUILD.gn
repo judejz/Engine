@@ -24,7 +24,7 @@ source_set("physics") {
   deps = [
     "//flutter/lib/ui:ui",
     "//flutter/shell/platform/common:common_cpp_core",
-    "//flutter/shell/platform/common:common_cpp",
+    #"//flutter/shell/platform/common:common_cpp",
   ]
 
   include_dirs = [
@@ -42,6 +42,9 @@ source_set("physics") {
 }
 
 if (enable_unittests) {
+  test_fixtures("physics_fixtures") {
+    fixtures = []
+  }
   source_set("physics_unittests_lib") {
     testonly = true
 
@@ -49,6 +52,7 @@ if (enable_unittests) {
 
     deps = [
       ":physics",
+      ":physics_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/third_party/tonic",

@@ -5,7 +5,7 @@
 namespace keels {
 const PlaceholderDimensions PlaceholderDimensions::empty = PlaceholderDimensions({0.0, 0.0}, PlaceholderAlignment::bottom);
 PlaceholderDimensions::PlaceholderDimensions(
-    flutter::Size size,
+    Size size,
     PlaceholderAlignment alignment,
     double baselineOffset,
     TextBaseline baseline

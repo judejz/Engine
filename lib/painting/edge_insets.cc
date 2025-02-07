@@ -4,36 +4,36 @@
 
 namespace keels {
 
-EdgeInsetsGeometry* EdgeInsetsGeometry::lerp(const EdgeInsetsGeometry* a, const EdgeInsetsGeometry* b, double t) {
-    if (a == nullptr && b == nullptr) {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsGeometry::lerp(const std::shared_ptr<EdgeInsetsGeometry>& a, const std::shared_ptr<EdgeInsetsGeometry>& b, double t) {
+    if (!a && !b) {
         return nullptr;
     }
     if (a == b) {
         return a->clone();
     }
-    if (a == nullptr) {
+    if (!a) {
         return b->operator*(t);
     }
-    if (b == nullptr) {
+    if (!b) {
         return a->operator*(1.0 - t);
     }
 
     if (a->getType() == EdgeType::Insets && b->getType() == EdgeType::Insets) {
-        return new EdgeInsets(
+        return std::make_shared<EdgeInsets>(
             lerpDouble(a->left(), b->left(), t),
             lerpDouble(a->top(), b->top(), t),
             lerpDouble(a->right(), b->right(), t),
             lerpDouble(a->bottom(), b->bottom(), t)
         );
     } else if (a->getType() == EdgeType::InsetsDirectional && b->getType() == EdgeType::InsetsDirectional) {
-        return new EdgeInsetsDirectional(
+        return std::make_shared<EdgeInsetsDirectional>(
             lerpDouble(a->start(), b->start(), t),
             lerpDouble(a->top(), b->top(), t),
             lerpDouble(a->end(), b->end(), t),
             lerpDouble(a->bottom(), b->bottom(), t)
         );
     } else {
-        return new _MixedEdgeInsets(
+        return std::make_shared<_MixedEdgeInsets>(
             lerpDouble(a->left(), b->left(), t),
             lerpDouble(a->right(), b->right(), t),
             lerpDouble(a->start(), b->start(), t),
@@ -107,8 +107,8 @@ SkSize EdgeInsets::collapsedSize() const {
     return SkSize::Make(horizontal(), vertical());
 }
 
-EdgeInsetsGeometry* EdgeInsets::flipped() const {
-    return new EdgeInsets(right_, bottom_, left_, top_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::flipped() const {
+    return std::make_shared<EdgeInsets>(right_, bottom_, left_, top_);
 }
 
 SkSize EdgeInsets::inflateSize(const SkSize& size) const {
@@ -119,24 +119,24 @@ SkSize EdgeInsets::deflateSize(const SkSize& size) const {
     return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
 }
 
-EdgeInsetsGeometry* EdgeInsets::subtract(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::subtract(const EdgeInsetsGeometry& other) const {
     if (other.getType() == EdgeType::Insets) {
-        return new EdgeInsets(left_ - other.left(), top_ - other.top(), right_ - other.right(), bottom_ - other.bottom());
+        return std::make_shared<EdgeInsets>(left_ - other.left(), top_ - other.top(), right_ - other.right(), bottom_ - other.bottom());
     }
-    return new _MixedEdgeInsets(left() - other.left(), right() - other.right(), start() - other.start(),
+    return std::make_shared<_MixedEdgeInsets>(left() - other.left(), right() - other.right(), start() - other.start(),
                                 end() - other.end(), top() - other.top(), bottom() - other.bottom());
 }
 
-EdgeInsetsGeometry* EdgeInsets::add(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::add(const EdgeInsetsGeometry& other) const {
     if (other.getType() == EdgeType::Insets) {
-        return new EdgeInsets(left_ + other.left(), top_ + other.top(), right_ + other.right(), bottom_ + other.bottom());
+        return std::make_shared<EdgeInsets>(left_ + other.left(), top_ + other.top(), right_ + other.right(), bottom_ + other.bottom());
     }
-    return new _MixedEdgeInsets(left() + other.left(), right() + other.right(), start() + other.start(),
+    return std::make_shared<_MixedEdgeInsets>(left() + other.left(), right() + other.right(), start() + other.start(),
                                 end() + other.end(), top() + other.top(), bottom() + other.bottom());
 }
 
-EdgeInsetsGeometry* EdgeInsets::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
-    return new EdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
+    return std::make_shared<EdgeInsets>(
         std::clamp(left_, min.left(), max.left()),
         std::clamp(top_, min.top(), max.top()),
         std::clamp(right_, min.right(), max.right()),
@@ -144,27 +144,27 @@ EdgeInsetsGeometry* EdgeInsets::clamp(const EdgeInsetsGeometry& min, const EdgeI
     );
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator+(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator+(const EdgeInsetsGeometry& other) const {
     return add(other);
 }
-EdgeInsetsGeometry* EdgeInsets::operator-(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator-(const EdgeInsetsGeometry& other) const {
     return subtract(other);
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator-() const {
-    return new EdgeInsets(-left_, -top_, -right_, -bottom_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator-() const {
+    return std::make_shared<EdgeInsets>(-left_, -top_, -right_, -bottom_);
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator*(double other) const {
-    return new EdgeInsets(left_ * other, top_ * other, right_ * other, bottom_ * other);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator*(double other) const {
+    return std::make_shared<EdgeInsets>(left_ * other, top_ * other, right_ * other, bottom_ * other);
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator/(double other) const {
-    return new EdgeInsets(left_ / other, top_ / other, right_ / other, bottom_ / other);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator/(double other) const {
+    return std::make_shared<EdgeInsets>(left_ / other, top_ / other, right_ / other, bottom_ / other);
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator/(int other) const {
-    return new EdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator/(int other) const {
+    return std::make_shared<EdgeInsets>(
         static_cast<int>(left_ / other),
         static_cast<int>(top_ / other),
         static_cast<int>(right_ / other),
@@ -172,8 +172,8 @@ EdgeInsetsGeometry* EdgeInsets::operator/(int other) const {
     );
 }
 
-EdgeInsetsGeometry* EdgeInsets::operator%(double other) const {
-    return new EdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::operator%(double other) const {
+    return std::make_shared<EdgeInsets>(
         std::fmod(left_, other),
         std::fmod(top_, other),
         std::fmod(right_, other),
@@ -204,8 +204,8 @@ EdgeInsets EdgeInsets::resolve(TextDirection direction) const {
     return *this;
 }
 
-EdgeInsetsGeometry* EdgeInsets::clone() const {
-    return new EdgeInsets(left_, top_, right_, bottom_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::clone() const {
+    return std::make_shared<EdgeInsets>(left_, top_, right_, bottom_);
 }
 
 Rect EdgeInsets::inflateRect(const Rect& rect) const {
@@ -247,8 +247,8 @@ SkSize EdgeInsetsDirectional::collapsedSize() const {
     return SkSize::Make(horizontal(), vertical());
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::flipped() const {
-    return new EdgeInsetsDirectional(end_, bottom_, start_, top_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::flipped() const {
+    return std::make_shared<EdgeInsetsDirectional>(end_, bottom_, start_, top_);
 }
 
 SkSize EdgeInsetsDirectional::inflateSize(const SkSize& size) const {
@@ -259,24 +259,24 @@ SkSize EdgeInsetsDirectional::deflateSize(const SkSize& size) const {
     return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::subtract(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::subtract(const EdgeInsetsGeometry& other) const {
     if (other.getType() == EdgeType::InsetsDirectional) {
-        return new EdgeInsetsDirectional(start_ - other.start(), top_ - other.top(), end_ - other.end(), bottom_ - other.bottom());
+        return std::make_shared<EdgeInsetsDirectional>(start_ - other.start(), top_ - other.top(), end_ - other.end(), bottom_ - other.bottom());
     }
-    return new _MixedEdgeInsets(left() - other.left(), right() - other.right(), start() - other.start(),
+    return std::make_shared<_MixedEdgeInsets>(left() - other.left(), right() - other.right(), start() - other.start(),
                                 end() - other.end(), top() - other.top(), bottom() - other.bottom());
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::add(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::add(const EdgeInsetsGeometry& other) const {
     if (other.getType() == EdgeType::InsetsDirectional) {
-        return new EdgeInsetsDirectional(start_ + other.start(), top_ + other.top(), end_ + other.end(), bottom_ + other.bottom());
+        return std::make_shared<EdgeInsetsDirectional>(start_ + other.start(), top_ + other.top(), end_ + other.end(), bottom_ + other.bottom());
     }
-    return new _MixedEdgeInsets(left() + other.left(), right() + other.right(), start() + other.start(),
+    return std::make_shared<_MixedEdgeInsets>(left() + other.left(), right() + other.right(), start() + other.start(),
                                 end() + other.end(), top() + other.top(), bottom() + other.bottom());
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
-    return new EdgeInsetsDirectional(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
+    return std::make_shared<EdgeInsetsDirectional>(
         std::clamp(start_, min.start(), max.start()),
         std::clamp(top_, min.top(), max.top()),
         std::clamp(end_, min.end(), max.end()),
@@ -284,27 +284,27 @@ EdgeInsetsGeometry* EdgeInsetsDirectional::clamp(const EdgeInsetsGeometry& min, 
     );
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator+(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator+(const EdgeInsetsGeometry& other) const {
     return add(other);
 }
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator-(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator-(const EdgeInsetsGeometry& other) const {
     return subtract(other);
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator-() const {
-    return new EdgeInsetsDirectional(-start_, -top_, -end_, -bottom_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator-() const {
+    return std::make_shared<EdgeInsetsDirectional>(-start_, -top_, -end_, -bottom_);
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator*(double other) const {
-    return new EdgeInsetsDirectional(start_ * other, top_ * other, end_ * other, bottom_ * other);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator*(double other) const {
+    return std::make_shared<EdgeInsetsDirectional>(start_ * other, top_ * other, end_ * other, bottom_ * other);
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator/(double other) const {
-    return new EdgeInsetsDirectional(start_ / other, top_ / other, end_ / other, bottom_ / other);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator/(double other) const {
+    return std::make_shared<EdgeInsetsDirectional>(start_ / other, top_ / other, end_ / other, bottom_ / other);
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator/(int other) const {
-    return new EdgeInsetsDirectional(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator/(int other) const {
+    return std::make_shared<EdgeInsetsDirectional>(
         static_cast<int>(start_ / other),
         static_cast<int>(top_ / other),
         static_cast<int>(end_ / other),
@@ -312,8 +312,8 @@ EdgeInsetsGeometry* EdgeInsetsDirectional::operator/(int other) const {
     );
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::operator%(double other) const {
-    return new EdgeInsetsDirectional(
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::operator%(double other) const {
+    return std::make_shared<EdgeInsetsDirectional>(
         std::fmod(start_, other),
         std::fmod(top_, other),
         std::fmod(end_, other),
@@ -349,8 +349,8 @@ EdgeInsets EdgeInsetsDirectional::resolve(TextDirection direction) const {
     }
 }
 
-EdgeInsetsGeometry* EdgeInsetsDirectional::clone() const {
-    return new EdgeInsetsDirectional(start_, top_, end_, bottom_);
+std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::clone() const {
+    return std::make_shared<EdgeInsetsDirectional>(start_, top_, end_, bottom_);
 }
 
 EdgeInsetsDirectional EdgeInsetsDirectional::copyWith(double start, double top, double end, double bottom) const {
@@ -381,8 +381,8 @@ SkSize _MixedEdgeInsets::collapsedSize() const {
     return SkSize::Make(horizontal(), vertical());
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::flipped() const {
-    return new _MixedEdgeInsets(right_, left_, end_, start_, bottom_, top_);
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::flipped() const {
+    return std::make_shared<_MixedEdgeInsets>(right_, left_, end_, start_, bottom_, top_);
 }
 
 SkSize _MixedEdgeInsets::inflateSize(const SkSize& size) const {
@@ -393,8 +393,8 @@ SkSize _MixedEdgeInsets::deflateSize(const SkSize& size) const {
     return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::subtract(const EdgeInsetsGeometry& other) const {
-    return new _MixedEdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::subtract(const EdgeInsetsGeometry& other) const {
+    return std::make_shared<_MixedEdgeInsets>(
         left_ - other.left(),
         right_ - other.right(),
         start_ - other.start(),
@@ -404,8 +404,8 @@ EdgeInsetsGeometry* _MixedEdgeInsets::subtract(const EdgeInsetsGeometry& other) 
     );
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::add(const EdgeInsetsGeometry& other) const {
-    return new _MixedEdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::add(const EdgeInsetsGeometry& other) const {
+    return std::make_shared<_MixedEdgeInsets>(
         left_ + other.left(),
         right_ + other.right(),
         start_ + other.start(),
@@ -415,8 +415,8 @@ EdgeInsetsGeometry* _MixedEdgeInsets::add(const EdgeInsetsGeometry& other) const
     );
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
-    return new _MixedEdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::clamp(const EdgeInsetsGeometry& min, const EdgeInsetsGeometry& max) const {
+    return std::make_shared<_MixedEdgeInsets>(
         std::clamp(left_, min.left(), max.left()),
         std::clamp(right_, min.right(), max.right()),
         std::clamp(start_, min.start(), max.start()),
@@ -426,27 +426,27 @@ EdgeInsetsGeometry* _MixedEdgeInsets::clamp(const EdgeInsetsGeometry& min, const
     );
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator+(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator+(const EdgeInsetsGeometry& other) const {
     return add(other);
 }
-EdgeInsetsGeometry* _MixedEdgeInsets::operator-(const EdgeInsetsGeometry& other) const {
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator-(const EdgeInsetsGeometry& other) const {
     return subtract(other);
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator-() const {
-    return new _MixedEdgeInsets(-left_, -right_, -start_, -end_, -top_, -bottom_);
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator-() const {
+    return std::make_shared<_MixedEdgeInsets>(-left_, -right_, -start_, -end_, -top_, -bottom_);
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator*(double other) const {
-    return new _MixedEdgeInsets(left_ * other, right_ * other, start_ * other, end_ * other, top_ * other, bottom_ * other);
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator*(double other) const {
+    return std::make_shared<_MixedEdgeInsets>(left_ * other, right_ * other, start_ * other, end_ * other, top_ * other, bottom_ * other);
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator/(double other) const {
-    return new _MixedEdgeInsets(left_ / other, right_ / other, start_ / other, end_ / other, top_ / other, bottom_ / other);
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator/(double other) const {
+    return std::make_shared<_MixedEdgeInsets>(left_ / other, right_ / other, start_ / other, end_ / other, top_ / other, bottom_ / other);
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator/(int other) const {
-    return new _MixedEdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator/(int other) const {
+    return std::make_shared<_MixedEdgeInsets>(
         static_cast<int>(left_ / other),
         static_cast<int>(right_ / other),
         static_cast<int>(start_ / other),
@@ -456,8 +456,8 @@ EdgeInsetsGeometry* _MixedEdgeInsets::operator/(int other) const {
     );
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::operator%(double other) const {
-    return new _MixedEdgeInsets(
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::operator%(double other) const {
+    return std::make_shared<_MixedEdgeInsets>(
         std::fmod(left_, other),
         std::fmod(right_, other),
         std::fmod(start_, other),
@@ -495,8 +495,8 @@ EdgeInsets _MixedEdgeInsets::resolve(TextDirection direction) const {
     }
 }
 
-EdgeInsetsGeometry* _MixedEdgeInsets::clone() const {
-    return new _MixedEdgeInsets(left_, right_, start_, end_, top_, bottom_);
+std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::clone() const {
+    return std::make_shared<_MixedEdgeInsets>(left_, right_, start_, end_, top_, bottom_);
 }
 
 } // namespace keels
