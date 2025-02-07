@@ -67,7 +67,8 @@ if (enable_unittests) {
     sources = [
       "ut/gesture_detector_unittests.cc",
       "ut/pointer_router_unittests.cc",
-      "ut/velocity_tracker_unittests.cc"
+      "ut/velocity_tracker_unittests.cc",
+      "ut/gesture_arena_unittest.cc"
     ]
 
     deps = [
