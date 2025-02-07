@@ -28,6 +28,7 @@ void createRow(RowAttributes rowAttributes) {
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
   for (RenderObject obj in objLists[lastDepth]) {
+    // [TODO] handle flexible children
     subComponent = obj as RenderBox;
     subComponentList.add(subComponent);
   }
