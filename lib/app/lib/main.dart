@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/material.dart';
 import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'src/components/root_box.dart';
 import 'src/components/text.dart';
 import 'src/components/divider.dart';
@@ -16,6 +17,7 @@ import 'src/components/image.dart';
 import 'src/components/button.dart';
 import 'src/components/lazy_for_each.dart';
 import 'dart:ffi';
+// import 'src/helpers/semantics.dart';
 
 typedef InitCall = Void Function();
 typedef CppInitCall = void Function();
@@ -134,11 +136,32 @@ void main() {
   // // provide instance for binding
   // root = RenderingFlutterBinding.ensureInitialized();
 
+  // RenderBox child = createLazyForEachRenderObject(0);
+  // RenderFlex flex = RenderFlex(
+  //   direction: Axis.vertical,
+  //   textDirection: TextDirection.ltr,
+  //   mainAxisAlignment: MainAxisAlignment.center,
+  // );
+  // if (child is RenderScrollSemantics) {
+  //     flex.setupParentData(child);
+  //     final FlexParentData parentData = child.parentData as FlexParentData;
+  //     parentData.flex = 1;
+  // }
+  // List<RenderBox> subComponentList = [child];
+  // flex.addAll(subComponentList);
   // // Create the root RenderObject with a white background and a positioned child
   // RenderBox rootRenderObject = RenderDecoratedBox(
   //     decoration: const BoxDecoration(color: Color(0xFFFFFFFF)),
   //     child: RenderPositionedBox(
-  //       child: createLazyForEachRenderObject(0),
+  //       child:
+  //         RenderConstrainedBox(
+  //           additionalConstraints: BoxConstraints.tightFor(
+  //               width: 100, height: 100),
+  //           child: RenderDecoratedBox(
+  //               decoration: BoxDecoration(color: Color(0xFFFF0000)),
+  //               child: flex,
+  //           )
+  //         )
   //     ));
 
   // // Create the first RenderView with the root RenderObject
