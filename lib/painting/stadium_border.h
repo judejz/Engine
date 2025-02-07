@@ -3,16 +3,18 @@
 
 #include "borders.h"
 #include <string>
+
 namespace keels {
+
 class StadiumBorder : public OutlinedBorder {
 public:
     StadiumBorder(const BorderSide& side);
 
-    ShapeBorder* scale(double t) override;
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static StadiumBorder* lerp(StadiumBorder* a, StadiumBorder* b, double t);
+    static std::shared_ptr<StadiumBorder> lerp(std::shared_ptr<StadiumBorder> a, std::shared_ptr<StadiumBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -31,11 +33,11 @@ public:
     double circularity_;
     double eccentricity_;
 
-    ShapeBorder* scale(double t) override;
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static _StadiumToCircleBorder* lerp(_StadiumToCircleBorder* a, _StadiumToCircleBorder* b, double t);
+    static std::shared_ptr<_StadiumToCircleBorder> lerp(std::shared_ptr<_StadiumToCircleBorder> a, std::shared_ptr<_StadiumToCircleBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -54,11 +56,11 @@ public:
     std::string borderRadius_;
     double rectilinearity_;
 
-    ShapeBorder* scale(double t) override;
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static _StadiumToRoundedRectangleBorder* lerp(_StadiumToRoundedRectangleBorder* a, _StadiumToRoundedRectangleBorder* b, double t);
+    static std::shared_ptr<_StadiumToRoundedRectangleBorder> lerp(std::shared_ptr<_StadiumToRoundedRectangleBorder> a, std::shared_ptr<_StadiumToRoundedRectangleBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -69,5 +71,7 @@ public:
 
     BorderType getBorderType() const override;
 };
+
 } // namespace keels
+
 #endif // STADIUM_BORDER_H

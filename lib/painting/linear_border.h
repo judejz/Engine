@@ -5,7 +5,10 @@
 #include <string>
 #include <cmath>
 #include <iostream>
+#include <memory>
+
 namespace keels {
+
 class LinearBorderEdge {
 public:
     LinearBorderEdge(double size = 1.0, double alignment = 0.0);
@@ -13,7 +16,7 @@ public:
     double getSize() const { return size_; }
     double getAlignment() const { return alignment_; }
 
-    static LinearBorderEdge* lerp(LinearBorderEdge* a, LinearBorderEdge* b, double t);
+    static std::shared_ptr<LinearBorderEdge> lerp(std::shared_ptr<LinearBorderEdge> a, std::shared_ptr<LinearBorderEdge> b, double t);
 
     bool operator==(const LinearBorderEdge& other) const;
     bool operator!=(const LinearBorderEdge& other) const;
@@ -43,7 +46,7 @@ public:
 
 class LinearBorder : public OutlinedBorder {
 public:
-    LinearBorder(const BorderSide& side = BorderSide::none, LinearBorderEdge* start = nullptr, LinearBorderEdge* end = nullptr, LinearBorderEdge* top = nullptr, LinearBorderEdge* bottom = nullptr);
+    LinearBorder(const BorderSide& side = BorderSide::none, std::shared_ptr<LinearBorderEdge> start = nullptr, std::shared_ptr<LinearBorderEdge> end = nullptr, std::shared_ptr<LinearBorderEdge> top = nullptr, std::shared_ptr<LinearBorderEdge> bottom = nullptr);
 
     static LinearBorder start(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
     static LinearBorder end(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
@@ -52,19 +55,19 @@ public:
 
     static const LinearBorder none;
 
-    LinearBorderEdge* getStart() const { return start_; }
-    LinearBorderEdge* getEnd() const { return end_; }
-    LinearBorderEdge* getTop() const { return top_; }
-    LinearBorderEdge* getBottom() const { return bottom_; }
+    std::shared_ptr<LinearBorderEdge> getStart() const { return start_; }
+    std::shared_ptr<LinearBorderEdge> getEnd() const { return end_; }
+    std::shared_ptr<LinearBorderEdge> getTop() const { return top_; }
+    std::shared_ptr<LinearBorderEdge> getBottom() const { return bottom_; }
 
-    ShapeBorder* scale(double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
 
     std::string getDimensions() const override;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    LinearBorder copyWith(const BorderSide& side, LinearBorderEdge* start, LinearBorderEdge* end, LinearBorderEdge* top, LinearBorderEdge* bottom);
+    LinearBorder copyWith(const BorderSide& side, std::shared_ptr<LinearBorderEdge> start, std::shared_ptr<LinearBorderEdge> end, std::shared_ptr<LinearBorderEdge> top, std::shared_ptr<LinearBorderEdge> bottom);
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
@@ -82,10 +85,12 @@ public:
     }
 
 private:
-    LinearBorderEdge* start_;
-    LinearBorderEdge* end_;
-    LinearBorderEdge* top_;
-    LinearBorderEdge* bottom_;
+    std::shared_ptr<LinearBorderEdge> start_;
+    std::shared_ptr<LinearBorderEdge> end_;
+    std::shared_ptr<LinearBorderEdge> top_;
+    std::shared_ptr<LinearBorderEdge> bottom_;
 };
+
 } // namespace keels
+
 #endif // LINEAR_BORDER_H
