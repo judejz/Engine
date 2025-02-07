@@ -124,33 +124,33 @@ std::string ShapeBorder::getDimensions() const {
     return "0";
 }
 
-ShapeBorder* ShapeBorder::add(ShapeBorder* other, bool reversed) {
+std::shared_ptr<ShapeBorder> ShapeBorder::add(std::shared_ptr<ShapeBorder> other, bool reversed) {
     return nullptr;
 }
 
-ShapeBorder* ShapeBorder::operator+(ShapeBorder* other) {
-    return add(other) ? add(other) : (other->add(this, true) ? other->add(this, true) : new _CompoundBorder({other, this}));
+std::shared_ptr<ShapeBorder> ShapeBorder::operator+(std::shared_ptr<ShapeBorder> other) {
+    return add(other) ? add(other) : (other->add(std::shared_ptr<ShapeBorder>(this), true) ? other->add(std::shared_ptr<ShapeBorder>(this), true) : std::make_shared<_CompoundBorder>(std::vector<std::shared_ptr<ShapeBorder>>{other, std::shared_ptr<ShapeBorder>(this)}));
 }
 
-ShapeBorder* ShapeBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> ShapeBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
     return nullptr;
 }
 
-ShapeBorder* ShapeBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> ShapeBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
     return nullptr;
 }
 
-ShapeBorder* ShapeBorder::lerp(ShapeBorder* a, ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> ShapeBorder::lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
     return result ? result : (t < 0.5 ? a : b);
 }
 
@@ -182,34 +182,34 @@ std::string OutlinedBorder::getDimensions() const {
     return std::to_string(std::max(side_.getStrokeInset(), 0.0));
 }
 
-OutlinedBorder* OutlinedBorder::copyWith(const BorderSide& side) {
-    return new OutlinedBorder(side);
+std::shared_ptr<OutlinedBorder> OutlinedBorder::copyWith(const BorderSide& side) {
+    return std::make_shared<OutlinedBorder>(side);
 }
 
-ShapeBorder* OutlinedBorder::scale(double t) {
-    return new OutlinedBorder(side_.lerp(side_, BorderSide::none, t));
+std::shared_ptr<ShapeBorder> OutlinedBorder::scale(double t) {
+    return std::make_shared<OutlinedBorder>(side_.lerp(side_, BorderSide::none, t));
 }
 
-ShapeBorder* OutlinedBorder::lerpFrom(ShapeBorder* a, double t) {
+std::shared_ptr<ShapeBorder> OutlinedBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
     if (a == nullptr) {
         return scale(t);
     }
     return nullptr;
 }
 
-ShapeBorder* OutlinedBorder::lerpTo(ShapeBorder* b, double t) {
+std::shared_ptr<ShapeBorder> OutlinedBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
     if (b == nullptr) {
         return scale(1.0 - t);
     }
     return nullptr;
 }
 
-OutlinedBorder* OutlinedBorder::lerp(OutlinedBorder* a, OutlinedBorder* b, double t) {
+std::shared_ptr<OutlinedBorder> OutlinedBorder::lerp(std::shared_ptr<OutlinedBorder> a, std::shared_ptr<OutlinedBorder> b, double t) {
     if (a == b) {
         return a;
     }
-    ShapeBorder* result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return static_cast<OutlinedBorder*>(result ? result : (t < 0.5 ? a : b));
+    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
+    return std::static_pointer_cast<OutlinedBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
 std::string OutlinedBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
@@ -227,9 +227,9 @@ std::string OutlinedBorder::toString() const {
     return "OutlinedBorder(side: " + side_.toString() + ")";
 }
 
-_CompoundBorder::_CompoundBorder(const std::vector<ShapeBorder*>& borders) : borders_(borders) {
+_CompoundBorder::_CompoundBorder(const std::vector<std::shared_ptr<ShapeBorder>>& borders) : borders_(borders) {
     assert(borders_.size() >= 2);
-    assert(std::none_of(borders_.begin(), borders_.end(), [](ShapeBorder* border) { return dynamic_cast<_CompoundBorder*>(border); }));
+    assert(std::none_of(borders_.begin(), borders_.end(), [](std::shared_ptr<ShapeBorder> border) { return std::dynamic_pointer_cast<_CompoundBorder>(border); }));
 }
 
 std::string _CompoundBorder::getDimensions() const {
@@ -240,43 +240,43 @@ std::string _CompoundBorder::getDimensions() const {
     return dimensions;
 }
 
-ShapeBorder* _CompoundBorder::add(ShapeBorder* other, bool reversed) {
-    std::vector<ShapeBorder*> mergedBorders = borders_;
+std::shared_ptr<ShapeBorder> _CompoundBorder::add(std::shared_ptr<ShapeBorder> other, bool reversed) {
+    std::vector<std::shared_ptr<ShapeBorder>> mergedBorders = borders_;
     if (reversed) {
         mergedBorders.push_back(other);
     } else {
         mergedBorders.insert(mergedBorders.begin(), other);
     }
-    return new _CompoundBorder(mergedBorders);
+    return std::make_shared<_CompoundBorder>(mergedBorders);
 }
 
-ShapeBorder* _CompoundBorder::scale(double t) {
-    std::vector<ShapeBorder*> scaledBorders;
+std::shared_ptr<ShapeBorder> _CompoundBorder::scale(double t) {
+    std::vector<std::shared_ptr<ShapeBorder>> scaledBorders;
     for (const auto& border : borders_) {
-        scaledBorders.push_back(border->scale(t));
+               scaledBorders.push_back(border->scale(t));
     }
-    return new _CompoundBorder(scaledBorders);
+    return std::make_shared<_CompoundBorder>(scaledBorders);
 }
 
-ShapeBorder* _CompoundBorder::lerpFrom(ShapeBorder* a, double t) {
-    return _CompoundBorder::lerp(a, this, t);
+std::shared_ptr<ShapeBorder> _CompoundBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
+    return _CompoundBorder::lerp(a, std::shared_ptr<ShapeBorder>(this), t);
 }
 
-ShapeBorder* _CompoundBorder::lerpTo(ShapeBorder* b, double t) {
-    return _CompoundBorder::lerp(this, b, t);
+std::shared_ptr<ShapeBorder> _CompoundBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
+    return _CompoundBorder::lerp(std::shared_ptr<ShapeBorder>(this), b, t);
 }
 
-_CompoundBorder* _CompoundBorder::lerp(ShapeBorder* a, ShapeBorder* b, double t) {
+std::shared_ptr<_CompoundBorder> _CompoundBorder::lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t) {
     assert(a || b); // Not really necessary, but all call sites currently intend this.
-    std::vector<ShapeBorder*> aList = a ? std::vector<ShapeBorder*>{a} : std::vector<ShapeBorder*>{};
-    std::vector<ShapeBorder*> bList = b ? std::vector<ShapeBorder*>{b} : std::vector<ShapeBorder*>{};
-    std::vector<ShapeBorder*> results;
+    std::vector<std::shared_ptr<ShapeBorder>> aList = a ? std::vector<std::shared_ptr<ShapeBorder>>{a} : std::vector<std::shared_ptr<ShapeBorder>>{};
+    std::vector<std::shared_ptr<ShapeBorder>> bList = b ? std::vector<std::shared_ptr<ShapeBorder>>{b} : std::vector<std::shared_ptr<ShapeBorder>>{};
+    std::vector<std::shared_ptr<ShapeBorder>> results;
     int length = std::max(aList.size(), bList.size());
     for (int index = 0; index < length; index += 1) {
-        ShapeBorder* localA = (static_cast<size_t>(index) < aList.size()) ? aList[index] : nullptr;
-        ShapeBorder* localB = (static_cast<size_t>(index) < bList.size()) ? bList[index] : nullptr;
+        std::shared_ptr<ShapeBorder> localA = (static_cast<size_t>(index) < aList.size()) ? aList[index] : nullptr;
+        std::shared_ptr<ShapeBorder> localB = (static_cast<size_t>(index) < bList.size()) ? bList[index] : nullptr;
         if (localA && localB) {
-            ShapeBorder* localResult = localA->lerpTo(localB, t) ? localA->lerpTo(localB, t) : localB->lerpFrom(localA, t);
+            std::shared_ptr<ShapeBorder> localResult = localA->lerpTo(localB, t) ? localA->lerpTo(localB, t) : localB->lerpFrom(localA, t);
             if (localResult) {
                 results.push_back(localResult);
                 continue;
@@ -289,7 +289,7 @@ _CompoundBorder* _CompoundBorder::lerp(ShapeBorder* a, ShapeBorder* b, double t)
             results.push_back(localA->scale(1.0 - t));
         }
     }
-    return new _CompoundBorder(results);
+    return std::make_shared<_CompoundBorder>(results);
 }
 
 std::string _CompoundBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
@@ -309,7 +309,7 @@ void _CompoundBorder::paintInterior(const std::string& canvas, const std::string
 }
 
 bool _CompoundBorder::preferPaintInterior() const {
-    return std::all_of(borders_.begin(), borders_.end(), [](ShapeBorder* border) { return border->preferPaintInterior(); });
+    return std::all_of(borders_.begin(), borders_.end(), [](std::shared_ptr<ShapeBorder> border) { return border->preferPaintInterior(); });
 }
 
 void _CompoundBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {

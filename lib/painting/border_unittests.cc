@@ -204,11 +204,11 @@ TEST(BorderTest, Scale) {
     BorderSide yellowNone0(Color(0xFFFFFF00), 0.0, BorderStyle::none);
     Border b3 = Border(magenta3, BorderSide::none, BorderSide::none, BorderSide::none);
     Border b6 = Border(magenta6, BorderSide::none, BorderSide::none, BorderSide::none);
-    EXPECT_EQ(*static_cast<const Border*>(b3.scale(2.0)), b6);
+    EXPECT_EQ(*(static_cast<Border*>(b3.scale(2.0).get())), b6);
     Border bY0 = Border(BorderSide::none,BorderSide::none, BorderSide::none, yellowNone0);
-    EXPECT_EQ(*static_cast<const Border*>(bY0.scale(3.0)), bY0);
+    EXPECT_EQ(*(static_cast<Border*>(bY0.scale(3.0).get())), bY0);
     Border bY2 = Border(BorderSide::none, BorderSide::none, BorderSide::none, yellow2);
-    EXPECT_EQ(*static_cast<const Border*>(bY2.scale(0.0)), bY0);
+    EXPECT_EQ(*(static_cast<Border*>(bY2.scale(0.0).get())), bY0);
 }
 
 TEST(BorderTest, Dimensions) {
@@ -285,43 +285,43 @@ TEST(BorderTest, IsUniform) {
 }
 
 TEST(BorderTest, Lerp) {
-    Border visualWithTop10 = Border(BorderSide(Color(), 10.0));
-    Border atMinus100 = Border(BorderSide(Color(), 0.0), BorderSide(Color(), 300.0), BorderSide(), BorderSide());
-    Border at0 = Border(BorderSide(Color(), 100.0), BorderSide(Color(), 200.0), BorderSide(), BorderSide());
-    Border at25 = Border(BorderSide(Color(), 125.0), BorderSide(Color(), 175.0), BorderSide(), BorderSide());
-    Border at75 = Border(BorderSide(Color(), 175.0), BorderSide(Color(), 125.0), BorderSide(), BorderSide());
-    Border at100 = Border(BorderSide(Color(), 200.0), BorderSide(Color(), 100.0), BorderSide(), BorderSide());
-    Border at200 = Border(BorderSide(Color(), 300.0), BorderSide(Color(), 0.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> visualWithTop10 = std::make_shared<Border>(BorderSide(Color(), 10.0));
+    std::shared_ptr<Border> atMinus100 = std::make_shared<Border>(BorderSide(Color(), 0.0), BorderSide(Color(), 300.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> at0 = std::make_shared<Border>(BorderSide(Color(), 100.0), BorderSide(Color(), 200.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> at25 = std::make_shared<Border>(BorderSide(Color(), 125.0), BorderSide(Color(), 175.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> at75 = std::make_shared<Border>(BorderSide(Color(), 175.0), BorderSide(Color(), 125.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> at100 = std::make_shared<Border>(BorderSide(Color(), 200.0), BorderSide(Color(), 100.0), BorderSide(), BorderSide());
+    std::shared_ptr<Border> at200 = std::make_shared<Border>(BorderSide(Color(), 300.0), BorderSide(Color(), 0.0), BorderSide(), BorderSide());
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, -1.0), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, -1.0)), Border(BorderSide(Color(), 20.0)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, -1.0)), Border());
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, -1.0)), atMinus100);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, -1.0)), Border(BorderSide(Color(), 20.0)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, -1.0)), Border());
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, -1.0)), *atMinus100);
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, 0.0), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, 0.0)), Border(BorderSide(Color(), 10.0)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, 0.0)), Border());
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, 0.0)), at0);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, 0.0)), Border(BorderSide(Color(), 10.0)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, 0.0)), Border());
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, 0.0)), *at0);
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, 0.25), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, 0.25)), Border(BorderSide(Color(), 7.5)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, 0.25)), Border(BorderSide(Color(), 2.5)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, 0.25)), at25);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, 0.25)), Border(BorderSide(Color(), 7.5)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, 0.25)), Border(BorderSide(Color(), 2.5)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, 0.25)), *at25);
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, 0.75), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, 0.75)), Border(BorderSide(Color(), 2.5)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, 0.75)), Border(BorderSide(Color(), 7.5)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, 0.75)), at75);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, 0.75)), Border(BorderSide(Color(), 2.5)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, 0.75)), Border(BorderSide(Color(), 7.5)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, 0.75)), *at75);
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, 1.0), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, 1.0)), Border());
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, 1.0)), Border(BorderSide(Color(), 10.0)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, 1.0)), at100);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, 1.0)), Border());
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, 1.0)), Border(BorderSide(Color(), 10.0)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, 1.0)), *at100);
 
     EXPECT_EQ(Border::lerp(nullptr, nullptr, 2.0), nullptr);
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&visualWithTop10, nullptr, 2.0)), Border());
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(nullptr, &visualWithTop10, 2.0)), Border(BorderSide(Color(), 20.0)));
-    EXPECT_EQ(*static_cast<const Border*>(Border::lerp(&at0, &at100, 2.0)), at200);
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(visualWithTop10, nullptr, 2.0)), Border());
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(nullptr, visualWithTop10, 2.0)), Border(BorderSide(Color(), 20.0)));
+    EXPECT_EQ(*std::static_pointer_cast<Border>(Border::lerp(at0, at100, 2.0)), *at200);
 }
 
 TEST(BorderTest, ThrowsCorrectExceptionWithStrokeAlign) {

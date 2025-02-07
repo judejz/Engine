@@ -3,18 +3,21 @@
 
 #include "borders.h"
 #include <string>
+#include <memory>
+
 namespace keels {
+
 class RoundedRectangleBorder : public OutlinedBorder {
 public:
     RoundedRectangleBorder(const BorderSide& side, const std::string& borderRadius);
 
     std::string borderRadius_;
 
-    ShapeBorder* scale(double t) override;
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static RoundedRectangleBorder* lerp(RoundedRectangleBorder* a, RoundedRectangleBorder* b, double t);
+    static std::shared_ptr<RoundedRectangleBorder> lerp(std::shared_ptr<RoundedRectangleBorder> a, std::shared_ptr<RoundedRectangleBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -34,11 +37,11 @@ public:
     double circularity_;
     double eccentricity_;
 
-    ShapeBorder* scale(double t) override;
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static _RoundedRectangleToCircleBorder* lerp(_RoundedRectangleToCircleBorder* a, _RoundedRectangleToCircleBorder* b, double t);
+    static std::shared_ptr<_RoundedRectangleToCircleBorder> lerp(std::shared_ptr<_RoundedRectangleToCircleBorder> a, std::shared_ptr<_RoundedRectangleToCircleBorder> b, double t);
 
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
@@ -49,5 +52,7 @@ public:
 
     BorderType getBorderType() const override;
 };
+
 } // namespace keels
+
 #endif // ROUNDED_RECTANGLE_BORDER_H
