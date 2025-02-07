@@ -31,4 +31,5 @@ private:
     double velocity_;
 };
 } // namespace keels
+
 #endif // TOLERANCE_H

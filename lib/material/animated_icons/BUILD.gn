@@ -24,7 +24,6 @@ source_set("animated_icons") {
   deps = [
     "//flutter/lib/ui:ui",
     "//flutter/shell/platform/common:common_cpp_core",
-    "//flutter/shell/platform/common:common_cpp",
   ]
 
   include_dirs = [
@@ -41,7 +40,11 @@ source_set("animated_icons") {
   }
 }
 
+
 if (enable_unittests) {
+  test_fixtures("animated_fixtures") {
+    fixtures = []
+  }
   source_set("animated_icons_unittests_lib") {
     testonly = true
 
@@ -62,6 +65,7 @@ if (enable_unittests) {
     
     deps = [
       ":animated_icons_unittests_lib",
+      ":animated_fixtures",
       "$dart_src/runtime/bin:elf_loader",
       "//flutter/common",
       "//flutter/impeller",

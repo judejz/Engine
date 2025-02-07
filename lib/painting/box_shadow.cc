@@ -30,7 +30,7 @@ BoxShadow* BoxShadow::scale(double factor) const {
 }
 
 BoxShadow BoxShadow::lerp(const BoxShadow& a, const BoxShadow& b, double t) {
-    Color newColor = Color::lerp(a.color, b.color, t);
+    Color newColor = Color::lerp(&a.color, &b.color, t).value();
     Offset newOffset = Offset::lerp(&a.offset, &b.offset, t);
     double newBlurRadius = a.blurRadius + t * (b.blurRadius - a.blurRadius);
     double newSpreadRadius = a.spreadRadius + t * (b.spreadRadius - a.spreadRadius);

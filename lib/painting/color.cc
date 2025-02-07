@@ -1,13 +1,40 @@
 #include "color.h"
 #include <iostream>
+#include <cmath>
+#include <algorithm>
 
 namespace keels {
-Color Color::lerp(const Color& a, const Color& b, double t) {
-    uint32_t aValue = a.getValue();
-    uint32_t bValue = b.getValue();
-    uint32_t result = static_cast<uint32_t>((1.0 - t) * aValue + t * bValue);
-    return Color(result);
+static int _clampInt(int value, int min, int max) {
+    return std::clamp(value, min, max);
 }
+static double _lerpInt(int a, int b, double t) {
+    return a * (1.0 - t) + b * t;
+}
+
+static Color _scaleAlpha(const Color& color, double factor) {
+    return color.withAlpha(_clampInt(static_cast<int>(std::round(color.getAlpha() * factor)), 0, 255));
+}
+
+std::optional<Color> Color::lerp(const Color* a, const Color* b, double t) {
+    if (!b) {
+      if (!a) {
+        return std::nullopt;
+      } else {
+        return _scaleAlpha(*a, 1.0 - t);
+      }
+    } else {
+      if (!a) {
+        return _scaleAlpha(*b, t);
+      } else {
+        return std::optional<Color>(std::in_place,
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getAlpha(), b->getAlpha(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getRed(), b->getRed(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getGreen(), b->getGreen(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getBlue(), b->getBlue(), t))), 0, 255))
+        );
+      }
+    }
+  }
 
 Color Color::fromARGB(int a, int r, int g, int b) {
     return Color((a << 24) | (r << 16) | (g << 8) | b);

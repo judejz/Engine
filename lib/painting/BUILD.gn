@@ -32,8 +32,8 @@ source_set("painting") {
     "imageProvider.h",
     "strutStyle.cc",
     "strutStyle.h",
-    #"colors.cc",
-    #"colors.h",
+    "colors.cc",
+    "colors.h",
     #"circle_border.cpp",
     #"circle_border.h",
     "border_radius.cc",
@@ -79,14 +79,11 @@ source_set("painting") {
 
   deps = [
     "//flutter/lib/ui:ui",
-    "//flutter/shell/platform/common:common_cpp_core",
-    "//flutter/shell/platform/common:common_cpp",
     "//flutter/third_party/tonic",
     "//flutter/impeller",
   ]
 
   include_dirs = [
-    "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
     "//flutter/shell/platform/common",
     "//flutter/lib/gestures",
@@ -100,6 +97,9 @@ source_set("painting") {
 }
 
 if (enable_unittests) {
+  test_fixtures("painting_fixtures") {
+    fixtures = []
+  }
   source_set("painting_unittests_lib") {
     testonly = true
 
@@ -109,11 +109,14 @@ if (enable_unittests) {
       "border_unittests.cc",
       "box_fit_unittests.cc",
       "edge_insets_unittests.cc",
-      "fractional_offset_unittests.cc"
+      "fractional_offset_unittests.cc",
+      "colors_unittests.cc",
+      "border_side_unittests.cc",
     ]
 
     deps = [
       ":painting",
+      ":painting_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/third_party/tonic",
@@ -124,7 +127,6 @@ if (enable_unittests) {
 
   executable("painting_unittests") {
     testonly = true
-    
     deps = [
       ":painting_unittests_lib",
       "$dart_src/runtime/bin:elf_loader",

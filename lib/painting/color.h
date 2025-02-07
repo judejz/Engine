@@ -16,7 +16,7 @@ public:
 
     uint32_t getValue() const { return value; }
 
-    static Color lerp(const Color& a, const Color& b, double t);
+    static std::optional<Color> lerp(const Color* a, const Color* b, double t);
 
     static Color fromARGB(int a, int r, int g, int b);
 
