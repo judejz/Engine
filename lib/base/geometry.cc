@@ -442,6 +442,11 @@ std::string Rect::toString() const {
     return "Rect.fromLTRB(" + std::to_string(left) + ", " + std::to_string(top) + ", " + std::to_string(right) + ", " + std::to_string(bottom) + ")";
 }
 
+std::ostream& operator<<(std::ostream& os, const Rect& rect) {
+    os << "Rect(" << rect.left << ", " << rect.top << ", " << rect.right << ", " << rect.bottom << ")";
+    return os;
+}
+
 Radius::Radius() : x(0.0), y(0.0) {}
 Radius::Radius(double radius) : x(radius), y(radius) {}
 Radius::Radius(double x, double y) : x(x), y(y) {}
@@ -497,6 +502,14 @@ Radius Radius::lerp(const Radius* a, const Radius* b, double t) {
             return Radius(lerpDouble(a->x, b->x, t), lerpDouble(a->y, b->y, t));
         }
     }
+}
+
+Radius Radius::elliptical(double x, double y) {
+    return Radius(x, y);
+}
+
+Radius Radius::circular(double radius) {
+    return Radius(radius, radius);
 }
 
 bool Radius::operator==(const Radius& other) const {

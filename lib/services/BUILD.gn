@@ -69,6 +69,7 @@ source_set("services") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/lib/foundation",
   ]
 
   deps = [

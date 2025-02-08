@@ -203,6 +203,7 @@ group("unittests") {
       "//flutter/lib/material/animated_icons:animated_icons_unittests",
       "//flutter/lib/painting:painting_unittests",
       "//flutter/lib/physics:physics_unittests",
+      "//flutter/lib/material:material_unittests",
       "//flutter/runtime:dart_plugin_registrant_unittests",
       "//flutter/runtime:no_dart_plugin_registrant_unittests",
       "//flutter/runtime:runtime_unittests",

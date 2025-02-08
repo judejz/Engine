@@ -84,6 +84,19 @@ BorderRadius BorderRadius::copyWith(const Radius& topLeft, const Radius& topRigh
     return BorderRadius(topLeft, topRight, bottomLeft, bottomRight);
 }
 
+BorderRadius BorderRadius::only(
+    const Radius& topLeft,
+    const Radius& topRight,
+    const Radius& bottomLeft,
+    const Radius& bottomRight
+) {
+    return BorderRadius(topLeft, topRight, bottomLeft, bottomRight);
+}
+
+BorderRadius BorderRadius::all(const Radius& radius) {
+    return BorderRadius(radius, radius, radius, radius);
+}
+
 BorderRadiusDirectional::BorderRadiusDirectional(const Radius& radius)
     : topStart_(radius), topEnd_(radius), bottomStart_(radius), bottomEnd_(radius) {}
 
