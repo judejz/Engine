@@ -19,11 +19,11 @@
 // [TODO] remove comments below:
 // #include "cj_transitioneffect.h"
 
-// #include "bridge/cj_frontend/cppview/view_abstract.h"
+#include "bridge/cj_frontend/cppview/view_abstract.h"
 // #include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
 // #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 // #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
-// #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 // #include "core/common/container.h"
 // #include "core/components/common/properties/color.h"
 
@@ -421,8 +421,8 @@ CJ_EXPORT void FFISetHeightWithEmpty();
 // };
 // CJ_EXPORT void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJContentCoverOptions options);
 
-// CJ_EXPORT ExternalString FFIGetResourceString(NativeResourceObject obj);
-// CJ_EXPORT ExternalString FFIGetResourceMedia(NativeResourceObject obj);
+CJ_EXPORT ExternalString FFIGetResourceString(NativeResourceObject obj);
+CJ_EXPORT ExternalString FFIGetResourceMedia(NativeResourceObject obj);
 // CJ_EXPORT uint32_t FFIGetResourceColor(NativeResourceObject obj);
 // CJ_EXPORT RetDimension FFIGetResourceDimension(NativeResourceObject obj);
 // CJ_EXPORT double FFIGetResourceDouble(NativeResourceObject obj);
@@ -433,7 +433,7 @@ CJ_EXPORT void FFISetHeightWithEmpty();
 // CJ_EXPORT VectorStringHandle FFIGetResourceVectorString(NativeResourceObject obj);
 }
 
-// namespace OHOS::Ace {
+namespace OHOS::Ace {
 // bool ParseCjMedia(int64_t id, ResourceType type, const std::string& params, std::string& result);
 // bool ParseCjString(int64_t id, ResourceType type, const std::string& params, std::string& result);
 // bool ParseCjString(int64_t id, ResourceType type, int64_t count, const std::string& plural, std::string& result);
@@ -441,6 +441,6 @@ CJ_EXPORT void FFISetHeightWithEmpty();
 // bool ParseColorById(int64_t id, Color& color);
 // void ParseCJResponseRegion(CJResponseRegion value, std::vector<DimensionRect>& result);
 // void ParseVectorStringPtr(VectorStringPtr value, std::vector<DimensionRect>& result);
-// } // namespace OHOS::Ace
+} // namespace OHOS::Ace
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_VIEW_ABSTRACT_FFI_H

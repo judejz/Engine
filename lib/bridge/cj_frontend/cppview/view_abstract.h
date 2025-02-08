@@ -44,24 +44,23 @@
 // #include "core/components/theme/theme_manager.h"
 // #include "core/components/transform/transform_component.h"
 // #endif
-// #include "ffi_remote_data.h"
+#include "ffi_remote_data.h"
 
 // #include "core/gestures/tap_gesture.h"
 // #include "core/pipeline/base/component.h"
 
 #include "ace_engine_frameworks/base/utils/macros.h"
 
+extern "C" {
+struct NativeResourceObject {
+    const char* bundleName;
+    const char* moduleName;
+    int32_t id;
+    int32_t type;
+    const char* paramsJsonStr;
+};
+}
 // [TODO] remove
-// extern "C" {
-// struct NativeResourceObject {
-//     const char* bundleName;
-//     const char* moduleName;
-//     int32_t id;
-//     int32_t type;
-//     const char* paramsJsonStr;
-// };
-// }
-
 // namespace OHOS::Ace {
 // enum class ResourceType : uint32_t {
 //     COLOR = 10001,
@@ -102,11 +101,10 @@ enum class CJResponseType : int32_t {
     LONGPRESS,
 };
 
-// [TODO] remove, ViewAbstract is not used currently
-// class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-//     DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
-// public:
-//     ViewAbstract() : FFIData() {}
+class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
+    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+public:
+    ViewAbstract() : FFIData() {}
 
 //     template<typename T>
 //     static RefPtr<T> GetTheme()
@@ -140,8 +138,8 @@ enum class CJResponseType : int32_t {
 //     static bool ParseDollarResource(const std::string& resPath, std::string& targetModule, ResourceType& resType,
 //         std::string& resName, bool isParseType);
 
-//     static bool ParseCjString(NativeResourceObject& obj, std::string& result);
-//     static bool ParseCjMedia(NativeResourceObject& obj, std::string& result);
+    static bool ParseCjString(NativeResourceObject& obj, std::string& result);
+    static bool ParseCjMedia(NativeResourceObject& obj, std::string& result);
 //     static bool ParseCjColor(NativeResourceObject& obj, Color& result);
 //     static bool ParseCjDimension(
 //         NativeResourceObject& obj, CalcDimension& result, DimensionUnit defaultUnit, bool isSupportPercent = true);
@@ -188,10 +186,10 @@ enum class CJResponseType : int32_t {
 //         return false;
 //     }
 
-// private:
+private:
 //     static void CompleteResourceObjectInner(
 //         NativeResourceObject& obj, std::string& bundleName, std::string& moduleName, int32_t& resIdValue);
-//     static bool ParseCjMediaInternal(NativeResourceObject& obj, std::string& result);
-// };
+    static bool ParseCjMediaInternal(NativeResourceObject& obj, std::string& result);
+};
 } // namespace OHOS::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_ABSTRACT_H

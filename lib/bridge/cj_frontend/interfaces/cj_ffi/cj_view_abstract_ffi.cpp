@@ -1356,7 +1356,7 @@ void FfiOHOSAceFrameworkViewAbstractSetSize(double width, int32_t widthUnit, dou
 // {
 //     std::string result;
 //     if (!ParseCjString(id, static_cast<ResourceType>(type), param, result)) {
-//         LOGE("Parse String Failed.");
+//         // LOGE("Parse String Failed.");
 //     }
 //     return ::Utils::MallocCString(result);
 // }
@@ -1628,23 +1628,23 @@ void FfiOHOSAceFrameworkViewAbstractSetSize(double width, int32_t widthUnit, dou
 //         std::move(onWillDismissCallback), contentCoverParam);
 // }
 
-// ExternalString FFIGetResourceString(NativeResourceObject obj)
-// {
-//     std::string result;
-//     if (!ViewAbstract::ParseCjString(obj, result)) {
-//         LOGE("Parse string failed.");
-//     }
-//     return ::Utils::MallocCString(result);
-// }
+ExternalString FFIGetResourceString(NativeResourceObject obj)
+{
+    std::string result;
+    if (!ViewAbstract::ParseCjString(obj, result)) {
+        // LOGE("Parse string failed.");
+    }
+    return ::Utils::MallocCString(result);
+}
 
-// ExternalString FFIGetResourceMedia(NativeResourceObject obj)
-// {
-//     std::string result;
-//     if (!ViewAbstract::ParseCjMedia(obj, result)) {
-//         LOGE("Parse media failed.");
-//     }
-//     return ::Utils::MallocCString(result);
-// }
+ExternalString FFIGetResourceMedia(NativeResourceObject obj)
+{
+    std::string result;
+    if (!ViewAbstract::ParseCjMedia(obj, result)) {
+        // LOGE("Parse media failed.");
+    }
+    return ::Utils::MallocCString(result);
+}
 
 // uint32_t FFIGetResourceColor(NativeResourceObject obj)
 // {
@@ -1720,9 +1720,9 @@ void FfiOHOSAceFrameworkViewAbstractSetSize(double width, int32_t widthUnit, dou
 //     }
 //     return result;
 // }
-// }
+}
 
-// namespace OHOS::Ace {
+namespace OHOS::Ace {
 // bool ParseCjDimension(int64_t id, Dimension& result)
 // {
 //     auto themeConstants = ViewAbstract::GetThemeConstants();
