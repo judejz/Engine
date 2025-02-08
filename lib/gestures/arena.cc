@@ -81,7 +81,6 @@ void GestureArenaManager::sweep(int pointer) {
         return; // Arena is being held for a long-lived member
     }
     _debugLogDiagnostic(pointer, "Sweeping", state.get());
-    _arenas.erase(it);
     if (!state->members.empty()) {
         // First member wins
         _debugLogDiagnostic(pointer, "Winner: " + std::to_string(reinterpret_cast<uintptr_t>(state->members.front())));
@@ -91,6 +90,7 @@ void GestureArenaManager::sweep(int pointer) {
             state->members[i]->rejectGesture(pointer);
         }
     }
+    _arenas.erase(it);
 }
 
 void GestureArenaManager::hold(int pointer) {
@@ -137,11 +137,11 @@ void GestureArenaManager::_resolve(int pointer, GestureArenaMember* member, Gest
             break;
         case GestureDisposition::rejected:
             _debugLogDiagnostic(pointer, "Rejecting: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
-            state->members.erase(std::remove(state->members.begin(), state->members.end(), member), state->members.end());
             member->rejectGesture(pointer);
             if (!state->isOpen) {
                 _tryToResolveArena(pointer, state.get());
             }
+            state->members.erase(std::remove(state->members.begin(), state->members.end(), member), state->members.end());
             break;
     }
 }
@@ -168,22 +168,22 @@ void GestureArenaManager::_resolveByDefault(int pointer, _GestureArena* state) {
     assert(_arenas[pointer].get() == state);
     assert(!state->isOpen);
     assert(state->members.size() == 1);
-    _arenas.erase(pointer);
     _debugLogDiagnostic(pointer, "Default winner: " + std::to_string(reinterpret_cast<uintptr_t>(state->members.front())));
     state->members.front()->acceptGesture(pointer);
+    _arenas.erase(pointer);
 }
 
 void GestureArenaManager::_resolveInFavorOf(int pointer, _GestureArena* state, GestureArenaMember* member) {
     assert(state == _arenas[pointer].get());
     assert(!state->eagerWinner || state->eagerWinner == member);
     assert(!state->isOpen);
-    _arenas.erase(pointer);
     for (auto rejectedMember : state->members) {
         if (rejectedMember != member) {
             rejectedMember->rejectGesture(pointer);
         }
     }
     member->acceptGesture(pointer);
+    _arenas.erase(pointer);
 }
 
 bool GestureArenaManager::_debugLogDiagnostic(int pointer, const std::string& message, _GestureArena* state) {
@@ -251,14 +251,14 @@ void CombiningGestureArenaMember::resolve(GestureArenaMember* member, GestureDis
             _entry->resolve(disposition);
             break;
         case GestureDisposition::rejected:
-            _members.erase(std::remove_if(_members.begin(), _members.end(),
-                [member](const std::unique_ptr<GestureArenaMember>& m) {
-                    return m.get() == member;
-                }), _members.end());
             member->rejectGesture(_pointer);
             if (_members.empty()) {
                 _entry->resolve(disposition);
             }
+            _members.erase(std::remove_if(_members.begin(), _members.end(),
+                [member](const std::unique_ptr<GestureArenaMember>& m) {
+                    return m.get() == member;
+                }), _members.end());
             break;
     }
 }

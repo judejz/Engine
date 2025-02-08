@@ -72,6 +72,7 @@ if (enable_unittests) {
       "ut/lsq_solver_unittests.cc",
       "ut/pointer_router_unittests.cc",
       "ut/velocity_tracker_unittests.cc",
+      "ut/gesture_arena_unittest.cc"
     ]
 
     deps = [
