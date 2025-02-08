@@ -77,6 +77,15 @@ public:
 
     BorderRadius copyWith(const Radius& topLeft, const Radius& topRight, const Radius& bottomLeft, const Radius& bottomRight) const;
     BorderRadiusType getType() const override;
+
+    static BorderRadius only(
+        const Radius& topLeft = Radius::zero,
+        const Radius& topRight = Radius::zero,
+        const Radius& bottomLeft = Radius::zero,
+        const Radius& bottomRight = Radius::zero
+    );
+
+    static BorderRadius all(const Radius& radius);
 private:
     Radius topLeft_;
     Radius topRight_;

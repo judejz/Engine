@@ -1,8 +1,5 @@
 #include "text_style.h"
 namespace keels {
-// Color implementation
-Color::Color(int r, int g, int b, double a) : r(r), g(g), b(b), a(a) {}
-
 // FontWeight implementation
 FontWeight::FontWeight(Weight weight) : weight(weight) {}
 

@@ -1,29 +1,5 @@
 #include "colors.h"
 namespace keels {
-Color::Color(int red, int green, int blue, int alpha)
-    : red(red), green(green), blue(blue), alpha(alpha) {}
-
-bool Color::operator==(const Color& other) const {
-    return red == other.red && green == other.green && blue == other.blue && alpha == other.alpha;
-}
-
-bool Color::operator!=(const Color& other) const {
-    return !(*this == other);
-}
-
-Color Color::lerp(const Color& a, const Color& b, double t) {
-    int red = static_cast<int>(a.red + t * (b.red - a.red));
-    int green = static_cast<int>(a.green + t * (b.green - a.green));
-    int blue = static_cast<int>(a.blue + t * (b.blue - a.blue));
-    int alpha = static_cast<int>(a.alpha + t * (b.alpha - a.alpha));
-    return Color(red, green, blue, alpha);
-}
-
-std::ostream& operator<<(std::ostream& os, const Color& color) {
-    os << "Color(" << color.red << ", " << color.green << ", " << color.blue << ", " << color.alpha << ")";
-    return os;
-}
-
 HSVColor::HSVColor(double alpha, double hue, double saturation, double value)
     : alpha(alpha), hue(hue), saturation(saturation), value(value), color(0, 0, 0, static_cast<int>(alpha * 255)) {
     assert(alpha >= 0.0 && alpha <= 1.0);

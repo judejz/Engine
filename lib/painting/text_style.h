@@ -1,6 +1,7 @@
 #ifndef TEXT_STYLE_H
 #define TEXT_STYLE_H
 
+#include "color.h"
 #include <string>
 #include <vector>
 #include <optional>
@@ -8,13 +9,6 @@
 #include <unordered_map>
 #include <algorithm>
 namespace keels {
-class Color {
-public:
-    Color(int r, int g, int b, double a = 1.0);
-    int r, g, b;
-    double a;
-};
-
 class FontWeight {
 public:
     enum Weight {
