@@ -1,26 +1,13 @@
 #ifndef COLORS_H
 #define COLORS_H
 
+#include "color.h"
 #include <iostream>
 #include <map>
 #include <cmath>
 #include <cassert>
 #include <algorithm>
 namespace keels {
-class Color {
-public:
-    int red;
-    int green;
-    int blue;
-    int alpha;
-
-    Color(int red, int green, int blue, int alpha);
-    static Color lerp(const Color& a, const Color& b, double t);
-    bool operator==(const Color& other) const;
-    bool operator!=(const Color& other) const;
-    friend std::ostream& operator<<(std::ostream& os, const Color& color);
-};
-
 class HSVColor {
 public:
     double alpha;

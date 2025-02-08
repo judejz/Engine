@@ -170,6 +170,7 @@ public:
     bool operator==(const Rect& other) const;
     int hashCode() const;
     std::string toString() const;
+    friend std::ostream& operator<<(std::ostream& os, const Rect& rect);
 
     double left;
     double top;
@@ -197,6 +198,8 @@ public:
     Radius operator%(double operand) const;
 
     static Radius lerp(const Radius* a, const Radius* b, double t);
+    static Radius elliptical(double x, double y);
+    static Radius circular(double radius);
 
     bool operator==(const Radius& other) const;
     int hashCode() const;

@@ -13,6 +13,8 @@ public:
     Color() : value(0xFF000000) {}
     Color(int a, int r, int g, int b)
         : value(((a & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff)) {}
+    Color(int r, int g, int b)
+        : value(((255 & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) | (b & 0xff)) {}
 
     uint32_t getValue() const { return value; }
 
