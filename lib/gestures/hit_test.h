@@ -18,20 +18,22 @@ public:
     virtual void handleEvent(const PointerEvent& event, const HitTestEntry& entry) = 0;
 };
 
-class DummyHitTestTarget : public HitTestTarget {
+class _DummyHitTestTarget : public HitTestTarget {
 public:
     void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
 };
 
 class HitTestEntry {
 public:
-    HitTestEntry(std::shared_ptr<HitTestTarget> target, const Matrix4& transform = Matrix4::identity());
+    HitTestEntry(std::shared_ptr<HitTestTarget> target);
     std::shared_ptr<HitTestTarget> target() const;
     Matrix4 transform() const;
+    void setTransform(Matrix4 transform);
+    bool operator==(const HitTestEntry& other) const;
     friend class HitTestResult;
 private:
     std::shared_ptr<HitTestTarget> target_;
-    Matrix4 transform_;
+    std::shared_ptr<Matrix4> transform_;
 };
 
 class TransformPart {
@@ -66,8 +68,8 @@ private:
 class HitTestResult {
 public:
     HitTestResult();
-    HitTestResult(const HitTestResult& other);
-    void add(const HitTestEntry& entry);
+    static HitTestResult wrap(const HitTestResult& other);
+    void add(HitTestEntry& entry);
     const std::vector<HitTestEntry>& path() const;
     void pushTransform(const Matrix4& transform);
     void pushOffset(const Offset& offset);
@@ -75,9 +77,9 @@ public:
     Matrix4 lastTransform();
 private:
     void globalizeTransforms();
-    std::vector<HitTestEntry> path_;
-    std::vector<Matrix4> transforms_;
-    std::vector<std::unique_ptr<TransformPart>> localTransforms_;
+    std::shared_ptr<std::vector<HitTestEntry>> path_ = std::make_shared<std::vector<HitTestEntry>>();
+    std::shared_ptr<std::vector<Matrix4>> transforms_ = std::make_shared<std::vector<Matrix4>>();
+    std::shared_ptr<std::vector<std::unique_ptr<TransformPart>>> localTransforms_ = std::make_shared<std::vector<std::unique_ptr<TransformPart>>>();
 };
 
 class HitTestable {
