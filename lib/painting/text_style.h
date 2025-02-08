@@ -11,8 +11,13 @@ namespace keels {
 class Color {
 public:
     Color(int r, int g, int b, double a = 1.0);
+    Color(int value_);
+
     int r, g, b;
     double a;
+
+private:
+    int value_;
 };
 
 class FontWeight {

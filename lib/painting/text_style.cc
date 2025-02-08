@@ -3,6 +3,8 @@ namespace keels {
 // Color implementation
 Color::Color(int r, int g, int b, double a) : r(r), g(g), b(b), a(a) {}
 
+Color::Color(int value) : value_(value & 0xFFFFFFFF) {}
+
 // FontWeight implementation
 FontWeight::FontWeight(Weight weight) : weight(weight) {}
 
