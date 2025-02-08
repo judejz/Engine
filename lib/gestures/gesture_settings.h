@@ -23,7 +23,7 @@ public:
     bool operator!=(const DeviceGestureSettings& other) const;
 
     // ToString method
-    std::string ToString() const;
+    std::string toString() const;
 
 private:
     std::optional<double> touch_slop_;

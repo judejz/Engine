@@ -1,6 +1,6 @@
 #include "gesture_settings.h"
 #include <sstream>
-
+#include <string>
 namespace keels {
 
 DeviceGestureSettings::DeviceGestureSettings(std::optional<double> touchSlop)
@@ -30,5 +30,9 @@ bool DeviceGestureSettings::operator==(const DeviceGestureSettings& other) const
 bool DeviceGestureSettings::operator!=(const DeviceGestureSettings& other) const {
     return !(*this == other);
 }
-
+std::string DeviceGestureSettings::toString() const {
+    return "DeviceGestureSettings(touchSlop: " +
+            std::to_string(touch_slop_.has_value() ? touch_slop_.value() : 0.0) +
+            ")";
+}
 } // namespace keels

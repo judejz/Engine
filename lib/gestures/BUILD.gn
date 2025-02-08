@@ -9,33 +9,36 @@ import("//flutter/testing/testing.gni")
 source_set("gestures") {
   sources = [
     "arena.cc",
-    "gesture_detector.cc",
-    "gesture_settings.cc",
-    "hit_test.cc",
-    "long_press.cc",
-    "platform_dispatcher.cc",
-    "pointer_router.cc",
-    "pointer_signal_resolver.cc",
-    "recognizer.cc",
-    "velocity_tracker.cc",
     "arena.h",
+    "constants.h",
+    "debug.h",
     "duration.h",
     "gesture_binding.h",
+    "gesture_detector.cc",
     "gesture_detector.h",
+    "gesture_settings.cc",
     "gesture_settings.h",
     "gesture_types.h",
+    "hit_test.cc",
     "hit_test.h",
+    "long_press.cc",
     "long_press.h",
+    "lsq_solver.cc",
     "lsq_solver.h",
     "matrix4.h",
-    "offset.h",
+    # "offset.h",
+    "platform_dispatcher.cc",
     "platform_dispatcher.h",
     "pointer_event.h",
+    "pointer_router.cc",
     "pointer_router.h",
+    "pointer_signal_resolver.cc",
     "pointer_signal_resolver.h",
+    "recognizer.cc",
     "recognizer.h",
     "utils.h",
-    "velocity_tracker.h"
+    "velocity_tracker.cc",
+    "velocity_tracker.h",
   ]
 
   public_deps = [
@@ -44,8 +47,8 @@ source_set("gestures") {
   ]
 
   deps = [
-    "//flutter/lib/ui:ui",
     "//flutter/lib/base:base",
+    "//flutter/lib/ui:ui",
   ]
   include_dirs = [
     "//flutter/lib/gestures/",
@@ -66,22 +69,21 @@ if (enable_unittests) {
 
     sources = [
       "ut/gesture_detector_unittests.cc",
+      "ut/lsq_solver_unittests.cc",
       "ut/pointer_router_unittests.cc",
-      "ut/velocity_tracker_unittests.cc"
+      "ut/velocity_tracker_unittests.cc",
     ]
 
     deps = [
       ":gestures",
       "//flutter/common",
       "//flutter/shell/common",
-      "//flutter/third_party/tonic",
       "//flutter/testing",
+      "//flutter/third_party/tonic",
       "//third_party/googletest:gtest",
     ]
 
-    include_dirs = [
-      "//flutter/lib/gestures/",
-    ]
+    include_dirs = [ "//flutter/lib/gestures/" ]
   }
 
   executable("gestures_unittests") {
