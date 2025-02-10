@@ -2,12 +2,12 @@
 
 namespace keels {
 
-void PointerSignalResolver::registerCallback(const PointerSignalEvent& event, PointerSignalResolvedCallback callback) {
+void PointerSignalResolver::registerCallback(std::shared_ptr<PointerSignalEvent> event, std::shared_ptr<PointerSignalResolvedCallback> callback) {
     // Ensure the current event is empty or the same as the incoming event
-    assert(!_currentEvent.has_value() || _isSameEvent(_currentEvent.value(), event));
+    assert(!_currentEvent || _isSameEvent(_currentEvent, event));
 
     // If a callback is already registered, ignore subsequent registrations
-    if (_firstRegisteredCallback.has_value()) {
+    if (_firstRegisteredCallback) {
         return;
     }
 
@@ -16,19 +16,19 @@ void PointerSignalResolver::registerCallback(const PointerSignalEvent& event, Po
     _firstRegisteredCallback = callback;
 }
 
-void PointerSignalResolver::resolve(const PointerSignalEvent& event) {
+void PointerSignalResolver::resolve(std::shared_ptr<PointerSignalEvent> event) {
     // If no callback is registered, return immediately
-    if (!_firstRegisteredCallback.has_value()) {
-        assert(!_currentEvent.has_value());
+    if (!_firstRegisteredCallback) {
+        assert(!_currentEvent);
         return;
     }
 
     // Ensure the current event is the same as the incoming event
-    assert(_isSameEvent(_currentEvent.value(), event));
+    assert(_isSameEvent(_currentEvent, event));
 
-    if (_firstRegisteredCallback.has_value() && !_currentEvent.has_value()) {
+    if (_firstRegisteredCallback && !_currentEvent) {
         // Call the first registered callback
-        _firstRegisteredCallback.value()(_currentEvent.value());
+        (*_firstRegisteredCallback)(*_currentEvent);
     } else {
         std::cerr << "Error while resolving a PointerSignalEvent. "  << std::endl;
     }
@@ -38,10 +38,11 @@ void PointerSignalResolver::resolve(const PointerSignalEvent& event) {
     _currentEvent.reset();
 }
 
-bool PointerSignalResolver::_isSameEvent(const PointerSignalEvent& event1, const PointerSignalEvent& event2) const {
+bool _isSameEvent(std::shared_ptr<PointerSignalEvent> event1, std::shared_ptr<PointerSignalEvent> event2) {
     // Compare if two events are the same
-    return event1.pointer == event2.pointer &&
-           event1.timeStamp == event2.timeStamp;
+    std::shared_ptr<PointerEvent> original1 = event1->getOriginal() ? event1->getOriginal() : event1;
+    std::shared_ptr<PointerEvent> original2 = event2->getOriginal() ? event2->getOriginal() : event2;
+    return original1 == original2;
 }
 
 } // namespace keels

@@ -1,5 +1,5 @@
-#ifndef LONG_PRESS_H
-#define LONG_PRESS_H
+#ifndef FLUTTER_LIB_GESTURES_LONG_PRESS_H_
+#define FLUTTER_LIB_GESTURES_LONG_PRESS_H_
 
 #include <functional>
 #include <optional>
@@ -12,9 +12,6 @@
 #include "recognizer.h"
 namespace keels {
 
-constexpr int kPrimaryButton = 1;
-constexpr int kSecondaryButton = 2;
-constexpr int kTertiaryButton = 4;
 class LongPressDownDetails {
 public:
     LongPressDownDetails(const Offset& globalPosition = Offset::zero, 
@@ -135,4 +132,4 @@ private:
     std::unique_ptr<VelocityTracker> _velocityTracker;
 };
 } // namespace keels
-#endif // LONG_PRESS_H
+#endif // FLUTTER_LIB_GESTURES_LONG_PRESS_H_

@@ -1,5 +1,5 @@
-#ifndef EVENTS_H
-#define EVENTS_H
+#ifndef FLUTTER_LIB_GESTURES_EVENTS_H_
+#define FLUTTER_LIB_GESTURES_EVENTS_H_
 
 #include <cassert>
 #include <cmath>
@@ -1617,4 +1617,4 @@ private:
     double scale_;
 };
 }  // namespace keels
-#endif  // EVENTS_H
+#endif  // FLUTTER_LIB_GESTURES_EVENTS_H_

@@ -1,5 +1,5 @@
-#ifndef HIT_TEST_H
-#define HIT_TEST_H
+#ifndef FLUTTER_LIB_GESTURES_HIT_TEST_H_
+#define FLUTTER_LIB_GESTURES_HIT_TEST_H_
 
 #include <memory>
 #include <vector>
@@ -7,7 +7,7 @@
 #include "matrix4.h"
 // #include "offset.h"
 #include "flutter/lib/base/geometry.h"
-#include "pointer_event.h"
+#include "events.h"
 
 namespace keels {
 
