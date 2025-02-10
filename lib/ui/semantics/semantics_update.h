@@ -20,6 +20,9 @@ class SemanticsUpdate : public RefCountedDartWrappable<SemanticsUpdate> {
   static void create(Dart_Handle semantics_update_handle,
                      SemanticsNodeUpdates nodes,
                      CustomAccessibilityActionUpdates actions);
+  
+  static void create(SemanticsNodeUpdates nodes,
+                     CustomAccessibilityActionUpdates actions);
 
   SemanticsNodeUpdates takeNodes();
 
