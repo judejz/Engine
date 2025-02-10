@@ -116,7 +116,10 @@ public:
     bool operator==(const Matrix4& other) const {
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
-                if (data[i][j] != other.data[i][j]) {
+                if (std::abs(data[i][j] - other.data[i][j]) > epsilon) {
+                    std::cout << "Matrix4 not equal at (" << i << ", " << j << ")" << std::endl;
+                    std::cout << "this: " << data[i][j] << std::endl;
+                    std::cout << "other: " << other.data[i][j] << std::endl;
                     return false;
                 }
             }
@@ -165,10 +168,10 @@ public:
         double c = std::cos(radians);
         double s = std::sin(radians);
         data[0][0] = c;
-        data[0][1] = s;
+        data[0][1] = -s;
         data[0][2] = 0.0;
         data[0][3] = 0.0;
-        data[1][0] = -s;
+        data[1][0] = s;
         data[1][1] = c;
         data[1][2] = 0.0;
         data[1][3] = 0.0;
@@ -200,17 +203,17 @@ public:
 
     void translate(double x, double y, double z) {
         Matrix4 translateMatrix;
-        translateMatrix.data[0][3] = x;
-        translateMatrix.data[1][3] = y;
-        translateMatrix.data[2][3] = z;
+        translateMatrix.data[3][0] = x;
+        translateMatrix.data[3][1] = y;
+        translateMatrix.data[3][2] = z;
         *this = multiply(translateMatrix);
     }
 
     void leftTranslate(double x, double y, double z) {
         Matrix4 translateMatrix;
-        translateMatrix.data[3][0] = x;
-        translateMatrix.data[3][1] = y;
-        translateMatrix.data[3][2] = z;
+        translateMatrix.data[0][3] = x;
+        translateMatrix.data[1][3] = y;
+        translateMatrix.data[2][3] = z;
         *this = translateMatrix.multiply(*this);
     }
 
@@ -327,5 +330,6 @@ public:
 
 private:
     std::array<std::array<double, 4>, 4> data;
+    double epsilon{1e-6};
 };
 } // namespace keels

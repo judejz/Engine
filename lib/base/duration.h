@@ -32,6 +32,22 @@ public:
         return duration_ != other.duration_;
     }
 
+    bool operator <(const Duration& other) const {
+        return this->duration_ < other.duration_;
+    }
+
+    bool operator >(const Duration& other) const {
+        return this->duration_ > other.duration_;
+    }
+
+    bool operator <=(const Duration& other) const {
+        return this->duration_ <= other.duration_;
+    }
+
+    bool operator >=(const Duration& other) const {
+        return this->duration_ >= other.duration_;
+    }
+
     std::string toString() const {
         return "Duration(" + std::to_string(duration_) + " microseconds)";
     }

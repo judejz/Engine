@@ -12,10 +12,9 @@ void PointerRouter::removeRoute(int pointer, const PointerRoute& route) {
     for (auto it = routes.begin(); it != routes.end(); ) {
         if (it->first == route) {
             it = routes.erase(it);
-            break;
-        } else {
-            ++it;
+            continue;
         }
+        ++it;
     }
 }
 
@@ -33,10 +32,9 @@ void PointerRouter::removeGlobalRoute(const PointerRoute& route) {
     for (auto it = _globalRoutes.begin(); it != _globalRoutes.end(); ) {
         if (it->first == route) {
             it = _globalRoutes.erase(it);
-            break;
-        } else {
-            ++it;
+            continue;
         }
+        ++it;
     }
 }
 
@@ -48,36 +46,40 @@ int PointerRouter::debugGlobalRouteCount() const {
 #endif
 }
 
-void PointerRouter::_dispatch(const PointerEvent& event, const PointerRoute& route, std::shared_ptr<Matrix4> transform) {
-    std::shared_ptr<PointerEvent> transformedEvent = transform ? event.transformed(transform) : nullptr;
-    if (transformedEvent) {
-        route.route(*transformedEvent);
-    } else {
-        route.route(event);
-    }
+void PointerRouter::_dispatch(const std::shared_ptr<PointerEvent> event, const PointerRoute& route, std::shared_ptr<Matrix4> transform) {
+    std::shared_ptr<PointerEvent> transformedEvent = transform ? event->transformed(transform) : event;
+    std::cout << "Dispatching event to route " << route.id << std::endl;
+    route.route(transformedEvent);
 }
 
 void PointerRouter::_dispatchEventToRoutes(
-    const PointerEvent& event,
-    const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& routes
+    const std::shared_ptr<PointerEvent> event,
+    const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& rawRoutes,
+    const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& copyRoutes
 ) {
-    for (const auto& [route, transform] : routes) {
-        _dispatch(event, route, transform);
-    }
+    for (const auto& [route, transform] : copyRoutes) {
+        for (const auto& [rawRoute, refTransform] : rawRoutes) {
+            if (route.id == rawRoute.id) {
+                _dispatch(event, route, transform);
+            }
+        }
+    }   
 }
 
-void PointerRouter::route(const PointerEvent& event) {
+void PointerRouter::route(const std::shared_ptr<PointerEvent> event) {
     // Set flag indicating that events are being dispatched
     _isDispatching = true;
-
     // Dispatch event to routes
-    auto it = _routeMap.find(event.pointer);
+    auto it = _routeMap.find(event->getPointer());
+    
     if (it != _routeMap.end()) {
-        _dispatchEventToRoutes(event, it->second);
+        auto copy = it->second;
+        _dispatchEventToRoutes(event, it->second, copy);
     }
 
     // Dispatch event to global routes
-    _dispatchEventToRoutes(event, _globalRoutes);
+    auto copy2 = _globalRoutes;
+    _dispatchEventToRoutes(event, _globalRoutes, copy2);
 
     // Clear the flag
     _isDispatching = false;
