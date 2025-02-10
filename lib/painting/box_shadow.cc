@@ -1,30 +1,6 @@
 #include "box_shadow.h"
 
 namespace keels {
-Offset::Offset(double dx, double dy) : dx(dx), dy(dy) {}
-
-Offset Offset::operator*(double factor) const {
-    return Offset(dx * factor, dy * factor);
-}
-
-Offset Offset::lerp(const Offset& a, const Offset& b, double t) {
-    double dx = a.dx + t * (b.dx - a.dx);
-    double dy = a.dy + t * (b.dy - a.dy);
-    return Offset(dx, dy);
-}
-
-bool Offset::operator==(const Offset& other) const {
-    return dx == other.dx && dy == other.dy;
-}
-
-bool Offset::operator!=(const Offset& other) const {
-    return !(*this == other);
-}
-
-std::ostream& operator<<(std::ostream& os, const Offset& offset) {
-    os << "Offset(" << offset.dx << ", " << offset.dy << ")";
-    return os;
-}
 
 Shadow::Shadow(const Color& color, const Offset& offset, double blurRadius)
     : color(color), offset(offset), blurRadius(blurRadius) {}
@@ -41,10 +17,10 @@ bool Shadow::operator!=(const Shadow& other) const {
     return !(*this == other);
 }
 
-std::ostream& operator<<(std::ostream& os, const Shadow& shadow) {
-    os << "Shadow(" << shadow.color << ", " << shadow.offset << ", " << shadow.blurRadius << ")";
-    return os;
-}
+// std::ostream& operator<<(std::ostream& os, const Shadow& shadow) {
+//     os << "Shadow(" << shadow.color << ", " << shadow.offset << ", " << shadow.blurRadius << ")";
+//     return os;
+// }
 
 BoxShadow::BoxShadow(const Color& color, const Offset& offset, double blurRadius, double spreadRadius, BlurStyle blurStyle)
     : Shadow(color, offset, blurRadius), spreadRadius(spreadRadius), blurStyle(blurStyle) {}
@@ -55,7 +31,7 @@ BoxShadow* BoxShadow::scale(double factor) const {
 
 BoxShadow BoxShadow::lerp(const BoxShadow& a, const BoxShadow& b, double t) {
     Color newColor = Color::lerp(a.color, b.color, t);
-    Offset newOffset = Offset::lerp(a.offset, b.offset, t);
+    Offset newOffset = Offset::lerp(&a.offset, &b.offset, t);
     double newBlurRadius = a.blurRadius + t * (b.blurRadius - a.blurRadius);
     double newSpreadRadius = a.spreadRadius + t * (b.spreadRadius - a.spreadRadius);
     BlurStyle newBlurStyle = a.blurStyle == BlurStyle::normal ? b.blurStyle : a.blurStyle;
@@ -85,8 +61,8 @@ bool BoxShadow::operator!=(const BoxShadow& other) const {
     return !(*this == other);
 }
 
-std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow) {
-    os << "BoxShadow(" << shadow.color << ", " << shadow.offset << ", " << shadow.blurRadius << ", " << shadow.spreadRadius << ", " << static_cast<int>(shadow.blurStyle) << ")";
-    return os;
-}
+// std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow) {
+//     os << "BoxShadow(" << shadow.color << ", " << shadow.offset << ", " << shadow.blurRadius << ", " << shadow.spreadRadius << ", " << static_cast<int>(shadow.blurStyle) << ")";
+//     return os;
+// }
 } // namespace keels

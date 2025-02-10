@@ -60,8 +60,8 @@ void PanGestureRecognizer::handlePointerCancel(const flutter::PointerData& event
 
 void PanGestureRecognizer::reset() {
   has_started_ = false;
-  start_position_ = Offset::zero();
-  last_position_ = Offset::zero();
+  start_position_ = Offset::zero;
+  last_position_ = Offset::zero;
   velocity_tracker_.reset();
 }
 

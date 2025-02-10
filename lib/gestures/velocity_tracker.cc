@@ -1,7 +1,7 @@
 #include "velocity_tracker.h"
 #include "lsq_solver.h"
 namespace keels {
-const Velocity Velocity::zero = Velocity(Offset::Zero());
+const Velocity Velocity::zero = Velocity(Offset::zero);
 
 void VelocityTracker::addPosition(const Duration& time, const Offset& position) {
     lastSampleTime = std::chrono::steady_clock::now();
@@ -13,7 +13,7 @@ std::optional<VelocityEstimate> VelocityTracker::getVelocityEstimate() {
     auto now = std::chrono::steady_clock::now();
     auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(now - lastSampleTime).count();
     if (elapsed > assumePointerMoveStoppedMilliseconds) {
-        return VelocityEstimate(Offset::Zero(), 1.0, Duration::Zero(), Offset::Zero());
+        return VelocityEstimate(Offset::zero, 1.0, Duration::Zero(), Offset::zero);
     }
 
     std::vector<double> x, y, w, time;
@@ -42,8 +42,8 @@ std::optional<VelocityEstimate> VelocityTracker::getVelocityEstimate() {
         }
 
         oldestSample = sample.value();
-        x.push_back(sample->point.GetX());
-        y.push_back(sample->point.GetY());
+        x.push_back(sample->point.dx());
+        y.push_back(sample->point.dy());
         w.push_back(1.0);
         time.push_back(-age);
         currentIndex = (currentIndex == 0 ? historySize : currentIndex) - 1;
@@ -69,7 +69,7 @@ std::optional<VelocityEstimate> VelocityTracker::getVelocityEstimate() {
     }
 
     return VelocityEstimate(
-        Offset::Zero(),
+        Offset::zero,
         1.0,
         newestSample->time - oldestSample.time,
         newestSample->point - oldestSample.point
@@ -78,7 +78,7 @@ std::optional<VelocityEstimate> VelocityTracker::getVelocityEstimate() {
 
 Velocity VelocityTracker::getVelocity() {
     auto estimate = getVelocityEstimate();
-    if (!estimate.has_value() || estimate->pixelsPerSecond == Offset::Zero()) {
+    if (!estimate.has_value() || estimate->pixelsPerSecond == Offset::zero) {
         return Velocity::zero;
     }
     return Velocity(estimate->pixelsPerSecond);

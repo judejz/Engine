@@ -4,7 +4,7 @@
 #include <cmath>
 #include <vector>
 #include <algorithm>
-#include "offset.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
 // Base class for parametric curves
@@ -316,14 +316,14 @@ protected:
         Offset p2 = controlPoints_[i + 2];
         Offset p3 = controlPoints_[i + 3];
         return Offset(
-            0.5 * ((2 * p1.GetX()) +
-                   (-p0.GetX() + p2.GetX()) * localT +
-                   (2 * p0.GetX() - 5 * p1.GetX() + 4 * p2.GetX() - p3.GetX()) * t2 +
-                   (-p0.GetX() + 3 * p1.GetX() - 3 * p2.GetX() + p3.GetX()) * t3),
-            0.5 * ((2 * p1.GetY()) +
-                   (-p0.GetY() + p2.GetY()) * localT +
-                   (2 * p0.GetY() - 5 * p1.GetY() + 4 * p2.GetY() - p3.GetY()) * t2 +
-                   (-p0.GetY() + 3 * p1.GetY() - 3 * p2.GetY() + p3.GetY()) * t3)
+            0.5 * ((2 * p1.dx()) +
+                   (-p0.dx() + p2.dx()) * localT +
+                   (2 * p0.dx() - 5 * p1.dx() + 4 * p2.dx() - p3.dx()) * t2 +
+                   (-p0.dx() + 3 * p1.dx() - 3 * p2.dx() + p3.dx()) * t3),
+            0.5 * ((2 * p1.dy()) +
+                   (-p0.dy() + p2.dy()) * localT +
+                   (2 * p0.dy() - 5 * p1.dy() + 4 * p2.dy() - p3.dy()) * t2 +
+                   (-p0.dy() + 3 * p1.dy() - 3 * p2.dy() + p3.dy()) * t3)
         );
     }
 

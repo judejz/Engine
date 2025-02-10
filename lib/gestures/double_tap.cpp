@@ -48,7 +48,7 @@ void DoubleTapGestureRecognizer::handlePointerCancel(const flutter::PointerData&
 
 void DoubleTapGestureRecognizer::reset() {
   first_tap_time_ = 0;
-  first_tap_position_ = Offset::zero();
+  first_tap_position_ = Offset::zero;
   timer_.reset();
 }
 
