@@ -132,10 +132,9 @@ void SemanticsUpdateBuilder::updateCustomAction(int id,
   actions_[id] = action;
 }
 
-void SemanticsUpdateBuilder::build(Dart_Handle semantics_update_handle) {
-  SemanticsUpdate::create(semantics_update_handle, std::move(nodes_),
-                          std::move(actions_));
-  ClearDartWrapper();
+void SemanticsUpdateBuilder::build() {
+  SemanticsUpdate::create(std::move(nodes_), std::move(actions_));
+  // ClearDartWrapper();
 }
 
 }  // namespace flutter

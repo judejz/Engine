@@ -21,10 +21,9 @@ class SemanticsUpdateBuilder
   FML_FRIEND_MAKE_REF_COUNTED(SemanticsUpdateBuilder);
 
  public:
-  static void Create(Dart_Handle wrapper) {
+  static void Create() {
     UIDartState::ThrowIfUIOperationsProhibited();
     auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
-    res->AssociateWithDartWrapper(wrapper);
   }
 
   ~SemanticsUpdateBuilder() override;
@@ -72,7 +71,7 @@ class SemanticsUpdateBuilder
                           std::string hint,
                           int overrideId);
 
-  void build(Dart_Handle semantics_update_handle);
+  void build();
 
  private:
   explicit SemanticsUpdateBuilder();
