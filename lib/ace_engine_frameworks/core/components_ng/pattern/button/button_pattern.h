@@ -49,10 +49,10 @@ public:
     //     isApplyShadow_ = shadow;
     // }
 
-    // bool IsAtomicNode() const override
-    // {
-    //     return false;
-    // }
+    bool IsAtomicNode() const override
+    {
+        return false;
+    }
 
     // RefPtr<EventHub> CreateEventHub() override
     // {
@@ -64,10 +64,10 @@ public:
     //     return MakeRefPtr<ButtonLayoutAlgorithm>();
     // }
 
-    // RefPtr<LayoutProperty> CreateLayoutProperty() override
-    // {
-    //     return MakeRefPtr<ButtonLayoutProperty>();
-    // }
+    RefPtr<LayoutProperty> CreateLayoutProperty() override
+    {
+        return MakeRefPtr<ButtonLayoutProperty>();
+    }
 
     // FocusPattern GetFocusPattern() const override
     // {
