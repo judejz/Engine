@@ -1,10 +1,9 @@
-# Copyright 2013 The Flutter Authors. All rights reserved.
+# Copyright (c) 2025 Huawei Device Co., Ltd.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//flutter/build/zip_bundle.gni")
 import("//flutter/common/config.gni")
-import("//flutter/impeller/tools/impeller.gni")
-import("//flutter/shell/config.gni")
 import("//flutter/testing/testing.gni")
 
 if (is_fuchsia) {
@@ -37,6 +36,8 @@ source_set("rendering") {
     "mouse_tracker.h",
     "service_extensions.h",
     "box.h",
+    "layer.h",
+    "layer.cc",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -50,6 +51,7 @@ source_set("rendering") {
   ]
 
   deps = [
+    "//flutter/lib/base:base",
     "//flutter/common",
     "//flutter/fml",
     "//flutter/third_party/rapidjson",
@@ -66,6 +68,7 @@ if (enable_unittests) {
 
     sources = [
       "binding_unittest.cc",
+      "layers_test.cc",
     ]
 
     deps = [

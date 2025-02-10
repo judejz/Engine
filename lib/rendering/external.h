@@ -16,6 +16,9 @@
 #include <future>
 #include <cassert>
 #include <variant>
+#include "../base/geometry.h"
+#include "../base/matrix4.h"
+
 namespace keels {
 // gestures/events.dart
 struct PointerEvent{
@@ -25,15 +28,15 @@ struct PointerEvent{
 class HitTestResult {
     // TODO
 };
+// // Engine/lib/ui/geometry.dart
+// class Offset {
+//     // TODO
+// };
 // Engine/lib/ui/geometry.dart
-class Offset {
-    // TODO
-};
-// Engine/lib/ui/geometry.dart
-struct Size{
-    int64_t x;
-    int64_t y;
-};
+// struct Size{
+//     int64_t x;
+//     int64_t y;
+// };
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
@@ -222,6 +225,87 @@ class HitTestable {
 };
 struct ChildType {
     int64_t x;
+};
+
+enum class Clip {
+    hardEdge,
+    antiAlias,
+    antiAliasWithSaveLayer,
+    none
+};
+
+class Picture {
+public:
+    Picture(const std::string& description) : _description(description) {
+        std::cout << "Picture created: " << _description << std::endl;
+    }
+
+    ~Picture() {
+        std::cout << "Picture disposed: " << _description << std::endl;
+    }
+
+    void dispose() {
+        std::cout << "Picture dispose(): " << _description << std::endl;
+    }
+
+    std::string getDescription() const {
+        return _description;
+    }
+
+private:
+    std::string _description;
+};
+
+class EngineLayer {
+public:
+    void dispose() {
+        std::cout << "Disposing EngineLayer" << std::endl;
+    }
+};
+
+class Scene {
+
+};
+
+class SceneBuilder {
+public:
+    void addRetained(std::shared_ptr<EngineLayer> layer) {
+        std::cout << "Adding retained EngineLayer" << std::endl;
+    }
+
+    void addLayer(std::shared_ptr<EngineLayer> layer) {
+        std::cout << "Adding EngineLayer to scene" << std::endl;
+    }
+
+    Scene build() {
+        Scene scene;
+        return scene;
+    }
+
+    void addPicture(
+        Offset offset, std::shared_ptr<Picture> picture, bool isComplexHint = false, bool willChangeHine = false) {}
+};
+
+class Path{
+public:
+    Rect getBounds() { 
+        Rect rect(0, 0, 0, 0);
+        return rect;
+    }
+    bool operator==(const Path& other) const {
+        return false;
+    }
+};
+
+class ColorFilter {
+public:
+    bool operator==(const ColorFilter& other) const {
+        return false;
+    }
+};
+
+class Image {
+
 };
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H
