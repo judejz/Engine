@@ -200,6 +200,7 @@ group("unittests") {
       "//flutter/lib/services:services_unittests",
       "//flutter/lib/gestures:gestures_unittests",
       "//flutter/lib/animation:animation_unittests",
+      "//flutter/lib/rendering:rendering_unittests",
       "//flutter/lib/cupertino:cupertino_unittests",
       "//flutter/lib/material/animated_icons:animated_icons_unittests",
       "//flutter/lib/painting:painting_unittests",
