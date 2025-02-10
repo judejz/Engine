@@ -9,13 +9,15 @@ GestureRecognizer::GestureRecognizer(
     std::optional<AllowedButtonsFilter> allowedButtonsFilter
 ) : debugOwner(debugOwner), supportedDevices(supportedDevices) {
     if (allowedButtonsFilter.has_value()) {
-        this->allowedButtonsFilter = allowedButtonsFilter.value();
+        this->_allowedButtonsFilter = allowedButtonsFilter.value();
     } else {
-        this->allowedButtonsFilter = nullptr; // Or set a default filter
+        this->_allowedButtonsFilter = nullptr; // Or set a default filter
     }
 }
 
 GestureRecognizer::~GestureRecognizer() {}
+
+bool GestureRecognizer::_defaultButtonAcceptBehavior(int buttons) { return true; }
 
 void GestureRecognizer::addPointerPanZoom(const PointerPanZoomStartEvent& event) {
     if (isPointerPanZoomAllowed(event)) {
@@ -42,38 +44,38 @@ std::string GestureRecognizer::debugDescription() const {
 }
 
 void GestureRecognizer::addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) {
-    // Handle allowed pointer event
+    // [TODO] Handle allowed pointer event
 }
 
 void GestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    // Handle allowed pointer event
+    // [TODO] Handle allowed pointer event
 }
 
 void GestureRecognizer::handleNonAllowedPointer(const PointerDownEvent& event) {
-    // Handle non-allowed pointer event
+    // [TODO] Handle non-allowed pointer event
 }
 
 void GestureRecognizer::handleNonAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) {
-    // Handle non-allowed pointer event
+    // [TODO] Handle non-allowed pointer event
 }
 
 bool GestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
-    if (allowedButtonsFilter) {
-        return allowedButtonsFilter(event.buttons);
+    if (_allowedButtonsFilter) {
+        return _allowedButtonsFilter(event.buttons);
     }
     return true;
 }
 
 bool GestureRecognizer::isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event) {
-    if (allowedButtonsFilter) {
-        return allowedButtonsFilter(event.buttons);
+    if (_allowedButtonsFilter) {
+        return _allowedButtonsFilter(event.buttons);
     }
     return true;
 }
 
 PointerDeviceKind GestureRecognizer::getKindForPointer(int pointer) const {
-    auto it = pointerToKind.find(pointer);
-    if (it != pointerToKind.end()) {
+    auto it = _pointerToKind.find(pointer);
+    if (it != _pointerToKind.end()) {
         return it->second;
     }
     return PointerDeviceKind::Unknown;
@@ -95,26 +97,43 @@ OneSequenceGestureRecognizer::OneSequenceGestureRecognizer(
 
 OneSequenceGestureRecognizer::~OneSequenceGestureRecognizer() {}
 
+void OneSequenceGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
+    startTrackingPointer(event.pointer, *event.transform);
+}
+
+void OneSequenceGestureRecognizer::handleEvent(const PointerEvent& event) {
+    // [TODO] Handle event
+}
+
+void OneSequenceGestureRecognizer::handleNonAllowedPointer(const PointerDownEvent& event) {
+    // [TODO] Handle non-allowed pointer event
+}
+
 void OneSequenceGestureRecognizer::acceptGesture(int pointer) {
-    auto it = entries.find(pointer);
-    if (it != entries.end()) {
+    // [TODO] differ from dart
+    auto it = _entries.find(pointer);
+    if (it != _entries.end()) {
         it->second.accept();
     }
 }
 
 void OneSequenceGestureRecognizer::rejectGesture(int pointer) {
-    auto it = entries.find(pointer);
-    if (it != entries.end()) {
+    auto it = _entries.find(pointer);
+    if (it != _entries.end()) {
         it->second.reject();
     }
 }
 
 void OneSequenceGestureRecognizer::didStopTrackingLastPointer(int pointer) {
-    trackedPointers.erase(pointer);
+    _trackedPointers.erase(pointer);
+}
+
+void OneSequenceGestureRecognizer::dispose() {
+    // [TODO] Release resources
 }
 
 void OneSequenceGestureRecognizer::resolve(GestureDisposition disposition) {
-    for (auto& entry : entries) {
+    for (auto& entry : _entries) {
         if (disposition == GestureDisposition::accepted) {
             entry.second.accept();
         } else {
@@ -124,8 +143,8 @@ void OneSequenceGestureRecognizer::resolve(GestureDisposition disposition) {
 }
 
 void OneSequenceGestureRecognizer::resolvePointer(int pointer, GestureDisposition disposition) {
-    auto it = entries.find(pointer);
-    if (it != entries.end()) {
+    auto it = _entries.find(pointer);
+    if (it != _entries.end()) {
         if (disposition == GestureDisposition::accepted) {
             it->second.accept();
         } else {
@@ -138,8 +157,8 @@ void OneSequenceGestureRecognizer::startTrackingPointer(int pointer, Matrix4 tra
 }
 
 void OneSequenceGestureRecognizer::stopTrackingPointer(int pointer) {
-    trackedPointers.erase(pointer);
-    entries.erase(pointer);
+    _trackedPointers.erase(pointer);
+    _entries.erase(pointer);
 }
 
 void OneSequenceGestureRecognizer::stopTrackingIfPointerNoLongerDown(const PointerEvent& event) {
@@ -163,16 +182,36 @@ PrimaryPointerGestureRecognizer::PrimaryPointerGestureRecognizer(
 
 PrimaryPointerGestureRecognizer::~PrimaryPointerGestureRecognizer() {}
 
-void PrimaryPointerGestureRecognizer::handlePrimaryPointer(const PointerEvent& event) {
-    // Handle primary pointer event
+void PrimaryPointerGestureRecognizer::acceptGesture(int pointer) {
+    if (primaryPointer.has_value() && pointer == primaryPointer.value()) {
+        _stopTimer();
+        _gestureAccepted = true;
+    } else {
+        std::cerr << "Warning: primaryPointer is not set." << std::endl;
+        return;
+    }
 }
 
-void PrimaryPointerGestureRecognizer::didExceedDeadline() {
-    // Handle timeout
+void PrimaryPointerGestureRecognizer::rejectGesture(int pointer) {
+    if (primaryPointer.has_value() && pointer == primaryPointer.value() && state == GestureRecognizerState::possible) {
+        _stopTimer();
+        state = GestureRecognizerState::defunct;
+    } else {
+        std::cerr << "Warning: primaryPointer is not set." << std::endl;
+        return;
+    }
 }
 
-void PrimaryPointerGestureRecognizer::didExceedDeadlineWithEvent(const PointerEvent& event) {
-    // Handle timeout with event
+void PrimaryPointerGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
+    OneSequenceGestureRecognizer::addAllowedPointer(event);
+    if (state == GestureRecognizerState::ready) {
+        state = GestureRecognizerState::possible;
+        primaryPointer  = event.pointer;
+        initialPosition = OffsetPair(event.localPosition, event.position);
+        if (deadline.has_value()) {
+            // [TODO]
+        }
+    }
 }
 
 void PrimaryPointerGestureRecognizer::handleEvent(const PointerEvent& event) {
@@ -181,8 +220,8 @@ void PrimaryPointerGestureRecognizer::handleEvent(const PointerEvent& event) {
             primaryPointer = event.pointer;
             initialPosition = OffsetPair::fromEventPosition(event);
             if (deadline.has_value()) {
-                timer = std::make_unique<Timer>();
-                timer->start(std::chrono::milliseconds(deadline.value().inMilliseconds()), [&]() {
+                _timer = std::make_unique<Timer>();
+                _timer->start(std::chrono::milliseconds(deadline.value().inMilliseconds()), [&]() {
                     didExceedDeadlineWithEvent(event);
                 });
             }
@@ -193,17 +232,52 @@ void PrimaryPointerGestureRecognizer::handleEvent(const PointerEvent& event) {
         }
     } else if (event.getType() == PointerEventType::kPointerUp || event.getType() == PointerEventType::kPointerCancel) {
         if (primaryPointer == event.pointer) {
-            stopTimer();
+            _stopTimer();
             primaryPointer = std::nullopt;
             initialPosition = std::nullopt;
         }
     }
 }
 
-void PrimaryPointerGestureRecognizer::stopTimer() {
-    if (timer) {
-        timer->stop();
-        timer = nullptr;
+void PrimaryPointerGestureRecognizer::handleNonAllowedPointer(const PointerDownEvent& event) {
+    if (!_gestureAccepted) {
+        OneSequenceGestureRecognizer::handleNonAllowedPointer(event);
+    }
+}
+
+void PrimaryPointerGestureRecognizer::didExceedDeadline() {
+    assert(!deadline.has_value());
+}
+
+void PrimaryPointerGestureRecognizer::didExceedDeadlineWithEvent(const PointerEvent& event) {
+    didExceedDeadline();
+}
+
+void PrimaryPointerGestureRecognizer::didStopTrackingLastPointer(int pointer) {
+    assert(state != GestureRecognizerState::ready);
+    _stopTimer();
+    state = GestureRecognizerState::ready;
+    initialPosition = std::nullopt;
+    _gestureAccepted = false;
+}
+
+void PrimaryPointerGestureRecognizer::dispose() {
+    // [TODO] Release resources
+}
+
+double PrimaryPointerGestureRecognizer::_getGlobalDistance(const PointerEvent& event) {
+    if (!initialPosition.has_value()) {
+        std::cerr << "Warning: initialPosition.global is not set." << std::endl;
+        return 0.0;
+    }
+    Offset offset = event.position - initialPosition.value().global;
+    return offset.distance();
+}
+
+void PrimaryPointerGestureRecognizer::_stopTimer() {
+    if (_timer) {
+        _timer->stop();
+        _timer = nullptr;
     }
 }
 
