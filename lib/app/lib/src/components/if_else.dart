@@ -25,8 +25,6 @@ typedef RegistSetIfElseBranchCall = Void Function(
     Pointer<NativeFunction<SetIfElseBranchCall>>);
 typedef DartRegSetIfElseBranchCall = void Function(
     Pointer<NativeFunction<SetIfElseBranchCall>>);
-typedef CreateIfElseBranchCall = Void Function(Int32, Int32);
-typedef DartCreateIfElseBranchCall = void Function(int, int);
 typedef ProcessIfElseBranchCall = Void Function(Int32);
 typedef DartProcessIfElseBranchCall = void Function(int);
 
@@ -36,7 +34,7 @@ Map<int, IfElseObject> ifElseObjs = <int, IfElseObject>{};
 class IfElseRegister {
   IfElseRegister(DynamicLibrary api) {nativeApi = api;}
   static DynamicLibrary? nativeApi = null;
-  static DartProcessIfElseBranchCall? createIfElseBranchCall = null;
+  static DartProcessIfElseBranchCall? processIfElseBranchCall = null;
 
   // regist createIfElseObj to c++ for IfElse creation
   void init() {
@@ -50,7 +48,7 @@ class IfElseRegister {
         RegistSetIfElseBranchCall, DartRegSetIfElseBranchCall>("registerNotifyIfElseBranch");
     registerNotifyIfElseBranch(Pointer.fromFunction(notifyBranchChange));
 
-    createIfElseBranchCall = nativeApi!.lookupFunction<
+    processIfElseBranchCall = nativeApi!.lookupFunction<
         ProcessIfElseBranchCall, DartProcessIfElseBranchCall>("processIfElseBranchNode");
   }
 }
@@ -61,7 +59,7 @@ void notifyBranchChange(int nodeId, int branchId) {
     return;
   }
   // call c++ to create RenderObj from IfElse Node
-  IfElseRegister.createIfElseBranchCall!(nodeId);
+  IfElseRegister.processIfElseBranchCall!(nodeId);
   // setBranch and attch subnode to IfElseNode
   setIfElseBranch(nodeId, branchId);
 }
@@ -169,13 +167,10 @@ class IfElseObject extends RenderBox
       return;
     }
     _updateChildren(branchs[curBranch] as RenderBox);
-    // markNeedsLayout(); // mark layout dirty in next frame
   }
 
   @override
   void performLayout() {
-    updateChildIfNecessary();
-
     double xOffset = 0;
     double yOffset = 0; // y axis offset for child
 
