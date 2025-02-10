@@ -3,15 +3,15 @@
 namespace keels {
 LongPressGestureRecognizer::LongPressGestureRecognizer(
     std::optional<Duration> duration,
-    std::optional<double> preAcceptSlopTolerance,
-    std::optional<double> postAcceptSlopTolerance,
+    std::optional<double> _preAcceptSlopTolerance,
+    std::optional<double> _postAcceptSlopTolerance,
     std::optional<std::set<PointerDeviceKind>> supportedDevices,
     std::optional<std::string> debugOwner,
     std::optional<std::function<bool(int)>> allowedButtonsFilter
 ) : PrimaryPointerGestureRecognizer(
         duration.value_or(Duration(500)),
-        preAcceptSlopTolerance,
-        postAcceptSlopTolerance,
+        _preAcceptSlopTolerance,
+        _postAcceptSlopTolerance,
         debugOwner,
         supportedDevices,
         allowedButtonsFilter.value_or([](int buttons) {
@@ -254,7 +254,7 @@ void LongPressGestureRecognizer::resolve(GestureDisposition disposition) {
 
 void LongPressGestureRecognizer::acceptGesture(int pointer) {
     // Winning the arena isn't important here since it may happen from a sweep.
-    // Explicitly exceeding the deadline puts the gesture in accepted state.
+    // Explicitly exceeding the deadline puts the gesture in accepted _state.
 }
 
 std::string LongPressGestureRecognizer::debugDescription() const {

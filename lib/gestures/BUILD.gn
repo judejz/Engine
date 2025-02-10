@@ -12,12 +12,12 @@ source_set("gestures") {
     "arena.h",
     "constants.h",
     "debug.h",
+    "gesture_binding.cc",
     "gesture_binding.h",
     "gesture_detector.cc",
     "gesture_detector.h",
     "gesture_settings.cc",
     "gesture_settings.h",
-    "gesture_types.h",
     "hit_test.cc",
     "hit_test.h",
     "long_press.cc",
@@ -33,6 +33,10 @@ source_set("gestures") {
     "pointer_signal_resolver.h",
     "recognizer.cc",
     "recognizer.h",
+    "resampler.h",
+    "resampler.cc",
+    "scale.cc",
+    "scale.h",
     "utils.h",
     "velocity_tracker.cc",
     "velocity_tracker.h",
@@ -62,6 +66,9 @@ source_set("gestures") {
 }
 
 if (enable_unittests) {
+  test_fixtures("gesture_fixtures") {
+    fixtures = []
+  }
   source_set("gestures_unittests_lib") {
     testonly = true
 
@@ -71,11 +78,14 @@ if (enable_unittests) {
       "ut/gesture_pointer_router_unittests.cc",
       "ut/velocity_tracker_unittests.cc",
       "ut/gesture_arena_unittest.cc",
-      "ut/gesture_hit_test_unittest.cc"
+      "ut/gesture_hit_test_unittest.cc",
+      # "ut/gesture_binding_unittest.cc",
+      # "ut/gesture_pointer_signal_resolver_unittest.cc"
     ]
 
     deps = [
       ":gestures",
+      ":gesture_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/testing",
@@ -85,7 +95,8 @@ if (enable_unittests) {
 
     include_dirs = [ 
       "//flutter/lib/gestures/",
-      "//flutter/lib/base/"
+      "//flutter/lib/base/",
+      "//flutter/lib/ui/window/",
     ]
   }
 

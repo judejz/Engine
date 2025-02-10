@@ -1,10 +1,25 @@
 #include "gesture_binding.h"
 
 namespace keels {
+
+std::shared_ptr<GestureBinding> GestureBinding::_instance = GestureBinding::getInstance();
+
+void _Resampler::addOrDispatch(const PointerEvent& event) {
+    // [TODO]
+}
+
+void _Resampler::sample(const Duration& offset, const SamplingClock& clock) {
+    // [TODO]
+}
+
+void _Resampler::stop() {
+    // [TODO]
+}
+
 GestureBinding::GestureBinding() 
     : _resampler([this](const PointerEvent& event) { this->_handlePointerEventImmediately(event); },
                  [this]() { this->_handleSampleTimeChanged(); }, Duration(16667)),
-      _samplingOffset(Duration(std::chrono::milliseconds(-38))) {}
+      samplingOffset(Duration(std::chrono::milliseconds(-38))) {}
 
 void GestureBinding::initInstances() {
     BindingBase::initInstances();
@@ -19,11 +34,11 @@ void GestureBinding::unlocked() {
 }
 
 void GestureBinding::cancelPointer(int pointer) {
-    // TODO
+    // [TODO]
 }
 
 void GestureBinding::_handlePointerDataPacket(const flutter::PointerDataPacket& packet) {
-    // TODO
+    // [TODO]
 }
 
 void GestureBinding::_flushPointerEventQueue() {
@@ -38,9 +53,9 @@ void GestureBinding::_flushPointerEventQueue() {
 void GestureBinding::handlePointerEvent(const PointerEvent& event) {
     assert(!locked());
 
-    if (_resamplingEnabled) {
+    if (resamplingEnabled) {
         _resampler.addOrDispatch(event);
-        _resampler.sample(_samplingOffset, _samplingClock);
+        _resampler.sample(samplingOffset, _samplingClock);
         return;
     }
 
@@ -53,15 +68,15 @@ void GestureBinding::_handlePointerEventImmediately(const PointerEvent& event) {
 }
 
 void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int viewId) {
-    // TODO
+    // [TODO]
 }
 
 void GestureBinding::dispatchEvent(const PointerEvent& event, const HitTestResult& hitTestResult) {
-    // TODO
+    // [TODO]
 }
 
 void GestureBinding::handleEvent(const PointerEvent& event, const HitTestEntry& entry) {
-    // TODO
+    // [TODO]
 }
 
 void GestureBinding::resetGestureBinding() {
@@ -70,8 +85,8 @@ void GestureBinding::resetGestureBinding() {
 
 void GestureBinding::_handleSampleTimeChanged() {
     if (!locked()) {
-        if (_resamplingEnabled) {
-            _resampler.sample(_samplingOffset, _samplingClock);
+        if (resamplingEnabled) {
+            _resampler.sample(samplingOffset, _samplingClock);
         } else {
             _resampler.stop();
         }
@@ -87,10 +102,10 @@ SamplingClock GestureBinding::getSamplingClock() const {
 }
 
 void GestureBinding::setResamplingEnabled(bool enabled) {
-    _resamplingEnabled = enabled;
+    resamplingEnabled = enabled;
 }
 
 void GestureBinding::setSamplingOffset(const Duration& offset) {
-    _samplingOffset = offset;
+    samplingOffset = offset;
 }
 } // namespace keels
