@@ -3,15 +3,15 @@
 namespace keels {
 LongPressGestureRecognizer::LongPressGestureRecognizer(
     std::optional<Duration> duration,
-    std::optional<double> preAcceptSlopTolerance,
-    std::optional<double> postAcceptSlopTolerance,
+    std::optional<double> _preAcceptSlopTolerance,
+    std::optional<double> _postAcceptSlopTolerance,
     std::optional<std::set<PointerDeviceKind>> supportedDevices,
     std::optional<std::string> debugOwner,
     std::optional<std::function<bool(int)>> allowedButtonsFilter
 ) : PrimaryPointerGestureRecognizer(
         duration.value_or(Duration(500)),
-        preAcceptSlopTolerance,
-        postAcceptSlopTolerance,
+        _preAcceptSlopTolerance,
+        _postAcceptSlopTolerance,
         debugOwner,
         supportedDevices,
         allowedButtonsFilter.value_or([](int buttons) {
@@ -20,7 +20,7 @@ LongPressGestureRecognizer::LongPressGestureRecognizer(
     ) {}
 
 bool LongPressGestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
-    switch (event.buttons) {
+    switch (event.getButtons()) {
         case kPrimaryButton:
             if (!onLongPressDown && !onLongPressCancel && !onLongPressStart && !onLongPress &&
                 !onLongPressMoveUpdate && !onLongPressEnd && !onLongPressUp) {
@@ -55,12 +55,12 @@ void LongPressGestureRecognizer::didExceedDeadline() {
 }
 
 void LongPressGestureRecognizer::handlePrimaryPointer(const PointerEvent& event) {
-    if (!event.synthesized) {
+    if (!event.isSynthesized()) {
         if (event.getType() == PointerEventType::kPointerDown) {
-            _velocityTracker = std::make_unique<VelocityTracker>(event.kind);
-            _velocityTracker->addPosition(Duration(event.timeStamp), event.localPosition);
+            _velocityTracker = std::make_unique<VelocityTracker>(event.getKind());
+            _velocityTracker->addPosition(Duration(event.getTimeStamp()), event.getLocalPosition());
         } else if (event.getType() == PointerEventType::kPointerMove) {
-            _velocityTracker->addPosition(Duration(event.timeStamp), event.localPosition);
+            _velocityTracker->addPosition(Duration(event.getTimeStamp()), event.getLocalPosition());
         }
     }
 
@@ -76,10 +76,10 @@ void LongPressGestureRecognizer::handlePrimaryPointer(const PointerEvent& event)
         _reset();
     } else if (event.getType() == PointerEventType::kPointerDown) {
         _longPressOrigin = OffsetPair::fromEventPosition(event);
-        _initialButtons = event.buttons;
+        _initialButtons = event.getButtons();
         _checkLongPressDown(static_cast<const PointerDownEvent&>(event));
     } else if (event.getType() == PointerEventType::kPointerMove) {
-        if (event.buttons != _initialButtons && !_longPressAccepted) {
+        if (event.getButtons() != _initialButtons && !_longPressAccepted) {
             resolve(GestureDisposition::rejected);
             stopTrackingPointer(primaryPointer.value());
         } else if (_longPressAccepted) {
@@ -90,7 +90,7 @@ void LongPressGestureRecognizer::handlePrimaryPointer(const PointerEvent& event)
 
 void LongPressGestureRecognizer::_checkLongPressDown(const PointerDownEvent& event) {
     assert(_longPressOrigin.has_value());
-    LongPressDownDetails details(_longPressOrigin->global, _longPressOrigin->local, getKindForPointer(event.pointer));
+    LongPressDownDetails details(_longPressOrigin->global, _longPressOrigin->local, getKindForPointer(event.getPointer()));
     switch (_initialButtons.value()) {
         case kPrimaryButton:
             if (onLongPressDown) {
@@ -172,10 +172,10 @@ void LongPressGestureRecognizer::_checkLongPressStart() {
 
 void LongPressGestureRecognizer::_checkLongPressMoveUpdate(const PointerEvent& event) {
     LongPressMoveUpdateDetails details(
-        event.position, 
-        event.localPosition, 
-        event.position - _longPressOrigin->global, 
-        event.localPosition - _longPressOrigin->local
+        event.getPosition(), 
+        event.getLocalPosition(), 
+        event.getPosition() - _longPressOrigin->global, 
+        event.getLocalPosition() - _longPressOrigin->local
     );
     switch (_initialButtons.value()) {
         case kPrimaryButton:
@@ -201,7 +201,7 @@ void LongPressGestureRecognizer::_checkLongPressMoveUpdate(const PointerEvent& e
 void LongPressGestureRecognizer::_checkLongPressEnd(const PointerEvent& event) {
     auto estimate = _velocityTracker->getVelocityEstimate();
     Velocity velocity = estimate ? Velocity(estimate->pixelsPerSecond) : Velocity::zero;
-    LongPressEndDetails details(event.position, event.localPosition, velocity);
+    LongPressEndDetails details(event.getPosition(), event.getLocalPosition(), velocity);
 
     _velocityTracker.reset();
     switch (_initialButtons.value()) {
@@ -254,7 +254,7 @@ void LongPressGestureRecognizer::resolve(GestureDisposition disposition) {
 
 void LongPressGestureRecognizer::acceptGesture(int pointer) {
     // Winning the arena isn't important here since it may happen from a sweep.
-    // Explicitly exceeding the deadline puts the gesture in accepted state.
+    // Explicitly exceeding the deadline puts the gesture in accepted _state.
 }
 
 std::string LongPressGestureRecognizer::debugDescription() const {
