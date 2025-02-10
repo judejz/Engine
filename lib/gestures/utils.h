@@ -1,3 +1,6 @@
+#ifndef KEELS_UTILS_H
+#define KEELS_UTILS_H
+
 #include <chrono>
 #include <thread>
 #include <functional>
@@ -37,3 +40,4 @@ private:
     std::thread timerThread;
 };
 } // namespace keels
+#endif // KEELS_UTILS_H
