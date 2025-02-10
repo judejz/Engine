@@ -46,25 +46,25 @@ std::string PointerData::toStringFull() const {
 
 std::string PointerData::pointerChangeToString(PointerChange change) const {
   switch (change) {
-    case PointerChange::cancel:
+    case PointerChange::CANCEL:
       return "cancel";
-    case PointerChange::add:
+    case PointerChange::ADD:
       return "add";
-    case PointerChange::remove:
+    case PointerChange::REMOVE:
       return "remove";
-    case PointerChange::hover:
+    case PointerChange::HOVER:
       return "hover";
-    case PointerChange::down:
+    case PointerChange::DOWN:
       return "down";
-    case PointerChange::move:
+    case PointerChange::MOVE:
       return "move";
-    case PointerChange::up:
+    case PointerChange::UP:
       return "up";
-    case PointerChange::panZoomStart:
+    case PointerChange::PANZOOMSTART:
       return "panZoomStart";
-    case PointerChange::panZoomUpdate:
+    case PointerChange::PANZOOMUPDATE:
       return "panZoomUpdate";
-    case PointerChange::panZoomEnd:
+    case PointerChange::PANZOOMEND:
       return "panZoomEnd";
     default:
       return "unknown";
@@ -74,17 +74,17 @@ std::string PointerData::pointerChangeToString(PointerChange change) const {
 std::string PointerData::pointerDeviceKindToString(
     PointerDeviceKind kind) const {
   switch (kind) {
-    case PointerDeviceKind::touch:
+    case PointerDeviceKind::TOUCH:
       return "touch";
-    case PointerDeviceKind::mouse:
+    case PointerDeviceKind::MOUSE:
       return "mouse";
-    case PointerDeviceKind::stylus:
+    case PointerDeviceKind::STYLUS:
       return "stylus";
-    case PointerDeviceKind::invertedStylus:
+    case PointerDeviceKind::INVERTEDSTYLUS:
       return "invertedStylus";
-    case PointerDeviceKind::trackpad:
+    case PointerDeviceKind::TRACKPAD:
       return "trackpad";
-    case PointerDeviceKind::unknown:
+    case PointerDeviceKind::UNKNOWN:
       return "unknown";
     default:
       return "unknown";
@@ -94,15 +94,15 @@ std::string PointerData::pointerDeviceKindToString(
 std::string PointerData::pointerSignalKindToString(
     PointerSignalKind signalKind) const {
   switch (signalKind) {
-    case PointerSignalKind::none:
+    case PointerSignalKind::NONE:
       return "none";
-    case PointerSignalKind::scroll:
+    case PointerSignalKind::SCROLL:
       return "scroll";
-    case PointerSignalKind::scrollInertiaCancel:
+    case PointerSignalKind::SCROLLINERTIACANCEL:
       return "scrollInertiaCancel";
-    case PointerSignalKind::scale:
+    case PointerSignalKind::SCALE:
       return "scale";
-    case PointerSignalKind::unknown:
+    case PointerSignalKind::UNKNOWN:
       return "unknown";
     default:
       return "unknown";

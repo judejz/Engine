@@ -75,40 +75,40 @@ TEST_F(EventsTest, IsSingleButtonTests) {
 
 TEST_F(EventsTest, ComputedHitSlopValuesAreBasedOnPointerDeviceKind) {
   std::optional<DeviceGestureSettings> settings = std::nullopt;
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Mouse, settings), kPrecisePointerHitSlop);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Stylus, settings), kTouchSlop);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::InvertedStylus, settings), kTouchSlop);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Touch, settings), kTouchSlop);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Unknown, settings), kTouchSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::MOUSE, settings), kPrecisePointerHitSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::STYLUS, settings), kTouchSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::INVERTEDSTYLUS, settings), kTouchSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::TOUCH, settings), kTouchSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::UNKNOWN, settings), kTouchSlop);
 
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Mouse, settings), kPrecisePointerPanSlop);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Stylus, settings), kPanSlop);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::InvertedStylus, settings), kPanSlop);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Touch, settings), kPanSlop);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Unknown, settings), kPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::MOUSE, settings), kPrecisePointerPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::STYLUS, settings), kPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::INVERTEDSTYLUS, settings), kPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::TOUCH, settings), kPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::UNKNOWN, settings), kPanSlop);
 
-  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::Mouse), kPrecisePointerScaleSlop);
-  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::Stylus), kScaleSlop);
-  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::InvertedStylus), kScaleSlop);
-  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::Touch), kScaleSlop);
-  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::Unknown), kScaleSlop);
+  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::MOUSE), kPrecisePointerScaleSlop);
+  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::STYLUS), kScaleSlop);
+  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::INVERTEDSTYLUS), kScaleSlop);
+  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::TOUCH), kScaleSlop);
+  EXPECT_EQ(computeScaleSlop(PointerDeviceKind::UNKNOWN), kScaleSlop);
 }
 
 TEST_F(EventsTest, ComputedHitSlopValuesDeferToDeviceValueWhenPointerKindIsTouch) {
   std::optional<DeviceGestureSettings> settings = DeviceGestureSettings(1);
 
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Mouse, settings), kPrecisePointerHitSlop);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Stylus, settings), 1);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::InvertedStylus, settings), 1);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Touch, settings), 1);
-  EXPECT_EQ(computeHitSlop(PointerDeviceKind::Unknown, settings), 1);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::MOUSE, settings), kPrecisePointerHitSlop);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::STYLUS, settings), 1);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::INVERTEDSTYLUS, settings), 1);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::TOUCH, settings), 1);
+  EXPECT_EQ(computeHitSlop(PointerDeviceKind::UNKNOWN, settings), 1);
 
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Mouse, settings), kPrecisePointerPanSlop);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::MOUSE, settings), kPrecisePointerPanSlop);
   // Pan slop is 2x touch slop
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Stylus, settings), 2);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::InvertedStylus, settings), 2);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Touch, settings), 2);
-  EXPECT_EQ(computePanSlop(PointerDeviceKind::Unknown, settings), 2);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::STYLUS, settings), 2);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::INVERTEDSTYLUS, settings), 2);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::TOUCH, settings), 2);
+  EXPECT_EQ(computePanSlop(PointerDeviceKind::UNKNOWN, settings), 2);
 }
 
 TEST_F(EventsTest, DefaultValuesOfPointerEvents_1) {
@@ -182,7 +182,7 @@ TEST_F(EventsTest, FromMouseEvent) {
       0,                           // embedderId
       Duration(oneDay),            // timeStamp: Duration(days: 1)
       0,                           // pointer
-      PointerDeviceKind::Unknown,  // kind: PointerDeviceKind.Unknown
+      PointerDeviceKind::UNKNOWN,  // kind: PointerDeviceKind.Unknown
       10,                          // device: 10
       Offset(101.0, 202.0),        // position: Offset(101.0, 202.0)
       Offset::zero,                // delta: 默认值
@@ -206,7 +206,7 @@ TEST_F(EventsTest, FromMouseEvent) {
                                            0,                 // embedderId
                                            Duration(oneDay),  // timeStamp
                                            0,                 // pointer
-                                           PointerDeviceKind::Unknown,  // kind
+                                           PointerDeviceKind::UNKNOWN,  // kind
                                            10,                    // device
                                            Offset(101.0, 202.0),  // position
                                            Offset::zero,          // delta
@@ -341,7 +341,7 @@ TEST_F(EventsTest, CopyWith) {
       PointerAddedEvent(0,                           // viewId
                         Duration(oneDay),            // timeStamp
                         0,                           // pointer
-                        PointerDeviceKind::Unknown,  // kind
+                        PointerDeviceKind::UNKNOWN,  // kind
                         10,                          // device
                         Offset(101.0, 202.0),        // position
                         true,                        // obscured
@@ -361,7 +361,7 @@ TEST_F(EventsTest, CopyWith) {
                         0,                           // embedderId
                         Duration(oneDay),            // timeStamp
                         0,                           // pointer
-                        PointerDeviceKind::Unknown,  // kind
+                        PointerDeviceKind::UNKNOWN,  // kind
                         10,                          // device
                         Offset(101.0, 202.0),        // position
                         Offset::zero,              // delta
@@ -385,7 +385,7 @@ TEST_F(EventsTest, CopyWith) {
                                            0,                 // embedderId
                                            Duration(oneDay),  // timeStamp
                                            1,                 // pointer
-                                           PointerDeviceKind::Unknown,  // kind
+                                           PointerDeviceKind::UNKNOWN,  // kind
                                            10,                    // device
                                            Offset(101.0, 202.0),  // position
                                            7,                     // buttons
@@ -407,7 +407,7 @@ TEST_F(EventsTest, CopyWith) {
                                            0,                 // embedderId
                                            Duration(oneDay),  // timeStamp
                                            1,                 // pointer
-                                           PointerDeviceKind::Unknown,  // kind
+                                           PointerDeviceKind::UNKNOWN,  // kind
                                            10,                    // device
                                            Offset(101.0, 202.0),  // position
                                            Offset(1.0, 2.0),      // delta
@@ -432,7 +432,7 @@ TEST_F(EventsTest, CopyWith) {
                                      0,                           // embedderId
                                      Duration(oneDay),            // timeStamp
                                      1,                           // pointer
-                                     PointerDeviceKind::Unknown,  // kind
+                                     PointerDeviceKind::UNKNOWN,  // kind
                                      10,                          // device
                                      Offset(101.0, 202.0),        // position
                                      7,                           // buttons
@@ -455,7 +455,7 @@ TEST_F(EventsTest, CopyWith) {
       PointerRemovedEvent(0,                           // viewId
                           Duration(oneDay),            // timeStamp
                           0,                           // pointer
-                          PointerDeviceKind::Unknown,  // kind
+                          PointerDeviceKind::UNKNOWN,  // kind
                           10,                          // device
                           Offset(101.0, 202.0),        // position
                           true,                        // obscured
@@ -660,7 +660,7 @@ TEST_F(EventsTest, TransformingEvents){
   PointerAddedEvent added = PointerAddedEvent(1,               // viewId
                                               Duration(2000),  // timeStamp
                                               1,               // pointer
-                                              PointerDeviceKind::Mouse,  // kind
+                                              PointerDeviceKind::MOUSE,  // kind
                                               1,               // device
                                               Offset(20, 30),  // position
                                               true,            // obscured
@@ -681,7 +681,7 @@ TEST_F(EventsTest, TransformingEvents){
                          0,                         // embedderId
                          Duration(2000),     // timeStamp
                          45,                        // pointer
-                         PointerDeviceKind::Mouse,  // kind
+                         PointerDeviceKind::MOUSE,  // kind
                          1,                         // device
                          Offset(20, 30),            // position
                          4,                         // buttons
@@ -704,7 +704,7 @@ TEST_F(EventsTest, TransformingEvents){
                                            0,                      // embedderId
                                            Duration(2000),  // timeStamp
                                            45,                     // pointer
-                                           PointerDeviceKind::Mouse,  // kind
+                                           PointerDeviceKind::MOUSE,  // kind
                                            1,                         // device
                                            Offset(20, 30),  // position
                                            4,               // buttons
@@ -728,7 +728,7 @@ TEST_F(EventsTest, TransformingEvents){
                         0,                         // embedderId
                         Duration(2000),     // timeStamp
                         0,                         // pointer
-                        PointerDeviceKind::Mouse,  // kind
+                        PointerDeviceKind::MOUSE,  // kind
                         1,                         // device
                         Offset(20, 30),            // position
                         Offset(5, 5),              // delta
@@ -754,7 +754,7 @@ TEST_F(EventsTest, TransformingEvents){
                                            0,                      // embedderId
                                            Duration(2000),  // timeStamp
                                            0,                      // pointer
-                                           PointerDeviceKind::Mouse,  // kind
+                                           PointerDeviceKind::MOUSE,  // kind
                                            1,                         // device
                                            Offset(20, 30),  // position
                                            Offset(5, 5),    // delta
@@ -781,7 +781,7 @@ TEST_F(EventsTest, TransformingEvents){
                         0,                         // embedderId
                         Duration(2000),     // timeStamp
                         0,                         // pointer
-                        PointerDeviceKind::Mouse,  // kind
+                        PointerDeviceKind::MOUSE,  // kind
                         1,                         // device
                         Offset(20, 30),            // position
                         Offset(5, 5),              // delta
@@ -806,7 +806,7 @@ TEST_F(EventsTest, TransformingEvents){
                                            0,                      // embedderId
                                            Duration(2000),  // timeStamp
                                            45,                     // pointer
-                                           PointerDeviceKind::Mouse,  // kind
+                                           PointerDeviceKind::MOUSE,  // kind
                                            1,                         // device
                                            Offset(20, 30),  // position
                                            Offset(5, 5),    // delta
@@ -832,7 +832,7 @@ TEST_F(EventsTest, TransformingEvents){
       PointerRemovedEvent(0,                         // viewId
                           Duration(2000),     // timeStamp
                           0,                         // pointer
-                          PointerDeviceKind::Mouse,  // kind
+                          PointerDeviceKind::MOUSE,  // kind
                           1,                         // device
                           Offset(20, 30),            // position
                           true,                      // obscured
@@ -851,7 +851,7 @@ TEST_F(EventsTest, TransformingEvents){
                          0,                         // embedderId
                          Duration(2000),     // timeStamp
                          0,                         // pointer
-                         PointerDeviceKind::Mouse,  // kind
+                         PointerDeviceKind::MOUSE,  // kind
                          1,                         // device
                          Offset(20, 30),            // position
                          Offset::zero               // scrollDelta
@@ -899,7 +899,7 @@ TEST_F(EventsTest, TransformingEvents){
                                      0,                         // embedderId
                                      Duration(2000),     // timeStamp
                                      45,                        // pointer
-                                     PointerDeviceKind::Mouse,  // kind
+                                     PointerDeviceKind::MOUSE,  // kind
                                      1,                         // device
                                      Offset(20, 30),            // position
                                      4,                         // buttons

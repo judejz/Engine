@@ -8,35 +8,35 @@
 
 namespace keels {
 enum class PointerChange {
-  cancel,  // The input from the pointer is no longer directed towards this
+  CANCEL,  // The input from the pointer is no longer directed towards this
            // receiver.
-  add,     // The device has started tracking the pointer.
-  remove,  // The device is no longer tracking the pointer.
-  hover,   // The pointer has moved with respect to the device while not in
+  ADD,     // The device has started tracking the pointer.
+  REMOVE,  // The device is no longer tracking the pointer.
+  HOVER,   // The pointer has moved with respect to the device while not in
            // contact.
-  down,    // The pointer has made contact with the device.
-  move,    // The pointer has moved with respect to the device while in contact.
-  up,      // The pointer has stopped making contact with the device.
-  panZoomStart,   // A pan/zoom has started on this pointer.
-  panZoomUpdate,  // The pan/zoom on this pointer has updated.
-  panZoomEnd      // The pan/zoom on this pointer has ended.
+  DOWN,    // The pointer has made contact with the device.
+  MOVE,    // The pointer has moved with respect to the device while in contact.
+  UP,      // The pointer has stopped making contact with the device.
+  PANZOOMSTART,   // A pan/zoom has started on this pointer.
+  PANZOOMUPDATE,  // The pan/zoom on this pointer has updated.
+  PANZOOMEND      // The pan/zoom on this pointer has ended.
 };
 
 enum class PointerDeviceKind {
-  touch,           // A touch-based pointer device.
-  mouse,           // A mouse-based pointer device.
-  stylus,          // A pointer device with a stylus.
-  invertedStylus,  // A pointer device with a stylus that has been inverted.
-  trackpad,        // Gestures from a trackpad.
-  unknown          // An unknown pointer device.
+  TOUCH,           // A touch-based pointer device.
+  MOUSE,           // A mouse-based pointer device.
+  STYLUS,          // A pointer device with a stylus.
+  INVERTEDSTYLUS,  // A pointer device with a stylus that has been inverted.
+  TRACKPAD,        // Gestures from a trackpad.
+  UNKNOWN          // An unknown pointer device.
 };
 
 enum class PointerSignalKind {
-  none,    // The event is not associated with a pointer signal.
-  scroll,  // A pointer-generated scroll (e.g., mouse wheel or trackpad scroll).
-  scrollInertiaCancel,  // A pointer-generated scroll-inertia cancel.
-  scale,   // A pointer-generated scale event (e.g. trackpad pinch).
-  unknown  // An unknown pointer signal kind.
+  NONE,    // The event is not associated with a pointer signal.
+  SCROLL,  // A pointer-generated scroll (e.g., mouse wheel or trackpad scroll).
+  SCROLLINERTIACANCEL,  // A pointer-generated scroll-inertia cancel.
+  SCALE,   // A pointer-generated scale event (e.g. trackpad pinch).
+  UNKNOWN  // An unknown pointer signal kind.
 };
 
 class PointerData {
@@ -44,9 +44,9 @@ class PointerData {
   PointerData(int64_t viewId = 0,
               int64_t embedderId = 0,
               Duration timeStamp = Duration::Zero(),
-              PointerChange change = PointerChange::cancel,
-              PointerDeviceKind kind = PointerDeviceKind::touch,
-              PointerSignalKind signalKind = PointerSignalKind::none,
+              PointerChange change = PointerChange::CANCEL,
+              PointerDeviceKind kind = PointerDeviceKind::TOUCH,
+              PointerSignalKind signalKind = PointerSignalKind::NONE,
               int64_t device = 0,
               int64_t pointerIdentifier = 0,
               double physicalX = 0.0,
