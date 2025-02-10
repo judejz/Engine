@@ -71,7 +71,7 @@ void PointerRouter::route(const PointerEvent& event) {
     _isDispatching = true;
 
     // Dispatch event to routes
-    auto it = _routeMap.find(event.pointer);
+    auto it = _routeMap.find(event.getPointer());
     if (it != _routeMap.end()) {
         _dispatchEventToRoutes(event, it->second);
     }
