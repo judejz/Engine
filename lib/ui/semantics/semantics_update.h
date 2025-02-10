@@ -17,8 +17,7 @@ class SemanticsUpdate : public RefCountedDartWrappable<SemanticsUpdate> {
 
  public:
   ~SemanticsUpdate() override;
-  static void create(Dart_Handle semantics_update_handle,
-                     SemanticsNodeUpdates nodes,
+  static void create(SemanticsNodeUpdates nodes,
                      CustomAccessibilityActionUpdates actions);
 
   SemanticsNodeUpdates takeNodes();
