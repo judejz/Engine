@@ -83,4 +83,78 @@ Velocity VelocityTracker::getVelocity() {
     }
     return Velocity(estimate->pixelsPerSecond);
 }
+
+// IOSScrollViewFlingVelocityTracker::addPosition(Duration time, Offset position) {
+//     _sinceLastSample = std::chrono::high_resolution_clock::now();
+//     assert(_index >= 0 && _index < _sampleSize);
+//     assert(_touchSamples[_index] == nullptr || _touchSamples[_index]->time <= time);
+
+//     _index = (_index + 1) % _sampleSize;
+//     _touchSamples[_index] = new _PointAtTime(position, time);
+// }
+
+// // Computes the velocity using 2 adjacent points in history. When index = 0,
+// // it uses the latest point recorded and the point recorded immediately before
+// // it. The smaller index is, the earlier in history the points used are.
+// Offset IOSScrollViewFlingVelocityTracker::_previousVelocityAt(int index) {
+//     int endIndex = (_index + index) % _sampleSize;
+//     int startIndex = (_index + index - 1) % _sampleSize;
+//     _PointAtTime* end = _touchSamples[endIndex];
+//     _PointAtTime* start = _touchSamples[startIndex];
+
+//     if (end == nullptr || start == nullptr) {
+//         return Offset::zero();
+//     }
+
+//     int dt = std::chrono::duration_cast<std::chrono::microseconds>(end->time - start->time).count();
+//     assert(dt >= 0);
+
+//     return dt > 0
+//         // Convert dt to milliseconds to preserve floating point precision.
+//         ? (end->point - start->point) * 1000 / (static_cast<double>(dt) / 1000)
+//         : Offset::zero();
+// }
+
+// VelocityEstimate IOSScrollViewFlingVelocityTracker::getVelocityEstimate() {
+//     // Has user recently moved since last sample?
+//     auto elapsedMilliseconds = std::chrono::duration_cast<std::chrono::milliseconds>(
+//         std::chrono::high_resolution_clock::now() - _sinceLastSample).count();
+//     if (elapsedMilliseconds > VelocityTracker::_assumePointerMoveStoppedMilliseconds) {
+//         return VelocityEstimate(Offset::zero(), 1.0, Duration::zero(), Offset::zero());
+//     }
+
+//     // The velocity estimated using this expression is an approximation of the
+//     // scroll velocity of an iOS scroll view at the moment the user touch was
+//     // released, not the final velocity of the iOS pan gesture recognizer
+//     // installed on the scroll view would report. Typically in an iOS scroll
+//     // view the velocity values are different between the two, because the
+//     // scroll view usually slows down when the touch is released.
+//     Offset estimatedVelocity = _previousVelocityAt(-2) * 0.6
+//                                 + _previousVelocityAt(-1) * 0.35
+//                                 + _previousVelocityAt(0) * 0.05;
+
+//     _PointAtTime* newestSample = _touchSamples[_index];
+//     _PointAtTime* oldestNonNullSample = nullptr;
+
+//     for (int i = 1; i <= _sampleSize; i += 1) {
+//         oldestNonNullSample = _touchSamples[(_index + i) % _sampleSize];
+//         if (oldestNonNullSample != nullptr) {
+//             break;
+//         }
+//     }
+
+//     if (oldestNonNullSample == nullptr || newestSample == nullptr) {
+//         assert(false && "There must be at least 1 point in _touchSamples");
+//         return VelocityEstimate(Offset::zero(), 0.0, Duration::zero(), Offset::zero());
+//     } else {
+//         return VelocityEstimate(
+//             estimatedVelocity,
+//             1.0,
+//             newestSample->time - oldestNonNullSample->time,
+//             newestSample->point - oldestNonNullSample->point
+//         );
+//     }
+// }
+
+
 } // namespace keels
