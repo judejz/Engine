@@ -1,5 +1,5 @@
-#ifndef CONSTANTS_H
-#define CONSTANTS_H
+#ifndef FLUTTER_LIB_GESTURES_CONSTANTS_H_
+#define FLUTTER_LIB_GESTURES_CONSTANTS_H_
 
 #include "duration.h"
 
@@ -98,4 +98,4 @@ constexpr double kPrecisePointerScaleSlop =
     kPrecisePointerHitSlop;  // Logical pixels
 
 }  // namespace keels
-#endif  // CONSTANTS_H
+#endif  // FLUTTER_LIB_GESTURES_CONSTANTS_H_
