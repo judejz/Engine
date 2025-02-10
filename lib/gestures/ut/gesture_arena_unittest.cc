@@ -33,7 +33,6 @@ public:
         arena = nullptr;
     }
     std::shared_ptr<GestureArenaManager> arena;
-    // GestureArenaManager arena;
     TestGestureArenaMember first{};
     TestGestureArenaMember second{};
 

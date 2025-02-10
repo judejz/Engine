@@ -114,6 +114,17 @@ public:
         return *this;
     }
 
+    bool operator==(const Matrix4& other) const {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                if (data[i][j] != other.data[i][j]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     Matrix4 operator*(const Matrix4& other) const {
         std::array<std::array<double, 4>, 4> result;
         for (int i = 0; i < 4; ++i) {
@@ -125,6 +136,47 @@ public:
             }
         }
         return Matrix4(result);
+    }
+
+    static Matrix4 translationValues(double x, double y, double z) {
+        Matrix4 m = identity();
+        m.data[3][0] = x;
+        m.data[3][1] = y;
+        m.data[3][2] = z;
+        return m;
+    }
+
+    static Matrix4 rotationZ(double radians) {
+        Matrix4 m = zero();
+        m.data[3][3] = 1.0;
+        m.setRotationZ(radians);
+        return m;
+    }
+
+    static Matrix4 diagonal3Values(double x, double y, double z) {
+        Matrix4 m = zero();
+        m.data[0][0] = x;
+        m.data[1][1] = y;
+        m.data[2][2] = z;
+        m.data[3][3] = 1.0;
+        return m;
+    }
+
+    void setRotationZ(double radians) {
+        double c = std::cos(radians);
+        double s = std::sin(radians);
+        data[0][0] = c;
+        data[0][1] = s;
+        data[0][2] = 0.0;
+        data[0][3] = 0.0;
+        data[1][0] = -s;
+        data[1][1] = c;
+        data[1][2] = 0.0;
+        data[1][3] = 0.0;
+        data[2][0] = 0.0;
+        data[2][1] = 0.0;
+        data[2][2] = 1.0;
+        data[2][3] = 0.0;
     }
 
     std::array<double, 4> transform(const std::array<double, 4>& vector) const {
@@ -156,9 +208,9 @@ public:
 
     void leftTranslate(double x, double y, double z) {
         Matrix4 translateMatrix;
-        translateMatrix.data[0][3] = x;
-        translateMatrix.data[1][3] = y;
-        translateMatrix.data[2][3] = z;
+        translateMatrix.data[3][0] = x;
+        translateMatrix.data[3][1] = y;
+        translateMatrix.data[3][2] = z;
         *this = translateMatrix.multiply(*this);
     }
 
@@ -240,6 +292,16 @@ public:
         return Vector3(v.x * 2, v.y * 2, v.z * 2);
     }
 
+    static Matrix4 zero() {
+        std::array<std::array<double, 4>, 4> zeroMatrix = {{
+            {0.0, 0.0, 0.0, 0.0},
+            {0.0, 0.0, 0.0, 0.0},
+            {0.0, 0.0, 0.0, 0.0},
+            {0.0, 0.0, 0.0, 0.0}
+        }};
+        return Matrix4(zeroMatrix);
+    }
+
     static Matrix4 identity() {
         std::array<std::array<double, 4>, 4> identityMatrix = {{
             {1.0, 0.0, 0.0, 0.0},
@@ -248,6 +310,16 @@ public:
             {0.0, 0.0, 0.0, 1.0}
         }};
         return Matrix4(identityMatrix);
+    }
+
+    // dfx
+    void print() const {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                std::cout << data[i][j] << " ";
+            }
+            std::cout << std::endl;
+        }
     }
 
 private:
