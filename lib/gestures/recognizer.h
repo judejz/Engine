@@ -8,21 +8,40 @@
 #include <functional>
 #include <string>
 
-// #include "offset.h"
 #include "flutter/lib/base/geometry.h"
 #include "arena.h"
+#include "team.h"
 #include "pointer_router.h"
-// #include "gesture_binding.h"
 #include "duration.h"
 #include "matrix4.h"
-#include "gesture_types.h"
 #include "utils.h"
 
 namespace keels {
+
+using AllowedButtonsFilter = std::function<bool(int)>;
+
+template<typename T>
+using RecognizerCallback = std::function<void(T)>;
+
+enum class DragStartBehavior {
+    down,
+    start,
+};
+
+enum class GestureRecognizerState {
+    ready,
+    possible,
+    defunct
+};
+
+enum class MultitouchDragStrategy {
+    latestPointer,
+    averageBoundaryPointers,
+    sumAllPointers
+};
+
 class GestureRecognizer : public GestureArenaMember {
 public:
-    using AllowedButtonsFilter = std::function<bool(int)>;
-
     GestureRecognizer(
         std::optional<std::string> debugOwner = std::nullopt,
         std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
@@ -30,12 +49,12 @@ public:
     );
 
     virtual ~GestureRecognizer();
-
+    static  bool _defaultButtonAcceptBehavior(int buttons);
     virtual void addPointerPanZoom(const PointerPanZoomStartEvent& event);
     virtual void addPointer(const PointerDownEvent& event);
 
     virtual void dispose();
-    virtual std::string debugDescription() const = 0;
+    virtual std::string debugDescription() const;
 
 protected:
     virtual void addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event);
@@ -53,10 +72,10 @@ protected:
 
     std::optional<std::string> debugOwner;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
-    AllowedButtonsFilter allowedButtonsFilter;
+    AllowedButtonsFilter _allowedButtonsFilter;
 
 private:
-    std::map<int, PointerDeviceKind> pointerToKind;
+    std::unordered_map<int, PointerDeviceKind> _pointerToKind;
 };
 
 class OneSequenceGestureRecognizer : public GestureRecognizer {
@@ -68,27 +87,32 @@ public:
     );
 
     virtual ~OneSequenceGestureRecognizer();
-
+    virtual void addAllowedPointer(const PointerDownEvent& event) override;
     virtual void handleEvent(const PointerEvent& event) = 0;
+    virtual void handleNonAllowedPointer(const PointerDownEvent& event) override;
     virtual void acceptGesture(int pointer) override;
     virtual void rejectGesture(int pointer) override;
     virtual void didStopTrackingLastPointer(int pointer);
+    virtual void dispose() override;
     virtual std::string debugDescription() const override {
         return "OneSequenceGestureRecognizer";
+    }
+    std::optional<GestureArenaTeam> getTeam() const {
+        return _team;
     }
 
 protected:
     virtual void resolve(GestureDisposition disposition);
     virtual void resolvePointer(int pointer, GestureDisposition disposition);
 
-    void startTrackingPointer(int pointer, Matrix4 transform = Matrix4::identity());
+    void startTrackingPointer(int pointer, std::shared_ptr<Matrix4> transform = std::make_shared<Matrix4>(Matrix4::identity()));
     void stopTrackingPointer(int pointer);
     void stopTrackingIfPointerNoLongerDown(const PointerEvent& event);
 
 private:
-    std::map<int, GestureArenaEntry> entries;
-    std::set<int> trackedPointers;
-    std::optional<GestureArenaTeam> team;
+    std::map<int, GestureArenaEntry> _entries;
+    std::set<int> _trackedPointers;
+    std::optional<GestureArenaTeam> _team;
 };
 
 class OffsetPair {
@@ -109,35 +133,41 @@ class PrimaryPointerGestureRecognizer : public OneSequenceGestureRecognizer {
 public:
     PrimaryPointerGestureRecognizer(
         std::optional<Duration> deadline = std::nullopt,
-        std::optional<double> preAcceptSlopTolerance = std::nullopt,
-        std::optional<double> postAcceptSlopTolerance = std::nullopt,
+        std::optional<double> _preAcceptSlopTolerance = std::nullopt,
+        std::optional<double> _postAcceptSlopTolerance = std::nullopt,
         std::optional<std::string> debugOwner = std::nullopt,
         std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
         std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt
     );
 
     virtual ~PrimaryPointerGestureRecognizer();
-
+    virtual void acceptGesture(int pointer) override;
+    virtual void rejectGesture(int pointer) override;
+    virtual void addAllowedPointer(const PointerDownEvent& event) override;
+    virtual void handleEvent(const PointerEvent& event) override;
+    virtual void handleNonAllowedPointer(const PointerDownEvent& event) override;
     virtual void handlePrimaryPointer(const PointerEvent& event) = 0;
     virtual void didExceedDeadline();
     virtual void didExceedDeadlineWithEvent(const PointerEvent& event);
     virtual std::string debugDescription() const override {
         return "PrimaryPointerGestureRecognizer";
     }
+    virtual void didStopTrackingLastPointer(int pointer) override;
+    virtual void dispose() override;
+    std::optional<Duration> deadline;
 
 protected:
-    virtual void handleEvent(const PointerEvent& event) override;
-    std::optional<int> primaryPointer;
-    GestureRecognizerState state = GestureRecognizerState::ready;
-private:
-    void stopTimer();
-
-    std::optional<Duration> deadline;
+    virtual double _getGlobalDistance(const PointerEvent& event);
+    virtual void _stopTimer();
+    std::optional<OffsetPair> initialPosition;
+    std::optional<int64_t> primaryPointer;
     std::optional<double> preAcceptSlopTolerance;
     std::optional<double> postAcceptSlopTolerance;
-    std::optional<OffsetPair> initialPosition;
-    // bool gestureAccepted = false;
-    std::unique_ptr<Timer> timer;
+    GestureRecognizerState state = GestureRecognizerState::ready;
+private:
+    
+    bool _gestureAccepted = false;
+    std::unique_ptr<Timer> _timer;
 };
 }
 #endif // RECOGNIZER_H

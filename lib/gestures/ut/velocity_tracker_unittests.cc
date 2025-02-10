@@ -3,7 +3,7 @@
 #include <thread>
 #include <gtest/gtest.h>
 #include "velocity_tracker.h"
-#include "pointer_event.h"
+#include "events.h"
 
 namespace keels {
 

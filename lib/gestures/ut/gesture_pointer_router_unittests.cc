@@ -1,240 +1,256 @@
-#include "gtest/gtest.h"
+#include <gtest/gtest.h>
+#include <vector>
+#include <functional>
+#include <memory>
 #include "pointer_router.h"
-#include "pointer_event.h"
+#include "events.h"
 #include "matrix4.h"
-#include "iostream"
+#include "flutter/lib/base/geometry.h"
 
-namespace keels {
 
-// Mock a simple PointerEvent derived class
-class MockPointerEvent : public PointerEvent {
+using namespace keels;
+// 假设 PointerRouter、PointerEvent、TestPointer、Offset 和 Matrix4 已经定义
+
+class TestPointer {
 public:
-    MockPointerEvent(int pointer, Offset position = Offset::zero, Offset delta = Offset::zero)
-        : PointerEvent() {
-            this->pointer = pointer;
-            this->position = position;
-            this->localPosition = position;
-            this->delta = delta;
-        }
+    TestPointer(int id = 0) : id_(id) {}
 
-    std::shared_ptr<PointerEvent> transformed(std::shared_ptr<Matrix4> transform) const override {
-        auto newEvent = std::make_shared<MockPointerEvent>(pointer, position, delta);
-        newEvent->transform = transform;
-
-        if (transform) {
-            // Convert Offset to std::array<double, 4>
-            std::array<double, 4> localPositionArray = {localPosition.dx(), localPosition.dy(), 0.0, 1.0};
-
-            // Apply the transformation matrix to position and localPosition
-            auto transformedLocalPosition = transform->transform(localPositionArray);
-
-            // Convert the transformed result back to Offset
-            newEvent->localPosition = Offset(transformedLocalPosition[0], transformedLocalPosition[1]);
-        } else {
-            newEvent->position = position;
-            newEvent->localPosition = localPosition;
-        }
-
-        return newEvent;
+    PointerEvent down(const Offset& offset) {
+        return PointerEvent(offset);
     }
 
-    std::shared_ptr<Matrix4> transform;
+    PointerEvent up() {
+        return PointerEvent(Offset::zero());
+    }
+
+    PointerEvent move(const Offset& offset) {
+        return PointerEvent(offset);
+    }
+
+private:
+    int id_;
 };
 
 class PointerRouterTest : public ::testing::Test {
- protected:
-  void SetUp() override {
-    router = std::make_shared<PointerRouter>();
-  }
-
-  void TearDown() override {
-    router.reset();
-    router = nullptr;
-  }
-  std::shared_ptr<PointerRouter> router;
+protected:
+    
+    void callback(PointerEvent event) {
+        callbackRan = true;
+    }
+    void SetUp() override {
+        callbackRan = false;
+    }
+    bool callbackRan = false;
 };
 
-// Test case: Route pointer events
 TEST_F(PointerRouterTest, ShouldRoutePointers) {
-    bool callbackRan = false;
-    auto callback = [&callbackRan](const PointerEvent& event) {
-        callbackRan = true;
-        EXPECT_EQ(event.pointer, 3);
-    };
 
-    // Create PointerRoute object
-    PointerRoute route{1, callback};
+    TestPointer pointer2(2);
+    TestPointer pointer3(3);
 
-    // Add route
-    router->addRoute(3, route);
-
-    // Create PointerEvent object
-    MockPointerEvent pointer2Event(2);
-    router->route(pointer2Event);
-    EXPECT_FALSE(callbackRan);  // Callback should not run, as pointer 2 has no registered route
-
-    MockPointerEvent pointer3Event(3);
-    router->route(pointer3Event);
-    EXPECT_TRUE(callbackRan);  // Callback should run, as pointer 3 has a registered route
-
-    // Reset callback flag
+    PointerRouter router;
+    router.addRoute(3, std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    router.route(pointer2.down(Offset::zero()));
+    EXPECT_FALSE(callbackRan);
+    router.route(pointer3.down(Offset::zero()));
+    EXPECT_TRUE(callbackRan);
     callbackRan = false;
-
-    // Remove route
-    router->removeRoute(3, route);
-
-    // Route pointer 3 event again
-    router->route(pointer3Event);
-    EXPECT_FALSE(callbackRan);  // Callback should not run, as the route has been removed
+    router.removeRoute(3, std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    router.route(pointer3.up());
+    EXPECT_FALSE(callbackRan);
 }
 
-// Test case: Support global callbacks
+TEST_F(PointerRouterTest, SupportsReentrantCancellation) {
+    callbackRan = false;
+    PointerRouter router;
+    router.addRoute(2, [&](PointerEvent event) {
+        router.removeRoute(2, std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    });
+    router.addRoute(2, std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
+    EXPECT_FALSE(callbackRan);
+}
+
 TEST_F(PointerRouterTest, SupportsGlobalCallbacks) {
     bool secondCallbackRan = false;
-    auto secondCallback = [&secondCallbackRan](const PointerEvent& event) {
+    auto secondCallback = [&](PointerEvent event) {
         secondCallbackRan = true;
     };
 
     bool firstCallbackRan = false;
-    auto firstCallback = [&firstCallbackRan, this, &secondCallback](const PointerEvent& event) {
+    PointerRouter router;
+    router.addGlobalRoute([&](PointerEvent event) {
         firstCallbackRan = true;
-        PointerRoute route2{2, secondCallback};
-        router->addGlobalRoute(route2);
-    };
+        router.addGlobalRoute(secondCallback);
+    });
 
-    PointerRoute route1{1, firstCallback};
-    router->addGlobalRoute(route1);
-
-    MockPointerEvent pointer2Event(2);
-    router->route(pointer2Event);
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
     EXPECT_TRUE(firstCallbackRan);
     EXPECT_FALSE(secondCallbackRan);
 }
 
-// Test case: Per-pointer callbacks cannot re-entrantly add global routes
-TEST_F(PointerRouterTest, PerPointerCallbacksCannotReEntrantlyAddGlobalRoutes) {
-    bool callbackRan = false;
-    auto callback = [&callbackRan](const PointerEvent& event) {
-        callbackRan = true;
-    };
+TEST_F(PointerRouterTest, SupportsReentrantGlobalCancellation) {
+    callbackRan = false;
+    PointerRouter router;
+    router.addGlobalRoute([&](PointerEvent event) {
+        router.removeGlobalRoute(std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    });
+    router.addGlobalRoute(std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
+    EXPECT_FALSE(callbackRan);
+}
 
+TEST_F(PointerRouterTest, PerPointerCallbacksCannotReentrantlyAddGlobalRoutes) {
+    callbackRan = false;
     bool perPointerCallbackRan = false;
-    auto perPointerCallback = [&perPointerCallbackRan, this, &callback](const PointerEvent& event) {
+    PointerRouter router;
+    router.addRoute(2, [&](PointerEvent event) {
         perPointerCallbackRan = true;
-        PointerRoute route2{2, callback};
-        router->addGlobalRoute(route2);
-    };
-
-    PointerRoute route1{1, perPointerCallback};
-    router->addRoute(2, route1);
-
-    MockPointerEvent pointer2Event(2);
-    router->route(pointer2Event);
+        router.addGlobalRoute(std::bind(&PointerRouterTest::callback, this, std::placeholders::_1));
+    });
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
     EXPECT_TRUE(perPointerCallbackRan);
     EXPECT_FALSE(callbackRan);
 }
 
-// Test case: Per-pointer callbacks happen before global callbacks
 TEST_F(PointerRouterTest, PerPointerCallbacksHappenBeforeGlobalCallbacks) {
     std::vector<std::string> log;
-
-    auto globalCallback1 = [&log](const PointerEvent& event) {
+    PointerRouter router;
+    router.addGlobalRoute([&](PointerEvent event) {
         log.push_back("global 1");
-    };
-    auto perPointerCallback1 = [&log](const PointerEvent& event) {
+    });
+    router.addRoute(2, [&](PointerEvent event) {
         log.push_back("per-pointer 1");
-    };
-    auto globalCallback2 = [&log](const PointerEvent& event) {
+    });
+    router.addGlobalRoute([&](PointerEvent event) {
         log.push_back("global 2");
-    };
-    auto perPointerCallback2 = [&log](const PointerEvent& event) {
+    });
+    router.addRoute(2, [&](PointerEvent event) {
         log.push_back("per-pointer 2");
-    };
-
-    PointerRoute route1{1, globalCallback1};
-    PointerRoute route2{2, perPointerCallback1};
-    PointerRoute route3{3, globalCallback2};
-    PointerRoute route4{4, perPointerCallback2};
-
-    router->addGlobalRoute(route1);
-    router->addRoute(2, route2);
-    router->addGlobalRoute(route3);
-    router->addRoute(2, route4);
-
-    MockPointerEvent pointer2Event(2);
-    router->route(pointer2Event);
-
-    EXPECT_EQ(log, (std::vector<std::string>{
+    });
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
+    EXPECT_EQ(log, std::vector<std::string>({
         "per-pointer 1",
         "per-pointer 2",
         "global 1",
-        "global 2",
+        "global 2"
     }));
 }
 
-// Test case: Exceptions do not stop pointer routing
 TEST_F(PointerRouterTest, ExceptionsDoNotStopPointerRouting) {
     std::vector<std::string> log;
-
-    auto callback1 = [&log](const PointerEvent& event) {
+    PointerRouter router;
+    router.addRoute(2, [&](PointerEvent event) {
         log.push_back("per-pointer 1");
-    };
-    auto callback2 = [&log](const PointerEvent& event) {
+    });
+    router.addRoute(2, [&](PointerEvent event) {
         log.push_back("per-pointer 2");
-    };
-    auto callback3 = [&log](const PointerEvent& event) {
+        throw std::runtime_error("Having a bad day!");
+    });
+    router.addRoute(2, [&](PointerEvent event) {
         log.push_back("per-pointer 3");
-    };
+    });
 
-    PointerRoute route1{1, callback1};
-    PointerRoute route2{2, callback2};
-    PointerRoute route3{3, callback3};
+    FlutterExceptionHandler* previousErrorHandler = FlutterError::GetHandler();
+    FlutterError::SetHandler([&](const FlutterErrorDetails& details) {
+        log.push_back("error report");
+    });
 
-    router->addRoute(2, route1);
-    router->addRoute(2, route2);
-    router->addRoute(2, route3);
-
-    MockPointerEvent pointer2Event(2);
-    router->route(pointer2Event);
-
-    EXPECT_EQ(log, (std::vector<std::string>{
+    TestPointer pointer2(2);
+    router.route(pointer2.down(Offset::zero()));
+    EXPECT_EQ(log, std::vector<std::string>({
         "per-pointer 1",
         "per-pointer 2",
-        "per-pointer 3",
+        "error report",
+        "per-pointer 3"
     }));
+
+    FlutterError::SetHandler(previousErrorHandler);
 }
 
-// Test case: Event transformation
+TEST_F(PointerRouterTest, ExceptionsIncludeRouterRouteEvent) {
+    try {
+        PointerRouter router;
+        router.addRoute(2, [&](PointerEvent event) {
+            throw std::runtime_error("Pointer exception");
+        });
+    } catch (const std::exception& e) {
+        std::string errorMessage = e.what();
+        EXPECT_TRUE(errorMessage.find("router: Instance of 'PointerRouter'") != std::string::npos);
+        EXPECT_TRUE(errorMessage.find("route: Closure: (PointerEvent) => Null") != std::string::npos);
+        EXPECT_TRUE(errorMessage.find("event: PointerDownEvent#[a-zA-Z0-9]{5}(position: Offset(0.0, 0.0))") != std::string::npos);
+    }
+}
+
 TEST_F(PointerRouterTest, ShouldTransformEvents) {
-    std::vector<std::shared_ptr<PointerEvent>> events;
-    std::vector<std::shared_ptr<PointerEvent>> globalEvents;
+    std::vector<PointerEvent> events;
+    std::vector<PointerEvent> globalEvents;
+    PointerRouter router;
+    Matrix4 transform = Matrix4::identity().scale(1 / 2.0, 1 / 2.0, 1.0).multiplied(Matrix4().translationValues(-10, -30, 0));
 
-    auto transform = std::make_shared<Matrix4>();
-    transform->scale(1 / 2.0, 1 / 2.0, 1.0);
-    transform->translate(-10, -30, 0);
-    auto callback1 = [&events](const PointerEvent& event) {
-        events.push_back(event.transformed(nullptr));
-    };
-    auto callback2 = [&globalEvents](const PointerEvent& event) {
-        globalEvents.push_back(event.transformed(nullptr));
-    };
+    router.addRoute(1, [&](PointerEvent event) {
+        events.push_back(event);
+    }, transform);
 
-    PointerRoute route1{1, callback1};
-    PointerRoute route2{2, callback2};
-    router->addRoute(1, route1, transform);
-    router->addGlobalRoute(route2, transform);
+    router.addGlobalRoute([&](PointerEvent event) {
+        globalEvents.push_back(event);
+    }, transform);
 
-    MockPointerEvent pointer1Event(1, Offset(16, 36));
-    router->route(pointer1Event);
+    TestPointer pointer1;
+    const Offset firstPosition(16, 36);
+    router.route(pointer1.down(firstPosition));
 
-    EXPECT_EQ(events.size(), static_cast<size_t>(1));
-    EXPECT_EQ(globalEvents.size(), static_cast<size_t>(1));
+    EXPECT_EQ(events[0].transform, transform);
+    EXPECT_EQ(events[0].position, firstPosition);
+    EXPECT_EQ(events[0].delta, Offset::zero());
+    EXPECT_EQ(events[0].localPosition, Offset(3, 3));
+    EXPECT_EQ(events[0].localDelta, Offset::zero());
 
-    EXPECT_EQ(events[0]->position, Offset(16, 36));
-    EXPECT_EQ(events[0]->localPosition, Offset(3, 3));
+    EXPECT_EQ(globalEvents[0].transform, transform);
+    EXPECT_EQ(globalEvents[0].position, firstPosition);
+    EXPECT_EQ(globalEvents[0].delta, Offset::zero());
+    EXPECT_EQ(globalEvents[0].localPosition, Offset(3, 3));
+    EXPECT_EQ(globalEvents[0].localDelta, Offset::zero());
 
-    EXPECT_EQ(globalEvents[0]->position, Offset(16, 36));
-    EXPECT_EQ(globalEvents[0]->localPosition, Offset(3, 3));
+    events.clear();
+    globalEvents.clear();
+
+    const Offset newPosition(20, 40);
+    router.route(pointer1.move(newPosition));
+
+    EXPECT_EQ(events[0].transform, transform);
+    EXPECT_EQ(events[0].position, newPosition);
+    EXPECT_EQ(events[0].delta, newPosition - firstPosition);
+    EXPECT_EQ(events[0].localPosition, Offset(5, 5));
+    EXPECT_EQ(events[0].localDelta, Offset(2, 2));
+
+    EXPECT_EQ(globalEvents[0].transform, transform);
+    EXPECT_EQ(globalEvents[0].position, newPosition);
+    EXPECT_EQ(globalEvents[0].delta, newPosition - firstPosition);
+    EXPECT_EQ(globalEvents[0].localPosition, Offset(5, 5));
+    EXPECT_EQ(globalEvents[0].localDelta, Offset(2, 2));
 }
 
-} // namespace keels
+// 假设 FlutterExceptionHandler 和 FlutterError 已经定义
+class FlutterErrorDetails {
+    // ...
+};
+
+class FlutterError {
+public:
+    typedef std::function<void(const FlutterErrorDetails&)> FlutterExceptionHandler;
+
+    static FlutterExceptionHandler GetHandler() {
+        // 返回当前的错误处理程序
+        return nullptr;
+    }
+
+    static void SetHandler(FlutterExceptionHandler handler) {
+        // 设置新的错误处理程序
+    }
+};

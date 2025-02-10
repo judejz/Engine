@@ -12,9 +12,6 @@
 #include "recognizer.h"
 namespace keels {
 
-constexpr int kPrimaryButton = 1;
-constexpr int kSecondaryButton = 2;
-constexpr int kTertiaryButton = 4;
 class LongPressDownDetails {
 public:
     LongPressDownDetails(const Offset& globalPosition = Offset::zero, 

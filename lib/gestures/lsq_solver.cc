@@ -14,7 +14,7 @@ const double& Vector::operator[](size_t index) const {
 
 double Vector::operator*(const Vector& a) const {
     double result = 0.0;
-    for (int i = 0; i < static_cast<int>(a.size()); ++i) {
+    for (int64_t i = 0; i < static_cast<int64_t>(a.size()); ++i) {
         result += (*this)[i] * a[i];
     }
     return result;
@@ -103,14 +103,14 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
     PolynomialFit result(degree);
 
     // Shorthands for the purpose of notation equivalence to original C++ code.
-    const int m = x.size();
-    const int n = degree + 1;
+    const int64_t m = x.size();
+    const int64_t n = degree + 1;
 
     // Expand the X vector to a matrix A, pre-multiplied by the weights.
     Matrix a(n, m);
-    for (int h = 0; h < m; ++h) {
+    for (int64_t h = 0; h < m; ++h) {
         a.set(0, h, w[h]);
-        for (int i = 1; i < n; ++i) {
+        for (int64_t i = 1; i < n; ++i) {
             a.set(i, h, a.get(i - 1, h) * x[h]);
         }
     }
@@ -119,18 +119,18 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
     Matrix q(n, m);
     Matrix r(n, n);
 
-    for (int j = 0; j < n; ++j) {
-        for (int h = 0; h < m; ++h) {
+    for (int64_t j = 0; j < n; ++j) {
+        for (int64_t h = 0; h < m; ++h) {
             q.set(j, h, a.get(j, h));
         }
 
-        for (int i = 0; i < j; ++i) {
+        for (int64_t i = 0; i < j; ++i) {
             auto dot = q.getRow(j).dot(q.getRow(i));
             if (!dot) {
                 // Vectors are linearly dependent or zero so no solution.
                 return std::nullopt;
             }
-            for (int h = 0; h < m; ++h) {
+            for (int64_t h = 0; h < m; ++h) {
                 q.set(j, h, q.get(j, h) - *dot * q.get(i, h));
             }
         }
@@ -142,11 +142,11 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
         }
 
         double inverseNorm = 1.0 / norm;
-        for (int h = 0; h < m; ++h) {
+        for (int64_t h = 0; h < m; ++h) {
             q.set(j, h, q.get(j, h) * inverseNorm);
         }
 
-        for (int i = 0; i < n; ++i) {
+        for (int64_t i = 0; i < n; ++i) {
             auto dot = q.getRow(j).dot(a.getRow(i));
             if (!dot) {
                 // Vectors are linearly dependent or zero so no solution.
@@ -158,18 +158,18 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
 
     // Solve R B = Qt W Y to find B.
     Vector wy(m);
-    for (int h = 0; h < m; ++h) {
+    for (int64_t h = 0; h < m; ++h) {
         wy[h] = y[h] * w[h];
     }
 
-    for (int i = n - 1; i >= 0; --i) {
+    for (int64_t i = n - 1; i >= 0; --i) {
         auto dot = q.getRow(i).dot(wy);
         if (!dot) {
             // Vectors are linearly dependent or zero so no solution.
             return std::nullopt;  
         }
         result.coefficients[i] = *dot;
-        for (int j = n - 1; j > i; --j) {
+        for (int64_t j = n - 1; j > i; --j) {
             result.coefficients[i] -= r.get(i, j) * result.coefficients[j];
         }
         result.coefficients[i] /= r.get(i, i);
@@ -177,7 +177,7 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
 
     // Calculate the coefficient of determination (confidence).
     double yMean = 0.0;
-    for (int h = 0; h < m; ++h) {
+    for (int64_t h = 0; h < m; ++h) {
         yMean += y[h];
     }
     yMean /= m;
@@ -185,10 +185,10 @@ std::optional<PolynomialFit> LeastSquaresSolver::solve(size_t degree) {
     double sumSquaredError = 0.0;
     double sumSquaredTotal = 0.0;
 
-    for (int h = 0; h < m; ++h) {
+    for (int64_t h = 0; h < m; ++h) {
         double term = 1.0;
         double err = y[h] - result.coefficients[0];
-        for (int i = 1; i < n; ++i) {
+        for (int64_t i = 1; i < n; ++i) {
             term *= x[h];
             err -= term * result.coefficients[i];
         }
