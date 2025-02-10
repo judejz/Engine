@@ -145,6 +145,8 @@ TEST_F(HitTestResultTest, HitTestResultShouldCorrectlyPushAndPopOffsets) {
   Matrix4 m3 = Matrix4::translationValues(o3.dx(), o3.dy(), 0.0);
   // Test pushing offset as the first element
   result->publicPushOffset(o3);
+  m3.print();
+  currentTransform(result).print();
   EXPECT_EQ(currentTransform(result), m3);
   result->publicPopTransform();
 

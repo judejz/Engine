@@ -9,7 +9,7 @@
 #include <optional>
 #include <stdexcept>
 
-#include "pointer_event.h"
+#include "events.h"
 #include "matrix4.h"
 
 namespace keels {
@@ -17,7 +17,7 @@ namespace keels {
 // Define PointerRoute wrapper
 struct PointerRoute {
     int id;  // Unique identifier
-    std::function<void(const PointerEvent&)> route;  // Actual function pointer
+    std::function<void(const std::shared_ptr<PointerEvent>)> route;  // Actual function pointer
 
     // Overload == operator
     bool operator==(const PointerRoute& other) const {
@@ -50,16 +50,17 @@ public:
     int debugGlobalRouteCount() const;
 
     // Route event
-    void route(const PointerEvent& event);
+    void route(const std::shared_ptr<PointerEvent> event);
 
 private:
     // Dispatch event to route
-    void _dispatch(const PointerEvent& event, const PointerRoute& route, std::shared_ptr<Matrix4> transform);
+    void _dispatch(const std::shared_ptr<PointerEvent> event, const PointerRoute& route, std::shared_ptr<Matrix4> transform);
 
     // Dispatch event to multiple routes
     void _dispatchEventToRoutes(
-        const PointerEvent& event,
-        const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& routes
+        const std::shared_ptr<PointerEvent> event,
+        const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& rawRoutes,
+        const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& copyRoutes
     );
 
     // Route map

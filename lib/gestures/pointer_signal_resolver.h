@@ -6,12 +6,14 @@
 #include <optional>
 #include <cassert>
 
-#include "pointer_event.h"
+#include "events.h"
 
 namespace keels {
 
 /// Callback function type for handling PointerSignalEvent
 using PointerSignalResolvedCallback = std::function<void(const PointerSignalEvent&)>;
+/// Check if two events are the same
+bool _isSameEvent(std::shared_ptr<PointerSignalEvent> event1, std::shared_ptr<PointerSignalEvent> event2);
 
 /// Used to resolve contention among multiple listeners for PointerSignalEvent.
 /// Similar to the PointerSignalResolver class in Dart.
@@ -21,17 +23,14 @@ public:
 
     /// Register interest in handling [event].
     /// If a callback is already registered, ignore subsequent registrations.
-    void registerCallback(const PointerSignalEvent& event, PointerSignalResolvedCallback callback);
+    void registerCallback(std::shared_ptr<PointerSignalEvent> event, std::shared_ptr<PointerSignalResolvedCallback> callback);
 
     /// Resolve the event by calling the first registered callback (if any).
-    void resolve(const PointerSignalEvent& event);
+    void resolve(std::shared_ptr<PointerSignalEvent> event);
 
 private:
-    /// Check if two events are the same
-    bool _isSameEvent(const PointerSignalEvent& event1, const PointerSignalEvent& event2) const;
-
-    std::optional<PointerSignalResolvedCallback> _firstRegisteredCallback;
-    std::optional<PointerSignalEvent> _currentEvent;
+    std::shared_ptr<PointerSignalResolvedCallback> _firstRegisteredCallback;
+    std::shared_ptr<PointerSignalEvent> _currentEvent;
 };
 
 } // namespace keels
