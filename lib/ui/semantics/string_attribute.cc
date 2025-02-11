@@ -20,14 +20,10 @@ NativeStringAttribute::NativeStringAttribute() {}
 
 NativeStringAttribute::~NativeStringAttribute() {}
 
-void NativeStringAttribute::initSpellOutStringAttribute(
-    Dart_Handle string_attribute_handle,
-    int32_t start,
-    int32_t end) {
+void NativeStringAttribute::initSpellOutStringAttribute(int32_t start,
+                                                        int32_t end) {
   UIDartState::ThrowIfUIOperationsProhibited();
   auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  native_string_attribute->AssociateWithDartWrapper(string_attribute_handle);
-
   native_string_attribute->attribute_ =
       std::make_shared<SpellOutStringAttribute>();
   native_string_attribute->attribute_->start = start;
@@ -35,15 +31,11 @@ void NativeStringAttribute::initSpellOutStringAttribute(
   native_string_attribute->attribute_->type = StringAttributeType::kSpellOut;
 }
 
-void NativeStringAttribute::initLocaleStringAttribute(
-    Dart_Handle string_attribute_handle,
-    int32_t start,
-    int32_t end,
-    std::string locale) {
+void NativeStringAttribute::initLocaleStringAttribute(int32_t start,
+                                                      int32_t end,
+                                                      std::string locale) {
   UIDartState::ThrowIfUIOperationsProhibited();
   auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  native_string_attribute->AssociateWithDartWrapper(string_attribute_handle);
-
   auto locale_attribute = std::make_shared<LocaleStringAttribute>();
   locale_attribute->start = start;
   locale_attribute->end = end;

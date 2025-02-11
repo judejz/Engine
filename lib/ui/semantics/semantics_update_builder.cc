@@ -138,4 +138,8 @@ void SemanticsUpdateBuilder::build(Dart_Handle semantics_update_handle) {
   ClearDartWrapper();
 }
 
+SemanticsUpdate SemanticsUpdateBuilder::build() {
+  return SemanticsUpdate::create(std::move(nodes_), std::move(actions_));
+}
+
 }  // namespace flutter

@@ -63,14 +63,11 @@ class NativeStringAttribute
 
   //----------------------------------------------------------------------------
   /// The init method for SpellOutStringAttribute constructor
-  static void initSpellOutStringAttribute(Dart_Handle string_attribute_handle,
-                                          int32_t start,
-                                          int32_t end);
+  static void initSpellOutStringAttribute(int32_t start, int32_t end);
 
   //----------------------------------------------------------------------------
   /// The init method for LocaleStringAttribute constructor
-  static void initLocaleStringAttribute(Dart_Handle string_attribute_handle,
-                                        int32_t start,
+  static void initLocaleStringAttribute(int32_t start,
                                         int32_t end,
                                         std::string locale);
 
