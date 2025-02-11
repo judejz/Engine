@@ -21,7 +21,7 @@
 // #include "core/common/ime/text_input_type.h"
 // #include "core/components/text_field/textfield_theme.h"
 // #include "core/components_ng/base/inspector_filter.h"
-// #include "core/components_ng/pattern/text/text_styles.h"
+#include "core/components_ng/pattern/text/text_styles.h"
 // #include "core/components_ng/pattern/text_field/text_content_type.h"
 // #include "core/image/image_source_info.h"
 #include "base/utils/utf_helper.h"
@@ -150,11 +150,11 @@ public:
     //     cancelIconSymbol_ = cancelIconSymbol;
     // }
 
-    // ACE_DEFINE_PROPERTY_GROUP(FontStyle, FontStyle);
+    ACE_DEFINE_PROPERTY_GROUP(FontStyle, FontStyle);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, FontSize, Dimension, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, MinFontScale, float, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, MaxFontScale, float, PROPERTY_UPDATE_MEASURE);
-    // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, TextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, TextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, ItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, FontWeight, FontWeight, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, FontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
@@ -166,11 +166,11 @@ public:
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, TextDecorationColor, Color, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(FontStyle, TextDecorationStyle, TextDecorationStyle, PROPERTY_UPDATE_MEASURE);
 
-    // ACE_DEFINE_PROPERTY_GROUP(TextLineStyle, TextLineStyle);
+    ACE_DEFINE_PROPERTY_GROUP(TextLineStyle, TextLineStyle);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, TextAlign, TextAlign, PROPERTY_UPDATE_MEASURE_SELF);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, LineBreakStrategy, LineBreakStrategy, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, MaxLength, uint32_t, PROPERTY_UPDATE_MEASURE);
-    // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, MaxLines, uint32_t, PROPERTY_UPDATE_MEASURE);
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, MaxLines, uint32_t, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
     //     TextLineStyle, HeightAdaptivePolicy, TextHeightAdaptivePolicy, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(TextLineStyle, LineHeight, Dimension, PROPERTY_UPDATE_MEASURE);
@@ -184,11 +184,11 @@ public:
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Value, std::u16string, PROPERTY_UPDATE_NORMAL);
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(PreviewText, PreviewText, PROPERTY_UPDATE_NORMAL);
 
-    // ACE_DEFINE_PROPERTY_GROUP(PlaceholderFontStyle, FontStyle);
+    ACE_DEFINE_PROPERTY_GROUP(PlaceholderFontStyle, FontStyle);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderFontStyle, FontSize, PlaceholderFontSize, Dimension, PROPERTY_UPDATE_MEASURE);
-    // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
-    //     PlaceholderFontStyle, TextColor, PlaceholderTextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
+        PlaceholderFontStyle, TextColor, PlaceholderTextColor, Color, PROPERTY_UPDATE_MEASURE_SELF);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderFontStyle, ItalicFontStyle, PlaceholderItalicFontStyle, Ace::FontStyle, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
@@ -196,16 +196,16 @@ public:
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderFontStyle, FontFamily, PlaceholderFontFamily, std::vector<std::string>, PROPERTY_UPDATE_MEASURE);
 
-    // ACE_DEFINE_PROPERTY_GROUP(PlaceholderTextLineStyle, TextLineStyle);
+    ACE_DEFINE_PROPERTY_GROUP(PlaceholderTextLineStyle, TextLineStyle);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderTextLineStyle, LineHeight, PlaceholderLineHeight, Dimension, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderTextLineStyle, TextAlign, PlaceholderTextAlign, TextAlign, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
     //     PlaceholderTextLineStyle, MaxLength, PlaceholderMaxLength, uint32_t, PROPERTY_UPDATE_MEASURE);
-    // ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
-    //     PlaceholderTextLineStyle, MaxLines, PlaceholderMaxLines, uint32_t, PROPERTY_UPDATE_MEASURE);
-    // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placeholder, std::u16string, PROPERTY_UPDATE_MEASURE);
+    ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP_ITEM(
+        PlaceholderTextLineStyle, MaxLines, PlaceholderMaxLines, uint32_t, PROPERTY_UPDATE_MEASURE);
+    ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(Placeholder, std::u16string, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ErrorText, std::u16string, PROPERTY_UPDATE_MEASURE);
     // ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowErrorText, bool, PROPERTY_UPDATE_MEASURE);
 
