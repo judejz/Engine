@@ -39,10 +39,10 @@ size_t Utf16ToUtf8Size(const uint16_t *utf16, uint32_t length);
 size_t ConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len,
     size_t utf8Len, size_t start);
 
-// size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len, size_t utf8Len,
-//     size_t start);
+size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_t utf16Len, size_t utf8Len,
+    size_t start);
 
-// uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index);
+uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index);
 
 size_t Utf8ToUtf16Size(const uint8_t *utf8, size_t utf8Len);
 
@@ -54,7 +54,7 @@ std::u16string ACE_FORCE_EXPORT Str8DebugToStr16(const std::string& str);
 
 std::string ACE_FORCE_EXPORT Str16ToStr8(const std::u16string& str);
 
-// std::string ACE_FORCE_EXPORT Str16DebugToStr8(const std::u16string& str);
+std::string ACE_FORCE_EXPORT Str16DebugToStr8(const std::u16string& str);
 
 // std::u32string ACE_FORCE_EXPORT Str16ToStr32(const std::u16string& str);
 

@@ -367,12 +367,12 @@ public:
         return frameNode_.Upgrade();
     }
 
-//     int32_t GetHostInstanceId() const
-//     {
-//         auto host = GetHost();
-//         CHECK_NULL_RETURN(host, -1); // -1 means no valid id exists
-//         return host->GetInstanceId();
-//     }
+    int32_t GetHostInstanceId() const
+    {
+        auto host = GetHost();
+        CHECK_NULL_RETURN(host, -1); // -1 means no valid id exists
+        return host->GetInstanceId();
+    }
 
 //     FrameNode* GetUnsafeHostPtr() const
 //     {

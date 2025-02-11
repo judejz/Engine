@@ -44,7 +44,7 @@ public:
     // [TODO] remove comments below:
     // static RefPtr<Frontend> GetCurrentFrontend();
 
-    static std::string GetFunctionKey(int32_t functionKey);
+    // static std::string GetFunctionKey(int32_t functionKey);
 
     template<typename T>
     static T CheckRange(T min, T max, T defaultValue, T value)

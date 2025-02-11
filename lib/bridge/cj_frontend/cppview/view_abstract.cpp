@@ -21,14 +21,14 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_v2/extensions/events/on_area_change_extension.h"
-#include "core/gestures/long_press_gesture.h"
-#include "core/pipeline/base/constants.h"
+// #include "core/components_v2/extensions/events/on_area_change_extension.h"
+// #include "core/gestures/long_press_gesture.h"
+// #include "core/pipeline/base/constants.h"
 
-// using namespace OHOS::Ace;
-// using namespace OHOS::Ace::Framework;
+using namespace OHOS::Ace;
+using namespace OHOS::Ace::Framework;
 
-// namespace OHOS::Ace::Framework {
+namespace OHOS::Ace::Framework {
 // namespace {
 // const char DEFAULT_HAR_BUNDLE_NAME[] = "__harDefaultBundleName__";
 // const char DEFAULT_HAR_MODULE_NAME[] = "__harDefaultModuleName__";
@@ -336,8 +336,8 @@
 //     return true;
 // }
 
-// bool ViewAbstract::ParseCjString(NativeResourceObject& obj, std::string& result)
-// {
+bool ViewAbstract::ParseCjString(NativeResourceObject& obj, std::string& result)
+{
 //     CompleteResourceObject(obj);
 //     if (obj.type == UNKNOWN_RESOURCE_TYPE) {
 //         return false;
@@ -395,17 +395,17 @@
 //     } else {
 //         return false;
 //     }
-//     return true;
-// }
+    return true;
+}
 
-// bool ViewAbstract::ParseCjMedia(NativeResourceObject& obj, std::string& result)
-// {
-//     CompleteResourceObject(obj);
-//     return ParseCjMediaInternal(obj, result);
-// }
+bool ViewAbstract::ParseCjMedia(NativeResourceObject& obj, std::string& result)
+{
+    // CompleteResourceObject(obj);
+    return ParseCjMediaInternal(obj, result);
+}
 
-// bool ViewAbstract::ParseCjMediaInternal(NativeResourceObject& obj, std::string& result)
-// {
+bool ViewAbstract::ParseCjMediaInternal(NativeResourceObject& obj, std::string& result)
+{
 //     if (obj.type == UNKNOWN_RESOURCE_TYPE) {
 //         return false;
 //     }
@@ -452,8 +452,8 @@
 //         result = resourceWrapper->GetString(static_cast<uint32_t>(obj.id));
 //         return true;
 //     }
-//     return false;
-// }
+    return false;
+}
 
 // bool ViewAbstract::ParseCjColor(NativeResourceObject& obj, Color& result)
 // {
@@ -710,4 +710,4 @@
 //     }
 //     return false;
 // }
-// } // namespace OHOS::Ace::Framework
+} // namespace OHOS::Ace::Framework

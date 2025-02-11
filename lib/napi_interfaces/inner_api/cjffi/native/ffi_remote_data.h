@@ -27,8 +27,7 @@
 
 namespace OHOS::FFI {
 
-// [TODO]
-// constexpr int64_t MAX_INT64 = 0x7fffffffffffffff;
+constexpr int64_t MAX_INT64 = 0x7fffffffffffffff;
 
 class RemoteData;
 class FFIData;
@@ -40,12 +39,11 @@ public:
     DISALLOW_COPY_AND_MOVE(FFIDataManager);
     FFIDataManager() = default;
 
-    // [TODO] methods below :
-    // sptr<FFIData> GetFFIData(int64_t id)
-    // {
-    //     std::lock_guard<std::mutex> lock(mtx);
-    //     return ffiDataStore_[id];
-    // }
+    sptr<FFIData> GetFFIData(int64_t id)
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        return ffiDataStore_[id];
+    }
 
     sptr<RemoteData> GetRemoteData(int64_t id)
     {
@@ -56,7 +54,7 @@ public:
         }
         return itor->second.promote();
     }
-    // void StoreFFIData(const sptr<FFIData>& data);
+    void StoreFFIData(const sptr<FFIData>& data);
     void StoreRemoteData(const sptr<RemoteData>& data);
     // void RemoveFFIData(int64_t id)
     // {
@@ -72,15 +70,14 @@ public:
     int64_t NewFFIDataId();
 
 private:
-    // [TODO] fields and methods below :
-    // friend class FFIData;
-    // uint64_t curFFIDataId_ = 0;
-    // const int64_t maxId = MAX_INT64;
-    // // maxCapacity can be set to a larger number if needed, make sure maxCapacity is not larger than maxId
-    // const int64_t maxCapacity = MAX_INT64;
+    friend class FFIData;
+    uint64_t curFFIDataId_ = 0;
+    const int64_t maxId = MAX_INT64;
+    // maxCapacity can be set to a larger number if needed, make sure maxCapacity is not larger than maxId
+    const int64_t maxCapacity = MAX_INT64;
     std::mutex mtx;
 
-    // std::unordered_map<int64_t, sptr<FFIData>> ffiDataStore_;
+    std::unordered_map<int64_t, sptr<FFIData>> ffiDataStore_;
     std::unordered_map<int64_t, wptr<RemoteData>> remoteDataStore_;
 
     // bool FFIDataExist(int64_t id) const
@@ -88,7 +85,7 @@ private:
     //     return ffiDataStore_.find(id) != ffiDataStore_.end();
     // }
 
-    // int FFIDataIdSafeIncrease();
+    int FFIDataIdSafeIncrease();
 };
 
 #define CJ_REMOTE_CLASS(className)                               \
@@ -176,32 +173,32 @@ public:
  */
 
 // [TODO]
-// class FFI_EXPORT FFIData : public TypeBase, public RefBase {
-//     DECL_TYPE(FFIData, TypeBase)
-// public:
-//     DISALLOW_COPY_AND_MOVE(FFIData);
-//     FFIData() : id_(FFIDataManager::GetInstance()->NewFFIDataId()) {}
-//     ~FFIData() override;
+class FFI_EXPORT FFIData : public TypeBase, public RefBase {
+    DECL_TYPE(FFIData, TypeBase)
+public:
+    DISALLOW_COPY_AND_MOVE(FFIData);
+    FFIData() : id_(FFIDataManager::GetInstance()->NewFFIDataId()) {}
+    ~FFIData() override;
 
-//     template<class T, class... Args>
-//     static sptr<T> Create(Args... args)
-//     {
-//         auto ref = sptr<T>(new (std::nothrow) T(std::forward<Args>(args)...));
-//         if (ref) {
-//             FFIDataManager::GetInstance()->StoreFFIData(ref);
-//         }
-//         return ref;
-//     }
+    template<class T, class... Args>
+    static sptr<T> Create(Args... args)
+    {
+        auto ref = sptr<T>(new (std::nothrow) T(std::forward<Args>(args)...));
+        if (ref) {
+            FFIDataManager::GetInstance()->StoreFFIData(ref);
+        }
+        return ref;
+    }
 
-//     template<class T>
-//     static sptr<T> GetData(int64_t id)
-//     {
-//         auto data = FFIDataManager::GetInstance()->GetFFIData(id);
-//         if (data != nullptr) {
-//             return sptr<T>(data.GetRefPtr()->template DynamicCast<T>());
-//         }
-//         return nullptr;
-//     }
+    template<class T>
+    static sptr<T> GetData(int64_t id)
+    {
+        auto data = FFIDataManager::GetInstance()->GetFFIData(id);
+        if (data != nullptr) {
+            return sptr<T>(data.GetRefPtr()->template DynamicCast<T>());
+        }
+        return nullptr;
+    }
 
 //     static void Release(int64_t id)
 //     {
@@ -213,14 +210,14 @@ public:
 //         return store_.find(id) != store_.end();
 //     }
 
-//     int64_t GetID() const
-//     {
-//         return id_;
-//     }
+    int64_t GetID() const
+    {
+        return id_;
+    }
 
-// private:
-//     int64_t id_;
-// };
+private:
+    int64_t id_;
+};
 
 } // namespace OHOS::FFI
 

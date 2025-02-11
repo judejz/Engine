@@ -218,8 +218,8 @@ struct TextLineStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(AllowScale, bool);
 };
 
-// [TODO]
-// struct HandleInfoNG {
+struct HandleInfoNG {
+    // [TODO]
 //     void UpdateOffset(const OffsetF& offset)
 //     {
 //         rect.SetOffset(offset);
@@ -244,10 +244,10 @@ struct TextLineStyle {
 //         return !operator==(handleInfo);
 //     }
 
-//     int32_t index = 0;
-//     RectF rect;
-//     RectF originalRect;
-// };
+    int32_t index = 0;
+    // RectF rect;
+    // RectF originalRect;
+};
 
 // TextStyle CreateTextStyleUsingTheme(const std::unique_ptr<FontStyle>& fontStyle,
 //     const std::unique_ptr<TextLineStyle>& textLineStyle, const RefPtr<TextTheme>& textTheme);
