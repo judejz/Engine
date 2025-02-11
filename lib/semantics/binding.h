@@ -31,6 +31,16 @@ public:
     ~AccessibilityFeatures() = default;
 };
 
+
+class SemanticsHandle {
+public:
+    explicit SemanticsHandle(std::function<void()> onDispose);
+    void dispose();
+
+private:
+    std::function<void()> onDispose_;
+};
+
 // BindingBase 在 foundation\binding.dart中
 class SemanticsBinding : public BindingBase {
 public:
@@ -82,14 +92,6 @@ private:
     std::unique_ptr<SemanticsHandle> semanticsHandle_;
 };
 
-class SemanticsHandle {
-public:
-    explicit SemanticsHandle(std::function<void()> onDispose);
-    void dispose();
-
-private:
-    std::function<void()> onDispose_;
-};
 
 }
 
