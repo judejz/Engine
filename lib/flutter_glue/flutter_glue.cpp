@@ -19,6 +19,15 @@ std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
     {"Row", processRowNode},       {"Image", processImageNode},     {"IfElse", processIfElseNode},
     {"Button", processButtonNode}, {"Divider", processDividerNode}, {"LazyForEach", processLazyForEachNode}};
 
+// static const std::unordered_map<FlexAlign, std::string> flexAlignMap = {
+//     {FlexAlign::FLEX_START,    "Start"},
+//     {FlexAlign::CENTER,        "Center"},
+//     {FlexAlign::FLEX_END,      "End"},
+//     {FlexAlign::SPACE_BETWEEN, "SpaceBetween"},
+//     {FlexAlign::SPACE_AROUND,  "SpaceAround"},
+//     {FlexAlign::SPACE_EVENLY,  "SpaceEvenly"}
+// };
+
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
     OH_LOG_INFO(LOG_APP, "registerSetDepth cpp");
@@ -239,11 +248,17 @@ void processColumnNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
     ColumnAttributes columnAttributes;
     columnAttributes.framenodeId = frameNode->GetId();
     columnAttributes.width = userWidth;
     columnAttributes.height = userHeight;
     columnAttributes.backgroundColor = 0;
+    // if (auto it = flexAlignMap.find(mainAxisAlign); it != flexAlignMap.end()) {
+    //     columnAttributes.mainAxisAlignStr = it->second.c_str();
+    // }
+    columnAttributes.mainAxisAlignType = static_cast<int32_t>(mainAxisAlign);
     createFlutterColumn(columnAttributes);
 }
 
@@ -271,11 +286,17 @@ void processRowNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
     RowAttributes rowAttributes;
     rowAttributes.framenodeId = frameNode->GetId();
     rowAttributes.width = userWidth;
     rowAttributes.height = userHeight;
     rowAttributes.backgroundColor = 0;
+    // if (auto it = flexAlignMap.find(mainAxisAlign); it != flexAlignMap.end()) {
+    //     rowAttributes.mainAxisAlignStr = it->second.c_str();
+    // }
+    rowAttributes.mainAxisAlignType = static_cast<int32_t>(mainAxisAlign);
     createFlutterRow(rowAttributes);
 }
 
