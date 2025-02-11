@@ -21,6 +21,10 @@ class SemanticsUpdate : public RefCountedDartWrappable<SemanticsUpdate> {
                      SemanticsNodeUpdates nodes,
                      CustomAccessibilityActionUpdates actions);
 
+  static fml::RefPtr<flutter::SemanticsUpdate> create(
+      SemanticsNodeUpdates nodes,
+      CustomAccessibilityActionUpdates actions);
+
   SemanticsNodeUpdates takeNodes();
 
   CustomAccessibilityActionUpdates takeActions();
