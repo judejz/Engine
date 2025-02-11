@@ -14,7 +14,7 @@
  */
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_textfield_ffi.h"
-
+// [TODO]
 // #include "cj_lambda.h"
 
 #include "base/utils/utf_helper.h"
@@ -24,6 +24,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
+// [TODO]
 // namespace {
 // const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
 // const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
@@ -61,6 +62,7 @@ void FfiOHOSAceFrameworkTextFieldSetSize(double width, uint32_t widthUnit, doubl
 
 void FfiOHOSAceFrameworkTextFieldSetBorder(CJBorder params)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(params.style, BORDER_STYLES.size())) {
     //     LOGE("invalid value for border style");
     //     return;
@@ -72,24 +74,28 @@ void FfiOHOSAceFrameworkTextFieldSetBorder(CJBorder params)
 
 void FfiOHOSAceFrameworkTextFieldSetBorderWidth(double value, uint32_t unit)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetBorderWidth(value, unit);
     // TextFieldModel::GetInstance()->SetBackBorder();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetBorderColor(uint32_t color)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetBorderColor(color);
     // TextFieldModel::GetInstance()->SetBackBorder();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetBorderWidthWithCJEdge(CJEdge params)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetBorderWidthWithCJEdge(params);
     // TextFieldModel::GetInstance()->SetBackBorder();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetBorderStyle(int32_t style)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(style, BORDER_STYLES.size())) {
     //     LOGE("invalid value for border style");
     //     return;
@@ -101,23 +107,27 @@ void FfiOHOSAceFrameworkTextFieldSetBorderStyle(int32_t style)
 
 void FfiOHOSAceFrameworkTextFieldSetBorderRadius(double value, uint32_t unit)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetBorderRadius(value, unit);
     // TextFieldModel::GetInstance()->SetBackBorder();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetAllBorderRadius(CJBorderRadius value)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetAllBorderRadius(value);
     // TextFieldModel::GetInstance()->SetBackBorder();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetBackgroundColor(uint32_t value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetBackgroundColor(Color(value), false);
 }
 
 void FfiOHOSAceFrameworkTextFieldSetPadding(double value, int32_t unit)
 {
+    // [TODO]
     // struct CJEdge textEdge;
     // textEdge.top = value;
     // textEdge.topUnit = unit;
@@ -132,6 +142,7 @@ void FfiOHOSAceFrameworkTextFieldSetPadding(double value, int32_t unit)
 
 void FfiOHOSAceFrameworkTextFieldSetPaddings(CJEdge params)
 {
+    // [TODO]
     // NG::PaddingProperty paddings;
     // paddings.top = NG::CalcLength(Dimension(params.top, static_cast<DimensionUnit>(params.topUnit)));
     // paddings.right = NG::CalcLength(Dimension(params.right, static_cast<DimensionUnit>(params.rightUnit)));
@@ -142,24 +153,28 @@ void FfiOHOSAceFrameworkTextFieldSetPaddings(CJEdge params)
 
 void FfiOHOSAceFrameworkTextFieldSetMargin(double value, int32_t unit)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetMargin(value, unit);
     // TextFieldModel::GetInstance()->SetMargin();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetMargins(CJEdge params)
 {
+    // [TODO]
     // FfiOHOSAceFrameworkViewAbstractSetMargins(params);
     // TextFieldModel::GetInstance()->SetMargin();
 }
 
 void FfiOHOSAceFrameworkTextFieldSetPlaceholderColor(uint32_t value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetPlaceholderColor(Color(value));
 }
 
 void FfiOHOSAceFrameworkTextFieldSetPlaceholderFont(
     double size, int32_t unit, const char* weight, const char* family, int32_t style)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(style, FONT_STYLES.size())) {
     //     LOGE("invalid value for font style");
     //     return;
@@ -181,6 +196,7 @@ void FfiOHOSAceFrameworkTextFieldSetPlaceholderFont(
 
 void FfiOHOSAceFrameworkTextFieldSetEnterKeyType(int32_t type)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(type, TEXT_INPUT_ACTIONS.size())) {
     //     LOGE("invalid value for text input action");
     //     return;
@@ -191,6 +207,7 @@ void FfiOHOSAceFrameworkTextFieldSetEnterKeyType(int32_t type)
 
 void FfiOHOSAceFrameworkTextFieldSetType(int32_t value)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(value, TEXT_INPUT_TYPES.size())) {
     //     LOGE("invalid value for text input type");
     //     return;
@@ -201,6 +218,7 @@ void FfiOHOSAceFrameworkTextFieldSetType(int32_t value)
 
 void FfiOHOSAceFrameworkTextFieldSetTextAlign(int32_t value)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(value, TEXT_ALIGNS.size())) {
     //     LOGE("invalid value for textAlign");
     //     return;
@@ -211,16 +229,19 @@ void FfiOHOSAceFrameworkTextFieldSetTextAlign(int32_t value)
 
 void FfiOHOSAceFrameworkTextFieldSetCaretColor(uint32_t value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetCaretColor(Color(value));
 }
 
 void FfiOHOSAceFrameworkTextFieldSetMaxLength(uint32_t value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetMaxLength(value);
 }
 
 void FfiOHOSAceFrameworkTextFieldSetFontSize(double value, int32_t unit)
 {
+    // [TODO]
     // Dimension size(value, static_cast<DimensionUnit>(unit));
     // if (size.IsNegative()) {
     //     size.SetValue(0.0);
@@ -231,16 +252,19 @@ void FfiOHOSAceFrameworkTextFieldSetFontSize(double value, int32_t unit)
 
 void FfiOHOSAceFrameworkTextFieldSetFontColor(uint32_t value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetTextColor(Color(value));
 }
 
 void FfiOHOSAceFrameworkTextFieldSetFontWeight(const char* value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetFontWeight(ConvertStrToFontWeight(value));
 }
 
 void FfiOHOSAceFrameworkTextFieldSetFontStyle(int32_t value)
 {
+    // [TODO]
     // if (!Utils::CheckParamsValid(value, FONT_STYLES.size())) {
     //     LOGE("invalid value for font style");
     //     return;
@@ -251,16 +275,19 @@ void FfiOHOSAceFrameworkTextFieldSetFontStyle(int32_t value)
 
 void FfiOHOSAceFrameworkTextFieldSetFontFamily(const char* value)
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetFontFamily(ConvertStrToFontFamilies(value));
 }
 
 void FfiOHOSAceFrameworkTextFieldSetInputFilter(const char* value, void (*callback)(const char* value))
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetInputFilter(value, FormatCharFunction(callback));
 }
 
 void FfiOHOSAceFrameworkTextFieldOnSubmit(void (*callback)(int32_t value))
 {
+    // [TODO]
     // WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     // auto task = [func = CJLambda::Create(callback), node = targetNode](int32_t key,
     //                    NG::TextFieldCommonEvent& event) {
@@ -272,6 +299,7 @@ void FfiOHOSAceFrameworkTextFieldOnSubmit(void (*callback)(int32_t value))
 
 void FfiOHOSAceFrameworkTextFieldOnChange(void (*callback)(const char* value))
 {
+    // [TODO]
     // auto onChange = [func = FormatCharFunction(callback)](
     //     const std::u16string& val, PreviewText& previewText) {
     //     func(val);
@@ -281,16 +309,19 @@ void FfiOHOSAceFrameworkTextFieldOnChange(void (*callback)(const char* value))
 
 void FfiOHOSAceFrameworkTextFieldOnCopy(void (*callback)(const char* value))
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetOnCopy(FormatCharFunction(callback));
 }
 
 void FfiOHOSAceFrameworkTextFieldOnCut(void (*callback)(const char* value))
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetOnCut(FormatCharFunction(callback));
 }
 
 void FfiOHOSAceFrameworkTextFieldOnPaste(void (*callback)(const char* value))
 {
+    // [TODO]
     // auto onPaste = [func = FormatCharFunction(callback)](
     //     const std::u16string& val, NG::TextCommonEvent& info) {
     //     func(val);
@@ -300,6 +331,7 @@ void FfiOHOSAceFrameworkTextFieldOnPaste(void (*callback)(const char* value))
 
 void FfiOHOSAceFrameworkTextFieldOnEditChanged(void (*callback)(bool value))
 {
+    // [TODO]
     // TextFieldModel::GetInstance()->SetOnEditChanged(CJLambda::Create(callback));
 }
 }

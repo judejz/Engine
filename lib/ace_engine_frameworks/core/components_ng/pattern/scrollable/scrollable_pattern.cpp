@@ -15,6 +15,7 @@
 
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 
+// [TODO] remove all below
 // #include "base/geometry/axis.h"
 // #include "base/geometry/point.h"
 // #include "base/log/dump_log.h"
@@ -42,6 +43,7 @@
 // #endif // ARKUI_CIRCLE_FEATURE
 
 namespace OHOS::Ace::NG {
+// [TODO] remove all below
 // namespace {
 // constexpr Color SELECT_FILL_COLOR = Color(0x1A000000);
 // constexpr Color SELECT_STROKE_COLOR = Color(0x33FFFFFF);
@@ -67,6 +69,7 @@ namespace OHOS::Ace::NG {
 
 ScrollablePattern::~ScrollablePattern()
 {
+    // [TODO] remove all below
     // if (AnimateRunning()) {
     //     PerfMonitor::GetPerfMonitor()->End(PerfConstants::SCROLLER_ANIMATION, false);
     //     auto scrollable = GetScrollable();
@@ -84,6 +87,7 @@ ScrollablePattern::~ScrollablePattern()
     // }
 }
 
+// [TODO] remove all below
 // RefPtr<PaintProperty> ScrollablePattern::CreatePaintProperty()
 // {
 //     auto defaultDisplayMode = GetDefaultScrollBarDisplayMode();

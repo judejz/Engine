@@ -26,6 +26,7 @@
 #include "base/geometry/ng/offset_t.h"
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
+// [TODO] remove all below
 // #include "core/common/ime/text_input_action.h"
 // #include "core/common/ime/text_input_type.h"
 // #include "core/components/box/drag_drop_event.h"
@@ -40,6 +41,7 @@
 
 namespace OHOS::Ace {
 
+// [TODO] remove all below
 // struct Font {
 //     std::optional<FontWeight> fontWeight;
 //     std::optional<Dimension> fontSize;
@@ -159,6 +161,7 @@ class ACE_EXPORT TextFieldControllerBase : public AceType {
     DECLARE_ACE_TYPE(TextFieldControllerBase, AceType);
 
 public:
+    // [TODO] remove all below
     // virtual void Focus(bool focus) {}
 
     // virtual void ShowError(const std::string& errorText) {}
@@ -168,6 +171,7 @@ public:
     // virtual void SetPasswordState(bool flag) {}
 
     virtual void CaretPosition(int32_t caretPosition) {}
+    // [TODO] remove all below
     // virtual int32_t GetCaretIndex()
     // {
     //     return {};
@@ -252,6 +256,7 @@ public:
 
 protected:
     std::function<void(const int32_t)> setCaretPosition_;
+    // [TODO] remove all below
     // std::function<Rect(void)> getTextContentRect_;
     // std::function<int32_t(void)> getCaretIndex_;
     // std::function<NG::OffsetF(void)> getCaretPosition_;
@@ -266,6 +271,7 @@ public:
 
     virtual RefPtr<TextFieldControllerBase> CreateTextInput(
         const std::optional<std::u16string>& placeholder, const std::optional<std::u16string>& value) = 0;
+    // [TODO] remove all below
     // virtual RefPtr<TextFieldControllerBase> CreateTextArea(
     //     const std::optional<std::u16string>& placeholder, const std::optional<std::u16string>& value) = 0;
     // virtual void RequestKeyboardOnFocus(bool needToRequest) = 0;

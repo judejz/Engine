@@ -19,10 +19,11 @@
 #include <atomic>
 
 #include "base/memory/ace_type.h"
+// [TODO]
 // #include "base/thread/task_executor.h"
+// #include "core/common/ime/text_input_client.h"
 #include "core/common/ime/constant.h"
 #include "core/common/ime/text_editing_value.h"
-// #include "core/common/ime/text_input_client.h"
 
 namespace OHOS::Ace {
 
@@ -31,15 +32,17 @@ class TextInputConnection : public AceType {
 
 public:
     TextInputConnection() = delete;
+    // [TODO]
     // TextInputConnection(const WeakPtr<TextInputClient>& client, const RefPtr<TaskExecutor>& taskExecutor)
     //     : clientId_(id_++), client_(client), taskExecutor_(taskExecutor)
     // {}
 
     ~TextInputConnection() override = default;
-
+    // [TODO]
     // virtual void Show(bool isFocusViewChanged, int32_t instanceId) = 0;
     virtual void SetEditingState(
         const TextEditingValue& value, int32_t instanceId, bool needFireChangeEvent = true) = 0;
+    // [TODO]
     // virtual void Close(int32_t instanceId) = 0;
 
     // int32_t GetClientId() const
@@ -62,6 +65,7 @@ protected:
     static std::atomic_int32_t id_;
 
     int32_t clientId_;
+    // [TODO]
     // WeakPtr<TextInputClient> client_;
     // RefPtr<TaskExecutor> taskExecutor_;
 };

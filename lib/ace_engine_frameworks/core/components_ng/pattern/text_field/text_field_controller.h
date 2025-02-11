@@ -21,6 +21,7 @@
 
 #include "base/memory/ace_type.h"
 #include "core/components_ng/pattern/pattern.h"
+// [TODO] remove below
 // #include "core/components_ng/pattern/rich_editor/selection_info.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 
@@ -34,12 +35,13 @@ public:
     {
         pattern_ = pattern;
     }
-
+    // [TODO] remove below
     // void Focus(bool focus) override;
     // void ShowError(const std::string& errorText) override;
     // void Delete() override;
     // void Insert(const std::string& args) override;
     void CaretPosition(int32_t caretPosition) override;
+    // [TODO] remove below
     // int32_t GetCaretIndex() override;
     // NG::OffsetF GetCaretPosition() override;
     // void SetTextSelection(int32_t selectionStart, int32_t selectionEnd,

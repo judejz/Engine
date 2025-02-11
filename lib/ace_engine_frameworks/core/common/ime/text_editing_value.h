@@ -20,18 +20,19 @@
 #include <string>
 
 #include "core/common/ime/text_selection.h"
-
+// [TODO]
 // #if defined(IOS_PLATFORM)
 // #include "core/common/ime/text_compose.h"
 // #endif
 
 namespace OHOS::Ace {
-
+// [TODO]
 // class JsonValue;
 
 // using TextManipulation = std::function<void(std::wstring&)>;
 
 struct TextEditingValue {
+// [TODO]
 //     void ParseFromJson(const JsonValue& json);
 //     std::string ToJsonString() const;
 
@@ -77,6 +78,7 @@ struct TextEditingValue {
     std::string text;
     std::string hint;
     TextSelection selection;
+// [TODO]
 //     bool isDelete;
 //     std::string appendText;
 

@@ -15,6 +15,7 @@
 #include "core/components_ng/pattern/text_field/text_select_controller.h"
 
 #include "base/geometry/ng/rect_t.h"
+// [TODO] remove all below
 // #include "base/geometry/offset.h"
 // #include "base/log/log_wrapper.h"
 #include "base/utils/utf_helper.h"
@@ -29,6 +30,7 @@ namespace {
 const std::string NEWLINE = "\n";
 const std::u16string WIDE_NEWLINE = UtfUtils::Str8DebugToStr16(NEWLINE);
 } // namespace
+// [TODO] remove all below
 // void TextSelectController::UpdateHandleIndex(int32_t firstHandleIndex, int32_t secondHandleIndex)
 // {
 //     firstHandleInfo_.index = firstHandleIndex;
@@ -532,6 +534,7 @@ const std::u16string WIDE_NEWLINE = UtfUtils::Str8DebugToStr16(NEWLINE);
 void TextSelectController::MoveCaretToContentRect(
     int32_t index, TextAffinity textAffinity, bool isEditorValueChanged, bool moveContent)
 {
+    // [TODO] remove all below
     // if (isEditorValueChanged) {
     //     textAffinity_ = textAffinity;
     // }
@@ -576,6 +579,7 @@ void TextSelectController::MoveCaretToContentRect(
     // UpdateCaretOriginalRect(caretMetrics.offset);
 }
 
+// [TODO] remove all below
 // void TextSelectController::MoveCaretAnywhere(const Offset& touchOffset)
 // {
 //     CaretMetricsF caretMetrics;

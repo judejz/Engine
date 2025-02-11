@@ -22,6 +22,7 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utf_helper.h"
 #include "core/common/ime/text_editing_value.h"
+// [TODO]
 // #include "core/common/ime/text_input_action.h"
 // #include "core/event/key_event.h"
 #include "core/components_ng/render/paragraph.h"
@@ -38,6 +39,7 @@ constexpr uint32_t KEY_META = 1 << 3;
 constexpr int32_t INVALID_VALUE = -1;
 const std::string PRIVATE_DATA_KEY = "previewTextStyle";
 
+// [TODO]
 // enum class CaretMoveIntent {
 //     Left,
 //     Right,
@@ -88,6 +90,7 @@ class TextInputClient : public virtual AceType {
     DECLARE_ACE_TYPE(TextInputClient, AceType);
 
 public:
+// [TODO]
 //     // Requests that this client update its editing state to the given value.
 //     virtual void UpdateEditingValue(
 //         const std::shared_ptr<TextEditingValue>& value, bool needFireChangeEvent = true) = 0;
@@ -155,7 +158,7 @@ public:
     {
         return instanceId_;
     }
-
+// [TODO]
     // void SetInstanceId(int32_t instanceId)
     // {
     //     instanceId_ = instanceId;

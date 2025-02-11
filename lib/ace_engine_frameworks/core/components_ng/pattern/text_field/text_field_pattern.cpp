@@ -26,6 +26,7 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/type_info_base.h"
 #include "base/utils/utf_helper.h"
+// [TODO] remove all below
 // #include "core/common/ime/constant.h"
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
@@ -36,7 +37,7 @@
 // #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
 // #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 // #endif
-
+// [TODO] remove all below
 // #include "base/i18n/localization.h"
 // #include "base/log/dump_log.h"
 // #include "base/log/log_wrapper.h"
@@ -86,6 +87,7 @@
 // #include "core/components_ng/pattern/window_scene/helper/window_scene_helper.h"
 // #endif
 namespace OHOS::Ace::NG {
+// [TODO] remove all below
 // namespace {
 
 // const BorderRadiusProperty ZERO_BORDER_RADIUS_PROPERTY(0.0_vp);
@@ -154,6 +156,7 @@ constexpr uint32_t TWINKLING_INTERVAL_MS = 500;
 // constexpr Dimension MOUSE_SCROLL_BAR_REGION_WIDTH = 8.0_vp;
 // constexpr int32_t HOVER_ANIMATION_DURATION = 250;
 
+// [TODO] remove all below
 // static std::unordered_map<AceAutoFillType, TextInputType> keyBoardMap_ = {
 //     { AceAutoFillType::ACE_PASSWORD, TextInputType::VISIBLE_PASSWORD},
 //     { AceAutoFillType::ACE_USER_NAME, TextInputType::USER_NAME },
