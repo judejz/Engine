@@ -9,6 +9,10 @@
 
 #include <cangjie/include/Cangjie.h>
 
+#define LOG_DOMAIN 0x03D00
+#define LOG_TAG "flutter_glue"
+#include <hilog/log.h>
+
 // Initialize the node processors map
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
     {"root", processRootNode},     {"Text", processTextNode},       {"Column", processColumnNode},
@@ -55,6 +59,12 @@ DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes IfElseAttri
 {
     OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
     createIfElseRec = callback;
+}
+
+DART_API void registerSetIfElseBranch(void (*callback)(int32_t nodeId, int32_t branch))
+{
+    OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
+    setIfElseBranchRec = callback;
 }
 
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes))
@@ -312,6 +322,23 @@ void processIfElseNode(const RefPtr<UINode> &node)
     createFlutterIfElse(ifElseAttributes);
 }
 
+// Set IfElse branch node
+void processIfElseBranchNode(int nodeId)
+{
+    auto node = ElementRegister::GetInstance()->GetSpecificItemById<IfElseNode>(nodeId);
+    const auto &children = node->GetChildren();
+    if (node == nullptr) {
+        return;
+    }
+    int depth = 0;
+    for (auto iter = children.begin(); iter != children.end(); ++iter) {
+        OH_LOG_INFO(LOG_APP, "Create IfElse branch node");
+        createFlutterRenderNode(*iter, depth);
+    }
+    // setting current depth to provide correct depth for branch changing
+    setDepth(0);
+}
+
 std::unordered_map<int, std::function<void()>> onClickFuncMap;
 
 // Process button node
@@ -414,6 +441,7 @@ DART_API void startup()
 
 DART_API void rerender()
 {
+    OH_LOG_INFO(LOG_APP, "flutter_glue rerender");
     void *cj_func = FindCJSymbol(CJ_LIB_PATH, RE_RENDER);
     if (cj_func == nullptr) {
         OH_LOG_INFO(LOG_APP, "failed to find.\n");
