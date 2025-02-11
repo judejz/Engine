@@ -74,10 +74,10 @@ namespace keels {
         return outstandingHandles_;
     }
 
-    SemanticsBinding::SemanticsHandle::SemanticsHandle(std::function<void()> onDispose)
+    SemanticsHandle::SemanticsHandle(std::function<void()> onDispose)
         : onDispose_(onDispose) {}
 
-    void SemanticsBinding::SemanticsHandle::dispose() {
+    void SemanticsHandle::dispose() {
         if (onDispose_) {
             onDispose_();
         }
