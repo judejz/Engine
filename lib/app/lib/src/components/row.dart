@@ -13,6 +13,7 @@ final class RowAttributes extends Struct {
   external double height;
   @Uint32()
   external int backgroundColor;
+  external Pointer<Utf8> mainAxisAlignStr;
 }
 
 typedef RegCreateRowCall = Void Function(RowAttributes);
@@ -36,6 +37,22 @@ void createRow(RowAttributes rowAttributes) {
   final rowHeight = rowAttributes.height;
   final backgroundColor = rowAttributes.backgroundColor;
   Color rowBackgroundcolor = Color(backgroundColor);
+  MainAxisAlignment? mainAxisAlignment;
+  if (rowAttributes.mainAxisAlignStr.toDartString() == 'Start') {
+    mainAxisAlignment = MainAxisAlignment.start;
+  } else if (rowAttributes.mainAxisAlignStr.toDartString() == 'Center') {
+    mainAxisAlignment = MainAxisAlignment.center;
+  } else if (rowAttributes.mainAxisAlignStr.toDartString() == 'End') {
+    mainAxisAlignment = MainAxisAlignment.end;
+  } else if (rowAttributes.mainAxisAlignStr.toDartString() == 'SpaceBetween') {
+    mainAxisAlignment = MainAxisAlignment.spaceBetween;
+  } else if (rowAttributes.mainAxisAlignStr.toDartString() == 'SpaceAround') {
+    mainAxisAlignment = MainAxisAlignment.spaceAround;
+  } else if (rowAttributes.mainAxisAlignStr.toDartString() == 'SpaceEvenly') {
+    mainAxisAlignment = MainAxisAlignment.spaceEvenly;
+  } else {
+    mainAxisAlignment = MainAxisAlignment.center;
+  }
   objLists[curDepth].add(
     RenderConstrainedBox(
       additionalConstraints: BoxConstraints.tightFor(width: rowWidth, height: rowHeight),
@@ -44,7 +61,7 @@ void createRow(RowAttributes rowAttributes) {
         child: RenderFlex(
           direction: Axis.horizontal,
           textDirection: TextDirection.ltr,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: mainAxisAlignment,
           children: subComponentList,
         )
       )

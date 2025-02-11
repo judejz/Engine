@@ -14,6 +14,7 @@ final class ColumnAttributes extends Struct {
   external double height;
   @Uint32()
   external int backgroundColor;
+  external Pointer<Utf8> mainAxisAlignStr;
 }
 
 typedef RegCreateColumnCall = Void Function(ColumnAttributes);
@@ -28,10 +29,26 @@ void createColumn(ColumnAttributes columnAttributes) {
   print("lastDepth: $lastDepth");
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
+  MainAxisAlignment? mainAxisAlignment;
+  if (columnAttributes.mainAxisAlignStr.toDartString() == 'Start') {
+    mainAxisAlignment = MainAxisAlignment.start;
+  } else if (columnAttributes.mainAxisAlignStr.toDartString() == 'Center') {
+    mainAxisAlignment = MainAxisAlignment.center;
+  } else if (columnAttributes.mainAxisAlignStr.toDartString() == 'End') {
+    mainAxisAlignment = MainAxisAlignment.end;
+  } else if (columnAttributes.mainAxisAlignStr.toDartString() == 'SpaceBetween') {
+    mainAxisAlignment = MainAxisAlignment.spaceBetween;
+  } else if (columnAttributes.mainAxisAlignStr.toDartString() == 'SpaceAround') {
+    mainAxisAlignment = MainAxisAlignment.spaceAround;
+  } else if (columnAttributes.mainAxisAlignStr.toDartString() == 'SpaceEvenly') {
+    mainAxisAlignment = MainAxisAlignment.spaceEvenly;
+  } else {
+    mainAxisAlignment = MainAxisAlignment.center;
+  }
   RenderFlex renderFlex = RenderFlex(
     direction: Axis.vertical,
     textDirection: TextDirection.ltr,
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: mainAxisAlignment,
   );
   for (RenderObject obj in objLists[lastDepth]) {
     subComponent = obj as RenderBox;

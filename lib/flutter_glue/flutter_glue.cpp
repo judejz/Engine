@@ -239,11 +239,29 @@ void processColumnNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
+    FlexAlign crossAxisAlign = linearLayoutProperty->GetCrossAxisAlignValue(FlexAlign::CENTER);
     ColumnAttributes columnAttributes;
     columnAttributes.framenodeId = frameNode->GetId();
     columnAttributes.width = userWidth;
     columnAttributes.height = userHeight;
     columnAttributes.backgroundColor = 0;
+    if (mainAxisAlign == FlexAlign::FLEX_START) {
+        columnAttributes.mainAxisAlignStr = "Start";
+    } else if (mainAxisAlign == FlexAlign::CENTER) {
+        columnAttributes.mainAxisAlignStr = "Center";
+    } else if (mainAxisAlign == FlexAlign::FLEX_END) {
+        columnAttributes.mainAxisAlignStr = "End";
+    } else if (mainAxisAlign == FlexAlign::SPACE_BETWEEN) {
+        columnAttributes.mainAxisAlignStr = "SpaceBetween";
+    } else if (mainAxisAlign == FlexAlign::SPACE_AROUND) {
+        columnAttributes.mainAxisAlignStr = "SpaceAround";
+    } else if (mainAxisAlign == FlexAlign::SPACE_EVENLY) {
+        columnAttributes.mainAxisAlignStr = "SpaceEvenly";
+    } else {
+        columnAttributes.mainAxisAlignStr = "Center";
+    }
     createFlutterColumn(columnAttributes);
 }
 
@@ -271,11 +289,28 @@ void processRowNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
     RowAttributes rowAttributes;
     rowAttributes.framenodeId = frameNode->GetId();
     rowAttributes.width = userWidth;
     rowAttributes.height = userHeight;
     rowAttributes.backgroundColor = 0;
+    if (mainAxisAlign == FlexAlign::FLEX_START) {
+        rowAttributes.mainAxisAlignStr = "Start";
+    } else if (mainAxisAlign == FlexAlign::CENTER) {
+        rowAttributes.mainAxisAlignStr = "Center";
+    } else if (mainAxisAlign == FlexAlign::FLEX_END) {
+        rowAttributes.mainAxisAlignStr = "End";
+    } else if (mainAxisAlign == FlexAlign::SPACE_BETWEEN) {
+        rowAttributes.mainAxisAlignStr = "SpaceBetween";
+    } else if (mainAxisAlign == FlexAlign::SPACE_AROUND) {
+        rowAttributes.mainAxisAlignStr = "SpaceAround";
+    } else if (mainAxisAlign == FlexAlign::SPACE_EVENLY) {
+        rowAttributes.mainAxisAlignStr = "SpaceEvenly";
+    } else {
+        rowAttributes.mainAxisAlignStr = "Center";
+    }
     createFlutterRow(rowAttributes);
 }
 
