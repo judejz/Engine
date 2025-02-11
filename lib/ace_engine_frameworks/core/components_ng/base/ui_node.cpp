@@ -20,6 +20,7 @@
 // #include "bridge/common/utils/engine_helper.h"
 #include "core/common/container.h" // [TODO] remove this line
 #include "core/components_ng/base/view_stack_processor.h" // [TODO] remove this line
+#include "core/components_ng/pattern/custom/custom_node.h" // [TODO] remove this line
 #include "core/components_ng/pattern/text/text_layout_property.h"
 // #include "core/components_ng/token_theme/token_theme_storage.h"
 #include "core/components_v2/inspector/inspector_constants.h" // [TODO] remove this line
@@ -1289,34 +1290,36 @@ int32_t UINode::TotalChildCount() const
 //     return true;
 // }
 
-// void UINode::Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos)
-// {
-//     ACE_LAYOUT_TRACE_BEGIN("Build[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
-//         GetParent() ? GetParent()->GetId() : 0, GetInspectorIdValue("").c_str());
-//     std::vector<RefPtr<UINode>> children;
-//     children.reserve(GetChildren().size());
-//     for (const auto& child : GetChildren()) {
-//         children.push_back(child);
-//     }
-//     for (const auto& child : children) {
-//         if (InstanceOf<CustomNode>(child)) {
-//             auto custom = DynamicCast<CustomNode>(child);
-//             if (custom->HasExtraInfo()) {
-//                 if (!extraInfos) {
-//                     extraInfos = std::make_shared<std::list<ExtraInfo>>();
-//                 }
-//                 extraInfos->emplace_front(custom->GetExtraInfo());
-//                 custom->Build(extraInfos);
-//                 extraInfos->pop_front();
-//             } else {
-//                 custom->Build(extraInfos);
-//             }
-//         } else {
-//             child->Build(extraInfos);
-//         }
-//     }
-//     ACE_LAYOUT_TRACE_END()
-// }
+void UINode::Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos)
+{
+    // [TODO]
+    // ACE_LAYOUT_TRACE_BEGIN("Build[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
+    //     GetParent() ? GetParent()->GetId() : 0, GetInspectorIdValue("").c_str());
+    std::vector<RefPtr<UINode>> children;
+    children.reserve(GetChildren().size());
+    for (const auto& child : GetChildren()) {
+        children.push_back(child);
+    }
+    for (const auto& child : children) {
+        if (InstanceOf<CustomNode>(child)) {
+            auto custom = DynamicCast<CustomNode>(child);
+            if (custom->HasExtraInfo()) {
+                if (!extraInfos) {
+                    extraInfos = std::make_shared<std::list<ExtraInfo>>();
+                }
+                extraInfos->emplace_front(custom->GetExtraInfo());
+                custom->Build(extraInfos);
+                extraInfos->pop_front();
+            } else {
+                custom->Build(extraInfos);
+            }
+        } else {
+            child->Build(extraInfos);
+        }
+    }
+    // [TODO]
+    // ACE_LAYOUT_TRACE_END()
+}
 
 // void UINode::CreateExportTextureInfoIfNeeded()
 // {
@@ -1325,10 +1328,12 @@ int32_t UINode::TotalChildCount() const
 //     }
 // }
 
-// bool UINode::IsNeedExportTexture() const
-// {
-//     return exportTextureInfo_ && exportTextureInfo_->GetCurrentRenderType() == NodeRenderType::RENDER_TYPE_TEXTURE;
-// }
+bool UINode::IsNeedExportTexture() const
+{
+    // [TODO]
+    // return exportTextureInfo_ && exportTextureInfo_->GetCurrentRenderType() == NodeRenderType::RENDER_TYPE_TEXTURE;
+    return false;
+}
 
 void UINode::SetActive(bool active, bool needRebuildRenderContext)
 {
@@ -1337,21 +1342,21 @@ void UINode::SetActive(bool active, bool needRebuildRenderContext)
     }
 }
 
-// void UINode::SetJSViewActive(bool active, bool isLazyForEachNode, bool isReuse)
-// {
-//     for (const auto& child : GetChildren()) {
-//         auto customNode = AceType::DynamicCast<CustomNode>(child);
-//         // do not need to recursive here, stateMgmt will recursive all children when set active
-//         if (customNode && customNode->GetIsV2() && isLazyForEachNode) {
-//             return;
-//         }
-//         if (customNode) {
-//             customNode->SetJSViewActive(active, isLazyForEachNode, isReuse);
-//             continue;
-//         }
-//         child->SetJSViewActive(active, isLazyForEachNode, isReuse);
-//     }
-// }
+void UINode::SetJSViewActive(bool active, bool isLazyForEachNode, bool isReuse)
+{
+    for (const auto& child : GetChildren()) {
+        auto customNode = AceType::DynamicCast<CustomNode>(child);
+        // do not need to recursive here, stateMgmt will recursive all children when set active
+        if (customNode && customNode->GetIsV2() && isLazyForEachNode) {
+            return;
+        }
+        if (customNode) {
+            customNode->SetJSViewActive(active, isLazyForEachNode, isReuse);
+            continue;
+        }
+        child->SetJSViewActive(active, isLazyForEachNode, isReuse);
+    }
+}
 
 // void UINode::TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility)
 // {
@@ -1894,8 +1899,8 @@ void UINode::CollectRemovedChild(const RefPtr<UINode>& child, std::list<int32_t>
 //     allowReusableV2Descendant_ = allow;
 // }
 
-// bool UINode::IsAllowReusableV2Descendant() const
-// {
-//     return allowReusableV2Descendant_;
-// }
+bool UINode::IsAllowReusableV2Descendant() const
+{
+    return allowReusableV2Descendant_;
+}
 } // namespace OHOS::Ace::NG

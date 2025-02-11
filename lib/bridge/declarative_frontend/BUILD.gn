@@ -27,5 +27,6 @@ ace_source_set("js_view") {
     "js_view/js_textfield.cpp",
     "js_view/js_view_abstract.cpp",
     "js_view/js_view_stack_processor.cpp",
+    "js_view/js_view.cpp",
   ]
 }
