@@ -223,7 +223,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetSize(
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderColor(uint32_t color);
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderRadius(double radius, int32_t unit);
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetAllBorderRadius(CJBorderRadius value);
-// CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderStyle(int32_t style);
+CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetBorderStyle(int32_t style);
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetMargin(double margin, int32_t unit);
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetMargins(CJEdge params);
 // CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetPadding(double padding, int32_t unit);

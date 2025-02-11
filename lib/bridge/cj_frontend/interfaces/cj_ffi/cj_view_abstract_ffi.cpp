@@ -381,15 +381,16 @@ void FfiOHOSAceFrameworkViewAbstractSetSize(double width, int32_t widthUnit, dou
 //     ViewAbstractModel::GetInstance()->SetBorderRadius(topLeft, topRight, bottomLeft, bottomRight);
 // }
 
-// void FfiOHOSAceFrameworkViewAbstractSetBorderStyle(int32_t style)
-// {
-//     if (!Utils::CheckParamsValid(style, BORDER_STYLES.size())) {
-//         LOGE("invalid value for border style");
-//         return;
-//     }
+void FfiOHOSAceFrameworkViewAbstractSetBorderStyle(int32_t style)
+{
+    // [TODO]
+    // if (!Utils::CheckParamsValid(style, BORDER_STYLES.size())) {
+    //     LOGE("invalid value for border style");
+    //     return;
+    // }
 
-//     ViewAbstractModel::GetInstance()->SetBorderStyle(BORDER_STYLES[style]);
-// }
+    // ViewAbstractModel::GetInstance()->SetBorderStyle(BORDER_STYLES[style]);
+}
 
 // void FfiOHOSAceFrameworkViewAbstractSetMargin(double margin, int32_t unit)
 // {
