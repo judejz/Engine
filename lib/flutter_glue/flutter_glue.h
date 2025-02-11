@@ -12,6 +12,7 @@
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/divider/divider_layout_property.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_ng/syntax/lazy_for_each_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
@@ -27,6 +28,7 @@ typedef struct {
     double width;
     double height;
     uint32_t backgroundColor;
+    const char *mainAxisAlignStr;
 } ColumnAttributes;
 
 typedef struct {
@@ -34,6 +36,7 @@ typedef struct {
     double width;
     double height;
     uint32_t backgroundColor;
+    const char *mainAxisAlignStr;
 } RowAttributes;
 
 typedef struct {

@@ -14,6 +14,7 @@ final class ColumnAttributes extends Struct {
   external double height;
   @Uint32()
   external int backgroundColor;
+  external Pointer<Utf8> mainAxisAlignStr;
 }
 
 typedef RegCreateColumnCall = Void Function(ColumnAttributes);
@@ -22,16 +23,30 @@ typedef RegistCreateColumnCall = Void Function(
 typedef CppRegCreateColumnCall = void Function(
     Pointer<NativeFunction<RegCreateColumnCall>>);
 
+MainAxisAlignment _getMainAxisAlignString(String align) {
+  const alignMap = {
+    'Start': MainAxisAlignment.start,
+    'Center': MainAxisAlignment.center,
+    'End': MainAxisAlignment.end,
+    'SpaceBetween': MainAxisAlignment.spaceBetween,
+    'SpaceAround': MainAxisAlignment.spaceAround,
+    'SpaceEvenly': MainAxisAlignment.spaceEvenly,
+  };
+  return alignMap[align] ?? MainAxisAlignment.center;
+}
+
 void createColumn(ColumnAttributes columnAttributes) {
   print("dart createColumn");
   print("curDepth: $curDepth");
   print("lastDepth: $lastDepth");
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
+  MainAxisAlignment? mainAxisAlignment;
+  mainAxisAlignment = _getMainAxisAlignString(columnAttributes.mainAxisAlignStr.toDartString());
   RenderFlex renderFlex = RenderFlex(
     direction: Axis.vertical,
     textDirection: TextDirection.ltr,
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: mainAxisAlignment,
   );
   for (RenderObject obj in objLists[lastDepth]) {
     subComponent = obj as RenderBox;
