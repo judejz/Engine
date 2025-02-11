@@ -90,32 +90,31 @@ uint32_t DecodeUTF16(uint16_t const *utf16, size_t len, size_t *index)
     return ((high - DECODE_LEAD_LOW) << UTF16_OFFSET) + (low - DECODE_TRAIL_LOW) + DECODE_SECOND_FACTOR;
 }
 
+uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index)
+{
+    uint16_t first = utf16[*index];
+    // A valid surrogate pair should always start with a High Surrogate
+    if (IsUTF16LowSurrogate(first)) {
+        return UTF16_REPLACEMENT_CHARACTER;
+    }
+    if (IsUTF16HighSurrogate(first) || (first & SURROGATE_MASK) == DECODE_LEAD_LOW) {
+        if (*index == len - 1) {
+            // A High surrogate not paired with another surrogate
+            return UTF16_REPLACEMENT_CHARACTER;
+        }
+        uint16_t second = utf16[*index + 1];
+        if (!IsUTF16LowSurrogate(second)) {
+            // A High surrogate not followed by a low surrogate
+            return UTF16_REPLACEMENT_CHARACTER;
+        }
+        // A valid surrogate pair, decode normally
+        (*index)++;
+        return ((first - DECODE_LEAD_LOW) << UTF16_OFFSET) + (second - DECODE_TRAIL_LOW) + DECODE_SECOND_FACTOR;
+    }
+    // A unicode not fallen into the range of representing by surrogate pair, return as it is
+    return first;
+}
 // [TODO] all methods below :
-// uint32_t HandleAndDecodeInvalidUTF16(uint16_t const *utf16, size_t len, size_t *index)
-// {
-//     uint16_t first = utf16[*index];
-//     // A valid surrogate pair should always start with a High Surrogate
-//     if (IsUTF16LowSurrogate(first)) {
-//         return UTF16_REPLACEMENT_CHARACTER;
-//     }
-//     if (IsUTF16HighSurrogate(first) || (first & SURROGATE_MASK) == DECODE_LEAD_LOW) {
-//         if (*index == len - 1) {
-//             // A High surrogate not paired with another surrogate
-//             return UTF16_REPLACEMENT_CHARACTER;
-//         }
-//         uint16_t second = utf16[*index + 1];
-//         if (!IsUTF16LowSurrogate(second)) {
-//             // A High surrogate not followed by a low surrogate
-//             return UTF16_REPLACEMENT_CHARACTER;
-//         }
-//         // A valid surrogate pair, decode normally
-//         (*index)++;
-//         return ((first - DECODE_LEAD_LOW) << UTF16_OFFSET) + (second - DECODE_TRAIL_LOW) + DECODE_SECOND_FACTOR;
-//     }
-//     // A unicode not fallen into the range of representing by surrogate pair, return as it is
-//     return first;
-// }
-
 // static void RepalceUnpairedSurrogates(uint16_t *utf16, size_t end, size_t *index)
 // {
 //     uint16_t first = utf16[*index];
@@ -238,23 +237,23 @@ size_t ConvertRegionUtf16ToUtf8(const uint16_t *utf16In, uint8_t *utf8Out, size_
     return utf8Pos;
 }
 
-// size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len,
-//     size_t start)
-// {
-//     if (utf16In == nullptr || utf8Out == nullptr || utf8Len == 0) {
-//         return 0;
-//     }
-//     size_t utf8Pos = 0;
-//     size_t end = start + utf16Len;
-//     for (size_t i = start; i < end; ++i) {
-//         uint32_t codepoint = HandleAndDecodeInvalidUTF16(utf16In, end, &i);
-//         if (codepoint == 0) {
-//             continue;
-//         }
-//         utf8Pos += EncodeUTF8(codepoint, utf8Out, utf8Len, utf8Pos);
-//     }
-//     return utf8Pos;
-// }
+size_t DebuggerConvertRegionUtf16ToUtf8(const uint16_t* utf16In, uint8_t* utf8Out, size_t utf16Len, size_t utf8Len,
+    size_t start)
+{
+    if (utf16In == nullptr || utf8Out == nullptr || utf8Len == 0) {
+        return 0;
+    }
+    size_t utf8Pos = 0;
+    size_t end = start + utf16Len;
+    for (size_t i = start; i < end; ++i) {
+        uint32_t codepoint = HandleAndDecodeInvalidUTF16(utf16In, end, &i);
+        if (codepoint == 0) {
+            continue;
+        }
+        utf8Pos += EncodeUTF8(codepoint, utf8Out, utf8Len, utf8Pos);
+    }
+    return utf8Pos;
+}
 
 // drop the tail bytes if the remain length can't fill the length it represents.
 static size_t FixUtf8Len(const uint8_t* utf8, size_t utf8Len)
@@ -551,26 +550,26 @@ std::string Str16ToStr8(const std::u16string& str)
     return "";
 }
 
-// // Unpaired surrogates are replace with U+FFFD
-// std::string Str16DebugToStr8(const std::u16string& str)
-// {
-//     if (str.empty()) {
-//         return "";
-//     }
-//     if (str == DEFAULT_U16STR) {
-//         return DEFAULT_STR;
-//     }
-//     const uint16_t* buf16 = reinterpret_cast<const uint16_t*>(str.c_str());
-//     size_t utf16Len = str.size();
-//     auto utf8Len = Utf16ToUtf8Size(buf16, utf16Len) - 1;
-//     std::unique_ptr<uint8_t[]> pBuf8 = std::make_unique<uint8_t[]>(utf8Len);
-//     uint8_t *buf8 = pBuf8.get();
-//     auto resultLen = DebuggerConvertRegionUtf16ToUtf8(buf16, buf8, utf16Len, utf8Len, 0);
-//     if (resultLen == utf8Len) {
-//         return std::string(reinterpret_cast<const char*>(buf8), utf8Len);
-//     }
-//     return "";
-// }
+// Unpaired surrogates are replace with U+FFFD
+std::string Str16DebugToStr8(const std::u16string& str)
+{
+    if (str.empty()) {
+        return "";
+    }
+    if (str == DEFAULT_U16STR) {
+        return DEFAULT_STR;
+    }
+    const uint16_t* buf16 = reinterpret_cast<const uint16_t*>(str.c_str());
+    size_t utf16Len = str.size();
+    auto utf8Len = Utf16ToUtf8Size(buf16, utf16Len) - 1;
+    std::unique_ptr<uint8_t[]> pBuf8 = std::make_unique<uint8_t[]>(utf8Len);
+    uint8_t *buf8 = pBuf8.get();
+    auto resultLen = DebuggerConvertRegionUtf16ToUtf8(buf16, buf8, utf16Len, utf8Len, 0);
+    if (resultLen == utf8Len) {
+        return std::string(reinterpret_cast<const char*>(buf8), utf8Len);
+    }
+    return "";
+}
 
 // std::u32string Str16ToStr32(const std::u16string& str)
 // {

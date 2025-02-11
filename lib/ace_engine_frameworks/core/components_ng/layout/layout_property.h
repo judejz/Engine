@@ -132,7 +132,7 @@ public:
 //         return layoutDirection_.value_or(TextDirection::AUTO);
 //     }
 
-//     TextDirection GetNonAutoLayoutDirection() const;
+    TextDirection GetNonAutoLayoutDirection() const;
 
 //     RefPtr<GeometryTransition> GetGeometryTransition() const
 //     {
