@@ -746,45 +746,46 @@ TextFieldPattern::~TextFieldPattern()
 //     });
 // }
 
-bool TextFieldPattern::HasFocus() const
-{
-    // auto focusHub = GetFocusHub();
+// bool TextFieldPattern::HasFocus() const
+// {
+//     auto focusHub = GetFocusHub();
 
-    // CHECK_NULL_RETURN(focusHub, false);
-    // return focusHub->IsCurrentFocus();
-}
+//     CHECK_NULL_RETURN(focusHub, false);
+//     return focusHub->IsCurrentFocus();
+// }
 
 void TextFieldPattern::UpdateCaretInfoToController(bool forceUpdate)
 {
-    CHECK_NULL_VOID(HasFocus());
-#if defined(ENABLE_STANDARD_INPUT)
-    auto miscTextConfig = GetMiscTextConfig();
-    CHECK_NULL_VOID(miscTextConfig.has_value());
-    PreviewRange miscTextConfigRange {
-        miscTextConfig.value().range.start,
-        miscTextConfig.value().range.end
-    };
-    if (!forceUpdate && lastCursorRange_ == miscTextConfigRange &&
-        lastTextValue_ == contentController_->GetTextUtf16Value() &&
-        NearEqual(miscTextConfig.value().cursorInfo.top, lastCursorTop_)) {
-        return;
-    }
-    lastCursorRange_.Set(miscTextConfig.value().range.start, miscTextConfig.value().range.end);
-    lastTextValue_ = contentController_->GetTextUtf16Value();
-    lastCursorTop_ = miscTextConfig.value().cursorInfo.top;
-    MiscServices::CursorInfo cursorInfo = miscTextConfig.value().cursorInfo;
-    MiscServices::InputMethodController::GetInstance()->OnCursorUpdate(cursorInfo);
-    MiscServices::InputMethodController::GetInstance()->OnSelectionChange(
-        contentController_->GetTextUtf16Value(), selectController_->GetStartIndex(),
-        selectController_->GetEndIndex());
-    TAG_LOGI(AceLogTag::ACE_TEXT_FIELD,
-        "Caret position update, left %{public}f, top %{public}f, width %{public}f, height %{public}f; "
-        "selectController_ Start "
-        "%{public}d, end %{public}d",
-        cursorInfo.left, cursorInfo.top, cursorInfo.width, cursorInfo.height, selectController_->GetStartIndex(),
-        selectController_->GetEndIndex());
+    // [TODO]
+    // CHECK_NULL_VOID(HasFocus());
+// #if defined(ENABLE_STANDARD_INPUT)
+//     auto miscTextConfig = GetMiscTextConfig();
+//     CHECK_NULL_VOID(miscTextConfig.has_value());
+//     PreviewRange miscTextConfigRange {
+//         miscTextConfig.value().range.start,
+//         miscTextConfig.value().range.end
+//     };
+//     if (!forceUpdate && lastCursorRange_ == miscTextConfigRange &&
+//         lastTextValue_ == contentController_->GetTextUtf16Value() &&
+//         NearEqual(miscTextConfig.value().cursorInfo.top, lastCursorTop_)) {
+//         return;
+//     }
+//     lastCursorRange_.Set(miscTextConfig.value().range.start, miscTextConfig.value().range.end);
+//     lastTextValue_ = contentController_->GetTextUtf16Value();
+//     lastCursorTop_ = miscTextConfig.value().cursorInfo.top;
+//     MiscServices::CursorInfo cursorInfo = miscTextConfig.value().cursorInfo;
+//     MiscServices::InputMethodController::GetInstance()->OnCursorUpdate(cursorInfo);
+//     MiscServices::InputMethodController::GetInstance()->OnSelectionChange(
+//         contentController_->GetTextUtf16Value(), selectController_->GetStartIndex(),
+//         selectController_->GetEndIndex());
+//     TAG_LOGI(AceLogTag::ACE_TEXT_FIELD,
+//         "Caret position update, left %{public}f, top %{public}f, width %{public}f, height %{public}f; "
+//         "selectController_ Start "
+//         "%{public}d, end %{public}d",
+//         cursorInfo.left, cursorInfo.top, cursorInfo.width, cursorInfo.height, selectController_->GetStartIndex(),
+//         selectController_->GetEndIndex());
 
-#else
+// #else
     if (HasConnection()) {
         TextEditingValue value;
         value.text = contentController_->GetTextValue();
@@ -792,7 +793,7 @@ void TextFieldPattern::UpdateCaretInfoToController(bool forceUpdate)
         value.selection.Update(selectController_->GetStartIndex(), selectController_->GetEndIndex());
         connection_->SetEditingState(value, GetInstanceId());
     }
-#endif
+// #endif
 }
 
 // void TextFieldPattern::UpdateCaretRect(bool isEditorValueChanged)
@@ -8670,12 +8671,12 @@ std::u16string TextFieldPattern::GetPlaceHolder() const
 
 void TextFieldPattern::TriggerAvoidOnCaretChange()
 {
-    CHECK_NULL_VOID(HasFocus());
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto pipeline = host->GetContext();
-    CHECK_NULL_VOID(pipeline);
-    // [TODO] need to resolve
+    // [TODO]
+    // CHECK_NULL_VOID(HasFocus());
+    // auto host = GetHost();
+    // CHECK_NULL_VOID(host);
+    // auto pipeline = host->GetContext();
+    // CHECK_NULL_VOID(pipeline);
     // auto textFieldManager = DynamicCast<TextFieldManagerNG>(pipeline->GetTextFieldManager());
     // CHECK_NULL_VOID(textFieldManager);
     // CHECK_NULL_VOID(pipeline->UsingCaretAvoidMode());
