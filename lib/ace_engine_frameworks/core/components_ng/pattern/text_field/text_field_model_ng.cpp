@@ -21,6 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
 #include "base/utils/utils.h"
+// [TODO] remove all below
 // #include "core/common/ime/text_edit_controller.h"
 // #include "core/common/ime/text_input_type.h"
 // #include "core/common/udmf/udmf_client.h"
@@ -33,6 +34,7 @@
 #include "core/components_ng/base/view_stack_processor.h"
 
 namespace OHOS::Ace::NG {
+// [TODO] remove all below
 // namespace {
 // const std::string DROP_TYPE_STYLED_STRING = "ApplicationDefinedType";
 // }
@@ -48,6 +50,7 @@ void TextFieldModelNG::CreateNode(
     stack->Push(frameNode);
     auto textFieldLayoutProperty = frameNode->GetLayoutProperty<TextFieldLayoutProperty>();
     CHECK_NULL_VOID(textFieldLayoutProperty);
+    // [TODO] remove all below
     // auto textfieldPaintProperty = frameNode->GetPaintProperty<TextFieldPaintProperty>();
     // CHECK_NULL_VOID(textfieldPaintProperty);
     // std::set<std::string> allowDropSet({ DROP_TYPE_PLAIN_TEXT, DROP_TYPE_HYPERLINK, DROP_TYPE_STYLED_STRING });
@@ -104,6 +107,7 @@ void TextFieldModelNG::CreateNode(
     // }
 }
 
+// [TODO] remove all below
 // RefPtr<FrameNode> TextFieldModelNG::CreateFrameNode(int32_t nodeId, const std::optional<std::u16string>& placeholder,
 //     const std::optional<std::u16string>& value, bool isTextArea)
 // {
@@ -261,6 +265,7 @@ RefPtr<TextFieldControllerBase> TextFieldModelNG::CreateTextInput(
     return pattern->GetTextFieldController();
 };
 
+// [TODO] remove all below
 // RefPtr<TextFieldControllerBase> TextFieldModelNG::CreateTextArea(
 //     const std::optional<std::u16string>& placeholder, const std::optional<std::u16string>& value)
 // {

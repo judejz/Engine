@@ -18,7 +18,7 @@
 
 #include <cmath>
 #include <vector>
-
+// [TODO] remove all below
 // #include "base/geometry/axis.h"
 // #include "core/animation/select_motion.h"
 // #include "core/animation/spring_curve.h"
@@ -48,6 +48,7 @@
 // #include "core/event/crown_event.h"
 // #endif
 namespace OHOS::Ace::NG {
+// [TODO] remove all below
 // class InspectorFilter;
 // #ifndef WEARABLE_PRODUCT
 // constexpr double FRICTION = 0.6;
@@ -78,6 +79,7 @@ class ScrollablePattern : public NestableScrollContainer {
 
 public:
     ScrollablePattern() = default;
+    // [TODO] remove all below
     // ScrollablePattern(EdgeEffect edgeEffect, bool alwaysEnabled)
     //     : edgeEffect_(edgeEffect), edgeEffectAlwaysEnabled_(alwaysEnabled)
     // {}
@@ -88,7 +90,7 @@ public:
     {
         return false;
     }
-
+    // [TODO] remove all below
     // RefPtr<PaintProperty> CreatePaintProperty() override;
 
     // void CreateAnalyzerOverlay(const RefPtr<FrameNode> node);

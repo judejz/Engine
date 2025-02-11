@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_DRAG_TEXT_DRAG_BASE_H
 
 #include "base/memory/ace_type.h"
+// [TODO] remove below
 // #include "core/components_ng/manager/select_overlay/selection_host.h"
 #include "core/components_ng/render/paragraph.h"
 
@@ -33,7 +34,7 @@ class TextDragBase : public virtual AceType {
 public:
     TextDragBase() = default;
     ~TextDragBase() override = default;
-
+    // [TODO] remove all below
     // virtual bool IsTextArea() const = 0;
 
     // virtual const RectF& GetTextRect() = 0;
@@ -49,6 +50,7 @@ public:
 
     // virtual void OnDragNodeFloating() {};
     virtual void CloseSelectOverlay() = 0;
+    // [TODO] remove all below
     // virtual void CloseHandleAndSelect()
     // {
     //     CloseSelectOverlay();

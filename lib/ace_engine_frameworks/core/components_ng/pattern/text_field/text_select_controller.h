@@ -26,6 +26,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/text_field/content_controller.h"
 #include "core/components_ng/pattern/text_field/text_field_layout_property.h"
+// [TODO] remove below
 // #include "core/components_ng/pattern/text_field/text_selector.h"
 #include "core/components_ng/property/property.h"
 #include "core/components_ng/render/paragraph.h"
@@ -34,6 +35,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 
 namespace OHOS::Ace::NG {
+// [TODO] remove all below
 // namespace {
 // using OnAccessibilityCallback = std::function<void()>;
 // } // namespace
@@ -50,6 +52,7 @@ class TextSelectController : public Property {
 public:
     explicit TextSelectController(const WeakPtr<Pattern>& pattern) : pattern_(pattern) {}
     ~TextSelectController() override = default;
+// [TODO] remove all below
 //     void SetOnAccessibility(OnAccessibilityCallback&& onAccessibilityCallback)
 //     {
 //         if (onAccessibilityCallback) {
@@ -74,6 +77,7 @@ public:
         return std::max(firstHandleInfo_.index, secondHandleInfo_.index);
     }
 
+    // [TODO] remove all below
 //     int32_t GetCaretIndex() const
 //     {
 //         return caretInfo_.index;
@@ -221,6 +225,7 @@ public:
 //     void MoveSecondHandleToContentRect(int32_t index, bool moveHandle = true, bool moveContent = true);
     void MoveCaretToContentRect(int32_t index, TextAffinity textAffinity = TextAffinity::UPSTREAM,
         bool isEditorValueChanged = true, bool moveContent = true);
+// [TODO] remove all below
 //     void MoveCaretAnywhere(const Offset& touchOffset);
 //     void MoveHandleToContentRect(RectF& handleRect, float boundaryAdjustment = 0.0f) const;
 //     void AdjustHandleAtEdge(RectF& handleRect) const;
@@ -235,7 +240,8 @@ public:
 //     void GetSubParagraphByOffset(int32_t pos, int32_t &start, int32_t &end);
 //     void UpdateSelectWithBlank(const Offset& localOffset);
 
-// private:
+private:
+// [TODO] remove all below
 //     constexpr static uint32_t SECONDS_TO_MILLISECONDS = 1000;
 
 //     void FitCaretMetricsToContentRect(CaretMetricsF& caretMetrics);

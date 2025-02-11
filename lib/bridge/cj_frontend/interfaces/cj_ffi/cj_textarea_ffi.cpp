@@ -41,6 +41,7 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerId)
 {
+    // [TODO]
     // auto controller = FFIData::GetData<NGNativeTextAreaController>(controllerId);
     // if (controller == nullptr) {
     //     LOGE("FfiTextArea invalid controllerId");
@@ -55,6 +56,7 @@ void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text
 
 int64_t FfiOHOSAceFrameworkTextAreaControllerCtor()
 {
+    // [TODO]
     // auto controller = FFIData::Create<NGNativeTextAreaController>();
     // if (controller == nullptr) {
     //     return FFI_ERROR_CODE;
@@ -66,6 +68,7 @@ int64_t FfiOHOSAceFrameworkTextAreaControllerCtor()
 
 void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID, int32_t value)
 {
+    // [TODO]
     // int32_t position = value < 0 ? 0 : value;
     // auto self = FFIData::GetData<NGNativeTextAreaController>(selfID);
     // if (self != nullptr) {

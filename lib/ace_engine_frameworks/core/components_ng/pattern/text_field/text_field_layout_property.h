@@ -16,17 +16,20 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_LAYOUT_PROPERTY_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_FIELD_TEXT_FIELD_LAYOUT_PROPERTY_H
 
-#include "base/utils/utf_helper.h"
+
+// [TODO] remove below
 // #include "core/common/ime/text_input_type.h"
-#include "core/components/common/properties/text_style.h"
 // #include "core/components/text_field/textfield_theme.h"
 // #include "core/components_ng/base/inspector_filter.h"
-#include "core/components_ng/layout/layout_property.h"
 // #include "core/components_ng/pattern/text/text_styles.h"
 // #include "core/components_ng/pattern/text_field/text_content_type.h"
+// #include "core/image/image_source_info.h"
+#include "base/utils/utf_helper.h"
+#include "core/components/common/properties/text_style.h"
+#include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/property/property.h"
-// #include "core/image/image_source_info.h"
+
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT TextFieldLayoutProperty : public LayoutProperty {
@@ -37,6 +40,7 @@ public:
 
     ~TextFieldLayoutProperty() override = default;
 
+    // [TODO] remove all below
     // RefPtr<LayoutProperty> Clone() const override
     // {
     //     auto value = MakeRefPtr<TextFieldLayoutProperty>();

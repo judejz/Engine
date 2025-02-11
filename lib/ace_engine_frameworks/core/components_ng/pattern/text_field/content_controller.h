@@ -21,8 +21,10 @@
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
+// [TODO] remove below
 // #include "base/utils/string_utils.h"
 #include "base/utils/utf_helper.h"
+// [TODO] remove below
 // #include "core/common/ime/text_input_type.h"
 #include "core/components_ng/pattern/pattern.h"
 
@@ -33,6 +35,7 @@ class ContentController : public virtual AceType {
 public:
     explicit ContentController(const WeakPtr<Pattern>& pattern) : pattern_(pattern) {}
     ~ContentController() override = default;
+    // [TODO] remove all below
     // bool InsertValue(int32_t index, const std::u16string& value);
     // bool ReplaceSelectedValue(int32_t startIndex, int32_t endIndex, const std::u16string& value);
     // std::u16string GetSelectedValue(int32_t startIndex, int32_t endIndex);
@@ -52,6 +55,7 @@ public:
         return UtfUtils::Str16DebugToStr8(content_);
     }
 
+    // [TODO] remove all below
     // const std::u16string& GetTextUtf16Value()
     // {
     //     return content_;
@@ -90,6 +94,7 @@ public:
     // }
 
 private:
+// [TODO] remove all below
     // void FormatIndex(int32_t& startIndex, int32_t& endIndex);
     // bool FilterWithEvent(const std::u16string& filter, std::u16string& result);
     // std::u16string PreprocessString(int32_t startIndex, int32_t endIndex, const std::u16string& value);

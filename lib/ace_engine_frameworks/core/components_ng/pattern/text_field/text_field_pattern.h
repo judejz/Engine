@@ -25,6 +25,7 @@
 
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/rect_t.h"
+// [TODO] remove all below
 // #include "base/geometry/rect.h"
 #include "base/memory/referenced.h"
 // #include "base/mousestyle/mouse_style.h"
@@ -80,7 +81,7 @@
 // #include "core/components/theme/app_theme.h"
 // [TODO] add
 #include "core/common/ime/text_editing_value.h"
-
+// [TODO] remove all below
 // #ifndef ACE_UNITTEST
 // #ifdef ENABLE_STANDARD_INPUT
 // #include "refbase.h"
@@ -95,7 +96,7 @@
 // #endif
 
 namespace OHOS::Ace::NG {
-
+// [TODO] remove all below
 // enum class FocuseIndex { TEXT = 0, CANCEL, UNIT };
 
 // enum class SelectionMode { SELECT, SELECT_ALL, NONE };
@@ -249,6 +250,7 @@ public:
         return GetHostInstanceId();
     }
 
+    // [TODO] remove all below
     // // TextField needs softkeyboard, override function.
     // bool NeedSoftKeyboard() const override
     // {
@@ -279,7 +281,7 @@ public:
     {
         return MakeRefPtr<TextFieldLayoutProperty>();
     }
-
+// [TODO] remove all below
 //     RefPtr<EventHub> CreateEventHub() override
 //     {
 //         return MakeRefPtr<TextFieldEventHub>();
@@ -378,7 +380,7 @@ public:
     {
         return textFieldController_;
     }
-
+// [TODO] remove all below
 //     void SetJSTextEditableController(const RefPtr<Referenced>& jsController)
 //     {
 //         jsTextEditableController_ = jsController;
@@ -650,6 +652,7 @@ public:
 //     bool CursorMoveUpOperation();
 //     bool CursorMoveDownOperation();
     void SetCaretPosition(int32_t position, bool moveContent = true);
+// [TODO] remove all below
 //     void HandleSetSelection(int32_t start, int32_t end, bool showHandle = true) override;
 //     void HandleExtendAction(int32_t action) override;
 //     void HandleSelect(CaretMoveIntent direction) override;
@@ -670,6 +673,7 @@ public:
 
     void CloseSelectOverlay() override;
     void CloseSelectOverlay(bool animation);
+// [TODO] remove all below
 //     void SetInputMethodStatus(bool keyboardShown) override
 //     {
 // #if defined(OHOS_STANDARD_SYSTEM) && !defined(PREVIEW)
@@ -705,6 +709,7 @@ public:
         return connection_;
 #endif
     }
+// [TODO] remove all below
 //     float PreferredLineHeight(bool isAlgorithmMeasure = false);
 
 //     void SearchRequestKeyboard();
@@ -828,7 +833,7 @@ public:
     {
         return true;
     }
-
+// [TODO] remove all below
 //     float GetCurrentOffset() const
 //     {
 //         return currentOffset_;

@@ -14,7 +14,7 @@
  */
 
 #include "core/components_ng/pattern/text_field/text_field_controller.h"
-
+// [TODO] remove below
 // #include "base/log/log_wrapper.h"
 #include "base/memory/ace_type.h"
 #include "base/utils/utils.h"
@@ -22,7 +22,7 @@
 
 namespace OHOS::Ace::NG {
 constexpr int32_t ERROR = -1;
-
+// [TODO] remove below
 // void TextFieldController::Focus(bool focus) {}
 
 // void TextFieldController::ShowError(const std::string& errorText) {}
@@ -39,7 +39,7 @@ void TextFieldController::CaretPosition(int32_t caretPosition)
         setCaretPosition_(caretPosition);
     }
 }
-
+// [TODO] remove all below
 // int32_t TextFieldController::GetCaretIndex()
 // {
 //     auto textFieldPattern = AceType::DynamicCast<TextFieldPattern>(pattern_.Upgrade());

@@ -19,6 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/pattern/pattern.h"
+// [TODO]
 // #include "core/components_ng/pattern/scrollable/scrollable.h"
 
 namespace OHOS::Ace::NG {
@@ -27,7 +28,7 @@ class NestableScrollContainer : public virtual Pattern {
 public:
     NestableScrollContainer() = default;
     ~NestableScrollContainer() override = default;
-
+    // [TODO]
     // virtual Axis GetAxis() const = 0;
 
     // /**
@@ -110,6 +111,7 @@ protected:
      *
      * @return RefPtr<NestableScrollContainer> A reference to the parent NestableScrollContainer.
      */
+    // [TODO] all below
     // virtual RefPtr<NestableScrollContainer> SearchParent();
 
     // const std::unique_ptr<NestedScrollOptions>& GetNestedModeForChildren() const
@@ -153,6 +155,7 @@ protected:
     // }
 
 private:
+// [TODO] all below
     // std::unique_ptr<NestedScrollOptions> childNestedScroll_;
     // WeakPtr<NestableScrollContainer> parent_;
 
