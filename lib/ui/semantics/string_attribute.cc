@@ -31,6 +31,16 @@ void NativeStringAttribute::initSpellOutStringAttribute(
   native_string_attribute->attribute_ =
       std::make_shared<SpellOutStringAttribute>();
   native_string_attribute->attribute_->start = start;
+  native_string_attribute->attribute_->type = StringAttributeType::kSpellOut;
+}
+
+void NativeStringAttribute::initSpellOutStringAttribute2(int32_t start,
+                                                         int32_t end) {
+  UIDartState::ThrowIfUIOperationsProhibited();
+  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
+  native_string_attribute->attribute_ =
+      std::make_shared<SpellOutStringAttribute>();
+  native_string_attribute->attribute_->start = start;
   native_string_attribute->attribute_->end = end;
   native_string_attribute->attribute_->type = StringAttributeType::kSpellOut;
 }
@@ -44,6 +54,19 @@ void NativeStringAttribute::initLocaleStringAttribute(
   auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
   native_string_attribute->AssociateWithDartWrapper(string_attribute_handle);
 
+  auto locale_attribute = std::make_shared<LocaleStringAttribute>();
+  locale_attribute->start = start;
+  locale_attribute->end = end;
+  locale_attribute->type = StringAttributeType::kLocale;
+  locale_attribute->locale = std::move(locale);
+  native_string_attribute->attribute_ = locale_attribute;
+}
+
+void NativeStringAttribute::initLocaleStringAttribute2(int32_t start,
+                                                       int32_t end,
+                                                       std::string locale) {
+  UIDartState::ThrowIfUIOperationsProhibited();
+  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
   auto locale_attribute = std::make_shared<LocaleStringAttribute>();
   locale_attribute->start = start;
   locale_attribute->end = end;

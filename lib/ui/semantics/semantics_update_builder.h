@@ -27,6 +27,12 @@ class SemanticsUpdateBuilder
     res->AssociateWithDartWrapper(wrapper);
   }
 
+  static fml::RefPtr<flutter::SemanticsUpdateBuilder> Create2() {
+    UIDartState::ThrowIfUIOperationsProhibited();
+    auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
+    return res;
+  }
+
   ~SemanticsUpdateBuilder() override;
 
   void updateNode(
@@ -73,6 +79,7 @@ class SemanticsUpdateBuilder
                           int overrideId);
 
   void build(Dart_Handle semantics_update_handle);
+  fml::RefPtr<flutter::SemanticsUpdate> build2();
 
  private:
   explicit SemanticsUpdateBuilder();

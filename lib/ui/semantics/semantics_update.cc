@@ -26,6 +26,14 @@ void SemanticsUpdate::create(Dart_Handle semantics_update_handle,
   semantics_update->AssociateWithDartWrapper(semantics_update_handle);
 }
 
+fml::RefPtr<flutter::SemanticsUpdate> SemanticsUpdate::create(
+    SemanticsNodeUpdates nodes,
+    CustomAccessibilityActionUpdates actions) {
+  auto semantics_update = fml::MakeRefCounted<SemanticsUpdate>(
+      std::move(nodes), std::move(actions));
+  return semantics_update;
+}
+
 SemanticsUpdate::SemanticsUpdate(SemanticsNodeUpdates nodes,
                                  CustomAccessibilityActionUpdates actions)
     : nodes_(std::move(nodes)), actions_(std::move(actions)) {}
