@@ -22,6 +22,7 @@ ace_source_set("js_view") {
     "js_view/js_if_else.cpp",
     "js_view/js_image.cpp",
     "js_view/js_lazy_foreach.cpp",
+    "js_view/js_list_item.cpp",
     "js_view/js_row.cpp",
     "js_view/js_text.cpp",
     "js_view/js_textfield.cpp",
