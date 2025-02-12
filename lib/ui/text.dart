@@ -3672,7 +3672,7 @@ base class _NativeParagraphBuilder extends NativeFieldWrapperClass1 implements P
 ///  If this is not provided, then the family name will be extracted from the font file.
 Future<void> loadFontFromList(Uint8List list, {String? fontFamily}) {
   return _futurize(
-    (_Callback<void> callback) {
+    (_Callback<void> /* callback */) {
       _loadFontFromList(list, callback, fontFamily ?? '');
       return null;
     }
