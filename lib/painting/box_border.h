@@ -7,7 +7,10 @@
 #include <iostream>
 #include <typeinfo>
 #include "edge_insets.h"
+#include <memory>
+
 namespace keels {
+
 enum class BoxShape {
     rectangle,
     circle
@@ -21,12 +24,12 @@ public:
     virtual BorderSide getBottom() const = 0;
     virtual bool isUniform() const = 0;
 
-    ShapeBorder* add(ShapeBorder* other, bool reversed = false) override = 0;
+    std::shared_ptr<ShapeBorder> add(std::shared_ptr<ShapeBorder> other, bool reversed = false) override = 0;
 
-    ShapeBorder* scale(double t) override = 0;
+    std::shared_ptr<ShapeBorder> scale(double t) override = 0;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override = 0;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override = 0;
@@ -54,7 +57,7 @@ protected:
 
 class Border : public BoxBorder {
 public:
-    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none); 
+    Border(const BorderSide& top = BorderSide::none, const BorderSide& right = BorderSide::none, const BorderSide& bottom = BorderSide::none, const BorderSide& left = BorderSide::none);
     static Border fromBorderSide(const BorderSide& side);
     static Border symmetric(const BorderSide& side1, const BorderSide& side2);
     static Border merge(const Border& a, const Border& b);
@@ -65,12 +68,12 @@ public:
     BorderSide getLeft() const { return left_; }
     bool isUniform() const override;
 
-    ShapeBorder* add(ShapeBorder* other, bool reversed = false) override;
+    std::shared_ptr<ShapeBorder> add(std::shared_ptr<ShapeBorder> other, bool reversed = false) override;
 
-    ShapeBorder* scale(double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
@@ -117,12 +120,12 @@ public:
     BorderSide getBottom() const override { return bottom_; }
     bool isUniform() const override;
 
-    ShapeBorder* add(ShapeBorder* other, bool reversed = false) override;
+    std::shared_ptr<ShapeBorder> add(std::shared_ptr<ShapeBorder> other, bool reversed = false) override;
 
-    ShapeBorder* scale(double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
     std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
@@ -155,5 +158,7 @@ private:
     bool _styleIsUniform() const;
     bool _strokeAlignIsUniform() const;
 };
+
 } // namespace keels
+
 #endif // BOX_BORDER_H

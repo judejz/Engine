@@ -58,12 +58,17 @@ if (enable_unittests) {
       "//third_party/googletest:gtest",
     ]
   }
+  
+  test_fixtures("animation_fixtures") {
+    fixtures = []
+  }
 
   executable("animation_unittests") {
     testonly = true
     
     deps = [
       ":animation_unittests_lib",
+      ":animation_fixtures",
       "$dart_src/runtime/bin:elf_loader",
       "//flutter/common",
       "//flutter/impeller",

@@ -62,6 +62,9 @@ source_set("gestures") {
 }
 
 if (enable_unittests) {
+  test_fixtures("gestures_fixtures") {
+    fixtures = []
+  }
   source_set("gestures_unittests_lib") {
     testonly = true
 
@@ -76,6 +79,7 @@ if (enable_unittests) {
 
     deps = [
       ":gestures",
+      ":gestures_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/testing",
