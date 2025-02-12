@@ -54,11 +54,6 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
 
   Dart_Handle addText(const std::u16string& text);
 
-#ifdef ENABLE_RUN_CAPSULE
-  //TODO, error code
-  int32_t addText2(const std::u16string& text);
-#endif
-
   // Pushes the information required to leave an open space, where Flutter may
   // draw a custom placeholder into.
   //
@@ -71,18 +66,9 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                       double baseline_offset,
                       unsigned baseline);
 
-#ifdef ENABLE_RUN_CAPSULE
-  fml::RefPtr<Paragraph> build2();
-#endif
-
   void build(Dart_Handle paragraph_handle);
 
  private:
-
-#ifdef ENABLE_RUN_CAPSULE
-  explicit ParagraphBuilder(const std::vector<int32_t>& encoded);
-#endif
-
   explicit ParagraphBuilder(Dart_Handle encoded,
                             Dart_Handle strutData,
                             const std::string& fontFamily,

@@ -210,25 +210,6 @@ bool Engine::Restart(RunConfiguration configuration) {
   return Run(std::move(configuration)) == Engine::RunStatus::Success;
 }
 
-#ifdef ENABLE_RUN_CAPSULE
-Engine::RunStatus Engine::RunCapsule(RunConfiguration configuration) {
-  if (!configuration.IsValid()) {
-    FML_LOG(ERROR) << "Engine run configuration was invalid.";
-    return RunStatus::Failure;
-  }
-  UpdateAssetManager(configuration.GetAssetManager());
-  auto capsule_create_callback = [&]() {
-    if (settings_.prefetched_default_font_manager) {
-      SetupDefaultFontManager();
-    }
-  };
-  if (!runtime_controller_->LaunchCapsule(settings_, capsule_create_callback)) {
-    return RunStatus::Failure;
-  }
-  return RunStatus::Success;
-}
-#endif
-
 Engine::RunStatus Engine::Run(RunConfiguration configuration) {
   if (!configuration.IsValid()) {
     FML_LOG(ERROR) << "Engine run configuration was invalid.";

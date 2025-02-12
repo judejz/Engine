@@ -89,15 +89,6 @@ source_set("runtime") {
     "skia_concurrent_executor.h",
   ]
 
-  # var enable_run_capsule will replace this later
-  if (false) {
-    defines += ["ENABLE_RUN_CAPSULE"]
-    sources += [
-      "capsule.cc",
-      "capsule.h",
-    ]
-  }
-
   if ((is_ios || is_ohos) && flutter_runtime_mode == "debug") {
     # These contain references to private APIs and this TU must only be compiled in debug runtime modes.
     sources += [ "ptrace_check.cc" ]
