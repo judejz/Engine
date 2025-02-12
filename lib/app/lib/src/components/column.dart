@@ -4,6 +4,7 @@ import 'dart:ffi';
 
 import 'root_box.dart';
 import '../helpers/semantics.dart';
+import '../helpers/util.dart';
 
 final class ColumnAttributes extends Struct {
   @Int32()
@@ -14,6 +15,8 @@ final class ColumnAttributes extends Struct {
   external double height;
   @Uint32()
   external int backgroundColor;
+  @Int32()
+  external int mainAxisAlignType;
 }
 
 typedef RegCreateColumnCall = Void Function(ColumnAttributes);
@@ -28,10 +31,12 @@ void createColumn(ColumnAttributes columnAttributes) {
   print("lastDepth: $lastDepth");
   List<RenderBox> subComponentList = [];
   RenderBox? subComponent = null;
+  MainAxisAlignment? mainAxisAlignment;
+  mainAxisAlignment = getMainAxisAlign(FlexAlign.fromCode(columnAttributes.mainAxisAlignType));
   RenderFlex renderFlex = RenderFlex(
     direction: Axis.vertical,
     textDirection: TextDirection.ltr,
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: mainAxisAlignment,
   );
   for (RenderObject obj in objLists[lastDepth]) {
     subComponent = obj as RenderBox;

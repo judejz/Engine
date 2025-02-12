@@ -3,6 +3,7 @@ import 'package:ffi/ffi.dart';
 import 'dart:ffi';
 
 import 'root_box.dart';
+import '../helpers/util.dart';
 
 final class RowAttributes extends Struct {
   @Int32()
@@ -13,6 +14,8 @@ final class RowAttributes extends Struct {
   external double height;
   @Uint32()
   external int backgroundColor;
+  @Int32()
+  external int mainAxisAlignType;
 }
 
 typedef RegCreateRowCall = Void Function(RowAttributes);
@@ -36,6 +39,8 @@ void createRow(RowAttributes rowAttributes) {
   final rowHeight = rowAttributes.height;
   final backgroundColor = rowAttributes.backgroundColor;
   Color rowBackgroundcolor = Color(backgroundColor);
+  MainAxisAlignment? mainAxisAlignment;
+  mainAxisAlignment = getMainAxisAlign(FlexAlign.fromCode(rowAttributes.mainAxisAlignType));
   objLists[curDepth].add(
     RenderConstrainedBox(
       additionalConstraints: BoxConstraints.tightFor(width: rowWidth, height: rowHeight),
@@ -44,7 +49,7 @@ void createRow(RowAttributes rowAttributes) {
         child: RenderFlex(
           direction: Axis.horizontal,
           textDirection: TextDirection.ltr,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: mainAxisAlignment,
           children: subComponentList,
         )
       )

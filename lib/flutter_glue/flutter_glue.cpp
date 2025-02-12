@@ -239,11 +239,14 @@ void processColumnNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
     ColumnAttributes columnAttributes;
     columnAttributes.framenodeId = frameNode->GetId();
     columnAttributes.width = userWidth;
     columnAttributes.height = userHeight;
     columnAttributes.backgroundColor = 0;
+    columnAttributes.mainAxisAlignType = static_cast<int32_t>(mainAxisAlign);
     createFlutterColumn(columnAttributes);
 }
 
@@ -271,11 +274,14 @@ void processRowNode(const RefPtr<UINode> &node)
     } else {
         userWidth = width.value().GetDimension().Value();
     }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    FlexAlign mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
     RowAttributes rowAttributes;
     rowAttributes.framenodeId = frameNode->GetId();
     rowAttributes.width = userWidth;
     rowAttributes.height = userHeight;
     rowAttributes.backgroundColor = 0;
+    rowAttributes.mainAxisAlignType = static_cast<int32_t>(mainAxisAlign);
     createFlutterRow(rowAttributes);
 }
 
