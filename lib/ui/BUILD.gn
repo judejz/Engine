@@ -229,23 +229,6 @@ source_set("ui") {
 
     deps += [ "//flutter/impeller/scene" ]
   }
-  # var enable_run_capsule will replace this later
-  if (false) {
-    defines += ["ENABLE_RUN_CAPSULE"]
-    sources += [
-      "geometry.h",
-      "helloworld.cc",
-      "helloworld.h",
-      "painting.cc",
-      "painting.h",
-      "platform_dispatcher.cc",
-      "platform_dispatcher.h",
-      "text.cc",
-      "text.h",
-      "window.cc",
-      "window.h",
-    ]
-  }
 }
 
 if (enable_unittests) {

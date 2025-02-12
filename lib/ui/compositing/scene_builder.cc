@@ -41,19 +41,6 @@ SceneBuilder::SceneBuilder() {
 
 SceneBuilder::~SceneBuilder() = default;
 
-#ifdef ENABLE_RUN_CAPSULE
-fml::RefPtr<EngineLayer> SceneBuilder::pushTransform2(const SkM44 &sk_matrix,
-                     const fml::RefPtr<EngineLayer>& oldLayer) {
-  auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
-  PushLayer(layer);
-  auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-  return engine_layer;
-}
-#endif
-
 void SceneBuilder::pushTransform(Dart_Handle layer_handle,
                                  tonic::Float64List& matrix4,
                                  const fml::RefPtr<EngineLayer>& oldLayer) {
@@ -82,25 +69,6 @@ void SceneBuilder::pushOffset(Dart_Handle layer_handle,
     layer->AssignOldLayer(oldLayer->Layer().get());
   }
 }
-
-#ifdef ENABLE_RUN_CAPSULE
-fml::RefPtr<EngineLayer> SceneBuilder::pushClipRect2(double left,
-                                double right,
-                                double top,
-                                double bottom,
-                                flutter::Clip clipBehavior,
-                                const fml::RefPtr<EngineLayer>& oldLayer) {
-  SkRect clipRect = SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top),
-                                     SafeNarrow(right), SafeNarrow(bottom));
-  auto layer = std::make_shared<flutter::ClipRectLayer>(clipRect, clipBehavior);
-  PushLayer(layer);
-  auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-  return engine_layer;
-}
-#endif
 
 void SceneBuilder::pushClipRect(Dart_Handle layer_handle,
                                 double left,
@@ -311,16 +279,6 @@ void SceneBuilder::setCheckerboardRasterCacheImages(bool checkerboard) {
 void SceneBuilder::setCheckerboardOffscreenLayers(bool checkerboard) {
   checkerboard_offscreen_layers_ = checkerboard;
 }
-
-#ifdef ENABLE_RUN_CAPSULE
-fml::RefPtr<Scene> SceneBuilder::build2() {
-  FML_DCHECK(layer_stack_.size() >= 1);
-  auto scene = fml::MakeRefCounted<Scene>(std::move(layer_stack_[0]), rasterizer_tracing_threshold_,
-      checkerboard_raster_cache_images_, checkerboard_offscreen_layers_);
-  layer_stack_.clear();
-  return scene;
-}
-#endif
 
 void SceneBuilder::build(Dart_Handle scene_handle) {
   FML_DCHECK(layer_stack_.size() >= 1);
