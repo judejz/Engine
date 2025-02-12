@@ -53,7 +53,7 @@ namespace OHOS::Ace::NG {
 // constexpr uint32_t MAX_VSYNC_DIFF_TIME = 100 * 1000 * 1000; //max 100ms
 // constexpr uint32_t DEFAULT_VSYNC_DIFF_TIME = 16 * 1000 * 1000; // default is 16 ms
 // constexpr uint32_t EVENTS_FIRED_INFO_COUNT = 50;
-// constexpr uint32_t SCROLLABLE_FRAME_INFO_COUNT = 50;
+constexpr uint32_t SCROLLABLE_FRAME_INFO_COUNT = 50;
 // constexpr Dimension LIST_FADINGEDGE = 32.0_vp;
 // constexpr double ARC_INITWIDTH_VAL = 4.0;
 // constexpr double ARC_INITWIDTH_HALF_VAL = 2.0;
@@ -3406,23 +3406,24 @@ ScrollablePattern::~ScrollablePattern()
 //     }));
 // }
 
-// void ScrollablePattern::AddScrollableFrameInfo(int32_t scrollSource)
-// {
-//     if (scrollableFrameInfos_.size() >= SCROLLABLE_FRAME_INFO_COUNT) {
-//         scrollableFrameInfos_.pop_front();
-//     }
-//     uint32_t canOverScrollInfo = IsScrollableSpringEffect();
-//     canOverScrollInfo = (canOverScrollInfo << 1) | IsScrollable();
-//     canOverScrollInfo = (canOverScrollInfo << 1) | ScrollableIdle();
-//     canOverScrollInfo = (canOverScrollInfo << 1) | animateOverScroll_;
-//     canOverScrollInfo = (canOverScrollInfo << 1) | animateCanOverScroll_;
-//     scrollableFrameInfos_.push_back(ScrollableFrameInfo({
-//         .scrollStateTime_ = GetSysTimestamp(),
-//         .scrollState_ = scrollSource,
-//         .canOverScroll_ = lastCanOverScroll_,
-//         .canOverScrollInfo_ = canOverScrollInfo,
-//     }));
-// }
+void ScrollablePattern::AddScrollableFrameInfo(int32_t scrollSource)
+{
+    // [TODO]
+    // if (scrollableFrameInfos_.size() >= SCROLLABLE_FRAME_INFO_COUNT) {
+    //     scrollableFrameInfos_.pop_front();
+    // }
+    // uint32_t canOverScrollInfo = IsScrollableSpringEffect();
+    // canOverScrollInfo = (canOverScrollInfo << 1) | IsScrollable();
+    // canOverScrollInfo = (canOverScrollInfo << 1) | ScrollableIdle();
+    // canOverScrollInfo = (canOverScrollInfo << 1) | animateOverScroll_;
+    // canOverScrollInfo = (canOverScrollInfo << 1) | animateCanOverScroll_;
+    // scrollableFrameInfos_.push_back(ScrollableFrameInfo({
+    //     .scrollStateTime_ = GetSysTimestamp(),
+    //     .scrollState_ = scrollSource,
+    //     .canOverScroll_ = lastCanOverScroll_,
+    //     .canOverScrollInfo_ = canOverScrollInfo,
+    // }));
+}
 
 // void ScrollablePattern::GetEdgeEffectDumpInfo()
 // {

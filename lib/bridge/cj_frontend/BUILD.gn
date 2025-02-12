@@ -39,6 +39,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_image_ffi.cpp",
     "interfaces/cj_ffi/cj_interactable_view_ffi.cpp",
     "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
+    "interfaces/cj_ffi/cj_list_ffi.cpp",
     "interfaces/cj_ffi/cj_row_ffi.cpp",
     "interfaces/cj_ffi/cj_text_ffi.cpp",
     "interfaces/cj_ffi/cj_textarea_ffi.cpp",
