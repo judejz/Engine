@@ -9,9 +9,7 @@
 
 #include <cangjie/include/Cangjie.h>
 
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
+#include <hilog/keels_log.h>
 
 // Initialize the node processors map
 std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
@@ -21,67 +19,67 @@ std::unordered_map<std::string, NodeProcessor> nodeProcessors = {
 
 DART_API void registerSetDepth(void (*callback)(int32_t depth))
 {
-    OH_LOG_INFO(LOG_APP, "registerSetDepth cpp");
+    LOGI("registerSetDepth cpp");
     setDepth = callback;
 }
 
 DART_API void registerCreateText(void (*callback)(TextAttributes textAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
+    LOGI("registerCreateText cpp");
     createTextRec = callback;
 }
 
 DART_API void registerCreateDivider(void (*callback)(DividerAttributes dividerAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateText cpp");
+    LOGI("registerCreateText cpp");
     createDividerRec = callback;
 }
 
 DART_API void registerCreateColumn(void (*callback)(ColumnAttributes columnAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateColumn cpp");
+    LOGI("registerCreateColumn cpp");
     createColumnRec = callback;
 }
 
 DART_API void registerCreateRow(void (*callback)(RowAttributes rowAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateRow cpp");
+    LOGI("registerCreateRow cpp");
     createRowRec = callback;
 }
 
 DART_API void registerCreateImage(void (*callback)(ImageAttributes imageAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateImage cpp");
+    LOGI("registerCreateImage cpp");
     createImageRec = callback;
 }
 
 DART_API void registerCreateIfElse(void (*callback)(IfElseAttributes IfElseAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
+    LOGI("registerCreateIfElse cpp");
     createIfElseRec = callback;
 }
 
 DART_API void registerSetIfElseBranch(void (*callback)(int32_t nodeId, int32_t branch))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateIfElse cpp");
+    LOGI("registerCreateIfElse cpp");
     setIfElseBranchRec = callback;
 }
 
 DART_API void registerCreateButton(void (*callback)(ButtonAttributes buttonAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateButton cpp");
+    LOGI("registerCreateButton cpp");
     createButtonRec = callback;
 }
 
 DART_API void registerCreateLazyForEach(void (*callback)(LazyForEachAttributes lazyForEachAttributes))
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateLazyForEach cpp");
+    LOGI("registerCreateLazyForEach cpp");
     createLazyForEachRec = callback;
 }
 
 DART_API void registerCreateRoot(void (*callback)())
 {
-    OH_LOG_INFO(LOG_APP, "registerCreateRoot cpp");
+    LOGI("registerCreateRoot cpp");
     createRootRec = callback;
 }
 
@@ -154,9 +152,15 @@ void processChildNodes(const RefPtr<UINode> &node, int32_t depth)
     if (node->GetTag() == "Button") {
         return;
     }
+    if (node->GetTag() == "JsView") {
+        auto customNode = AceType::DynamicCast<CustomNode>(node);
+        customNode->Render();
+        LOGI("CustomView depth = %{public}d", depth);
+        depth -= 1;
+    }
     const auto &children = node->GetChildren();
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
-        OH_LOG_INFO(LOG_APP, "Create child");
+        LOGI("Create child");
         createFlutterRenderNode(*iter, depth + 1);
     }
 }
@@ -332,7 +336,7 @@ void processIfElseBranchNode(int nodeId)
     }
     int depth = 0;
     for (auto iter = children.begin(); iter != children.end(); ++iter) {
-        OH_LOG_INFO(LOG_APP, "Create IfElse branch node");
+        LOGI("Create IfElse branch node");
         createFlutterRenderNode(*iter, depth);
     }
     // setting current depth to provide correct depth for branch changing
@@ -384,12 +388,12 @@ void createFlutterRenderNode(const RefPtr<UINode> &node, int32_t depth)
 
     // Get the node's tag and process it using the map
     std::string tag = node->GetTag();
-    OH_LOG_INFO(LOG_APP, "createFlutterRenderNode: depth: %{public}d, tag: %{public}s", depth, tag.c_str());
+    LOGI("createFlutterRenderNode: depth: %{public}d, tag: %{public}s", depth, tag.c_str());
     auto it = nodeProcessors.find(tag);
     if (it != nodeProcessors.end()) {
         it->second(node); // Call the corresponding processor function
     } else {
-        OH_LOG_INFO(LOG_APP, "Unknown node type: %{public}s", tag.c_str());
+        LOGI("Unknown node type: %{public}s", tag.c_str());
     }
 }
 
@@ -414,10 +418,10 @@ DART_API void init_and_load()
 {
     RuntimeParam param = {};
     if (InitCJRuntime(&param) != E_OK) {
-        OH_LOG_INFO(LOG_APP, "failed to init");
+        LOGI("failed to init");
     }
     if (LoadCJLibraryWithInit(CJ_LIB_PATH) != E_OK) {
-        OH_LOG_INFO(LOG_APP, "failed to load");
+        LOGI("failed to load");
     }
 }
 
@@ -431,7 +435,7 @@ DART_API void startup()
 {
     void *cj_func = FindCJSymbol(CJ_LIB_PATH, CJ_FUNC);
     if (cj_func == nullptr) {
-        OH_LOG_INFO(LOG_APP, "empty cj_func\n");
+        LOGI("empty cj_func\n");
     }
     ((void (*)())cj_func)();
 
@@ -441,10 +445,10 @@ DART_API void startup()
 
 DART_API void rerender()
 {
-    OH_LOG_INFO(LOG_APP, "flutter_glue rerender");
+    LOGI("flutter_glue rerender");
     void *cj_func = FindCJSymbol(CJ_LIB_PATH, RE_RENDER);
     if (cj_func == nullptr) {
-        OH_LOG_INFO(LOG_APP, "failed to find.\n");
+        LOGI("failed to find.\n");
     }
     ((void (*)())cj_func)();
 }
