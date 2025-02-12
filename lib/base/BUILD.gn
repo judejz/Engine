@@ -10,6 +10,9 @@ source_set("base") {
   sources = [
     "geometry.cc",
     "geometry.h",
+    "duration.h",
+    "matrix4.h",
+    "stopwatch.h"
   ]
 }
 
@@ -17,7 +20,13 @@ if (enable_unittests) {
   source_set("base_unittests_lib") {
     testonly = true
 
-    sources = []
+    sources = [
+      "ut/stopwatch_unittest.cc"
+    ]
+
+    include_dirs = [
+      "//flutter/lib/base/"
+    ]
 
     deps = [
       ":base",
@@ -30,8 +39,9 @@ if (enable_unittests) {
   }
 
   executable("base_unittests") {
+
     testonly = true
-    
+
     deps = [
       ":base_unittests_lib",
       "$dart_src/runtime/bin:elf_loader",
