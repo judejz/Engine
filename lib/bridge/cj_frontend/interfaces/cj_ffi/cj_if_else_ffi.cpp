@@ -23,9 +23,7 @@
 #include "flutter_glue/flutter_glue.h"
 #include "bridge/cj_frontend/interfaces/dart_ffi/dart_notifier.h"
 
-#define LOG_DOMAIN 0x03D00
-#define LOG_TAG "flutter_glue"
-#include <hilog/log.h>
+#include <hilog/keels_log.h>
 
 using namespace OHOS::Ace;
 // [TODO]
@@ -39,7 +37,7 @@ void FfiOHOSAceFrameworkIfElseCreate()
 
 void FfiOHOSAceFrameworkIfElsePop()
 {
-    OH_LOG_INFO(LOG_APP, "IfElse Pop");
+    LOGI("IfElse Pop");
     auto nodeId =  IfElseModel::GetInstance()->GetNodeId();
     auto branchId =  IfElseModel::GetInstance()->GetBranchId();
     IfElseModel::GetInstance()->Pop();

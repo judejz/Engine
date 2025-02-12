@@ -348,7 +348,7 @@ public:
     virtual void OnWindowShow() {}
 
     virtual void OnWindowHide() {}
-    // virtual void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos);
+    virtual void Build(std::shared_ptr<std::list<ExtraInfo>> extraInfos);
 
     // virtual bool RenderCustomChild(int64_t deadline);
 
@@ -362,7 +362,7 @@ public:
 
     virtual void SetActive(bool active, bool needRebuildRenderContext = false);
 
-    // virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false, bool isReuse = false);
+    virtual void SetJSViewActive(bool active, bool isLazyForEachNode = false, bool isReuse = false);
 
     // virtual void TryVisibleChangeOnDescendant(VisibleType preVisibility, VisibleType currentVisibility);
 
@@ -600,7 +600,7 @@ public:
 
     // void CreateExportTextureInfoIfNeeded();
 
-    // bool IsNeedExportTexture() const;
+    bool IsNeedExportTexture() const;
 
     // virtual bool SetParentLayoutConstraint(const SizeF& size) const;
 
@@ -970,7 +970,7 @@ private:
     // bool isFirstAccessibilityVirtualNode_ = false;
     // // the flag to block dirty mark.
     // bool isFreeze_ = false;
-    // bool allowReusableV2Descendant_ = true;
+    bool allowReusableV2Descendant_ = true;
     // friend class RosenRenderContext;
     // ACE_DISALLOW_COPY_AND_MOVE(UINode);
 };

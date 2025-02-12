@@ -106,6 +106,7 @@ class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
 public:
     ViewAbstract() : FFIData() {}
 
+// [TODO] methods below :
 //     template<typename T>
 //     static RefPtr<T> GetTheme()
 //     {
@@ -187,6 +188,7 @@ public:
 //     }
 
 private:
+// [TODO]
 //     static void CompleteResourceObjectInner(
 //         NativeResourceObject& obj, std::string& bundleName, std::string& moduleName, int32_t& resIdValue);
     static bool ParseCjMediaInternal(NativeResourceObject& obj, std::string& result);
