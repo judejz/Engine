@@ -20,6 +20,7 @@
 
 #include "core/components_ng/base/ui_node.h" // [TODO] remove this line
 #include "core/components_ng/base/frame_node.h" // [TODO] remove this line
+#include "core/components_ng/pattern/custom/custom_node.h" // [TODO]
 
 namespace OHOS::Ace {
 thread_local ElementRegister* ElementRegister::instance_ = nullptr;
@@ -134,7 +135,11 @@ NG::FrameNode* ElementRegister::GetFrameNodePtrById(ElementIdType elementId)
 
 bool ElementRegister::AddUINode(const RefPtr<NG::UINode>& node)
 {
-    if (!node || (node->GetId() == ElementRegister::UndefinedElementId)) {
+    // [TEMP] [REVIEW] The first CustomNode is root. Its node id obtained by ViewStackProcessor::ClaimNodeId is -1,
+    // which is considered invalid in the original codes and would failed to add it into itemMap_. Here we make -1
+    // as a legal id for root node.
+    bool isRoot = itemMap_.empty() && AceType::InstanceOf<NG::CustomNode>(node);
+    if (!node || (node->GetId() == ElementRegister::UndefinedElementId && !isRoot)) {
         return false;
     }
 

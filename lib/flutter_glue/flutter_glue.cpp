@@ -405,7 +405,7 @@ void createFlutterRenderNode(const RefPtr<UINode> &node, int32_t depth)
 
 void createFlutterRenderTree()
 {
-    auto rootNode = ElementRegister::GetInstance()->GetSpecificItemById<UINode>(0);
+    auto rootNode = ElementRegister::GetInstance()->GetRootNode();
     createFlutterRenderNode(rootNode, 0);
 }
 

@@ -52,6 +52,15 @@ public:
     // RefPtr<Element> GetElementById(ElementIdType elementId);
     // RefPtr<V2::ElementProxy> GetElementProxyById(ElementIdType elementId);
 
+    /* [TEMP] [REVIEW]
+     * Obtain the root node which has an id of -1, aka UndefinedElementId.
+     */
+    RefPtr<NG::UINode> GetRootNode()
+    {
+        auto iter = itemMap_.find(UndefinedElementId);
+        return iter == itemMap_.end() ? nullptr : AceType::DynamicCast<NG::UINode>(iter->second).Upgrade();
+    }
+
     ACE_FORCE_EXPORT RefPtr<AceType> GetNodeById(ElementIdType elementId);
     /**
      * version of GetNodeById(elmtId) function to return an Element of
