@@ -56,11 +56,11 @@ public:
     }
     void StoreFFIData(const sptr<FFIData>& data);
     void StoreRemoteData(const sptr<RemoteData>& data);
-    // void RemoveFFIData(int64_t id)
-    // {
-    //     std::lock_guard<std::mutex> lock(mtx);
-    //     ffiDataStore_.erase(id);
-    // }
+    void RemoveFFIData(int64_t id)
+    {
+        std::lock_guard<std::mutex> lock(mtx);
+        ffiDataStore_.erase(id);
+    }
     void RemoveRemoteData(int64_t id)
     {
         std::lock_guard<std::mutex> lock(mtx);
@@ -80,6 +80,7 @@ private:
     std::unordered_map<int64_t, sptr<FFIData>> ffiDataStore_;
     std::unordered_map<int64_t, wptr<RemoteData>> remoteDataStore_;
 
+    // [TODO]
     // bool FFIDataExist(int64_t id) const
     // {
     //     return ffiDataStore_.find(id) != ffiDataStore_.end();
@@ -172,7 +173,6 @@ public:
  *      4. cj: RemoteData.onDestroyed
  */
 
-// [TODO]
 class FFI_EXPORT FFIData : public TypeBase, public RefBase {
     DECL_TYPE(FFIData, TypeBase)
 public:
@@ -200,15 +200,15 @@ public:
         return nullptr;
     }
 
-//     static void Release(int64_t id)
-//     {
-//         FFIDataManager::GetInstance()->RemoveFFIData(id);
-//     }
-//     static bool Exist(int64_t id)
-//     {
-//         auto& store_ = FFIDataManager::GetInstance()->ffiDataStore_;
-//         return store_.find(id) != store_.end();
-//     }
+    static void Release(int64_t id)
+    {
+        FFIDataManager::GetInstance()->RemoveFFIData(id);
+    }
+    static bool Exist(int64_t id)
+    {
+        auto& store_ = FFIDataManager::GetInstance()->ffiDataStore_;
+        return store_.find(id) != store_.end();
+    }
 
     int64_t GetID() const
     {
