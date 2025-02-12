@@ -23,11 +23,13 @@
 // #include "core/components_ng/pattern/list/list_item_accessibility_property.h"
 // #include "core/components_ng/pattern/list/list_item_drag_manager.h"
 // #include "core/components_ng/pattern/list/list_item_event_hub.h"
-// #include "core/components_ng/pattern/list/list_item_layout_property.h"
+#include "core/components_ng/pattern/list/list_item_layout_property.h"
 // #include "core/components_ng/pattern/list/list_layout_property.h"
 #include "core/components_ng/pattern/pattern.h"
-// #include "core/components_ng/syntax/shallow_builder.h"
+#include "core/components_ng/syntax/shallow_builder.h"
 // #include "core/pipeline_ng/ui_task_scheduler.h"
+// [TODO] add 
+#include "core/components_v2/list/list_properties.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
@@ -43,19 +45,18 @@ class ACE_EXPORT ListItemPattern : public Pattern {
     DECLARE_ACE_TYPE(ListItemPattern, Pattern);
 
 public:
-//     [TODO] ShallowBuilder
-//     explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder) : shallowBuilder_(shallowBuilder) {}
-//     explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder, V2::ListItemStyle listItemStyle)
-//         : listItemStyle_(listItemStyle), shallowBuilder_(shallowBuilder)
-//     {}
+    explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder) : shallowBuilder_(shallowBuilder) {}
+    explicit ListItemPattern(const RefPtr<ShallowBuilder>& shallowBuilder, V2::ListItemStyle listItemStyle)
+        : listItemStyle_(listItemStyle), shallowBuilder_(shallowBuilder)
+    {}
     ~ListItemPattern() override = default;
 
-//     [TODO] all below :
-//     bool IsAtomicNode() const override
-//     {
-//         return false;
-//     }
+    bool IsAtomicNode() const override
+    {
+        return false;
+    }
 
+//     [TODO] all below :
 //     void BeforeCreateLayoutWrapper() override
 //     {
 //         if (shallowBuilder_ && !shallowBuilder_->IsExecuteDeepRenderDone()) {
@@ -81,10 +82,10 @@ public:
 //         return { FocusType::SCOPE, true };
 //     }
 
-//     RefPtr<LayoutProperty> CreateLayoutProperty() override
-//     {
-//         return MakeRefPtr<ListItemLayoutProperty>();
-//     }
+    RefPtr<LayoutProperty> CreateLayoutProperty() override
+    {
+        return MakeRefPtr<ListItemLayoutProperty>();
+    }
 
 //     RefPtr<LayoutAlgorithm> CreateLayoutAlgorithm() override;
 //     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
@@ -228,7 +229,7 @@ public:
 //         }
 //     }
 
-// protected:
+protected:
 //     void OnModifyDone() override;
 //     virtual void SetListItemDefaultAttributes(const RefPtr<FrameNode>& listItemNode);
 //     virtual Color GetBlendGgColor();
@@ -237,13 +238,13 @@ public:
 //     virtual void InitDisableEvent();
 //     virtual void SetAccessibilityAction();
 
-//     V2::ListItemStyle listItemStyle_ = V2::ListItemStyle::NONE;
+    V2::ListItemStyle listItemStyle_ = V2::ListItemStyle::NONE;
 
 //     bool isHover_ = false;
 //     bool isPressed_ = false;
 //     std::optional<double> enableOpacity_;
 
-// private:
+private:
 //     void InitSwiperAction(bool axisChanged);
 //     float GetFriction();
 //     void ChangeDeleteAreaStage();
@@ -267,7 +268,7 @@ public:
 //     bool IsRTLAndVertical() const;
 //     void OnDetachFromMainTree() override;
 //     void BuildItemPositionInfo(std::unique_ptr<JsonValue>& json);
-//     RefPtr<ShallowBuilder> shallowBuilder_;
+    RefPtr<ShallowBuilder> shallowBuilder_;
 
 //     int32_t indexInList_ = 0;
 //     int32_t indexInListItemGroup_ = -1;
