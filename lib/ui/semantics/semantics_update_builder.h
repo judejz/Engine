@@ -26,6 +26,11 @@ class SemanticsUpdateBuilder
     auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
     res->AssociateWithDartWrapper(wrapper);
   }
+  // TODO: delete 2 in future
+  static fml::RefPtr<SemanticsUpdateBuilder> Create2() {
+    auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
+    return res;
+  }
 
   ~SemanticsUpdateBuilder() override;
 
@@ -73,6 +78,9 @@ class SemanticsUpdateBuilder
                           int overrideId);
 
   void build(Dart_Handle semantics_update_handle);
+  
+  // TODO: delete 2 in future
+  fml::RefPtr<flutter::SemanticsUpdate> build2();
 
  private:
   explicit SemanticsUpdateBuilder();
