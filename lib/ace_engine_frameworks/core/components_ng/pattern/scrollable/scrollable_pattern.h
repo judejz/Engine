@@ -39,7 +39,7 @@
 // #include "core/components_ng/pattern/scrollable/scrollable_coordination_event.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_paint_method.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_paint_property.h"
-// #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
+#include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_theme.h"
 // #include "core/components_ng/render/animation_utils.h"
 // #include "core/event/mouse_event.h"
@@ -79,10 +79,9 @@ class ScrollablePattern : public NestableScrollContainer {
 
 public:
     ScrollablePattern() = default;
-    // [TODO] remove all below
-    // ScrollablePattern(EdgeEffect edgeEffect, bool alwaysEnabled)
-    //     : edgeEffect_(edgeEffect), edgeEffectAlwaysEnabled_(alwaysEnabled)
-    // {}
+    ScrollablePattern(EdgeEffect edgeEffect, bool alwaysEnabled)
+        : edgeEffect_(edgeEffect), edgeEffectAlwaysEnabled_(alwaysEnabled)
+    {}
 
     ~ScrollablePattern() override;
 
@@ -130,10 +129,10 @@ public:
 
     // void SetAxis(Axis axis);
     // virtual bool UpdateCurrentOffset(float delta, int32_t source) = 0;
-    // virtual bool IsScrollable() const
-    // {
-    //     return false;
-    // }
+    virtual bool IsScrollable() const
+    {
+        return false;
+    }
     // virtual bool IsAtTop() const = 0;
     // virtual bool IsAtBottom() const = 0;
     // virtual bool IsAtTopWithDelta() const
@@ -687,7 +686,7 @@ public:
 
     // void AddEventsFiredInfo(ScrollableEventType eventType);
 
-    // void AddScrollableFrameInfo(int32_t scrollSource);
+    void AddScrollableFrameInfo(int32_t scrollSource);
 
     // void GetEdgeEffectDumpInfo();
     // void GetEdgeEffectDumpInfo(std::unique_ptr<JsonValue>& json);
@@ -888,7 +887,7 @@ public:
 //     std::unordered_map<int32_t, ItemSelectedStatus> itemToBeSelected_;
 //     bool animateOverScroll_ = false;
 //     bool animateCanOverScroll_ = false;
-//     bool lastCanOverScroll_ = false;
+    bool lastCanOverScroll_ = false;
 
 //     RefPtr<ScrollBarOverlayModifier> GetScrollBarOverlayModifier() const
 //     {
@@ -1104,8 +1103,8 @@ private:
     // RefPtr<SheetPresentationPattern> sheetPattern_;
     // std::vector<RefPtr<ScrollingListener>> scrollingListener_;
 
-    // EdgeEffect edgeEffect_ = EdgeEffect::NONE;
-    // bool edgeEffectAlwaysEnabled_ = false;
+    EdgeEffect edgeEffect_ = EdgeEffect::NONE;
+    bool edgeEffectAlwaysEnabled_ = false;
     // EffectEdge effectEdge_ = EffectEdge::ALL;
     // bool needLinked_ = true;
 
@@ -1148,7 +1147,7 @@ private:
 
     // // dump info
     // std::list<ScrollableEventsFiredInfo> eventsFiredInfos_;
-    // std::list<ScrollableFrameInfo> scrollableFrameInfos_;
+    std::list<ScrollableFrameInfo> scrollableFrameInfos_;
 };
 } // namespace OHOS::Ace::NG
 
