@@ -1,9 +1,11 @@
 #pragma once
 #include <array>
 #include <cmath>
+#include <cassert>
 
 #include <cmath>
 #include <iostream>
+
 
 namespace keels {
 class Vector3 {
@@ -320,6 +322,143 @@ public:
             }
             std::cout << std::endl;
         }
+    }
+
+    double entry(int row, int col) const {
+        // TODO [fix] assert
+//        assert(row >= 0 && row < dimension());
+//        assert(col >= 0 && col < dimension());
+        return data[row][col];
+    }
+
+    void setEntry(int row, int col, double v) {
+        // TODO [fix] assert
+//        assert(row >= 0 && row < dimension());
+//        assert(col >= 0 && col < dimension());
+        data[row][col] = v;
+    }
+
+    const std::array<std::array<double, 4>, 4>& getStorage() const {
+        return data;
+    }
+
+    void setFrom(const Matrix4& other) {
+        for (int i = 0; i < 4; ++i) {
+            for (int j = 0; j < 4; ++j) {
+                data[i][j] = other.data[i][j];
+            }
+        }
+    }
+
+    static Matrix4 copy(const Matrix4& other) {
+        Matrix4 result;
+        result.setFrom(other);
+        return result;
+    }
+
+    double invert() {
+        return copyInverse(*this);
+    }
+
+    double copyInverse(const Matrix4& arg) {
+        const auto& argData = arg.data;
+        const double a00 = argData[0][0], a01 = argData[0][1], a02 = argData[0][2], a03 = argData[0][3];
+        const double a10 = argData[1][0], a11 = argData[1][1], a12 = argData[1][2], a13 = argData[1][3];
+        const double a20 = argData[2][0], a21 = argData[2][1], a22 = argData[2][2], a23 = argData[2][3];
+        const double a30 = argData[3][0], a31 = argData[3][1], a32 = argData[3][2], a33 = argData[3][3];
+
+        const double b00 = a00 * a11 - a01 * a10;
+        const double b01 = a00 * a12 - a02 * a10;
+        const double b02 = a00 * a13 - a03 * a10;
+        const double b03 = a01 * a12 - a02 * a11;
+        const double b04 = a01 * a13 - a03 * a11;
+        const double b05 = a02 * a13 - a03 * a12;
+        const double b06 = a20 * a31 - a21 * a30;
+        const double b07 = a20 * a32 - a22 * a30;
+        const double b08 = a20 * a33 - a23 * a30;
+        const double b09 = a21 * a32 - a22 * a31;
+        const double b10 = a21 * a33 - a23 * a31;
+        const double b11 = a22 * a33 - a23 * a32;
+
+        const double det = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06;
+        if (det == 0.0) {
+            setFrom(arg);
+            return 0.0;
+        }
+
+        const double invDet = 1.0 / det;
+        data[0][0] = (a11 * b11 - a12 * b10 + a13 * b09) * invDet;
+        data[0][1] = (-a01 * b11 + a02 * b10 - a03 * b09) * invDet;
+        data[0][2] = (a31 * b05 - a32 * b04 + a33 * b03) * invDet;
+        data[0][3] = (-a21 * b05 + a22 * b04 - a23 * b03) * invDet;
+        data[1][0] = (-a10 * b11 + a12 * b08 - a13 * b07) * invDet;
+        data[1][1] = (a00 * b11 - a02 * b08 + a03 * b07) * invDet;
+        data[1][2] = (-a30 * b05 + a32 * b02 - a33 * b01) * invDet;
+        data[1][3] = (a20 * b05 - a22 * b02 + a23 * b01) * invDet;
+        data[2][0] = (a10 * b10 - a11 * b08 + a13 * b06) * invDet;
+        data[2][1] = (-a00 * b10 + a01 * b08 - a03 * b06) * invDet;
+        data[2][2] = (a30 * b04 - a31 * b02 + a33 * b00) * invDet;
+        data[2][3] = (-a20 * b04 + a21 * b02 - a23 * b00) * invDet;
+        data[3][0] = (-a10 * b09 + a11 * b07 - a12 * b06) * invDet;
+        data[3][1] = (a00 * b09 - a01 * b07 + a02 * b06) * invDet;
+        data[3][2] = (-a30 * b03 + a31 * b01 - a32 * b00) * invDet;
+        data[3][3] = (a20 * b03 - a21 * b01 + a22 * b00) * invDet;
+
+        return det;
+    }
+
+    void setRotationY(double radians) {
+        double c = cos(radians);
+        double s = sin(radians);
+
+        data[0][0] = c;
+        data[0][1] = 0.0;
+        data[0][2] = -s;
+        data[0][3] = 0.0;
+
+        data[1][0] = 0.0;
+        data[1][1] = 1.0;
+        data[1][2] = 0.0;
+        data[1][3] = 0.0;
+
+        data[2][0] = s;
+        data[2][1] = 0.0;
+        data[2][2] = c;
+        data[2][3] = 0.0;
+    }
+
+    void setRotationX(double radians) {
+        double c = cos(radians);
+        double s = sin(radians);
+
+        data[0][0] = 1.0;
+        data[0][1] = 0.0;
+        data[0][2] = 0.0;
+        data[0][3] = 0.0;
+
+        data[1][0] = 0.0;
+        data[1][1] = c;
+        data[1][2] = s;
+        data[1][3] = 0.0;
+
+        data[2][0] = 0.0;
+        data[2][1] = -s;
+        data[2][2] = c;
+        data[2][3] = 0.0;
+    }
+
+    static Matrix4 rotationY(double radians) {
+        Matrix4 m = zero();
+        m.data[3][3] = 1.0;
+        m.setRotationY(radians);
+        return m;
+    }
+
+    static Matrix4 rotationX(double radians) {
+        Matrix4 m = zero();
+        m.data[3][3] = 1.0;
+        m.setRotationX(radians);
+        return m;
     }
 
 private:
