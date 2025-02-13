@@ -32,6 +32,10 @@ public:
 
     virtual MouseCursorType getType() const;
 
+    bool operator!=(const MouseCursor& other) const {
+        return getType() != other.getType();
+    }
+
 protected:
     MouseCursor& operator=(const MouseCursor&) = default;
 };
