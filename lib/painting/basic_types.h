@@ -230,54 +230,8 @@ namespace keels {
     /// and false for [AxisDirection.down] and [AxisDirection.right].
     bool axisDirectionIsReversed(AxisDirection axisDirection);
 
-    // TODO 临时定义，后续适配后删除
-    // TODO 待适配为 lib/ui/text.dart中的 class FontWeight
-    class FontWeight {
-    public:
-        enum Weight {
-            w100, w200, w300, w400, w500, w600, w700, w800, w900
-        };
-        FontWeight(Weight weight):weight(weight) {};
-        Weight weight;
-
-        FontWeight incrementWeight(int delta) const {
-            int newWeight = static_cast<int>(weight) + delta;
-            if (newWeight < static_cast<int>(Weight::w100)) {
-                return FontWeight(Weight::w100);
-            } else if (newWeight > static_cast<int>(Weight::w900)) {
-                return FontWeight(Weight::w900);
-            } else {
-                return FontWeight(static_cast<Weight>(newWeight));
-            }
-        };
-
-        static std::optional<FontWeight> lerp(const std::optional<FontWeight>& a, const std::optional<FontWeight>& b, double t) {
-            return std::nullopt;
-        };
-
-        bool operator==(const FontWeight& other) const{
-            return weight == other.weight;
-        };
-
-        bool operator!=(const FontWeight& other) const{
-            return !(*this == other);
-        };
-    };
-    
-    // TODO 待适配为 lib/ui/text.dart中的 enum FontStyle
-    enum class FontStyle { NORMAL, ITALIC };
-
-    // TODO 待适配为 lib/ui/text.dart中的 enum TextLeadingDistribution
-    enum TextLeadingDistribution { proportional, even };
-
     // TODO 待适配为 lib/src/foundation/diagnostics.dart中的 enum FontStyle
     class Diagnosticable {};
-
-    // TODO 待适配为 lib/ui/text.dart中的 class FontFeature
-    class FontFeature {};
-    
-    // TODO 待适配为 lib/ui/text.dart中的 class FontVariation
-    class FontVariation {};
 
 }
 

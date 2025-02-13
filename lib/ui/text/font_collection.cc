@@ -23,10 +23,13 @@
 #include "txt/asset_font_manager.h"
 #include "txt/platform.h"
 #include "txt/test_font_manager.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 #if FML_OS_MACOSX || FML_OS_IOS
 #include "txt/platform_mac.h"
 #endif
+#include <cstdint>
+#include <functional>
 
 namespace flutter {
 
@@ -173,6 +176,28 @@ void FontCollection::LoadFontFromList(Dart_Handle font_data_handle,
 
   font_data.Release();
   tonic::DartInvoke(callback, {tonic::ToDart(0)});
+}
+
+void FontCollection::LoadFontFromList2(const std::vector<uint8_t>& font_data,
+                                       std::function<void()> callback,
+                                       const std::string& family_name) {
+  FontCollection& font_collection = ::keels::PlatformDispatcher::instance()
+                                        .platformConfiguration()
+                                        ->client()
+                                        ->GetFontCollection();
+  std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(
+      font_data.data(), font_data.size(), true);
+  sk_sp<SkFontMgr> font_mgr = txt::GetDefaultFontManager();
+  sk_sp<SkTypeface> typeface = font_mgr->makeFromStream(std::move(font_stream));
+  txt::TypefaceFontAssetProvider& font_provider =
+      font_collection.dynamic_font_manager_->font_provider();
+  if (family_name.empty()) {
+    font_provider.RegisterTypeface(typeface);
+  } else {
+    font_provider.RegisterTypeface(typeface, family_name);
+  }
+  font_collection.collection_->ClearFontFamilyCache();
+  callback();
 }
 
 }  // namespace flutter

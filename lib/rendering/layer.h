@@ -335,7 +335,7 @@ public:
     // Creates a texture layer bounded by [rect_] and with backend texture
     // identified by [textureId_], if [freeze_] is true new texture frames will not be
     // populated to the texture, and use [filterQuality_] to set layer's [FilterQuality].
-    TextureLayer(Rect rect, int64_t textureId, bool freeze = false, FilterQuality filterQuality = FilterQuality::low);
+    TextureLayer(Rect rect, int64_t textureId, bool freeze = false, FilterQuality filterQuality = FilterQuality::LOW);
     void addToScene(SceneBuilder& builder) override;
     std::string toString() override;
     ClassType identifyClass() override {return ClassType::textureLayer;}
@@ -517,7 +517,7 @@ class ClipRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rectangular clip.
     ClipRectLayer() = default;
-    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::HardEdge);
+    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::HARD_EDGE);
     std::optional<Rect> getClipRect() const;
     void setClipRect(std::optional<Rect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -546,7 +546,7 @@ class ClipRRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rounded-rectangular clip.
     ClipRRectLayer() = default;
-    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::AntiAlias);
+    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::ANTI_ALIAS);
     std::optional<RRect> getClipRRect() const;
     void setClipRRect(std::optional<RRect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -573,7 +573,7 @@ class ClipPathLayer : public ContainerLayer {
 public:
     // Creates a layer with a path-based clip.
     ClipPathLayer() = default;
-    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::AntiAlias);
+    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::ANTI_ALIAS);
     std::optional<Path> getClipPath() const;
     void setClipPath(std::optional<Path> value);
     std::optional<Rect> describeClipBounds() override;
@@ -736,7 +736,7 @@ public:
     // Creates a backdrop filter layer.
     BackdropFilterLayer(
         std::shared_ptr<flutter::ImageFilter> filter = nullptr,
-        BlendMode blendMode = BlendMode::srcOver
+        BlendMode blendMode = BlendMode::SRC_OVER
     );
 
     // The filter to apply to the existing contents of the scene.

@@ -3,7 +3,7 @@
 #include <functional>
 
 namespace keels {
-const PlaceholderDimensions PlaceholderDimensions::empty = PlaceholderDimensions({0.0, 0.0}, PlaceholderAlignment::bottom);
+const PlaceholderDimensions PlaceholderDimensions::empty = PlaceholderDimensions({0.0, 0.0}, PlaceholderAlignment::BOTTOM);
 PlaceholderDimensions::PlaceholderDimensions(
     Size size,
     PlaceholderAlignment alignment,
@@ -35,13 +35,13 @@ size_t PlaceholderDimensions::hash() const {
 
 std::string PlaceholderDimensions::toString() const {
     switch (alignment) {
-        case PlaceholderAlignment::baseline:
+        case PlaceholderAlignment::BASELINE:
             return "PlaceholderDimensions(" + std::to_string(size.width()) + ", " + std::to_string(size.height()) + ", " + "baseline(" + std::to_string(baselineOffset) + " from top))";
-        case PlaceholderAlignment::aboveBaseline:
-        case PlaceholderAlignment::belowBaseline:
-        case PlaceholderAlignment::top:
-        case PlaceholderAlignment::bottom:
-        case PlaceholderAlignment::middle:
+        case PlaceholderAlignment::ABOVE_BASELINE:
+        case PlaceholderAlignment::BELOW_BASELINE:
+        case PlaceholderAlignment::TOP:
+        case PlaceholderAlignment::BOTTOM:
+        case PlaceholderAlignment::MIDDLE:
             return "PlaceholderDimensions(" + std::to_string(size.width()) + ", " + std::to_string(size.height()) + ", " + "alignment)";
         default:
             return "PlaceholderDimensions(unknown)";

@@ -175,9 +175,14 @@ std::string SemanticsFlag::toString() const {
   return "SemanticsFlag." + name_;
 }
 
-std::string TextRange::toString() {
-  return std::to_string(start) + ", " + std::to_string(end);
-}
+StringAttribute::StringAttribute(const TextRange& range) : range(range) {}
+
+TextRange StringAttribute::getRange() const { return range; }
+
+SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {
+    flutter::NativeStringAttribute::initSpellOutStringAttribute2(
+        range.getStart(), range.getEnd());
+  }
 
 std::shared_ptr<StringAttribute> SpellOutStringAttribute::copy(
     const TextRange& range) {
@@ -191,6 +196,12 @@ std::string SpellOutStringAttribute::toString() {
   return "SpellOutStringAttribute(" + getRange().toString() + ")";
 }
 
+LocaleStringAttribute::LocaleStringAttribute(const TextRange& range, const Locale& locale)
+: StringAttribute(range), locale(locale) {
+flutter::NativeStringAttribute::initLocaleStringAttribute2(
+  range.getStart(), range.getEnd(), locale.toLanguageTag());
+}
+
 std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(
     const TextRange& newRange) {
   std::shared_ptr<LocaleStringAttribute> localeStringAttribute =
@@ -201,6 +212,6 @@ std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(
 
 std::string LocaleStringAttribute::toString() {
   return "LocaleStringAttribute(" + getRange().toString() + "," +
-         toLanguageTag(getLocale()) + ")";
+         getLocale().toString() + ")";
 }
 }  // namespace keels

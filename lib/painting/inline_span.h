@@ -16,10 +16,6 @@ class GestureRecognizer {
     // Placeholder for GestureRecognizer class
 };
 
-class TextPosition {
-    // TODO Placeholder for TextPosition class
-};
-
 class Accumulator {
 public:
     Accumulator(int value = 0) : _value(value) {}
