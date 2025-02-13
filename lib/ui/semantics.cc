@@ -1,8 +1,7 @@
 #include "semantics.h"
-#include "iostream"
 
 namespace keels {
-// Initialize static const values
+
 const SemanticsAction SemanticsAction::tap = SemanticsAction(_kTapIndex, "tap");
 const SemanticsAction SemanticsAction::longPress =
     SemanticsAction(_kLongPressIndex, "longPress");
@@ -51,7 +50,6 @@ const SemanticsAction SemanticsAction::moveCursorBackwardByWord =
     SemanticsAction(_kMoveCursorBackwardByWordIndex,
                     "moveCursorBackwardByWord");
 
-// Initialize the action map
 const std::map<int, SemanticsAction> SemanticsAction::_kActionById = {
     {_kTapIndex, tap},
     {_kLongPressIndex, longPress},
