@@ -10,7 +10,7 @@
 #include <stdexcept>
 
 #include "pointer_event.h"
-#include "matrix4.h"
+#include "../base/matrix4.h"
 
 namespace keels {
 
