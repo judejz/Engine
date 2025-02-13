@@ -43,7 +43,7 @@ bool OffsetBase::operator==(const OffsetBase& other) const {
     return other._dx == _dx && other._dy == _dy;
 }
 
-int OffsetBase::hashCode() const {
+size_t OffsetBase::hashCode() const {
     return std::hash<double>()(_dx) ^ std::hash<double>()(_dy);
 }
 
@@ -133,7 +133,7 @@ bool Offset::operator==(const Offset& other) const {
     return other._dx == _dx && other._dy == _dy;
 }
 
-int Offset::hashCode() const {
+size_t Offset::hashCode() const {
     return std::hash<double>()(_dx) ^ std::hash<double>()(_dy);
 }
 
@@ -277,7 +277,7 @@ bool Size::operator==(const Size& other) const {
     return other._dx == _dx && other._dy == _dy;
 }
 
-int Size::hashCode() const {
+size_t Size::hashCode() const {
     return std::hash<double>()(_dx) ^ std::hash<double>()(_dy);
 }
 
@@ -434,7 +434,7 @@ bool Rect::operator==(const Rect& other) const {
     return other.left == left && other.top == top && other.right == right && other.bottom == bottom;
 }
 
-int Rect::hashCode() const {
+size_t Rect::hashCode() const {
     return std::hash<double>()(left) ^ std::hash<double>()(top) ^ std::hash<double>()(right) ^ std::hash<double>()(bottom);
 }
 
@@ -503,7 +503,7 @@ bool Radius::operator==(const Radius& other) const {
     return other.x == x && other.y == y;
 }
 
-int Radius::hashCode() const {
+size_t Radius::hashCode() const {
     return std::hash<double>()(x) ^ std::hash<double>()(y);
 }
 
@@ -788,7 +788,7 @@ bool RRect::operator==(const RRect& other) const {
            other.brRadiusX == brRadiusX && other.brRadiusY == brRadiusY;
 }
 
-int RRect::hashCode() const {
+size_t RRect::hashCode() const {
     return std::hash<double>()(left) ^ std::hash<double>()(top) ^ std::hash<double>()(right) ^ std::hash<double>()(bottom) ^
            std::hash<double>()(tlRadiusX) ^ std::hash<double>()(tlRadiusY) ^
            std::hash<double>()(trRadiusX) ^ std::hash<double>()(trRadiusY) ^

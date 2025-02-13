@@ -23,7 +23,7 @@ public:
     bool operator>=(const OffsetBase& other) const;
     bool operator==(const OffsetBase& other) const;
 
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
     double _dx;
     double _dy;
@@ -65,7 +65,7 @@ public:
     static Offset lerp(const Offset* a, const Offset* b, double t);
 
     bool operator==(const Offset& other) const;
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
 };
 
@@ -115,7 +115,7 @@ public:
     static Size lerp(const Size* a, const Size* b, double t);
 
     bool operator==(const Size& other) const;
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
 };
 
@@ -168,7 +168,7 @@ public:
     static Rect lerp(const Rect* a, const Rect* b, double t);
 
     bool operator==(const Rect& other) const;
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
 
     double left;
@@ -199,7 +199,7 @@ public:
     static Radius lerp(const Radius* a, const Radius* b, double t);
 
     bool operator==(const Radius& other) const;
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
 
     double x;
@@ -264,7 +264,7 @@ public:
     static RRect lerp(const RRect* a, const RRect* b, double t);
 
     bool operator==(const RRect& other) const;
-    int hashCode() const;
+    size_t hashCode() const;
     std::string toString() const;
 
     double left;
