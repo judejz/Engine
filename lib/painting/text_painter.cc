@@ -257,7 +257,7 @@ TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
                          TextAlign textAlign,
                          TextDirection textDirection,
                          double textScaleFactor,
-                         TextScaler* textScaler,
+                         std::shared_ptr<TextScaler> textScaler,
                          int64_t maxLines,
                          std::shared_ptr<std::string> ellipsis,
                          std::shared_ptr<Locale> locale,
@@ -272,7 +272,7 @@ TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
       textDirection_(textDirection),
       textScaler_(textScaleFactor == 1.0
                       ? textScaler
-                      : LinearTextScaler::linear(textScaleFactor).get()),
+                      : LinearTextScaler::linear(textScaleFactor)),
       maxLines_(maxLines),
       ellipsis_(ellipsis),
       locale_(locale),
@@ -386,19 +386,19 @@ void TextPainter::markNeedsLayout() {
 }
 
 double TextPainter::getTextScaleFactor() {
-  return textScaler->getTextScaleFactor();
+  return textScaler_->getTextScaleFactor();
 }
 
 void TextPainter::setTextScaleFactor(double value) {
-  textScaler = LinearTextScaler::linear(value).get();
+  textScaler_ = LinearTextScaler::linear(value);
 }
 
-TextScaler* TextPainter::getTextScaler() const {
+const std::shared_ptr<TextScaler> TextPainter::getTextScaler() const {
   return textScaler_;
 }
 
-void TextPainter::setTextScaler(TextScaler* value) {
-  if (value == textScaler_) {
+void TextPainter::setTextScaler(std::shared_ptr<TextScaler> value) {
+  if (value.get() == textScaler_.get()) {
     return;
   }
   textScaler_ = value;
@@ -771,7 +771,7 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
 
   std::optional<UITextStyle> textStyle;
   if (text_ && text_->style()) {
-    textStyle = text_->style().value()->getTextStyle(std::nullopt, textScaler_);
+    textStyle = text_->style().value()->getTextStyle(std::nullopt, *textScaler_);
   }
 
   if (textStyle) {
@@ -1410,7 +1410,7 @@ double TextPainter::computeWidth(
     const TextDirection& textDirection,
     const TextAlign& textAlign,
     double textScaleFactor,
-    TextScaler* textScaler,
+    std::shared_ptr<TextScaler> textScaler,
     int64_t maxLines,
     std::shared_ptr<std::string> ellipsis,
     std::shared_ptr<Locale> locale,
@@ -1419,12 +1419,12 @@ double TextPainter::computeWidth(
     std::shared_ptr<TextHeightBehavior> textHeightBehavior,
     double minWidth,
     double maxWidth) {
-  assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
+  assert(textScaleFactor == 1.0 || *textScaler == *TextScaler::noScaling());
 
   TextPainter painter(text, textAlign,
                       textDirection, 1.0,
-                      (textScaler == TextScaler::noScaling
-                           ? LinearTextScaler::linear(textScaleFactor).get()
+                      (*textScaler == *TextScaler::noScaling()
+                           ? LinearTextScaler::linear(textScaleFactor)
                            : textScaler),
                       maxLines, ellipsis, locale, strutStyle, textWidthBasis,
                       textHeightBehavior);
@@ -1450,7 +1450,7 @@ double TextPainter::computeMaxIntrinsicWidth(
     const TextDirection& textDirection,
     const TextAlign& textAlign,
     double textScaleFactor,
-    TextScaler* textScaler,
+    std::shared_ptr<TextScaler> textScaler,
     int64_t maxLines,
     std::shared_ptr<std::string> ellipsis,
     std::shared_ptr<Locale> locale,
@@ -1459,12 +1459,12 @@ double TextPainter::computeMaxIntrinsicWidth(
     std::shared_ptr<TextHeightBehavior> textHeightBehavior,
     double minWidth,
     double maxWidth) {
-  assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
+  assert(textScaleFactor == 1.0 || *textScaler == *(TextScaler::noScaling()));
 
   TextPainter painter(text, textAlign,
                       textDirection, 1.0,
-                      (textScaler == TextScaler::noScaling
-                           ? LinearTextScaler::linear(textScaleFactor).get()
+                      (*textScaler == *TextScaler::noScaling()
+                           ? LinearTextScaler::linear(textScaleFactor)
                            : textScaler),
                       maxLines, ellipsis, locale, strutStyle, textWidthBasis,
                       textHeightBehavior);
