@@ -57,13 +57,7 @@ public:
       : callback_([obj = std::forward<T>(obj), mem_fn](Args... args) -> R {
           return std::invoke(mem_fn, obj, std::forward<Args>(args)...);
         }), id_(nextId_++) // 调整顺序
-  {}
-
-  R operator()(Args... args) const {
-    if (!callback_) {
-      assert(false && "Callback is null"); // Assertion in debug builds
-      return R{}; // Return default-constructed value
-    }
+  {
     return callback_(std::forward<Args>(args)...);
   }
 
