@@ -112,6 +112,7 @@ if (enable_unittests) {
       "fractional_offset_unittests.cc",
       "colors_unittests.cc",
       "border_side_unittests.cc",
+      "text_scalar_unittests.cc",
     ]
 
     deps = [
