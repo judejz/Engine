@@ -5,6 +5,7 @@
 #include <cmath>
 #include <functional>
 #include <iostream>
+#include <optional>
 
 namespace keels {
 class Color {
@@ -17,6 +18,7 @@ public:
     uint32_t getValue() const { return value; }
 
     static std::optional<Color> lerp(const Color* a, const Color* b, double t);
+    static Color alphaBlend(Color foreground, Color background);
 
     static Color fromARGB(int a, int r, int g, int b);
 
@@ -61,6 +63,8 @@ public:
     }
 
     double computeLuminance() const;
+
+    std::string toString() const;
 
 private:
     static double hue2rgb(double p, double q, double t);

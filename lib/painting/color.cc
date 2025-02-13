@@ -2,6 +2,9 @@
 #include <iostream>
 #include <cmath>
 #include <algorithm>
+#include <cassert>
+#include <iomanip>
+#include <sstream>
 
 namespace keels {
 static int _clampInt(int value, int min, int max) {
@@ -17,24 +20,51 @@ static Color _scaleAlpha(const Color& color, double factor) {
 
 std::optional<Color> Color::lerp(const Color* a, const Color* b, double t) {
     if (!b) {
-      if (!a) {
-        return std::nullopt;
-      } else {
-        return _scaleAlpha(*a, 1.0 - t);
-      }
+        if (!a) {
+            return std::nullopt;
+        } else {
+            return _scaleAlpha(*a, 1.0 - t);
+        }
     } else {
-      if (!a) {
-        return _scaleAlpha(*b, t);
-      } else {
-        return std::optional<Color>(std::in_place,
-          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getAlpha(), b->getAlpha(), t))), 0, 255)),
-          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getRed(), b->getRed(), t))), 0, 255)),
-          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getGreen(), b->getGreen(), t))), 0, 255)),
-          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getBlue(), b->getBlue(), t))), 0, 255))
-        );
-      }
+        if (!a) {
+            return _scaleAlpha(*b, t);
+        } else {
+            return std::optional<Color>(std::in_place,
+                static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getAlpha(), b->getAlpha(), t))), 0, 255)),
+                static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getRed(), b->getRed(), t))), 0, 255)),
+                static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getGreen(), b->getGreen(), t))), 0, 255)),
+                static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getBlue(), b->getBlue(), t))), 0, 255))
+            );
+        }
     }
-  }
+}
+
+Color Color::alphaBlend(Color foreground, Color background) {
+    int alpha = foreground.getAlpha();
+    if (alpha == 0x00) { // Foreground completely transparent.
+        return background;
+    }
+    int invAlpha = 0xff - alpha;
+    int backAlpha = background.getAlpha();
+    if (backAlpha == 0xff) { // Opaque background case
+        return Color(
+            0xff,
+            (alpha * foreground.getRed() + invAlpha * background.getRed()) / 0xff,
+            (alpha * foreground.getGreen() + invAlpha * background.getGreen()) / 0xff,
+            (alpha * foreground.getBlue() + invAlpha * background.getBlue()) / 0xff
+        );
+    } else { // General case
+        backAlpha = (backAlpha * invAlpha) / 0xff;
+        int outAlpha = alpha + backAlpha;
+        assert(outAlpha != 0x00);
+        return Color(
+            outAlpha,
+            (foreground.getRed() * alpha + background.getRed() * backAlpha) / outAlpha,
+            (foreground.getGreen() * alpha + background.getGreen() * backAlpha) / outAlpha,
+            (foreground.getBlue() * alpha + background.getBlue() * backAlpha) / outAlpha
+        );
+    }
+}
 
 Color Color::fromARGB(int a, int r, int g, int b) {
     return Color((a << 24) | (r << 16) | (g << 8) | b);
@@ -120,4 +150,11 @@ double Color::computeLuminance() const {
 
     return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 }
+
+std::string Color::toString() const {
+    std::stringstream stream;
+    stream << "Color(0x" << std::hex << std::setw(8) << std::setfill('0') << getValue() << ")";
+    return stream.str();
+}
+
 } // namespace keels

@@ -1,14 +1,18 @@
 #ifndef TEXT_SCALER_H
 #define TEXT_SCALER_H
 
-#include <iostream>
-#include <cmath>
 #include <cassert>
+#include <cmath>
+#include <memory>
 #include <string>
-#include <limits>
-#include <algorithm>
-#include <functional>
+
 namespace keels {
+
+enum class TextScalerType {
+    Linear,
+    Clamped
+};
+
 class TextScaler {
 public:
     virtual ~TextScaler() = default;
@@ -17,42 +21,31 @@ public:
 
     virtual double getTextScaleFactor() const = 0;
 
-    virtual TextScaler* clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const = 0;
+    virtual std::shared_ptr<TextScaler> clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const = 0;
+
+    static std::shared_ptr<TextScaler> linear(double textScaleFactor);
+    static const TextScaler* noScaling();
 
     virtual bool operator==(const TextScaler& other) const = 0;
-
-    virtual int getHashCode() const = 0;
-
     virtual std::string toString() const = 0;
 
-    virtual bool isLinear() const = 0;
-
-    virtual bool isClamped() const = 0;
-
-    virtual TextScaler* clone() const = 0;
+    virtual TextScalerType getType() const = 0; // Add a virtual getType method
 };
+
+namespace {
 
 class LinearTextScaler : public TextScaler {
 public:
     LinearTextScaler(double textScaleFactor);
 
     double scale(double fontSize) const override;
-
     double getTextScaleFactor() const override;
-
-    TextScaler* clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const override;
+    std::shared_ptr<TextScaler> clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const override;
 
     bool operator==(const TextScaler& other) const override;
-
-    int getHashCode() const override;
-
     std::string toString() const override;
 
-    bool isLinear() const override { return true; }
-
-    bool isClamped() const override { return false; }
-
-    TextScaler* clone() const override { return new LinearTextScaler(*this); }
+    TextScalerType getType() const override { return TextScalerType::Linear; } // Return a unique type identifier
 
 private:
     double textScaleFactor;
@@ -60,38 +53,57 @@ private:
 
 class ClampedTextScaler : public TextScaler {
 public:
-    ClampedTextScaler(const TextScaler& scaler, double minScale, double maxScale);
+    ClampedTextScaler(std::shared_ptr<TextScaler> scaler, double minScale, double maxScale);
 
     double scale(double fontSize) const override;
-
     double getTextScaleFactor() const override;
-
-    TextScaler* clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const override;
+    std::shared_ptr<TextScaler> clamp(double minScaleFactor = 0, double maxScaleFactor = std::numeric_limits<double>::infinity()) const override;
 
     bool operator==(const TextScaler& other) const override;
-
-    int getHashCode() const override;
-
     std::string toString() const override;
 
-    bool isLinear() const override { return false; }
+    TextScalerType getType() const override { return TextScalerType::Clamped; } // Return a unique type identifier
 
-    bool isClamped() const override { return true; }
-
-    TextScaler* clone() const override { return new ClampedTextScaler(*this); }
+    double getMinScale() const { return minScale; }
+    double getMaxScale() const { return maxScale; }
+    std::shared_ptr<TextScaler> getScaler() const { return scaler; }
 
 private:
-    const TextScaler& scaler;
+    std::shared_ptr<TextScaler> scaler;
     double minScale;
     double maxScale;
 };
+
+} // anonymous namespace
+
 } // namespace keels
 namespace std {
-    template <>
-    struct hash<keels::TextScaler> {
-        size_t operator()(const keels::TextScaler& scaler) const {
-            return scaler.getHashCode();
-        }
-    };
+  template <>
+struct hash<keels::TextScalerType> {
+    size_t operator()(const keels::TextScalerType& type) const {
+      return static_cast<size_t>(type);
+    }
+  };
+  
+  template <>
+  struct hash<keels::TextScaler> {
+      size_t operator()(const keels::TextScaler& scaler) const {
+          size_t result = std::hash<keels::TextScalerType>()(scaler.getType());
+          switch (scaler.getType()) {
+          case keels::TextScalerType::Linear: {
+              result ^= std::hash<double>()(scaler.getTextScaleFactor());
+              break;
+          }
+          case keels::TextScalerType::Clamped: {
+              const auto& clampedScaler = static_cast<const keels::ClampedTextScaler&>(scaler);
+              result ^= std::hash<double>()(clampedScaler.getMinScale());
+              result ^= std::hash<double>()(clampedScaler.getMaxScale());
+              result ^= std::hash<std::shared_ptr<keels::TextScaler>>()(clampedScaler.getScaler());
+              break;
+          }
+          }
+          return result;
+      }
+  };
 }
 #endif // TEXT_SCALER_H
