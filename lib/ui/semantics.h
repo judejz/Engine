@@ -16,28 +16,28 @@ class SemanticsAction {
  public:
   SemanticsAction(int idx, std::string nm) : index(idx), name(nm) {}
 
-  static const int _kTapIndex = 1 << 0;
-  static const int _kLongPressIndex = 1 << 1;
-  static const int _kScrollLeftIndex = 1 << 2;
-  static const int _kScrollRightIndex = 1 << 3;
-  static const int _kScrollUpIndex = 1 << 4;
-  static const int _kScrollDownIndex = 1 << 5;
-  static const int _kIncreaseIndex = 1 << 6;
-  static const int _kDecreaseIndex = 1 << 7;
-  static const int _kShowOnScreenIndex = 1 << 8;
-  static const int _kMoveCursorForwardByCharacterIndex = 1 << 9;
-  static const int _kMoveCursorBackwardByCharacterIndex = 1 << 10;
-  static const int _kSetSelectionIndex = 1 << 11;
-  static const int _kCopyIndex = 1 << 12;
-  static const int _kCutIndex = 1 << 13;
-  static const int _kPasteIndex = 1 << 14;
-  static const int _kDidGainAccessibilityFocusIndex = 1 << 15;
-  static const int _kDidLoseAccessibilityFocusIndex = 1 << 16;
-  static const int _kCustomActionIndex = 1 << 17;
-  static const int _kDismissIndex = 1 << 18;
-  static const int _kMoveCursorForwardByWordIndex = 1 << 19;
-  static const int _kMoveCursorBackwardByWordIndex = 1 << 20;
-  static const int _kSetTextIndex = 1 << 21;
+  static constexpr int _kTapIndex = 1 << 0;
+  static constexpr int _kLongPressIndex = 1 << 1;
+  static constexpr int _kScrollLeftIndex = 1 << 2;
+  static constexpr int _kScrollRightIndex = 1 << 3;
+  static constexpr int _kScrollUpIndex = 1 << 4;
+  static constexpr int _kScrollDownIndex = 1 << 5;
+  static constexpr int _kIncreaseIndex = 1 << 6;
+  static constexpr int _kDecreaseIndex = 1 << 7;
+  static constexpr int _kShowOnScreenIndex = 1 << 8;
+  static constexpr int _kMoveCursorForwardByCharacterIndex = 1 << 9;
+  static constexpr int _kMoveCursorBackwardByCharacterIndex = 1 << 10;
+  static constexpr int _kSetSelectionIndex = 1 << 11;
+  static constexpr int _kCopyIndex = 1 << 12;
+  static constexpr int _kCutIndex = 1 << 13;
+  static constexpr int _kPasteIndex = 1 << 14;
+  static constexpr int _kDidGainAccessibilityFocusIndex = 1 << 15;
+  static constexpr int _kDidLoseAccessibilityFocusIndex = 1 << 16;
+  static constexpr int _kCustomActionIndex = 1 << 17;
+  static constexpr int _kDismissIndex = 1 << 18;
+  static constexpr int _kMoveCursorForwardByWordIndex = 1 << 19;
+  static constexpr int _kMoveCursorBackwardByWordIndex = 1 << 20;
+  static constexpr int _kSetTextIndex = 1 << 21;
 
   static const SemanticsAction tap;
   static const SemanticsAction longPress;
@@ -80,37 +80,35 @@ class SemanticsFlag {
   SemanticsFlag(int index, const std::string& name)
       : index_(index), name_(name) {}
 
-  // Static constants for each flag's index.
-  static const int kHasCheckedStateIndex = 1 << 0;
-  static const int kIsCheckedIndex = 1 << 1;
-  static const int kIsSelectedIndex = 1 << 2;
-  static const int kIsButtonIndex = 1 << 3;
-  static const int kIsTextFieldIndex = 1 << 4;
-  static const int kIsFocusedIndex = 1 << 5;
-  static const int kHasEnabledStateIndex = 1 << 6;
-  static const int kIsEnabledIndex = 1 << 7;
-  static const int kIsInMutuallyExclusiveGroupIndex = 1 << 8;
-  static const int kIsHeaderIndex = 1 << 9;
-  static const int kIsObscuredIndex = 1 << 10;
-  static const int kScopesRouteIndex = 1 << 11;
-  static const int kNamesRouteIndex = 1 << 12;
-  static const int kIsHiddenIndex = 1 << 13;
-  static const int kIsImageIndex = 1 << 14;
-  static const int kIsLiveRegionIndex = 1 << 15;
-  static const int kHasToggledStateIndex = 1 << 16;
-  static const int kIsToggledIndex = 1 << 17;
-  static const int kHasImplicitScrollingIndex = 1 << 18;
-  static const int kIsMultilineIndex = 1 << 19;
-  static const int kIsReadOnlyIndex = 1 << 20;
-  static const int kIsFocusableIndex = 1 << 21;
-  static const int kIsLinkIndex = 1 << 22;
-  static const int kIsSliderIndex = 1 << 23;
-  static const int kIsKeyboardKeyIndex = 1 << 24;
-  static const int kIsCheckStateMixedIndex = 1 << 25;
-  static const int kHasExpandedStateIndex = 1 << 26;
-  static const int kIsExpandedIndex = 1 << 27;
+  static constexpr int kHasCheckedStateIndex = 1 << 0;
+  static constexpr int kIsCheckedIndex = 1 << 1;
+  static constexpr int kIsSelectedIndex = 1 << 2;
+  static constexpr int kIsButtonIndex = 1 << 3;
+  static constexpr int kIsTextFieldIndex = 1 << 4;
+  static constexpr int kIsFocusedIndex = 1 << 5;
+  static constexpr int kHasEnabledStateIndex = 1 << 6;
+  static constexpr int kIsEnabledIndex = 1 << 7;
+  static constexpr int kIsInMutuallyExclusiveGroupIndex = 1 << 8;
+  static constexpr int kIsHeaderIndex = 1 << 9;
+  static constexpr int kIsObscuredIndex = 1 << 10;
+  static constexpr int kScopesRouteIndex = 1 << 11;
+  static constexpr int kNamesRouteIndex = 1 << 12;
+  static constexpr int kIsHiddenIndex = 1 << 13;
+  static constexpr int kIsImageIndex = 1 << 14;
+  static constexpr int kIsLiveRegionIndex = 1 << 15;
+  static constexpr int kHasToggledStateIndex = 1 << 16;
+  static constexpr int kIsToggledIndex = 1 << 17;
+  static constexpr int kHasImplicitScrollingIndex = 1 << 18;
+  static constexpr int kIsMultilineIndex = 1 << 19;
+  static constexpr int kIsReadOnlyIndex = 1 << 20;
+  static constexpr int kIsFocusableIndex = 1 << 21;
+  static constexpr int kIsLinkIndex = 1 << 22;
+  static constexpr int kIsSliderIndex = 1 << 23;
+  static constexpr int kIsKeyboardKeyIndex = 1 << 24;
+  static constexpr int kIsCheckStateMixedIndex = 1 << 25;
+  static constexpr int kHasExpandedStateIndex = 1 << 26;
+  static constexpr int kIsExpandedIndex = 1 << 27;
 
-  // Static flags, like the Dart `const` flags
   static const SemanticsFlag hasCheckedState;
   static const SemanticsFlag isChecked;
   static const SemanticsFlag isCheckStateMixed;
@@ -191,7 +189,7 @@ class SpellOutStringAttribute : public StringAttribute {
  public:
   SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {
     flutter::NativeStringAttribute::initSpellOutStringAttribute2(range.start,
-                                                                range.end);
+                                                                 range.end);
   }
 
   std::shared_ptr<StringAttribute> copy(const TextRange& range) override;
