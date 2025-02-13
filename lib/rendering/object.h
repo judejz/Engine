@@ -24,6 +24,8 @@
 // #include "flutter/lib/ui/painting/color_filter.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
+#include "flutter/lib/ui/painting.h"
+
 
 namespace keels {
 
@@ -185,13 +187,13 @@ public:
     );
 
     /// Clip further painting using a rectangle.
-    std::shared_ptr<ClipRectLayer> pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior = Clip::HardEdge, std::shared_ptr<ClipRectLayer> oldLayer = nullptr);
+    std::shared_ptr<ClipRectLayer> pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior = Clip::HARD_EDGE, std::shared_ptr<ClipRectLayer> oldLayer = nullptr);
   
     /// Clip further painting using a rounded rectangle.
-    std::shared_ptr<ClipRRectLayer> pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipRRectLayer> oldLayer = nullptr);
+    std::shared_ptr<ClipRRectLayer> pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior = Clip::ANTI_ALIAS, std::shared_ptr<ClipRRectLayer> oldLayer = nullptr);
     
     /// Clip further painting using a path.
-    std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
+    std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::ANTI_ALIAS, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
 
     /// Blend further painting with a color filter.
     std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);

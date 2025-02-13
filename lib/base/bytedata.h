@@ -8,8 +8,7 @@
 #include <vector>
 
 namespace keels {
-enum class Endianness { big, little };
-
+enum class Endianness { BIG, LITTLE };
 class ByteData {
  public:
   ByteData(size_t size) : buffer(size, 0) {}
@@ -39,9 +38,9 @@ class ByteData {
 
   void setFloat32(size_t index,
                   int8_t value,
-                  Endianness endianness = Endianness::little) {
+                  Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(int8_t) < buffer.size()) {
-      float storageValue = (endianness == Endianness::little)
+      float storageValue = (endianness == Endianness::LITTLE)
                                ? convertToNetworkEndianness(value)
                                : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(float));
@@ -49,11 +48,11 @@ class ByteData {
   }
 
   float getFloat32(size_t index,
-                   Endianness endianness = Endianness::little) const {
+                   Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(int8_t) < buffer.size()) {
       float storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(float));
-      return (endianness == Endianness::little)
+      return (endianness == Endianness::LITTLE)
                  ? convertToHostEndianness(storageValue)
                  : storageValue;
     }
@@ -62,20 +61,20 @@ class ByteData {
 
   void setInt32(size_t index,
                 int32_t value,
-                Endianness endianness = Endianness::little) {
+                Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(int32_t) <= buffer.size()) {
       int32_t storageValue =
-          (endianness == Endianness::little) ? htonl_(value) : value;
+          (endianness == Endianness::LITTLE) ? htonl_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(int32_t));
     }
   }
 
   int32_t getInt32(size_t index,
-                   Endianness endianness = Endianness::little) const {
+                   Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(int32_t) < buffer.size()) {
       int32_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(int32_t));
-      return (endianness == Endianness::little) ? ntohl_(storageValue)
+      return (endianness == Endianness::LITTLE) ? ntohl_(storageValue)
                                                 : storageValue;
     }
     return -1;
@@ -83,20 +82,20 @@ class ByteData {
 
   void setInt64(size_t index,
                 int64_t value,
-                Endianness endianness = Endianness::little) {
+                Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(int64_t) <= buffer.size()) {
       int64_t storageValue =
-          (endianness == Endianness::little) ? htonl64_(value) : value;
+          (endianness == Endianness::LITTLE) ? htonl64_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(int64_t));
     }
   }
 
   int64_t getInt64(size_t index,
-                   Endianness endianness = Endianness::little) const {
+                   Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(int64_t) <= buffer.size()) {
       int64_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(int64_t));
-      return (endianness == Endianness::little) ? ntohl64_(storageValue)
+      return (endianness == Endianness::LITTLE) ? ntohl64_(storageValue)
                                                 : storageValue;
     }
     return -1;  // TODO: throw exception
@@ -104,9 +103,9 @@ class ByteData {
 
   void setFloat64(size_t index,
                   double value,
-                  Endianness endianness = Endianness::little) {
+                  Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(double) <= buffer.size()) {
-      double storageValue = (endianness == Endianness::little)
+      double storageValue = (endianness == Endianness::LITTLE)
                                 ? convertToNetworkEndianness64(value)
                                 : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(double));
@@ -114,11 +113,11 @@ class ByteData {
   }
 
   double getFloat64(size_t index,
-                    Endianness endianness = Endianness::little) const {
+                    Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(double) <= buffer.size()) {
       double storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(double));
-      return (endianness == Endianness::little)
+      return (endianness == Endianness::LITTLE)
                  ? convertToHostEndianness64(storageValue)
                  : storageValue;
     }
@@ -127,20 +126,20 @@ class ByteData {
 
   void setUint64(size_t index,
                  uint64_t value,
-                 Endianness endianness = Endianness::little) {
+                 Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(uint64_t) <= buffer.size()) {
       uint64_t storageValue =
-          (endianness == Endianness::little) ? htonl64_(value) : value;
+          (endianness == Endianness::LITTLE) ? htonl64_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(uint64_t));
     }
   }
 
   uint64_t getUint64(size_t index,
-                     Endianness endianness = Endianness::little) const {
+                     Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(uint64_t) <= buffer.size()) {
       uint64_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(uint64_t));
-      return (endianness == Endianness::little) ? ntohl64_(storageValue)
+      return (endianness == Endianness::LITTLE) ? ntohl64_(storageValue)
                                                 : storageValue;
     }
     return 0;  // TODO: throw exception
@@ -148,9 +147,9 @@ class ByteData {
 
   void setUFloat64(size_t index,
                    double value,
-                   Endianness endianness = Endianness::little) {
+                   Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(double) <= buffer.size()) {
-      double storageValue = (endianness == Endianness::little)
+      double storageValue = (endianness == Endianness::LITTLE)
                                 ? convertToNetworkEndianness64(value)
                                 : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(double));
@@ -158,11 +157,11 @@ class ByteData {
   }
 
   double getUFloat64(size_t index,
-                     Endianness endianness = Endianness::little) const {
+                     Endianness endianness = Endianness::LITTLE) const {
     if (index + sizeof(double) <= buffer.size()) {
       double storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(double));
-      return (endianness == Endianness::little)
+      return (endianness == Endianness::LITTLE)
                  ? convertToHostEndianness64(storageValue)
                  : storageValue;
     }

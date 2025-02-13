@@ -36,6 +36,10 @@ class FontCollection {
                                Dart_Handle callback,
                                const std::string& family_name);
 
+  static void LoadFontFromList2(const std::vector<uint8_t>& list,
+    std::function<void()> callback,
+                               const std::string& family_name);
+
  private:
   std::shared_ptr<txt::FontCollection> collection_;
   sk_sp<txt::DynamicFontManager> dynamic_font_manager_;

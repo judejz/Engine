@@ -297,7 +297,7 @@ TEST(LayerTest, ClipRectLayerTriggersNeedsAddToScene) {
       layer->setClipRect(unitRect);
     });
     checkNeedsAddToScene(layer, [&]() {
-      layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
+      layer->setClipBehavior(Clip::ANTI_ALIAS_WITH_SAVE_LAYER);
     });
 }
 
@@ -307,7 +307,7 @@ TEST(LayerTest, ClipRRectLayerTriggersNeedsAddToScene) {
       layer->setClipRRect(RRect::fromRectAndRadius(unitRect, Radius::zero));
     });
     checkNeedsAddToScene(layer, [&]() {
-      layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
+      layer->setClipBehavior(Clip::ANTI_ALIAS_WITH_SAVE_LAYER);
     });
 }
 
@@ -319,7 +319,7 @@ TEST(LayerTest, ClipPathTriggersNeedsAddToScene) {
         layer->setClipPath(newPath);
     });
     checkNeedsAddToScene(layer, [&]() {
-        layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
+        layer->setClipBehavior(Clip::ANTI_ALIAS_WITH_SAVE_LAYER);
     });
 }
 
@@ -334,10 +334,10 @@ TEST(LayerTest, OpacityLayerTriggersNeedsAddToScene) {
 }
 
 TEST(LayerTest, ColorFilterLayerTriggersNeedsAddToScene) {
-    auto colorFilter = std::make_shared<ColorFilter>(Color(0xFFFF0000), BlendMode::color);
+    auto colorFilter = std::make_shared<ColorFilter>(Color(0xFFFF0000), BlendMode::COLOR);
     auto layer = std::make_shared<ColorFilterLayer>(colorFilter);
     checkNeedsAddToScene(layer, [&]() {
-        auto colorFilter2 = std::make_shared<ColorFilter>(Color(0xFF00FF00), BlendMode::color);
+        auto colorFilter2 = std::make_shared<ColorFilter>(Color(0xFF00FF00), BlendMode::COLOR);
         layer->setColorFilter(colorFilter2);
     });
 }

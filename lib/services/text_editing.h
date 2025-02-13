@@ -2,28 +2,14 @@
 #define TEXT_EDITING_H
 
 #include <algorithm>  // For std::min and std::max
+#include "flutter/lib/ui/text.h"
 
 namespace keels {
-enum class TextAffinity {
-    Downstream,
-    Upstream
-};
-
-class TextRange {
-public:
-    int start;
-    int end;
-
-    TextRange(int start, int end) : start(start), end(end) {}
-
-    static TextRange collapsed(int offset);
-};
-
 class TextSelection : public TextRange {
 public:
-    TextSelection(int baseOffset, int extentOffset, TextAffinity affinity = TextAffinity::Downstream, bool isDirectional = false);
+    TextSelection(int baseOffset, int extentOffset, TextAffinity affinity = TextAffinity::DOWNSTREAM, bool isDirectional = false);
 
-    static TextSelection collapsed(int offset, TextAffinity affinity = TextAffinity::Downstream);
+    static TextSelection collapsed(int offset, TextAffinity affinity = TextAffinity::DOWNSTREAM);
 
     int baseOffset;
     int extentOffset;

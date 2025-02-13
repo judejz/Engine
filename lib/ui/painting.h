@@ -43,7 +43,7 @@
 namespace keels {
 using Uint8List = std::vector<uint8_t>;
 class Color;
-static constexpr Endianness _kFakeHostEndian = Endianness::little;
+static constexpr Endianness _kFakeHostEndian = Endianness::LITTLE;
 bool _rectIsValid(const keels::Rect& rect);
 bool _rrectIsValid(const keels::RRect& rrect);
 bool _offsetIsValid(const keels::Offset& offset);
@@ -71,78 +71,11 @@ template <typename T>
 using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
 
 template <typename T>
-std::future<T> _futurize(_Callbacker<T> callbacker) {
-  std::promise<T> promise;
-  auto future = promise.get_future();
-
-  // If the callback synchronously throws an error, then synchronously
-  // rethrow that error instead of adding it to the completer. This
-  // prevents the Zone from receiving an uncaught exception.
-  bool isSync = true;
-
-  auto callback = [&promise, &isSync](std::optional<T> t) {
-    if (!t.has_value()) {
-      // TODO: Exception
-      if (isSync) {
-        return future;
-        // throw std::runtime_error("operation failed");
-      } else {
-        promise.set_exception(
-            std::make_exception_ptr(std::runtime_error("operation failed")));
-      }
-    } else {
-      promise.set_value(t.value());
-    }
-  };
-
-  std::string error = callbacker(callback);
-  isSync = false;
-
-  // TODO: Exception
-  //   throw std::runtime_error(error);
-  // }
-
-  assert(!error.empty());
-  return future;
-}
+std::future<T> _futurize(_Callbacker<T> callbacker);
 
 // Function to futurize a _CallbackerWithError<T>
 template <typename T>
-std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
-  std::promise<T> promise;
-  auto future = promise.get_future();
-
-  // If the callback synchronously throws an error, then synchronously
-  // rethrow that error instead of adding it to the completer. This
-  // prevents the Zone from receiving an uncaught exception.
-  bool isSync = true;
-  auto  callbackWithError = [&promise, &isSync,&future](T* t,
-                                               const std::string* error) {
-    if (t!=nullptr) {
-      promise.set_value(*t);
-    } else {
-      // TODO: store Exception 
-      if (isSync) {
-        // TODO: Exception
-        // throw std::runtime_error(error ? *error : "operation failed");
-        assert(isSync ==true);
-      } else {
-        promise.set_exception(std::make_exception_ptr(
-            std::runtime_error(error ? *error : "operation failed")));
-      }
-    }
-    return std::move(future);
-  };
-  std::string error = callbackerWithError(callbackWithError);
-  isSync = false;
-  assert(error.empty());
-  // TODO : Exception
-  // if (!error.empty()) {
-  //   throw std::runtime_error(error);
-  // }
-
-  return std::move(future);  
-}
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) ;
 
 /// An immutable 32 bit color value in ARGB format.
 class Color {
@@ -426,10 +359,10 @@ inline std::string filterQualityToString(FilterQuality quality) {
   }
 }
 
-enum class StrokeCap { butt, round, square };
-enum class StrokeJoin { miter, round, bevel };
-enum class PaintingStyle { fill, stroke };
-enum class Clip { none, hardEdge, antiAlias, antiAliasWithSaveLayer };
+enum class StrokeCap { BUTT, ROUND, SQUARE };
+enum class StrokeJoin { MITER, ROUND, BEVEL };
+enum class PaintingStyle { FILL, STROKE };
+enum class Clip { NONE, HARD_EDGE, ANTI_ALIAS, ANTI_ALIAS_WITH_SAVE_LAYER };
 
 using _ColorFilter = ::flutter::ColorFilter;
 using _ImageFilter = ::flutter::ImageFilter;
@@ -600,6 +533,8 @@ class Paint {
   void setInvertColors(bool value);
 
   std::string toString() const;
+
+  bool operator==(const Paint& other) const;
 
  private:
   ByteData _data = ByteData(_kDataByteCount);
@@ -875,6 +810,7 @@ enum class TileMode { CLAMP, REPEATED, MIRROR, DECAL };
 class ImageFilter {
  public:
   ImageFilter() {}
+  virtual ~ImageFilter() {}
   virtual bool operator==(const ImageFilter& other) const { return false; }
   virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const { return nullptr; }
   virtual size_t hashCode() const { return 0; }
@@ -882,6 +818,7 @@ class ImageFilter {
 };
 
 class ColorFilter : public ImageFilter {
+  public:
   ColorFilter(Color color, BlendMode blendMode);
 
   ColorFilter(std::optional<Color> color,
@@ -1044,9 +981,8 @@ enum ClipOp {
 
 using _NativePictureRecorder = ::flutter::PictureRecorder;
 using _NativeCanvas = ::flutter::Canvas;
-using _NativePicture = ::flutter::Picture;
-
-using PictureEventCallback = std::function<void(const _NativePicture&)>;
+using Picture = ::flutter::Picture;
+using PictureEventCallback = std::function<void(const Picture&)>;
 
 class UIShadow {
  public:
@@ -1084,7 +1020,7 @@ class UIShadow {
   size_t hashCode();
   static ByteData _encodeShadows(std::optional<std::vector<UIShadow>> shadows);
 
-  std::string toString();
+  std::string toString() const ;
 };
 
 using ImmutableBuffer = ::flutter::ImmutableBuffer;
