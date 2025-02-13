@@ -15,7 +15,8 @@ source_set("base") {
     "geometry.h",
     "lerp.h",
     "matrix4.h",
-    "stopwatch.h"
+    "stopwatch.h",
+    "matrix4.h",
   ]
 }
 
