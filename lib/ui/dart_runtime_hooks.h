@@ -22,6 +22,7 @@ class DartRuntimeHooks {
   static void ScheduleMicrotask(Dart_Handle closure);
 
   static Dart_Handle GetCallbackHandle(Dart_Handle func);
+  // static Dart_Handle GetCallbackHandle();
 
   static Dart_Handle GetCallbackFromHandle(int64_t handle);
 

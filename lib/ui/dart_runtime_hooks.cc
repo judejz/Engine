@@ -260,6 +260,13 @@ Dart_Handle DartRuntimeHooks::GetCallbackHandle(Dart_Handle func) {
       DartCallbackCache::GetCallbackHandle(name, class_name, library_path));
 }
 
+// int64_t DartRuntimeHooks::GetCallbackHandle(){
+//   std::string name = GetFunctionName(func);
+//   std::string class_name = GetFunctionClassName(func);
+//   std::string library_path = GetFunctionLibraryUrl(func);
+
+// }
+
 Dart_Handle DartRuntimeHooks::GetCallbackFromHandle(int64_t handle) {
   Dart_Handle result = DartCallbackCache::GetCallback(handle);
   PropagateIfError(result);
