@@ -88,9 +88,8 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
     data_.reset();
     ClearDartWrapper();
   }
-
- private:
   explicit ImmutableBuffer(sk_sp<SkData> data) : data_(std::move(data)) {}
+ private:
 
   sk_sp<SkData> data_;
 

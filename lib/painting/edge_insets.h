@@ -109,6 +109,7 @@ public:
     Rect inflateRect(const Rect& rect) const;
     Rect deflateRect(const Rect& rect) const;
     EdgeInsets copyWith(double left, double top, double right, double bottom) const;
+    static EdgeInsets zero;
 
 private:
     double left_;
@@ -156,7 +157,7 @@ public:
     EdgeInsets resolve(TextDirection direction) const override;
     std::shared_ptr<EdgeInsetsGeometry> clone() const override;
     EdgeInsetsDirectional copyWith(double start, double top, double end, double bottom) const;
-
+    static EdgeInsetsDirectional zero;
 private:
     double start_;
     double top_;
