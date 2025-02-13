@@ -4,6 +4,7 @@
 #include <chrono>
 #include <string>
 #include <vector>
+#include "flutter/lib/base/duration.h"
 
 namespace keels {
 enum class PointerChange {
@@ -40,20 +41,19 @@ enum class PointerSignalKind {
 
 class PointerData {
  public:
-  PointerData(int viewId = 0,
-              int embedderId = 0,
-              std::chrono::duration<double> timeStamp =
-                  std::chrono::duration<double>::zero(),
+  PointerData(int64_t viewId = 0,
+              int64_t embedderId = 0,
+              Duration timeStamp = Duration::Zero(),
               PointerChange change = PointerChange::cancel,
               PointerDeviceKind kind = PointerDeviceKind::touch,
               PointerSignalKind signalKind = PointerSignalKind::none,
-              int device = 0,
-              int pointerIdentifier = 0,
+              int64_t device = 0,
+              int64_t pointerIdentifier = 0,
               double physicalX = 0.0,
               double physicalY = 0.0,
               double physicalDeltaX = 0.0,
               double physicalDeltaY = 0.0,
-              int buttons = 0,
+              int64_t buttons = 0,
               bool obscured = false,
               bool synthesized = false,
               double pressure = 0.0,
@@ -68,7 +68,7 @@ class PointerData {
               double radiusMax = 0.0,
               double orientation = 0.0,
               double tilt = 0.0,
-              int platformData = 0,
+              int64_t platformData = 0,
               double scrollDeltaX = 0.0,
               double scrollDeltaY = 0.0,
               double panX = 0.0,
@@ -118,19 +118,19 @@ class PointerData {
   std::string toStringFull() const;
 
  private:
-  int viewId;
-  int embedderId;
-  std::chrono::duration<double> timeStamp;
+  int64_t viewId;
+  int64_t embedderId;
+  Duration timeStamp;
   PointerChange change;
   PointerDeviceKind kind;
   PointerSignalKind signalKind;
-  int device;
-  int pointerIdentifier;
+  int64_t device;
+  int64_t pointerIdentifier;
   double physicalX;
   double physicalY;
   double physicalDeltaX;
   double physicalDeltaY;
-  int buttons;
+  int64_t buttons;
   bool obscured;
   bool synthesized;
   double pressure;
@@ -145,7 +145,7 @@ class PointerData {
   double radiusMax;
   double orientation;
   double tilt;
-  int platformData;
+  int64_t platformData;
   double scrollDeltaX;
   double scrollDeltaY;
   double panX;
@@ -163,6 +163,7 @@ class PointerData {
 class PointerDataPacket {
  public:
   PointerDataPacket(const std::vector<PointerData>& data = {}) : data(data) {}
+  PointerDataPacket(std::vector<PointerData>&& data) : data(std::move(data)) {}
   const std::vector<PointerData>& getData() const { return data; }
 
  private:

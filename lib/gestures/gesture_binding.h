@@ -12,6 +12,7 @@
 #include <vector>
 #include <future>
 
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/window/pointer_data_packet.h"
 #include "pointer_event.h"
 #include "pointer_router.h"
@@ -19,7 +20,6 @@
 #include "pointer_signal_resolver.h"
 #include "hit_test.h"
 #include "duration.h"
-#include "platform_dispatcher.h"
 
 namespace keels {
 
