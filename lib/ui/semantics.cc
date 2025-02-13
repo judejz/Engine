@@ -2,6 +2,57 @@
 #include "iostream"
 
 namespace keels {
+const int SemanticsAction::_kTapIndex = 1 << 0;
+const int SemanticsAction::_kLongPressIndex = 1 << 1;
+const int SemanticsAction::_kScrollLeftIndex = 1 << 2;
+const int SemanticsAction::_kScrollRightIndex = 1 << 3;
+const int SemanticsAction::_kScrollUpIndex = 1 << 4;
+const int SemanticsAction::_kScrollDownIndex = 1 << 5;
+const int SemanticsAction::_kIncreaseIndex = 1 << 6;
+const int SemanticsAction::_kDecreaseIndex = 1 << 7;
+const int SemanticsAction::_kShowOnScreenIndex = 1 << 8;
+const int SemanticsAction::_kMoveCursorForwardByCharacterIndex = 1 << 9;
+const int SemanticsAction::_kMoveCursorBackwardByCharacterIndex = 1 << 10;
+const int SemanticsAction::_kSetSelectionIndex = 1 << 11;
+const int SemanticsAction::_kCopyIndex = 1 << 12;
+const int SemanticsAction::_kCutIndex = 1 << 13;
+const int SemanticsAction::_kPasteIndex = 1 << 14;
+const int SemanticsAction::_kDidGainAccessibilityFocusIndex = 1 << 15;
+const int SemanticsAction::_kDidLoseAccessibilityFocusIndex = 1 << 16;
+const int SemanticsAction::_kCustomActionIndex = 1 << 17;
+const int SemanticsAction::_kDismissIndex = 1 << 18;
+const int SemanticsAction::_kMoveCursorForwardByWordIndex = 1 << 19;
+const int SemanticsAction::_kMoveCursorBackwardByWordIndex = 1 << 20;
+const int SemanticsAction::_kSetTextIndex = 1 << 21;
+
+const int SemanticsFlag::kHasCheckedStateIndex = 1 << 0;
+ const int SemanticsFlag::kIsCheckedIndex = 1 << 1;
+ const int SemanticsFlag::kIsSelectedIndex = 1 << 2;
+ const int SemanticsFlag::kIsButtonIndex = 1 << 3;
+ const int SemanticsFlag::kIsTextFieldIndex = 1 << 4;
+ const int SemanticsFlag::kIsFocusedIndex = 1 << 5;
+ const int SemanticsFlag::kHasEnabledStateIndex = 1 << 6;
+ const int SemanticsFlag::kIsEnabledIndex = 1 << 7;
+ const int SemanticsFlag::kIsInMutuallyExclusiveGroupIndex = 1 << 8;
+ const int SemanticsFlag::kIsHeaderIndex = 1 << 9;
+ const int SemanticsFlag::kIsObscuredIndex = 1 << 10;
+ const int SemanticsFlag::kScopesRouteIndex = 1 << 11;
+ const int SemanticsFlag::kNamesRouteIndex = 1 << 12;
+ const int SemanticsFlag::kIsHiddenIndex = 1 << 13;
+ const int SemanticsFlag::kIsImageIndex = 1 << 14;
+ const int SemanticsFlag::kIsLiveRegionIndex = 1 << 15;
+ const int SemanticsFlag::kHasToggledStateIndex = 1 << 16;
+ const int SemanticsFlag::kIsToggledIndex = 1 << 17;
+ const int SemanticsFlag::kHasImplicitScrollingIndex = 1 << 18;
+ const int SemanticsFlag::kIsMultilineIndex = 1 << 19;
+ const int SemanticsFlag::kIsReadOnlyIndex = 1 << 20;
+ const int SemanticsFlag::kIsFocusableIndex = 1 << 21;
+ const int SemanticsFlag::kIsLinkIndex = 1 << 22;
+ const int SemanticsFlag::kIsSliderIndex = 1 << 23;
+ const int SemanticsFlag::kIsKeyboardKeyIndex = 1 << 24;
+ const int SemanticsFlag::kIsCheckStateMixedIndex = 1 << 25;
+ const int SemanticsFlag::kHasExpandedStateIndex = 1 << 26;
+ const int SemanticsFlag::kIsExpandedIndex = 1 << 27;
 // Initialize static const values
 const SemanticsAction SemanticsAction::tap = SemanticsAction(_kTapIndex, "tap");
 const SemanticsAction SemanticsAction::longPress =

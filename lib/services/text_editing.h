@@ -25,7 +25,7 @@ public:
 
     static TextSelection collapsed(int offset, TextAffinity affinity = TextAffinity::Downstream);
 
-    TextSelection(int offset, TextAffinity affinity = TextAffinity::Downstream);
+    // TextSelection(int offset, TextAffinity affinity = TextAffinity::Downstream);
 
     int baseOffset;
     int extentOffset;

@@ -59,7 +59,7 @@ public:
 
     void writeValue(WriteBuffer& buffer, const std::optional<std::any>& value);
 
-    void writeSize(WriteBuffer& buffer, int value);
+    void writeSize(WriteBuffer& buffer, int64_t value);
 
 
 private:

@@ -33,7 +33,7 @@ private:
 
 class TextEditingValue {
 public:
-    TextEditingValue(std::string text = "", int selection = -1, int composing = -1);
+    TextEditingValue(std::string text = "", TextSelection selection = TextSelection::collapsed(-1), int composing = -1);
 
     std::string getText() const;
     TextSelection getSelection() const;

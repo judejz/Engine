@@ -17,7 +17,7 @@ namespace keels {
 class ServicesBinding : public tmpclass {
 public:
     ServicesBinding();
-    virtual ~ServicesBinding();
+    virtual ~ServicesBinding() = default;
 
     static ServicesBinding* getInstance();
     void initInstances() override;

@@ -8,6 +8,7 @@ TEST(AutofillConfigurationTest, CreateInstance) {
     AutofillConfiguration config = AutofillConfiguration::create(testIdentifier);
 
     EXPECT_TRUE(config.isEnabled());
+    
     EXPECT_EQ(config.getUniqueIdentifier(), testIdentifier);
 }
 

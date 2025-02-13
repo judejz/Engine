@@ -6,6 +6,7 @@
 #include <cassert>
 #include <variant>
 #include <cstring>
+#include <cstdint>
 #include "third_party/json/include/nlohmann/json.hpp"
 
 namespace keels {
@@ -94,8 +95,8 @@ void StandardMessageCodec::writeValue(WriteBuffer& buffer, const std::optional<s
     }
 }
 
-void StandardMessageCodec::writeSize(WriteBuffer& buffer, int value) {
-    assert(0 <= value && value <= 0xffffffff);
+void StandardMessageCodec::writeSize(WriteBuffer& buffer, int64_t value) {
+    assert(0 <= value && value <= static_cast<int64_t>(0xffffffff));
     if (value < 254) {
         buffer.putUint8(static_cast<uint8_t>(value));
     }

@@ -6,8 +6,7 @@ namespace keels {
     public:
         BindingBase() = default;
         virtual ~BindingBase() = default;
-        virtual void initInstances();
-        static void checkInstance();
+        virtual void initInstances() = 0;
     };
 }
 #endif  // BIND_BASE_H

@@ -82,6 +82,9 @@ source_set("services") {
 
 
 if (enable_unittests) {
+  test_fixtures("services_fixtures") {
+    fixtures = []
+  }
 
   executable("services_unittests") {
     testonly = true
@@ -94,6 +97,7 @@ if (enable_unittests) {
 
     deps = [
       ":services",
+      ":services_fixtures",
       "//flutter/common",
       "//flutter/testing",
       "//flutter/testing:dart",
