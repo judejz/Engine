@@ -250,7 +250,7 @@ std::shared_ptr<PaintingContext> PaintingContext::createChildContext(
 }
 
 std::shared_ptr<ClipRectLayer> PaintingContext::pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipRectLayer> oldLayer) {
-    if (clipBehavior == Clip::None) {
+    if (clipBehavior == Clip::NONE) {
         painter(*this, offset);
         return nullptr;
     }
@@ -273,7 +273,7 @@ std::shared_ptr<ClipRectLayer> PaintingContext::pushClipRect(bool needsCompositi
 }
 
 std::shared_ptr<ClipRRectLayer> PaintingContext::pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipRRectLayer> oldLayer) {
-    if (clipBehavior == Clip::None) {
+    if (clipBehavior == Clip::NONE) {
         painter(*this, offset);
         return nullptr;
     }
@@ -297,7 +297,7 @@ std::shared_ptr<ClipRRectLayer> PaintingContext::pushClipRRect(bool needsComposi
 }
 
 std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipPathLayer> oldLayer) {
-    if (clipBehavior == Clip::None) {
+    if (clipBehavior == Clip::NONE) {
         painter(*this, offset);
         return nullptr;
     }

@@ -818,13 +818,13 @@ BaselineOffset _Baseline::memoize(
 
     std::map<BoxConstraints, BaselineOffset>* cache = nullptr;
     switch (input.second) {
-        case TextBaseline::alphabetic:
+        case TextBaseline::ALPHABETIC:
             if (!cacheStorage._cachedAlphabeticBaseline) {
                 cacheStorage._cachedAlphabeticBaseline = std::make_unique<std::map<BoxConstraints, BaselineOffset>>();
             }
             cache = cacheStorage._cachedAlphabeticBaseline.get();
             break;
-        case TextBaseline::ideographic:
+        case TextBaseline::IDEOGRAPHIC:
             if (!cacheStorage._cachedIdeoBaseline) {
                 cacheStorage._cachedIdeoBaseline = std::make_unique<std::map<BoxConstraints, BaselineOffset>>();
             }

@@ -123,7 +123,7 @@ bool StrutStyle::operator==(const StrutStyle &other) const {
     return fontFamily == other.fontFamily &&
            fontFamilyFallback_ == other.fontFamilyFallback_ &&
            fontSize == other.fontSize && height == other.height &&
-           leading == other.leading && fontWeight == other.fontWeight &&
+           leading == other.leading && fontWeight.value() == other.fontWeight.value() &&
            fontStyle == other.fontStyle &&
            forceStrutHeight == other.forceStrutHeight &&
            debugLabel == other.debugLabel && package_ == other.package_;
@@ -174,7 +174,7 @@ std::string StrutStyle::toString() const {
     if (fontWeight)
         result +=
             "fontWeight: " +
-            std::to_string(fontWeight->weight) +
+            std::to_string(fontWeight->getValue()) +
             ", ";
     if (fontStyle)
         result +=

@@ -2,9 +2,6 @@
 #include <iostream>
 
 namespace keels {
-TextRange TextRange::collapsed(int offset) {
-    return TextRange(offset, offset);
-}
 
 TextSelection::TextSelection(int baseOffset, int extentOffset, TextAffinity affinity, bool isDirectional)
     : TextRange(std::min(baseOffset, extentOffset), std::max(baseOffset, extentOffset)), // 先初始化基类

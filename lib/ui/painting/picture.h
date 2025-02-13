@@ -20,6 +20,7 @@ class Picture : public RefCountedDartWrappable<Picture> {
 
  public:
   ~Picture() override;
+
   static void CreateAndAssociateWithDartWrapper(
       Dart_Handle dart_handle,
       sk_sp<DisplayList> display_list);
