@@ -182,12 +182,12 @@ class TextStyle : public Diagnosticable {
 
   UITextStyle getTextStyle(
       std::optional<double> textScaleFactor = std::nullopt,
-      TextScaler* textScaler = TextScaler::noScaling);
+      const TextScaler& textScaler = *TextScaler::noScaling());
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,
       const std::optional<TextDirection>& textDirection = std::nullopt,
-      TextScaler* textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       const std::optional<std::string>& ellipsis = std::nullopt,
       const std::optional<int64_t>& maxLines = std::nullopt,
       const std::optional<TextHeightBehavior>& textHeightBehavior =

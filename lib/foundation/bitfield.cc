@@ -1,5 +1,6 @@
-#include "bitfield.h"
-
+#include "flutter/lib/foundation/bitfield.h"
+// unused private field, ChangeNotifier::debugDisposed_, which is only used in assertion
+#pragma clang diagnostic ignored "-Wunused-private-field"
 namespace keels {
     extern const int64_t kMaxUnsignedSMI = 0x3FFFFFFFFFFFFFFF;
 

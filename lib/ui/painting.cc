@@ -866,7 +866,16 @@ std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
 Image::Image(fml::RefPtr<_Image> image, int64_t width, int64_t height)
     : _image(std::move(image)), width(width), height(height) {
   _debugStack = keels::currentStackTrace;
-  _handles.insert(std::shared_ptr<Image>(this));
+  _handles.insert(shared_from_this());
+  if (onCreate.has_value()) {
+    onCreate.value()(*this);
+  }
+}
+
+Image::Image(fml::RefPtr<_Image> image)
+    : _image(std::move(image)), width(image->width()), height(image->height()) {
+  _debugStack = keels::currentStackTrace;
+  _handles.insert(shared_from_this());
   if (onCreate.has_value()) {
     onCreate.value()(*this);
   }
@@ -961,7 +970,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
                                          targetHeight, allowUpscaling);
 };
 
-std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
+std::future<FrameInfo> getNextFrame(Codec* codec) {
   std::promise<FrameInfo> promise;
   std::future<FrameInfo> future = promise.get_future();
 
@@ -995,7 +1004,7 @@ std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback) {
   auto codec = instantiateImageCodec(list).get();
-  auto frameInfo = getNextFrame(codec);
+  auto frameInfo = getNextFrame(codec.get());
   callback(frameInfo.get().getImage().get());
 }
 
@@ -1039,7 +1048,7 @@ void decodeImageFromPixels(const Uint8List& pixels,
   auto codec =
       descriptor->instantiateCodec2(targetWidth.value(), targetHeight.value());
 
-  auto frameInfoFuture = getNextFrame(codec);
+  auto frameInfoFuture = getNextFrame(codec.get());
 
   codec->dispose();
   descriptor->dispose();

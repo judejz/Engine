@@ -158,7 +158,7 @@ RenderParagraph::RenderParagraph(
     bool softWrap,
     TextOverflow overflow,
     double textScaleFactor,
-    TextScaler* textScaler,
+    const std::shared_ptr<TextScaler> &textScaler,
     int64_t maxLines,
     std::shared_ptr<Locale> locale,
     std::shared_ptr<StrutStyle> strutStyle,
@@ -170,7 +170,7 @@ RenderParagraph::RenderParagraph(
 ) : RelayoutWhenSystemFontsChangeMixin(this) {
     assert(text->debugAssertIsValid());
     assert(maxLines > 0);
-    assert(textScaler == TextScaler::noScaling || textScaleFactor == 1.0);
+    assert(*textScaler == *TextScaler::noScaling() || textScaleFactor == 1.0);
     _softWrap = softWrap;
     _overflow = overflow;
     _selectionColor = selectionColor;
@@ -179,7 +179,9 @@ RenderParagraph::RenderParagraph(
         textAlign,
         textDirection,
         1.0,
-        textScaler == TextScaler::noScaling ? static_cast<TextScaler*>(new LinearTextScaler(textScaleFactor)) : textScaler,
+        *textScaler == *TextScaler::noScaling() ? 
+                        std::static_pointer_cast<TextScaler>(std::make_shared<LinearTextScaler>(textScaleFactor)) : 
+                        textScaler,
         maxLines,
         overflow == TextOverflow::ELLIPSIS ? std::make_shared<std::string>(_kEllipsis) : nullptr,
         locale,
@@ -342,17 +344,14 @@ double RenderParagraph::getTextScaleFactor() const {
 }
 
 void RenderParagraph::setTextScaleFactor(double value) {
-    setTextScaler(new LinearTextScaler(value));
+    setTextScaler(std::static_pointer_cast<TextScaler>(std::make_shared<LinearTextScaler>(value)));
 }
 
-TextScaler* RenderParagraph::getTextScaler() const {
+const std::shared_ptr<TextScaler> RenderParagraph::getTextScaler() const {
     return _textPainter->getTextScaler();
 }
 
-void RenderParagraph::setTextScaler(TextScaler* value) {
-    if (_textPainter->getTextScaler() == value) {
-        return;
-    }
+void RenderParagraph::setTextScaler(const std::shared_ptr<TextScaler> &value) {
     _textPainter->setTextScaler(value);
     _overflowShader = nullptr;
     markNeedsLayout();

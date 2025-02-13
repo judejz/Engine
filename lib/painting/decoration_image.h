@@ -1,5 +1,5 @@
-#ifndef DECORATION_IMAGE_H
-#define DECORATION_IMAGE_H
+#ifndef FLUTTER_LIB_PAINTING_DECORATION_IMAGE_H_
+#define FLUTTER_LIB_PAINTING_DECORATION_IMAGE_H_
 
 #include "alignment.h"
 #include "box_fit.h"

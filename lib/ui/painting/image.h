@@ -39,6 +39,7 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   std::string toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
 
   void dispose();
+  void dispose2();
   
   bool isDisposed() { return disposed_; }
 

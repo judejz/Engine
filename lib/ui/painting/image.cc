@@ -49,6 +49,11 @@ void CanvasImage::dispose() {
   ClearDartWrapper();
 }
 
+void CanvasImage::dispose2() {
+  image_.reset();
+  disposed_ = true;
+}
+
 int CanvasImage::colorSpace() {
   if (image_->skia_image()) {
     return ColorSpace::kSRGB;
