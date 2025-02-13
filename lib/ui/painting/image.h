@@ -47,9 +47,8 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   }
 
   int colorSpace();
-
- private:
   CanvasImage();
+ private:
 
   sk_sp<DlImage> image_;
 };
