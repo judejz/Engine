@@ -4,7 +4,6 @@
 #include <vector>
 #include <memory>
 #include "hit_test.h"
-#include "matrix4.h"
 
 using namespace keels;
 

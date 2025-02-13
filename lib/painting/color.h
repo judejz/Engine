@@ -5,6 +5,9 @@
 #include <cmath>
 #include <functional>
 #include <iostream>
+#include <optional>
+#include <iomanip>
+#include <sstream>
 
 namespace keels {
 class Color {
@@ -61,6 +64,8 @@ public:
     }
 
     double computeLuminance() const;
+
+    std::string toString() const;
 
 private:
     static double hue2rgb(double p, double q, double t);

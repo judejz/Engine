@@ -120,4 +120,18 @@ double Color::computeLuminance() const {
 
     return 0.2126 * R + 0.7152 * G + 0.0722 * B;
 }
+
+std::string Color::toString() const {
+    int a = (value >> 24) & 0xff;
+    int r = (value >> 16) & 0xff;
+    int g = (value >> 8) & 0xff;
+    int b = value & 0xff;
+
+    std::ostringstream oss;
+    oss << "Color(alpha: " << std::fixed << std::setprecision(4) << static_cast<double>(a) / 255.0
+        << ", red: " << std::fixed << std::setprecision(4) << static_cast<double>(r) / 255.0
+        << ", green: " << std::fixed << std::setprecision(4) << static_cast<double>(g) / 255.0
+        << ", blue: " << std::fixed << std::setprecision(4) << static_cast<double>(b) / 255.0 << ")";
+    return oss.str();
+}
 } // namespace keels

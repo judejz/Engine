@@ -68,6 +68,12 @@ source_set("painting") {
     "shader_warm_up.h",
     "color.cc",
     "color.h",
+    "matrix_utils.cc",
+    "matrix_utils.h",
+    "paint_utilities.h",
+    "clip.h",
+    "gradient.h",
+    "gradient.cc",
   ]
   
 
