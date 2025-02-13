@@ -66,12 +66,10 @@ source_set("painting") {
     "image_cache.h",
     "shader_warm_up.cc",
     "shader_warm_up.h",
-    "matrix_utils.cc",
-    "matrix_utils.h",
-    "paint_utilities.h",
-    "clip.h",
-    "gradient.h",
-    "gradient.cc",
+    "image_stream.h",
+    "image_stream.cc",
+    # "painting.h",
+    # "painting.cc",
   ]
   
 
@@ -94,7 +92,15 @@ source_set("painting") {
     "//flutter/lib/base/",
   ]
 
-  public_configs = [ "//flutter:config" ]
+  public_configs = [ 
+    "//flutter:config",
+  ]
+  
+  # configs -= [ "//build/config/gcc:no_exceptions" ]
+
+  # configs += [
+  #   "//build/config/compiler:enable_exceptions",
+  # ]
 
   if (is_ios || is_mac) {
     frameworks = [ "CoreGraphics.framework" ]
@@ -117,6 +123,8 @@ if (enable_unittests) {
       "fractional_offset_unittests.cc",
       "colors_unittests.cc",
       "border_side_unittests.cc",
+      "text_scalar_unittests.cc",
+      "image_stream_unittestes.cc",
     ]
 
     deps = [

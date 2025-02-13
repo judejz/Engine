@@ -109,6 +109,7 @@ public:
     Rect inflateRect(const Rect& rect) const;
     Rect deflateRect(const Rect& rect) const;
     EdgeInsets copyWith(double left, double top, double right, double bottom) const;
+    static EdgeInsets zero;
 
 private:
     double left_;

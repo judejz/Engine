@@ -3,7 +3,7 @@
 #include "edge_insets.h"
 
 namespace keels {
-
+EdgeInsets::zero = EdgeInsets(0, 0, 0, 0);
 std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsGeometry::lerp(const std::shared_ptr<EdgeInsetsGeometry>& a, const std::shared_ptr<EdgeInsetsGeometry>& b, double t) {
     if (!a && !b) {
         return nullptr;
