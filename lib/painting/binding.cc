@@ -1,146 +1,103 @@
 #include "binding.h"
-#include "flutter/shell/common/shell.h"
-#include "flutter/lib/ui/painting/image_descriptor.h"
-#include "flutter/lib/ui/ui_dart_state.h"
 namespace keels {
-void _SystemFontsNotifier::notifyListeners() {
-    for (const auto& callback : _systemFontsCallbacks) {
-        callback.callback();
-    }
-}
+// Static member initialization.
+PaintingBinding* PaintingBinding::_instance = nullptr;
 
-PaintingBinding& PaintingBinding::getInstance() {
-    static PaintingBinding instance;
-    return instance;
-}
+PaintingBinding::PaintingBinding(asio::io_context& io_context)
+    : io_context_(io_context), _systemFonts() {}
 
 void PaintingBinding::initInstances() {
-   BindingBase::initInstances();
-    _instance = this;
-    _imageCache = createImageCache();
-    auto state = flutter::UIDartState::Current();
-    
-    auto runners = state->GetTaskRunners();
-    auto io_manager = state->GetIOManager();
-    auto cTaskRunner = state->GetConcurrentTaskRunner();
-
-    image_decoder_ = std::make_unique<flutter::ImageDecoderSkia>(
-        runners,
-        cTaskRunner,
-        io_manager
-    );
-
-    if (shaderWarmUp) {
-        shaderWarmUp->execute();
-    }
+  BindingBase::initInstances();
+  ServicesBinding::initInstances();
+  _instance = this;
+  _imageCache = createImageCache();
+  if (shaderWarmUp) {
+    shaderWarmUp->execute();
+  }
 }
 
-PaintingBinding& PaintingBinding::instance() {
-    return getInstance();
+PaintingBinding* PaintingBinding::getInstance() {
+  return static_cast<PaintingBinding*>(BindingBase::checkInstance(_instance));
 }
 
-ImageCache& PaintingBinding::imageCache() {
-    return _imageCache;
+void PaintingBinding::setShaderWarmUp(std::unique_ptr<ShaderWarmUp> warmUp) {
+    shaderWarmUp = std::move(warmUp);
 }
 
-ImageCache PaintingBinding::createImageCache() {
-    return ImageCache();
+ImageCache* PaintingBinding::getImageCache() { return _imageCache.get(); }
+
+std::unique_ptr<ImageCache> PaintingBinding::createImageCache() {
+  return std::make_unique<ImageCache>(io_context_);
 }
 
-std::future<flutter::Codec> PaintingBinding::instantiateImageCodecFromBuffer(
-    flutter::ImmutableBuffer buffer,
-    int cacheWidth,
-    int cacheHeight,
-    bool allowUpscaling) 
+std::shared_ptr<ui::Codec> PaintingBinding::instantiateImageCodecFromBuffer(
+    std::shared_ptr<ui::ImmutableBuffer> buffer,
+    std::optional<int> cacheWidth,
+    std::optional<int> cacheHeight,
+    bool allowUpscaling) {
+  assert(!cacheWidth.has_value() || *cacheWidth > 0);
+  assert(!cacheHeight.has_value() || *cacheHeight > 0);
+  return ui::instantiateImageCodecFromBuffer(buffer, cacheWidth, cacheHeight,
+                                            allowUpscaling);
+}
+
+std::shared_ptr<ui::Codec> PaintingBinding::instantiateImageCodecWithSize(
+        std::shared_ptr<ui::ImmutableBuffer> buffer,
+        std::optional<ui::TargetImageSizeCallback> getTargetSize
+    )
 {
-    auto promise = std::make_shared<std::promise<flutter::Codec>>();
-    // sk_sp<SkData> sk_data = buffer.data();
-    // auto generator = flutter::BuiltinSkiaCodecImageGenerator::MakeFromData(sk_data);
-    // auto descriptor = fml::MakeRefCounted<flutter::ImageDescriptor>(
-    //     std::move(sk_data), std::move(generator));
-    // image_decoder_->Decode(
-    //     descriptor,
-    //     static_cast<uint32_t>(cacheWidth),
-    //     static_cast<uint32_t>(cacheHeight),
-    //     [promise](sk_sp<flutter::DlImage> image, const std::string& error) {
-    //         if (image) {
-    //             // 将DlImage转换为SkImage
-    //             sk_sp<SkImage> sk_image = image->skia_image();
-    //             auto codec = flutter::Codec::MakeFromImage(sk_image);
-    //             promise->set_value(std::move(codec));
-    //         }
-    //     }
-    // );
-    return promise->get_future();
+    return ui::instantiateImageCodecWithSize(buffer, getTargetSize);
 }
-
-// std::future<flutter::Codec> PaintingBinding::instantiateImageCodecWithSize(
-//     flutter::ImmutableBuffer buffer,
-//     std::function<TargetImageSize(const Size&)> getTargetSize) 
-// {
-//     sk_sp<SkData> sk_data = buffer.data();
-    
-//     auto generator = flutter::BuiltinSkiaCodecImageGenerator::MakeFromData(sk_data);
-//     auto descriptor = flutter::ImageDescriptor::Make(std::move(generator));
-    
-//     SkISize raw_size = descriptor->get_info().dimensions();
-//     Size source_size{
-//         static_cast<double>(raw_size.width()),
-//         static_cast<double>(raw_size.height())
-//     };
-    
-//     auto target_size = getTargetSize(source_size);
-    
-//     return image_decoder_->Decode(
-//         std::move(descriptor),
-//         static_cast<uint32_t>(target_size.width),
-//         static_cast<uint32_t>(target_size.height),
-//         [](flutter::SkiaGPUObject<SkImage> image) {
-//             return image.skia_object();
-//         }
-//     );
-// }
 
 void PaintingBinding::evict(const std::string& asset) {
-    BindingBase::evict(asset);
-    imageCache().clear();
-    imageCache().clearLiveImages();
+  BindingBase::evict(asset);
+  ServicesBinding::evict(asset);
+   if (_imageCache)
+    {
+        _imageCache->clear();
+        _imageCache->clearLiveImages();
+    }
 }
 
 void PaintingBinding::handleMemoryPressure() {
-    BindingBase::handleMemoryPressure();
-    imageCache().clear();
-}
-
-Listenable& PaintingBinding::systemFonts() {
-    return _systemFonts;
-}
-
-std::future<void> PaintingBinding::handleSystemMessage(const std::string& systemMessage) {
-    auto future = BindingBase::handleSystemMessage(systemMessage);
-    future.wait();
-    if (systemMessage == "fontsChange") {
-        _systemFonts.notifyListeners();
+  BindingBase::handleMemoryPressure();
+  ServicesBinding::handleMemoryPressure();
+    if (_imageCache)
+    {
+        _imageCache->clear();
     }
-    return std::async(std::launch::async, []() {});
 }
 
-std::atomic_size_t _SystemFontsNotifier::_nextId{0};
+Listenable* PaintingBinding::getSystemFonts() { return &_systemFonts; }
+
+std::future<void> PaintingBinding::handleSystemMessage(
+    const std::map<std::string, std::string>& systemMessage) {
+    return std::async(std::launch::async, [this, systemMessage](){
+        BindingBase::handleSystemMessage(systemMessage);
+        ServicesBinding::handleSystemMessage(systemMessage);
+        const std::string& type = systemMessage.at("type");
+        if (type == "fontsChange") {
+          _systemFonts.notifyListeners();
+        }
+    });
+}
+
+void _SystemFontsNotifier::notifyListeners() {
+  for (const auto& callback : _systemFontsCallbacks) {
+    callback();
+  }
+}
 
 void _SystemFontsNotifier::addListener(std::function<void()> listener) {
-    _systemFontsCallbacks.push_back({_nextId++, listener});
+  _systemFontsCallbacks.insert(listener);
 }
 
 void _SystemFontsNotifier::removeListener(std::function<void()> listener) {
-    // _systemFontsCallbacks.erase(
-    //     std::remove_if(_systemFontsCallbacks.begin(), _systemFontsCallbacks.end(),
-    //         [&](const auto& item) {
-    //             return item.callback.target_type() == listener.target_type();
-    //         }),
-    //     _systemFontsCallbacks.end()
-    // );
+  _systemFontsCallbacks.erase(listener);
 }
 
-std::shared_ptr<ShaderWarmUp> PaintingBinding::shaderWarmUp = nullptr;
-PaintingBinding* PaintingBinding::_instance = nullptr;
-} // namespace keels
+// Helper function implementation
+ImageCache* getImageCache() {
+  return PaintingBinding::getInstance()->getImageCache();
+}
+}

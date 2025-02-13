@@ -1,80 +1,177 @@
 #include "image_resolution.h"
-namespace keels {
-const double AssetImage::_kLowDprLimit = 2.0;
-const double AssetImage::_naturalResolution = 1.0;
+#include <sstream>
+#include <iostream>
+#include <algorithm> // For std::min and std::max
+#include <limits>
 
-std::future<AssetManifest> AssetManifest::loadFromAssetBundle(std::shared_ptr<AssetBundle> bundle) {
-    // Simulate loading the manifest asynchronously
-    return std::async(std::launch::async, []() {
-        return AssetManifest();
-    });
-}
+// --- Mock Implementations (Replace with your actual classes) ---
+// You'll need to provide concrete implementations for these.
 
-std::vector<AssetMetadata> AssetManifest::getAssetVariants(const std::string& key) const {
-    // Simulate getting asset variants
-    return {};
-}
+struct AssetMetadata {
+    std::string key;
+    std::optional<double> targetDevicePixelRatio;
+    bool main;
 
-AssetImage::AssetImage(const std::string& assetName, std::shared_ptr<AssetBundle> bundle, const std::string& package)
-    : assetName(assetName), bundle(bundle), package(package) {}
+     bool operator==(const AssetMetadata& other) const {
+        return key == other.key &&
+               targetDevicePixelRatio == other.targetDevicePixelRatio &&
+               main == other.main;
+    }
+};
 
-std::string AssetImage::getKeyName() const {
-    return package.empty() ? assetName : "packages/" + package + "/" + assetName;
-}
+//Simplified AssetManifest
+class AssetManifest {
+public:
 
-std::future<AssetBundleImageKey> AssetImage::obtainKey(const ImageConfiguration& configuration) {
-    std::shared_ptr<AssetBundle> chosenBundle = bundle ? bundle : configuration.bundle;
-    std::promise<AssetBundleImageKey> promise;
-    std::future<AssetBundleImageKey> result = promise.get_future();
-
-    AssetManifest::loadFromAssetBundle(chosenBundle).then([this, chosenBundle, configuration, &promise](AssetManifest manifest) {
-        std::vector<AssetMetadata> candidateVariants = manifest.getAssetVariants(getKeyName());
-        AssetMetadata chosenVariant = _chooseVariant(getKeyName(), configuration, candidateVariants);
-        AssetBundleImageKey key(chosenBundle, chosenVariant.key, chosenVariant.targetDevicePixelRatio);
-        promise.set_value(key);
-    }).on_error([&promise](std::exception_ptr e) {
-        promise.set_exception(e);
-    });
-
-    return result;
-}
-
-AssetMetadata AssetImage::_chooseVariant(const std::string& mainAssetKey, const ImageConfiguration& config, const std::vector<AssetMetadata>& candidateVariants) const {
-    if (candidateVariants.empty() || config.devicePixelRatio == 0) {
-        return AssetMetadata(mainAssetKey, 0, true);
+    // Mock implementation for getAssetVariants
+    std::optional<std::vector<AssetMetadata>> getAssetVariants(const std::string& keyName) const {
+        // In a real implementation, this would load data from an asset manifest file.
+        // This mock implementation returns some dummy data for demonstration.
+        if (keyName == "images/my_image.png") {
+            return std::vector<AssetMetadata>{
+                { "images/my_image.png", std::nullopt, true },
+                { "images/my_image@2x.png", 2.0, false },
+                { "images/my_image@3x.png", 3.0, false },
+            };
+        } else if (keyName == "images/low_res_image.png") {
+             return std::vector<AssetMetadata>{
+                { "images/low_res_image.png", std::nullopt, true },
+                { "images/low_res_image@1.5x.png", 1.5, false },
+            };
+        }
+        return std::nullopt;
     }
 
+   static std::shared_ptr<AssetManifest> loadFromAssetBundle(const std::shared_ptr<AssetBundle>& bundle)
+   {
+        //In a real implementation you should load the manifest and create it from it.
+        return std::make_shared<AssetManifest>();
+   }
+};
+
+// Simplified AssetBundle
+class AssetBundle {
+  public:
+    std::shared_ptr<AssetManifest> loadAssetManifest() const{
+        //Simulate loading an asset manifest.
+        return AssetManifest::loadFromAssetBundle(std::shared_ptr<AssetBundle>(nullptr)); // Pass a dummy shared pointer (or a real one if you have it).
+    }
+};
+
+//Simplified ImageConfiguration
+class ImageConfiguration{
+public:
+    std::optional<double> devicePixelRatio;
+    std::shared_ptr<AssetBundle> bundle;
+};
+//Simplified AssetBundleImageKey
+class AssetBundleImageKey {
+public:
+    AssetBundleImageKey(std::shared_ptr<AssetBundle> bundle, const std::string& name, double scale)
+    : bundle(bundle), name(name), scale(scale){}
+    std::shared_ptr<AssetBundle> bundle;
+    std::string name;
+    double scale;
+    bool operator==(const AssetBundleImageKey& other) const {
+        // You might need a more robust comparison depending on how AssetBundle is implemented.
+        return  name == other.name && scale == other.scale;
+    }
+};
+class AssetBundleImageProvider{
+public:
+    virtual ~AssetBundleImageProvider() = default;
+};
+
+std::shared_ptr<AssetBundle> rootBundle = std::make_shared<AssetBundle>();
+
+// --- AssetImage Implementation ---
+
+AssetImage::AssetImage(const std::string& assetName, std::shared_ptr<AssetBundle> bundle, const std::optional<std::string>& package)
+    : assetName_(assetName), bundle_(bundle), package_(package) {
+    keyName_ = package_ ? "packages/" + *package_ + "/" + assetName_ : assetName_;
+}
+
+const std::string& AssetImage::getAssetName() const { return assetName_; }
+std::string AssetImage::getKeyName() const { return keyName_; }
+std::shared_ptr<AssetBundle> AssetImage::getBundle() const { return bundle_; }
+const std::optional<std::string>& AssetImage::getPackage() const { return package_; }
+void AssetImage::obtainKey(asio::io_context& io_context, const ImageConfiguration& configuration, ObtainKeyCallback callback) {
+    std::shared_ptr<AssetBundle> chosenBundle = bundle_ ? bundle_ : (configuration.bundle ? configuration.bundle : rootBundle);
+
+     asio::post(io_context, [chosenBundle, configuration, callback, this]() {
+
+        // Use Asio's post for asynchronous operation.
+        std::shared_ptr<AssetManifest> manifest = AssetManifest::loadFromAssetBundle(chosenBundle);
+
+        if (!manifest) {
+            callback(std::nullopt); // Indicate failure
+            return;
+        }
+
+        std::optional<std::vector<AssetMetadata>> candidateVariants = manifest->getAssetVariants(keyName_);
+
+        AssetMetadata chosenVariant = _chooseVariant(keyName_, configuration, candidateVariants);
+
+        AssetBundleImageKey key(chosenBundle, chosenVariant.key, chosenVariant.targetDevicePixelRatio.value_or(_naturalResolution));
+        callback(key); // Success
+    });
+}
+
+AssetMetadata AssetImage::_chooseVariant(const std::string& mainAssetKey,
+                                         const ImageConfiguration& config,
+                                         const std::optional<std::vector<AssetMetadata>>& candidateVariants) const
+{
+    if (!candidateVariants || candidateVariants->empty() || !config.devicePixelRatio) {
+        return { mainAssetKey, std::nullopt, true };
+    }
+    //Use a map to store the candidates, to represent the SplayTreeMap
     std::map<double, AssetMetadata> candidatesByDevicePixelRatio;
-    for (const auto& candidate : candidateVariants) {
-        candidatesByDevicePixelRatio[candidate.targetDevicePixelRatio] = candidate;
+    for (const auto& candidate : *candidateVariants) {
+        candidatesByDevicePixelRatio[candidate.targetDevicePixelRatio.value_or(_naturalResolution)] = candidate;
     }
 
-    return _findBestVariant(candidatesByDevicePixelRatio, config.devicePixelRatio);
+    return _findBestVariant(candidatesByDevicePixelRatio, *config.devicePixelRatio);
 }
 
 AssetMetadata AssetImage::_findBestVariant(const std::map<double, AssetMetadata>& candidatesByDpr, double value) const {
+
     auto it = candidatesByDpr.find(value);
-    if (it != candidatesByDpr.end()) {
+     if (it != candidatesByDpr.end()) {
         return it->second;
     }
 
-    auto lower = candidatesByDpr.lower_bound(value);
-    auto upper = candidatesByDpr.upper_bound(value);
+    // Find the closest keys (lower and upper)
+    auto lowerIt = candidatesByDpr.lower_bound(value);
+    auto upperIt = candidatesByDpr.upper_bound(value);
 
-    if (lower == candidatesByDpr.begin()) {
-        return lower->second;
+    double lowerKey = (lowerIt == candidatesByDpr.begin()) ?  -std::numeric_limits<double>::infinity() : std::prev(lowerIt)->first; // Key before
+	double upperKey = (upperIt == candidatesByDpr.end()) ? std::numeric_limits<double>::infinity() : upperIt->first;    // Key after
+
+    if (lowerKey == -std::numeric_limits<double>::infinity() ) {
+         return candidatesByDpr.at(upperKey);
     }
-    if (upper == candidatesByDpr.end()) {
-        return (--upper)->second;
+    if (upperKey == std::numeric_limits<double>::infinity()) {
+        return candidatesByDpr.at(lowerKey);
     }
 
-    double lowerValue = (--lower)->first;
-    double upperValue = upper->first;
-
-    if (value < _kLowDprLimit || value > (lowerValue + upperValue) / 2) {
-        return upper->second;
+    if (value < _kLowDprLimit || value > (lowerKey + upperKey) / 2.0) {
+        return candidatesByDpr.at(upperKey);
     } else {
-        return lower->second;
+        return candidatesByDpr.at(lowerKey);
     }
 }
-} // namespace keels
+
+bool AssetImage::operator==(const AssetImage& other) const {
+    return keyName_ == other.keyName_ && bundle_ == other.bundle_;
+}
+
+bool AssetImage::operator!=(const AssetImage& other) const {
+    return !(*this == other);
+}
+
+std::string AssetImage::toString() const {
+    std::ostringstream oss;
+    oss << "AssetImage(bundle: " << (bundle_ ? "/* AssetBundle */" : "null")
+        << ", name: \"" << keyName_ << "\")";
+    return oss.str();
+}
