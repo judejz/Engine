@@ -8,7 +8,7 @@ std::string PointerData::toString() const {
 }
 
 std::string PointerData::toStringFull() const {
-  return "PointerData(" + "embedderId: " + std::to_string(embedderId) +
+  return "PointerData(embedderId: " + std::to_string(embedderId) +
          ", timeStamp: " + std::to_string(timeStamp.count()) +
          ", change: " + pointerChangeToString(change) +
          ", kind: " + pointerDeviceKindToString(kind) +
