@@ -68,6 +68,8 @@ source_set("painting") {
     "shader_warm_up.h",
     "color.cc",
     "color.h",
+    "image_stream.h",
+    "image_stream.cc",
   ]
   
 
@@ -112,6 +114,7 @@ if (enable_unittests) {
       "fractional_offset_unittests.cc",
       "colors_unittests.cc",
       "border_side_unittests.cc",
+      "text_scalar_unittests.cc",
     ]
 
     deps = [
