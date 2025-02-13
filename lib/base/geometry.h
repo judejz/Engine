@@ -10,7 +10,6 @@
 #include <algorithm>
 #include "lerp.h"
 namespace keels {
-double lerpDouble(double a, double b, double t);
 class OffsetBase {
 public:
     OffsetBase(double dx, double dy);
