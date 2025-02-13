@@ -351,7 +351,7 @@ public:
         bool softWrap = true,
         TextOverflow overflow = TextOverflow::CLIP,
         double textScaleFactor = 1.0,
-        TextScaler* textScaler = TextScaler::noScaling,
+        const std::shared_ptr<TextScaler>& textScaler = TextScaler::noScaling(),
         int64_t maxLines = 0,
         std::shared_ptr<Locale> locale = nullptr,
         std::shared_ptr<StrutStyle> strutStyle = nullptr,
@@ -429,8 +429,8 @@ public:
     void setTextScaleFactor(double value);
 
     /// {@macro flutter.painting.textPainter.textScaler}
-    TextScaler* getTextScaler() const;
-    void setTextScaler(TextScaler* value);
+    const std::shared_ptr<TextScaler> getTextScaler() const;
+    void setTextScaler(const std::shared_ptr<TextScaler> &value);
 
     /// An optional maximum number of lines for the text to span, wrapping if
     /// necessary. If the text exceeds the given number of lines, it will be

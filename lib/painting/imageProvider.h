@@ -35,11 +35,7 @@ public:
     std::string toString() const;
 };
 
-class ImageStream {
-public:
-    virtual ~ImageStream() = default;
-    // Add methods for ImageStream as needed
-};
+class ImageStream;
 
 class ImageProvider {
 public:
@@ -51,9 +47,7 @@ public:
     // Because the definition of ImageProvider class is '@optionalTypeArgs' in dart
     // virtual std::future<std::string> obtainKey(const ImageConfiguration& configuration) = 0;
 
-    virtual std::shared_ptr<ImageStream> createStream(const ImageConfiguration& configuration) {
-        return std::make_shared<ImageStream>();
-    }
+    virtual std::shared_ptr<ImageStream> createStream(const ImageConfiguration& configuration);
 
     virtual void resolveStreamForKey(const ImageConfiguration& configuration, std::shared_ptr<ImageStream> stream, const std::string& key, std::function<void(std::exception_ptr)> handleError) = 0;
 

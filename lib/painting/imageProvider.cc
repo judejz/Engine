@@ -1,4 +1,6 @@
-#include "imageProvider.h"
+#include "flutter/lib/painting/imageProvider.h"
+#include "flutter/lib/painting/image_stream.h"
+#include "flutter/lib/painting/painting.h"
 #include <iostream>
 namespace keels {
 ImageConfiguration::ImageConfiguration(
@@ -50,6 +52,10 @@ std::string ImageConfiguration::toString() const {
     }
     result += ")";
     return result;
+}
+
+std::shared_ptr<ImageStream> ImageProvider::createStream(const ImageConfiguration& configuration) {
+    return std::make_shared<ImageStream>();
 }
 
 AssetBundleImageProvider::AssetBundleImageProvider(const std::string& assetName, double scale, std::optional<std::string> bundle, std::optional<std::string> package)

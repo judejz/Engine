@@ -581,9 +581,10 @@ static std::shared_ptr<LifeStackTrace> currentStackTrace =
 
 static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
-class Image {
+class Image : std::enable_shared_from_this<Image>{
  public:
   Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+  Image(fml::RefPtr<_Image> image);
 
   static std::optional<ImageEventCallback> onCreate;
   static std::optional<ImageEventCallback> onDispose;
@@ -684,7 +685,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetHeight = 0,
     bool allowUpscaling = true);
 
-std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec);
+std::future<FrameInfo> getNextFrame(Codec* codec);
 
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback);

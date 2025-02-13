@@ -1,5 +1,7 @@
 #include "change_notifier.h"
-
+// [TODO] temporarily to ignore compiling error caused by:
+//        unused private field, ChangeNotifier::debugDisposed_, which is only used in assertion
+#pragma clang diagnostic ignored "-Wunused-private-field"
 namespace keels {
     const std::string flutterFoundationLibrary = "package:flutter/foundation.dart";
 
