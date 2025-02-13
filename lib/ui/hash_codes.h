@@ -30,7 +30,7 @@ class _Jenkins {
 };
 
 template <typename... Args>
-int64_tnt hashValues(const Args&... args) {
+int64_t hashValues(const Args&... args) {
   int64_t result = 0;
   (void)std::initializer_list<int64_t>{
       (_Jenkins::combine(result, std::optional(args)), 0)...};
