@@ -113,6 +113,8 @@ source_set("ui") {
     "painting/vertices.h",
     "plugins/callback_cache.cc",
     "plugins/callback_cache.h",
+    "pointer.cc",
+    "pointer.h",
     "semantics.cc",
     "semantics.h",
     "semantics/custom_accessibility_action.cc",
