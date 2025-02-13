@@ -68,6 +68,8 @@ source_set("painting") {
     "shader_warm_up.h",
     "color.cc",
     "color.h",
+    "image_stream.h",
+    "image_stream.cc",
   ]
   
 
@@ -89,7 +91,12 @@ source_set("painting") {
     "//flutter/lib/gestures",
   ]
 
-  public_configs = [ "//flutter:config" ]
+  public_configs = [ 
+    "//flutter:config",
+  ]
+
+  configs -= [ "//build/config/gcc:no_exceptions" ]
+  configs -= [ "//build/config/compiler:no_rtti" ]
 
   if (is_ios || is_mac) {
     frameworks = [ "CoreGraphics.framework" ]
@@ -112,6 +119,7 @@ if (enable_unittests) {
       "fractional_offset_unittests.cc",
       "colors_unittests.cc",
       "border_side_unittests.cc",
+      "text_scalar_unittests.cc",
     ]
 
     deps = [
@@ -140,8 +148,12 @@ if (enable_unittests) {
       "//flutter/third_party/tonic",
     ]
 
+    configs -= [ "//build/config/gcc:no_exceptions" ]
+    configs -= [ "//build/config/compiler:no_rtti" ]
+
     if (is_win) {
       configs += [ "//flutter:flutter_windows_config" ]
     }
+    ldflags = [ "-fexceptions", "-Wl,--allow-multiple-definition" ]
   }
 }
