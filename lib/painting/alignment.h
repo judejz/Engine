@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cassert>
 #include <memory>
+#include "../base/geometry.h"
 
 namespace keels {
 enum class TextDirection {
@@ -87,6 +88,15 @@ public:
     double getX() const override { return x_; }
     double getStart() const override { return 0.0; }
     double getY() const override { return y_; }
+
+    Offset withinRect(const Rect& rect) const {
+        double halfWidth = rect.width() / 2.0;
+        double halfHeight = rect.height() / 2.0;
+        return Offset(
+            rect.left + halfWidth + x_ * halfWidth,
+            rect.top + halfHeight + y_ * halfHeight
+        );
+    }
 
 private:
     double x_;
