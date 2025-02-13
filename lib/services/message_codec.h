@@ -8,6 +8,7 @@
 #include <any>
 #include <future>
 #include <optional>
+#include "flutter/lib/base/bytedata.h"
 
 namespace keels {
 class MethodCall {
@@ -18,18 +19,6 @@ public:
     const std::any& arguments;
 };
 
-// TODO ByteData 暂时先在message_codec.h中定义。后续替换为sky_engine\lib\typed_data\typed_data.dart转换的C++
-class ByteData {
-public:
-    std::vector<uint8_t> data;
-
-    ByteData() = default;
-    ByteData(const std::vector<uint8_t>& data) : data(data) {}
-
-    static ByteData sublistView(const std::vector<uint8_t>& byteData) {
-        return ByteData(byteData);
-    }
-};
 
 
 template <typename T>

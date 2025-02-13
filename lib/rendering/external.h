@@ -189,24 +189,6 @@ struct ChildType {
     int64_t x;
 };
 
-class Picture {
-public:
-    Picture(const std::string& description) : _description(description) {
-        std::cout << "Picture created: " << _description << std::endl;
-    }
-
-    ~Picture() {
-        std::cout << "Picture disposed: " << _description << std::endl;
-    }
-
-    void dispose() {
-        std::cout << "Picture dispose(): " << _description << std::endl;
-    }
-
-private:
-    std::string _description;
-};
-
 class Path {
 public:
     Path() = default;
@@ -222,41 +204,6 @@ public:
     }
 
     Rect rect_ = Rect::zero;
-};
-
-enum class BlendMode;
-
-class Color {
-public:
-    Color(int value) {
-        value_ = value & 0xFFFFFFFF;
-    } 
-
-    int value_;
-};
-
-class ColorFilter {
-public:
-    bool operator==(const ColorFilter& other) const {
-        return false;
-    }
-
-    ColorFilter(Color color, BlendMode blendMode) : color_(color), blendMode_(blendMode) {}
-
-    Color color_;
-    BlendMode blendMode_;
-};
-
-class Image {
-
-};
-
-// ui.FilterQuality
-enum class FilterQuality {
-    none,
-    low,
-    medium,
-    high
 };
 
 class SemanticsHandle {
@@ -339,13 +286,6 @@ public:
     double vertical() const {return 0.0;}
 };
 
-enum Clip {
-    None,
-    HardEdge,
-    AntiAlias,
-    AntiAliasWithSaveLayer
-};
-
 class SemanticsTag {};
 
 /// Clip utilities used by [PaintingContext].
@@ -396,42 +336,6 @@ template <typename T>
         DiagnosticsProperty(bool b){}
     };
 
-enum class BlendMode {
-    clear,
-    src,
-    dst,
-    srcOver,
-    dstOver,
-    srcIn,
-    dstIn,
-    srcOut,
-    dstOut,
-    srcATop,
-    dstATop,
-    Xor,
-    plus,
-    modulate,
-    screen,
-    overlay,
-    darken,
-    lighten,
-    colorDodge,
-    colorBurn,
-    hardLight,
-    softLight,
-    difference,
-    exclusion,
-    multiply,
-    hue,
-    saturation,
-    color,
-    luminosity
-};
-
-enum class TextBaseline {
-    alphabetic,
-    ideographic,
-};
 
 // [TODO] mock lib\painting\marix_utils.cc
 class MatrixUtils {
