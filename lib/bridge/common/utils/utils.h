@@ -38,9 +38,9 @@
 // #include "base/utils/linear_map.h"
 // #include "base/utils/string_utils.h"
 // #include "base/utils/utils.h"
-// #include "core/animation/animation_pub.h"
-// #include "core/animation/curve.h"
-// #include "core/animation/curves.h"
+#include "core/animation/animation_pub.h"
+#include "core/animation/curve.h"
+#include "core/animation/curves.h"
 // #include "core/animation/spring_curve.h"
 // #include "core/common/ime/text_input_action.h"
 // #include "core/common/ime/text_input_type.h"
@@ -48,7 +48,7 @@
 // #include "core/components/common/properties/clip_path.h"
 // #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/text_style.h"
-// #include "frameworks/bridge/common/dom/dom_type.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -449,7 +449,7 @@ inline std::vector<std::string> ConvertStrToFontFamilies(const std::string& fami
 
 // ACE_FORCE_EXPORT RefPtr<Curve> CreateCurve(const std::function<float(float)>& jsFunc);
 
-// ACE_FORCE_EXPORT RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault = true);
+ACE_FORCE_EXPORT RefPtr<Curve> CreateCurve(const std::string& aniTimFunc, bool useDefault = true);
 
 // ACE_FORCE_EXPORT bool ParseCurveParam(
 //     const std::string& aniTimFunc, std::string& curveName, std::vector<std::string>& paramsVector);
@@ -502,17 +502,17 @@ inline std::vector<std::string> ConvertStrToFontFamilies(const std::string& fami
 //     }
 // }
 
-// inline void RemoveHeadTailSpace(std::string& value)
-// {
-//     if (!value.empty()) {
-//         auto start = value.find_first_not_of(' ');
-//         if (start == std::string::npos) {
-//             value.clear();
-//         } else {
-//             value = value.substr(start, value.find_last_not_of(' ') - start + 1);
-//         }
-//     }
-// }
+inline void RemoveHeadTailSpace(std::string& value)
+{
+    if (!value.empty()) {
+        auto start = value.find_first_not_of(' ');
+        if (start == std::string::npos) {
+            value.clear();
+        } else {
+            value = value.substr(start, value.find_last_not_of(' ') - start + 1);
+        }
+    }
+}
 
 // inline GradientDirection StrToGradientDirection(const std::string& direction)
 // {

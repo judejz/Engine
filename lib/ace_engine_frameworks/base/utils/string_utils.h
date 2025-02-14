@@ -514,32 +514,32 @@ constexpr int32_t TEXT_CASE_UPPERCASE = 2;
 //     return false;
 // }
 
-// template<class T>
-// inline void StringSplitter(
-//     const std::string& source, char delimiter, T (*func)(const std::string&), std::vector<T>& out)
-// {
-//     out.erase(out.begin(), out.end());
+template<class T>
+inline void StringSplitter(
+    const std::string& source, char delimiter, T (*func)(const std::string&), std::vector<T>& out)
+{
+    out.erase(out.begin(), out.end());
 
-//     if (source.empty()) {
-//         return;
-//     }
+    if (source.empty()) {
+        return;
+    }
 
-//     std::size_t startIndex = 0;
-//     for (std::size_t index = 0; index < source.size(); index++) {
-//         if (source[index] != delimiter) {
-//             continue;
-//         }
+    std::size_t startIndex = 0;
+    for (std::size_t index = 0; index < source.size(); index++) {
+        if (source[index] != delimiter) {
+            continue;
+        }
 
-//         if (index > startIndex) {
-//             out.emplace_back(func(source.substr(startIndex, index - startIndex)));
-//         }
-//         startIndex = index + 1;
-//     }
+        if (index > startIndex) {
+            out.emplace_back(func(source.substr(startIndex, index - startIndex)));
+        }
+        startIndex = index + 1;
+    }
 
-//     if (startIndex < source.size()) {
-//         out.emplace_back(func(source.substr(startIndex)));
-//     }
-// }
+    if (startIndex < source.size()) {
+        out.emplace_back(func(source.substr(startIndex)));
+    }
+}
 
 // inline bool ParseStringToArray(const std::string& input, std::vector<float>& output)
 // {
@@ -557,12 +557,12 @@ constexpr int32_t TEXT_CASE_UPPERCASE = 2;
 //     return true;
 // }
 
-// inline void StringSplitter(const std::string& source, char delimiter, std::vector<std::string>& out)
-// {
-//     using Func = std::string (*)(const std::string&);
-//     Func func = [](const std::string& value) { return value; };
-//     StringSplitter(source, delimiter, func, out);
-// }
+inline void StringSplitter(const std::string& source, char delimiter, std::vector<std::string>& out)
+{
+    using Func = std::string (*)(const std::string&);
+    Func func = [](const std::string& value) { return value; };
+    StringSplitter(source, delimiter, func, out);
+}
 
 // inline void StringSplitter(const std::string& source, char delimiter, std::vector<double>& out)
 // {

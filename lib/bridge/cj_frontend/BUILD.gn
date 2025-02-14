@@ -42,6 +42,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
     "interfaces/cj_ffi/cj_list_ffi.cpp",
     "interfaces/cj_ffi/cj_native_view_ffi.cpp",
+    "interfaces/cj_ffi/cj_page_transition_ffi.cpp",
     "interfaces/cj_ffi/cj_row_ffi.cpp",
     "interfaces/cj_ffi/cj_search_ffi.cpp",
     "interfaces/cj_ffi/cj_text_ffi.cpp",
