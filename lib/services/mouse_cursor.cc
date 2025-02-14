@@ -25,6 +25,10 @@ bool MouseCursor::operator==(const MouseCursor& other) const {
     return true;
 }
 
+bool MouseCursor::operator!=(const MouseCursor& other) const {
+    return this->getType() != other.getType();
+}
+
 SystemMouseCursor::SystemMouseCursor(const std::string& kind) : kind(kind) {}
 
 bool SystemMouseCursor::operator==(const MouseCursor& other) const {
