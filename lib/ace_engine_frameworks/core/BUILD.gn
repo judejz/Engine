@@ -12,6 +12,10 @@ ace_source_set("ace_core") {
   ]
 
   sources = [
+    # animation
+    "animation/cubic_curve.cpp",
+    "animation/curves.cpp",
+
     # common
     "$core_src_root/common/container_scope.cpp",
     "$core_src_root/common/container.cpp",
