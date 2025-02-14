@@ -6,7 +6,6 @@
 #include "service_extensions.h"
 #include <optional>
 namespace keels {
-constexpr bool kFlutterMemoryAllocationsEnabled = false;
 constexpr bool kIsWeb = false;
 
 class _DefaultRootPipelineOwner : public PipelineOwner {
