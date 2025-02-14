@@ -38,12 +38,14 @@ source_set("ui") {
     "dart_ui.h",
     "dart_wrapper.h",
     "floating_point.h",
+    "hash_codes.h",
     "io_manager.cc",
     "io_manager.h",
     "isolate_name_server/isolate_name_server.cc",
     "isolate_name_server/isolate_name_server.h",
     "isolate_name_server/isolate_name_server_natives.cc",
     "isolate_name_server/isolate_name_server_natives.h",
+    "key.h",
     "lerp.h",
     "math.h",
     "painting/canvas.cc",
@@ -174,6 +176,7 @@ source_set("ui") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/lib/base:base",
   ]
 
   deps = [

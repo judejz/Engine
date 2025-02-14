@@ -41,7 +41,7 @@ private:
     std::function<void()> onDispose_;
 };
 
-// BindingBase 在 foundation\binding.dart中
+// TODO 待foundation合入后适配 BindingBase 在 foundation\binding.dart中
 class SemanticsBinding : public BindingBase {
 public:
     // Singleton instance
