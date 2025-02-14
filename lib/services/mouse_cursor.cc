@@ -19,10 +19,11 @@ NoopMouseCursor::NoopMouseCursor() {
 }
 
 bool MouseCursor::operator==(const MouseCursor& other) const {
-    if (this->getType() != other.getType()){
-        return false;
-    }
-    return true;
+    return this->getType() == other->getType();
+}
+
+bool MouseCursor::operator!=(const MouseCursor& other) const {
+    return !(this == other);
 }
 
 SystemMouseCursor::SystemMouseCursor(const std::string& kind) : kind(kind) {}
