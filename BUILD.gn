@@ -194,6 +194,7 @@ group("unittests") {
       "//flutter/fml:fml_unittests",
       "//flutter/lib/ui:ui_unittests",
       "//flutter/lib/foundation:foundation_unittests",
+      "//flutter/lib/rendering:rendering_unittests",
       "//flutter/lib/scheduler:scheduler_unittests",
       "//flutter/lib/rendering:rendering_unittests",
       "//flutter/lib/semantics:semantics_unittests",

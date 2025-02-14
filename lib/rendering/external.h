@@ -277,5 +277,80 @@ enum class FilterQuality {
     medium,
     high
 };
+
+class SemanticsHandle {
+public:
+    virtual ~SemanticsHandle() {}
+    virtual void dispose() = 0;
+};
+
+class FlutterMemoryAllocations {
+public:
+    static FlutterMemoryAllocations& instance() {
+        static FlutterMemoryAllocations instance;
+        return instance;
+    }
+ 
+    void dispatchObjectCreated(const std::string& library, const std::string& className, void* object) {
+        // 实现根据需要 
+    }
+ 
+    void dispatchObjectDisposed(void* object) {
+        // 实现根据需要 
+    }
+};
+
+class DiagnosticableTreeMixin {
+public:
+    virtual ~DiagnosticableTreeMixin() = default;
+    
+    void debugFillProperties() {
+        // 实现调试信息填充逻辑 
+        // 这里保持空实现作为示例 
+    }
+};
+
+class HitTestTarget {
+public:
+    virtual ~HitTestTarget() = default;
+    
+    // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
+};
+
+class PaintingContext {
+    public:
+    virtual ~PaintingContext() = default;
+};
+
+class SemanticsConfiguration {
+    public:
+    virtual ~SemanticsConfiguration() = default;
+    bool isSemanticBoundary = false;
+};
+
+class SemanticsEvent {
+    public:
+    virtual ~SemanticsEvent() = default;
+};
+
+class _SemanticsFragment {
+    public:
+    virtual ~_SemanticsFragment() = default;
+};
+
+class _InterestingSemanticsFragment {
+    public:
+    virtual ~_InterestingSemanticsFragment() = default;
+};
+
+class SemanticsNode {
+    public:
+    virtual ~SemanticsNode() = default;
+};
+
+class HitTestEntry {
+    public:
+    virtual ~HitTestEntry() = default;
+};
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

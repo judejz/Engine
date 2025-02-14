@@ -1,19 +1,92 @@
-#ifndef RENDERING_OBJECT_H
-#define RENDERING_OBJECT_H
+#pragma once
+#include <string>
 #include <functional>
+#include <cassert>
+#include <cmath>
+#include <type_traits>
+#include <memory>
+#include <stack>
+#include <stdexcept>
+#include <vector>
 #include <optional>
 #include "external.h"
-// MOCK
+#include "layer.h"
+#include "../base/matrix4.h"
+#include "../base/geometry.h"
+
 namespace keels {
-class RenderObject {
-    void markNeedsPaint() {
-        // TODO
+
+constexpr bool kFlutterMemoryAllocationsEnabled = false;
+
+#ifdef NDEBUG
+#define DEBUG_ASSERT(expr) ((void)0)
+#else
+#define DEBUG_ASSERT(expr) do { \
+    if (!(expr())) { \
+        assert(false && "Debug assertion failed"); \
+    } \
+} while (0)
+#endif
+
+class Constraints {
+public:
+    // Constructor
+    Constraints() = default;
+
+    // Virtual destructor for proper cleanup in derived classes
+    virtual ~Constraints() = default;
+
+    // Whether there is exactly one size possible given these constraints
+    virtual bool isTight() const = 0;
+
+    // Whether the constraint is expressed in a consistent manner
+    virtual bool isNormalized() const = 0;
+
+    // Asserts that the constraints are valid
+    virtual bool debugAssertIsValid(
+        bool isAppliedConstraint = false,
+        const std::function<void()>& informationCollector = nullptr
+    ) const {
+        assert(isNormalized());
+        return isNormalized();
     }
-    void visitChildren(std::function<void(RenderObject)> visitor) {
-        // TODO
+
+    // Override equality operator
+    virtual bool operator==(const Constraints& other) const = 0;
+
+    // Override inequality operator
+    bool operator!=(const Constraints& other) const {
+        return !(*this == other);
     }
-    std::optional<int> child;
+
+    // Override hash function
+    virtual size_t hashCode() const = 0;
+
+    // Override toString method
+    virtual std::string toString() const = 0;
 };
+
+class RenderObject;     // 建议后续包含RenderObject.h 
+ 
+/// Signature for a function that is called for each [RenderObject].
+///
+/// Used by [RenderObject.visitChildren] and [RenderObject.visitChildrenForSemantics].
+using RenderObjectVisitor = std::function<void(RenderObject)>;
+
+/// Signature for a function that is called during layout.
+///
+/// Used by [RenderObject.invokeLayoutCallback].
+template<typename T>
+struct LayoutCallbackType {
+    static_assert(std::is_base_of<Constraints, T>::value,
+                  "Template parameter T must derive from Constraints");
+    using type = std::function<void(const T&)>;
+};
+ 
+template<typename T>
+using LayoutCallback = typename LayoutCallbackType<T>::type;
+
+using VoidCallback = std::function<void()>;
 
 class PipelineManifold {
 public:
@@ -51,10 +124,443 @@ public:
         // TODO
         _manifold = manifold;
     }
+    void _didDisposeSemanticsHandle() {
+
+    }
+    void _enableMutationsToDirtySubtrees() {
+
+    }
+    std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
 private:
     std::function<void()> onSemanticsUpdate_;
     RenderObject* _rootNode;
     PipelineManifold* _manifold;
 };
+
+class _LocalSemanticsHandle { 
+public: 
+    /** 
+     * Constructs a _LocalSemanticsHandle with the given owner and listener. 
+     * 
+     * TODO(polina-c): stop duplicating code across disposables 
+     * https://github.com/flutter/flutter/issues/137435  
+     */ 
+    _LocalSemanticsHandle(PipelineOwner* owner, VoidCallback listener); 
+ 
+    /// The callback that will be notified when the semantics tree updates. 
+    VoidCallback listener; 
+ 
+    /** 
+     * Disposes the _LocalSemanticsHandle and its associated resources. 
+     * 
+     * TODO(polina-c): stop duplicating code across disposables 
+     * https://github.com/flutter/flutter/issues/137435  
+     */ 
+    void dispose(); 
+ 
+private: 
+    PipelineOwner* _owner; 
+};
+
+
+class ParentData {
+public:
+    virtual ~ParentData() = default;
+    virtual std::string toString() const {
+        return "<none>";
+    }
+
+protected:
+    virtual void detach() { }
+
+};
+
+static constexpr const char* _flutterRenderingLibrary = "flutter/rendering";
+
+
+// class Animal {
+// public:
+//     Animal(std::string name) : m_name(name) {}
+//     void eat() {
+//         std::cout << m_name << " is eating" << std::endl;
+//     }
+// protected:
+//     std::string m_name;
+// };
+ 
+// // 派生类（子类）
+// class Dog : public Animal {
+// public:
+//     Dog(std::string name, std::string breed) 
+//         : Animal(name), m_breed(breed) {}
+    
+//     void bark() {
+//         std::cout << m_name << " (" << m_breed << ") says: Woof!" << std::endl;
+//     }
+    
+// private:
+//     std::string m_breed;
+// };
+
+
+class RenderObject : public DiagnosticableTreeMixin, public HitTestTarget {
+public:
+    RenderObject();
+
+    virtual ~RenderObject() = default;
+    // virtual void reassemble();
+
+    // bool debugDisposed() const;
+
+    // void setupParentData(RenderObject* child);
+
+    // void redepthChild(RenderObject* child);
+
+    // virtual void adoptChild(RenderObject* child);
+
+    // virtual void dropChild(RenderObject* child);
+
+    // virtual void visitChildren(std::function<void(RenderObject*)> visitor) {}
+
+    // int64_t depth() const { return _depth; }
+ 
+    // RenderObject* getParent() const { return _parent; }
+    
+    // PipelineOwner* owner() { return _owner; }
+
+    // bool attached() const { return _owner != nullptr; }
+
+    // virtual void attach(PipelineOwner* owner);
+
+    // virtual void detach();
+
+    // bool debugNeedsLayout() const;
+
+    // void markNeedsLayout();
+
+    // void markParentNeedsLayout();
+
+    // void markNeedsLayoutForSizedByParentChange();
+
+    // void scheduleInitialLayout();
+
+    // void layout(const Constraints& constraints, bool parentUsesSize = false);
+
+    // const Constraints& constraints() const {
+    //     assert(_constraints != nullptr && "A RenderObject does not have any constraints before it has been laid out.");
+    //     return *_constraints;
+    // }
+
+    // virtual bool sizedByParent() const { return false; }
+
+    virtual void performLayout() = 0;
+    virtual void performResize() = 0;
+
+    // struct FinallyGuard { 
+    //     bool& flag; 
+    //     explicit FinallyGuard(bool& f) : flag(f) {} 
+    //     ~FinallyGuard() { flag = false; } 
+    // }; 
+
+    // template<typename T>
+    // void invokeLayoutCallback(std::function<void(const T&)> callback) { 
+    //     assert(_debugMutationsLocked && "Mutations should be locked during layout"); 
+    //     assert(_debugDoingThisLayout && "Must be in layout phase"); 
+    //     assert(!_doingThisLayoutWithCallback && "Reentrant layout callback detected"); 
+ 
+    //     _doingThisLayoutWithCallback = true; 
+ 
+    //     // 使用智能指针进行RAII管理 
+    //     FinallyGuard guard(_doingThisLayoutWithCallback); 
+ 
+    //     // 手动类型检查 
+    //     const auto* p = dynamic_cast<const T*>(&constraints()); 
+    //     if (p == nullptr) { 
+    //         assert(false && "Constraint type mismatch in layout callback"); 
+    //         std::terminate(); // Align with Dart's unreachable error behavior 
+    //     } 
+ 
+    //     owner()->_enableMutationsToDirtySubtrees([&]() { 
+    //         // 使用静态指针解引用代替dynamic_cast 
+    //         callback(*p); 
+    //     }); 
+    // }
+
+    /// bool get isRepaintBoundary => false;
+    virtual bool isRepaintBoundary() { return false; }
+
+    /// void debugRegisterRepaintBoundaryPaint({ bool includedParent = true, bool includedChild = false }) { }
+    virtual void debugRegisterRepaintBoundaryPaint(bool includedParent = true, bool includedChild = false) {
+        // 空实现保持Dart代码行为
+    }
+
+    /// @protected ContainerLayer? get layer {
+    ///   assert(!isRepaintBoundary || _layerHandle.layer == null || _layerHandle.layer is OffsetLayer);
+    ///   return _layerHandle.layer;
+    /// }
+    // ContainerLayer* layer() const {
+    //     assert(!isRepaintBoundary() || 
+    //         !_layerHandle.getLayer() || 
+    //         dynamic_cast<OffsetLayer*>(_layerHandle.getLayer()) && 
+    //         "Layer type mismatch for repaint boundary");
+    //     return _layerHandle.getLayer();
+    // }
+
+    // /// @protected set layer(ContainerLayer? newLayer) {
+    // void layer(ContainerLayer* newLayer) {
+    //     assert(!isRepaintBoundary() &&
+    //         "Attempted to set a layer to a repaint boundary render object.\n"
+    //         "The framework creates and assigns an OffsetLayer to a repaint "
+    //         "boundary automatically.");
+
+    //     _layerHandle.setLayer(newLayer);
+    // }
+
+    // /// ContainerLayer? get debugLayer {
+    // ContainerLayer* debugLayer() const {
+    //     ContainerLayer* result = nullptr;
+    //     #ifndef NDEBUG
+    //         result = _layerHandle.getLayer();
+    //     #endif
+    //     return result;
+    // }
+
+    // /// void markNeedsCompositingBitsUpdate() {
+    // void markNeedsCompositingBitsUpdate() {
+    //     assert(!_debugDisposed && "Object already disposed");
+    //     if (_needsCompositingBitsUpdate) return;
+
+    //     _needsCompositingBitsUpdate = true;
+        
+    //     if (auto parent = dynamic_cast<RenderObject*>(getParent())) {
+    //         if (parent->_needsCompositingBitsUpdate) return;
+
+    //         if ((!_wasRepaintBoundary || !isRepaintBoundary()) && 
+    //             !parent->isRepaintBoundary()) {
+    //             parent->markNeedsCompositingBitsUpdate();
+    //             return;
+    //         }
+    //     }
+
+
+    //     PipelineOwner* owner = this->owner();
+
+    //     if (owner) {
+    //         owner->_nodesNeedingCompositingBitsUpdate.push_back(this);
+    //     }
+    // }
+
+    // /// bool get needsCompositing {
+    // bool needsCompositing() const {
+    //     assert(!_needsCompositingBitsUpdate && 
+    //         "Should not check compositing bits when dirty");
+    //     return _needsCompositing;
+    // }
+
+    // void markNeedsPaint();
+
+    // void markNeedsCompositedLayerUpdate();
+
+    // void scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLayer);
+
+    // void replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer);
+
+    // // Main painting method to be implemented by subclasses
+    // virtual void paint(PaintingContext& context, const Offset& offset) {}
+
+    // // Applies the paint transform for the given child
+    // virtual void applyPaintTransform(RenderObject* child, Matrix4& transform) {
+    //     assert(child->getParent() == this);
+    // }
+
+    // // Whether this render object paints the given child
+    // virtual bool paintsChild(RenderObject* child) {
+    //     assert(child->getParent() == this);
+    //     return true;
+    // }
+
+    // // Computes the transform from this node's coordinate system to the ancestor's
+    // Matrix4 getTransformTo(RenderObject* ancestor);
+
+    // // Returns an approximate clip rect for the given child
+    // virtual std::unique_ptr<Rect> describeApproximatePaintClip(RenderObject* child) {
+    //     return nullptr;
+    // }
+
+    // // Returns a semantics clip rect for the given child
+    // virtual std::unique_ptr<Rect> describeSemanticsClip(RenderObject* child) {
+    //     return nullptr;
+    // }
+
+    virtual Rect getPaintBounds() = 0;
+
+    // // Schedule initial semantics for this render object
+    // void scheduleInitialSemantics();
+
+    // // Send a semantics event up the tree
+    // void sendSemanticsEvent(const SemanticsEvent& semanticsEvent);
+
+    // // The bounding box of this render object's semantic information
+    virtual Rect getSemanticBounds() = 0;
+
+    // // Clear all semantics information from this node and its descendants
+    // virtual void clearSemantics();
+
+    // // Mark this object as needing a semantics update
+    // void markNeedsSemanticsUpdate();
+
+    // /// Returns the semantics that this node would like to add to its parent. 
+    // _SemanticsFragment _getSemanticsForParent(bool mergeIntoParent, bool blockUserActions);
+
+    // // void _marksExplicitInMergeGroup(List<_InterestingSemanticsFragment> mergeGroup, {bool isMergeUp = false}); 
+    // void _marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp = false); 
+ 
+    // // void visitChildrenForSemantics(RenderObjectVisitor visitor); 
+    // void visitChildrenForSemantics(RenderObjectVisitor visitor); 
+ 
+    // // void assembleSemanticsNode( 
+    // //   SemanticsNode node, 
+    // //   SemanticsConfiguration config, 
+    // //   Iterable<SemanticsNode> children, 
+    // // ); 
+    // void assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children);
+
+    // // Override this method to handle pointer events that hit this render object. 
+    // virtual void handleEvent(const PointerEvent& event, const HitTestEntry& entry);
+
+    // // Returns a human understandable name. 
+    // virtual std::string toStringShort(); 
+    
+    // // toString default implementation calls toStringShort. 
+    // virtual std::string toString(const int minLevel = 2 /* equivalent to DiagnosticLevel.info  */); 
+    
+    // // Returns a description of the tree rooted at this node. 
+    // // If the prefix argument is provided, then every line in the output 
+    // // will be prefixed by that string. 
+    // virtual std::string toStringDeep(const std::string& prefixLineOne = "", 
+    //                                 const std::string* prefixOtherLines = nullptr, 
+    //                                 const int minLevel = 1 /* equivalent to DiagnosticLevel.debug  */); 
+    
+    // // Returns a one-line detailed description of the render object. 
+    // // This description is often somewhat long. 
+    // // 
+    // // This includes the same information for this RenderObject as given by 
+    // // [toStringDeep], but does not recurse to any children. 
+    // virtual std::string toStringShallow(const std::string& joiner = ", ", 
+    //                                     const int minLevel = 1 /* equivalent to DiagnosticLevel.debug  */);
+
+//     // [TODO] debug is not supported now
+//     // // Object? debugCreator; 
+//     // std::optional<Object> debugCreator; 
+ 
+//     // // void _reportException(String method, Object exception, StackTrace stack) 
+//     // void _reportException(const std::string& method, const std::string& exception, const std::string& stack); 
+ 
+//     // bool debugDoingThisResize() const; 
+ 
+//     // bool debugDoingThisLayout() const; 
+ 
+//     // static RenderObject* debugActiveLayout(); 
+ 
+//     // template<typename T> 
+//     // static T _withDebugActiveLayoutCleared(const std::function<T()>& inner); 
+
+//     // bool debugCanParentUseSize() const { return _debugCanParentUseSize.value();  }
+
+//     // virtual RenderObject* debugLayoutParent();
+
+//     // bool _debugMutationsLocked = false;
+ 
+//     // bool _debugCanPerformMutations();
+
+
+protected:
+    PipelineOwner* _owner = nullptr;
+    bool _needsLayout = true;
+    RenderObject* _relayoutBoundary = nullptr;
+    bool _wasRepaintBoundary = false;
+
+    bool _debugCanPerformMutations = true;
+    bool _doingThisLayoutWithCallback = false;
+    bool _debugDoingThisLayout = false;
+
+    std::unique_ptr<ParentData> parentData;
+    int64_t _depth = 0;
+    RenderObject* _parent = nullptr;
+
+    std::unique_ptr<Constraints> _constraints;
+
+    void _cleanRelayoutBoundary();
+
+    void _propagateRelayoutBoundary();
+
+    void _layoutWithoutResize();
+
+    bool _debugMutationsLocked = false;
+    bool _debugDoingThisResize = false;
+    bool _debugCanParentUseSize = false;
+    // bool sizedByParent = false;
+
+    bool debugProfileLayoutsEnabled = false;
+    bool debugEnhanceLayoutTimelineArguments = false;
+    bool debugPrintLayouts = false;
+//     // static thread_local RenderObject* _debugActiveLayout;
+
+    /// @protected bool get alwaysNeedsCompositing => false;
+    virtual bool alwaysNeedsCompositing() const { return false; }
+    virtual void debugAssertDoesMeetConstraints() {
+
+    }
+
+
+//     /// OffsetLayer updateCompositedLayer({required covariant OffsetLayer? oldLayer}) {
+//     virtual std::shared_ptr<OffsetLayer> updateCompositedLayer(std::shared_ptr<OffsetLayer> oldLayer) {
+//         assert(isRepaintBoundary() && "Should only be called on repaint boundaries");
+        
+//         // FIXME: 使用std::make_shared可能比直接new更高效，但需确保OffsetLayer构造函数可访问
+//         return oldLayer ? std::move(oldLayer) : std::make_shared<OffsetLayer>();
+//     }
+
+    /// late bool _needsCompositing;
+    bool _needsCompositing = false;
+
+    /// bool _needsCompositingBitsUpdate = false;
+    bool _needsCompositingBitsUpdate = false;
+
+    void _skippedPaintingOnLayer();
+
+//     // Painting context handling
+    void _paintWithContext(PaintingContext& context, const Offset& offset);
+
+//     // Describe the semantics configuration for this node
+//     // 
+//     // Subclasses should override this method to configure the semantics
+//     // properties of this node. The default implementation does nothing.
+    virtual void describeSemanticsConfiguration(SemanticsConfiguration& config) {
+        
+    }
+
+    void _updateSemantics();
+
+private:
+//     // FIXME: Recursive calls may cause stack overflow in deep trees
+    static void _cleanChildRelayoutBoundary(RenderObject* child);
+    static void _propagateRelayoutBoundaryToChild(RenderObject* child);
+
+    // RenderObject* _relayoutBoundary = nullptr;
+    // std::unique_ptr<Layer> _layerHandle;
+    // Constraints* _constraints = nullptr;
+
+    /// final LayerHandle<ContainerLayer> _layerHandle = LayerHandle<ContainerLayer>();
+    LayerHandle<ContainerLayer> _layerHandle;
+
+    bool _debugDisposed = false;
+    bool _attached = false;
+
+    // Debug helpers
+    bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() const;
+
+    void _updateCompositingBits();
+};
+
 } // namespace keels
-#endif // RENDERING_OBJECT_H
