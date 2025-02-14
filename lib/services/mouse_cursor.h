@@ -30,7 +30,11 @@ public:
     MouseCursor(const MouseCursor&) = default;
     bool operator==(const MouseCursor& other) const;
 
-    virtual MouseCursorType getType() const;
+    virtual MouseCursorType getType() const{
+        return MouseCursorType::MouseCursorBase;
+    };
+
+    bool operator!=(const MouseCursor& other) const;
 
 protected:
     MouseCursor& operator=(const MouseCursor&) = default;

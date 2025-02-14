@@ -18,8 +18,6 @@ ServicesBinding::ServicesBinding() {
     initInstances();
 }
 
-ServicesBinding::~ServicesBinding() = default;
-
 ServicesBinding* ServicesBinding::getInstance() {
     // TODO 直接调用 foundation\binding.dart中  BindingBase.checkInstance(_instance)
     return instance_;
@@ -102,7 +100,7 @@ void ServicesBinding::initKeyboard() {
     keyboard_->syncKeyboardState();
 }
 
-std::future<void> handleSystemMessage(const std::any& systemMessage) {
+std::future<void> ServicesBinding::handleSystemMessage(const std::any& systemMessage) {
     return std::async(std::launch::async, []() {});
 }
 
@@ -111,18 +109,22 @@ void handleAccessibilityMsg(const std::any& accessibilityMessage) {
     std::cout << "Received message: " << message << std::endl;
 }
 
-std::future<void> handleAccessibilityMessage(const std::any& accessibilityMessage) {
+std::future<void> ServicesBinding::handleAccessibilityMessage(const std::any& accessibilityMessage) {
     return std::async(std::launch::async, handleAccessibilityMsg, accessibilityMessage);
 
 }
 
-std::future<std::optional<std::string>> handleLifecycleMessage(const std::optional<std::string>& message) {
-    return std::async(std::launch::async, [message]() -> std::optional<std::string> {
-        return std::nullopt;
+std::future<std::string> ServicesBinding::handleLifecycleMessage(const std::optional<std::string>& message) {
+    return std::async(std::launch::async, [message]() -> std::string {
+        if (message.has_value()) {
+            return message.value();
+        } else {
+            return std::string();
+        }
     });
 }
 
-std::future<std::any> handlePlatformMessage(const MethodCall& methodCall) {
+std::future<std::any> ServicesBinding::handlePlatformMessage(const MethodCall& methodCall) {
     return std::async(std::launch::async, [methodCall]() -> std::any {
         return std::any();
     });

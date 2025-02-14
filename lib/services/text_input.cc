@@ -22,7 +22,7 @@ std::optional<bool> TextInputType::getDecimal() const {
 }
 
 
-TextEditingValue::TextEditingValue(std::string text, int selection, int composing)
+TextEditingValue::TextEditingValue(std::string text, TextSelection selection, int composing)
     : text_(text), selection_(selection), composing_(composing) {}
 
 std::string TextEditingValue::getText() const {

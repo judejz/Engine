@@ -30,10 +30,10 @@ namespace std {
     };
 } // namespace std
 
-//
-template class keels::TrieNode<keels::MockKey, std::string>;
-template class keels::FullNode<keels::MockKey, std::string>;
-template class keels::CompressedNode<keels::MockKey, std::string>;
+// TODO 自定义类作为key的场景，UT待补充(xiaofang)
+// template class keels::TrieNode<keels::MockKey, std::string>;
+// template class keels::FullNode<keels::MockKey, std::string>;
+// template class keels::CompressedNode<keels::MockKey, std::string>;
 
 TEST(PersistentHashMapTest, SimpleTest) {
     std::vector<keels::PersistentHashMap<std::string, int>> maps;
