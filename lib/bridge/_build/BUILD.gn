@@ -21,6 +21,7 @@ import("//framework/commonlibrary_c_utils/_build/commonlibrary_c_utils.gni")
 ace_shared_library("cj_frontend_ffi") {
   deps = [
     # source files in bridge
+    "${bridge_src_root}/common:common",
     "${bridge_src_root}/cj_frontend:ffi",
     "${bridge_src_root}/declarative_frontend:js_view",
 
