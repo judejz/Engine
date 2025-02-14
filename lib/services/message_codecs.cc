@@ -6,7 +6,6 @@
 #include <cassert>
 #include <variant>
 #include <cstring>
-#include <cstdint>
 #include "third_party/json/include/nlohmann/json.hpp"
 
 namespace keels {

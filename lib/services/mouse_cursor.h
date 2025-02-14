@@ -34,9 +34,7 @@ public:
         return MouseCursorType::MouseCursorBase;
     };
 
-    bool operator!=(const MouseCursor& other) const {
-        return getType() != other.getType();
-    }
+    bool operator!=(const MouseCursor& other) const;
 
 protected:
     MouseCursor& operator=(const MouseCursor&) = default;
