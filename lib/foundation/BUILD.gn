@@ -28,6 +28,8 @@ source_set("foundation") {
   }
 
   sources = [
+    "persistent_hash_map.cc",
+    "persistent_hash_map.h",
     "debug.h",
     "debug.cc"
   ]
@@ -59,7 +61,9 @@ if (enable_unittests) {
     testonly = true
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
-    sources = []
+    sources = [
+      "persistent_hash_map_unittest.cc"
+    ]
 
     if (is_debug) {
       sources += ["debug_unittest.cc"]
