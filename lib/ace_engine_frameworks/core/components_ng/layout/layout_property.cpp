@@ -781,10 +781,10 @@ void LayoutProperty::SetHost(const WeakPtr<FrameNode>& host)
     host_ = host;
 }
 
-// RefPtr<FrameNode> LayoutProperty::GetHost() const
-// {
-//     return host_.Upgrade();
-// }
+RefPtr<FrameNode> LayoutProperty::GetHost() const
+{
+    return host_.Upgrade();
+}
 
 // void LayoutProperty::OnVisibilityUpdate(VisibleType visible, bool allowTransition)
 // {
