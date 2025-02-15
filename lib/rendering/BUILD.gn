@@ -28,6 +28,14 @@ source_set("rendering") {
   }
 
   sources = [
+    "binding.h",
+    "binding.cc",
+    "external.h",
+    "object.h",
+    "view.h",
+    "mouse_tracker.h",
+    "service_extensions.h",
+    "box.h",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -48,22 +56,26 @@ source_set("rendering") {
   ]
 }
 
-
 if (enable_unittests) {
-
+  test_fixtures("rendering_fixtures") {
+    fixtures = []
+  }
   executable("rendering_unittests") {
     testonly = true
 
-    public_configs = [ "//flutter:export_dynamic_symbols" ]
-
-    sources = [
-    ]
+    sources = []
+    
+    if (is_debug) {
+      sources += [
+        "binding_unittest.cc",
+        ]
+    }
 
     deps = [
       ":rendering",
+      ":rendering_fixtures",
       "//flutter/common",
       "//flutter/testing",
-      "//flutter/testing:dart",
     ]
   }
 }
