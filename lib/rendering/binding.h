@@ -1,0 +1,106 @@
+#ifndef RENDERING_BINDING_H
+#define RENDERING_BINDING_H
+
+#include "object.h"
+#include "view.h"
+#include "service_extensions.h"
+#include <optional>
+
+constexpr bool kFlutterMemoryAllocationsEnabled = false;
+constexpr bool kIsWeb = false;
+
+class _DefaultRootPipelineOwner : public PipelineOwner {
+public:
+    _DefaultRootPipelineOwner() : PipelineOwner(_onSemanticsUpdate) {}
+    void setRootNode(RenderObject* node) {
+        std::cout << "Cannot set a rootNode on the default root pipeline owner.";
+    }
+    static void _onSemanticsUpdate() {
+        assert(false);
+    }
+};
+
+class RendererBinding;
+class _BindingPipelineManifold : public PipelineManifold, ChangeNotifier {
+public:
+    _BindingPipelineManifold(RendererBinding* binding);
+
+    ~_BindingPipelineManifold();
+    void requestVisualUpdate();
+    bool getSemanticsEnabled() const;
+    void dispose();
+private:
+    RendererBinding* _binding;
+    std::function<void()> notifyListeners;
+};
+
+class RendererBinding : public ServicesBinding, public GestureBinding, public SemanticsBinding, public HitTestable {
+public:
+    void initInstances();
+    static RendererBinding& getInstance();
+    void initServiceExtensions();
+    PipelineOwner createRootPipelineOwner();
+    void addRenderView(RenderView& view);
+    void removeRenderView(RenderView& view);
+    void handleMetricsChanged();
+    void dispatchEvent(PointerEvent* event, HitTestResult* hitTestResult = nullptr);
+    void performSemanticsAction(SemanticsActionEvent action);
+    void _handleWebFirstFrame(Duration _);
+    void _handlePersistentFrameCallback(Duration timeStamp);
+    void _scheduleMouseTrackerUpdate();
+    void deferFirstFrame();
+    void allowFirstFrame();
+    void resetFirstFrameSent();
+    void initMouseTracker(std::optional<MouseTracker> tracker = std::nullopt);
+    std::future<void> performReassemble();
+    void hitTestInView(HitTestResult result, Offset position, int64_t viewId);
+    std::future<void> _forceRepaint();
+    std::string _debugCollectRenderTrees();
+protected:
+    void drawFrame();
+    bool sendFramesToEngine();
+    void handleTextScaleFactorChanged() { }
+    void handlePlatformBrightnessChanged() { }
+public:
+    bool semanticsEnabled;
+    PipelineOwner _rootPipelineOwner;
+    std::map<int64_t, RenderView*> renderViews;
+    PipelineManifold* _manifold;
+    bool _debugMouseTrackerUpdateScheduled = false;
+    int64_t _firstFrameDeferredCount = 0;
+    bool _firstFrameSent = false;
+    MouseTracker* mouseTracker;
+    static RendererBinding* instance_;
+};
+class PaintingBinding {
+
+};
+class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
+public:
+    static RendererBinding* ensureInitialized() {
+        if (instance_ == nullptr) {
+            RenderingFlutterBinding();
+        }
+        return instance_;
+    }
+};
+class _ReusableRenderView : public RenderView{
+public:
+    void prepareInitialFrame() {
+        if (_initialFramePrepared) {
+            return;
+        }
+        RenderView::prepareInitialFrame();
+        _initialFramePrepared = true;
+    }
+    void scheduleInitialSemantics() {
+        clearSemantics();
+        RenderView::scheduleInitialSemantics();
+    }
+    void dispose() {
+        // TODO clear all children
+    }
+public:
+    bool _initialFramePrepared = false;
+};
+#endif // RENDERING_BINDING_H
