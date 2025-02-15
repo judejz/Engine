@@ -1171,8 +1171,9 @@ ScrollablePattern::~ScrollablePattern()
 //     }
 // }
 
-// void ScrollablePattern::SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy)
-// {
+void ScrollablePattern::SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy)
+{
+// [TODO]
 //     CHECK_NULL_VOID(scrollBarProxy);
 //     auto scrollFunction = [weak = WeakClaim(this)](double offset, int32_t source, bool nestedScroll) {
 //         if (source != SCROLL_FROM_START) {
@@ -1222,7 +1223,7 @@ ScrollablePattern::~ScrollablePattern()
 //         std::move(scrollPageCallback) };
 //     scrollBarProxy->RegisterScrollableNode(nodeInfo);
 //     scrollBarProxy_ = scrollBarProxy;
-// }
+}
 
 // RefPtr<ScrollBarOverlayModifier> ScrollablePattern::CreateOverlayModifier()
 // {
@@ -3408,21 +3409,22 @@ ScrollablePattern::~ScrollablePattern()
 
 void ScrollablePattern::AddScrollableFrameInfo(int32_t scrollSource)
 {
+    if (scrollableFrameInfos_.size() >= SCROLLABLE_FRAME_INFO_COUNT) {
+        scrollableFrameInfos_.pop_front();
+    }
+    uint32_t canOverScrollInfo = IsScrollableSpringEffect();
+    canOverScrollInfo = (canOverScrollInfo << 1) | IsScrollable();
     // [TODO]
-    // if (scrollableFrameInfos_.size() >= SCROLLABLE_FRAME_INFO_COUNT) {
-    //     scrollableFrameInfos_.pop_front();
-    // }
-    // uint32_t canOverScrollInfo = IsScrollableSpringEffect();
-    // canOverScrollInfo = (canOverScrollInfo << 1) | IsScrollable();
     // canOverScrollInfo = (canOverScrollInfo << 1) | ScrollableIdle();
     // canOverScrollInfo = (canOverScrollInfo << 1) | animateOverScroll_;
     // canOverScrollInfo = (canOverScrollInfo << 1) | animateCanOverScroll_;
-    // scrollableFrameInfos_.push_back(ScrollableFrameInfo({
-    //     .scrollStateTime_ = GetSysTimestamp(),
-    //     .scrollState_ = scrollSource,
-    //     .canOverScroll_ = lastCanOverScroll_,
-    //     .canOverScrollInfo_ = canOverScrollInfo,
-    // }));
+    scrollableFrameInfos_.push_back(ScrollableFrameInfo({
+        // [TODO] need to import time_utils
+        // .scrollStateTime_ = GetSysTimestamp(),
+        .scrollState_ = scrollSource,
+        .canOverScroll_ = lastCanOverScroll_,
+        .canOverScrollInfo_ = canOverScrollInfo,
+    }));
 }
 
 // void ScrollablePattern::GetEdgeEffectDumpInfo()

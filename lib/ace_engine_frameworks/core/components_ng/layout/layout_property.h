@@ -290,7 +290,7 @@ public:
 //     MarginPropertyF CreateMarginWithoutCache();
 
     void SetHost(const WeakPtr<FrameNode>& host);
-//     RefPtr<FrameNode> GetHost() const;
+    RefPtr<FrameNode> GetHost() const;
 //     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsBindOverlay, bool, PROPERTY_UPDATE_MEASURE);
 //     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(Visibility, VisibleType);
 

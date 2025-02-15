@@ -27,7 +27,7 @@
 
 // [TODO]
 // #include "base/geometry/calc_dimension.h"
-// #include "base/geometry/dimension.h"
+#include "base/geometry/dimension.h"
 // #include "base/utils/linear_map.h"
 // #include "base/utils/utils.h"
 
@@ -314,44 +314,44 @@ inline double StringToDouble(const std::string& value)
 //     }
 // }
 
-// static Dimension StringToDimensionWithUnit(const std::string& value, DimensionUnit defaultUnit = DimensionUnit::PX,
-//     float defaultValue = 0.0f, bool isCalc = false)
-// {
-//     errno = 0;
-//     if (std::strcmp(value.c_str(), "auto") == 0) {
-//         return Dimension(defaultValue, DimensionUnit::AUTO);
-//     }
-//     char* pEnd = nullptr;
-//     double result = std::strtod(value.c_str(), &pEnd);
-//     if (pEnd == value.c_str() || errno == ERANGE) {
-//         return Dimension(defaultValue, defaultUnit);
-//     }
-//     if (pEnd != nullptr) {
-//         if (std::strcmp(pEnd, "%") == 0) {
-//             // Parse percent, transfer from [0, 100] to [0, 1]
-//             return Dimension(result / 100.0, DimensionUnit::PERCENT);
-//         }
-//         if (std::strcmp(pEnd, "px") == 0) {
-//             return Dimension(result, DimensionUnit::PX);
-//         }
-//         if (std::strcmp(pEnd, "vp") == 0) {
-//             return Dimension(result, DimensionUnit::VP);
-//         }
-//         if (std::strcmp(pEnd, "fp") == 0) {
-//             return Dimension(result, DimensionUnit::FP);
-//         }
-//         if (std::strcmp(pEnd, "lpx") == 0) {
-//             return Dimension(result, DimensionUnit::LPX);
-//         }
-//         if ((std::strcmp(pEnd, "\0") == 0) && isCalc) {
-//             return Dimension(result, DimensionUnit::NONE);
-//         }
-//         if (isCalc) {
-//             return Dimension(result, DimensionUnit::INVALID);
-//         }
-//     }
-//     return Dimension(result, defaultUnit);
-// }
+static Dimension StringToDimensionWithUnit(const std::string& value, DimensionUnit defaultUnit = DimensionUnit::PX,
+    float defaultValue = 0.0f, bool isCalc = false)
+{
+    errno = 0;
+    if (std::strcmp(value.c_str(), "auto") == 0) {
+        return Dimension(defaultValue, DimensionUnit::AUTO);
+    }
+    char* pEnd = nullptr;
+    double result = std::strtod(value.c_str(), &pEnd);
+    if (pEnd == value.c_str() || errno == ERANGE) {
+        return Dimension(defaultValue, defaultUnit);
+    }
+    if (pEnd != nullptr) {
+        if (std::strcmp(pEnd, "%") == 0) {
+            // Parse percent, transfer from [0, 100] to [0, 1]
+            return Dimension(result / 100.0, DimensionUnit::PERCENT);
+        }
+        if (std::strcmp(pEnd, "px") == 0) {
+            return Dimension(result, DimensionUnit::PX);
+        }
+        if (std::strcmp(pEnd, "vp") == 0) {
+            return Dimension(result, DimensionUnit::VP);
+        }
+        if (std::strcmp(pEnd, "fp") == 0) {
+            return Dimension(result, DimensionUnit::FP);
+        }
+        if (std::strcmp(pEnd, "lpx") == 0) {
+            return Dimension(result, DimensionUnit::LPX);
+        }
+        if ((std::strcmp(pEnd, "\0") == 0) && isCalc) {
+            return Dimension(result, DimensionUnit::NONE);
+        }
+        if (isCalc) {
+            return Dimension(result, DimensionUnit::INVALID);
+        }
+    }
+    return Dimension(result, defaultUnit);
+}
 
 // inline CalcDimension StringToCalcDimension(
 //     const std::string& value, bool useVp = false, DimensionUnit defaultUnit = DimensionUnit::PX)
