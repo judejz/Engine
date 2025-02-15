@@ -12,6 +12,9 @@ source_set("gestures") {
     "arena.h",
     "constants.h",
     "debug.h",
+    "duration.h",
+    "events.cc",
+    "events.h",
     "gesture_binding.h",
     "gesture_detector.cc",
     "gesture_detector.h",
@@ -26,7 +29,7 @@ source_set("gestures") {
     "lsq_solver.h",
     "platform_dispatcher.cc",
     "platform_dispatcher.h",
-    "pointer_event.h",
+    # "pointer_event.h",
     "pointer_router.cc",
     "pointer_router.h",
     "pointer_signal_resolver.cc",
@@ -98,6 +101,7 @@ if (enable_unittests) {
 
     deps = [
       ":gestures_unittests_lib",
+      ":gestures_fixtures",
       "$dart_src/runtime/bin:elf_loader",
       "//flutter/common",
       "//flutter/impeller",
