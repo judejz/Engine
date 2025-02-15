@@ -1,3 +1,6 @@
+#ifndef LSQ_SOLVER_H
+#define LSQ_SOLVER_H
+
 #include <cmath>
 #include <iostream>
 #include <optional>
@@ -72,3 +75,4 @@ private:
     static constexpr double precisionErrorTolerance = 1e-10;
 };
 }  // namespace keels
+#endif  // LSQ_SOLVER_H

@@ -1,8 +1,7 @@
 #pragma once
 #include <array>
 #include <cmath>
-
-#include <cmath>
+#include <optional>
 #include <iostream>
 
 namespace keels {
@@ -190,11 +189,12 @@ public:
         return result;
     }
 
-    void scale(double x, double y, double z) {
+    // TODO: Scale this matrix by a [Vector3], [Vector4], or x,y,z !!!
+    void scale(double x, std::optional<double> y = std::nullopt, std::optional<double> z = std::nullopt) {
         Matrix4 scaleMatrix;
         scaleMatrix.data[0][0] = x;
-        scaleMatrix.data[1][1] = y;
-        scaleMatrix.data[2][2] = z;
+        scaleMatrix.data[1][1] = y == std::nullopt ? x : y.value();
+        scaleMatrix.data[2][2] = z == std::nullopt ? x : z.value();
         *this = multiply(scaleMatrix);
     }
 
@@ -288,8 +288,11 @@ public:
 
     // Perspective transformation (example implementation)
     Vector3 perspectiveTransform(const Vector3& v) const {
-        // Example transformation: scale by 2 in x, y, z
-        return Vector3(v.x * 2, v.y * 2, v.z * 2);
+        auto w_ = 1.0 / (data[0][3] * v.x + data[1][3] * v.y + data[2][3] * v.z + data[3][3]);
+        auto x_ = w_ * (data[0][0] * v.x + data[1][0] * v.y + data[2][0] * v.z + data[3][0]);
+        auto y_ = w_ * (data[0][1] * v.x + data[1][1] * v.y + data[2][1] * v.z + data[3][1]);
+        auto z_ = w_ * (data[0][2] * v.x + data[1][2] * v.y + data[2][2] * v.z + data[3][2]);
+        return Vector3(x_, y_, z_);
     }
 
     static Matrix4 zero() {
