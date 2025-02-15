@@ -70,6 +70,19 @@ config("export_dynamic_test_symbols") {
   }
 }
 
+config("asio_config") {
+  include_dirs = [ "//flutter/third_party/asio/include" ]
+  defines = [ 
+    "ASIO_STANDALONE",
+    "ASIO_NO_EXCEPTIONS",
+    "ASIO_NO_TYPEID"
+  ]
+
+  #if (is_linux) {
+  #  libs += [ "boost_system" ]
+  #}
+}
+
 group("flutter") {
   testonly = true
 
@@ -192,6 +205,7 @@ group("unittests") {
       "//flutter/flow:flow_unittests",
       "//flutter/fml:fml_arc_unittests",
       "//flutter/fml:fml_unittests",
+      "//flutter/lib/base:base_unittests",
       "//flutter/lib/ui:ui_unittests",
       "//flutter/lib/foundation:foundation_unittests",
       "//flutter/lib/scheduler:scheduler_unittests",
