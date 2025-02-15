@@ -12,7 +12,9 @@ source_set("base") {
     "geometry.h",
     "duration.h",
     "matrix4.h",
-    "stopwatch.h"
+    "stopwatch.h",
+    "function_wrapper.h",
+    "future.h",
   ]
 }
 
@@ -21,7 +23,9 @@ if (enable_unittests) {
     testonly = true
 
     sources = [
-      "ut/stopwatch_unittest.cc"
+      "ut/stopwatch_unittest.cc",
+      "ut/future_unittests.cc",
+      "ut/function_wrapper_unittests.cc"
     ]
 
     include_dirs = [
