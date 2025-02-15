@@ -57,6 +57,7 @@ public:
 
     ~LayoutProperty() override = default;
 
+// [TODO]
 //     virtual RefPtr<LayoutProperty> Clone() const;
 
 //     virtual void Reset();
@@ -92,6 +93,7 @@ public:
         return padding_;
     }
 
+// [TODO]
 //     const std::unique_ptr<PaddingProperty>& GetSafeAreaPaddingProperty() const
 //     {
 //         return safeAreaPadding_;
@@ -122,6 +124,7 @@ public:
         return calcLayoutConstraint_;
     }
 
+// [TODO]
 //     const std::unique_ptr<FlexItemProperty>& GetFlexItemProperty() const
 //     {
 //         return flexItemProperty_;
@@ -134,6 +137,7 @@ public:
 
     TextDirection GetNonAutoLayoutDirection() const;
 
+// [TODO]
 //     RefPtr<GeometryTransition> GetGeometryTransition() const
 //     {
 //         return geometryTransition_.Upgrade();
@@ -146,6 +150,7 @@ public:
 
 //     void LocalizedPaddingOrMarginChange(const PaddingProperty& value, std::unique_ptr<PaddingProperty>& padding);
     void UpdatePadding(const PaddingProperty& value);
+// [TODO]
 //     void UpdateSafeAreaPadding(const PaddingProperty& value);
 //     void ResetSafeAreaPadding();
 
@@ -201,7 +206,7 @@ public:
     void UpdateUserDefinedIdealSize(const CalcSize& value);
 
     void ClearUserDefinedIdealSize(bool clearWidth, bool clearHeight);
-
+// [TODO]
 //     virtual void UpdateCalcMinSize(const CalcSize& value);
 
 //     virtual void UpdateCalcMaxSize(const CalcSize& value);
@@ -290,11 +295,13 @@ public:
 //     MarginPropertyF CreateMarginWithoutCache();
 
     void SetHost(const WeakPtr<FrameNode>& host);
-//     RefPtr<FrameNode> GetHost() const;
+    RefPtr<FrameNode> GetHost() const;
+// [TODO]
 //     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(IsBindOverlay, bool, PROPERTY_UPDATE_MEASURE);
 //     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP_GET(Visibility, VisibleType);
 
-// public:
+public:
+// [TODO]
 //     void UpdateVisibility(const VisibleType& value, bool allowTransition = false);
 //     void OnVisibilityUpdate(VisibleType visible, bool allowTransition = false);
 
@@ -398,10 +405,11 @@ public:
 
 protected:
     void UpdateLayoutProperty(const LayoutProperty* layoutProperty);
-
+// [TODO]
 //     virtual void Clone(RefPtr<LayoutProperty> layoutProperty) const;
 
 private:
+// [TODO]
 //     // This will call after ModifyLayoutConstraint.
 //     void CheckSelfIdealSize(const LayoutConstraintF& parentConstraint, const SizeF& originMax);
 
