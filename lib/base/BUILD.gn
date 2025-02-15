@@ -16,16 +16,27 @@ source_set("base") {
     "lerp.h",
     "matrix4.h",
     "stopwatch.h",
-    "stopwatch.cc"
+    "stopwatch.cc",
+    "function_wrapper.h",
+    "future.h",
   ]
+  include_dirs = [
+    "//flutter/third_party/asio/include"
+  ]
+  public_configs = [ "//flutter:asio_config" ]
 }
 
 if (enable_unittests) {
+  test_fixtures("base_fixtures") {
+    fixtures = []
+  }
   source_set("base_unittests_lib") {
     testonly = true
 
     sources = [
-      "ut/stopwatch_unittest.cc"
+      "ut/stopwatch_unittest.cc",
+      "ut/future_unittests.cc",
+      "ut/function_wrapper_unittests.cc"
     ]
 
     include_dirs = [
@@ -34,12 +45,14 @@ if (enable_unittests) {
 
     deps = [
       ":base",
+      ":base_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/third_party/tonic",
       "//flutter/testing",
       "//third_party/googletest:gtest",
     ]
+    public_configs = [ "//flutter:asio_config" ]
   }
 
   executable("base_unittests") {
