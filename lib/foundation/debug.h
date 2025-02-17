@@ -8,9 +8,14 @@
 #include <optional>
 #include <cassert>
 #include <unordered_map>
+#include <memory>
+#include <future>
 
+namespace keels {
 // Define types and constants
 enum class Brightness { light, dark };
+extern std::unordered_map<Brightness, std::string> brightnessName;
+std::string brightnessToString(Brightness brightness);
 
 using DebugPrintCallback = std::function<void(const std::string&)>;
 
@@ -44,22 +49,22 @@ DebugPrintWrapper registerDebugPrintCallback(DebugPrintCallback callback);
 
 // Declare global variables
 extern DebugPrintWrapper debugPrint;
-extern Brightness* debugBrightnessOverride;
+extern std::shared_ptr<Brightness> debugBrightnessOverride;
 extern int* debugDoublePrecision;
 extern bool debugInstrumentationEnabled;
-extern std::string* activeDevToolsServerAddress;
-extern std::string* connectedVmServiceUri;
+extern std::shared_ptr<std::string> activeDevToolsServerAddress;
+extern std::shared_ptr<std::string> connectedVmServiceUri;
 
 // Declare functions
 void debugPrintThrottled(const std::string& message);
 bool debugAssertAllFoundationVarsUnset(const std::string& reason, DebugPrintWrapper debugPrintOverride = DebugPrintWrapper(nullptr, -1));
 
-// 将模板函数的定义放在头文件中
 template <typename T>
-std::optional<T> debugInstrumentAction(const std::string& description, std::function<std::optional<T>()> action) {
+std::shared_future<std::optional<T>> debugInstrumentAction(const std::string& description, std::function<std::future<std::optional<T>>()> action) {
     if (debugInstrumentationEnabled) {
         auto start = std::chrono::high_resolution_clock::now();
-        std::optional<T> result = action(); // Call the action
+        std::shared_future<std::optional<T>> future = action().share(); // Call the action
+        std::optional<T> result = future.get();
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> elapsed = end - start;
         if (result.has_value()) {
@@ -67,12 +72,13 @@ std::optional<T> debugInstrumentAction(const std::string& description, std::func
         } else {
             debugPrint.call("Action \"" + description + "\" failed");
         }
-        return result;
+        return future;
     } else {
-        return action(); // Call the action without instrumentation
+        return action().share(); // Call the action without instrumentation
     }
 }
 
 std::string debugFormatDouble(double value);
+} // namespace keels
 
 #endif // DEBUG_H
