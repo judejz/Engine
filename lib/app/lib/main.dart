@@ -137,6 +137,6 @@ void main() {
     startCall();
     print("end CJ");
   } catch (e) {
-    print('main Error: %e');
+    print('main Error: $e');
   }
 }

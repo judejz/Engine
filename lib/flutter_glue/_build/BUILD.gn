@@ -27,9 +27,15 @@ ace_shared_library("flutter_glue") {
     "cangjie-runtime"
   ]
 
-  ldflags = [
-    "-L", rebase_path("//third_party/cangjie/runtime/lib/linux_ohos_aarch64_llvm")
-  ]
+  if (is_ohos) {
+    ldflags = [
+      "-L", rebase_path("//third_party/cangjie/runtime/lib/linux_ohos_aarch64_llvm")
+    ]
+  } else if (is_android) {
+    ldflags = [
+      "-L", rebase_path("//third_party/cangjie-0.59.4-android/cangjie/runtime/lib/linux_hos${api_version}_aarch64_llvm")
+    ]
+  }
 
   output_dir = bridge_out_dir
   output_name = target_name
