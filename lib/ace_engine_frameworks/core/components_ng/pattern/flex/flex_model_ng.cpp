@@ -14,67 +14,71 @@
  */
 
 #include "core/components_ng/pattern/flex/flex_model_ng.h"
-
-// #include "core/components_ng/pattern/flex/flex_layout_pattern.h"
+#include "core/components_ng/pattern/flex/flex_layout_pattern.h"
+//[TODO] add
+#include "core/components_ng/base/view_stack_processor.h"
 
 namespace OHOS::Ace::NG {
 
-// void FlexModelNG::CreateFlexRow()
-// {
-//     auto* stack = ViewStackProcessor::GetInstance();
-//     auto nodeId = stack->ClaimNodeId();
-//     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLEX_ETS_TAG, nodeId);
-//     auto childFrameNode = FrameNode::GetFrameNode(V2::FLEX_ETS_TAG, nodeId);
-//     if (!childFrameNode) {
-//         auto frameNode = FrameNode::GetOrCreateFrameNode(
-//             V2::FLEX_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FlexLayoutPattern>(); });
-//         stack->Push(frameNode);
+void FlexModelNG::CreateFlexRow()
+{
+    auto* stack = ViewStackProcessor::GetInstance();
+    auto nodeId = stack->ClaimNodeId();
+    // [TODO] need to add log
+    // ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLEX_ETS_TAG, nodeId);
+    auto childFrameNode = FrameNode::GetFrameNode(V2::FLEX_ETS_TAG, nodeId);
+    if (!childFrameNode) {
+        auto frameNode = FrameNode::GetOrCreateFrameNode(
+            V2::FLEX_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FlexLayoutPattern>(); });
+        stack->Push(frameNode);
 
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, FlexDirection, FlexDirection::ROW);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAxisAlign, FlexAlign::FLEX_START);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAxisAlign, FlexAlign::FLEX_START);
-//         return;
-//     }
-//     stack->Push(childFrameNode);
-//     auto pattern = childFrameNode->GetPattern<FlexLayoutPattern>();
-//     if (!pattern->GetIsWrap()) {
-//         return;
-//     }
-//     // wrap to flex
-//     pattern->SetIsWrap(false);
-//     auto layoutProperty = pattern->GetLayoutProperty<FlexLayoutProperty>();
-//     CHECK_NULL_VOID(layoutProperty);
-//     layoutProperty->ResetWrapLayoutAttribute();
-// }
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, FlexDirection, FlexDirection::ROW);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAxisAlign, FlexAlign::FLEX_START);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAxisAlign, FlexAlign::FLEX_START);
+        return;
+    }
+    stack->Push(childFrameNode);
+    auto pattern = childFrameNode->GetPattern<FlexLayoutPattern>();
+    if (!pattern->GetIsWrap()) {
+        return;
+    }
+    // wrap to flex
+    pattern->SetIsWrap(false);
+    auto layoutProperty = pattern->GetLayoutProperty<FlexLayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->ResetWrapLayoutAttribute();
+}
 
-// void FlexModelNG::CreateWrap()
-// {
-//     auto* stack = ViewStackProcessor::GetInstance();
-//     auto nodeId = stack->ClaimNodeId();
-//     ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLEX_ETS_TAG, nodeId);
-//     auto childFrameNode = FrameNode::GetFrameNode(V2::FLEX_ETS_TAG, nodeId);
-//     if (!childFrameNode) {
-//         auto frameNode = FrameNode::GetOrCreateFrameNode(
-//             V2::FLEX_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FlexLayoutPattern>(true); });
-//         stack->Push(frameNode);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, WrapDirection, WrapDirection::HORIZONTAL);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, Alignment, WrapAlignment::START);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAlignment, WrapAlignment::START);
-//         ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAlignment, WrapAlignment::START);
-//         return;
-//     }
-//     stack->Push(childFrameNode);
-//     auto pattern = childFrameNode->GetPattern<FlexLayoutPattern>();
-//     if (pattern->GetIsWrap()) {
-//         return;
-//     }
-//     // flex to wrap
-//     pattern->SetIsWrap(true);
-//     auto layoutProperty = childFrameNode->GetLayoutProperty<FlexLayoutProperty>();
-//     CHECK_NULL_VOID(layoutProperty);
-//     layoutProperty->ResetFlexLayoutAttribute();
-// }
+void FlexModelNG::CreateWrap()
+{
+    auto* stack = ViewStackProcessor::GetInstance();
+    auto nodeId = stack->ClaimNodeId();
+    // [TODO] need to add log
+    // ACE_LAYOUT_SCOPED_TRACE("Create[%s][self:%d]", V2::FLEX_ETS_TAG, nodeId);
+    auto childFrameNode = FrameNode::GetFrameNode(V2::FLEX_ETS_TAG, nodeId);
+    if (!childFrameNode) {
+        auto frameNode = FrameNode::GetOrCreateFrameNode(
+            V2::FLEX_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<FlexLayoutPattern>(true); });
+        stack->Push(frameNode);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, WrapDirection, WrapDirection::HORIZONTAL);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, Alignment, WrapAlignment::START);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAlignment, WrapAlignment::START);
+        ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAlignment, WrapAlignment::START);
+        return;
+    }
+    stack->Push(childFrameNode);
+    auto pattern = childFrameNode->GetPattern<FlexLayoutPattern>();
+    if (pattern->GetIsWrap()) {
+        return;
+    }
+    // flex to wrap
+    pattern->SetIsWrap(true);
+    auto layoutProperty = childFrameNode->GetLayoutProperty<FlexLayoutProperty>();
+    CHECK_NULL_VOID(layoutProperty);
+    layoutProperty->ResetFlexLayoutAttribute();
+}
 
+// [TODO]
 // RefPtr<FrameNode> FlexModelNG::CreateFrameNode(int32_t nodeId)
 // {
 //     auto frameNode = FrameNode::CreateFrameNode(
@@ -87,53 +91,54 @@ namespace OHOS::Ace::NG {
 //     return frameNode;
 // }
 
-// void FlexModelNG::SetDirection(FlexDirection direction)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, FlexDirection, direction);
-// }
+void FlexModelNG::SetDirection(FlexDirection direction)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, FlexDirection, direction);
+}
 
-// void FlexModelNG::SetWrapDirection(WrapDirection direction)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, WrapDirection, direction);
-// }
+void FlexModelNG::SetWrapDirection(WrapDirection direction)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, WrapDirection, direction);
+}
 
-// void FlexModelNG::SetMainAxisAlign(FlexAlign align)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAxisAlign, align);
-// }
+void FlexModelNG::SetMainAxisAlign(FlexAlign align)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAxisAlign, align);
+}
 
-// void FlexModelNG::SetWrapMainAlignment(WrapAlignment value)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAlignment, value);
-// }
+void FlexModelNG::SetWrapMainAlignment(WrapAlignment value)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, MainAlignment, value);
+}
 
-// void FlexModelNG::SetCrossAxisAlign(FlexAlign align)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAxisAlign, align);
-// }
+void FlexModelNG::SetCrossAxisAlign(FlexAlign align)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAxisAlign, align);
+}
 
-// void FlexModelNG::SetWrapCrossAlignment(WrapAlignment value)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAlignment, value);
-// }
+void FlexModelNG::SetWrapCrossAlignment(WrapAlignment value)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, CrossAlignment, value);
+}
 
-// void FlexModelNG::SetWrapAlignment(WrapAlignment value)
-// {
-//     ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, Alignment, value);
-// }
+void FlexModelNG::SetWrapAlignment(WrapAlignment value)
+{
+    ACE_UPDATE_LAYOUT_PROPERTY(FlexLayoutProperty, Alignment, value);
+}
 
-// void FlexModelNG::SetAlignItems(int32_t value)
-// {
-//     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
-//     CHECK_NULL_VOID(frameNode);
-//     auto pattern = frameNode->GetPattern<FlexLayoutPattern>();
-//     if (!pattern->GetIsWrap()) {
-//         SetCrossAxisAlign(static_cast<FlexAlign>(value));
-//         return;
-//     }
-//     SetWrapCrossAlignment(static_cast<WrapAlignment>(value));
-// }
+void FlexModelNG::SetAlignItems(int32_t value)
+{
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    CHECK_NULL_VOID(frameNode);
+    auto pattern = frameNode->GetPattern<FlexLayoutPattern>();
+    if (!pattern->GetIsWrap()) {
+        SetCrossAxisAlign(static_cast<FlexAlign>(value));
+        return;
+    }
+    SetWrapCrossAlignment(static_cast<WrapAlignment>(value));
+}
 
+// [TODO]
 // void FlexModelNG::SetJustifyContent(int32_t value)
 // {
 //     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();

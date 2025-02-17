@@ -46,29 +46,28 @@ class ACE_FORCE_EXPORT FlexModel {
 public:
     static FlexModel* GetInstance();
     virtual ~FlexModel() = default;
-    // [TODO]
-    // virtual void CreateFlexRow() = 0;
+    
+    virtual void CreateFlexRow() = 0;
 
-    // virtual void CreateWrap() = 0;
+    virtual void CreateWrap() = 0;
 
-    // virtual void SetDirection(FlexDirection direction) = 0;
-    // virtual void SetWrapDirection(WrapDirection direction) = 0;
+    virtual void SetDirection(FlexDirection direction) = 0;
+    virtual void SetWrapDirection(WrapDirection direction) = 0;
 
-    // virtual void SetMainAxisAlign(FlexAlign flexAlign) = 0;
-    // virtual void SetWrapMainAlignment(WrapAlignment value) = 0;
+    virtual void SetMainAxisAlign(FlexAlign flexAlign) = 0;
+    virtual void SetWrapMainAlignment(WrapAlignment value) = 0;
 
-    // virtual void SetCrossAxisAlign(FlexAlign flexAlign) = 0;
-    // virtual void SetWrapCrossAlignment(WrapAlignment value) = 0;
+    virtual void SetCrossAxisAlign(FlexAlign flexAlign) = 0;
+    virtual void SetWrapCrossAlignment(WrapAlignment value) = 0;
 
-    // virtual void SetAlignItems(int32_t value) = 0;
-    // virtual void SetWrapAlignment(WrapAlignment value) = 0;
+    virtual void SetAlignItems(int32_t value) = 0;
+    virtual void SetWrapAlignment(WrapAlignment value) = 0;
 
-    // [TODO]
     virtual void SetHasHeight() = 0;
     virtual void SetHasWidth() = 0;
-    // virtual void SetFlexWidth() = 0;
-    // virtual void SetFlexHeight() = 0;
-
+    virtual void SetFlexWidth() = 0;
+    virtual void SetFlexHeight() = 0;
+    // [TODO]
     // virtual void SetJustifyContent(int32_t value) = 0;
 
     // virtual void SetAlignContent(int32_t value) = 0;

@@ -23,31 +23,30 @@ namespace OHOS::Ace::NG {
 
 class ACE_EXPORT FlexModelNG : public FlexModel {
 public:
+    void CreateFlexRow() override;
+
+    void CreateWrap() override;
+
+    void SetDirection(FlexDirection direction) override;
+    void SetWrapDirection(WrapDirection direction) override;
+
+    void SetMainAxisAlign(FlexAlign align) override;
+    void SetWrapMainAlignment(WrapAlignment value) override;
+
+    void SetCrossAxisAlign(FlexAlign align) override;
+    void SetWrapCrossAlignment(WrapAlignment value) override;
+
+    void SetAlignItems(int32_t value) override;
+    void SetWrapAlignment(WrapAlignment value) override;
     // [TODO]
-    // void CreateFlexRow() override;
-
-    // void CreateWrap() override;
-
-    // void SetDirection(FlexDirection direction) override;
-    // void SetWrapDirection(WrapDirection direction) override;
-
-    // void SetMainAxisAlign(FlexAlign align) override;
-    // void SetWrapMainAlignment(WrapAlignment value) override;
-
-    // void SetCrossAxisAlign(FlexAlign align) override;
-    // void SetWrapCrossAlignment(WrapAlignment value) override;
-
-    // void SetAlignItems(int32_t value) override;
-    // void SetWrapAlignment(WrapAlignment value) override;
     // void SetMainSpace(const std::optional<Dimension>& space) override;
     // void SetCrossSpace(const std::optional<Dimension>& space) override;
 
     void SetHasHeight() override {};
     void SetHasWidth() override {};
-    // [TODO]
-    // void SetFlexWidth() override {};
-    // void SetFlexHeight() override {};
-
+    void SetFlexWidth() override {};
+    void SetFlexHeight() override {};
+     // [TODO]
     // void SetJustifyContent(int32_t value) override;
 
     // void SetAlignContent(int32_t value) override;
