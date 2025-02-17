@@ -1,15 +1,25 @@
 #include "debug.h"
 
+namespace keels {
 // Define global variables
 std::unordered_map<int, DebugPrintCallback> callbackRegistry;
 int nextId = 0; // Counter for generating unique IDs
 
+std::unordered_map<Brightness, std::string> brightnessName = {
+    {Brightness::light, "light"},
+    {Brightness::dark, "dark"}
+};
+
+std::string brightnessToString(Brightness brightness) {
+    return brightnessName[brightness];
+}
+
 DebugPrintWrapper debugPrint = registerDebugPrintCallback([](const std::string& message) { std::cout << message << std::endl; });
-Brightness* debugBrightnessOverride = nullptr;
+std::shared_ptr<Brightness> debugBrightnessOverride = nullptr;
 int* debugDoublePrecision = nullptr;
 bool debugInstrumentationEnabled = false;
-std::string* activeDevToolsServerAddress = nullptr;
-std::string* connectedVmServiceUri = nullptr;
+std::shared_ptr<std::string> activeDevToolsServerAddress = nullptr;
+std::shared_ptr<std::string> connectedVmServiceUri = nullptr;
 
 // Register a callback and return a wrapper
 DebugPrintWrapper registerDebugPrintCallback(DebugPrintCallback callback) {
@@ -50,3 +60,4 @@ std::string debugFormatDouble(double value) {
         return std::string(buffer);
     }
 }
+} // namespace keels
