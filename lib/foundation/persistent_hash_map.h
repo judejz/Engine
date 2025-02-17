@@ -1,5 +1,5 @@
-#ifndef PERSISTENT_HASH_MAP_H
-#define PERSISTENT_HASH_MAP_H
+#ifndef FLUTTER_LIB_FOUNDATION_PERSISTENT_HASH_MAP_H_
+#define FLUTTER_LIB_FOUNDATION_PERSISTENT_HASH_MAP_H_
 
 #include <any>
 #include <iostream>
@@ -306,4 +306,4 @@ namespace keels {
     };
 
 } // namespace keels
-#endif // PERSISTENT_HASH_MAP_H
+#endif // FLUTTER_LIB_FOUNDATION_PERSISTENT_HASH_MAP_H_
