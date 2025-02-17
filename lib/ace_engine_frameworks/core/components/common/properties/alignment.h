@@ -16,7 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_ALIGNMENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_ALIGNMENT_H
 
+#include <optional> // [TODO] may not be necessary
 #include <string>
+#include <unordered_map> // [TODO] may not be necessary
 
 // [TODO] remove
 // #include "base/geometry/ng/offset_t.h"
