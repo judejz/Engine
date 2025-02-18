@@ -24,6 +24,8 @@ class Picture : public RefCountedDartWrappable<Picture> {
       Dart_Handle dart_handle,
       sk_sp<DisplayList> display_list);
 
+  static fml::RefPtr<Picture> CreateAndAssociateWithDartWrapper(sk_sp<DisplayList> display_list);
+
   sk_sp<DisplayList> display_list() const { return display_list_; }
 
   Dart_Handle toImage(uint32_t width,

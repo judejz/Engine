@@ -40,6 +40,8 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   static Dart_Handle init(Dart_Handle buffer_handle,
                           Dart_Handle data,
                           Dart_Handle callback_handle);
+                          
+  static fml::RefPtr<flutter::ImmutableBuffer> init2(std::vector<uint8_t> data);
 
   /// Initializes a new ImmutableData from an asset matching a provided
   /// asset string.

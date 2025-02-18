@@ -37,6 +37,22 @@ void CanvasPathMeasure::Create(Dart_Handle wrapper,
   pathMeasure->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<CanvasPathMeasure> CanvasPathMeasure::Create2(
+    const CanvasPath* path,
+    bool forceClosed) {
+  fml::RefPtr<CanvasPathMeasure> pathMeasure =
+      fml::MakeRefCounted<CanvasPathMeasure>();
+  if (path) {
+    const SkPath& skPath = path->path();
+    SkScalar resScale = 1;
+    pathMeasure->path_measure_ =
+        std::make_unique<SkContourMeasureIter>(skPath, forceClosed, resScale);
+  } else {
+    pathMeasure->path_measure_ = std::make_unique<SkContourMeasureIter>();
+  }
+  return pathMeasure;
+}
+
 CanvasPathMeasure::CanvasPathMeasure() {}
 
 CanvasPathMeasure::~CanvasPathMeasure() {}
@@ -79,6 +95,31 @@ tonic::Float32List CanvasPathMeasure::getPosTan(int contour_index,
   return posTan;
 }
 
+std::vector<float> CanvasPathMeasure::getPosTan2(int contour_index,
+                                                 double distance) {
+  std::vector<float> posTan(5);
+  posTan[0] = 0;
+  if (static_cast<std::vector<sk_sp<SkContourMeasure>>::size_type>(
+          contour_index) >= measures_.size()) {
+    return posTan;
+  }
+
+  SkPoint pos;
+  SkVector tan;
+  float fdistance = SafeNarrow(distance);
+  bool success = measures_[contour_index]->getPosTan(fdistance, &pos, &tan);
+
+  if (success) {
+    posTan[0] = 1;
+    posTan[1] = pos.x();
+    posTan[2] = pos.y();
+    posTan[3] = tan.x();
+    posTan[4] = tan.y();
+  }
+
+  return posTan;
+}
+
 void CanvasPathMeasure::getSegment(Dart_Handle path_handle,
                                    int contour_index,
                                    double start_d,
@@ -95,6 +136,25 @@ void CanvasPathMeasure::getSegment(Dart_Handle path_handle,
     CanvasPath::Create(path_handle);
   } else {
     CanvasPath::CreateFrom(path_handle, dst);
+  }
+}
+
+fml::RefPtr<CanvasPath> CanvasPathMeasure::getSegment2(
+    int contour_index,
+    double start_d,
+    double stop_d,
+    bool start_with_move_to) {
+  if (static_cast<std::vector<sk_sp<SkContourMeasure>>::size_type>(
+          contour_index) >= measures_.size()) {
+    return CanvasPath::Create2();
+  }
+  SkPath dst;
+  bool success = measures_[contour_index]->getSegment(
+      SafeNarrow(start_d), SafeNarrow(stop_d), &dst, start_with_move_to);
+  if (!success) {
+    return CanvasPath::Create2();
+  } else {
+    return CanvasPath::CreateFrom2(dst);
   }
 }
 
