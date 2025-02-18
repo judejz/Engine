@@ -113,6 +113,10 @@ Rect Offset::operator&(const Size& other) const {
     return Rect::fromLTWH(_dx, _dy, other.width(), other.height());
 }
 
+bool Offset::hasNaN() const{
+  return std::isnan(_dx) || std::isnan(_dy);
+}
+
 Offset Offset::lerp(const Offset* a, const Offset* b, double t) {
     if (b == nullptr) {
         if (a == nullptr) {
@@ -482,6 +486,11 @@ Radius Radius::operator%(double operand) const {
     return Radius(std::fmod(x, operand), std::fmod(y, operand));
 }
 
+bool Radius::hasNaN() const {
+  return std::isnan(x) || std::isnan(y);
+}
+
+
 Radius Radius::lerp(const Radius* a, const Radius* b, double t) {
     if (b == nullptr) {
         if (a == nullptr) {
@@ -840,7 +849,4 @@ double RSTransform::ssin() const { return _value[1]; }
 double RSTransform::tx() const { return _value[2]; }
 double RSTransform::ty() const { return _value[3]; }
 
-double lerpDouble(double a, double b, double t) {
-    return a * (1.0 - t) + b * t;
-}
 } // namespace keels
