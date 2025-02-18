@@ -21,7 +21,7 @@
 // [TODO] remove
 // #include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
-#include "core/components_ng/pattern/scroll_bar/proxy/scroll_proxy.h"
+#include "core/components_ng/pattern/scroll_bar/proxy/scroll_proxy.h" // add
 
 namespace OHOS::Ace::NG {
 

@@ -117,7 +117,10 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(ShowCachedItems, bool, PROPERTY_UPDATE_MEASURE);
     void OnCachedCountUpdate(int32_t /* cachedCount */) const {}
 
+<<<<<<< HEAD
     // [TODO]
+=======
+>>>>>>> da78d1025a (support grid: extract codes from original framenodes of arkui.)
     // ACE_DEFINE_PROPERTY_ITEM_FUNC_WITHOUT_GROUP(GridDirection, FlexDirection);
     // void OnGridDirectionUpdate(FlexDirection /* gridDirection */) const
     // {
