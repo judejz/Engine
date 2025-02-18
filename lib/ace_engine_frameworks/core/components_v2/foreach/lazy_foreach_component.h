@@ -15,6 +15,8 @@
 
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_FOREACH_LAZY_FOREACH_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_FOREACH_LAZY_FOREACH_COMPONENT_H
+// [TODO] delete #include <list>
+#include <list>
 
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
