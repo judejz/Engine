@@ -8,12 +8,12 @@
 #include <cmath>
 #include <memory>
 #include "alignment.h"
-#include "color.h"
 #include "edge_insets.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/ui/painting/paint.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/path.h"
+#include "flutter/lib/ui/painting.h"
 
 namespace keels {
 
