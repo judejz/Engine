@@ -474,7 +474,7 @@ namespace keels {
 
       EXPECT_EQ(greens1, greens2);
       EXPECT_EQ(greens1["2259 C"]->getValue(), Color(0xFF027223).getValue());
-      EXPECT_EQ(greens1.primary.getValue(), 0xFF027223);
+      EXPECT_EQ(greens1.primary.getValue(), static_cast<int32_t>(0xFF027223));
     }
 
   TEST(ColorSwatchTest, LerpTest)

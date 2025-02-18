@@ -514,4 +514,5 @@ private:
     const double epsilon{1e-6};
 };
 } // namespace keels
+
 #endif // FLUTTER_LIB_BASE_MATRIX4_H_

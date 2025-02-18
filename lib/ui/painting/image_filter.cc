@@ -22,6 +22,11 @@ void ImageFilter::Create(Dart_Handle wrapper) {
   res->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<ImageFilter> ImageFilter::Create2() {
+  auto res = fml::MakeRefCounted<ImageFilter>();
+  return res;
+}
+
 static const std::array<DlImageSampling, 4> kFilterQualities = {
     DlImageSampling::kNearestNeighbor,
     DlImageSampling::kLinear,
@@ -58,6 +63,11 @@ void ImageFilter::initBlur(double sigma_x,
                                     tile_mode);
 }
 
+void ImageFilter::initBlur2(double sigma_x, double sigma_y, int tile_mode) {
+  filter_ = DlBlurImageFilter::Make(SafeNarrow(sigma_x), SafeNarrow(sigma_y),
+                                    static_cast<DlTileMode>(tile_mode));
+}
+
 void ImageFilter::initDilate(double radius_x, double radius_y) {
   filter_ =
       DlDilateImageFilter::Make(SafeNarrow(radius_x), SafeNarrow(radius_y));
@@ -70,6 +80,12 @@ void ImageFilter::initErode(double radius_x, double radius_y) {
 
 void ImageFilter::initMatrix(const tonic::Float64List& matrix4,
                              int filterQualityIndex) {
+  auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
+  filter_ = DlMatrixImageFilter::Make(ToSkMatrix(matrix4), sampling);
+}
+
+void ImageFilter::initMatrix2(const std::vector<double>& matrix4,
+                              int filterQualityIndex) {
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   filter_ = DlMatrixImageFilter::Make(ToSkMatrix(matrix4), sampling);
 }
