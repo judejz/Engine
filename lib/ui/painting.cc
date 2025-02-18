@@ -33,56 +33,56 @@ bool _radiusIsValid(const keels::Radius& radius) {
 
 Color _scaleAlpha(const Color& a, double factor) {
   auto new_alpha =
-      _clampInt(static_cast<int64_t>(a.getAlpha() * factor + 0.5), 0, 255);
+      _clampInt(static_cast<int32_t>(a.getAlpha() * factor + 0.5), 0, 255);
   return a.withAlpha(new_alpha);
 }
 
-Color Color::fromARGB(int64_t a, int64_t r, int64_t g, int64_t b) {
+Color Color::fromARGB(int32_t a, int32_t r, int32_t g, int32_t b) {
   return Color((a << 24) | (r << 16) | (g << 8) | b);
 }
 
-Color Color::fromRGBO(int64_t r, int64_t g, int64_t b, double opacity) {
+Color Color::fromRGBO(int32_t r, int32_t g, int32_t b, double opacity) {
   int64_t a = static_cast<int64_t>(opacity * 255);
   return fromARGB(a, r, g, b);
 }
 
 Color Color::fromHSV(double h, double s, double v) {
-  int64_t i = static_cast<int64_t>(h * 6);
+  int32_t i = static_cast<int32_t>(h * 6);
   double f = h * 6 - i;
   double p = v * (1 - s);
   double q = v * (1 - f * s);
   double t = v * (1 - (1 - f) * s);
   switch (i % 6) {
     case 0:
-      return fromRGBO(static_cast<int64_t>(v * 255),
-                      static_cast<int64_t>(t * 255),
-                      static_cast<int64_t>(p * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(v * 255),
+                      static_cast<int32_t>(t * 255),
+                      static_cast<int32_t>(p * 255), 1.0);
     case 1:
-      return fromRGBO(static_cast<int64_t>(q * 255),
-                      static_cast<int64_t>(v * 255),
-                      static_cast<int64_t>(p * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(q * 255),
+                      static_cast<int32_t>(v * 255),
+                      static_cast<int32_t>(p * 255), 1.0);
     case 2:
-      return fromRGBO(static_cast<int64_t>(p * 255),
-                      static_cast<int64_t>(v * 255),
-                      static_cast<int64_t>(t * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(p * 255),
+                      static_cast<int32_t>(v * 255),
+                      static_cast<int32_t>(t * 255), 1.0);
     case 3:
-      return fromRGBO(static_cast<int64_t>(p * 255),
-                      static_cast<int64_t>(q * 255),
-                      static_cast<int64_t>(v * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(p * 255),
+                      static_cast<int32_t>(q * 255),
+                      static_cast<int32_t>(v * 255), 1.0);
     case 4:
-      return fromRGBO(static_cast<int64_t>(t * 255),
-                      static_cast<int64_t>(p * 255),
-                      static_cast<int64_t>(v * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(t * 255),
+                      static_cast<int32_t>(p * 255),
+                      static_cast<int32_t>(v * 255), 1.0);
     case 5:
-      return fromRGBO(static_cast<int64_t>(v * 255),
-                      static_cast<int64_t>(p * 255),
-                      static_cast<int64_t>(q * 255), 1.0);
+      return fromRGBO(static_cast<int32_t>(v * 255),
+                      static_cast<int32_t>(p * 255),
+                      static_cast<int32_t>(q * 255), 1.0);
     default:
       return fromRGBO(0, 0, 0, 1.0);
   }
 }
 
-Color Color::fromAHSV(int64_t a, double h, double s, double v) {
+Color Color::fromAHSV(int32_t a, double h, double s, double v) {
   Color rgb = fromHSV(h, s, v);
   return fromARGB(a, rgb.getValue() >> 16 & 0xFF, rgb.getValue() >> 8 & 0xFF,
                   rgb.getValue() & 0xFF);
@@ -99,11 +99,11 @@ Color Color::fromHSL(double h, double s, double l) {
     g = hue2rgb(p, q, h);
     b = hue2rgb(p, q, h - 1.0 / 3.0);
   }
-  return fromRGBO(static_cast<int64_t>(r * 255), static_cast<int64_t>(g * 255),
-                  static_cast<int64_t>(b * 255), 1.0);
+  return fromRGBO(static_cast<int32_t>(r * 255), static_cast<int32_t>(g * 255),
+                  static_cast<int32_t>(b * 255), 1.0);
 }
 
-Color Color::fromAHSL(int64_t a, double h, double s, double l) {
+Color Color::fromAHSL(int32_t a, double h, double s, double l) {
   Color rgb = fromHSL(h, s, l);
   return fromARGB(a, rgb.getValue() >> 16 & 0xFF, rgb.getValue() >> 8 & 0xFF,
                   rgb.getValue() & 0xFF);
@@ -128,7 +128,7 @@ double Color::hue2rgb(double p, double q, double t) {
   return p;
 }
 
-Color Color::withAlpha(int64_t a) const {
+Color Color::withAlpha(int32_t a) const {
   return Color(a, getRed(), getGreen(), getBlue());
 }
 
@@ -136,15 +136,15 @@ Color Color::withOpacity(double opacity) const {
   assert(opacity >= 0.0 && opacity <= 1.0);
   return withAlpha(static_cast<int64_t>(255.0 * opacity));
 }
-Color Color::withRed(int64_t r) const {
+Color Color::withRed(int32_t r) const {
   return Color(getAlpha(), r, getGreen(), getBlue());
 }
 
-Color Color::withGreen(int64_t g) const {
+Color Color::withGreen(int32_t g) const {
   return Color(getAlpha(), getRed(), g, getBlue());
 }
 
-Color Color::withBlue(int64_t b) const {
+Color Color::withBlue(int32_t b) const {
   return Color(getAlpha(), getRed(), getGreen(), b);
 }
 
@@ -232,12 +232,14 @@ Color Color::alphaBlend(const Color& foreground, const Color& background) {
   }
 }
 
-int64_t Color::getAlphaFromOpacity(double opacity) {
+int32_t Color::getAlphaFromOpacity(double opacity) {
   return static_cast<int64_t>(clampDouble(opacity, 0.0, 1.0) * 255);
 }
-int64_t Color::hashCode() const {
-  return std::hash<int64_t>()(value);
+
+size_t Color::hashCode() const {
+  return std::hash<int32_t>()(value);
 }
+
 std::string Color::toString() const {
   std::ostringstream oss;
   oss << "Color(0x" << std::setw(8) << std::setfill('0') << std::hex << value
@@ -245,10 +247,9 @@ std::string Color::toString() const {
   return oss.str();
 }
 
-std::vector<std::optional<std::any>> Paint::_ensureObjectsInitialized() {
+std::vector<std::shared_ptr<std::any>> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
-    _objects =
-        std::vector<std::optional<std::any>>(_kObjectCount, std::nullopt);
+    _objects = std::vector<std::shared_ptr<std::any>>(_kObjectCount, nullptr);
   }
   return _objects;
 }
@@ -262,13 +263,13 @@ void Paint::setIsAntiAlias(bool value) {
   _data.setInt32(_kIsAntiAliasOffset, intValue, _kFakeHostEndian);
 }
 
-Color Paint::getColor() const {
+std::shared_ptr<Color> Paint::getColor() const {
   int64_t encoded = _data.getInt32(_kColorOffset, _kFakeHostEndian);
-  return Color(encoded ^ _kColorDefault);
+  return std::make_shared<Color>(encoded ^ _kColorDefault);
 }
 
-void Paint::setColor(const Color& value) {
-  int64_t encoded = value.getValue() ^ _kColorDefault;
+void Paint::setColor(std::shared_ptr<Color> value) {
+  int64_t encoded = value->getValue() ^ _kColorDefault;
   _data.setInt32(_kColorOffset, encoded, _kFakeHostEndian);
 }
 
@@ -372,95 +373,93 @@ void Paint::setFilterQuality(FilterQuality value) {
   _data.setInt32(_kFilterQualityOffset, encoded, _kFakeHostEndian);
 }
 
-std::optional<_Shader> Paint::getShader() const {
+std::shared_ptr<Shader> Paint::getShader() const {
   if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex]) {
     // try {
-    _Shader shader = std::any_cast<_Shader>(_objects[_kShaderIndex].value());
+    auto shader =
+        std::any_cast<std::shared_ptr<Shader>>(_objects[_kShaderIndex]);
     return shader;
     // }
     // catch (const std::bad_any_cast& e) {
     //   throw std::runtime_error("Object at _kShaderIndex is not a Shader");
     // }
   }
-  return std::nullopt;
+  return nullptr;
 }
 
-void Paint::setShader(std::optional<_Shader*> value) {
-  // Assertion for disposed shader
-  assert([&]() {
-    if (value && value.value()->getDebugDisposed()) {
-      return false;
-      // throw std::runtime_error("Attempted to set a disposed shader.");
-    }
-    return true;
-  }());
+void Paint::setShader(std::shared_ptr<Shader> value) {
+  // assert([&]() {
+  //   if (value && value.value()->getDebugDisposed()) {
+  //     return false;
+  //     // throw std::runtime_error("Attempted to set a disposed shader.");
+  //   }
+  //   return true;
+  // }());
 
   assert([&]() {
-    if (auto fragShader = static_cast<_FragmentShader*>(value.value())) {
-      if (!fragShader->_validateSamplers()) {
+    if (auto fragShader = static_cast<FragmentShader*>(value.get())) {
+      if (!fragShader->ValidateSamplers()) {
         return false;
         // throw std::runtime_error("Invalid FragmentShader: missing
         // sampler");
       }
     }
-
     return true;
   }());
-  _ensureObjectsInitialized()[_kShaderIndex] = value;
+  _ensureObjectsInitialized()[_kShaderIndex] =
+      std::make_shared<std::any>(value);
 }
 
-std::optional<AColorFilter> Paint::getColorFilter() const {
+std::shared_ptr<_ColorFilter> Paint::getColorFilter() const {
   if (_objects.size() > _kColorFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::optional<_ColorFilter>>(
+    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ColorFilter>>(
             &_objects[_kColorFilterIndex])) {
-      return nativeFilter.value().getCreator();
+      return nativeFilter;
     }
   }
-  return std::nullopt;  // If there is no valid filter
+  return nullptr;
 }
 
-void Paint::setColorFilter(std::optional<AColorFilter> value) {
+void Paint::setColorFilter(std::shared_ptr<_ColorFilter> value) {
   // Setter: Convert ColorFilter to _ColorFilter and update
   // _objects[_kColorFilterIndex]
-  std::optional<_ColorFilter*> nativeFilter =
-      value.has_value() ? value.value()._toNativeColorFilter() : std::nullopt;
+  // std::optional<_ColorFilter> nativeFilter = value;
 
-  if (!nativeFilter) {
+  if (!value) {
     if (!_objects.empty()) {
-      _objects[_kColorFilterIndex] = std::nullopt;
+      _objects[_kColorFilterIndex] = nullptr;
     }
   } else {
     _ensureObjectsInitialized();
-    _objects[_kColorFilterIndex] = nativeFilter;
+    _objects[_kColorFilterIndex] = std::make_shared<std::any>(value);
   }
 }
 
-std::optional<AImageFilter> Paint::getImageFilter() const {
+std::shared_ptr<_ImageFilter> Paint::getImageFilter() const {
   if (_objects.size() > _kImageFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::optional<_ImageFilter>>(
+    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
             &_objects[_kImageFilterIndex])) {
-      return nativeFilter.value().getCreator();
+      return nativeFilter;
     }
   }
-  return std::nullopt;
+  return nullptr;
 }
 
-void Paint::setImageFilter(std::optional<AImageFilter> value) {
-  if (!value.has_value()) {
+void Paint::setImageFilter(std::shared_ptr<_ImageFilter> value) {
+  if (!value) {
     if (_objects.size() > _kImageFilterIndex) {
-      _objects[_kImageFilterIndex] = std::nullopt;
+      _objects[_kImageFilterIndex] = nullptr;
     }
   } else {
     _ensureObjectsInitialized();
     if (_objects.size() > _kImageFilterIndex) {
-      if (auto existingFilter = std::any_cast<std::optional<_ImageFilter>>(
+      if (auto existingFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
               &_objects[_kImageFilterIndex])) {
-        if (existingFilter && existingFilter.has_value() &&
-            existingFilter.value().getCreator() != (value.value())) {
-          _objects[_kImageFilterIndex] = value.value()._toNativeImageFilter();
+        if (existingFilter) {
+          _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
         }
       } else {
-        _objects[_kImageFilterIndex] = value.value()._toNativeImageFilter();
+        _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
       }
     }
   }
@@ -503,8 +502,8 @@ std::string Paint::toString() const {
     oss << semicolon << "antialias off";
     semicolon = "; ";
   }
-  if (getColor() != Color(_kColorDefault)) {
-    oss << semicolon << getColor().toString();
+  if (getColor()->getValue() != _kColorDefault) {
+    oss << semicolon << getColor()->toString();
     semicolon = "; ";
   }
 
@@ -513,25 +512,25 @@ std::string Paint::toString() const {
     oss << semicolon << getBlendModeString(getBlendMode());
     semicolon = "; ";
   }
-  if (getColorFilter().has_value()) {
-    oss << semicolon << "colorFilter: " << getColorFilter().value().toString();
+  if (getColorFilter()) {
+    oss << semicolon << "colorFilter: ";
     semicolon = "; ";
   }
-  if (getMaskFilter().has_value()) {
+  if (getMaskFilter()) {
     oss << semicolon << "maskFilter: " << getMaskFilter().value().toString();
     semicolon = "; ";
   }
-  if (getFilterQuality() != FilterQuality::none) {
+  if (getFilterQuality() != FilterQuality::NONE) {
     oss << semicolon
         << "filterQuality: " << getFilterQualityString(getFilterQuality());
     semicolon = "; ";
   }
-  if (getShader().has_value()) {
-    oss << semicolon << "shader: " << getShader().value().toString();
+  if (getShader()) {
+    oss << semicolon << "shader: ";
     semicolon = "; ";
   }
-  if (getImageFilter().has_value()) {
-    oss << semicolon << "imageFilter: " << getImageFilter().value().toString();
+  if (getImageFilter()) {
+    oss << semicolon << "imageFilter: ";
     semicolon = "; ";
   }
   if (getInvertColors()) {
@@ -573,34 +572,35 @@ std::string Paint::getStrokeJoinString(StrokeJoin join) const {
 
 std::string Paint::getBlendModeString(BlendMode mode) const {
   switch (mode) {
-    CASE_BLEND_MODE(clear)
-    CASE_BLEND_MODE(dst)
-    CASE_BLEND_MODE(srcOver)
-    CASE_BLEND_MODE(dstOver)
-    CASE_BLEND_MODE(srcIn)
-    CASE_BLEND_MODE(dstIn)
-    CASE_BLEND_MODE(srcOut)
-    CASE_BLEND_MODE(dstOut)
-    CASE_BLEND_MODE(srcATop)
-    CASE_BLEND_MODE(dstATop)
-    CASE_BLEND_MODE(xor_)
-    CASE_BLEND_MODE(plus)
-    CASE_BLEND_MODE(modulate)
-    CASE_BLEND_MODE(screen)
-    CASE_BLEND_MODE(overlay)
-    CASE_BLEND_MODE(darken)
-    CASE_BLEND_MODE(lighten)
-    CASE_BLEND_MODE(colorDodge)
-    CASE_BLEND_MODE(colorBurn)
-    CASE_BLEND_MODE(hardLight)
-    CASE_BLEND_MODE(softLight)
-    CASE_BLEND_MODE(difference)
-    CASE_BLEND_MODE(exclusion)
-    CASE_BLEND_MODE(multiply)
-    CASE_BLEND_MODE(hue)
-    CASE_BLEND_MODE(saturation)
-    CASE_BLEND_MODE(color)
-    CASE_BLEND_MODE(luminosity)
+    CASE_BLEND_MODE(CLEAR)
+    CASE_BLEND_MODE(SRC)
+    CASE_BLEND_MODE(DST)
+    CASE_BLEND_MODE(SRC_OVER)
+    CASE_BLEND_MODE(DST_OVER)
+    CASE_BLEND_MODE(SRC_IN)
+    CASE_BLEND_MODE(DST_IN)
+    CASE_BLEND_MODE(SRC_OUT)
+    CASE_BLEND_MODE(DST_OUT)
+    CASE_BLEND_MODE(SRC_ATOP)
+    CASE_BLEND_MODE(DST_ATOP)
+    CASE_BLEND_MODE(XOR_)
+    CASE_BLEND_MODE(PLUS)
+    CASE_BLEND_MODE(MODULATE)
+    CASE_BLEND_MODE(SCREEN)
+    CASE_BLEND_MODE(OVERLAY)
+    CASE_BLEND_MODE(DARKEN)
+    CASE_BLEND_MODE(LIGHTEN)
+    CASE_BLEND_MODE(COLOR_DODGE)
+    CASE_BLEND_MODE(COLOR_BURN)
+    CASE_BLEND_MODE(HARD_LIGHT)
+    CASE_BLEND_MODE(SOFT_LIGHT)
+    CASE_BLEND_MODE(DIFFERENCE)
+    CASE_BLEND_MODE(EXCLUSION)
+    CASE_BLEND_MODE(MULTIPLY)
+    CASE_BLEND_MODE(HUE)
+    CASE_BLEND_MODE(SATURATION)
+    CASE_BLEND_MODE(COLOR)
+    CASE_BLEND_MODE(LUMINOSITY)
     default:
       return "unknown";
   }
@@ -608,13 +608,13 @@ std::string Paint::getBlendModeString(BlendMode mode) const {
 
 std::string Paint::getFilterQualityString(FilterQuality quality) const {
   switch (quality) {
-    case FilterQuality::none:
+    case FilterQuality::NONE:
       return "none";
-    case FilterQuality::low:
+    case FilterQuality::LOW:
       return "low";
-    case FilterQuality::medium:
+    case FilterQuality::MEDIUM:
       return "medium";
-    case FilterQuality::high:
+    case FilterQuality::HIGH:
       return "high";
     default:
       return "";
@@ -647,16 +647,900 @@ std::string MaskFilter::toString() const {
 
 std::string MaskFilter::blurStyleToString(BlurStyle style) const {
   switch (style) {
-    case BlurStyle::normal:
+    case BlurStyle::NORMAL:
       return "normal";
-    case BlurStyle::solid:
+    case BlurStyle::SOLID:
       return "solid";
-    case BlurStyle::outer:
+    case BlurStyle::OUTER:
       return "outer";
-    case BlurStyle::inner:
+    case BlurStyle::INNER:
       return "inner";
     default:
       return "unknown";
   }
+}
+
+void Image::dispose() {
+  if (_disposed) {
+    return;
+  }
+  if (onDispose.has_value()) {
+    onDispose.value()(*this);
+  }
+  _disposed = true;
+  auto it =
+      std::find(_handles.begin(), _handles.end(), std::shared_ptr<Image>(this));
+  assert(it != _handles.end());
+  _handles.erase(*it);
+
+  if (_handles.empty()) {
+    _image->dispose();
+  }
+}
+
+bool Image::debugDisposed() const {
+  assert(!_disposed);
+  return _disposed;
+}
+
+// std::future<ByteData> Image::toByteData(
+//   ImageByteFormat format ) const {
+// assert(!_disposed && !_image->getDisposed());
+// return _futurizeWithError((_CallbackWithError<ByteData> callback) {
+//   return _image.toByteData(format.index, (Uint8List? encoded, String? error)
+//   {
+//     if (error == null && encoded != null) {
+//       callback(encoded.buffer.asByteData(), null);
+//     } else {
+//       callback(null, error);
+//     }
+//   });
+// });()
+// // return _image->toByteData(format);
+// }
+
+ColorSpace Image::getColorSpace() const {
+  int64_t colorSpaceValue = _image->colorSpace();
+  return static_cast<ColorSpace>(colorSpaceValue);
+}
+
+std::optional<std::vector<std::shared_ptr<StackTrace>>>
+Image::debugGetOpenHandleStackTraces() const {
+  std::vector<std::shared_ptr<StackTrace>> stacks;
+  for (const auto& handle : keels::_handles) {
+    if (handle->_debugStack) {
+      stacks.push_back(handle->_debugStack);
+    }
+  }
+  return stacks;
+}
+
+std::shared_ptr<Image> Image::clone() {
+  if (_disposed) {
+    // TODO: throw std::runtime_error("Cannot clone a disposed image.");
+    return nullptr;
+  }
+  assert(!_image->isDisposed());
+  return std::make_shared<Image>(_image, width, height);
+}
+
+bool Image::isCloneOf(const std::shared_ptr<Image>& other) const {
+  return other->_image == _image;
+}
+
+std::string Image::toString() const {
+  if (_image) {
+    return "Image: " + std::to_string(width) + ", " + std::to_string(height);
+  }
+  return "Image: ";
+}
+
+std::optional<ImageEventCallback> Image::onCreate = std::nullopt;
+std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
+
+Image::Image(std::shared_ptr<_Image> image, int64_t width, int64_t height)
+    : _image(std::move(image)), width(width), height(height) {
+  _debugStack = keels::currentStackTrace;
+  _handles.insert(std::shared_ptr<Image>(this));
+  if (onCreate.has_value()) {
+    onCreate.value()(*this);
+  }
+}
+
+std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image) {
+  return std::make_shared<Image>(image, image->width(), image->height());
+}
+
+FrameInfo::FrameInfo(Duration duration, fml::RefPtr<_Image> image)
+    : duration(duration), image(image) {}
+
+TargetImageSize::TargetImageSize(std::optional<int64_t> width,
+                                 std::optional<int64_t> height)
+    : width_(width), height_(height) {
+  assert(width == std::nullopt || width > 0);
+  assert(height == std::nullopt || height > 0);
+}
+
+std::string TargetImageSize::toString() const {
+  if (width_.has_value() && height_.has_value()) {
+    return "TargetImageSize(" + std::to_string(width_.value()) + " x " +
+           std::to_string(height_.value()) + ")";
+  } else if (width_.has_value()) {
+    return "TargetImageSize(" + std::to_string(width_.value()) + " x null)";
+  } else if (height_.has_value()) {
+    return "TargetImageSize(null x " + std::to_string(height_.value()) + ")";
+  } else {
+    return "TargetImageSize(null x null)";
+  }
+}
+
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight) {
+  return TargetImageSize();
+}
+
+std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
+    fml::RefPtr<flutter::ImmutableBuffer> buffer,
+    std::optional<TargetImageSizeCallback> getTargetSize) {
+  return std::async(std::launch::async, [buffer, getTargetSize]() {
+    auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
+    // try {
+    TargetImageSize targetSize =
+        getTargetSize.value()(descriptor->width(), descriptor->height());
+
+    assert(targetSize.width() == std::nullopt ||
+           targetSize.width().value() > 0);
+    assert(targetSize.height() == std::nullopt ||
+           targetSize.height().value() > 0);
+
+    auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
+                                               targetSize.height().value());
+    return codec;
+    // } finally {
+    // buffer->dispose();
+    // }
+  });
+}
+
+std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
+    fml::RefPtr<ImmutableBuffer> buffer,
+    std::optional<int64_t> targetWidth,
+    std::optional<int64_t> targetHeight,
+    bool allowUpscaling) {
+  return instantiateImageCodecWithSize(
+      buffer, [targetWidth, targetHeight, allowUpscaling](int64_t intrinsicWidth,
+                                                          int64_t intrinsicHeight) {
+        int64_t finalWidth = targetWidth.value_or(intrinsicWidth);
+        int64_t finalHeight = targetHeight.value_or(intrinsicHeight);
+        if (!allowUpscaling) {
+          if (targetWidth && finalWidth > intrinsicWidth) {
+            finalWidth = intrinsicWidth;
+          }
+          if (targetHeight && finalHeight > intrinsicHeight) {
+            finalHeight = intrinsicHeight;
+          }
+        }
+
+        return TargetImageSize(finalWidth, finalHeight);
+      });
+}
+
+std::future<fml::RefPtr<Codec>> instantiateImageCodec(
+    const std::vector<uint8_t>& list,
+    std::optional<int64_t> targetWidth,
+    std::optional<int64_t> targetHeight,
+    bool allowUpscaling) {
+  return std::async(
+      std::launch::async, [list, targetWidth, targetHeight, allowUpscaling]() {
+        auto buffer = ImmutableBuffer::init2(list);
+        return instantiateImageCodecFromBuffer(buffer, targetWidth,
+                                               targetHeight, allowUpscaling)
+            .get();
+      });
+};
+
+std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
+  std::promise<FrameInfo> promise;
+  std::future<FrameInfo> future = promise.get_future();
+
+  std::string decodeError;
+  codec->getNextFrame2([&promise, &decodeError](fml::RefPtr<_Image> image,
+                                                int64_t durationMilliseconds,
+                                                std::string error) {
+    if (image.get() == nullptr) {
+      if (error.empty()) {
+        decodeError =
+            "Codec failed to produce an image, possibly due to invalid image "
+            "data.";
+      } else {
+        decodeError = error;
+      }
+      promise.set_exception(
+          std::make_exception_ptr(std::runtime_error(decodeError)));
+    } else {
+      FrameInfo frameInfo(std::chrono::milliseconds(durationMilliseconds),
+                          image);
+      promise.set_value(frameInfo);
+    }
+  });
+  assert(!decodeError.empty());
+  // if (!decodeError.empty()) {
+  //     throw std::runtime_error(decodeError);
+  // }
+  return future;
+}
+
+void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
+                               ImageDecoderCallback callback) {
+  auto codec = instantiateImageCodec(list).get();
+  auto frameInfo = getNextFrame(codec);
+  callback(frameInfo.get().getImage().get());
+}
+
+void decodeImageFromList(Uint8List list, keels::ImageDecoderCallback callback) {
+  _decodeImageFromListAsync(list, callback);
+}
+
+void decodeImageFromPixels(const Uint8List& pixels,
+                           int64_t width,
+                           int64_t height,
+                           PixelFormat format,
+                           ImageDecoderCallback callback,
+                           std::optional<int64_t> rowBytes,
+                           std::optional<int64_t> targetWidth,
+                           std::optional<int64_t> targetHeight,
+                           bool allowUpscaling) {
+  if (targetWidth != std::nullopt) {
+    assert(allowUpscaling || targetWidth <= width);
+  }
+  if (targetHeight != std::nullopt) {
+    assert(allowUpscaling || targetHeight <= height);
+  }
+
+  auto bufferFuture = ImmutableBuffer::init2(pixels);
+
+  fml::RefPtr<flutter::ImageDescriptor> descriptor =
+      flutter::ImageDescriptor::initRaw2(bufferFuture, width, height,
+                                         rowBytes.value(),
+                                         static_cast<int64_t>(format));
+
+  if (!allowUpscaling) {
+    if (targetWidth != std::nullopt && targetWidth > descriptor->width()) {
+      targetWidth = descriptor->width();
+    }
+    if (targetHeight != std::nullopt && targetHeight > descriptor->height()) {
+      targetHeight = descriptor->height();
+    }
+  }
+
+  auto codec =
+      descriptor->instantiateCodec2(targetWidth.value(), targetHeight.value());
+
+  auto frameInfoFuture = getNextFrame(codec);
+
+  codec->dispose();
+  descriptor->dispose();
+  bufferFuture->dispose();
+  callback(frameInfoFuture.get().getImage().get());
+}
+
+Tangent::Tangent(const Offset& position, const Offset& vector)
+    : position(position), vector(vector) {}
+
+Tangent Tangent::fromAngle(const Offset& position, double angle) {
+  Offset vector(std::cos(angle), std::sin(angle));
+  return Tangent(position, vector);
+}
+
+double Tangent::getAngle() const {
+  return -std::atan2(vector.dy(), vector.dx());
+}
+
+PathMetrics::PathMetrics(std::shared_ptr<_NativePath> path, bool forceClosed) {
+  auto tempPathMeasure = _PathMeasure::Create2(path.get(), forceClosed);
+  _iterator = std::make_shared<PathMetricIterator>(tempPathMeasure);
+}
+
+PathMetric::PathMetric(fml::RefPtr<_PathMeasure> _measure)
+    : length(_measure->getLength(_measure->currentContourIndex)),
+      isClosed(_measure->isClosed(_measure->currentContourIndex)),
+      contourIndex(_measure->currentContourIndex) {}
+
+std::optional<Tangent> PathMetric::getTangentForOffset(double distance) {
+  auto posTan = _measure->getPosTan2(contourIndex, distance);
+  if (posTan[0] == 0.0) {
+    return std::nullopt;
+  } else {
+    return Tangent(Offset(posTan[1], posTan[2]), Offset(posTan[3], posTan[4]));
+  }
+}
+
+fml::RefPtr<_NativePath> PathMetric::extractPath(double start,
+                                                 double end,
+                                                 bool startWithMoveTo) {
+  return _measure->getSegment2(contourIndex, start, end, startWithMoveTo);
+}
+
+std::string PathMetric::toString() {
+  return "PathMetric(length: " + std::to_string(length) +
+         ", isClosed:" + std::to_string(isClosed) +
+         ", contourIndex: " + std::to_string(contourIndex);
+}
+
+PathMetricIterator::PathMetricIterator(fml::RefPtr<_PathMeasure> pathMeasure)
+    : _pathMeasure(pathMeasure), _index(0) {}
+
+PathMetricIterator& PathMetricIterator::operator++() {
+  ++_index;
+  return *this;
+}
+
+bool PathMetricIterator::operator!=(const PathMetricIterator& other) const {
+  return _index != other._index;
+}
+
+PathMetric& PathMetricIterator::operator*() {
+  // 返回当前 PathMetric 元素
+  return *_pathMetric;
+}
+
+PathMetric PathMetricIterator::getCurrent() {
+  std::shared_ptr<PathMetric> currentMetric = _pathMetric;
+  assert(currentMetric != nullptr);
+  // if (currentMetric == std::nullopt) {
+  // TODO: throw exception
+  // throw RangeError(
+  //   'PathMetricIterator is not pointing to a PathMetric. This can
+  //   happen in two situations:\n'
+  //   '- The iteration has not started yet. If so, call "moveNext" to
+  //   start iteration.\n'
+  //   '- The iterator ran out of elements. If so, check that "moveNext"
+  //   returns true prior to calling "current".'
+  // );
+  // }
+  return *currentMetric;
+}
+
+bool PathMetricIterator::moveNext() {
+  if (_pathMetric && _pathMeasure->nextContour()) {
+    _pathMetric = std::make_shared<PathMetric>(_pathMeasure);
+    return true;
+  }
+  _pathMetric = nullptr;
+  return false;
+}
+
+MaskFilter::MaskFilter(BlurStyle style, double sigma)
+    : _style(style), _sigma(sigma) {}
+
+ColorFilter::ColorFilter(Color color, BlendMode blendMode)
+    : _color(color), _blendMode(blendMode), _matrix(std::nullopt) {}
+
+ColorFilter::ColorFilter(std::optional<Color> color,
+                         std::optional<BlendMode> blendMode,
+                         std::optional<std::vector<double>> matrix,
+                         int64_t type)
+    : _color(color), _blendMode(blendMode), _matrix(matrix), _type(type) {}
+
+ColorFilter ColorFilter::mode(Color color, BlendMode blendMode) {
+  return ColorFilter(color, blendMode);
+}
+
+ColorFilter ColorFilter::matrix(std::vector<double> matrix) {
+  return ColorFilter(std::nullopt, std::nullopt, matrix, _kTypeMatrix);
+}
+
+ColorFilter ColorFilter::linearToSrgbGamma() {
+  return ColorFilter(std::nullopt, std::nullopt, std::nullopt,
+                     _kTypeLinearToSrgbGamma);
+}
+
+ColorFilter ColorFilter::srgbToLinearGamma() {
+  return ColorFilter(std::nullopt, std::nullopt, std::nullopt,
+                     _kTypeSrgbToLinearGamma);
+}
+
+fml::RefPtr<_ImageFilter> ColorFilter::_toNativeImageFilter() const {
+  auto imageFilter = _ImageFilter::Create2();
+  fml::RefPtr<_ColorFilter> nativeFilter = _toNativeColorFilter();
+  imageFilter->initColorFilter(nativeFilter.get());
+  // _ImageFilter.fromColorFilter(this);
+  return imageFilter;
+}
+
+fml::RefPtr<_ColorFilter> ColorFilter::_toNativeColorFilter() const {
+  switch (_type) {
+    case _kTypeMode: {
+      if (!_color || !_blendMode) {
+        return nullptr;
+      }
+      auto tempfilter = _ColorFilter::Create2();
+      tempfilter->initMode(_color.value().getValue(),
+                           static_cast<int64_t>(_blendMode.value()));
+      return tempfilter;
+    }
+    case _kTypeMatrix: {
+      if (_matrix.value().empty()) {
+        return nullptr;
+      }
+      assert(_matrix.value().size() == 20 &&
+             "Color Matrix must have 20 entries.");
+      auto tempfilter = _ColorFilter::Create2();
+      tempfilter->initMatrix2(_matrix.value());
+      return tempfilter;
+    }
+    case _kTypeLinearToSrgbGamma: {
+      auto tempfilter = _ColorFilter::Create2();
+      tempfilter->initLinearToSrgbGamma();
+      return tempfilter;
+    }
+    case _kTypeSrgbToLinearGamma: {
+      auto tempfilter = _ColorFilter::Create2();
+      tempfilter->initSrgbToLinearGamma();
+      return tempfilter;
+    }
+    default: {
+      // TODO: throw std::runtime_error("Unknown mode for ColorFilter.");
+      return nullptr;
+    }
+  }
+}
+
+bool ColorFilter::operator==(const ColorFilter& other) const {
+  return other._type == _type && other._matrix == _matrix &&
+         other._color == _color && other._blendMode == _blendMode;
+}
+
+size_t ColorFilter::hashCode() const {
+  size_t result = 0;
+  if (_color.has_value()) {
+    result ^= _color.value().hashCode();
+  }
+  if (_blendMode.has_value()) {
+    result ^= std::hash<int>{}(static_cast<int>(_blendMode.value())) +
+              0x9e3779b9 + (result << 6) + (result >> 2);
+  }
+  if (_matrix.has_value() && !_matrix.value().empty()) {
+    for (auto value : _matrix.value()) {
+      result ^= std::hash<double>{}(value) + 0x9e3779b9 + (result << 6) +
+                (result >> 2);
+    }
+  }
+  result ^=
+      std::hash<int>{}(_type) + 0x9e3779b9 + (result << 6) + (result >> 2);
+  return result;
+}
+
+std::string ColorFilter::getShortDescription() {
+  switch (_type) {
+    case _kTypeMode:
+      return "ColorFilter.mode($_color, $_blendMode)";
+    case _kTypeMatrix:
+      return "ColorFilter.matrix($_matrix)";
+    case _kTypeLinearToSrgbGamma:
+      return "ColorFilter.linearToSrgbGamma()";
+    case _kTypeSrgbToLinearGamma:
+      return "ColorFilter.srgbToLinearGamma()";
+    default:
+      return "unknow ColorFilter";
+  }
+}
+
+std::string ColorFilter::toString() {
+  switch (_type) {
+    case _kTypeMode:
+      return "ColorFilter.mode(" + _color.value().toString() + ", " +
+             blendModeToString(_blendMode.value()) + ")";
+    case _kTypeMatrix:
+      return "ColorFilter.matrix(" + doubleListToString(_matrix.value()) + ")";
+    case _kTypeLinearToSrgbGamma:
+      return "ColorFilter.linearToSrgbGamma()";
+    case _kTypeSrgbToLinearGamma:
+      return "ColorFilter.srgbToLinearGamma()";
+    default:
+      return "Unknown ColorFilter type. This is an error. If you're seeing "
+             "this, please file an issue at "
+             "https://github.com/flutter/flutter/issues/new.";
+  }
+}
+
+std::string ColorFilter::doubleListToString(
+    const std::optional<std::vector<double>>& matrix) {
+  if (!matrix.has_value()) {
+    return "nullopt";
+  }
+
+  std::stringstream ss;
+  ss << "[";
+  for (size_t i = 0; i < matrix->size(); ++i) {
+    ss << matrix->at(i);
+    if (i != matrix->size() - 1) {
+      ss << ", ";
+    }
+  }
+  ss << "]";
+  return ss.str();
+}
+
+_MatrixImageFilter::_MatrixImageFilter(Float64List data,
+                                       FilterQuality filterQuality)
+    : data(data), filterQuality(filterQuality) {
+  auto imageFilter = flutter::ImageFilter::Create2();
+  imageFilter->initMatrix2(data, static_cast<int64_t>(filterQuality));
+  nativeFilter = imageFilter;
+}
+
+fml::RefPtr<_ImageFilter> _MatrixImageFilter::_toNativeImageFilter() const {
+  return nativeFilter;
+}
+
+std::string _MatrixImageFilter::getShortDescription() {
+  return "matrix($data, $filterQuality)";
+}
+
+std::string _MatrixImageFilter::toString() {
+  return "ImageFilter.matrix($data," + filterQualityToString(filterQuality) +
+         ")";
+}
+
+bool _MatrixImageFilter::operator==(const _MatrixImageFilter& other) const {
+  return other.filterQuality == filterQuality && other.data == data;
+}
+
+size_t _MatrixImageFilter::hashCode() const {
+  std::size_t h1 = std::hash<int>{}(static_cast<int>(filterQuality));
+  std::size_t h2 = 0;
+  for (const auto& val : data) {
+    h2 ^= std::hash<double>{}(val) + 0x9e3779b9 + (h2 << 6) + (h2 >> 2);
+  }
+  return h1 ^ (h2 + 0x9e3779b9 + (h1 << 3) + (h1 >> 3));
+}
+
+_GaussianBlurImageFilter::_GaussianBlurImageFilter(double sigmaX,
+                                                   double sigmaY,
+                                                   TileMode tileMode)
+    : sigmaX(sigmaX), sigmaY(sigmaY), tileMode(tileMode) {
+  auto imageFilter = flutter::ImageFilter::Create2();
+  imageFilter->initBlur2(sigmaX, sigmaY, static_cast<int>(tileMode));
+  nativeFilter = imageFilter;
+}
+
+fml::RefPtr<_ImageFilter> _GaussianBlurImageFilter::_toNativeImageFilter()
+    const {
+  return nativeFilter;
+}
+
+std::string _GaussianBlurImageFilter::getModeString(TileMode tileMode) {
+  switch (tileMode) {
+    case TileMode::CLAMP:
+      return "clamp";
+    case TileMode::MIRROR:
+      return "mirror";
+    case TileMode::REPEATED:
+      return "repeated";
+    case TileMode::DECAL:
+      return "decal";
+    default:
+      return "unknown";
+  }
+}
+
+std::string _GaussianBlurImageFilter::getShortDescription() {
+  return "blur( " + std::to_string(sigmaX) + ", " + std::to_string(sigmaY) +
+         ", " + getModeString(tileMode) + ")";
+}
+
+std::string _GaussianBlurImageFilter::toString() {
+  return "blur" + std::to_string(sigmaX) + ", " + std::to_string(sigmaY) +
+         ", " + getModeString(tileMode) + ")";
+}
+
+bool _GaussianBlurImageFilter::operator==(
+    const _GaussianBlurImageFilter& other) const {
+  return other.sigmaX == sigmaX && other.sigmaY == sigmaY &&
+         other.tileMode == tileMode;
+}
+
+size_t _GaussianBlurImageFilter::hashCode() const {
+  return std::hash<double>{}(sigmaX) ^ std::hash<double>{}(sigmaY);
+}
+
+_DilateImageFilter::_DilateImageFilter(double radiusX, double radiusY)
+    : radiusX(radiusX), radiusY(radiusY) {
+  auto imageFilter = flutter::ImageFilter::Create2();
+  imageFilter->initDilate(radiusX, radiusY);
+  nativeFilter = imageFilter;
+}
+
+fml::RefPtr<_ImageFilter> _DilateImageFilter::_toNativeImageFilter() const {
+  return nativeFilter;
+}
+
+std::string _DilateImageFilter::getShortDescription() {
+  return "dilate( " + std::to_string(radiusX) + ", " + std::to_string(radiusY) +
+         ")";
+}
+
+std::string _DilateImageFilter::toString() {
+  return "ImageFilter.dilate(" + std::to_string(radiusX) + ", " +
+         std::to_string(radiusY) + ")";
+}
+
+bool _DilateImageFilter::operator==(const _DilateImageFilter& other) const {
+  return other.radiusX == radiusX && other.radiusY == radiusY;
+}
+
+size_t _DilateImageFilter::hashCode() const {
+  return std::hash<double>{}(radiusX) ^ std::hash<double>{}(radiusY);
+}
+
+_ErodeImageFilter::_ErodeImageFilter(double radiusX, double radiusY)
+    : radiusX(radiusX), radiusY(radiusY) {
+  auto imageFilter = flutter::ImageFilter::Create2();
+  imageFilter->initErode(radiusX, radiusY);
+  nativeFilter = imageFilter;
+}
+
+fml::RefPtr<_ImageFilter> _ErodeImageFilter::_toNativeImageFilter() const {
+  return nativeFilter;
+}
+
+std::string _ErodeImageFilter::getShortDescription() {
+  return "erode( " + std::to_string(radiusX) + ", " + std::to_string(radiusY) +
+         ")";
+}
+
+std::string _ErodeImageFilter::toString() {
+  return "ImageFilter.erode(" + std::to_string(radiusX) + ", " +
+         std::to_string(radiusY) + ")";
+}
+
+bool _ErodeImageFilter::operator==(const _ErodeImageFilter& other) const {
+  return other.radiusX == radiusX && other.radiusY == radiusY;
+}
+
+size_t _ErodeImageFilter::hashCode() const {
+  return std::hash<double>{}(radiusX) ^ std::hash<double>{}(radiusY);
+}
+
+_ComposeImageFilter::_ComposeImageFilter(const ImageFilter& innerFilter,
+                                         const ImageFilter& outerFilter)
+    : innerFilter(innerFilter), outerFilter(outerFilter) {
+  auto imageFilter = flutter::ImageFilter::Create2();
+  auto innerFilterNative = innerFilter._toNativeImageFilter().get();
+  auto outerFilterNative = outerFilter._toNativeImageFilter().get();
+  imageFilter->initComposeFilter(innerFilterNative, outerFilterNative);
+  nativeFilter = imageFilter;
+}
+
+fml::RefPtr<_ImageFilter> _ComposeImageFilter::_toNativeImageFilter() const {
+  return nativeFilter;
+}
+
+std::string _ComposeImageFilter::getShortDescription() {
+  return innerFilter.toString() + "->" + outerFilter.toString() + ")";
+}
+
+std::string _ComposeImageFilter::toString() {
+  return "ImageFilter.compose(source -> " + getShortDescription() +
+         "-> result)";
+}
+
+bool _ComposeImageFilter::operator==(const _ComposeImageFilter& other) const {
+  return other.innerFilter == innerFilter && other.outerFilter == outerFilter;
+}
+
+size_t _ComposeImageFilter::hashCode() const {
+  size_t hashValue = 0;
+  hashValue ^= innerFilter.hashCode();
+  hashValue ^= outerFilter.hashCode();
+  return hashValue;
+}
+
+std::vector<int32_t> _encodeColorList(const std::vector<Color>& colors) {
+  size_t colorCount = colors.size();
+  std::vector<int32_t> result(colorCount);
+
+  for (size_t i = 0; i < colorCount; ++i) {
+    result[i] = colors[i].getValue();  // Accessing the 'value' via a getter
+  }
+
+  return result;
+}
+
+Float32List _encodePointList(const std::vector<Offset>& points) {
+  size_t pointCount = points.size();
+  std::vector<float> result(pointCount * 2);
+
+  for (size_t i = 0; i < pointCount; ++i) {
+    const Offset& point = points[i];
+    assert(_offsetIsValid(point));
+    size_t xIndex = i * 2;
+    size_t yIndex = xIndex + 1;
+    result[xIndex] = static_cast<float>(point.dx());
+    result[yIndex] = static_cast<float>(point.dy());
+  }
+
+  return result;
+}
+
+Float32List _encodeTwoPoints(const Offset& pointA, const Offset& pointB) {
+  assert(_offsetIsValid(pointA));
+  assert(_offsetIsValid(pointB));
+
+  Float32List result(4);
+  result[0] = static_cast<float>(pointA.dx());
+  result[1] = static_cast<float>(pointA.dy());
+  result[2] = static_cast<float>(pointB.dx());
+  result[3] = static_cast<float>(pointB.dy());
+
+  return result;
+}
+
+UIShadow::UIShadow(std::shared_ptr<Color> color,
+                   Offset offset,
+                   double blurRadius)
+    : color(color), offset(offset), blurRadius(blurRadius) {
+  assert(blurRadius >= 0.0);
+}
+
+double UIShadow::convertRadiusToSigma(double radius) {
+  return radius > 0 ? radius * 0.57735 + 0.5 : 0;
+}
+
+double UIShadow::blurSigma() {
+  return convertRadiusToSigma(blurRadius);
+}
+
+Paint UIShadow::toPaint() {
+  Paint paint;
+  paint.setColor(color);
+  paint.setMaskFilter(MaskFilter::blur(BlurStyle::NORMAL, blurSigma()));
+  return paint;
+}
+
+std::shared_ptr<UIShadow> UIShadow::scale(double factor) {
+  return std::make_shared<UIShadow>(color, offset * factor,
+                                    blurRadius * factor);
+}
+
+std::shared_ptr<UIShadow> UIShadow::lerp(const std::shared_ptr<UIShadow>& a,
+                                         const std::shared_ptr<UIShadow>& b,
+                                         double t) {
+  if (b == nullptr) {
+    if (a == nullptr) {
+      return nullptr;
+    } else {
+      // Scale a by (1.0 - t)
+      return std::make_shared<UIShadow>(
+          a->color,
+          Offset(a->offset.dx() * (1.0 - t), a->offset.dy() * (1.0 - t)),
+          a->blurRadius * (1.0 - t));
+    }
+  } else {
+    if (a == nullptr) {
+      // Scale b by t
+      return std::make_shared<UIShadow>(
+          b->color, Offset(b->offset.dx() * t, b->offset.dy() * t),
+          b->blurRadius * t);
+    } else {
+      // Interpolate between a and b
+      return std::make_shared<UIShadow>(
+          std::make_shared<Color>(
+              Color::lerp(a->color.get(), b->color.get(), t).value()),
+          Offset::lerp(&a->offset, &b->offset, t),
+          _lerpDouble(a->blurRadius, b->blurRadius, t));
+    }
+  }
+}
+
+std::vector<std::shared_ptr<UIShadow>> UIShadow::lerpList(
+    const std::vector<std::shared_ptr<UIShadow>>& a,
+    const std::vector<std::shared_ptr<UIShadow>>& b,
+    double t) {
+  if (a.empty() && b.empty()) {
+    return {};
+  }
+
+  std::vector<std::shared_ptr<UIShadow>> result;
+  std::vector<std::shared_ptr<UIShadow>> aCopy =
+      a.empty() ? std::vector<std::shared_ptr<UIShadow>>{} : a;
+  std::vector<std::shared_ptr<UIShadow>> bCopy =
+      b.empty() ? std::vector<std::shared_ptr<UIShadow>>{} : b;
+
+  size_t commonLength = std::min(aCopy.size(), bCopy.size());
+
+  for (size_t i = 0; i < commonLength; ++i) {
+    result.push_back(UIShadow::lerp(aCopy[i], bCopy[i], t));
+  }
+
+  for (size_t i = commonLength; i < aCopy.size(); ++i) {
+    result.push_back(aCopy[i]->scale(1.0 - t));
+  }
+
+  for (size_t i = commonLength; i < bCopy.size(); ++i) {
+    result.push_back(bCopy[i]->scale(t));
+  }
+
+  return result;
+}
+
+bool UIShadow::operator==(const UIShadow& other) const {
+  return color == other.color && offset == other.offset &&
+         blurRadius == other.blurRadius;
+}
+
+size_t UIShadow::hashCode() {
+  return color->hashCode() ^ offset.hashCode() ^
+         std::hash<double>{}(blurRadius);
+}
+
+ByteData UIShadow::_encodeShadows(
+    std::optional<std::vector<UIShadow>> shadows) {
+  if (shadows == std::nullopt) {
+    return ByteData(0);
+  }
+
+  auto shadowsVal = shadows.value();
+
+  size_t byteCount = shadowsVal.size() * _kBytesPerShadow;
+  ByteData shadowsData(byteCount);
+
+  for (size_t shadowIndex = 0; shadowIndex < shadowsVal.size(); ++shadowIndex) {
+    const UIShadow& shadow = shadowsVal[shadowIndex];
+    size_t shadowOffset = shadowIndex * _kBytesPerShadow;
+
+    shadowsData.setInt32(_kColorOffset + shadowOffset,
+                         shadow.color->getValue() ^ UIShadow::_kColorDefault,
+                         _kFakeHostEndian);
+
+    shadowsData.setFloat32(_kXOffset + shadowOffset, shadow.offset.dx(),
+                           _kFakeHostEndian);
+
+    shadowsData.setFloat32(_kYOffset + shadowOffset, shadow.offset.dy(),
+                           _kFakeHostEndian);
+
+    // Set blur radius
+    double blurSigma = UIShadow::convertRadiusToSigma(shadow.blurRadius);
+    shadowsData.setFloat32(_kBlurOffset + shadowOffset, blurSigma,
+                           _kFakeHostEndian);
+  }
+
+  return shadowsData;
+}
+
+std::string UIShadow::toString() {
+  return "TextShadow( " + color->toString() + ", " + offset.toString() + ", " +
+         std::to_string(blurRadius) + " )";
+}
+
+PictureRasterizationException::PictureRasterizationException(
+    const std::string& message,
+    const std::optional<StackTrace>& stack)
+    : message_(message), stack_(stack) {
+  constructMessage();
+}
+
+const char* PictureRasterizationException::what() const noexcept {
+  return message_.c_str();
+}
+
+void PictureRasterizationException::constructMessage() {
+  std::ostringstream buffer;
+  std::vector<std::string> temp;
+  auto tempStack = stack_;
+  while (tempStack.has_value() && !tempStack.value().empty()) {
+    temp.push_back(tempStack.value().top());
+    tempStack.value().pop();
+  }
+
+  buffer << "Failed to rasterize a picture: " << message_;
+  if (stack_.has_value()) {
+    buffer << std::endl;
+    buffer << "The callstack when the image was created was:" << std::endl;
+    for (auto it = temp.rbegin(); it != temp.rend(); ++it) {
+      buffer << *it << "\n";
+    }
+  }
+  message_ = buffer.str();
 }
 }  // namespace keels

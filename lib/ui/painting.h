@@ -5,21 +5,42 @@
 #include <any>
 #include <array>
 #include <cassert>
+#include <chrono>
 #include <cstdint>
 #include <functional>
+#include <future>
 #include <iomanip>
+#include <iterator>
+#include <memory>
 #include <optional>
 #include <sstream>
+#include <stack>
 #include <string>
+#include <unordered_set>
 #include "flutter/lib/base/bytedata.h"
 #include "flutter/lib/base/clamp.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
+#include "math.h"
+#include "painting/canvas.h"
+#include "painting/codec.h"
 #include "painting/color_filter.h"
+#include "painting/engine_layer.h"
 #include "painting/fragment_shader.h"
+#include "painting/gradient.h"
+#include "painting/image.h"
+#include "painting/image_descriptor.h"
 #include "painting/image_filter.h"
+#include "painting/immutable_buffer.h"
+#include "painting/path.h"
+#include "painting/path_measure.h"
+#include "painting/picture.h"
+#include "painting/picture_recorder.h"
+#include "painting/shader.h"
+#include "painting/vertices.h"
 
 namespace keels {
+using Uint8List = std::vector<uint8_t>;
 class Color;
 static constexpr Endianness _kFakeHostEndian = Endianness::little;
 bool _rectIsValid(const keels::Rect& rect);
@@ -28,6 +49,98 @@ bool _offsetIsValid(const keels::Offset& offset);
 bool _matrix4IsValid(const keels::Matrix4& matrix4);
 bool _radiusIsValid(const keels::Radius& radius);
 Color _scaleAlpha(const Color& a, double factor);
+
+template <typename T>
+using _Callback = std::function<void(T)>;
+
+// Typedef for _CallbackWithError<T>
+template <typename T>
+using _CallbackWithError =
+    std::function<void(T result, const std::string* error)>;
+
+// Typedef for _Callbacker<T>
+template <typename T>
+using _Callbacker = std::function<std::string(_Callback<T>)>;
+
+// Typedef for _CallbackerWithError<T>
+template <typename T>
+using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
+
+template <typename T>
+std::future<T> _futurize(_Callbacker<T> callbacker) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+
+  auto callback = [&promise, &isSync](std::optional<T> t) {
+    if (!t.has_value()) {
+      // TODO: Exception
+      if (isSync) {
+        return future;
+        // throw std::runtime_error("operation failed");
+      } else {
+        promise.set_exception(
+            std::make_exception_ptr(std::runtime_error("operation failed")));
+      }
+    } else {
+      promise.set_value(t.value());
+    }
+  };
+
+  std::string error = callbacker(callback);
+  isSync = false;
+
+  // TODO: Exception
+  //   throw std::runtime_error(error);
+  // }
+
+  assert(!error.empty());
+
+  return future;
+}
+
+// Function to futurize a _CallbackerWithError<T>
+template <typename T>
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+
+  auto callbackWithError = [&promise, &isSync](std::optional<T> t,
+                                               const std::string* error) {
+    if (t.has_value()) {
+      promise.set_value(t.value());
+    } else {
+      if (isSync) {
+        return future;
+        // TODO: Exception
+        // throw std::runtime_error(error ? *error : "operation failed");
+      } else {
+        promise.set_exception(std::make_exception_ptr(
+            std::runtime_error(error ? *error : "operation failed")));
+      }
+    }
+  };
+
+  std::string error = callbackerWithError(callbackWithError);
+  isSync = false;
+
+  assert(error.empty());
+  // TODO : Exception
+  // if (!error.empty()) {
+  //   throw std::runtime_error(error);
+  // }
+
+  return future;
+}
 
 /// An immutable 32 bit color value in ARGB format.
 class Color {
@@ -49,8 +162,8 @@ class Color {
   /// For example, to get a fully opaque orange, you would use `const
   /// Color(0xFFFF9000)` (`FF` for the alpha, `FF` for the red, `90` for the
   /// green, and `00` for the blue).
-  Color(int64_t value) : value(value & 0xFFFFFFFF) {}
-  Color(int64_t a, int64_t r, int64_t g, int64_t b)
+  Color(int32_t value) : value(value & 0xFFFFFFFF) {}
+  Color(int32_t a, int32_t r, int32_t g, int32_t b)
       : value((((a & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) |
                ((b & 0xff) << 0)) &
               0xFFFFFFFF) {}
@@ -67,7 +180,7 @@ class Color {
   ///
   /// See also [fromRGBO], which takes the alpha value as a floating point
   /// value.
-  static Color fromARGB(int64_t a, int64_t r, int64_t g, int64_t b);
+  static Color fromARGB(int32_t a, int32_t r, int32_t g, int32_t b);
 
   /// Create a color from red, green, blue, and opacity, similar to `rgba()` in
   /// CSS.
@@ -81,19 +194,19 @@ class Color {
   /// Out of range values are brought into range using modulo 255.
   ///
   /// See also [fromARGB], which takes the opacity as an integer value.
-  static Color fromRGBO(int64_t r, int64_t g, int64_t b, double opacity);
+  static Color fromRGBO(int32_t r, int32_t g, int32_t b, double opacity);
   static Color fromHSV(double h, double s, double v);
-  static Color fromAHSV(int64_t a, double h, double s, double v);
+  static Color fromAHSV(int32_t a, double h, double s, double v);
   static Color fromHSL(double h, double s, double l);
-  static Color fromAHSL(int64_t a, double h, double s, double l);
+  static Color fromAHSL(int32_t a, double h, double s, double l);
 
-  int64_t getValue() const { return value; }
+  int32_t getValue() const { return value; }
 
   /// The alpha channel of this color in an 8 bit value.
   ///
   /// A value of 0 means this color is fully transparent. A value of 255 means
   /// this color is fully opaque.
-  int64_t getAlpha() const { return (0xff000000 & value) >> 24; }
+  int32_t getAlpha() const { return (0xff000000 & value) >> 24; }
 
   /// The alpha channel of this color as a double.
   ///
@@ -102,19 +215,19 @@ class Color {
   double getOpacity() const { return getAlpha() / 0xff; }
 
   /// The red channel of this color in an 8 bit value.
-  int64_t getRed() const { return (0x00ff0000 & value) >> 16; }
+  int32_t getRed() const { return (0x00ff0000 & value) >> 16; }
 
   /// The green channel of this color in an 8 bit value.
-  int64_t getGreen() const { return (0x0000ff00 & value) >> 8; }
+  int32_t getGreen() const { return (0x0000ff00 & value) >> 8; }
 
   /// The blue channel of this color in an 8 bit value.
-  int64_t getBlue() const { return (0x000000ff & value) >> 0; }
+  int32_t getBlue() const { return (0x000000ff & value) >> 0; }
 
   /// Returns a new color that matches this color with the alpha channel
   /// replaced with `a` (which ranges from 0 to 255).
   ///
   /// Out of range values will have unexpected effects.
-  Color withAlpha(int64_t a) const;
+  Color withAlpha(int32_t a) const;
 
   /// Returns a new color that matches this color with the alpha channel
   /// replaced with the given `opacity` (which ranges from 0.0 to 1.0).
@@ -126,19 +239,19 @@ class Color {
   /// with `r` (which ranges from 0 to 255).
   ///
   /// Out of range values will have unexpected effect
-  Color withRed(int64_t r) const;
+  Color withRed(int32_t r) const;
 
   /// Returns a new color that matches this color with the green channel
   /// replaced with `g` (which ranges from 0 to 255).
   ///
   /// Out of range values will have unexpected effects.
-  Color withGreen(int64_t g) const;
+  Color withGreen(int32_t g) const;
 
   /// Returns a new color that matches this color with the blue channel replaced
   /// with `b` (which ranges from 0 to 255).
   ///
   /// Out of range values will have unexpected effects.
-  Color withBlue(int64_t b) const;
+  Color withBlue(int32_t b) const;
 
   static double _linearizeColorComponent(double component);
 
@@ -185,58 +298,147 @@ class Color {
   /// Returns an alpha value representative of the provided [opacity] value.
   ///
   /// The [opacity] value may not be null.
-  static int64_t getAlphaFromOpacity(double opacity);
+  static int32_t getAlphaFromOpacity(double opacity);
 
   bool operator==(const Color& other) const { return value == other.value; }
   bool operator!=(const Color& other) const { return !(*this == other); }
-  int64_t hashCode() const;
+  size_t hashCode() const;
   std::string toString() const;
 
  private:
-  int64_t value{0};  // 32-bit ARGB value
+ int32_t value{0};  // 32-bit ARGB value
   static double hue2rgb(double p, double q, double t);
 };
 
 enum class BlendMode {
-  clear,
-  src,
-  dst,
-  srcOver,
-  dstOver,
-  srcIn,
-  dstIn,
-  srcOut,
-  dstOut,
-  srcATop,
-  dstATop,
-  xor_,
-  plus,
-  modulate,
-  screen,
-  overlay,
-  darken,
-  lighten,
-  colorDodge,
-  colorBurn,
-  hardLight,
-  softLight,
-  difference,
-  exclusion,
-  multiply,
-  hue,
-  saturation,
-  color,
-  luminosity
+  CLEAR,
+  SRC,
+  DST,
+  SRC_OVER,
+  DST_OVER,
+  SRC_IN,
+  DST_IN,
+  SRC_OUT,
+  DST_OUT,
+  SRC_ATOP,
+  DST_ATOP,
+  XOR_,
+  PLUS,
+  MODULATE,
+  SCREEN,
+  OVERLAY,
+  DARKEN,
+  LIGHTEN,
+  COLOR_DODGE,
+  COLOR_BURN,
+  HARD_LIGHT,
+  SOFT_LIGHT,
+  DIFFERENCE,
+  EXCLUSION,
+  MULTIPLY,
+  HUE,
+  SATURATION,
+  COLOR,
+  LUMINOSITY
 };
-enum class FilterQuality { none, low, medium, high };
+
+inline std::string blendModeToString(BlendMode mode) {
+  switch (mode) {
+    case BlendMode::CLEAR:
+      return "CLEAR";
+    case BlendMode::SRC:
+      return "SRC";
+    case BlendMode::DST:
+      return "DST";
+    case BlendMode::SRC_OVER:
+      return "SRC_OVER";
+    case BlendMode::DST_OVER:
+      return "DST_OVER";
+    case BlendMode::SRC_IN:
+      return "SRC_IN";
+    case BlendMode::DST_IN:
+      return "DST_IN";
+    case BlendMode::SRC_OUT:
+      return "SRC_OUT";
+    case BlendMode::DST_OUT:
+      return "DST_OUT";
+    case BlendMode::SRC_ATOP:
+      return "SRC_ATOP";
+    case BlendMode::DST_ATOP:
+      return "DST_ATOP";
+    case BlendMode::XOR_:
+      return "XOR_";
+    case BlendMode::PLUS:
+      return "PLUS";
+    case BlendMode::MODULATE:
+      return "MODULATE";
+    case BlendMode::SCREEN:
+      return "SCREEN";
+    case BlendMode::OVERLAY:
+      return "OVERLAY";
+    case BlendMode::DARKEN:
+      return "DARKEN";
+    case BlendMode::LIGHTEN:
+      return "LIGHTEN";
+    case BlendMode::COLOR_DODGE:
+      return "COLOR_DODGE";
+    case BlendMode::COLOR_BURN:
+      return "COLOR_BURN";
+    case BlendMode::HARD_LIGHT:
+      return "HARD_LIGHT";
+    case BlendMode::SOFT_LIGHT:
+      return "SOFT_LIGHT";
+    case BlendMode::DIFFERENCE:
+      return "DIFFERENCE";
+    case BlendMode::EXCLUSION:
+      return "EXCLUSION";
+    case BlendMode::MULTIPLY:
+      return "MULTIPLY";
+    case BlendMode::HUE:
+      return "HUE";
+    case BlendMode::SATURATION:
+      return "SATURATION";
+    case BlendMode::COLOR:
+      return "COLOR";
+    case BlendMode::LUMINOSITY:
+      return "LUMINOSITY";
+    default:
+      return "Unknown BlendMode";
+  }
+}
+
+enum class FilterQuality { NONE, LOW, MEDIUM, HIGH };
+
+inline std::string filterQualityToString(FilterQuality quality) {
+  switch (quality) {
+    case FilterQuality::NONE:
+      return "none";
+    case FilterQuality::LOW:
+      return "low";
+    case FilterQuality::MEDIUM:
+      return "medium";
+    case FilterQuality::HIGH:
+      return "high";
+    default:
+      return "unknown";
+  }
+}
+
 enum class StrokeCap { butt, round, square };
 enum class StrokeJoin { miter, round, bevel };
 enum class PaintingStyle { fill, stroke };
 enum class Clip { none, hardEdge, antiAlias, antiAliasWithSaveLayer };
 
-class AColorFilter;
-class AImageFilter;
-class _Shader;
+using _ColorFilter = ::flutter::ColorFilter;
+using _ImageFilter = ::flutter::ImageFilter;
+using Shader = ::flutter::Shader;
+using FragmentShader = ::flutter::ReusableFragmentShader;
+
+using Float64List = std::vector<double>;
+using Int32List = std::vector<int32_t>;
+using Int64List = std::vector<int64_t>;
+using Float32List = std::vector<float>;
+
 class MaskFilter;
 
 /// A description of the style to use when drawing on a [Canvas].
@@ -281,12 +483,12 @@ class Paint {
   static constexpr int64_t _kObjectCount = 3;
 
   static constexpr int64_t _kDataByteCount = 52;
-  static constexpr int64_t _kColorDefault = 0xFF000000;
+  static constexpr int32_t _kColorDefault = 0xFF000000;
   static constexpr double _kStrokeMiterLimitDefault = 4.0;
   static constexpr int64_t _kBlendModeDefault =
-      static_cast<int64_t>(BlendMode::srcOver);
+      static_cast<int64_t>(BlendMode::SRC_OVER);
 
-  std::vector<std::optional<std::any>> _ensureObjectsInitialized();
+  std::vector<std::shared_ptr<std::any>> _ensureObjectsInitialized();
 
   /// Whether to apply anti-aliasing to lines and images drawn on the
   /// canvas.
@@ -297,10 +499,10 @@ class Paint {
   /// The color to use when stroking or filling a shape.
   ///
   /// Defaults to opaque black.
-  Color getColor() const;
-  void setColor(const Color& value);
+  std::shared_ptr<Color> getColor() const;
+  void setColor(std::shared_ptr<Color> value);
 
-   /// A blend mode to apply when a shape is drawn or a layer is composited.
+  /// A blend mode to apply when a shape is drawn or a layer is composited.
   ///
   /// The source colors are from the shape being drawn (e.g. from
   /// [Canvas.drawPath]) or layer being composited (the graphics that were drawn
@@ -314,13 +516,13 @@ class Paint {
   BlendMode getBlendMode() const;
   void setBlendMode(BlendMode value);
 
-    /// Whether to paint inside shapes, the edges of shapes, or both.
+  /// Whether to paint inside shapes, the edges of shapes, or both.
   ///
   /// Defaults to [PaintingStyle.fill].
   PaintingStyle getStyle() const;
   void setStyle(PaintingStyle value);
 
-    /// How wide to make edges drawn when [style] is set to
+  /// How wide to make edges drawn when [style] is set to
   /// [PaintingStyle.stroke]. The width is given in logical pixels measured in
   /// the direction orthogonal to the direction of the path.
   ///
@@ -328,14 +530,14 @@ class Paint {
   double getStrokeWidth() const;
   void setStrokeWidth(double value);
 
-    /// The kind of finish to place on the end of lines drawn when
+  /// The kind of finish to place on the end of lines drawn when
   /// [style] is set to [PaintingStyle.stroke].
   ///
   /// Defaults to [StrokeCap.butt], i.e. no caps.
   StrokeCap getStrokeCap() const;
   void setStrokeCap(StrokeCap value);
 
-    /// The kind of finish to place on the joins between segments.
+  /// The kind of finish to place on the joins between segments.
   ///
   /// This applies to paths drawn when [style] is set to [PaintingStyle.stroke],
   /// It does not apply to points drawn as lines with [Canvas.drawPoints].
@@ -357,14 +559,15 @@ class Paint {
   float getStrokeMiterLimit() const;
   void setStrokeMiterLimit(double value);
 
-    /// A mask filter (for example, a blur) to apply to a shape after it has been
+  /// A mask filter (for example, a blur) to apply to a shape after it has been
   /// drawn but before it has been composited into the image.
   std::optional<MaskFilter> getMaskFilter() const;
   void setMaskFilter(std::optional<MaskFilter> value);
 
-  /// Controls the performance vs quality trade-off to use when sampling bitmaps,
-  /// as with an [ImageShader], or when drawing images, as with [Canvas.drawImage],
-  /// [Canvas.drawImageRect], [Canvas.drawImageNine] or [Canvas.drawAtlas].
+  /// Controls the performance vs quality trade-off to use when sampling
+  /// bitmaps, as with an [ImageShader], or when drawing images, as with
+  /// [Canvas.drawImage], [Canvas.drawImageRect], [Canvas.drawImageNine] or
+  /// [Canvas.drawAtlas].
   ///
   /// Defaults to [FilterQuality.none
   FilterQuality getFilterQuality() const;
@@ -372,19 +575,19 @@ class Paint {
 
   /// The shader to use when stroking or filling a shape.
   /// When this is null, the [color] is used instead.
-  std::optional<_Shader> getShader() const;
-  void setShader(std::optional<keels::_Shader*> value);
+  std::shared_ptr<Shader> getShader() const;
+  void setShader(std::shared_ptr<Shader> value);
 
   /// A color filter to apply when a shape is drawn or when a layer is
   /// composited.
   /// See [ColorFilter] for details.
-  std::optional<AColorFilter> getColorFilter() const;
-  void setColorFilter(std::optional<AColorFilter> value);
+  std::shared_ptr<_ColorFilter> getColorFilter() const;
+  void setColorFilter(std::shared_ptr<_ColorFilter> value);
 
   /// The [ImageFilter] to use when drawing raster images
   /// See [ImageFilter] for details.
-  std::optional<AImageFilter> getImageFilter() const;
-  void setImageFilter(std::optional<AImageFilter> value);
+  std::shared_ptr<_ImageFilter> getImageFilter() const;
+  void setImageFilter(std::shared_ptr<_ImageFilter> value);
 
   /// Whether the colors of the image are inverted when drawn.
   ///
@@ -398,7 +601,7 @@ class Paint {
 
  private:
   ByteData _data = ByteData(_kDataByteCount);
-  std::vector<std::optional<std::any>> _objects;
+  std::vector<std::shared_ptr<std::any>> _objects;
 
   std::string getStrokeCapString(StrokeCap cap) const;
   std::string getStrokeJoinString(StrokeJoin join) const;
@@ -406,27 +609,230 @@ class Paint {
   std::string getFilterQualityString(FilterQuality quality) const;
 };
 
-enum class ColorSpace { sRGB, extendedSRGB };
+enum class ColorSpace { SRGB, EXTENDEDSRGB };
+
 enum class ImageByteFormat {
-  rawRgba,
-  rawStraightRgba,
-  rawUnmodified,
-  rawExtendedRgba128,
-  png
+  RAW_RGBA,
+  RAW_STRAIGHT_RGBA,
+  RAW_UNMODIFIED,
+  RAW_EXTENDED_RGBA_128,
+  PNG
 };
-enum class PixelFormat { rgba8888, bgra8888, rgbaFloat32 };
+
+enum class PixelFormat { RGBA8888, BGRA8888, RGBA_FLOAT32 };
+
+class Image;
+using _Image = ::flutter::CanvasImage;
 
 /// Signature for [Image] lifecycle events.
-// using ImageEventCallback = std::function<void(Image)>;
+using StackTrace = std::stack<std::string>;
 
-enum class BlurStyle { normal, solid, outer, inner };
+static std::shared_ptr<StackTrace> currentStackTrace =
+    std::make_shared<StackTrace>();
+
+static std::unordered_set<std::shared_ptr<Image>> _handles;
+using ImageEventCallback = std::function<void(Image&)>;
+class Image {
+ public:
+  Image(std::shared_ptr<_Image> image, int64_t width, int64_t height);
+
+  static std::optional<ImageEventCallback> onCreate;
+  static std::optional<ImageEventCallback> onDispose;
+
+  void dispose();
+
+  bool debugDisposed() const;
+
+  // TODO: std::future<ByteData> toByteData(
+  //     ImageByteFormat format = ImageByteFormat::RAW_RGBA) const;
+
+  ColorSpace getColorSpace() const;
+
+  std::optional<std::vector<std::shared_ptr<StackTrace>>>
+  debugGetOpenHandleStackTraces() const;
+
+  std::shared_ptr<Image> clone();
+
+  bool isCloneOf(const std::shared_ptr<Image>& other) const;
+
+  std::string toString() const;
+
+  int64_t getWidth() const { return width; }
+  void setWidth(int64_t width) { this->width = width; }
+  int64_t getHeight() const { return height; }
+  void setHeight(int64_t height) { this->height = height; }
+  bool getDisposed() const { return _disposed; }
+  void setDisposed(bool disposed) { _disposed = disposed; }
+
+  std::shared_ptr<_Image> _image;
+
+ private:
+  int64_t width;
+  int64_t height;
+  bool _disposed = false;
+  std::shared_ptr<StackTrace> _debugStack;
+};
+
+inline std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image);
+
+/// Callback signature for [decodeImageFromList].
+using ImageDecoderCallback = std::function<void(_Image*)>;
+using Duration = std::chrono::milliseconds;
+class FrameInfo {
+ public:
+  /// This class is created by the engine, and should not be instantiated
+  /// or extended directly.
+  /// To obtain an instance of the [FrameInfo] interface, see
+  /// [Codec.getNextFrame].
+  FrameInfo(Duration duration, fml::RefPtr<_Image> image);
+  fml::RefPtr<_Image> getImage() const { return image; }
+  Duration getDuration() const { return duration; }
+
+ private:
+  Duration duration;
+  fml::RefPtr<_Image> image;
+};
+
+using Codec = ::flutter::Codec;
+
+using ImmutableBuffer = ::flutter::ImmutableBuffer;
+
+class TargetImageSize {
+ public:
+  TargetImageSize(std::optional<int64_t> width = std::nullopt,
+                  std::optional<int64_t> height = std::nullopt);
+  std::optional<int64_t> width() const { return width_; }
+  std::optional<int64_t> height() const { return height_; }
+
+  std::string toString() const;
+
+ private:
+  std::optional<int64_t> width_;
+  std::optional<int64_t> height_;
+};
+
+using TargetImageSizeCallback = std::function<TargetImageSize(int64_t, int64_t)>;
+
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight);
+
+using _NativeImageDescriptor = ::flutter::ImageDescriptor;
+
+std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
+    fml::RefPtr<flutter::ImmutableBuffer> buffer,
+    std::optional<TargetImageSizeCallback> getTargetSize =
+        _getDefaultImageSize);
+std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
+    fml::RefPtr<ImmutableBuffer> buffer,
+    std::optional<int64_t> targetWidth = std::nullopt,
+    std::optional<int64_t> targetHeight = std::nullopt,
+    bool allowUpscaling = true);
+
+std::future<fml::RefPtr<Codec>> instantiateImageCodec(
+    const std::vector<uint8_t>& list,
+    std::optional<int64_t> targetWidth = 0,
+    std::optional<int64_t> targetHeight = 0,
+    bool allowUpscaling = true);
+
+std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec);
+
+void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
+                               ImageDecoderCallback callback);
+
+void decodeImageFromList(Uint8List list, keels::ImageDecoderCallback callback);
+
+void decodeImageFromPixels(const Uint8List& pixels,
+                           int64_t width,
+                           int64_t height,
+                           PixelFormat format,
+                           ImageDecoderCallback callback,
+                           std::optional<int64_t> rowBytes,
+                           std::optional<int64_t> targetWidth,
+                           std::optional<int64_t> targetHeight,
+                           bool allowUpscaling = true);
+
+enum class PathFillType { NONZERO, EVENODD };
+
+enum class PathOperation {
+  DIFFERENCE,  ///< Subtract the second path from the first path.
+  INTERSECT,   ///< Create a new path that is the intersection of the two paths.
+  UNION,  ///< Create a new path that is the union (inclusive-or) of the two
+          ///< paths.
+  XOR,    ///< Create a new path that is the exclusive-or of the two paths.
+  REVERSE_DIFFERENCE  ///< Subtract the first path from the second path.
+};
+
+using EngineLayer = ::flutter::EngineLayer;
+
+using _NativePath = ::flutter::CanvasPath;
+
+class Tangent {
+ public:
+  Tangent(const Offset& position, const Offset& vector);
+
+  static Tangent fromAngle(const Offset& position, double angle);
+
+  double getAngle() const;
+
+  Offset position;
+  Offset vector;
+};
+
+class PathMetricIterator;
+using _PathMeasure = ::flutter::CanvasPathMeasure;
+
+class PathMetrics {
+ public:
+  PathMetrics(std::shared_ptr<_NativePath> path, bool forceClosed);
+  std::shared_ptr<PathMetricIterator> _iterator;
+};
+
+class PathMetric {
+ public:
+  PathMetric(fml::RefPtr<_PathMeasure> _measure);
+
+  double length;
+  bool isClosed;
+  int64_t contourIndex;
+  std::shared_ptr<_PathMeasure> _measure;
+
+  std::optional<Tangent> getTangentForOffset(double distance);
+  fml::RefPtr<_NativePath> extractPath(double start,
+                                       double end,
+                                       bool startWithMoveTo = true);
+  std::string toString();
+};
+
+class PathMetricIterator {
+ public:
+  using iterator_category = std::input_iterator_tag;  // Iterator category
+  using value_type = PathMetric;                      // Value type
+  using difference_type = std::ptrdiff_t;             // Difference type
+  using pointer = PathMetric*;                        // Pointer type
+  using reference = PathMetric&;                      // Reference type
+
+  PathMetricIterator(fml::RefPtr<_PathMeasure> pathMeasure);
+
+  PathMetricIterator& operator++();
+  bool operator!=(const PathMetricIterator& other) const;
+  PathMetric& operator*();
+
+  PathMetric getCurrent();
+  bool moveNext();
+
+ private:
+  std::shared_ptr<PathMetric> _pathMetric;
+  fml::RefPtr<_PathMeasure> _pathMeasure;
+  size_t _index;
+};
+
+enum class BlurStyle { NORMAL, SOLID, OUTER, INNER };
 
 /// A mask filter to apply to shapes as they are painted. A mask filter is a
-/// function that takes a bitmap of color pixels, and returns another bitmap of
-/// color pixels.
+/// function that takes a bitmap of color pixels, and returns another bitmap
+/// of color pixels.
 class MaskFilter {
  public:
-  MaskFilter(BlurStyle style, double sigma) : _style(style), _sigma(sigma) {}
+  MaskFilter(BlurStyle style, double sigma);
 
   static constexpr int64_t _TypeNone = 0;
   static constexpr int64_t _TypeBlur = 1;
@@ -435,12 +841,13 @@ class MaskFilter {
   ///
   /// This is commonly used to approximate shadows.
   ///
-  /// The `style` argument controls the kind of effect to draw; see [BlurStyle].
+  /// The `style` argument controls the kind of effect to draw; see
+  /// [BlurStyle].
   ///
   /// The `sigma` argument controls the size of the effect. It is the standard
   /// deviation of the Gaussian blur to apply. The value must be greater than
-  /// zero. The sigma corresponds to very roughly half the radius of the effect
-  /// in pixels.
+  /// zero. The sigma corresponds to very roughly half the radius of the
+  /// effect in pixels.
   ///
   /// A blur is an expensive operation and should therefore be used sparingly.
   ///
@@ -462,112 +869,238 @@ class MaskFilter {
   std::string blurStyleToString(BlurStyle style) const;
 };
 
-// TODO: base class Shader extends NativeFieldWrapperClass1 {
-class _Shader {
+enum class TileMode { CLAMP, REPEATED, MIRROR, DECAL };
+
+class ImageFilter {
  public:
-  _Shader() {}
-  virtual ~_Shader() {}
-
-  bool getDebugDisposed() const { return _debugDisposed; }
-  std::string toString() const { return " "; }
-
- private:
-  bool _debugDisposed = false;
+  ImageFilter() {}
+  virtual bool operator==(const ImageFilter& other) const { return false; }
+  virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const { return nullptr; }
+  virtual size_t hashCode() const { return 0; }
+  virtual std::string toString() { return "ImageFilter"; }
 };
 
-class _FragmentShader : public _Shader {
- public:
-  _FragmentShader(flutter::ReusableFragmentShader* shader)
-      : _Shader(), shader(shader) {}
-  virtual ~_FragmentShader() = default;
+class ColorFilter : public ImageFilter {
+  ColorFilter(Color color, BlendMode blendMode);
 
-  bool _validateSamplers() {
-    return shader ? shader->ValidateSamplers() : false;
-  }
+  ColorFilter(std::optional<Color> color,
+              std::optional<BlendMode> blendMode,
+              std::optional<std::vector<double>> matrix,
+              int64_t type);
 
- private:
-  flutter::ReusableFragmentShader* shader{nullptr};
-};
-
-class _ImageFilter;
-// TODO: abstract class ImageFilter
-class AImageFilter {
- public:
-  AImageFilter() {}
-
-  std::shared_ptr<_ImageFilter> _toNativeImageFilter() {
-    // TODO: Implement the function
-    return std::make_shared<_ImageFilter>();
-  }
-
-  bool operator==(const AImageFilter& other) const {
-    return _shortDescription != other._shortDescription;
-  }
-
-  bool operator!=(const AImageFilter& other) const { return !(*this == other); }
-
-  std::string toString() const { return " "; }
-
- private:
-  std::string _shortDescription;
-};
-
-// TODO: base class _ImageFilter extends NativeFieldWrapperClass1
-class _ImageFilter {
- public:
-  _ImageFilter() {}
-  AImageFilter getCreator() { return creator; }
-
- private:
-  AImageFilter creator;
-};
-
-// TODO: _MatrixImageFilter
-class _MatrixImageFilter : public AImageFilter {
-  _MatrixImageFilter() {}
-};
-
-class _ColorFilter;
-// TODO：class ColorFilter implements ImageFilter
-class AColorFilter : public AImageFilter {
- public:
-  std::optional<_ColorFilter*> _toNativeColorFilter() {
-    return std::optional<_ColorFilter*>{std::nullopt};
-  }
-
-  bool operator==(const AColorFilter& other) const {
-    if (_type != other._type) {
-      return false;
-    }
-    if (_matrix != other._matrix) {
-      return false;
-    }
-    if (_color != other._color) {
-      return false;
-    }
-    if (_blendMode != other._blendMode) {
-      return false;
-    }
-    return true;
-  }
-
-  bool operator!=(const AColorFilter& other) const { return !(*this == other); }
-
- private:
+  static ColorFilter mode(Color color, BlendMode blendMode);
+  static ColorFilter matrix(std::vector<double> matrix);
+  static ColorFilter linearToSrgbGamma();
+  static ColorFilter srgbToLinearGamma();
   std::optional<Color> _color;
   std::optional<BlendMode> _blendMode;
   std::optional<std::vector<double>> _matrix;
   int64_t _type;
-};
 
-// TODO: base class _ColorFilter extends NativeFieldWrapperClass1
-class _ColorFilter {
- public:
-  _ColorFilter() {}
-  AColorFilter getCreator() { return creator; }
+  static constexpr int64_t _kTypeMode = 1;    // MakeModeFilter
+  static constexpr int64_t _kTypeMatrix = 2;  // MakeMatrixFilterRowMajor255
+  static constexpr int64_t _kTypeLinearToSrgbGamma = 3;  // MakeLinearToSRGBGamma
+  static constexpr int64_t _kTypeSrgbToLinearGamma = 4;  // MakeSRGBToLinearGamma
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  fml::RefPtr<_ColorFilter> _toNativeColorFilter() const;
+
+  bool operator==(const ColorFilter& other) const;
+
+  size_t hashCode() const override;
+
+  std::string getShortDescription();
+  std::string toString() override;
 
  private:
-  AColorFilter creator;
+  std::string doubleListToString(
+      const std::optional<std::vector<double>>& matrix);
+};
+
+class _MatrixImageFilter : public ImageFilter {
+ public:
+  _MatrixImageFilter(Float64List data, FilterQuality filterQuality);
+  fml::RefPtr<_ImageFilter> nativeFilter;
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  std::string getShortDescription();
+
+  std::string toString() override;
+
+  bool operator==(const _MatrixImageFilter& other) const;
+
+  size_t hashCode() const override;
+
+  Float64List data;
+  FilterQuality filterQuality;
+};
+
+class _GaussianBlurImageFilter : public ImageFilter {
+ public:
+  _GaussianBlurImageFilter(double sigmaX, double sigmaY, TileMode tileMode);
+  fml::RefPtr<_ImageFilter> nativeFilter;
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  std::string getModeString(TileMode tileMode);
+
+  std::string getShortDescription();
+
+  std::string toString() override;
+
+  bool operator==(const _GaussianBlurImageFilter& other) const;
+
+  size_t hashCode() const override;
+
+  double sigmaX;
+  double sigmaY;
+  TileMode tileMode;
+};
+
+class _DilateImageFilter : public ImageFilter {
+  _DilateImageFilter(double radiusX, double radiusY);
+
+  double radiusX;
+  double radiusY;
+  fml::RefPtr<_ImageFilter> nativeFilter;
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  std::string getShortDescription();
+  std::string toString() override;
+
+  bool operator==(const _DilateImageFilter& other) const;
+
+  size_t hashCode() const override;
+};
+
+class _ErodeImageFilter : public ImageFilter {
+  _ErodeImageFilter(double radiusX, double radiusY);
+
+  double radiusX;
+  double radiusY;
+
+  fml::RefPtr<_ImageFilter> nativeFilter;
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  std::string getShortDescription();
+
+  std::string toString() override;
+
+  bool operator==(const _ErodeImageFilter& other) const;
+
+  size_t hashCode() const override;
+};
+
+class _ComposeImageFilter : public ImageFilter {
+  _ComposeImageFilter(const ImageFilter& innerFilter,
+                      const ImageFilter& outerFilter);
+
+  ImageFilter innerFilter;
+  ImageFilter outerFilter;
+
+  fml::RefPtr<_ImageFilter> nativeFilter;
+
+  fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
+
+  std::string getShortDescription();
+
+  std::string toString() override;
+
+  bool operator==(const _ComposeImageFilter& other) const;
+
+  size_t hashCode() const override;
+};
+
+inline std::vector<int32_t> _encodeColorList(const std::vector<Color>& colors);
+inline Float32List _encodePointList(const std::vector<Offset>& points);
+
+inline Float32List _encodeTwoPoints(const Offset& pointA, const Offset& pointB);
+
+using UIGradient = ::flutter::CanvasGradient;
+
+using ImageShader = ::flutter::ImageShader;
+
+using FragmentProgram = ::flutter::FragmentProgram;
+
+enum VertexMode { TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN };
+
+using Vertices = ::flutter::Vertices;
+
+enum PointMode {
+  POINTS,   // Draw each point separately.
+  LINES,    // Draw each sequence of two points as a line segment.
+  POLYGON,  // Draw the entire sequence of points as one line.
+};
+
+enum ClipOp {
+  DIFFERENCE,  // Subtract the new region from the existing region.
+  INTERSECT,   // Intersect the new region from the existing region.
+};
+
+using _NativePictureRecorder = ::flutter::PictureRecorder;
+using _NativeCanvas = ::flutter::Canvas;
+using _NativePicture = ::flutter::Picture;
+
+using PictureEventCallback = std::function<void(const _NativePicture&)>;
+
+class UIShadow {
+ public:
+  UIShadow(std::shared_ptr<Color> color =
+               std::make_shared<Color>(UIShadow::_kColorDefault),
+           Offset offset = Offset::zero,
+           double blurRadius = 0.0);
+
+  static constexpr int64_t _kColorDefault = 0xFF000000;
+  // Constants for shadow encoding.
+  static constexpr int64_t _kBytesPerShadow = 16;
+  static constexpr int64_t _kColorOffset = 0 << 2;
+  static constexpr int64_t _kXOffset = 1 << 2;
+  static constexpr int64_t _kYOffset = 2 << 2;
+  static constexpr int64_t _kBlurOffset = 3 << 2;
+
+  std::shared_ptr<Color> color;
+  Offset offset;
+  double blurRadius;
+
+  static double convertRadiusToSigma(double radius);
+  double blurSigma();
+  Paint toPaint();
+  std::shared_ptr<UIShadow> scale(double factor);
+
+  static std::shared_ptr<UIShadow> lerp(const std::shared_ptr<UIShadow>& a,
+                                        const std::shared_ptr<UIShadow>& b,
+                                        double t);
+
+  static std::vector<std::shared_ptr<UIShadow>> lerpList(
+      const std::vector<std::shared_ptr<UIShadow>>& a,
+      const std::vector<std::shared_ptr<UIShadow>>& b,
+      double t);
+  bool operator==(const UIShadow& other) const;
+  size_t hashCode();
+  static ByteData _encodeShadows(std::optional<std::vector<UIShadow>> shadows);
+
+  std::string toString();
+};
+
+using ImmutableBuffer = ::flutter::ImmutableBuffer;
+
+class PictureRasterizationException : public std::exception {
+ public:
+  PictureRasterizationException(
+      const std::string& message,
+      const std::optional<StackTrace>& stack = std::nullopt);
+
+  const char* what() const noexcept override;
+
+ private:
+  std::string message_;
+  std::optional<StackTrace> stack_;
+
+  void constructMessage();
 };
 
 }  // namespace keels

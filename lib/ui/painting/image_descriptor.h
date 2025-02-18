@@ -21,7 +21,7 @@
 #include "third_party/tonic/dart_library_natives.h"
 
 namespace flutter {
-
+class Codec;
 /// @brief  Creates an image descriptor for encoded or decoded image data,
 ///         describing the width, height, and bytes per pixel for that image.
 ///         This class will hold a reference on the underlying image data, and
@@ -50,6 +50,9 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
                                  ImmutableBuffer* immutable_buffer,
                                  Dart_Handle callback_handle);
 
+  static fml::RefPtr<ImageDescriptor> initEncoded2(
+      ImmutableBuffer* immutable_buffer);
+
   /// @brief  Synchronously initializes an `ImageDescriptor` for decompressed
   ///         image data as specified by the `PixelFormat`.
   static void initRaw(Dart_Handle descriptor_handle,
@@ -59,8 +62,16 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
                       int row_bytes,
                       PixelFormat pixel_format);
 
+  static fml::RefPtr<ImageDescriptor> initRaw2(
+      const fml::RefPtr<ImmutableBuffer>& data,
+      int width,
+      int height,
+      int row_bytes,
+      int pixel_format);
+
   /// @brief  Associates a flutter::Codec object with the dart.ui Codec handle.
   void instantiateCodec(Dart_Handle codec, int target_width, int target_height);
+  fml::RefPtr<Codec> instantiateCodec2(int target_width, int target_height);
 
   /// @brief  The width of this image, EXIF oriented if applicable.
   int width() const { return image_info_.width(); }

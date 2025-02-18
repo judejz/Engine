@@ -5,6 +5,8 @@
 #ifndef FLUTTER_LIB_UI_PAINTING_CODEC_H_
 #define FLUTTER_LIB_UI_PAINTING_CODEC_H_
 
+#include <functional>
+#include <string>
 #include "flutter/lib/ui/dart_wrapper.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/skia/include/codec/SkCodec.h"
@@ -12,7 +14,7 @@
 #include "third_party/skia/include/core/SkImage.h"
 
 namespace flutter {
-
+class CanvasImage;
 // A handle to an SkCodec object.
 //
 // Doesn't mirror SkCodec's API but provides a simple sequential access API.
@@ -25,6 +27,7 @@ class Codec : public RefCountedDartWrappable<Codec> {
   virtual int repetitionCount() const = 0;
 
   virtual Dart_Handle getNextFrame(Dart_Handle callback_handle) = 0;
+  virtual void getNextFrame2(std::function<void( fml::RefPtr<CanvasImage>, int, std::string)> callback) = 0;
 
   void dispose();
 };

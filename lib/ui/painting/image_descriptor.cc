@@ -78,6 +78,34 @@ Dart_Handle ImageDescriptor::initEncoded(Dart_Handle descriptor_handle,
   return Dart_Null();
 }
 
+fml::RefPtr<ImageDescriptor> ImageDescriptor::initEncoded2(
+    ImmutableBuffer* immutable_buffer) {
+  if (!immutable_buffer) {
+    return nullptr;
+  }
+
+  // This has to be valid because this method is called from Dart.
+  auto dart_state = UIDartState::Current();
+  auto registry = dart_state->GetImageGeneratorRegistry();
+
+  if (!registry) {
+    return nullptr;
+  }
+
+  auto generator =
+      registry->CreateCompatibleGenerator(immutable_buffer->data());
+
+  if (!generator) {
+    // No compatible image decoder was found.
+    return nullptr;
+  }
+
+  auto descriptor = fml::MakeRefCounted<ImageDescriptor>(
+      immutable_buffer->data(), std::move(generator));
+  FML_DCHECK(descriptor);
+  return descriptor;
+}
+
 void ImageDescriptor::initRaw(Dart_Handle descriptor_handle,
                               const fml::RefPtr<ImmutableBuffer>& data,
                               int width,
@@ -107,6 +135,34 @@ void ImageDescriptor::initRaw(Dart_Handle descriptor_handle,
   descriptor->AssociateWithDartWrapper(descriptor_handle);
 }
 
+fml::RefPtr<ImageDescriptor>  ImageDescriptor::initRaw2(const fml::RefPtr<ImmutableBuffer>& data,
+                               int width,
+                               int height,
+                               int row_bytes,
+                               int pixel_format) {
+  SkColorType color_type = kUnknown_SkColorType;
+  SkAlphaType alpha_type = kPremul_SkAlphaType;
+  switch (static_cast<PixelFormat>(pixel_format)) {
+    case PixelFormat::kRGBA8888:
+      color_type = kRGBA_8888_SkColorType;
+      break;
+    case PixelFormat::kBGRA8888:
+      color_type = kBGRA_8888_SkColorType;
+      break;
+    case PixelFormat::kRGBAFloat32:
+      // `PixelFormat.rgbaFloat32` is documented to not use premultiplied alpha.
+      color_type = kRGBA_F32_SkColorType;
+      alpha_type = kUnpremul_SkAlphaType;
+      break;
+  }
+  FML_DCHECK(color_type != kUnknown_SkColorType);
+  auto image_info = SkImageInfo::Make(width, height, color_type, alpha_type);
+  auto descriptor = fml::MakeRefCounted<ImageDescriptor>(
+      data->data(), std::move(image_info),
+      row_bytes == -1 ? std::nullopt : std::optional<size_t>(row_bytes));
+  return descriptor;
+}
+
 void ImageDescriptor::instantiateCodec(Dart_Handle codec_handle,
                                        int target_width,
                                        int target_height) {
@@ -119,6 +175,20 @@ void ImageDescriptor::instantiateCodec(Dart_Handle codec_handle,
     ui_codec = fml::MakeRefCounted<MultiFrameCodec>(generator_);
   }
   ui_codec->AssociateWithDartWrapper(codec_handle);
+}
+
+fml::RefPtr<flutter::Codec> ImageDescriptor::instantiateCodec2(
+    int target_width,
+    int target_height) {
+  fml::RefPtr<Codec> ui_codec;
+  if (!generator_ || generator_->GetFrameCount() == 1) {
+    ui_codec = fml::MakeRefCounted<SingleFrameCodec>(
+        static_cast<fml::RefPtr<ImageDescriptor>>(this), target_width,
+        target_height);
+  } else {
+    ui_codec = fml::MakeRefCounted<MultiFrameCodec>(generator_);
+  }
+  return ui_codec;
 }
 
 sk_sp<SkImage> ImageDescriptor::image() const {
