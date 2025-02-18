@@ -1,10 +1,13 @@
-#ifndef KEELS_LIB_UI_MATH_H_
-#define KEELS_LIB_UI_MATH_H_
+#pragma once
+
+#ifndef BASE_MATH_H_
+#define BASE_MATH_H_
 
 #include <cmath>
-
+#include <cassert>
 namespace keels {
-double clampDouble(double x, double min, double max) {
+
+inline double clampDouble(double x, double min, double max) {
   assert(min <= max && !std::isnan(min) && !std::isnan(max));
   if (x < min) {
     return min;

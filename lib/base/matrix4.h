@@ -1,8 +1,7 @@
 #pragma once
-#include <array>
-#include <cmath>
+#include <array>	
 
-#include <cmath>
+#include <cmath>	
 #include <iostream>
 
 namespace keels {
@@ -320,6 +319,25 @@ public:
             }
             std::cout << std::endl;
         }
+    }
+
+    using iterator = std::array<double, 4>::iterator;
+    using const_iterator = std::array<double, 4>::const_iterator;
+    iterator begin() { return data[0].begin(); }
+    iterator end() { return data[3].end(); }
+    const_iterator begin() const { return data[0].begin(); }
+    const_iterator end() const { return data[3].end(); }
+    std::array<double, 4>& operator[](int64_t index) {
+      if (index >= 4) {
+        // throw std::out_of_range("Index out of range");
+      }
+      return data[index];
+    }
+    const std::array<double, 4>& operator[](int64_t index) const {
+      if (index >= 4) {
+        // throw std::out_of_range("Index out of range");
+      }
+      return data[index];
     }
 
 private:
