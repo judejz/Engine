@@ -103,6 +103,7 @@ TextDirection StringToTextDirection(const std::string& str)
     return TextDirection::LTR;
 }
 
+// [TODO]
 // void ConstrainContentByBorderAndPadding(std::optional<LayoutConstraintF>& contentConstraint,
 //     std::optional<LayoutConstraintF>& layoutConstraint, std::unique_ptr<BorderWidthProperty>& borderWidth,
 //     std::unique_ptr<PaddingProperty>& padding)
@@ -339,6 +340,7 @@ void LayoutProperty::UpdateLayoutProperty(const LayoutProperty* layoutProperty)
 //     overlayOffsetY_ = layoutProperty->overlayOffsetY_;
 }
 
+// [TODO]
 // void LayoutProperty::UpdateCalcLayoutProperty(const MeasureProperty& constraint)
 // {
 //     if (!calcLayoutConstraint_) {
@@ -781,11 +783,12 @@ void LayoutProperty::SetHost(const WeakPtr<FrameNode>& host)
     host_ = host;
 }
 
-// RefPtr<FrameNode> LayoutProperty::GetHost() const
-// {
-//     return host_.Upgrade();
-// }
+RefPtr<FrameNode> LayoutProperty::GetHost() const
+{
+    return host_.Upgrade();
+}
 
+// [TODO]
 // void LayoutProperty::OnVisibilityUpdate(VisibleType visible, bool allowTransition)
 // {
 //     auto host = GetHost();
@@ -1012,6 +1015,7 @@ void LayoutProperty::UpdatePadding(const PaddingProperty& value)
     }
 }
 
+// [TODO]
 // void LayoutProperty::UpdateSafeAreaPadding(const PaddingProperty& value)
 // {
 //     if (!safeAreaPadding_) {
@@ -1051,6 +1055,7 @@ void LayoutProperty::ClearUserDefinedIdealSize(bool clearWidth, bool clearHeight
     }
 }
 
+// [TODO]
 // void LayoutProperty::UpdateCalcMinSize(const CalcSize& value)
 // {
 //     if (!calcLayoutConstraint_) {

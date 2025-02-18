@@ -32,10 +32,10 @@
 #include "core/components_ng/pattern/pattern.h"
 // #include "core/components_ng/pattern/scroll/inner/scroll_bar.h"
 // #include "core/components_ng/pattern/scroll/inner/scroll_bar_overlay_modifier.h"
-// #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
+#include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 #include "core/components_ng/pattern/scrollable/nestable_scroll_container.h"
 // #include "core/components_ng/pattern/scrollable/refresh_coordination.h"
-// #include "core/components_ng/pattern/scrollable/scrollable_controller.h"
+#include "core/components_ng/pattern/scrollable/scrollable_controller.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_coordination_event.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_paint_method.h"
 // #include "core/components_ng/pattern/scrollable/scrollable_paint_property.h"
@@ -133,6 +133,7 @@ public:
     {
         return false;
     }
+    // [TODO]
     // virtual bool IsAtTop() const = 0;
     // virtual bool IsAtBottom() const = 0;
     // virtual bool IsAtTopWithDelta() const
@@ -230,7 +231,8 @@ public:
     // void SetScrollBar(const std::unique_ptr<ScrollBarProperty>& property);
     // virtual RefPtr<ScrollBar> CreateScrollBar();
     // void SetScrollBar(DisplayMode displayMode);
-    // void SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy);
+    void SetScrollBarProxy(const RefPtr<ScrollBarProxy>& scrollBarProxy);
+    // [TODO]
     // virtual RefPtr<ScrollBarOverlayModifier> CreateOverlayModifier();
     // void CreateScrollBarOverlayModifier();
 
@@ -290,12 +292,15 @@ public:
     //     return false;
     // }
 
-    // bool IsScrollableSpringEffect() const
-    // {
-    //     CHECK_NULL_RETURN(scrollEffect_, false);
-    //     return scrollEffect_->IsSpringEffect();
-    // }
-
+    bool IsScrollableSpringEffect() const
+    {
+        // [TODO] support ScrollEdgeEffect
+        // CHECK_NULL_RETURN(scrollEffect_, false);
+        // return scrollEffect_->IsSpringEffect();
+        // [TODO] add
+        return false;
+    }
+    // [TODO]
     // void SetCoordEventNeedSpringEffect(bool IsCoordEventNeedSpring)
     // {
     //     isCoordEventNeedSpring_ = IsCoordEventNeedSpring;
@@ -558,14 +563,14 @@ public:
 
     // virtual void Fling(double flingVelocity);
 
-    // void SetPositionController(RefPtr<ScrollableController> control)
-    // {
-    //     positionController_ = control;
-    //     if (control) {
-    //         control->SetScrollPattern(AceType::WeakClaim(this));
-    //     }
-    // }
-
+    void SetPositionController(RefPtr<ScrollableController> control)
+    {
+        positionController_ = control;
+        if (control) {
+            control->SetScrollPattern(AceType::WeakClaim(this));
+        }
+    }
+    // [TODO]
     // RefPtr<ScrollableController> GetOrCreatePositionController()
     // {
     //     if (!positionController_) {
@@ -823,7 +828,8 @@ public:
 //         return crownSensitivity_;
 //     }
 // #endif
-// protected:
+protected:
+// [TODO]
 //     void SuggestOpIncGroup(bool flag);
 //     void OnDetachFromFrameNode(FrameNode* frameNode) override;
 //     virtual DisplayMode GetDefaultScrollBarDisplayMode() const
@@ -899,7 +905,7 @@ public:
 //         scrollBarOverlayModifier_ = scrollBarOverlayModifier;
 //     }
 //     // just for hold ScrollableController
-//     RefPtr<ScrollableController> positionController_;
+    RefPtr<ScrollableController> positionController_;
 
 //     bool scrollStop_ = false;
 
@@ -930,6 +936,7 @@ public:
 //     CrownSensitivity crownSensitivity_ = CrownSensitivity::MEDIUM;
 // #endif
 private:
+// [TODO]
     // virtual void OnScrollEndCallback() {};
 
     // void RegisterScrollBarEventTask();
