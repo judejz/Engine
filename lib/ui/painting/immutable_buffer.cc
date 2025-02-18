@@ -43,6 +43,13 @@ Dart_Handle ImmutableBuffer::init(Dart_Handle buffer_handle,
   return Dart_Null();
 }
 
+fml::RefPtr<flutter::ImmutableBuffer> ImmutableBuffer::init2(std::vector<uint8_t> data){
+  auto sk_data = MakeSkDataWithCopy( static_cast<void*>(data.data()),data.size());
+  dataList.Release();
+  auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
+  return buffer;
+}
+
 Dart_Handle ImmutableBuffer::initFromAsset(Dart_Handle raw_buffer_handle,
                                            Dart_Handle asset_name_handle,
                                            Dart_Handle callback_handle) {

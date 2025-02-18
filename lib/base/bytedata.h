@@ -88,9 +88,6 @@ class ByteData {
       int64_t storageValue =
           (endianness == Endianness::little) ? htonl64_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(int64_t));
-    }
-  }
-
   int64_t getInt64(size_t index,
                    Endianness endianness = Endianness::little) const {
     if (index + sizeof(int64_t) <= buffer.size()) {
@@ -191,6 +188,7 @@ class ByteData {
     return buffer[index];
   }
   const uint8_t* data() const{ return buffer.data(); }
+
 
  private:
   std::vector<uint8_t> buffer;

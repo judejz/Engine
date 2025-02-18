@@ -659,4 +659,75 @@ std::string MaskFilter::blurStyleToString(BlurStyle style) const {
       return "unknown";
   }
 }
+
+void Image::dispose() {
+  if (_disposed) {
+    return;
+  }
+  if (onDispose) {
+    onDispose(*this);
+  }
+  _disposed = true;
+  auto it =
+      std::find(_image->handles().begin(), _image->handles().end(), this);
+  assert(it != _image->handles().end());
+  _image->handles().erase(it);
+
+  if (_image->handles().empty()) {
+    _image->dispose();
+  }
+}
+
+bool Image::debugDisposed() const {
+  assert(!_disposed);
+  return _disposed;
+}
+
+std::future<ByteData> Image::toByteData(
+  ImageByteFormat format = ImageByteFormat::RAW_RGBA) const {
+assert(!_disposed && !_image->getDisposed());
+return _image->toByteData(format);
+}
+
+ColorSpace Image::getColorSpace() const {
+  int64_t colorSpaceValue = _image->colorSpace();
+  return static_cast<ColorSpace>(colorSpaceValue);
+}
+
+std::optional<std::vector<std::shared_ptr<StackTrace>>>
+Image::debugGetOpenHandleStackTraces() const {
+  std::vector<std::shared_ptr<StackTrace>> stacks;
+  for (const auto& handle : _image->handles()) {
+    if (handle->_debugStack) {
+      stacks.push_back(handle->_debugStack);
+    }
+  }
+  return stacks;
+}
+
+std::shared_ptr<Image> Image::clone() {
+  if (_disposed) {
+    // TODO: throw std::runtime_error("Cannot clone a disposed image.");
+    return nullptr;
+  }
+  assert(!_image->getDisposed());
+  return std::make_shared<Image>(_image, width, height);
+}
+
+bool Image::isCloneOf(const std::shared_ptr<Image>& other) const {
+  return other->_image == _image;
+}
+
+std::string Image::toString() const {
+  if (_image) {
+    _image->toString();
+  }
+}
+
+Image _wrapImage(_Image image) {
+  return Image(image, image.width(), image.height());
+}
+
+
+>>>>>>> 113e7074d8 (ui/painting.dart 2 cpp)
 }  // namespace keels

@@ -38,6 +38,8 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   Dart_Handle toByteData(int format, Dart_Handle callback);
 
   void dispose();
+  
+  bool isDisposed() { return disposed_; }
 
   sk_sp<DlImage> image() const { return image_; }
 
@@ -50,7 +52,7 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
 
  private:
   CanvasImage();
-
+  bool disposed_ = false;
   sk_sp<DlImage> image_;
 };
 

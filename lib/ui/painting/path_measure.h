@@ -27,6 +27,8 @@ class CanvasPathMeasure : public RefCountedDartWrappable<CanvasPathMeasure> {
   static void Create(Dart_Handle wrapper,
                      const CanvasPath* path,
                      bool forceClosed);
+  static fml::RefPtr<CanvasPathMeasure> Create(const CanvasPath* path,
+                                               bool forceClosed);
 
   void setPath(const CanvasPath* path, bool isClosed);
   double getLength(int contour_index);

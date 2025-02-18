@@ -41,6 +41,7 @@ Dart_Handle CanvasImage::toByteData(int format, Dart_Handle callback) {
 
 void CanvasImage::dispose() {
   image_.reset();
+  disposed_ = true;
   ClearDartWrapper();
 }
 
