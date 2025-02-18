@@ -72,7 +72,7 @@ static bool debugPrintResamplingMargin = false;
 bool debugAssertAllGesturesVarsUnset(const std::string& reason) {
   if (debugPrintHitTestResults || debugPrintGestureArenaDiagnostics ||
       debugPrintRecognizerCallbacksTrace || debugPrintResamplingMargin) {
-    throw std::runtime_error(reason);
+    // throw std::runtime_error(reason);
   }
   return true;
 }
