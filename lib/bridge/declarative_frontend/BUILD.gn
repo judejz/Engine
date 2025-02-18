@@ -13,24 +13,25 @@
 
 import("//framework/ace_engine_frameworks/_build/ace_engine_frameworks.gni")
 
-ace_source_set("js_view") {
+ace_source_set("jsview") {
   sources = [
-    "js_view/js_button.cpp",
-    "js_view/js_column.cpp",
-    "js_view/js_divider.cpp",
-    "js_view/js_flex.cpp",
-    "js_view/js_if_else.cpp",
-    "js_view/js_image.cpp",
-    "js_view/js_lazy_foreach.cpp",
-    "js_view/js_list_item.cpp",
-    "js_view/js_list.cpp",
-    "js_view/js_page_transition.cpp",
-    "js_view/js_row.cpp",
-    "js_view/js_search.cpp",
-    "js_view/js_text.cpp",
-    "js_view/js_textfield.cpp",
-    "js_view/js_view_abstract.cpp",
-    "js_view/js_view_stack_processor.cpp",
-    "js_view/js_view.cpp",
+    "jsview/js_button.cpp",
+    "jsview/js_column.cpp",
+    "jsview/js_divider.cpp",
+    "jsview/js_flex.cpp",
+    "jsview/js_if_else.cpp",
+    "jsview/js_image.cpp",
+    "jsview/js_lazy_foreach.cpp",
+    "jsview/js_list_item.cpp",
+    "jsview/js_list.cpp",
+    "jsview/js_page_transition.cpp",
+    "jsview/js_row.cpp",
+    "jsview/js_search.cpp",
+    "jsview/js_swiper.cpp",
+    "jsview/js_text.cpp",
+    "jsview/js_textfield.cpp",
+    "jsview/js_view_abstract.cpp",
+    "jsview/js_view_stack_processor.cpp",
+    "jsview/js_view.cpp",
   ]
 }
