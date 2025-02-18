@@ -1,10 +1,12 @@
-#ifndef KEELS_LIB_UI_MATH_H_
-#define KEELS_LIB_UI_MATH_H_
+#ifndef FLUTTER_LIB_BASE_CLAMP_H_
+#define FLUTTER_LIB_BASE_CLAMP_H_
 
 #include <cmath>
-
+#include <cassert>
 namespace keels {
-double clampDouble(double x, double min, double max) {
+
+// Same as [num.clamp] but optimized for a non-null [double].
+inline double clampDouble(double x, double min, double max) {
   assert(min <= max && !std::isnan(min) && !std::isnan(max));
   if (x < min) {
     return min;
