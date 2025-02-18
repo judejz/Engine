@@ -6,7 +6,8 @@
 #include <cmath>
 #include <cassert>
 #include <algorithm>
-#include "color.h"
+#include "flutter/lib/base/math.h"
+#include "flutter/lib/ui/painting.h"
 namespace keels {
 class HSVColor {
 public:

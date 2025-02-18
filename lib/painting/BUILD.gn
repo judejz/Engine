@@ -66,8 +66,6 @@ source_set("painting") {
     "image_cache.h",
     "shader_warm_up.cc",
     "shader_warm_up.h",
-    "color.cc",
-    "color.h",
   ]
   
 

@@ -1,9 +1,553 @@
-#ifdef ENABLE_RUN_CAPSULE
 
-#include "flutter/lib/ui/painting.h"
+#include "painting.h"
+namespace keels {
 
-namespace keels{
-    
+bool _rectIsValid(const keels::Rect& rect) {
+  assert(!rect.hasNaN() && "Rect argument contained a NaN value.");
+  return true;
 }
 
-#endif
+bool _rrectIsValid(const keels::RRect& rrect) {
+  assert(!rrect.hasNaN() && "RRect argument contained a NaN value.");
+  return true;
+}
+
+bool _offsetIsValid(const keels::Offset& offset) {
+  assert(!offset.hasNaN() && "Offset argument contained a NaN value.");
+  return true;
+}
+
+bool _matrix4IsValid(const keels::Matrix4& matrix4) {
+  // assert(matrix4.size() == 16 && "Matrix4 must have 16 entries.");
+  for (double x : matrix4) {
+    for (double y : matrix4[x])
+      assert(std::isfinite(matrix4[x][y]) && "Matrix4 entries must be finite.");
+  }
+  return true;
+}
+
+bool _radiusIsValid(const keels::Radius& radius) {
+  assert(!radius.hasNaN() && "Radius argument contained a NaN value.");
+  return true;
+}
+
+Color _scaleAlpha(const Color& a, double factor) {
+  auto new_alpha = _clampInt(static_cast<int>(a.getAlpha() * factor + 0.5), 0, 255);
+  return a.withAlpha(new_alpha);
+}
+
+Color Color::withAlpha(int a) const {
+  return Color(a, getRed(), getGreen(), getBlue());
+}
+
+Color Color::withOpacity(double opacity) const {
+  assert(opacity >= 0.0 && opacity <= 1.0);
+  return withAlpha(static_cast<int64_t>(255.0 * opacity));
+}
+Color Color::withRed(int r) const {
+  return Color(getAlpha(), r, getGreen(), getBlue());
+}
+
+Color Color::withGreen(int g) const {
+  return Color(getAlpha(), getRed(), g, getBlue());
+}
+
+Color Color::withBlue(int b) const {
+  return Color(getAlpha(), getRed(), getGreen(), b);
+}
+
+double Color::_linearizeColorComponent(double component) {
+  if (component <= 0.03928) {
+    return component / 12.92;
+  }
+  double result = std::pow((component + 0.055) / 1.055, 2.4);
+  return result;
+}
+
+double Color::computeLuminance() const {
+  auto linearize = [](double component) {
+    if (component <= 0.03928)
+      return component / 12.92;
+    return std::pow((component + 0.055) / 1.055, 2.4);
+  };
+
+  double R = linearize(getRed() / 0xff);
+  double G = linearize(getGreen() / 0xff);
+  double B = linearize(getBlue() / 0xff);
+  return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+std::optional<Color> Color::lerp(const Color* a, const Color* b, double t) {
+    if (!b) {
+      if (!a) {
+        return std::nullopt;
+      } else {
+        return _scaleAlpha(*a, 1.0 - t);
+      }
+    } else {
+      if (!a) {
+        return _scaleAlpha(*b, t);
+      } else {
+        return std::optional<Color>(std::in_place,
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getAlpha(), b->getAlpha(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getRed(), b->getRed(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getGreen(), b->getGreen(), t))), 0, 255)),
+          static_cast<uint8_t>(_clampInt(static_cast<int>(std::round(_lerpInt(a->getBlue(), b->getBlue(), t))), 0, 255))
+        );
+      }
+    }
+  }
+
+Color Color::alphaBlend(const Color& foreground, const Color& background) {
+  int alpha = foreground.getAlpha();
+  if (alpha == 0)
+    return background;
+
+  int invAlpha = 0xff - alpha;
+  int backAlpha = background.getAlpha();
+
+  if (backAlpha == 255) {
+    return Color(
+        255, (alpha * foreground.getRed() + invAlpha * background.getRed()) / 255,
+        (alpha * foreground.getGreen() + invAlpha * background.getGreen()) / 255,
+        (alpha * foreground.getBlue() + invAlpha * background.getBlue()) / 255);
+  } else {
+    backAlpha = (backAlpha * invAlpha) / 255;
+    int outAlpha = alpha + backAlpha;
+    assert(outAlpha != 0);
+    return Color(
+        outAlpha,
+        (foreground.getRed() * alpha + background.getRed() * backAlpha) / outAlpha,
+        (foreground.getGreen() * alpha + background.getGreen() * backAlpha) /
+            outAlpha,
+        (foreground.getBlue() * alpha + background.getBlue() * backAlpha) / outAlpha);
+  }
+}
+
+int Color::getAlphaFromOpacity(double opacity) {
+  return static_cast<int>(clampDouble(opacity, 0.0, 1.0) * 255);
+}
+int Color::hashCode() const {
+  return std::hash<int>()(value);
+}
+std::string Color::toString() const {
+  std::ostringstream oss;
+  oss << "Color(0x" << std::setw(8) << std::setfill('0') << std::hex << value
+      << ")";
+  return oss.str();
+}
+
+std::vector<std::optional<std::any>> Paint::_ensureObjectsInitialized() {
+  if (_objects.empty()) {
+    _objects =
+        std::vector<std::optional<std::any>>(_kObjectCount, std::nullopt);
+  }
+  return _objects;
+}
+
+bool Paint::isAntiAlias() const {
+  return _data.getInt32(_kIsAntiAliasOffset, _kFakeHostEndian) == 0;
+}
+
+void Paint::setIsAntiAlias(bool value) {
+  int32_t intValue = value ? 1 : 0;
+  _data.setInt32(_kIsAntiAliasOffset, intValue, _kFakeHostEndian);
+}
+
+Color Paint::getColor() const {
+  int64_t encoded = _data.getInt32(_kColorOffset, _kFakeHostEndian);
+  return Color(encoded ^ _kColorDefault);
+}
+
+void Paint::setColor(const Color& value) {
+  int64_t encoded = value.getValue() ^ _kColorDefault;
+  _data.setInt32(_kColorOffset, encoded, _kFakeHostEndian);
+}
+
+BlendMode Paint::getBlendMode() const {
+  int encoded = _data.getInt32(_kBlendModeOffset, _kFakeHostEndian);
+  return static_cast<BlendMode>(encoded ^ _kBlendModeDefault);
+}
+
+void Paint::setBlendMode(BlendMode value) {
+  int encoded = static_cast<int>(value) ^ _kBlendModeDefault;
+  _data.setInt32(_kBlendModeOffset, encoded, _kFakeHostEndian);
+}
+
+PaintingStyle Paint::getStyle() const {
+  int encoded = _data.getInt32(_kStyleOffset, _kFakeHostEndian);
+  return static_cast<PaintingStyle>(encoded);
+}
+
+void Paint::setStyle(PaintingStyle value) {
+  int encoded = static_cast<int>(value);
+  _data.setInt32(_kStyleOffset, encoded, _kFakeHostEndian);
+}
+
+double Paint::getStrokeWidth() const {
+  return static_cast<double>(
+      _data.getFloat32(_kStrokeWidthOffset, Endianness::HOST));
+}
+
+void Paint::setStrokeWidth(double value) {
+  _data.setFloat32(_kStrokeWidthOffset, static_cast<float>(value),
+                   Endianness::HOST);
+}
+
+StrokeCap Paint::getStrokeCap() const {
+  int encoded = _data.getInt32(_kStrokeCapOffset, _kFakeHostEndian);
+  return static_cast<StrokeCap>(encoded);
+}
+
+void Paint::setStrokeCap(StrokeCap value) {
+  int64_t encoded = static_cast<int64_t>(value);
+  _data.setInt32(_kStrokeCapOffset, encoded, _kFakeHostEndian);
+}
+
+StrokeJoin Paint::getStrokeJoin() const {
+  int encoded = _data.getInt32(_kStrokeJoinOffset, _kFakeHostEndian);
+  return static_cast<StrokeJoin>(encoded);
+}
+
+void Paint::setStrokeJoin(StrokeJoin value) {
+  int64_t encoded = static_cast<int64_t>(value);
+  _data.setInt32(_kStrokeJoinOffset, encoded, _kFakeHostEndian);
+};
+
+float Paint::getStrokeMiterLimit() const {
+  return _data.getFloat32(_kStrokeMiterLimitOffset, _kFakeHostEndian);
+}
+
+void Paint::setStrokeMiterLimit(double value) {
+  double encoded = value - _kStrokeMiterLimitDefault;
+  _data.setFloat32(_kStrokeMiterLimitOffset, static_cast<float>(encoded),
+                   _kFakeHostEndian);
+}
+
+std::optional<MaskFilter> Paint::getMaskFilter() const {
+  switch (_data.getInt32(_kMaskFilterOffset, _kFakeHostEndian)) {
+    case MaskFilter::_TypeNone:
+      return std::nullopt;
+    case MaskFilter::_TypeBlur:
+      return MaskFilter::blur(
+          static_cast<BlurStyle>(
+              _data.getInt32(_kMaskFilterBlurStyleOffset, _kFakeHostEndian)),
+          _data.getFloat32(_kMaskFilterSigmaOffset, _kFakeHostEndian));
+  }
+  return std::nullopt;
+}
+
+void Paint::setMaskFilter(std::optional<MaskFilter> value) {
+  if (value == std::nullopt) {
+    _data.setInt32(_kMaskFilterOffset, MaskFilter::_TypeNone, _kFakeHostEndian);
+    _data.setInt32(_kMaskFilterBlurStyleOffset, 0, _kFakeHostEndian);
+    _data.setFloat32(_kMaskFilterSigmaOffset, 0.0, _kFakeHostEndian);
+  } else {
+    // For now we only support one kind of MaskFilter, so we don't need to
+    // check what the type is if it's not null.
+    _data.setInt32(_kMaskFilterOffset, MaskFilter::_TypeBlur, _kFakeHostEndian);
+    _data.setInt32(_kMaskFilterBlurStyleOffset,
+                   static_cast<int64_t>(value.value().style()),
+                   _kFakeHostEndian);
+    _data.setFloat32(_kMaskFilterSigmaOffset,
+                     static_cast<float>(value.value().sigma()),
+                     _kFakeHostEndian);
+  }
+}
+
+FilterQuality Paint::getFilterQuality() const {
+  int encoded = _data.getInt32(_kFilterQualityOffset, _kFakeHostEndian);
+  return static_cast<FilterQuality>(encoded);
+}
+void Paint::setFilterQuality(FilterQuality value) {
+  int64_t encoded = static_cast<int64_t>(value);
+  _data.setInt32(_kFilterQualityOffset, encoded, _kFakeHostEndian);
+}
+
+std::optional<_Shader> Paint::getShader() const {
+  if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex]) {
+    // try {
+    _Shader shader = std::any_cast<_Shader>(_objects[_kShaderIndex].value());
+    return shader;
+    // }
+    // catch (const std::bad_any_cast& e) {
+    //   throw std::runtime_error("Object at _kShaderIndex is not a Shader");
+    // }
+  }
+  return std::nullopt;
+}
+
+void Paint::setShader(const std::optional<_Shader> value) {
+  // Assertion for disposed shader
+  assert([&]() {
+    if (value && value.value()->isDisposed()) {
+      throw std::runtime_error("Attempted to set a disposed shader.");
+    }
+    return true;
+  }());
+
+  // Assertion for FragmentShader sampler validation
+  assert([&]() {
+    if (auto fragShader = std::static_cast<_FragmentShader>(value.value())) {
+      if (!fragShader._validateSamplers()) {
+        throw std::runtime_error("Invalid FragmentShader: missing sampler");
+      }
+    }
+    return true;
+  }());
+
+  // Set the shader value
+  _ensureObjectsInitialized()[_kShaderIndex] = value;
+}
+
+std::optional<AColorFilter> Paint::getColorFilter() const {
+  if (_objects.size() > _kColorFilterIndex) {
+    if (auto nativeFilter = std::any_cast<std::optional<_ColorFilter>>(
+            &_objects[_kColorFilterIndex])) {
+      return nativeFilter.value().getCreator();
+    }
+  }
+  return std::nullopt;  // If there is no valid filter
+}
+
+void Paint::setColorFilter(std::optional<AColorFilter> value) {
+  // Setter: Convert ColorFilter to _ColorFilter and update
+  // _objects[_kColorFilterIndex]
+  std::optional<_ColorFilter*> nativeFilter =
+      value.has_value() ? value.value()._toNativeColorFilter() : std::nullopt;
+
+  if (!nativeFilter) {
+    if (!_objects.empty()) {
+      _objects[_kColorFilterIndex] = std::nullopt;
+    }
+  } else {
+    _ensureObjectsInitialized();
+    _objects[_kColorFilterIndex] = nativeFilter;
+  }
+}
+
+std::optional<AImageFilter> Paint::getImageFilter() const {
+  if (_objects.size() > _kImageFilterIndex) {
+    if (auto nativeFilter = std::any_cast<std::optional<_ImageFilter>>(
+            &_objects[_kImageFilterIndex])) {
+      return nativeFilter.value().getCreator();
+    }
+  }
+  return std::nullopt;
+}
+
+void Paint::setImageFilter(std::optional<AImageFilter> value) {
+  if (!value.has_value()) {
+    if (_objects.size() > _kImageFilterIndex) {
+      _objects[_kImageFilterIndex] = std::nullopt;
+    }
+  } else {
+    _ensureObjectsInitialized();
+    if (_objects.size() > _kImageFilterIndex) {
+      if (auto existingFilter = std::any_cast<std::optional<_ImageFilter>>(
+              &_objects[_kImageFilterIndex])) {
+        if (existingFilter && existingFilter.has_value() &&
+            existingFilter.value().getCreator() != (value.value())) {
+          _objects[_kImageFilterIndex] = value.value()._toNativeImageFilter();
+        }
+      } else {
+        _objects[_kImageFilterIndex] = value.value()._toNativeImageFilter();
+      }
+    }
+  }
+}
+
+bool Paint::getInvertColors() const {
+  return _data.getInt32(_kInvertColorOffset, _kFakeHostEndian) == 1;
+}
+
+void Paint::setInvertColors(bool value) {
+  _data.setInt32(_kInvertColorOffset, value ? 1 : 0, _kFakeHostEndian);
+}
+
+std::string Paint::toString() const {
+  std::ostringstream oss;
+  std::string semicolon = "";
+  oss << "Paint(";
+  if (getStyle() == PaintingStyle::stroke) {
+    oss << "stroke";
+    if (getStrokeWidth() != 0.0) {
+      oss << " " << std::to_string(getStrokeWidth());
+    } else {
+      oss << " hairline";
+    }
+    if (getStrokeCap() != StrokeCap::butt) {
+      oss << " " << getStrokeCapString(getStrokeCap());
+    }
+    if (getStrokeJoin() == StrokeJoin::miter) {
+      if (getStrokeMiterLimit() != _kStrokeMiterLimitDefault) {
+        oss << " " << getStrokeJoinString(getStrokeJoin()) << " up to "
+            << std::to_string(getStrokeMiterLimit());
+      }
+    } else {
+      oss << " " << std::fixed << std::setprecision(1)
+          << getStrokeJoinString(getStrokeJoin());
+    }
+    semicolon = "; ";
+  }
+  if (!isAntiAlias()) {
+    oss << semicolon << "antialias off";
+    semicolon = "; ";
+  }
+  if (getColor() != Color(_kColorDefault)) {
+    oss << semicolon << getColor().toString();
+    semicolon = "; ";
+  }
+
+  // Handle blendMode
+  if (static_cast<int64_t>(getBlendMode()) != _kBlendModeDefault) {
+    oss << semicolon << getBlendModeString(getBlendMode());
+    semicolon = "; ";
+  }
+  if (getColorFilter().has_value()) {
+    oss << semicolon << "colorFilter: " << getColorFilter().value().toString();
+    semicolon = "; ";
+  }
+  if (getMaskFilter().has_value()) {
+    oss << semicolon << "maskFilter: " << getMaskFilter().value().toString();
+    semicolon = "; ";
+  }
+  if (getFilterQuality() != FilterQuality::none) {
+    oss << semicolon
+        << "filterQuality: " << getFilterQualityString(getFilterQuality());
+    semicolon = "; ";
+  }
+  if (getShader().has_value()) {
+    oss << semicolon << "shader: " << getShader().value().toString();
+    semicolon = "; ";
+  }
+  if (getImageFilter().has_value()) {
+    oss << semicolon << "imageFilter: " << getImageFilter().value().toString();
+    semicolon = "; ";
+  }
+  if (getInvertColors()) {
+    oss << semicolon << "invert: true";
+  }
+  oss << ")";
+  return oss.str();
+}
+
+std::string Paint::getStrokeCapString(StrokeCap cap) const {
+  switch (cap) {
+    case StrokeCap::butt:
+      return "butt";
+    case StrokeCap::round:
+      return "round";
+    case StrokeCap::square:
+      return "square";
+    default:
+      return "";
+  }
+}
+
+std::string Paint::getStrokeJoinString(StrokeJoin join) const {
+  switch (join) {
+    case StrokeJoin::miter:
+      return "miter";
+    case StrokeJoin::round:
+      return "round";
+    case StrokeJoin::bevel:
+      return "bevel";
+    default:
+      return "";
+  }
+}
+
+#define CASE_BLEND_MODE(mode) \
+  case BlendMode::mode:       \
+    return #mode;
+
+std::string Paint::getBlendModeString(BlendMode mode) const {
+  switch (mode) {
+    CASE_BLEND_MODE(clear)
+    CASE_BLEND_MODE(dst)
+    CASE_BLEND_MODE(srcOver)
+    CASE_BLEND_MODE(dstOver)
+    CASE_BLEND_MODE(srcIn)
+    CASE_BLEND_MODE(dstIn)
+    CASE_BLEND_MODE(srcOut)
+    CASE_BLEND_MODE(dstOut)
+    CASE_BLEND_MODE(srcATop)
+    CASE_BLEND_MODE(dstATop)
+    CASE_BLEND_MODE(xor_)
+    CASE_BLEND_MODE(plus)
+    CASE_BLEND_MODE(modulate)
+    CASE_BLEND_MODE(screen)
+    CASE_BLEND_MODE(overlay)
+    CASE_BLEND_MODE(darken)
+    CASE_BLEND_MODE(lighten)
+    CASE_BLEND_MODE(colorDodge)
+    CASE_BLEND_MODE(colorBurn)
+    CASE_BLEND_MODE(hardLight)
+    CASE_BLEND_MODE(softLight)
+    CASE_BLEND_MODE(difference)
+    CASE_BLEND_MODE(exclusion)
+    CASE_BLEND_MODE(multiply)
+    CASE_BLEND_MODE(hue)
+    CASE_BLEND_MODE(saturation)
+    CASE_BLEND_MODE(color)
+    CASE_BLEND_MODE(luminosity)
+    default:
+      return "unknown";
+  }
+}
+
+std::string Paint::getFilterQualityString(FilterQuality quality) const {
+  switch (quality) {
+    case FilterQuality::none:
+      return "none";
+    case FilterQuality::low:
+      return "low";
+    case FilterQuality::medium:
+      return "medium";
+    case FilterQuality::high:
+      return "high";
+    default:
+      return "";
+  }
+}
+
+MaskFilter MaskFilter::blur(BlurStyle style, double sigma) {
+  return MaskFilter(style, sigma);
+}
+
+bool MaskFilter::operator==(const MaskFilter& other) const {
+  return _style == other._style &&
+         std::abs(_sigma - other._sigma) <
+             1e-6;  // tolerance for floating-point comparison
+}
+
+bool MaskFilter::operator!=(const MaskFilter& other) const {
+  return !(*this == other);
+}
+
+int64_t MaskFilter::hashCode() const {
+  return std::hash<int>{}(static_cast<int>(_style)) ^
+         std::hash<double>{}(_sigma);
+}
+
+std::string MaskFilter::toString() const {
+  return "MaskFilter.blur(" + blurStyleToString(_style) + ", " +
+         std::to_string(_sigma) + ")";
+}
+
+std::string MaskFilter::blurStyleToString(BlurStyle style) const {
+  switch (style) {
+    case BlurStyle::normal:
+      return "normal";
+    case BlurStyle::solid:
+      return "solid";
+    case BlurStyle::outer:
+      return "outer";
+    case BlurStyle::inner:
+      return "inner";
+    default:
+      return "unknown";
+  }
+}
+}  // namespace keels

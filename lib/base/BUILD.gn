@@ -8,9 +8,12 @@ import("//flutter/testing/testing.gni")
 
 source_set("base") {
   sources = [
+    "bytedata.h",
+    "duration.h",
     "geometry.cc",
     "geometry.h",
-    "duration.h",
+    "lerp.h",
+    "math.h",
     "matrix4.h",
     "stopwatch.h"
   ]
