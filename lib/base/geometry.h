@@ -8,6 +8,7 @@
 #include <limits>
 #include <stdexcept>
 #include <algorithm>
+#include "lerp.h"
 namespace keels {
 double lerpDouble(double a, double b, double t);
 class OffsetBase {
@@ -63,6 +64,7 @@ public:
     Rect operator&(const Size& other) const;
 
     static Offset lerp(const Offset* a, const Offset* b, double t);
+    bool hasNaN() const;
 
     bool operator==(const Offset& other) const;
     int hashCode() const;
@@ -197,6 +199,7 @@ public:
     Radius operator%(double operand) const;
 
     static Radius lerp(const Radius* a, const Radius* b, double t);
+    bool hasNaN() const;
 
     bool operator==(const Radius& other) const;
     int hashCode() const;

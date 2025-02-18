@@ -1,0 +1,255 @@
+#ifndef FLUTTER_LIB_BASE_BYTEDATA_H_
+#define FLUTTER_LIB_BASE_BYTEDATA_H_
+
+#include <cstdint>
+#include <cstring>
+#include <memory>
+#include <stdexcept>
+#include <vector>
+
+namespace keels {
+enum class Endianness { big, little };
+
+class ByteData {
+ public:
+  ByteData(size_t size) : buffer(size, 0) {}
+
+  void setInt8(size_t index, int8_t value) {
+    if (index < buffer.size()) {
+      buffer[index] = static_cast<uint8_t>(value);
+    }
+  }
+
+
+  int8_t getInt8(size_t index) const {
+    if (index < buffer.size()) {
+      return static_cast<int8_t>(buffer[index]);
+    }
+    return -1;  // or throw exception
+  }
+
+  void setFloat32(size_t index,
+                  int8_t value,
+                  Endianness endianness = Endianness::little) {
+    if (index + 3 < buffer.size()) {
+      float storageValue = (endianness == Endianness::little)
+                               ? convertToNetworkEndianness(value)
+                               : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(float));
+    }
+  }
+
+  float getFloat32(size_t index,
+                   Endianness endianness = Endianness::little) const {
+    if (index + 3 < buffer.size()) {
+      float storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(float));
+      return (endianness == Endianness::little)
+                 ? convertToHostEndianness(storageValue)
+                 : storageValue;
+    }
+    return -1.0f;
+  }
+
+  void setInt32(size_t index,
+                int32_t value,
+                Endianness endianness = Endianness::little) {
+    if (index + sizeof(int32_t) <= buffer.size()) {
+      int32_t storageValue =
+          (endianness == Endianness::little) ? htonl(value) : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(int32_t));
+    }
+  }
+
+  int32_t getInt32(size_t index,
+                   Endianness endianness = Endianness::little) const {
+    if (index + 3 < buffer.size()) {
+      int32_t storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(int32_t));
+      return (endianness == Endianness::little) ? ntohl(storageValue)
+                                                : storageValue;
+    }
+    return -1;
+  }
+
+  void setInt64(size_t index,
+                int64_t value,
+                Endianness endianness = Endianness::little) {
+    if (index + sizeof(int64_t) <= buffer.size()) {
+      int64_t storageValue =
+          (endianness == Endianness::little) ? htonl64(value) : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(int64_t));
+    }
+  }
+
+  int64_t getInt64(size_t index,
+                   Endianness endianness = Endianness::little) const {
+    if (index + sizeof(int64_t) <= buffer.size()) {
+      int64_t storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(int64_t));
+      return (endianness == Endianness::little) ? ntohl64(storageValue)
+                                                : storageValue;
+    }
+    return -1;  // or throw exception
+  }
+
+  void setFloat64(size_t index,
+                  double value,
+                  Endianness endianness = Endianness::little) {
+    if (index + sizeof(double) <= buffer.size()) {
+      double storageValue = (endianness == Endianness::little)
+                                ? convertToNetworkEndianness64(value)
+                                : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(double));
+    }
+  }
+
+  double getFloat64(size_t index,
+                    Endianness endianness = Endianness::little) const {
+    if (index + sizeof(double) <= buffer.size()) {
+      double storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(double));
+      return (endianness == Endianness::little)
+                 ? convertToHostEndianness64(storageValue)
+                 : storageValue;
+    }
+    return -1.0;  // or throw exception
+  }
+
+  void setUint64(size_t index,
+                 uint64_t value,
+                 Endianness endianness = Endianness::little) {
+    if (index + sizeof(uint64_t) <= buffer.size()) {
+      uint64_t storageValue =
+          (endianness == Endianness::little) ? htonl64(value) : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(uint64_t));
+    }
+  }
+
+  uint64_t getUint64(size_t index,
+                     Endianness endianness = Endianness::little) const {
+    if (index + sizeof(uint64_t) <= buffer.size()) {
+      uint64_t storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(uint64_t));
+      return (endianness == Endianness::little) ? ntohl64(storageValue)
+                                                : storageValue;
+    }
+    return 0;  // or throw exception
+  }
+
+  void setUFloat64(size_t index,
+                   double value,
+                   Endianness endianness = Endianness::little) {
+    if (index + sizeof(double) <= buffer.size()) {
+      double storageValue = (endianness == Endianness::little)
+                                ? convertToNetworkEndianness64(value)
+                                : value;
+      std::memcpy(&buffer[index], &storageValue, sizeof(double));
+    }
+  }
+
+  double getUFloat64(size_t index,
+                     Endianness endianness = Endianness::little) const {
+    if (index + sizeof(double) <= buffer.size()) {
+      double storageValue = 0;
+      std::memcpy(&storageValue, &buffer[index], sizeof(double));
+      return (endianness == Endianness::little)
+                 ? convertToHostEndianness64(storageValue)
+                 : storageValue;
+    }
+    return 0.0;  // or throw exception
+  }
+
+  const std::vector<uint8_t>& getBuffer() const { return buffer; }
+
+  int lengthInBytes() const { return buffer.size(); }
+
+  uint8_t defaultValue = 0;  // delete in future
+  uint8_t& operator[](size_t index) {
+    if (index >= buffer.size()) {
+      // throw std::out_of_range("Index out of range");
+      return defaultValue;
+    }
+    return buffer[index];
+  }
+
+  const uint8_t& operator[](size_t index) const {
+    if (index >= buffer.size()) {
+      // throw std::out_of_range("Index out of range");
+      return defaultValue;
+    }
+    return buffer[index];
+  }
+
+ private:
+  std::vector<uint8_t> buffer;
+
+  uint32_t htonl(uint32_t hostlong) const {
+    return ((hostlong >> 24) & 0x000000FF) | ((hostlong >> 8) & 0x0000FF00) |
+           ((hostlong << 8) & 0x00FF0000) | ((hostlong << 24) & 0xFF000000);
+  }
+
+  uint32_t ntohl(uint32_t netlong) const {
+    return ((netlong >> 24) & 0x000000FF) | ((netlong >> 8) & 0x0000FF00) |
+           ((netlong << 8) & 0x00FF0000) | ((netlong << 24) & 0xFF000000);
+  }
+
+  uint64_t htonl64(uint64_t hostlong) const {
+    return ((hostlong >> 56) & 0x00000000000000FF) |
+           ((hostlong >> 40) & 0x000000000000FF00) |
+           ((hostlong >> 24) & 0x0000000000FF0000) |
+           ((hostlong >> 8) & 0x00000000FF000000) |
+           ((hostlong << 8) & 0x000000FF00000000) |
+           ((hostlong << 24) & 0x0000FF0000000000) |
+           ((hostlong << 40) & 0x00FF000000000000) |
+           ((hostlong << 56) & 0xFF00000000000000);
+  }
+
+  uint64_t ntohl64(uint64_t netlong) const {
+    return ((netlong >> 56) & 0x00000000000000FF) |
+           ((netlong >> 40) & 0x000000000000FF00) |
+           ((netlong >> 24) & 0x0000000000FF0000) |
+           ((netlong >> 8) & 0x00000000FF000000) |
+           ((netlong << 8) & 0x000000FF00000000) |
+           ((netlong << 24) & 0x0000FF0000000000) |
+           ((netlong << 40) & 0x00FF000000000000) |
+           ((netlong << 56) & 0xFF00000000000000);
+  }
+
+  float convertToNetworkEndianness(float value) const {
+    uint32_t intValue;
+    std::memcpy(&intValue, &value, sizeof(float));
+    intValue = htonl(intValue);
+    std::memcpy(&value, &intValue, sizeof(float));
+    return value;
+  }
+
+  float convertToHostEndianness(float value) const {
+    uint32_t intValue;
+    std::memcpy(&intValue, &value, sizeof(float));
+    intValue = ntohl(intValue);
+    std::memcpy(&value, &intValue, sizeof(float));
+    return value;
+  }
+
+  // 转换 64 位浮点数到网络字节序
+  double convertToNetworkEndianness64(double value) const {
+    uint64_t intValue;
+    std::memcpy(&intValue, &value, sizeof(double));
+    intValue = htonl64(intValue);
+    std::memcpy(&value, &intValue, sizeof(double));
+    return value;
+  }
+
+  // 转换 64 位浮点数到主机字节序
+  double convertToHostEndianness64(double value) const {
+    uint64_t intValue;
+    std::memcpy(&intValue, &value, sizeof(double));
+    intValue = ntohl64(intValue);
+    std::memcpy(&value, &intValue, sizeof(double));
+    return value;
+  }
+};
+}  // namespace keels
+
+#endif
