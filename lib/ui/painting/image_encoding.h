@@ -25,6 +25,10 @@ Dart_Handle EncodeImage(CanvasImage* canvas_image,
                         int format,
                         Dart_Handle callback_handle);
 
+std::string EncodeImage(CanvasImage* canvas_image,
+  int format,
+  std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback);
+
 sk_sp<SkData> EncodeImage(const sk_sp<SkImage>& raster_image,
                           ImageByteFormat format);
 
