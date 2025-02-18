@@ -28,6 +28,12 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
     path->tracked_path_->path = src;
   }
 
+  static fml::RefPtr<CanvasPath> CreateFrom2( const SkPath& src) {
+    auto path = fml::MakeRefCounted<CanvasPath>();
+    path->tracked_path_->path = src;
+    return path;
+  }
+
   // TODO C++化之后，后续需要删掉Create(Dart_Handle wrapper),方法名后续改为Create
   static fml::RefPtr<CanvasPath> Create2() {
     UIDartState::ThrowIfUIOperationsProhibited();

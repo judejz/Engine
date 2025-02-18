@@ -27,6 +27,7 @@ class MultiFrameCodec : public Codec {
 
   // |Codec|
   Dart_Handle getNextFrame(Dart_Handle args) override;
+  void getNextFrame2(std::function<void( fml::RefPtr<CanvasImage>, int, std::string)> callback) override;
 
  private:
   // Captures the state shared between the IO and UI task runners.
@@ -73,6 +74,15 @@ class MultiFrameCodec : public Codec {
         const std::shared_ptr<const fml::SyncSwitch>& gpu_disable_sync_switch,
         size_t trace_id,
         const std::shared_ptr<impeller::Context>& impeller_context);
+
+        void GetNextFrameAndInvokeCallback2(
+          std::function<void( fml::RefPtr<CanvasImage>, int, std::string)> callback,
+          const fml::RefPtr<fml::TaskRunner>& ui_task_runner,
+          fml::WeakPtr<GrDirectContext> resourceContext,
+          fml::RefPtr<flutter::SkiaUnrefQueue> unref_queue,
+          const std::shared_ptr<const fml::SyncSwitch>& gpu_disable_sync_switch,
+          size_t trace_id,
+          const std::shared_ptr<impeller::Context>& impeller_context);
   };
 
   // Shared across the UI and IO task runners.
