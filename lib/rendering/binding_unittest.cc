@@ -12,3 +12,4 @@ TEST(RendererBindingTest, RenderingFlutterBinding_SingletonInstance) {
     ASSERT_EQ(bindingInst1, bindingInst2);
 }
 } // namespace keels
+

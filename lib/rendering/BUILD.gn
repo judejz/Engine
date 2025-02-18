@@ -21,6 +21,7 @@ source_set("rendering") {
     # via SafeNarrow.
     "-Wimplicit-float-conversion",
   ]
+  cflags_cc = ["-Wno-unused-variable"]
 
   if (is_win) {
     # This causes build failures in third_party dependencies on Windows.
@@ -31,7 +32,6 @@ source_set("rendering") {
     "binding.h",
     "binding.cc",
     "external.h",
-    "external.cc",
     "object.h",
     "view.h",
     "mouse_tracker.h",
@@ -47,6 +47,9 @@ source_set("rendering") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/lib/base",
+    "//flutter/lib/ui",
+    "//flutter/third_party/tonic"
   ]
 
   deps = [
@@ -67,12 +70,16 @@ if (enable_unittests) {
     sources = [
       "binding_unittest.cc",
     ]
+    cflags_cc = ["-Wno-unused-variable"]
 
     deps = [
       ":rendering",
       ":rendering_fixtures",
       "//flutter/common",
       "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/testing:fixture_test",
+      "//flutter/third_party/tonic",
     ]
   }
 }

@@ -8,10 +8,10 @@ void RendererBinding::initInstances() {
     // TODO: 此单例需要联合整改
     // _instance = this;
     _rootPipelineOwner = createRootPipelineOwner();
-    PlatformDispatcher& platformDispatcher = PlatformDispatcher::getInstance();
-    platformDispatcher.onMetricsChanged = [&](){handleMetricsChanged();};
-    platformDispatcher.onTextScaleFactorChanged = [&](){handleTextScaleFactorChanged();};
-    platformDispatcher.onPlatformBrightnessChanged = [&](){handlePlatformBrightnessChanged();};
+    PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
+    platformDispatcher.setOnMetricsChanged([&](){handleMetricsChanged();});
+    platformDispatcher.setOnTextScaleFactorChanged([&](){handleTextScaleFactorChanged();});
+    platformDispatcher.setOnPlatformBrightnessChanged([&](){handlePlatformBrightnessChanged();});
     addPersistentFrameCallback([&](Duration timeStamp){_handlePersistentFrameCallback(timeStamp);});
     initMouseTracker();
     if (kIsWeb) {

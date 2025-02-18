@@ -196,7 +196,7 @@ class SpellOutStringAttribute : public StringAttribute {
   std::string toString() override;
 };
 
-std::string toLanguageTag(const std::locale& loc) {
+inline std::string toLanguageTag(const std::locale& loc) {
   std::string language = loc.name();
 
   std::string language_tag = "";

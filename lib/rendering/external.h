@@ -16,6 +16,8 @@
 #include <future>
 #include <cassert>
 #include <variant>
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 namespace keels {
 // gestures/events.dart
 struct PointerEvent{
@@ -25,35 +27,10 @@ struct PointerEvent{
 class HitTestResult {
     // TODO
 };
-// Engine/lib/ui/geometry.dart
-class Offset {
-    // TODO
-};
-// Engine/lib/ui/geometry.dart
-struct Size{
-    int64_t x;
-    int64_t y;
-};
+
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
-};
-// Engine/lib/ui/platform_dispatcher.dart
-class SemanticsActionEvent {
-public:
-    int64_t viewId;
-    int64_t nodeId;
-    
-};
-
-// Engine/lib/ui/platform_dispatcher.dart
-class PlatformDispatcher {
-public:
-    PlatformDispatcher() {}
-    static PlatformDispatcher& getInstance();
-    std::function<void()> onMetricsChanged;
-    std::function<void()> onTextScaleFactorChanged;
-    std::function<void()> onPlatformBrightnessChanged;
 };
 
 // Keels/packages/flutter/lib/src/foundation/change_notifier.dart
@@ -163,7 +140,8 @@ public:
         }
     }
 public:
-    static PlatformDispatcher platformDispatcher;
+    //TODO, PlatformDispatcher::instance() to get PlatformDispatcher
+    PlatformDispatcher *platformDispatcher;
 protected:
     bool _debugInitialized = false;
     bool _debugServiceExtensionsRegistered = false;
@@ -171,11 +149,6 @@ protected:
     std::map<std::string, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)>> _serviceExtensions;
 
     static constexpr bool kReleaseMode = false;
-};
-
-class Duration {
-public:
-    int64_t microsecondsPerMillisecond = 1000;
 };
 
 class SchedulerBinding : public BindingBase {

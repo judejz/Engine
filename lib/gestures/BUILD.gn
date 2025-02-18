@@ -26,8 +26,6 @@ source_set("gestures") {
     "long_press.h",
     "lsq_solver.cc",
     "lsq_solver.h",
-    "platform_dispatcher.cc",
-    "platform_dispatcher.h",
     # "pointer_event.h",
     "pointer_router.cc",
     "pointer_router.h",
