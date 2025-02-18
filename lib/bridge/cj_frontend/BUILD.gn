@@ -27,6 +27,7 @@ ace_source_set("ffi") {
     "cppview/lazy_foreach.cpp",
     "cppview/lazy_foreach_func.cpp",
     "cppview/native_view.cpp",
+    "cppview/swiper_controller.cpp",
     "cppview/view_abstract.cpp",
     "cppview/view_stack_processor.cpp",
 
@@ -48,6 +49,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_page_transition_ffi.cpp",
     "interfaces/cj_ffi/cj_row_ffi.cpp",
     "interfaces/cj_ffi/cj_search_ffi.cpp",
+    "interfaces/cj_ffi/cj_swiper_ffi.cpp",
     "interfaces/cj_ffi/cj_text_ffi.cpp",
     "interfaces/cj_ffi/cj_textarea_ffi.cpp",
     "interfaces/cj_ffi/cj_textfield_ffi.cpp",
