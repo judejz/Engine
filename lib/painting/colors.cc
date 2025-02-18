@@ -116,20 +116,6 @@ bool HSVColor::operator==(const HSVColor& other) const {
            value == other.value;
 }
 
-double clampDouble(double value, double minVal, double maxVal) {
-    if (std::isnan(value)) {
-        return value;
-    }
-    if (std::isnan(minVal)) {
-        minVal = -std::numeric_limits<double>::infinity();
-    }
-    if (std::isnan(maxVal)) {
-        maxVal = std::numeric_limits<double>::infinity();
-    }
-
-    return std::min(std::max(value, minVal), maxVal);
-}
-
 // HSLColor implementation
 HSLColor HSLColor::fromColor(const Color& color) {
     double red = color.getRed() / 255.0;
