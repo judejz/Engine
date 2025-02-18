@@ -6,15 +6,9 @@
 #include <cassert>
 #include <vector>
 #include <string>
-#include "color.h"
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/painting.h"
 namespace keels {
-enum class BlurStyle {
-    normal,
-    solid,
-    outer,
-    inner
-};
 
 class Shadow {
 public:
