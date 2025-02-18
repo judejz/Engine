@@ -24,15 +24,19 @@ class ImageFilter : public RefCountedDartWrappable<ImageFilter> {
  public:
   ~ImageFilter() override;
   static void Create(Dart_Handle wrapper);
+  static fml::RefPtr<ImageFilter> Create2();
 
   static DlImageSampling SamplingFromIndex(int filterQualityIndex);
   static DlFilterMode FilterModeFromIndex(int index);
 
   void initBlur(double sigma_x, double sigma_y, DlTileMode tile_mode);
+  void initBlur2(double sigma_x, double sigma_y, int tile_mode);
   void initDilate(double radius_x, double radius_y);
   void initErode(double radius_x, double radius_y);
   void initMatrix(const tonic::Float64List& matrix4, int filter_quality_index);
+  void initMatrix2(const std::vector<double>& matrix4,int filter_quality_index);
   void initColorFilter(ColorFilter* colorFilter);
+
   void initComposeFilter(ImageFilter* outer, ImageFilter* inner);
 
   const std::shared_ptr<const DlImageFilter> filter() const { return filter_; }

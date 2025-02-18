@@ -43,6 +43,20 @@ SkMatrix ToSkMatrix(const tonic::Float64List& matrix4) {
   return sk_matrix;
 }
 
+SkMatrix ToSkMatrix(const std::vector<double>& matrix4) {
+  FML_DCHECK(matrix4.data());
+  SkMatrix sk_matrix;
+  for (int i = 0; i < 9; ++i) {
+    int matrix4_index = kSkMatrixIndexToMatrix4Index[i];
+    if (matrix4_index < matrix4.size()) {
+      sk_matrix[i] = SafeNarrow(matrix4[matrix4_index]);
+    } else {
+      sk_matrix[i] = 0.0f;
+    }
+  }
+  return sk_matrix;
+}
+
 tonic::Float64List ToMatrix4(const SkMatrix& sk_matrix) {
   tonic::Float64List matrix4(Dart_NewTypedData(Dart_TypedData_kFloat64, 16));
   for (int i = 0; i < 9; ++i) {

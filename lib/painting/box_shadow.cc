@@ -34,7 +34,7 @@ BoxShadow BoxShadow::lerp(const BoxShadow& a, const BoxShadow& b, double t) {
     Offset newOffset = Offset::lerp(&a.offset, &b.offset, t);
     double newBlurRadius = a.blurRadius + t * (b.blurRadius - a.blurRadius);
     double newSpreadRadius = a.spreadRadius + t * (b.spreadRadius - a.spreadRadius);
-    BlurStyle newBlurStyle = a.blurStyle == BlurStyle::normal ? b.blurStyle : a.blurStyle;
+    BlurStyle newBlurStyle = a.blurStyle == BlurStyle::NORMAL ? b.blurStyle : a.blurStyle;
     return BoxShadow(newColor, newOffset, newBlurRadius, newSpreadRadius, newBlurStyle);
 }
 

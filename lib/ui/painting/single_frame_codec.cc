@@ -115,4 +115,82 @@ Dart_Handle SingleFrameCodec::getNextFrame(Dart_Handle callback_handle) {
   return Dart_Null();
 }
 
+void SingleFrameCodec::getNextFrame2(std::function<void( fml::RefPtr<CanvasImage>, int, std::string)> callback) {
+
+  if (status_ == Status::kComplete) {
+    if (!cached_image_->image()) {
+      return;
+    }
+    callback(cached_image_,0,"");
+    return;
+  }
+
+  // This has to be valid because this method is called from Dart.
+  // auto dart_state = UIDartState::Current();
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  pending_callbacks2_.emplace_back(callback);
+
+  if (status_ == Status::kInProgress) {
+    // Another call to getNextFrame is in progress and will invoke the
+    // pending callbacks when decoding completes.
+    return ;
+  }
+
+  auto decoder = context->image_decoder;
+  // if (!decoder) {
+  //   return ;
+  // }
+
+  // The SingleFrameCodec must be deleted on the UI thread.  Allocate a RefPtr
+  // on the heap to ensure that the SingleFrameCodec remains alive until the
+  // decoder callback is invoked on the UI thread.  The callback can then
+  // drop the reference.
+  fml::RefPtr<SingleFrameCodec>* raw_codec_ref =
+      new fml::RefPtr<SingleFrameCodec>(this);
+
+  decoder->Decode(
+      descriptor_, target_width_, target_height_,
+      [raw_codec_ref](auto image, auto decode_error) {
+        std::unique_ptr<fml::RefPtr<SingleFrameCodec>> codec_ref(raw_codec_ref);
+        fml::RefPtr<SingleFrameCodec> codec(std::move(*codec_ref));
+
+        // auto state = codec->pending_callbacks2_.front().dart_state().lock();
+
+        // if (!state) {
+          // This is probably because the isolate has been terminated before the
+          // image could be decoded.
+
+        //   return;
+        // }
+
+        // tonic::DartState::Scope scope(state.get());
+
+        if (image) {
+          auto canvas_image = fml::MakeRefCounted<CanvasImage>();
+          canvas_image->set_image(std::move(image));
+
+          codec->cached_image_ = std::move(canvas_image);
+        }
+
+        // The cached frame is now available and should be returned to any
+        // future callers.
+        codec->status_ = Status::kComplete;
+
+        // Invoke any callbacks that were provided before the frame was decoded.
+        for (auto& callback :
+             codec->pending_callbacks2_) {
+          callback(codec->cached_image_,0,decode_error);
+        }
+        codec->pending_callbacks2_.clear();
+      });
+
+  // The encoded data is no longer needed now that it has been handed off
+  // to the decoder.
+  descriptor_ = nullptr;
+
+  status_ = Status::kInProgress;
+
+  return ;
+}
+
 }  // namespace flutter
