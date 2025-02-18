@@ -1,8 +1,9 @@
-#pragma once
-#include <array>
-#include <cmath>
+#ifndef FLUTTER_LIB_BASE_MATRIX4_H_
+#define FLUTTER_LIB_BASE_MATRIX4_H_
 
-#include <cmath>
+#include <array>	
+
+#include <cmath>	
 #include <iostream>
 
 namespace keels {
@@ -322,7 +323,28 @@ public:
         }
     }
 
+    using iterator = std::array<double, 4>::iterator;
+    using const_iterator = std::array<double, 4>::const_iterator;
+    iterator begin() { return data[0].begin(); }
+    iterator end() { return data[3].end(); }
+    const_iterator begin() const { return data[0].begin(); }
+    const_iterator end() const { return data[3].end(); }
+    std::array<double, 4>& operator[](int64_t index) {
+      if (index >= 4) {
+        // throw std::out_of_range("Index out of range");
+      }
+      return data[index];
+    }
+    const std::array<double, 4>& operator[](int64_t index) const {
+      if (index >= 4) {
+        // throw std::out_of_range("Index out of range");
+      }
+      return data[index];
+    }
+
 private:
     std::array<std::array<double, 4>, 4> data;
 };
 } // namespace keels
+
+#endif
