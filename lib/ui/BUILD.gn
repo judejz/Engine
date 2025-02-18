@@ -50,8 +50,6 @@ source_set("ui") {
     "isolate_name_server/isolate_name_server_natives.cc",
     "isolate_name_server/isolate_name_server_natives.h",
     "key.h",
-    "lerp.h",
-    "math.h",
     "natives.cc",
     "natives.h",
     "painting.cc",

@@ -542,7 +542,7 @@ PointerDataPacket PlatformDispatcher::_unpackPointerDataPacket(const ByteData &p
     constexpr int64_t kStride = 8; //Int64List.bytesPerElement;
     constexpr int64_t kBytesPerPointerData = PlatformDispatcher::_kPointerDataFieldCount * kStride;
     constexpr bool _kFakeHostEndian = true; // littel endian
-    int64_t length = (int64_t)packet.size() / kBytesPerPointerData;
+    int64_t length = packet.lengthInBytes() / kBytesPerPointerData;
     assert(length * kBytesPerPointerData == (int64_t)packet.size());
     std::vector<PointerData> data;
     data.reserve(length);
@@ -657,9 +657,9 @@ ChannelCallback PlatformDispatcher::_keyDataListener(KeyDataCallback onKeyData) 
     ChannelCallback cb = [&onKeyData](const std::optional<ByteData>& data,const PlatformMessageResponseCallback &callback) {
         auto fn=[&onKeyData, &callback](const KeyData &keyData) {
             bool handled = onKeyData(keyData);
-            std::optional<ByteData> response = ByteData{};
-            if(handled) response.value().push_back(1);
-            else response.value().push_back(0);
+            std::optional<ByteData> response = std::nullopt;
+            if(handled) response = std::vector<uint8_t>{1};
+            else response = std::vector<uint8_t>{0};
             callback(response);
         };
         auto keydata = _unpackKeyData(data.value());

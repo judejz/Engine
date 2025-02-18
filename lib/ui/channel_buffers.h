@@ -9,10 +9,10 @@
 #include <unordered_map>
 #include <string_view>
 #include <vector>
+#include "flutter/lib/base/bytedata.h"
 
 namespace keels{
 
-using ByteData = std::vector<uint8_t>;
 using PlatformMessageResponseCallback =  std::function<void (const std::optional<ByteData>& data)>;
 using DrainChannelCallback = std::function<std::future<void>(const std::optional<ByteData>& data, const PlatformMessageResponseCallback &callback)>;
 using ChannelCallback = std::function<void(const std::optional<ByteData>& data, const PlatformMessageResponseCallback &callback)>;

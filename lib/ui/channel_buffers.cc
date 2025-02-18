@@ -250,7 +250,7 @@ void ChannelBuffers::handleMessage(const ByteData &bytes) {
         }
 
     } else {
-        auto parts = splitStringView(std::string_view((char*)bytes.data(), bytes.size()), '\r');
+        auto parts = splitStringView(std::string_view((char*)bytes.data(), bytes.lengthInBytes()), '\r');
         if (parts.size() == 1 + /*arity=*/2 && parts[0] == "resize") {
           resize(parts[1], std::stoi(parts[2]));
         } else {
