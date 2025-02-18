@@ -2,13 +2,13 @@
 
 namespace keels {
 std::string PointerData::toString() const {
-  return "PointerData(viewId: " + std::to_string(viewId) +
+  return "PointerData( viewId: " + std::to_string(viewId) +
          ", x: " + std::to_string(physicalX) +
          ", y: " + std::to_string(physicalY) + ")";
 }
 
 std::string PointerData::toStringFull() const {
-  return "PointerData(embedderId: " + std::to_string(embedderId) +
+  return "PointerData( embedderId: " + std::to_string(embedderId) +
          ", timeStamp: " + std::to_string(timeStamp.count()) +
          ", change: " + pointerChangeToString(change) +
          ", kind: " + pointerDeviceKindToString(kind) +
