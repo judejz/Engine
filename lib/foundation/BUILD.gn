@@ -30,8 +30,23 @@ source_set("foundation") {
   sources = [
     "persistent_hash_map.cc",
     "persistent_hash_map.h",
+    "licenses.h",
+    "licenses.cc",
+    "annotations.h",
+    "key.h",
+    "key.cc",
+    "serialization.h",
+    "serialization.cc",
     "debug.h",
-    "debug.cc"
+    "debug.cc",
+    "constants.h",
+    "constants.cc",
+    "collections.h",
+    "observer_list.h",
+    "unicode.h",
+    "unicode.cc",
+    "utils.h",
+    "utils.cc"
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -62,11 +77,20 @@ if (enable_unittests) {
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
     sources = [
-      "persistent_hash_map_unittest.cc"
+      "persistent_hash_map_unittest.cc",
+      "licenses_unittest.cc",
+      "annotations_unittest.cc",
+      "key_unittest.cc",
+      "serialization_unittest.cc",
+      "collections_unittest.cc",
+      "observer_list_unittest.cc",
+      "unicode_unittest.cc"
     ]
 
     if (is_debug) {
-      sources += ["debug_unittest.cc"]
+      sources += [
+        "debug_unittest.cc"
+      ]
     }
 
     deps = [
