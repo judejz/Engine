@@ -23,8 +23,8 @@
 #include "base/memory/referenced.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/scroll/scroll_controller_base.h"
-#include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
+#include "core/components/scroll/scroll_controller_base.h" // add
+#include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h" // add
 // [TODO] remove below
 // #include "core/components/scroll_bar/scroll_bar_proxy.h"
 // #include "core/components_ng/pattern/grid/grid_layout_options.h"
