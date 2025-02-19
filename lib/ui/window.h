@@ -8,6 +8,7 @@
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/ui/compositing/scene.h"
 #include "flutter/lib/ui/semantics/semantics_update.h"
+#include "flutter/lib/ui/natives.h"
 
 
 namespace keels{
@@ -18,6 +19,8 @@ struct ViewConstraints;
 struct ViewPadding;
 struct GestureSettings;
 struct DisplayFeature;
+
+using VoidCallback = std::function<void()>;
 
 struct Display {
     Display(int64_t id,
@@ -36,11 +39,13 @@ class FlutterView {
 public:
     FlutterView(int64_t viewId,
                 PlatformDispatcher& platformDispatcher,
-                std::shared_ptr<_ViewConfiguration>& _viewConfiguration);
+                const std::shared_ptr<_ViewConfiguration>& _viewConfiguration);
     FlutterView(const FlutterView&view);
+    virtual ~FlutterView() = default;
     int64_t viewId;
     PlatformDispatcher& platformDispatcher;
-    std::shared_ptr<_ViewConfiguration> _viewConfiguration;
+    virtual std::shared_ptr<_ViewConfiguration> viewConfiguration() const;
+    void setViewConfiguration(const std::shared_ptr<_ViewConfiguration>&ptr) {_viewConfiguration=ptr;}
     Display& display();
     double devicePixelRatio() const;
     Size physicalSize() const;
@@ -54,8 +59,9 @@ public:
     void render(flutter::Scene *scene, const std::optional<Size> &size=std::nullopt);
     void updateSemantics(flutter::SemanticsUpdate* update);
     std::string toString() const;
-};
-      
+protected:
+    std::shared_ptr<_ViewConfiguration> _viewConfiguration;
+};  
 
 class AccessibilityFeatures {
 public:
