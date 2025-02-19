@@ -353,6 +353,10 @@ protected:
     std::shared_ptr<PointerEvent> original_ = nullptr;
 };
 
+/// The device has started tracking the pointer.
+///
+/// For example, the pointer might be hovering above the device, having not yet
+/// made contact with the surface of the device.
 class PointerAddedEvent : public PointerEvent {
 public:
     PointerAddedEvent(int64_t viewId = 0,
@@ -432,6 +436,10 @@ public:
         std::shared_ptr<Matrix4> transform) const override;
 };
 
+/// The device is no longer tracking the pointer.
+///
+/// For example, the pointer might have drifted out of the device's hover
+/// detection range or might have been disconnected from the system entirely.
 class PointerRemovedEvent : public PointerEvent {
 public:
     PointerRemovedEvent(int64_t viewId = 0,
@@ -515,6 +523,18 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The pointer has moved with respect to the device while the pointer is or is
+/// not in contact with the device, and it has entered a target object.
+///
+/// See also:
+///
+///  * [PointerHoverEvent], which reports when the pointer has moved while
+///    within an object.
+///  * [PointerExitEvent], which reports when the pointer has left an object.
+///  * [PointerMoveEvent], which reports movement while the pointer is in
+///    contact with the device.
+///  * [MouseRegion.onEnter], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerEnterEvent : public PointerEvent {
 public:
     PointerEnterEvent(int64_t viewId = 0,
@@ -610,6 +630,18 @@ private:
     bool isFromMouseEvent_ = false;
 };
 
+/// The pointer has moved with respect to the device while the pointer is or is
+/// not in contact with the device, and exited a target object.
+///
+/// See also:
+///
+///  * [PointerHoverEvent], which reports when the pointer has moved while
+///    within an object.
+///  * [PointerEnterEvent], which reports when the pointer has entered an object.
+///  * [PointerMoveEvent], which reports movement while the pointer is in
+///    contact with the device.
+///  * [MouseRegion.onExit], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerExitEvent : public PointerEvent {
 public:
     PointerExitEvent(int64_t viewId = 0,
@@ -705,6 +737,18 @@ private:
     bool isFromMouseEvent_ = false;
 };
 
+/// The pointer has moved with respect to the device while the pointer is not
+/// in contact with the device.
+///
+/// See also:
+///
+///  * [PointerEnterEvent], which reports when the pointer has entered an
+///    object.
+///  * [PointerExitEvent], which reports when the pointer has left an object.
+///  * [PointerMoveEvent], which reports movement while the pointer is in
+///    contact with the device.
+///  * [Listener.onPointerHover], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerHoverEvent : public PointerEvent {
 public:
     PointerHoverEvent(int64_t viewId = 0,
@@ -791,6 +835,12 @@ public:
      std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The pointer has made contact with the device.
+///
+/// See also:
+///
+///  * [Listener.onPointerDown], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerDownEvent : public PointerEvent {
 public:
     PointerDownEvent(int64_t viewId = 0,
@@ -877,6 +927,15 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The pointer has moved with respect to the device while the pointer is in
+/// contact with the device.
+///
+/// See also:
+///
+///  * [PointerHoverEvent], which reports movement while the pointer is not in
+///    contact with the device.
+///  * [Listener.onPointerMove], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerMoveEvent : public PointerEvent {
 public:
     PointerMoveEvent(int64_t viewId = 0,
@@ -966,6 +1025,12 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The pointer has stopped making contact with the device.
+///
+/// See also:
+///
+///  * [Listener.onPointerUp], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerUpEvent : public PointerEvent {
 public:
     PointerUpEvent(int64_t viewId = 0,
@@ -1053,6 +1118,12 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// A pan/zoom has begun on this pointer.
+///
+/// See also:
+///
+///  * [Listener.onPointerPanZoomStart], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerPanZoomStartEvent : public PointerEvent {
 public:
     PointerPanZoomStartEvent(int64_t viewId = 0,
@@ -1125,6 +1196,12 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The active pan/zoom on this pointer has updated.
+///
+/// See also:
+///
+///  * [Listener.onPointerPanZoomUpdate], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerPanZoomUpdateEvent : public PointerEvent {
 public:
     PointerPanZoomUpdateEvent(int64_t viewId = 0,
@@ -1215,6 +1292,12 @@ private:
     double rotation_;
 };
 
+/// The pan/zoom on this pointer has ended.
+///
+/// See also:
+///
+///  * [Listener.onPointerPanZoomEnd], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerPanZoomEndEvent : public PointerEvent {
 public:
     PointerPanZoomEndEvent(int64_t viewId = 0,
@@ -1287,6 +1370,12 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The input from the pointer is no longer directed towards this receiver.
+///
+/// See also:
+///
+///  * [Listener.onPointerCancel], which allows callers to be notified of these
+///    events in a widget tree.
 class PointerCancelEvent : public PointerEvent {
 public:
     PointerCancelEvent(int64_t viewId = 0,
@@ -1373,7 +1462,18 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
-// abstract class
+/// An event that corresponds to a discrete pointer signal.
+///
+/// Pointer signals are events that originate from the pointer but don't change
+/// the state of the pointer itself, and are discrete rather than needing to be
+/// interpreted in the context of a series of events.
+///
+/// See also:
+///
+///  * [Listener.onPointerSignal], which allows callers to be notified of these
+///    events in a widget tree.
+///  * [PointerSignalResolver], which provides an opt-in mechanism whereby
+///    participating agents may disambiguate an event's target.
 class PointerSignalEvent : public PointerEvent {
 public:
     virtual ~PointerSignalEvent() = default;
@@ -1446,6 +1546,17 @@ protected:
         ) {}
 };
 
+/// The pointer issued a scroll event.
+///
+/// Scrolling the scroll wheel on a mouse is an example of an event that
+/// would create a [PointerScrollEvent].
+///
+/// See also:
+///
+///  * [Listener.onPointerSignal], which allows callers to be notified of these
+///    events in a widget tree.
+///  * [PointerSignalResolver], which provides an opt-in mechanism whereby
+///    participating agents may disambiguate an event's target.
 class PointerScrollEvent : public PointerSignalEvent {
 public:
     PointerScrollEvent(int64_t viewId = 0,
@@ -1503,6 +1614,17 @@ private:
     Offset scrollDelta_;
 };
 
+/// The pointer issued a scroll-inertia cancel event.
+///
+/// Touching the trackpad immediately after a scroll is an example of an event
+/// that would create a [PointerScrollInertiaCancelEvent].
+///
+/// See also:
+///
+///  * [Listener.onPointerSignal], which allows callers to be notified of these
+///    events in a widget tree.
+///  * [PointerSignalResolver], which provides an opt-in mechanism whereby
+///    participating agents may disambiguate an event's target.
 class PointerScrollInertiaCancelEvent : public PointerSignalEvent {
 public:
     PointerScrollInertiaCancelEvent(
@@ -1553,6 +1675,17 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 };
 
+/// The pointer issued a scale event.
+///
+/// Pinching-to-zoom in the browser is an example of an event
+/// that would create a [PointerScaleEvent].
+///
+/// See also:
+///
+///  * [Listener.onPointerSignal], which allows callers to be notified of these
+///    events in a widget tree.
+///  * [PointerSignalResolver], which provides an opt-in mechanism whereby
+///    participating agents may disambiguate an event's target.
 class PointerScaleEvent : public PointerSignalEvent {
 public:
     PointerScaleEvent(int64_t viewId = 0,

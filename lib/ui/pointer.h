@@ -117,7 +117,6 @@ class PointerData {
   std::string toString() const;
   std::string toStringFull() const;
 
- private:
   int64_t viewId;
   int64_t embedderId;
   Duration timeStamp;
@@ -155,6 +154,7 @@ class PointerData {
   double scale;
   double rotation;
 
+ private:
   std::string pointerChangeToString(PointerChange change) const;
   std::string pointerDeviceKindToString(PointerDeviceKind kind) const;
   std::string pointerSignalKindToString(PointerSignalKind signalKind) const;
