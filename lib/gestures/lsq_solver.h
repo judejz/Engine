@@ -1,5 +1,5 @@
-#ifndef LSQ_SOLVER_H
-#define LSQ_SOLVER_H
+#ifndef FLUTTER_LIB_GESTURES_LSQ_SOLVER_H_
+#define FLUTTER_LIB_GESTURES_LSQ_SOLVER_H_
 
 #include <cmath>
 #include <iostream>
@@ -75,4 +75,4 @@ private:
     static constexpr double precisionErrorTolerance = 1e-10;
 };
 }  // namespace keels
-#endif  // LSQ_SOLVER_H
+#endif  // FLUTTER_LIB_GESTURES_LSQ_SOLVER_H_

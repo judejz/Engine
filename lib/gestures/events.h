@@ -1,5 +1,5 @@
-#ifndef EVENTS_H
-#define EVENTS_H
+#ifndef FLUTTER_LIB_GESTURES_EVENTS_H_
+#define FLUTTER_LIB_GESTURES_EVENTS_H_
 
 #include <cassert>
 #include <cmath>
@@ -11,6 +11,7 @@
 #include "constants.h"
 #include "duration.h"
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/pointer.h"
 #include "lsq_solver.h"
 #include "gesture_settings.h"
 #include "matrix4.h"
@@ -105,15 +106,6 @@ int64_t smallestButton(int64_t buttons);
 /// 
 /// It returns false when `buttons` is zero.
 bool isSingleButton(int64_t buttons);
-
-enum class PointerDeviceKind {
-    Touch,      // Touch device
-    Mouse,      // Mouse device
-    Stylus,     // Stylus device
-    InvertedStylus, // Inverted stylus device
-    Trackpad,   // Trackpad device
-    Unknown     // Unknown device
-};
 
 /// Determine the appropriate hit slop pixels based on the [kind] of pointer.
 double computeHitSlop(PointerDeviceKind kind, std::optional<DeviceGestureSettings> settings);
@@ -274,7 +266,7 @@ protected:
                int64_t embedderId = 0,
                Duration timeStamp = Duration::Zero(),
                int64_t pointer = 0,
-               PointerDeviceKind kind = PointerDeviceKind::Touch,
+               PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                int64_t device = 0,
                Offset position = Offset::zero,
                Offset delta = Offset::zero,
@@ -366,7 +358,7 @@ public:
     PointerAddedEvent(int64_t viewId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     bool obscured = false,
@@ -445,7 +437,7 @@ public:
     PointerRemovedEvent(int64_t viewId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     bool obscured = false,
@@ -529,7 +521,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     Offset delta = Offset::zero,
@@ -576,7 +568,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-        assert(kind != PointerDeviceKind::Trackpad);
+        assert(kind != PointerDeviceKind::TRACKPAD);
     }
 
     virtual ~PointerEnterEvent() = default;
@@ -624,7 +616,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     Offset delta = Offset::zero,
@@ -671,7 +663,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-        assert(kind != PointerDeviceKind::Trackpad);
+        assert(kind != PointerDeviceKind::TRACKPAD);
     }
 
     virtual ~PointerExitEvent() = default;
@@ -719,7 +711,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     Offset delta = Offset::zero,
@@ -805,7 +797,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     int64_t buttons = kPrimaryButton,
@@ -849,7 +841,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-            assert(kind != PointerDeviceKind::Trackpad);
+            assert(kind != PointerDeviceKind::TRACKPAD);
         }
 
     virtual ~PointerDownEvent() = default;
@@ -891,7 +883,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     Offset delta = Offset::zero,
@@ -938,7 +930,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-            assert(kind != PointerDeviceKind::Trackpad);
+            assert(kind != PointerDeviceKind::TRACKPAD);
         }
     
     virtual ~PointerMoveEvent() = default;
@@ -980,7 +972,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     int64_t buttons = 0,
@@ -1025,7 +1017,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-            assert(kind != PointerDeviceKind::Trackpad);
+            assert(kind != PointerDeviceKind::TRACKPAD);
         }
     
     virtual ~PointerUpEvent() = default;
@@ -1075,7 +1067,7 @@ public:
                         embedderId,
                         timeStamp,
                         pointer,
-                        PointerDeviceKind::Trackpad,
+                        PointerDeviceKind::TRACKPAD,
                         device,
                         position,
                         Offset::zero,  // delta
@@ -1150,7 +1142,7 @@ public:
                         embedderId,
                         timeStamp,
                         pointer,
-                        PointerDeviceKind::Trackpad,
+                        PointerDeviceKind::TRACKPAD,
                         device,
                         position,
                         Offset::zero,  // delta
@@ -1237,7 +1229,7 @@ public:
                         embedderId,
                         timeStamp,
                         pointer,
-                        PointerDeviceKind::Trackpad,
+                        PointerDeviceKind::TRACKPAD,
                         device,
                         position,
                         Offset::zero,  // delta
@@ -1301,7 +1293,7 @@ public:
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
                     int64_t pointer = 0,
-                    PointerDeviceKind kind = PointerDeviceKind::Touch,
+                    PointerDeviceKind kind = PointerDeviceKind::TOUCH,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     int64_t buttons = 0,
@@ -1345,7 +1337,7 @@ public:
                         nullptr,  // transform
                         nullptr   // original
         ) {
-            assert(kind != PointerDeviceKind::Trackpad);
+            assert(kind != PointerDeviceKind::TRACKPAD);
         }
 
     virtual ~PointerCancelEvent() = default;
@@ -1421,7 +1413,7 @@ protected:
                         int64_t embedderId = 0,
                         Duration timeStamp = Duration::Zero(),
                         int64_t pointer = 0,
-                        PointerDeviceKind kind = PointerDeviceKind::Mouse,
+                        PointerDeviceKind kind = PointerDeviceKind::MOUSE,
                         int64_t device = 0,
                         Offset position = Offset::zero)
         : PointerEvent(viewId,
@@ -1460,7 +1452,7 @@ public:
                         int64_t embedderId = 0,
                         Duration timeStamp = Duration::Zero(),
                         int64_t pointer = 0,
-                        PointerDeviceKind kind = PointerDeviceKind::Mouse,
+                        PointerDeviceKind kind = PointerDeviceKind::MOUSE,
                         int64_t device = 0,
                         Offset position = Offset::zero,
                         Offset scrollDelta = Offset::zero)
@@ -1517,7 +1509,7 @@ public:
         int64_t viewId = 0,
         int64_t embedderId = 0,
         Duration timeStamp = Duration::Zero(),
-        PointerDeviceKind kind = PointerDeviceKind::Mouse,
+        PointerDeviceKind kind = PointerDeviceKind::MOUSE,
         int64_t device = 0,
         Offset position = Offset::zero)
         : PointerSignalEvent(viewId,
@@ -1566,7 +1558,7 @@ public:
     PointerScaleEvent(int64_t viewId = 0,
                     int64_t embedderId = 0,
                     Duration timeStamp = Duration::Zero(),
-                    PointerDeviceKind kind = PointerDeviceKind::Mouse,
+                    PointerDeviceKind kind = PointerDeviceKind::MOUSE,
                     int64_t device = 0,
                     Offset position = Offset::zero,
                     double scale = 1.0)
@@ -1617,4 +1609,4 @@ private:
     double scale_;
 };
 }  // namespace keels
-#endif  // EVENTS_H
+#endif  // FLUTTER_LIB_GESTURES_EVENTS_H_

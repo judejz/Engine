@@ -3,7 +3,7 @@
 #include <thread>
 #include <gtest/gtest.h>
 #include "velocity_tracker.h"
-#include "pointer_event.h"
+#include "events.h"
 
 namespace keels {
 
@@ -19,19 +19,19 @@ std::vector<std::shared_ptr<PointerEvent>> velocityEventData = {
 void initializeEventData() {
     velocityEventData[0]->timeStamp = std::chrono::milliseconds(0);
     velocityEventData[0]->position = Offset(0, 0);
-    velocityEventData[0]->kind = PointerDeviceKind::Touch;
+    velocityEventData[0]->kind = PointerDeviceKind::TOUCH;
 
     velocityEventData[1]->timeStamp = std::chrono::milliseconds(10);
     velocityEventData[1]->position = Offset(10, 10);
-    velocityEventData[1]->kind = PointerDeviceKind::Touch;
+    velocityEventData[1]->kind = PointerDeviceKind::TOUCH;
 
     velocityEventData[2]->timeStamp = std::chrono::milliseconds(20);
     velocityEventData[2]->position = Offset(20, 20);
-    velocityEventData[2]->kind = PointerDeviceKind::Touch;
+    velocityEventData[2]->kind = PointerDeviceKind::TOUCH;
 
     velocityEventData[3]->timeStamp = std::chrono::milliseconds(30);
     velocityEventData[3]->position = Offset(30, 30);
-    velocityEventData[3]->kind = PointerDeviceKind::Touch;
+    velocityEventData[3]->kind = PointerDeviceKind::TOUCH;
 }
 
 // Simulated expected velocities
@@ -55,7 +55,7 @@ bool checkVelocity(const Velocity& actual, const Offset& expected) {
 
 TEST(VelocityTrackerTest, GivesExpectedResults) {
     initializeEventData();
-    VelocityTracker tracker(PointerDeviceKind::Touch);
+    VelocityTracker tracker(PointerDeviceKind::TOUCH);
     int i = 0;
     for (const auto& event : velocityEventData) {
         if (event->timeStamp.count() == 0 || event->timeStamp.count() == 10 || event->timeStamp.count() == 20) {
@@ -70,7 +70,7 @@ TEST(VelocityTrackerTest, GivesExpectedResults) {
 
 TEST(VelocityTrackerTest, InterruptedVelocityEstimation) {
     initializeEventData();
-    VelocityTracker tracker(PointerDeviceKind::Touch);
+    VelocityTracker tracker(PointerDeviceKind::TOUCH);
     std::vector<std::shared_ptr<PointerEvent>> interruptedVelocityEventData = {
         std::make_shared<ConcretePointerEvent>(0),  // Down event
         std::make_shared<ConcretePointerEvent>(1),  // Move event
@@ -89,12 +89,12 @@ TEST(VelocityTrackerTest, InterruptedVelocityEstimation) {
 }
 
 TEST(VelocityTrackerTest, NoDataVelocityEstimation) {
-    VelocityTracker tracker(PointerDeviceKind::Touch);
+    VelocityTracker tracker(PointerDeviceKind::TOUCH);
     EXPECT_EQ(tracker.getVelocity(), Velocity::zero);
 }
 
 TEST(VelocityTrackerTest, AssumeZeroVelocityWhenNoRecentSamples) {
-    VelocityTracker tracker(PointerDeviceKind::Touch);
+    VelocityTracker tracker(PointerDeviceKind::TOUCH);
     Offset position = Offset::zero;
     auto time = std::chrono::milliseconds(0);
     const Offset positionDelta = Offset(0, -1);

@@ -14,25 +14,30 @@ source_set("gestures") {
     "debug.h",
     "events.cc",
     "events.h",
-    "gesture_binding.h",
+    # "gesture_binding.cc",
+    # "gesture_binding.h",
     "gesture_detector.cc",
     "gesture_detector.h",
     "gesture_settings.cc",
     "gesture_settings.h",
-    "gesture_types.h",
     "hit_test.cc",
     "hit_test.h",
     "long_press.cc",
     "long_press.h",
     "lsq_solver.cc",
     "lsq_solver.h",
-    # "pointer_event.h",
     "pointer_router.cc",
     "pointer_router.h",
     "pointer_signal_resolver.cc",
     "pointer_signal_resolver.h",
     "recognizer.cc",
     "recognizer.h",
+    "resampler.h",
+    "resampler.cc",
+    # "scale.cc",
+    # "scale.h",
+    "test_pointer.cc",
+    "test_pointer.h",
     "utils.h",
     "velocity_tracker.cc",
     "velocity_tracker.h",
@@ -43,6 +48,7 @@ source_set("gestures") {
     "//flutter/fml",
     "//flutter/lib/ui",
   ]
+  cflags_cc = ["-Wno-unused-variable"]
 
   deps = [
     "//flutter/lib/ui:ui",
@@ -52,6 +58,7 @@ source_set("gestures") {
     "//flutter/lib/base/",
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
+    "//flutter/third_party"
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -69,12 +76,12 @@ if (enable_unittests) {
     testonly = true
 
     sources = [
-      # "ut/gesture_detector_unittests.cc",
-      # "ut/lsq_solver_unittests.cc",
-      # "ut/gesture_pointer_router_unittests.cc",
+      "ut/gesture_detector_unittests.cc",
+      "ut/lsq_solver_unittests.cc",
+      "ut/gesture_pointer_router_unittests.cc",
       # "ut/velocity_tracker_unittests.cc",
-      # "ut/gesture_arena_unittest.cc",
-      # "ut/gesture_hit_test_unittest.cc"
+      "ut/gesture_arena_unittest.cc",
+      "ut/gesture_hit_test_unittest.cc",
       "ut/events_unittest.cc"
     ]
 
@@ -90,7 +97,8 @@ if (enable_unittests) {
 
     include_dirs = [ 
       "//flutter/lib/gestures/",
-      "//flutter/lib/base/"
+      "//flutter/lib/base/",
+      "//flutter/lib/ui/window/",
     ]
   }
 
