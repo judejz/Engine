@@ -229,10 +229,10 @@ void ViewStackProcessor::PopKey()
     }
 }
 
-// std::string ViewStackProcessor::GetKey()
-// {
-//     return viewKey_.empty() ? "" : viewKey_;
-// }
+std::string ViewStackProcessor::GetKey()
+{
+    return viewKey_.empty() ? "" : viewKey_;
+}
 
 std::string ViewStackProcessor::ProcessViewId(const std::string& viewId)
 {
