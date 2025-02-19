@@ -1,5 +1,5 @@
-#ifndef DEBUG_H
-#define DEBUG_H
+#ifndef FLUTTER_LIB_GESTURES_DEBUG_H_
+#define FLUTTER_LIB_GESTURES_DEBUG_H_
 
 #include <cassert>
 #include <string>
@@ -77,4 +77,4 @@ bool debugAssertAllGesturesVarsUnset(const std::string& reason) {
   return true;
 }
 }  // namespace keels
-#endif  // DEBUG_H
+#endif  // FLUTTER_LIB_GESTURES_DEBUG_H_

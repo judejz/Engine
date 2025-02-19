@@ -1,5 +1,5 @@
-#ifndef UTILS_H
-#define UTILS_H
+#ifndef FLUTTER_LIB_GESTURES_UTILS_H_
+#define FLUTTER_LIB_GESTURES_UTILS_H_
 
 #include <chrono>
 #include <thread>
@@ -7,6 +7,15 @@
 #include <atomic>
 #include <memory>
 namespace keels {
+// enum class PointerDeviceKind {
+//     Touch,      // Touch device
+//     Mouse,      // Mouse device
+//     Stylus,     // Stylus device
+//     InvertedStylus, // Inverted stylus device
+//     Trackpad,   // Trackpad device
+//     Unknown     // Unknown device
+// };
+    
 class Timer {
 public:
     Timer() : running(false) {}
@@ -40,4 +49,4 @@ private:
     std::thread timerThread;
 };
 } // namespace keels
-#endif  // UTILS_H
+#endif  // FLUTTER_LIB_GESTURES_UTILS_H_

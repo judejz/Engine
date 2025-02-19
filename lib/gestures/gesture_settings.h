@@ -1,4 +1,6 @@
-#pragma once
+#ifndef FLUTTER_LIB_GESTURES_GESTURES_SETTINGS_H_
+#define FLUTTER_LIB_GESTURES_GESTURES_SETTINGS_H_
+
 #include <memory>
 #include <optional>
 #include <string>
@@ -42,3 +44,4 @@ namespace std {
         }
     };
 }
+#endif // FLUTTER_LIB_GESTURES_GESTURES_SETTINGS_H_
