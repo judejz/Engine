@@ -20,14 +20,14 @@ bool isSingleButton(int64_t buttons) {
 double computeHitSlop(PointerDeviceKind kind,
                       std::optional<DeviceGestureSettings> settings) {
     switch (kind) {
-        case PointerDeviceKind::Mouse: {
+        case PointerDeviceKind::MOUSE: {
             return kPrecisePointerHitSlop;
         }
-        case PointerDeviceKind::Stylus:
-        case PointerDeviceKind::InvertedStylus:
-        case PointerDeviceKind::Unknown:
-        case PointerDeviceKind::Touch:
-        case PointerDeviceKind::Trackpad: {
+        case PointerDeviceKind::STYLUS:
+        case PointerDeviceKind::INVERTEDSTYLUS:
+        case PointerDeviceKind::UNKNOWN:
+        case PointerDeviceKind::TOUCH:
+        case PointerDeviceKind::TRACKPAD: {
             if (settings.has_value() && settings->GetTouchSlop().has_value()) {
                 return settings->GetTouchSlop().value();
             } else {
@@ -41,14 +41,14 @@ double computeHitSlop(PointerDeviceKind kind,
 double computePanSlop(PointerDeviceKind kind,
                       std::optional<DeviceGestureSettings> settings) {
     switch (kind) {
-        case PointerDeviceKind::Mouse: {
+        case PointerDeviceKind::MOUSE: {
             return kPrecisePointerPanSlop;
         }
-        case PointerDeviceKind::Stylus:
-        case PointerDeviceKind::InvertedStylus:
-        case PointerDeviceKind::Unknown:
-        case PointerDeviceKind::Touch:
-        case PointerDeviceKind::Trackpad: {
+        case PointerDeviceKind::STYLUS:
+        case PointerDeviceKind::INVERTEDSTYLUS:
+        case PointerDeviceKind::UNKNOWN:
+        case PointerDeviceKind::TOUCH:
+        case PointerDeviceKind::TRACKPAD: {
             if (settings.has_value() && settings->GetPanSlop().has_value()) {
                 return settings->GetPanSlop().value();
             } else {
@@ -61,14 +61,14 @@ double computePanSlop(PointerDeviceKind kind,
 
 double computeScaleSlop(PointerDeviceKind kind) {
     switch (kind) {
-        case PointerDeviceKind::Mouse: {
+        case PointerDeviceKind::MOUSE: {
             return kPrecisePointerScaleSlop;
         }
-        case PointerDeviceKind::Stylus:
-        case PointerDeviceKind::InvertedStylus:
-        case PointerDeviceKind::Unknown:
-        case PointerDeviceKind::Touch:
-        case PointerDeviceKind::Trackpad: {
+        case PointerDeviceKind::STYLUS:
+        case PointerDeviceKind::INVERTEDSTYLUS:
+        case PointerDeviceKind::UNKNOWN:
+        case PointerDeviceKind::TOUCH:
+        case PointerDeviceKind::TRACKPAD: {
             return kScaleSlop;
         }
     }
@@ -1256,7 +1256,7 @@ std::shared_ptr<PointerEvent> PointerPanZoomStartEvent::copyWith(
     std::optional<double> orientation,
     std::optional<double> tilt,
     std::optional<bool> synthesized) const {
-    assert(kind == std::nullopt || kind == PointerDeviceKind::Trackpad);
+    assert(kind == std::nullopt || kind == PointerDeviceKind::TRACKPAD);
     return PointerPanZoomStartEvent(
             viewId.has_value() ? viewId.value() : this->getViewId(),
             embedderId.has_value() ? embedderId.value()
@@ -1363,7 +1363,7 @@ std::shared_ptr<PointerEvent> PointerPanZoomUpdateEvent::copyWith(
     std::optional<double> orientation,
     std::optional<double> tilt,
     std::optional<bool> synthesized) const {
-    assert(kind == std::nullopt || kind == PointerDeviceKind::Trackpad);
+    assert(kind == std::nullopt || kind == PointerDeviceKind::TRACKPAD);
     return PointerPanZoomUpdateEvent(
                 viewId.has_value() ? viewId.value() : this->getViewId(),
                 embedderId.has_value() ? embedderId.value()
@@ -1519,7 +1519,7 @@ std::shared_ptr<PointerEvent> PointerPanZoomEndEvent::copyWith(
     std::optional<double> orientation,
     std::optional<double> tilt,
     std::optional<bool> synthesized) const {
-    assert(kind == std::nullopt || kind == PointerDeviceKind::Trackpad);
+    assert(kind == std::nullopt || kind == PointerDeviceKind::TRACKPAD);
     return PointerPanZoomEndEvent(
             viewId.has_value() ? viewId.value() : this->getViewId(),
             embedderId.has_value() ? embedderId.value()
