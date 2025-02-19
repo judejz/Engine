@@ -7,7 +7,7 @@
 #include <optional>
 #include <string>
 
-#include <cangjie/include/Cangjie.h>
+#include <cangjie_include/Cangjie.h>
 
 #include <hilog/keels_log.h>
 
@@ -424,10 +424,10 @@ DART_API void init_and_load()
 {
     RuntimeParam param = {};
     if (InitCJRuntime(&param) != E_OK) {
-        LOGI("failed to init");
+        LOGF("failed to init");
     }
     if (LoadCJLibraryWithInit(CJ_LIB_PATH) != E_OK) {
-        LOGI("failed to load");
+        LOGF("failed to load");
     }
 }
 
@@ -441,7 +441,7 @@ DART_API void startup()
 {
     void *cj_func = FindCJSymbol(CJ_LIB_PATH, CJ_FUNC);
     if (cj_func == nullptr) {
-        LOGI("empty cj_func\n");
+        LOGF("empty cj_func\n");
     }
     ((void (*)())cj_func)();
 
@@ -454,7 +454,7 @@ DART_API void rerender()
     LOGI("flutter_glue rerender");
     void *cj_func = FindCJSymbol(CJ_LIB_PATH, RE_RENDER);
     if (cj_func == nullptr) {
-        LOGI("failed to find.\n");
+        LOGF("failed to find.\n");
     }
     ((void (*)())cj_func)();
 }
