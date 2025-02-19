@@ -33,10 +33,12 @@ ace_source_set("ffi") {
     # cj ffi
     "interfaces/cj_ffi/cj_button_ffi.cpp",
     "interfaces/cj_ffi/cj_column_ffi.cpp",
+    "interfaces/cj_ffi/cj_collection_ffi.cpp",
     "interfaces/cj_ffi/cj_common_ffi.cpp",
     "interfaces/cj_ffi/cj_container_base_ffi.cpp",
     "interfaces/cj_ffi/cj_divider_ffi.cpp",
     "interfaces/cj_ffi/cj_flex_ffi.cpp",
+    "interfaces/cj_ffi/cj_foreach_ffi.cpp",
     "interfaces/cj_ffi/cj_grid_ffi.cpp",
     "interfaces/cj_ffi/cj_grid_item_ffi.cpp",
     "interfaces/cj_ffi/cj_if_else_ffi.cpp",
