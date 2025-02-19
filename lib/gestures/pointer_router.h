@@ -16,7 +16,7 @@ namespace keels {
 
 // Define PointerRoute wrapper
 struct PointerRoute {
-    int id;  // Unique identifier
+    int id{0};  // Unique identifier
     std::function<void(const std::shared_ptr<PointerEvent>)> route;  // Actual function pointer
 
     // Overload == operator
