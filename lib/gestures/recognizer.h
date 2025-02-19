@@ -18,6 +18,9 @@
 
 namespace keels {
 
+// MOCK
+const bool kFlutterMemoryAllocationsEnabled = false;
+
 using AllowedButtonsFilter = std::function<bool(int)>;
 
 template<typename T>
@@ -55,6 +58,8 @@ public:
 
     virtual void dispose();
     virtual std::string debugDescription() const;
+    // TODO
+    // void debugFillProperties(DiagnosticPropertiesBuilder properties);
 
 protected:
     virtual void addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event);
@@ -88,11 +93,11 @@ public:
 
     virtual ~OneSequenceGestureRecognizer();
     virtual void addAllowedPointer(const PointerDownEvent& event) override;
-    virtual void handleEvent(const PointerEvent& event) = 0;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event) = 0;
     virtual void handleNonAllowedPointer(const PointerDownEvent& event) override;
     virtual void acceptGesture(int pointer) override;
     virtual void rejectGesture(int pointer) override;
-    virtual void didStopTrackingLastPointer(int pointer);
+    virtual void didStopTrackingLastPointer(int pointer) = 0;
     virtual void dispose() override;
     virtual std::string debugDescription() const override {
         return "OneSequenceGestureRecognizer";
@@ -107,7 +112,8 @@ protected:
 
     void startTrackingPointer(int pointer, std::shared_ptr<Matrix4> transform = std::make_shared<Matrix4>(Matrix4::identity()));
     void stopTrackingPointer(int pointer);
-    void stopTrackingIfPointerNoLongerDown(const PointerEvent& event);
+    void stopTrackingIfPointerNoLongerDown(std::shared_ptr<PointerEvent> event);
+    GestureArenaEntry _addPointerToArena(int pointer);
 
 private:
     std::map<int, GestureArenaEntry> _entries;
@@ -119,8 +125,8 @@ class OffsetPair {
 public:
     OffsetPair(const Offset& local, const Offset& global) : local(local), global(global) {}
 
-    static OffsetPair fromEventPosition(const PointerEvent& event);
-    static OffsetPair fromEventDelta(const PointerEvent& event);
+    static OffsetPair fromEventPosition(std::shared_ptr<PointerEvent> event);
+    static OffsetPair fromEventDelta(std::shared_ptr<PointerEvent> event);
 
     OffsetPair operator+(const OffsetPair& other) const;
     OffsetPair operator-(const OffsetPair& other) const;
@@ -144,11 +150,11 @@ public:
     virtual void acceptGesture(int pointer) override;
     virtual void rejectGesture(int pointer) override;
     virtual void addAllowedPointer(const PointerDownEvent& event) override;
-    virtual void handleEvent(const PointerEvent& event) override;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event) override;
     virtual void handleNonAllowedPointer(const PointerDownEvent& event) override;
-    virtual void handlePrimaryPointer(const PointerEvent& event) = 0;
+    virtual void handlePrimaryPointer(std::shared_ptr<PointerEvent> event) = 0;
     virtual void didExceedDeadline();
-    virtual void didExceedDeadlineWithEvent(const PointerEvent& event);
+    virtual void didExceedDeadlineWithEvent(std::shared_ptr<PointerEvent> event);
     virtual std::string debugDescription() const override {
         return "PrimaryPointerGestureRecognizer";
     }
@@ -157,7 +163,7 @@ public:
     std::optional<Duration> deadline;
 
 protected:
-    virtual double _getGlobalDistance(const PointerEvent& event);
+    virtual double _getGlobalDistance(std::shared_ptr<PointerEvent> event);
     virtual void _stopTimer();
     std::optional<OffsetPair> initialPosition;
     std::optional<int64_t> primaryPointer;

@@ -11,7 +11,7 @@
 namespace keels {
 
 /// Callback function type for handling PointerSignalEvent
-using PointerSignalResolvedCallback = std::function<void(const PointerSignalEvent&)>;
+using PointerSignalResolvedCallback = std::function<void(const std::shared_ptr<PointerSignalEvent>)>;
 /// Check if two events are the same
 bool _isSameEvent(std::shared_ptr<PointerSignalEvent> event1, std::shared_ptr<PointerSignalEvent> event2);
 

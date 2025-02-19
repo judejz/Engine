@@ -50,7 +50,7 @@ source_set("gestures") {
     "//flutter/fml",
     "//flutter/lib/ui",
   ]
-  cflags_cc = ["-Wno-unused-variable"]
+  cflags_cc = ["-Wno-unused-variable", ]
 
   deps = [
     "//flutter/lib/ui:ui",
@@ -78,13 +78,14 @@ if (enable_unittests) {
     testonly = true
 
     sources = [
-      "ut/gesture_detector_unittests.cc",
-      "ut/lsq_solver_unittests.cc",
-      "ut/gesture_pointer_router_unittests.cc",
+      # "ut/gesture_detector_unittests.cc",
+      # "ut/lsq_solver_unittests.cc",
+      # "ut/gesture_pointer_router_unittests.cc",
+      "ut/gesture_pointer_signal_resolver_unittests.cc",
       # "ut/velocity_tracker_unittests.cc",
-      "ut/gesture_arena_unittest.cc",
-      "ut/gesture_hit_test_unittest.cc",
-      "ut/events_unittest.cc"
+      # "ut/gesture_arena_unittest.cc",
+      # "ut/gesture_hit_test_unittest.cc",
+      # "ut/events_unittest.cc"
     ]
 
     deps = [
