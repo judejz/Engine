@@ -491,7 +491,7 @@ void PlatformDispatcher::_removeView(int64_t id) {
     if(id == ::keels::_implicitViewId){
         return;
     }
-    assert(_views.find(id) != _view.end());
+    assert(_views.find(id) != _views.end());
     _views.erase(id);
     if(_onMetricsChanged) {
         _onMetricsChanged();
@@ -509,8 +509,8 @@ void PlatformDispatcher::_updateDisplays(const std::vector<Display> &displays) {
 }
 
 void PlatformDispatcher::_updateWindowMetrics(int64_t viewId, std::shared_ptr<_ViewConfiguration> &viewConfiguration) {
-    assert(_views.find(viewId) != _view.end());
-    _views[viewId]->_viewConfiguration = viewConfiguration;
+    assert(_views.find(viewId) != _views.end());
+    _views[viewId]->setViewConfiguration(viewConfiguration);
     if(_onMetricsChanged) {
         _onMetricsChanged();
     }
@@ -543,7 +543,7 @@ PointerDataPacket PlatformDispatcher::_unpackPointerDataPacket(const ByteData &p
     constexpr int64_t kBytesPerPointerData = PlatformDispatcher::_kPointerDataFieldCount * kStride;
     constexpr bool _kFakeHostEndian = true; // littel endian
     int64_t length = packet.lengthInBytes() / kBytesPerPointerData;
-    assert(length * kBytesPerPointerData == (int64_t)packet.size());
+    assert(length * kBytesPerPointerData == (int64_t)packet.lengthInBytes());
     std::vector<PointerData> data;
     data.reserve(length);
     for(int64_t i=0;i < length; i++){
@@ -945,7 +945,7 @@ std::optional<double> PlatformDispatcher::_scaleAndMemoize(int64_t unscaledFontS
     return std::nullopt;
 }
 
-double _getScaledFontSize(double unscaledFontSize, int64_t configurationId) {
+double PlatformDispatcher::_getScaledFontSize(double unscaledFontSize, int64_t configurationId) {
     //TODO,
     //PlatformConfigurationNativeApi::GetScaledFontSize
     return 0;

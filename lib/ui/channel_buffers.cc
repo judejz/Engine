@@ -298,7 +298,6 @@ void ChannelBuffers::allowOverflow(const std::string &name, bool allowed) {
     assert(fn());
 }
 
-
-ChannelBuffers channelBuffers();
+ChannelBuffers channelBuffers;
 
 }
