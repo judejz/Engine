@@ -23,9 +23,9 @@ GestureBinding::GestureBinding()
 
 void GestureBinding::initInstances() {
     BindingBase::initInstances();
-    platformDispatcher.onPointerDataPacket = [this](const flutter::PointerDataPacket& packet) {
-        _handlePointerDataPacket(packet);
-    };
+    // platformDispatcher.onPointerDataPacket = [this](const flutter::PointerDataPacket& packet) {
+    //     _handlePointerDataPacket(packet);
+    // };
 }
 
 void GestureBinding::unlocked() {
