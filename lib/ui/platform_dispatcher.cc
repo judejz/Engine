@@ -510,7 +510,7 @@ void PlatformDispatcher::_updateDisplays(const std::vector<Display> &displays) {
 
 void PlatformDispatcher::_updateWindowMetrics(int64_t viewId, std::shared_ptr<_ViewConfiguration> &viewConfiguration) {
     assert(_views.find(viewId) != _view.end());
-    _views[viewId]->_viewConfiguration = viewConfiguration;
+    _views[viewId]->setViewConfiguration(viewConfiguration);
     if(_onMetricsChanged) {
         _onMetricsChanged();
     }
