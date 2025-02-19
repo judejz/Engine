@@ -20,9 +20,13 @@ std::string Display::toString() const {
 
 FlutterView::FlutterView(int64_t viewId,
                          PlatformDispatcher& platformDispatcher,
-                         std::shared_ptr<_ViewConfiguration> &_viewConfiguration)
+                         const std::shared_ptr<_ViewConfiguration> &_viewConfiguration)
     :viewId(viewId), platformDispatcher(platformDispatcher),_viewConfiguration(_viewConfiguration)
 {}
+
+std::shared_ptr<_ViewConfiguration> FlutterView::viewConfiguration() const {
+    return _viewConfiguration;
+}
 
 Display& FlutterView::display() {
     auto it = platformDispatcher.displays().find(viewId);
@@ -79,6 +83,7 @@ void FlutterView::updateSemantics(flutter::SemanticsUpdate* update) {
     //TODO, remove UIDartState;
     flutter::PlatformConfigurationNativeApi::UpdateSemantics(update);
 }
+
 
 std::string FlutterView::toString() const {
     std::stringstream ss;
