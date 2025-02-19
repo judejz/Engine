@@ -305,7 +305,7 @@ namespace keels {
                 [](const Color& a, const Color& b) { return a == b; }) &&
             (stops == other.stops);
     }
-    
+
     template <typename T>
     inline void hash_combine(size_t& seed, const T& value) {
         std::hash<T> hasher;
