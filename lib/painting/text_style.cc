@@ -1,13 +1,5 @@
 #include "text_style.h"
 namespace keels {
-// Color implementation
-Color::Color(int r, int g, int b, double a) : r(r), g(g), b(b), a(a) {}
-
-// FontWeight implementation
-FontWeight::FontWeight(Weight weight) : weight(weight) {}
-
-// FontStyle implementation
-FontStyle::FontStyle(Style style) : style(style) {}
 
 // TextDecoration implementation
 TextDecoration::TextDecoration(Decoration decoration) : decoration(decoration) {}
@@ -26,6 +18,7 @@ TextStyle::TextStyle(
     std::optional<double> letterSpacing,
     std::optional<double> wordSpacing,
     std::optional<double> height,
+    std::optional<TextLeadingDistribution> leadingDistribution,
     std::optional<std::string> fontFamily,
     std::optional<std::vector<std::string>> fontFamilyFallback,
     std::optional<TextDecoration> decoration,
@@ -42,6 +35,7 @@ TextStyle::TextStyle(
     letterSpacing(letterSpacing),
     wordSpacing(wordSpacing),
     height(height),
+    leadingDistribution(leadingDistribution),
     fontFamily(fontFamily),
     fontFamilyFallback(fontFamilyFallback),
     decoration(decoration),
@@ -60,6 +54,7 @@ std::optional<FontStyle> TextStyle::getFontStyle() const { return fontStyle; }
 std::optional<double> TextStyle::getLetterSpacing() const { return letterSpacing; }
 std::optional<double> TextStyle::getWordSpacing() const { return wordSpacing; }
 std::optional<double> TextStyle::getHeight() const { return height; }
+std::optional<TextLeadingDistribution> TextStyle::getLeadingDistribution() const { return leadingDistribution; }
 std::optional<std::string> TextStyle::getFontFamily() const { return fontFamily; }
 std::optional<std::vector<std::string>> TextStyle::getFontFamilyFallback() const { return fontFamilyFallback; }
 std::optional<TextDecoration> TextStyle::getDecoration() const { return decoration; }
@@ -97,6 +92,7 @@ TextStyle TextStyle::copyWith(
     std::optional<double> letterSpacing,
     std::optional<double> wordSpacing,
     std::optional<double> height,
+    std::optional<TextLeadingDistribution> leadingDistribution,
     std::optional<std::string> fontFamily,
     std::optional<std::vector<std::string>> fontFamilyFallback,
     std::optional<TextDecoration> decoration,
@@ -107,18 +103,19 @@ TextStyle TextStyle::copyWith(
 ) const {
     return TextStyle(
         inherit.value_or(this->inherit),
-        color.value_or(this->color.value_or(Color(0, 0, 0))),
-        backgroundColor.value_or(this->backgroundColor.value_or(Color(0, 0, 0))),
+        color.value_or(this->color.value_or(Color(255,0, 0, 0))),
+        backgroundColor.value_or(this->backgroundColor.value_or(Color(255,0, 0, 0))),
         fontSize.value_or(this->fontSize.value_or(12.0)),
         fontWeight.value_or(this->fontWeight.value_or(FontWeight::w400)),
         fontStyle.value_or(this->fontStyle.value_or(FontStyle::normal)),
         letterSpacing.value_or(this->letterSpacing.value_or(0.0)),
         wordSpacing.value_or(this->wordSpacing.value_or(0.0)),
         height.value_or(this->height.value_or(1.0)),
+        leadingDistribution.value_or(this->leadingDistribution.value_or(TextLeadingDistribution::proportional)),
         fontFamily.value_or(this->fontFamily.value_or("")),
         fontFamilyFallback.value_or(this->fontFamilyFallback.value_or(std::vector<std::string>())),
         decoration.value_or(this->decoration.value_or(TextDecoration::none)),
-        decorationColor.value_or(this->decorationColor.value_or(Color(0, 0, 0))),
+        decorationColor.value_or(this->decorationColor.value_or(Color(255,0, 0, 0))),
         decorationStyle.value_or(this->decorationStyle.value_or(TextDecorationStyle::solid)),
         decorationThickness.value_or(this->decorationThickness.value_or(1.0)),
         debugLabel.value_or(this->debugLabel.value_or(""))

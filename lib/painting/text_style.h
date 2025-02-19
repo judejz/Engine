@@ -7,31 +7,10 @@
 #include <memory>
 #include <unordered_map>
 #include <algorithm>
+#include "flutter/lib/ui/painting.h"
+#include "basic_types.h"
+
 namespace keels {
-class Color {
-public:
-    Color(int r, int g, int b, double a = 1.0);
-    int r, g, b;
-    double a;
-};
-
-class FontWeight {
-public:
-    enum Weight {
-        w100, w200, w300, w400, w500, w600, w700, w800, w900
-    };
-    FontWeight(Weight weight);
-    Weight weight;
-};
-
-class FontStyle {
-public:
-    enum Style {
-        normal, italic
-    };
-    FontStyle(Style style);
-    Style style;
-};
 
 class TextDecoration {
 public:
@@ -63,6 +42,7 @@ public:
         std::optional<double> letterSpacing = std::nullopt,
         std::optional<double> wordSpacing = std::nullopt,
         std::optional<double> height = std::nullopt,
+        std::optional<TextLeadingDistribution> leadingDistribution = std::nullopt,
         std::optional<std::string> fontFamily = std::nullopt,
         std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
         std::optional<TextDecoration> decoration = std::nullopt,
@@ -94,6 +74,7 @@ public:
     std::optional<double> getLetterSpacing() const;
     std::optional<double> getWordSpacing() const;
     std::optional<double> getHeight() const;
+    std::optional<TextLeadingDistribution> getLeadingDistribution() const;
     std::optional<std::string> getFontFamily() const;
     std::optional<std::vector<std::string>> getFontFamilyFallback() const;
     std::optional<TextDecoration> getDecoration() const;
@@ -112,6 +93,7 @@ public:
     void setLetterSpacing(std::optional<double> letterSpacing);
     void setWordSpacing(std::optional<double> wordSpacing);
     void setHeight(std::optional<double> height);
+    void setLeadingDistribution(std::optional<TextLeadingDistribution> leadingDistribution);
     void setFontFamily(std::optional<std::string> fontFamily);
     void setFontFamilyFallback(std::optional<std::vector<std::string>> fontFamilyFallback);
     void setDecoration(std::optional<TextDecoration> decoration);
@@ -131,6 +113,7 @@ public:
     std::optional<double> letterSpacing = std::nullopt,
     std::optional<double> wordSpacing = std::nullopt,
     std::optional<double> height = std::nullopt,
+    std::optional<TextLeadingDistribution> leadingDistribution = std::nullopt,
     std::optional<std::string> fontFamily = std::nullopt,
     std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
     std::optional<TextDecoration> decoration = std::nullopt,
@@ -150,6 +133,7 @@ private:
     std::optional<double> letterSpacing;
     std::optional<double> wordSpacing;
     std::optional<double> height;
+    std::optional<TextLeadingDistribution> leadingDistribution;
     std::optional<std::string> fontFamily;
     std::optional<std::vector<std::string>> fontFamilyFallback;
     std::optional<TextDecoration> decoration;
