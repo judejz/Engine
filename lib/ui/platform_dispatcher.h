@@ -420,6 +420,7 @@ public:
     void _updateSemanticsEnabled(bool enabled);
     const SemanticsActionEventCallback& OnSemanticsActionEvent () const {return _onSemanticsActionEvent;}
     void setOnSemanticsActionEvent(const SemanticsActionEventCallback& cb){_onSemanticsActionEvent=cb;}
+    const FrameData& frameData() const {return _frameData;}
     const VoidCallback& onFrameDataChanged() const {return _onFrameDataChanged;}
     void setOnFrameDataChanged(const VoidCallback& cb){_onFrameDataChanged=cb;}
     void _updateFrameData(int64_t frameNumber);
@@ -437,6 +438,9 @@ public:
     static ChannelCallback _keyDataListener(KeyDataCallback onKeyData);
     static constexpr int64_t _kPointerDataFieldCount = 36;
     static constexpr int64_t _kKeyDataFieldCount = 6;
+
+    std::unordered_map<int64_t, Display> _displays;
+    std::unordered_map<int64_t, std::shared_ptr<FlutterView>> _views;
 
 private:
     PlatformDispatcher();
@@ -471,9 +475,6 @@ private:
     VoidCallback _onFrameDataChanged;
     ErrorCallback _onError;
     std::map<int64_t, double> _cachedFontSizes;
-
-    std::unordered_map<int64_t, Display> _displays;
-    std::unordered_map<int64_t, std::shared_ptr<FlutterView>> _views;
 };
 
 } // namespace keels

@@ -20,9 +20,13 @@ std::string Display::toString() const {
 
 FlutterView::FlutterView(int64_t viewId,
                          PlatformDispatcher& platformDispatcher,
-                         std::shared_ptr<_ViewConfiguration> &_viewConfiguration)
-    :viewId(viewId), platformDispatcher(platformDispatcher),_viewConfiguration(_viewConfiguration)
+                         const std::shared_ptr<_ViewConfiguration> &_viewConfiguration)
+    :viewId(viewId), platformDispatcher(platformDispatcher),__viewConfiguration(_viewConfiguration)
 {}
+
+std::shared_ptr<_ViewConfiguration> FlutterView::_viewConfiguration() const {
+    return __viewConfiguration;
+}
 
 Display& FlutterView::display() {
     auto it = platformDispatcher.displays().find(viewId);
@@ -31,11 +35,11 @@ Display& FlutterView::display() {
 }
 
 double FlutterView::devicePixelRatio() const {
-    return _viewConfiguration->devicePixelRatio;
+    return __viewConfiguration->devicePixelRatio;
 }
 
 Size FlutterView::physicalSize() const {
-    return _viewConfiguration->size;
+    return __viewConfiguration->size;
 }
 
 ViewConstraints FlutterView::physicalConstraints() const {
@@ -43,27 +47,27 @@ ViewConstraints FlutterView::physicalConstraints() const {
 }
 
 ViewPadding FlutterView::viewInsets() const {
-    return _viewConfiguration->viewInsets;
+    return __viewConfiguration->viewInsets;
 }
 
 ViewPadding FlutterView::viewPadding() const {
-    return _viewConfiguration->viewPadding;
+    return __viewConfiguration->viewPadding;
 }
 
 ViewPadding FlutterView::systemGestureInsets() const {
-    return _viewConfiguration->systemGestureInsets;
+    return __viewConfiguration->systemGestureInsets;
 }
 
 ViewPadding FlutterView::padding() const {
-    return _viewConfiguration->padding;
+    return __viewConfiguration->padding;
 }
 
 GestureSettings FlutterView::gestureSettings() const {
-    return _viewConfiguration->gestureSettings;
+    return __viewConfiguration->gestureSettings;
 }
 
 const std::vector<DisplayFeature>& FlutterView::displayFeatures() const {
-    return _viewConfiguration->displayFeatures;
+    return __viewConfiguration->displayFeatures;
 }
 
 void FlutterView::render(flutter::Scene *scene, const std::optional<Size> &size) {
@@ -79,6 +83,7 @@ void FlutterView::updateSemantics(flutter::SemanticsUpdate* update) {
     //TODO, remove UIDartState;
     flutter::PlatformConfigurationNativeApi::UpdateSemantics(update);
 }
+
 
 std::string FlutterView::toString() const {
     std::stringstream ss;
