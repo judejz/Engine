@@ -1,4 +1,6 @@
-#pragma once
+#ifndef FLUTTER_LIB_BASE_MATRIX4_H_
+#define FLUTTER_LIB_BASE_MATRIX4_H_
+
 #include <array>
 #include <cmath>
 #include <optional>
@@ -329,3 +331,4 @@ private:
     std::array<std::array<double, 4>, 4> data;
 };
 } // namespace keels
+#endif // FLUTTER_LIB_BASE_MATRIX4_H_
