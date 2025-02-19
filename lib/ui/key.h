@@ -67,7 +67,7 @@ struct KeyData {
         const int64_t valueMaskWidth = 32;
 
         const int64_t firstDivisorWidth = 28;
-        assert(divisorForValueMask == (1 << firstDivisorWidth) * (1 << (valueMaskWidth - firstDivisorWidth)));
+        assert(divisorForValueMask == (1LL << firstDivisorWidth) * (1LL << (valueMaskWidth - firstDivisorWidth)));
 
         const int maxSafeIntegerWidth = 52;
         const int nonValueMask = (1 << (maxSafeIntegerWidth - valueMaskWidth)) - 1;

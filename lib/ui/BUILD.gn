@@ -137,6 +137,8 @@ source_set("ui") {
     "semantics/semantics_update_builder.h",
     "semantics/string_attribute.cc",
     "semantics/string_attribute.h",
+    "singleton_flutter_window.h",
+    "singleton_flutter_window.cc",
     "snapshot_delegate.h",
     "text/asset_manager_font_provider.cc",
     "text/asset_manager_font_provider.h",
