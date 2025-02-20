@@ -28,9 +28,18 @@ source_set("rendering") {
     cflags += [ "-Wno-implicit-int-float-conversion" ]
   }
 
+  include_dirs = [
+    "//flutter/lib/base",
+    "//flutter/lib/gestures",
+    "//flutter/lib/painting",
+    "//flutter/lib/ui",
+  ]
+
   sources = [
     "binding.h",
     "binding.cc",
+    "box.h",
+    "box.cc",
     "external.h",
     "view.h",
     "mouse_tracker.h",
@@ -50,8 +59,10 @@ source_set("rendering") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/base",
     "//flutter/lib/ui",
+    "//flutter/lib/base",
+    "//flutter/lib/painting",
+    "//flutter/lib/gestures",
     "//flutter/third_party/tonic"
   ]
 
@@ -72,9 +83,10 @@ if (enable_unittests) {
     testonly = true
 
     sources = [
-      "binding_unittest.cc",
-      "layers_test.cc",
-      "object_unittest.cc",
+      "binding_unittests.cc",
+      "box_constraints_unittests.cc",
+      "layers_unittests.cc",
+      "object_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
 

@@ -21,14 +21,7 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/painting/canvas.h"
 namespace keels {
-// gestures/events.dart
-struct PointerEvent{
 
-};
-// gestures/hit_test.dart
-class HitTestResult {
-    // TODO
-};
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
@@ -192,9 +185,6 @@ public:
     }
 };
 
-class HitTestable {
-
-};
 struct ChildType {
     int64_t x;
 };
@@ -327,13 +317,6 @@ public:
     }
 };
 
-class HitTestTarget {
-public:
-    virtual ~HitTestTarget() = default;
-    
-    // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
-};
-
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
@@ -360,9 +343,10 @@ class SemanticsNode {
     virtual ~SemanticsNode() = default;
 };
 
-class HitTestEntry {
-    public:
-    virtual ~HitTestEntry() = default;
+class EdgeInsetsGeometry {
+public:
+    double horizontal() const {return 0.0;}
+    double vertical() const {return 0.0;}
 };
 
 enum Clip {
@@ -440,5 +424,16 @@ enum class BlendMode {
     color,
     luminosity
 };
+
+enum class TextBaseline {
+    alphabetic,
+    ideographic,
+};
+
+class MatrixUtils {
+public:
+    static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
+};
+
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

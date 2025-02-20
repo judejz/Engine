@@ -67,7 +67,7 @@ void GestureBinding::_handlePointerEventImmediately(const PointerEvent& event) {
     //TODO
 }
 
-void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int viewId) {
+void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
     // [TODO]
 }
 
