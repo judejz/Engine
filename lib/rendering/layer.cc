@@ -371,7 +371,7 @@ Scene ContainerLayer::buildScene(SceneBuilder& builder) {
 
 bool ContainerLayer::debugUltimatePreviousSiblingOf(std::shared_ptr<Layer> child, std::optional<std::shared_ptr<Layer>> equals) {
     assert(child->getAttached() == getAttached());
-    while(child->getPreviousSibling() != nullptr && child->getNextSibling() != nullptr) {
+    while(child->getPreviousSibling() != nullptr) {
         assert(child->getPreviousSibling() != child);
         child = child->getPreviousSibling(); // cunyi
         assert(child->getAttached() == getAttached());
@@ -435,8 +435,8 @@ void ContainerLayer::detach() {
 void ContainerLayer::append(std::shared_ptr<Layer> child) {
     assert(!debugMutationsLocked_);
     assert(child != std::static_pointer_cast<ContainerLayer>(shared_from_this()));
-    assert(getFirstChild() != nullptr && child != getFirstChild());
-    assert(getLastChild() != nullptr && child != getLastChild());
+    assert(child != getFirstChild());
+    assert(child != getLastChild());
     assert(child->getParent() == nullptr);
     assert(!child->getAttached());
     assert(child->getNextSibling() == nullptr);
@@ -509,9 +509,9 @@ void ContainerLayer::removeChild(std::shared_ptr<Layer> child) {
     }
     assert((getFirstChild() == nullptr) == (getLastChild() == nullptr));
     assert(getFirstChild() == nullptr || getFirstChild()->getAttached() == getAttached());
-    assert(getFirstChild() == nullptr || getLastChild()->getAttached() == getAttached());
+    assert(getLastChild() == nullptr || getLastChild()->getAttached() == getAttached());
     assert(getFirstChild() == nullptr || debugUltimateNextSiblingOf(getFirstChild(), getLastChild()));
-    assert(getFirstChild() == nullptr || debugUltimatePreviousSiblingOf(getLastChild(), getFirstChild()));
+    assert(getLastChild() == nullptr || debugUltimatePreviousSiblingOf(getLastChild(), getFirstChild()));
     child->previousSibling_ = nullptr;
     child->nextSibling_ = nullptr;
     dropChild(child);
