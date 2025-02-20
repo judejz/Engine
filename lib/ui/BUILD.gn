@@ -30,7 +30,6 @@ source_set("ui") {
   sources = [
     "channel_buffers.cc",
     "channel_buffers.h",
-    "compositing.cc",
     "compositing.h",
     "compositing/scene.cc",
     "compositing/scene.h",
