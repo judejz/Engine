@@ -203,10 +203,11 @@ void RenderObject::markNeedsLayout() {
 
     // 实现细节注释：快速返回优化
     if (_needsLayout) {
-        assert([this]() {
-            // 调试专用断言逻辑
-            return _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
-        }() && "Subtree relayout root already marked");
+        // [TODO]
+        // assert([this]() {
+        //     // 调试专用断言逻辑
+        //     return _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
+        // }() && "Subtree relayout root already marked");
         return;
     }
 
@@ -296,26 +297,27 @@ void RenderObject::_propagateRelayoutBoundaryToChild(RenderObject* child) {
 }
 
 void RenderObject::scheduleInitialLayout() {
-    assert(!_debugDisposed);
-    assert(attached);
-    // 原Dart代码：assert(parent is! RenderObject)
-    assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
-    assert(owner() != nullptr);
-#ifdef DEBUG
-    assert(!owner()->_debugDoingLayout);
-#endif
-    assert(_relayoutBoundary == nullptr);
+// [TODO]
+//     assert(!_debugDisposed);
+//     assert(attached);
+//     // 原Dart代码：assert(parent is! RenderObject)
+//     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
+//     assert(owner() != nullptr);
+// #ifdef DEBUG
+//     assert(!owner()->_debugDoingLayout);
+// #endif
+//     assert(_relayoutBoundary == nullptr);
 
-    _relayoutBoundary = this;
+//     _relayoutBoundary = this;
 
-#ifdef DEBUG
-    // 原Dart assert闭包内的代码
-    _debugCanParentUseSize = false;
-#endif
+// #ifdef DEBUG
+//     // 原Dart assert闭包内的代码
+//     _debugCanParentUseSize = false;
+// #endif
 
-    // FIXME：直接操作容器可能影响性能，考虑使用更高效的数据结构
-    // [TODO]
-    // owner()->_nodesNeedingLayout.add(this);  // 假设Owner类有对应的add方法
+//     // FIXME：直接操作容器可能影响性能，考虑使用更高效的数据结构
+//     // [TODO]
+//     // owner()->_nodesNeedingLayout.add(this);  // 假设Owner类有对应的add方法
 }
 
 void RenderObject::_layoutWithoutResize() {

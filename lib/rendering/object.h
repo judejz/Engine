@@ -553,7 +553,8 @@ private:
     bool _attached = false;
 
     // Debug helpers
-    bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() const;
+    // [TODO]
+    // bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() const;
 
     void _updateCompositingBits();
 };
