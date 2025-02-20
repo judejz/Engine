@@ -48,14 +48,6 @@ HitTestResult::HitTestResult() {
     transforms_->push_back(Matrix4::identity());
 }
 
-HitTestResult HitTestResult::wrap(const HitTestResult& other) {
-    HitTestResult newResult;
-    newResult.path_ = other.path_;
-    newResult.transforms_ = other.transforms_;
-    newResult.localTransforms_ = other.localTransforms_;
-    return newResult;
-}
-
 void HitTestResult::add(HitTestEntry& entry) {
     entry.setTransform(lastTransform());
     path_->push_back(entry);

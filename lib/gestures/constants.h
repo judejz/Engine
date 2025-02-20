@@ -1,7 +1,7 @@
 #ifndef FLUTTER_LIB_GESTURES_CONSTANTS_H_
 #define FLUTTER_LIB_GESTURES_CONSTANTS_H_
 
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
 
 namespace keels {
 

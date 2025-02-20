@@ -18,9 +18,9 @@ class TestRenderObject : public RenderObject {
   } 
  
   // 调试断言，确保满足约束条件 
-  void debugAssertDoesMeetConstraints() override { }
+  void debugAssertDoesMeetConstraints() const override { }
 
-  Rect getPaintBounds() override { 
+  Rect getPaintBounds() const override { 
         // 断言 allowPaintBounds 为 true 
         assert(this->allowPaintBounds); 
         return Rect::zero; 
@@ -33,7 +33,7 @@ class TestRenderObject : public RenderObject {
   void performResize() override { }
  
   // 获取语义边界 
-  Rect getSemanticBounds() override {
+  Rect getSemanticBounds() const override {
     return Rect::fromLTWH(0.0, 0.0, 10.0, 20.0);
   }
  
