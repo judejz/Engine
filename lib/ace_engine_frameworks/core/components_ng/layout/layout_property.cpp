@@ -985,15 +985,15 @@ RefPtr<FrameNode> LayoutProperty::GetHost() const
 //     }
 // }
 
-// void LayoutProperty::UpdateAlignment(Alignment value)
-// {
-//     if (!positionProperty_) {
-//         positionProperty_ = std::make_unique<PositionProperty>();
-//     }
-//     if (positionProperty_->UpdateAlignment(value)) {
-//         propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_LAYOUT;
-//     }
-// }
+void LayoutProperty::UpdateAlignment(Alignment value)
+{
+    if (!positionProperty_) {
+        positionProperty_ = std::make_unique<PositionProperty>();
+    }
+    if (positionProperty_->UpdateAlignment(value)) {
+        propertyChangeFlag_ = propertyChangeFlag_ | PROPERTY_UPDATE_LAYOUT;
+    }
+}
 
 // void LayoutProperty::UpdateMargin(const MarginProperty& value)
 // {

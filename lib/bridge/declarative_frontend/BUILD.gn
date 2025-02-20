@@ -30,6 +30,7 @@ ace_source_set("jsview") {
     "jsview/js_page_transition.cpp",
     "jsview/js_row.cpp",
     "jsview/js_search.cpp",
+    "jsview/js_stack.cpp",
     "jsview/js_swiper.cpp",
     "jsview/js_text.cpp",
     "jsview/js_textfield.cpp",
