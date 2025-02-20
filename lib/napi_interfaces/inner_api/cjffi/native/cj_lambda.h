@@ -84,27 +84,26 @@ public:
         };
     }
 
-    // [TODO]
-    // template<class... I, class R>
-    // static std::function<R(I...)> Create(R (*callback)(I...))
-    // {
-    //     auto handle = OHOS::FFI::RemoteData::Create<OHOS::FFI::CJLambdaRemoteData>(reinterpret_cast<int64_t>(callback));
-    //     return [handle](I...args) -> R {
-    //         R res;
-    //         constexpr int32_t argc = std::tuple_size_v<std::tuple<I...>>;
-    //         if (argc == 0) {
-    //             InvokeLambda(handle->GetID(), argc, nullptr, &res);
-    //             return res;
-    //         }
-    //         auto argsTuple = std::make_tuple(args...);
-    //         void* argv[argc];
-    //         for (size_t i = 0; i < argc; ++i) {
-    //             argv[i] = GetElementAddr(argsTuple, i);
-    //         }
-    //         InvokeLambda(handle->GetID(), argc, argv, &res);
-    //         return res;
-    //     };
-    // }
+    template<class... I, class R>
+    static std::function<R(I...)> Create(R (*callback)(I...))
+    {
+        auto handle = OHOS::FFI::RemoteData::Create<OHOS::FFI::CJLambdaRemoteData>(reinterpret_cast<int64_t>(callback));
+        return [handle](I...args) -> R {
+            R res;
+            constexpr int32_t argc = std::tuple_size_v<std::tuple<I...>>;
+            if (argc == 0) {
+                InvokeLambda(handle->GetID(), argc, nullptr, &res);
+                return res;
+            }
+            auto argsTuple = std::make_tuple(args...);
+            void* argv[argc];
+            for (size_t i = 0; i < argc; ++i) {
+                argv[i] = GetElementAddr(argsTuple, i);
+            }
+            InvokeLambda(handle->GetID(), argc, argv, &res);
+            return res;
+        };
+    }
 
 private:
     static inline void InvokeLambda(int64_t lambdaId, int32_t argc, void** argv, void* result)

@@ -19,6 +19,7 @@ ace_source_set("js_view") {
     "js_view/js_column.cpp",
     "js_view/js_divider.cpp",
     "js_view/js_flex.cpp",
+    "js_view/js_foreach.cpp",
     "js_view/js_grid_item.cpp",
     "js_view/js_grid.cpp",
     "js_view/js_if_else.cpp",
