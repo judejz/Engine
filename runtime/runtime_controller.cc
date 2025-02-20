@@ -18,6 +18,8 @@
 #include "flutter/runtime/isolate_configuration.h"
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
+#include "flutter/fml/make_copyable.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 
@@ -331,8 +333,8 @@ bool RuntimeController::DispatchSemanticsAction(int32_t node_id,
 
 PlatformConfiguration*
 RuntimeController::GetPlatformConfigurationIfAvailable() {
-  std::shared_ptr<DartIsolate> root_isolate = root_isolate_.lock();
-  return root_isolate ? root_isolate->platform_configuration() : nullptr;
+  auto ptr = root_capsule_.lock();
+  return ptr ? ptr->platform_configuration() : nullptr;
 }
 
 // |PlatformConfigurationClient|
@@ -355,7 +357,7 @@ void RuntimeController::Render(int64_t view_id,
                                double width,
                                double height) {
   const ViewportMetrics* view_metrics =
-      UIDartState::Current()->platform_configuration()->GetMetrics(view_id);
+      ::keels::PlatformDispatcher::instance().platformConfiguration()->GetMetrics(view_id);
   if (view_metrics == nullptr) {
     return;
   }
@@ -453,6 +455,38 @@ tonic::DartErrorHandleType RuntimeController::GetLastError() {
   std::shared_ptr<DartIsolate> root_isolate = root_isolate_.lock();
   return root_isolate ? root_isolate->GetLastError() : tonic::kNoError;
 }
+
+
+bool RuntimeController::LaunchCapsule(
+    const Settings& settings,
+    const fml::closure& create_callback) {
+  
+  auto ptr = keels::Capsule::CreateRunningCapsule(settings, std::make_unique<PlatformConfiguration>(this),create_callback);
+
+  if(ptr.lock()) {
+    root_capsule_ = ptr;
+  }
+
+  if (auto* platform_configuration = GetPlatformConfigurationIfAvailable()) {
+    ::keels::PlatformDispatcher::instance().setPlatformConfiguration(platform_configuration);
+    ::keels::PlatformDispatcher::instance().setContext(&context_);
+      if (!FlushRuntimeStateToIsolate()) {
+        FML_DLOG(ERROR) << "Could not set up initial isolate state.";
+      }
+  } else {
+        FML_DCHECK(false) << "RuntimeController created without window binding.";
+  }
+
+  FML_DLOG(INFO) << "run capsule main";
+
+  auto view = keels::PlatformDispatcher::instance().implicitView();
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
+    //keels::Helloworld();
+  }));
+
+  return true;
+}
+
 
 bool RuntimeController::LaunchRootIsolate(
     const Settings& settings,
