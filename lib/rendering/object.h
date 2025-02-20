@@ -11,6 +11,7 @@
 #include <optional>
 #include "external.h"
 #include "layer.h"
+#include "../gestures/hit_test.h"
 #include "../base/matrix4.h"
 #include "../base/geometry.h"
 

@@ -21,13 +21,13 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 namespace keels {
 // gestures/events.dart
-struct PointerEvent{
+// struct PointerEvent{
 
-};
+// };
 // gestures/hit_test.dart
-class HitTestResult {
-    // TODO
-};
+// class HitTestResult {
+//     // TODO
+// };
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
@@ -190,9 +190,9 @@ public:
     }
 };
 
-class HitTestable {
+// class HitTestable {
 
-};
+// };
 struct ChildType {
     int64_t x;
 };
@@ -310,12 +310,12 @@ public:
     }
 };
 
-class HitTestTarget {
-public:
-    virtual ~HitTestTarget() = default;
+// class HitTestTarget {
+// public:
+//     virtual ~HitTestTarget() = default;
     
-    // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
-};
+//     // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
+// };
 
 class PaintingContext {
     public:
@@ -348,9 +348,9 @@ class SemanticsNode {
     virtual ~SemanticsNode() = default;
 };
 
-class HitTestEntry {
-    public:
-    virtual ~HitTestEntry() = default;
-};
+// class HitTestEntry {
+//     public:
+//     virtual ~HitTestEntry() = default;
+// };
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

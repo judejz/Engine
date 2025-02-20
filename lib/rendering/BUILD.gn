@@ -50,17 +50,26 @@ source_set("rendering") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/base",
+    "//flutter/lib/base:base",
+    "//flutter/lib/gestures",
     "//flutter/lib/ui",
     "//flutter/third_party/tonic"
   ]
 
   deps = [
     "//flutter/lib/base:base",
+    "//flutter/lib/gestures",
     "//flutter/common",
     "//flutter/fml",
     "//flutter/third_party/rapidjson",
     "//third_party/zlib:zlib",
+  ]
+
+  include_dirs = [
+    "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
+    "//flutter/lib/ui/window/",
+    "//flutter/shell/platform/common",
+    "//flutter/lib/gestures",
   ]
 }
 

@@ -111,7 +111,7 @@ std::future<void> RendererBinding::performReassemble() {
     });
     return future;
 }
-void RendererBinding::hitTestInView(HitTestResult result, Offset position, int64_t viewId) {
+void RendererBinding::hitTestInView(HitTestResult& result, const Offset& position, int viewId) {
     if (renderViews.find(viewId) != renderViews.end()) {
         renderViews[viewId]->hitTest(result, position);
     }

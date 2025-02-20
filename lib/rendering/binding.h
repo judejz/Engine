@@ -52,7 +52,7 @@ public:
     void resetFirstFrameSent();
     void initMouseTracker(std::optional<MouseTracker> tracker = std::nullopt);
     std::future<void> performReassemble();
-    void hitTestInView(HitTestResult result, Offset position, int64_t viewId);
+    void hitTestInView(HitTestResult& result, const Offset& position, int viewId);
     std::future<void> _forceRepaint();
     std::string _debugCollectRenderTrees();
 protected:
