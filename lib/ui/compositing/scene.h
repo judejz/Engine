@@ -13,6 +13,8 @@
 
 namespace flutter {
 
+class CanvasImage;
+
 class Scene : public RefCountedDartWrappable<Scene> {
   DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(Scene);
@@ -24,6 +26,11 @@ class Scene : public RefCountedDartWrappable<Scene> {
                      uint32_t rasterizerTracingThreshold,
                      bool checkerboardRasterCacheImages,
                      bool checkerboardOffscreenLayers);
+  
+  static fml::RefPtr<Scene> create(std::shared_ptr<flutter::Layer> rootLayer,
+                                           uint32_t rasterizerTracingThreshold,
+                                           bool checkerboardRasterCacheImages,
+                                           bool checkerboardOffscreenLayers);
 
   std::unique_ptr<flutter::LayerTree> takeLayerTree(uint64_t width,
                                                     uint64_t height);
@@ -31,12 +38,18 @@ class Scene : public RefCountedDartWrappable<Scene> {
   Dart_Handle toImageSync(uint32_t width,
                           uint32_t height,
                           Dart_Handle raw_image_handle);
+  
+  fml::RefPtr<CanvasImage> toImageSync2(uint32_t width, uint32_t height);
 
   Dart_Handle toImage(uint32_t width,
                       uint32_t height,
                       Dart_Handle raw_image_handle);
+  
+  //TODO toImage dependence on Picture::RasterizeLayerTreeToImage
+
 
   void dispose();
+  void dispose2();
 
  private:
   Scene(std::shared_ptr<flutter::Layer> rootLayer,
@@ -50,6 +63,8 @@ class Scene : public RefCountedDartWrappable<Scene> {
   void RasterizeToImage(uint32_t width,
                         uint32_t height,
                         Dart_Handle raw_image_handle);
+  
+  fml::RefPtr<CanvasImage> RasterizeToImage(uint32_t width, uint32_t height);
 
   std::unique_ptr<LayerTree> BuildLayerTree(uint32_t width, uint32_t height);
 

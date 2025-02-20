@@ -8,11 +8,14 @@
 #include "third_party/skia/include/core/SkM44.h"
 #include "third_party/skia/include/core/SkMatrix.h"
 #include "third_party/tonic/typed_data/typed_list.h"
+#include <vector>
 
 namespace flutter {
 
 SkM44 ToSkM44(const tonic::Float64List& matrix4);
+SkM44 ToSkM44(const std::vector<double>& matrix4);
 SkMatrix ToSkMatrix(const tonic::Float64List& matrix4);
+SkMatrix ToSkMatrix(const std::vector<double>& matrix4);
 tonic::Float64List ToMatrix4(const SkMatrix& sk_matrix);
 
 }  // namespace flutter
