@@ -8,15 +8,15 @@
 
 namespace keels {
 
-using _HandleEventCallback = std::function<void(PointerEvent)>;
+using _HandleEventCallback = std::function<void(PointerEvent*)>;
 
 class PointerResampler {
 
 private:
-    std::queue<PointerEvent> _queuedEvents = std::queue<PointerEvent>();
+    std::queue<PointerEvent*> _queuedEvents = std::queue<PointerEvent*>();
     // Pointer state required for resampling.
-    std::shared_ptr<PointerEvent> _last;
-    std::shared_ptr<PointerEvent> _next;
+    std::shared_ptr<PointerEvent*> _last;
+    std::shared_ptr<PointerEvent*> _next;
     Offset _position = Offset::zero;
     // TODO:
     // bool _isTracked = false;
