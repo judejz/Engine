@@ -440,12 +440,16 @@ TEST(LayerTest, ObserverCountCorrectlyMaintained) {
     EXPECT_FALSE(a1->getSubtreeHasCompositionCallbacks());
 }
 
-TEST(LayerTest, DoubleRemovingAObserveCallbackThrows) { // TODO
+TEST(LayerTest, DoubleRemovingAObserveCallbackThrows) {
     auto root = std::make_shared<ContainerLayer>();
 
     VoidCallback callback = root->addCompositionCallback([](std::shared_ptr<Layer> layerTemp){});
     callback();
-    callback();
+    #ifdef NDEBUG
+        GTEST_SKIP() << "This test is skipped in release mode.";
+    #else
+        EXPECT_DEATH(callback(),""); // 断言失败
+    #endif
 }
 
 TEST(LayerTest, RemovingAnObserveCallbackOnADisposedLayerDoesNotThrow) {

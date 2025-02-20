@@ -240,7 +240,7 @@ protected:
     std::shared_ptr<EngineLayer> engineLayer_ = nullptr;
 
     // The owner for this layer (null if unattached).
-    std::optional<void*> owner_ = nullptr;
+    std::optional<void*> owner_ = std::nullopt;
 
 public:
     // Incremented by [LayerHandle].
