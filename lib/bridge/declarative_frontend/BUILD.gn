@@ -28,6 +28,7 @@ ace_source_set("js_view") {
     "js_view/js_page_transition.cpp",
     "js_view/js_row.cpp",
     "js_view/js_search.cpp",
+    "js_view/js_stack.cpp",
     "js_view/js_text.cpp",
     "js_view/js_textfield.cpp",
     "js_view/js_view_abstract.cpp",

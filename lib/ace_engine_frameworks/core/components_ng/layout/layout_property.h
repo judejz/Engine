@@ -38,7 +38,7 @@
 // #include "core/components_ng/property/layout_constraint.h"
 // #include "core/components_ng/property/magic_layout_property.h"
 #include "core/components_ng/property/measure_property.h"
-// #include "core/components_ng/property/position_property.h"
+#include "core/components_ng/property/position_property.h"
 #include "core/components_ng/property/property.h"
 // #include "core/components_ng/property/safe_area_insets.h"
 // #include "core/pipeline/base/element_register.h"
@@ -114,10 +114,10 @@ public:
 //         return outerBorderWidth_;
 //     }
 
-//     const std::unique_ptr<PositionProperty>& GetPositionProperty() const
-//     {
-//         return positionProperty_;
-//     }
+    const std::unique_ptr<PositionProperty>& GetPositionProperty() const
+    {
+        return positionProperty_;
+    }
 
     const std::unique_ptr<MeasureProperty>& GetCalcLayoutConstraint() const
     {
@@ -160,7 +160,7 @@ public:
 
 //     void UpdateOuterBorderWidth(const BorderWidthProperty& value);
 
-//     void UpdateAlignment(Alignment value);
+    void UpdateAlignment(Alignment value);
 
 //     void UpdateLayoutWeight(float value);
 
@@ -445,7 +445,7 @@ private:
 //     std::unique_ptr<BorderWidthProperty> borderWidth_;
 //     std::unique_ptr<BorderWidthProperty> outerBorderWidth_;
 //     MagicItemProperty magicItemProperty_;
-//     std::unique_ptr<PositionProperty> positionProperty_;
+    std::unique_ptr<PositionProperty> positionProperty_;
 //     std::unique_ptr<FlexItemProperty> flexItemProperty_;
 //     std::unique_ptr<GridProperty> gridProperty_;
 //     std::optional<MeasureType> measureType_;

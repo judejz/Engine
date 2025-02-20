@@ -596,10 +596,10 @@ public:
 //         return exclusiveEventForChild_;
 //     }
 
-//     void SetExclusiveEventForChild(bool exclusiveEventForChild)
-//     {
-//         exclusiveEventForChild_ = exclusiveEventForChild;
-//     }
+    void SetExclusiveEventForChild(bool exclusiveEventForChild)
+    {
+        exclusiveEventForChild_ = exclusiveEventForChild;
+    }
 
 //     void SetDraggable(bool draggable)
 //     {
@@ -1407,7 +1407,7 @@ private:
 //     bool isPrivacySensitive_ = false;
 
 //     // for container, this flag controls only the last child in touch area is consuming event.
-//     bool exclusiveEventForChild_ = false;
+    bool exclusiveEventForChild_ = false;
     bool isActive_ = false;
 //     bool accessibilityVisible_ = true;
 //     bool isResponseRegion_ = false;
