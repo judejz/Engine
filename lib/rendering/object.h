@@ -91,38 +91,95 @@ using LayoutCallback = typename LayoutCallbackType<T>::type;
 
 using VoidCallback = std::function<void()>;
 
+/// A place to paint.
+///
+/// Rather than holding a canvas directly, [RenderObject]s paint using a painting
+/// context. The painting context has a [Canvas], which receives the
+/// individual draw operations, and also has functions for painting child
+/// render objects.
+///
+/// When painting a child render object, the canvas held by the painting context
+/// can change because the draw operations issued before and after painting the
+/// child might be recorded in separate compositing layers. For this reason, do
+/// not hold a reference to the canvas across operations that might paint
+/// child render objects.
+///
+/// New [PaintingContext] objects are created automatically when using
+/// [PaintingContext.repaintCompositedChild] and [pushLayer].
 class PaintingContext : public ClipContextMock {
 public:
-    // maybe need fixme
     using PaintingContextCallback = std::function<void(PaintingContext& context, const Offset& offset)>;
 
-    // 构造函数
+    /// Creates a painting context.
+    ///
+    /// Typically only called by [PaintingContext.repaintCompositedChild]
+    /// and [pushLayer].
     PaintingContext(std::shared_ptr<ContainerLayer> containerLayer, const Rect& estimatedBounds);
 
-    // 重绘合成的子节点
+    /// Repaint the given render object.
     static void repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent = false);
 
-    // 更新图层属性而不重绘
+    /// Update the composited layer of [child] without repainting its children.
     static void updateLayerProperties(RenderObject& child);
 
-    // 绘制子节点
+    static void debugInstrumentRepaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> customContext);
+
+    /// Paint a child [RenderObject].
     void paintChild(RenderObject& child, const Offset& offset);
 
-    // 将图层添加到容器
+    /// Adds a layer to the recording requiring that the recording is already
+    /// stopped.
     void appendLayer(std::shared_ptr<Layer> layer);
 
-    // 停止录制（如果需要）
+    bool isRecording();
+
+    /// Stop recording to a canvas if recording has started.
     void stopRecordingIfNeeded();
 
-    // 获取画布
+    /// The canvas on which to paint.
+    ///
+    /// The current canvas can change whenever you paint a child using this
+    /// context, which means it's fragile to hold a reference to the canvas
+    /// returned by this getter.
     flutter::Canvas& getCanvas();
 
+    /// Hints that the painting in the current layer is complex and would benefit
+    /// from caching.
     void setIsComplexHint();
+
+    /// Hints that the painting in the current layer is likely to change next frame.
     void setWillChangeHint();
 
+    /// Adds a composited leaf layer to the recording.
     void addLayer(std::shared_ptr<Layer> layer);
 
-    // 推送图层
+    /// Appends the given layer to the recording, and calls the `painter` callback
+    /// with that layer, providing the `childPaintBounds` as the estimated paint
+    /// bounds of the child. The `childPaintBounds` can be used for debugging but
+    /// have no effect on painting.
+    ///
+    /// The given layer must be an unattached orphan. (Providing a newly created
+    /// object, rather than reusing an existing layer, satisfies that
+    /// requirement.)
+    ///
+    /// {@template flutter.rendering.PaintingContext.pushLayer.offset}
+    /// The `offset` is the offset to pass to the `painter`. In particular, it is
+    /// not an offset applied to the layer itself. Layers conceptually by default
+    /// have no position or size, though they can transform their contents. For
+    /// example, an [OffsetLayer] applies an offset to its children.
+    /// {@endtemplate}
+    ///
+    /// If the `childPaintBounds` are not specified then the current layer's paint
+    /// bounds are used. This is appropriate if the child layer does not apply any
+    /// transformation or clipping to its contents. The `childPaintBounds`, if
+    /// specified, must be in the coordinate system of the new layer (i.e. as seen
+    /// by its children after it applies whatever transform to its contents), and
+    /// should not go outside the current layer's paint bounds.
+    ///
+    /// See also:
+    ///
+    ///  * [addLayer], for pushing a layer without painting further contents
+    ///    within it.
     void pushLayer(
         std::shared_ptr<ContainerLayer> childLayer,
         PaintingContextCallback painter,
@@ -130,25 +187,33 @@ public:
         Rect* childPaintBounds = nullptr
     );
 
-    // 创建子上下文
+    /// Creates a painting context configured to paint into [childLayer].
+    ///
+    /// The `bounds` are estimated paint bounds for debugging purposes.
     std::shared_ptr<PaintingContext> createChildContext(
         std::shared_ptr<ContainerLayer> childLayer,
         const Rect& bounds
     );
 
-    // 推送裁剪矩形
+    /// Clip further painting using a rectangle.
     std::shared_ptr<ClipRectLayer> pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior = Clip::HardEdge, std::shared_ptr<ClipRectLayer> oldLayer = nullptr);
-    // 推送裁剪圆角矩形
+  
+    /// Clip further painting using a rounded rectangle.
     std::shared_ptr<ClipRRectLayer> pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipRRectLayer> oldLayer = nullptr);
-    // 推送裁剪路径
+    
+    /// Clip further painting using a path.
     std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
-    // 推送颜色滤镜
+
+    /// Blend further painting with a color filter.
     std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, const ColorFilter& colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
-    // 推送变换
+
+    /// Transform further painting using a matrix.
     std::shared_ptr<TransformLayer> pushTransform(bool needsCompositing, const Offset& offset, const Matrix4& transform, PaintingContextCallback painter, std::shared_ptr<TransformLayer> oldLayer = nullptr);
-    // 推送透明度
+
+    /// Blend further painting with an alpha value.
     std::shared_ptr<OpacityLayer> pushOpacity(const Offset& offset, int alpha, PaintingContextCallback painter, std::shared_ptr<OpacityLayer> oldLayer = nullptr);
-    // 转换为字符串
+    
+    /// tostring.
     std::string toString() const;
 
 private:

@@ -41,17 +41,14 @@ void _LocalSemanticsHandle::dispose() {
     _owner->_didDisposeSemanticsHandle();
 } 
 
-// paintingcontext
 PaintingContext::PaintingContext(std::shared_ptr<ContainerLayer> containerLayer, const Rect& estimatedBounds)
     : _containerLayer(containerLayer), _estimatedBounds(estimatedBounds) {}
 
-// 重绘合成的子节点
 void PaintingContext::repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent) {
     assert(child.getNeedsPaint());
     _repaintCompositedChild(child, debugAlsoPaintedParent);
 }
 
-// 内部方法：重绘合成的子节点
 void PaintingContext::_repaintCompositedChild(
     RenderObject& child,
     bool debugAlsoPaintedParent,
@@ -112,7 +109,6 @@ void PaintingContext::_repaintCompositedChild(
     childContext->stopRecordingIfNeeded();
 }
 
-// 更新图层属性
 void PaintingContext::updateLayerProperties(RenderObject& child) {
     assert(child.isRepaintBoundary() && child.getWasRepaintBoundary());
     assert(!child.getNeedsPaint());
@@ -134,7 +130,13 @@ void PaintingContext::updateLayerProperties(RenderObject& child) {
     child.setNeedsCompositedLayerUpdate(false);
 }
 
-// 绘制子节点
+void PaintingContext::debugInstrumentRepaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> customContext) {
+    assert([&]() {
+        _repaintCompositedChild(child, debugAlsoPaintedParent, customContext);
+        return true;
+    }());
+}
+
 void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
     assert([&]() {
         // debugOnProfilePaint?.call(child);
@@ -157,7 +159,6 @@ void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
     }
 }
 
-// 合成子节点
 void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset) {
     assert(!_isRecording);
     assert(child.isRepaintBoundary());
@@ -186,14 +187,16 @@ void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset)
     appendLayer(childOffsetLayer);
 }
 
-// 将图层添加到容器
 void PaintingContext::appendLayer(std::shared_ptr<Layer> layer) {
     assert(!_isRecording);
     layer->remove();
     _containerLayer->append(layer);
 }
 
-// 开始录制
+bool PaintingContext::isRecording() {
+    return _isRecording;
+}
+
 void PaintingContext::_startRecording() {
     assert(!_isRecording);
     // TODO fixme
@@ -206,7 +209,6 @@ void PaintingContext::_startRecording() {
     _isRecording = true;
 }
 
-// 停止录制（如果需要）
 void PaintingContext::stopRecordingIfNeeded() {
     if (!_isRecording) {
         return;
@@ -219,7 +221,6 @@ void PaintingContext::stopRecordingIfNeeded() {
     _isRecording = false;
 }
 
-// 获取画布
 flutter::Canvas& PaintingContext::getCanvas() {
     if (!_canvas) {
         _startRecording();
@@ -244,8 +245,6 @@ void PaintingContext::setWillChangeHint() {
     // _currentLayer->willChangeHint = true;
 }
 
-
-// 推送图层
 void PaintingContext::pushLayer(
     std::shared_ptr<ContainerLayer> childLayer,
     PaintingContextCallback painter,
@@ -262,7 +261,6 @@ void PaintingContext::pushLayer(
     childContext->stopRecordingIfNeeded();
 }
 
-// 创建子上下文
 std::shared_ptr<PaintingContext> PaintingContext::createChildContext(
     std::shared_ptr<ContainerLayer> childLayer,
     const Rect& bounds
