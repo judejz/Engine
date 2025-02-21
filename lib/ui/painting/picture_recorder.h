@@ -25,9 +25,12 @@ class PictureRecorder : public RefCountedDartWrappable<PictureRecorder> {
   void endRecording(Dart_Handle dart_picture);
 
   void set_canvas(fml::RefPtr<Canvas> canvas) { canvas_ = std::move(canvas); }
+  // dingxiao
+  PictureRecorder();
 
  private:
-  PictureRecorder();
+  // dingxiao
+    // PictureRecorder();
 
   sk_sp<DisplayListBuilder> display_list_builder_;
 

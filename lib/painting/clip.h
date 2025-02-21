@@ -8,6 +8,7 @@
 #include "flutter/lib/base/geometry.h"          // class RRect Rect
 #include "flutter/lib/animation/listenable.h"   // struct VoidCallback
 
+
 namespace keels {
 
     enum Clip {
@@ -23,7 +24,7 @@ namespace keels {
         virtual ~ClipContext() = default;
     
         /// The canvas on which to paint.
-        virtual Canvas& getCanvas() = 0;
+        virtual flutter::Canvas& getCanvas() = 0;
     
         void clipAndPaint(
             std::function<void(bool doAntiAlias)> canvasClipCall,

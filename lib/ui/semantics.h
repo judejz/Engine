@@ -163,6 +163,7 @@ struct TextRange {
   std::string toString();
 };
 
+// FIXME redefinition of 'TextDirection'
 enum class TextDirection {
   LTR,  // Left to Right
   RTL   // Right to Left

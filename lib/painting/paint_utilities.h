@@ -29,23 +29,24 @@ namespace keels {
         assert(std::isfinite(zigs) && (zigs > 0));
         
         canvas.save();
-        canvas.translate(start.dx, start.dy);
+        canvas.translate(start.dx(), start.dy());
 
         Offset direction = end - start;
-        canvas.rotate(std::atan2(direction.dy, direction.dx));
+        canvas.rotate(std::atan2(direction.dy(), direction.dx()));
         const double length = direction.distance();
         const double spacing = length / (zigs * 2.0);
 
-        auto path = flutter::CanvasPath::Create2()
+        auto path = flutter::CanvasPath::Create2();
         path->moveTo(0.0, 0.0);
 
         for (int index = 0; index < zigs; index++) {
             const double x = (index * 2.0 + 1.0) * spacing;
             const double y = width * ((index % 2) * 2.0 - 1.0);
-            path.lineTo(x, y);
+            path->lineTo(x, y);
         }
 
-        path.lineTo(length, 0.0);
+        path->lineTo(length, 0.0);
+        // FIXME error: too few arguments to function call, expected 3, have 2
         canvas.drawPath(path, paint);
         canvas.restore();
     }

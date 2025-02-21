@@ -13,6 +13,9 @@
 #include "layer.h"
 #include "../base/matrix4.h"
 #include "../base/geometry.h"
+// #include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/ui/painting/picture_recorder.h"
+#include "flutter/lib/ui/painting/color_filter.h"
 
 namespace keels {
 
@@ -87,6 +90,79 @@ template<typename T>
 using LayoutCallback = typename LayoutCallbackType<T>::type;
 
 using VoidCallback = std::function<void()>;
+
+class PaintingContext : public ClipContextMock {
+public:
+    // maybe need fixme
+    using PaintingContextCallback = std::function<void(PaintingContext& context, const Offset& offset)>;
+
+    // 构造函数
+    PaintingContext(std::shared_ptr<ContainerLayer> containerLayer, const Rect& estimatedBounds);
+
+    // 重绘合成的子节点
+    static void repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent = false);
+
+    // 更新图层属性而不重绘
+    static void updateLayerProperties(RenderObject& child);
+
+    // 绘制子节点
+    void paintChild(RenderObject& child, const Offset& offset);
+
+    // 将图层添加到容器
+    void appendLayer(std::shared_ptr<Layer> layer);
+
+    // 停止录制（如果需要）
+    void stopRecordingIfNeeded();
+
+    // 获取画布
+    flutter::Canvas& getCanvas();
+
+    void setIsComplexHint();
+    void setWillChangeHint();
+
+    void addLayer(std::shared_ptr<Layer> layer);
+
+    // 推送图层
+    void pushLayer(
+        std::shared_ptr<ContainerLayer> childLayer,
+        PaintingContextCallback painter,
+        const Offset& offset,
+        Rect* childPaintBounds = nullptr
+    );
+
+    // 创建子上下文
+    std::shared_ptr<PaintingContext> createChildContext(
+        std::shared_ptr<ContainerLayer> childLayer,
+        const Rect& bounds
+    );
+
+    // 推送裁剪矩形
+    std::shared_ptr<ClipRectLayer> pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior = Clip::HardEdge, std::shared_ptr<ClipRectLayer> oldLayer = nullptr);
+    // 推送裁剪圆角矩形
+    std::shared_ptr<ClipRRectLayer> pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipRRectLayer> oldLayer = nullptr);
+    // 推送裁剪路径
+    std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
+    // 推送颜色滤镜
+    std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, const ColorFilter& colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
+    // 推送变换
+    std::shared_ptr<TransformLayer> pushTransform(bool needsCompositing, const Offset& offset, const Matrix4& transform, PaintingContextCallback painter, std::shared_ptr<TransformLayer> oldLayer = nullptr);
+    // 推送透明度
+    std::shared_ptr<OpacityLayer> pushOpacity(const Offset& offset, int alpha, PaintingContextCallback painter, std::shared_ptr<OpacityLayer> oldLayer = nullptr);
+    // 转换为字符串
+    std::string toString() const;
+
+private:
+    std::shared_ptr<ContainerLayer> _containerLayer;
+    Rect _estimatedBounds;
+    std::shared_ptr<PictureLayer> _currentLayer;
+    std::shared_ptr<flutter::PictureRecorder> _recorder;
+    std::shared_ptr<flutter::Canvas> _canvas;
+    bool _isRecording = false;
+
+    void _startRecording();
+    void _compositeChild(RenderObject& child, const Offset& offset);
+    static void _repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> childContext = nullptr);
+};
 
 class PipelineManifold {
 public:
@@ -461,7 +537,14 @@ public:
 //     // bool _debugMutationsLocked = false;
  
 //     // bool _debugCanPerformMutations();
-
+    bool getNeedsPaint();
+    void setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate);
+    // LayerHandle<ContainerLayer> getLayerHandle();
+    LayerHandle<ContainerLayer> _layerHandle;
+    //     // Painting context handling
+    void _paintWithContext(PaintingContext& context, const Offset& offset);
+    bool getWasRepaintBoundary();
+    bool getNeedsCompositedLayerUpdate();
 
 protected:
     PipelineOwner* _owner = nullptr;
@@ -524,8 +607,7 @@ protected:
 
     void _skippedPaintingOnLayer();
 
-//     // Painting context handling
-    void _paintWithContext(PaintingContext& context, const Offset& offset);
+
 
 //     // Describe the semantics configuration for this node
 //     // 
@@ -547,7 +629,6 @@ private:
     // Constraints* _constraints = nullptr;
 
     /// final LayerHandle<ContainerLayer> _layerHandle = LayerHandle<ContainerLayer>();
-    LayerHandle<ContainerLayer> _layerHandle;
 
     bool _debugDisposed = false;
     bool _attached = false;
