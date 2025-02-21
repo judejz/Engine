@@ -40,16 +40,16 @@ public:
         double upperBound,
         TickerProvider& vsync,
         double initialValue = 0.0,
-        Duration duration = Duration::Zero(),
-        Duration reverseDuration = Duration::Zero(),
+        const Duration& duration = Duration::Zero(),
+        const Duration& reverseDuration = Duration::Zero(),
         AnimationBehavior behavior = AnimationBehavior::Normal
     );
 
     AnimationController(
         TickerProvider& vsync,
         double initialValue = 0.0,
-        Duration duration = Duration::Zero(),
-        Duration reverseDuration = Duration::Zero(),
+        const Duration& duration = Duration::Zero(),
+        const Duration& reverseDuration = Duration::Zero(),
         AnimationBehavior behavior = AnimationBehavior::Normal
     );
 
@@ -58,12 +58,12 @@ public:
     // Control methods
     TickerFuture forward(double from = std::numeric_limits<double>::quiet_NaN());
     TickerFuture reverse(double from = std::numeric_limits<double>::quiet_NaN());
-    TickerFuture animateTo(double target, Duration duration, const Curve& curve = Linear());
-    TickerFuture animateBack(double target, Duration duration, const Curve& curve = Linear());
-    TickerFuture repeat(double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), bool reverse = false, Duration period = Duration(0));
-    TickerFuture fling(double velocity = 1.0, SpringDescription springDescription = SpringDescription(), AnimationBehavior animationBehavior = AnimationBehavior::Normal);
+    TickerFuture animateTo(double target, const Duration& duration, const Curve& curve = Linear());
+    TickerFuture animateBack(double target, const Duration& duration, const Curve& curve = Linear());
+    TickerFuture repeat(double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), bool reverse = false, const Duration& period = Duration(0));
+    TickerFuture fling(double velocity = 1.0, const SpringDescription& springDescription = SpringDescription(), AnimationBehavior animationBehavior = AnimationBehavior::Normal);
     TickerFuture animateWith(std::unique_ptr<Simulation> simulation);
-    TickerFuture animateToInternal(double target, Duration duration, const Curve& curve);
+    TickerFuture animateToInternal(double target, const Duration& duration, const Curve& curve);
     TickerFuture startSimulation(std::unique_ptr<Simulation> simulation);
 
     void stop(bool canceled = true);
@@ -78,8 +78,8 @@ public:
     AnimationBehavior getAnimationBehavior() const { return behavior; }
 
     // Configuration
-    void setDuration(Duration duration);
-    void setReverseDuration(Duration duration);
+    void setDuration(const Duration& duration);
+    void setReverseDuration(const Duration& duration);
 
 private:
     void internalSetValue(double newValue);
@@ -111,7 +111,7 @@ public:
     /// Creates an interpolation simulation between two values
     InterpolationSimulation(double begin, 
                             double end,
-                            Duration duration,
+                            const Duration& duration,
                             const Curve& curve,
                             double scale);
 
@@ -134,7 +134,7 @@ public:
                         double min,
                         double max,
                         bool reverse,
-                        Duration period,
+                        const Duration& period,
                         DirectionSetter directionSetter);
 
     double x(double timeInSeconds) override;
