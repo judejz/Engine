@@ -3,62 +3,70 @@
 namespace keels
 {
 // Static member initialization
-AnimationStyle AnimationStyle::noAnimation = AnimationStyle();
+const AnimationStyle& AnimationStyle::noAnimation() {
+    static const AnimationStyle instance(
+        nullptr,
+        Duration(0),
+        nullptr,
+        Duration(0)
+    );
+    return instance;
+}
 
 // Constructor
 AnimationStyle::AnimationStyle(
-    std::optional<Curve> curve,
-    std::optional<Duration> duration,
-    std::optional<Curve> reverseCurve,
-    std::optional<Duration> reverseDuration
-) : curve(curve), duration(duration), reverseCurve(reverseCurve), reverseDuration(reverseDuration) {}
+    const Curve* curve_,
+    std::optional<Duration> duration_,
+    const Curve* reverseCurve_,
+    std::optional<Duration> reverseDuration_
+) : curve(curve_), duration(duration_), reverseCurve(reverseCurve_), reverseDuration(reverseDuration_) {}
 
 // Copy with new parameters
 AnimationStyle AnimationStyle::copyWith(
-    std::optional<Curve> curve_,
+    const Curve* curve_,
     std::optional<Duration> duration_,
-    std::optional<Curve> reverseCurve_,
+    const Curve* reverseCurve_,
     std::optional<Duration> reverseDuration_
 ) const {
     return AnimationStyle(
-        curve.value_or(this->curve_),
-        duration.value_or(this->duration_),
-        reverseCurve.value_or(this->reverseCurve_),
-        reverseDuration.value_or(this->reverseDuration_)
+        curve_ ? curve_ : curve,
+        duration_.has_value() ? duration_ : duration,
+        reverseCurve_ ? reverseCurve_ : reverseCurve,
+        reverseDuration_.has_value() ? reverseDuration_ : reverseDuration
     );
 }
 
 // Linear interpolation
 std::optional<AnimationStyle> AnimationStyle::lerp(
-    const std::optional<AnimationStyle>& a,
-    const std::optional<AnimationStyle>& b,
+    const AnimationStyle* a,
+    const AnimationStyle* b,
     double t
 ) {
     if (a == b) {
-        return a;
+        return a ? std::optional<AnimationStyle>(*a) : std::nullopt;
     }
     return AnimationStyle(
-        t < 0.5 ? (a ? a->curve : std::nullopt) : (b ? b->curve : std::nullopt),
+        t < 0.5 ? (a ? a->curve : nullptr) : (b ? b->curve : nullptr),
         t < 0.5 ? (a ? a->duration : std::nullopt) : (b ? b->duration : std::nullopt),
-        t < 0.5 ? (a ? a->reverseCurve : std::nullopt) : (b ? b->reverseCurve : std::nullopt),
+        t < 0.5 ? (a ? a->reverseCurve : nullptr) : (b ? b->reverseCurve : nullptr),
         t < 0.5 ? (a ? a->reverseDuration : std::nullopt) : (b ? b->reverseDuration : std::nullopt)
     );
 }
 
 // Equality operator
-// bool AnimationStyle::operator==(const AnimationStyle& other) const {
-//     // TODO: Curve的==并未重载
-//     // return curve == other.curve &&
-//     //        duration == other.duration &&
-//     //        reverseCurve == other.reverseCurve &&
-//     //        reverseDuration == other.reverseDuration;
-//     return false;
-// }
+bool AnimationStyle::operator==(const AnimationStyle& other) const {
+    // TODO: Curve的==并未重载
+    return curve == other.curve &&
+           duration == other.duration &&
+           reverseCurve == other.reverseCurve &&
+           reverseDuration == other.reverseDuration;
+    return false;
+}
 
 // Inequality operator
-// bool AnimationStyle::operator!=(const AnimationStyle& other) const {
-//     return !(*this == other);
-// }
+bool AnimationStyle::operator!=(const AnimationStyle& other) const {
+    return !(*this == other);
+}
 
 // Hash code
 std::size_t AnimationStyle::hashCode() const {

@@ -32,49 +32,55 @@ class AnimationStyle {
 public:
     /// Creates an instance of Animation Style class.
     AnimationStyle(
-        std::optional<Curve> curve = std::nullopt,
+        const Curve* curve = nullptr,
         std::optional<Duration> duration = std::nullopt,
-        std::optional<Curve> reverseCurve = std::nullopt,
+        const Curve* reverseCurve = nullptr,
         std::optional<Duration> reverseDuration = std::nullopt
     );
 
     /// Creates an instance of Animation Style class with no animation.
-    static AnimationStyle noAnimation;
-
-    /// When specified, the animation will use this curve.
-    std::optional<Curve> curve;
-
-    /// When specified, the animation will use this duration.
-    std::optional<Duration> duration;
-
-    /// When specified, the reverse animation will use this curve.
-    std::optional<Curve> reverseCurve;
-
-    /// When specified, the reverse animation will use this duration.
-    std::optional<Duration> reverseDuration;
+    static const AnimationStyle& noAnimation();
 
     /// Creates a new [AnimationStyle] based on the current selection, with the
     /// provided parameters overridden.
     AnimationStyle copyWith(
-        std::optional<Curve> curve = std::nullopt,
+        const Curve* curve = nullptr,
         std::optional<Duration> duration = std::nullopt,
-        std::optional<Curve> reverseCurve = std::nullopt,
+        const Curve* reverseCurve = nullptr,
         std::optional<Duration> reverseDuration = std::nullopt
     ) const;
 
     /// Linearly interpolate between two animation styles.
     static std::optional<AnimationStyle> lerp(
-        const std::optional<AnimationStyle>& a,
-        const std::optional<AnimationStyle>& b,
+        const AnimationStyle* a,
+        const AnimationStyle* b,
         double t
     );
 
-    // bool operator==(const AnimationStyle& other) const;
-    // bool operator!=(const AnimationStyle& other) const;
+    const Curve* getCurve() const { return curve; }
+    std::optional<Duration> getDuration() const { return duration; }
+    const Curve* getReverseCurve() const { return reverseCurve; }
+    std::optional<Duration> getReverseDuration() const { return reverseDuration; }
+
+    bool operator==(const AnimationStyle& other) const;
+    bool operator!=(const AnimationStyle& other) const;
 
     std::size_t hashCode() const;
 
     void debugFillProperties() const;
+
+private:
+    /// When specified, the animation will use this curve.
+    const Curve* curve;
+
+    /// When specified, the animation will use this duration.
+    std::optional<Duration> duration;
+
+    /// When specified, the reverse animation will use this curve.
+    const Curve* reverseCurve;
+
+    /// When specified, the reverse animation will use this duration.
+    std::optional<Duration> reverseDuration;
 };
 }   // namespace keels
 #endif
