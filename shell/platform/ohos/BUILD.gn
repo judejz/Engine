@@ -30,6 +30,8 @@ group("ohos") {
     ":flutter_shell_native",
     ":ohos_symbols",
   ]
+  print("---------------------- ohos ---------------------")
+  print("deps:$deps")
   if (target_cpu != "x86") {
     deps += [ ":gen_snapshot" ]
   }
@@ -184,7 +186,23 @@ source_set("flutter_ohos_sources") {
 
     #"//flutter/vulkan",
     "//flutter/skia",
+
+    # cpp-lization
+    "//flutter/lib/animation",
+    "//flutter/lib/base",
+    "//flutter/lib/cupertino",
+    "//flutter/lib/foundation",
+    "//flutter/lib/gestures",
+    "//flutter/lib/material/animated_icons",
+    "//flutter/lib/painting",
+    "//flutter/lib/physics",
+    "//flutter/lib/rendering",
+    "//flutter/lib/scheduler",
+    "//flutter/lib/semantics",
+    "//flutter/lib/services",
   ]
+  print("--------------- flutter_ohos_sources ---------------")
+  print("public_deps:$public_deps")
 }
 
 source_set("flutter_ohos_src") {
@@ -196,6 +214,8 @@ source_set("flutter_ohos_src") {
   defines = [ "FLUTTER_ENGINE_NO_PROTOTYPES" ]
 
   public_deps = [ ":flutter_ohos_sources" ]
+  print("---------------- flutter_ohos_src ------------------")
+  print("public_deps:$public_deps")
 }
 
 test_fixtures("flutter_ohos_fixtures") {
@@ -262,6 +282,8 @@ executable("flutter_ohos_unittests") {
 shared_library("flutter_shell_native") {
   output_name = "flutter"
   deps = [ ":flutter_ohos_src" ]
+  print("--------------------- flutter_shell_native ----------------------")
+  print("deps:$deps")
 
   ldflags = [
     "--rtlib=compiler-rt",

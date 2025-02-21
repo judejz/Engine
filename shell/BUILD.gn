@@ -4,4 +4,6 @@
 
 group("shell") {
   deps = [ "platform" ]
+  print("-------------------- shell -----------------")
+  print("deps:$deps")
 }
