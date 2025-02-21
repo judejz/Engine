@@ -739,7 +739,7 @@ public:
     /// Returns the [Rect] that represents the semantic bounds of this render box.
     Rect getSemanticBounds() const override;
 
-    void debugResetSize();
+    void debugResetSize() override;
 
     static bool _debugSetDoingBaseline(bool value);
 
