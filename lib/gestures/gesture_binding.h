@@ -13,10 +13,12 @@
 #include <chrono>
 #include <future>
 
+#include "flutter/lib/base/stopwatch.h"
+#include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/window/pointer_data_packet.h"
 #include "flutter/lib/ui/window/pointer_data.h"
-#include "flutter/lib/base/stopwatch.h"
+
 #include "events.h"
 #include "pointer_router.h"
 #include "arena.h"
@@ -45,37 +47,6 @@ const Duration _defaultSamplingOffset = Duration(-38000);
 const Duration _samplingInterval = Duration(16667);
 
 using _HandleSampleTimeChangedCallback = std::function<void()>;
-
-class BindingBase {
-public:
-    BindingBase();
-    virtual ~BindingBase() = default;
-
-    virtual void initInstances();
-    virtual void initServiceExtensions();
-
-    std::future<void> lockEvents(std::function<std::future<void>()> callback);
-    bool locked() const;
-    virtual void unlocked();
-
-    std::future<void> reassembleApplication();
-    virtual std::future<void> performReassemble();
-
-    std::future<void> _exitApplication();
-
-    static void checkInstance(bool initialized);
-
-protected:
-    bool _debugInitialized = false;
-    bool _debugServiceExtensionsRegistered = false;
-    int _lockCount = 0;
-    std::map<std::string, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)>> _serviceExtensions;
-
-    static constexpr bool kReleaseMode = false;
-
-    void registerSignalServiceExtension(const std::string& name, std::function<void()> callback);
-    void registerServiceExtension(const std::string& name, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)> callback);
-};
 
 class SamplingClock {
 public:
