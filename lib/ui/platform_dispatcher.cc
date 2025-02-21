@@ -163,6 +163,7 @@ std::string toString(const DisplayFeatureState& state) {
         case DisplayFeatureState::unknown : return "unknown";
         case DisplayFeatureState::postureFlat : return "postureFlat";
         case DisplayFeatureState::postureHalfOpened : return "postureHalfOpened";
+        case DisplayFeatureState::_length : return "unknown";
     }
 }
 
@@ -185,6 +186,28 @@ std::string DisplayFeature::toString() const {
        << ", type: " << ::keels::toString(type)
        << ", state: " << ::keels::toString(state);
     return ss.str();
+}
+
+std::vector<DisplayFeature> DisplayFeature::decodeDisplayFeatures(const std::vector<double> &bounds,
+                                                                  const std::vector<int> &type,
+                                                                  const std::vector<int> &state,
+                                                                  const double devicePixelRatio) {
+    assert(bounds.size()/4 == type.size());
+    assert(type.size() == state.size());
+    std::vector<DisplayFeature> result;
+    for(size_t i=0; i<type.size(); i++) {
+        auto rectOffset = i * 4;
+        DisplayFeature disp(Rect::fromLTRB(bounds[rectOffset] / devicePixelRatio,
+                                           bounds[rectOffset + 1] / devicePixelRatio,
+                                           bounds[rectOffset + 2] / devicePixelRatio,
+                                           bounds[rectOffset + 3] / devicePixelRatio),
+                            static_cast<DisplayFeatureType>(type[i]),
+                            state[i]<static_cast<int>(DisplayFeatureState::_length) ? 
+                                static_cast<DisplayFeatureState>(state[i]) :
+                                DisplayFeatureState::unknown);
+        result.push_back(disp);
+    }
+    return result;
 }
 
 Locale::Locale(const std::string& languageCode, const std::optional<std::string>&  countryCode) 
@@ -406,6 +429,39 @@ _ViewConfiguration::_ViewConfiguration(double devicePixelRatio,
 displayId(displayId),devicePixelRatio(devicePixelRatio),size(size),
 viewInsets(viewInsets),viewPadding(viewPadding),systemGestureInsets(systemGestureInsets),
 padding(padding),gestureSettings(gestureSettings),displayFeatures(displayFeatures) {
+}
+
+std::shared_ptr<_ViewConfiguration> _ViewConfiguration::fromViewportMetrics(const ::flutter::ViewportMetrics& v) {
+    return std::make_shared<_ViewConfiguration> (
+        v.device_pixel_ratio,
+        Size(v.physical_width, v.physical_height),
+        ViewPadding(v.physical_view_inset_left,
+                    v.physical_view_inset_top,
+                    v.physical_view_inset_right,
+                    v.physical_view_inset_bottom),
+        ViewPadding(v.physical_padding_left,
+                    v.physical_padding_top,
+                    v.physical_padding_right,
+                    v.physical_padding_bottom),
+        ViewPadding(std::max(0.0,v.physical_system_gesture_inset_left),
+                    std::max(0.0,v.physical_system_gesture_inset_top),
+                    std::max(0.0,v.physical_system_gesture_inset_right),
+                    std::max(0.0,v.physical_system_gesture_inset_bottom)),
+        ViewPadding(std::max(0.0,v.physical_view_inset_left-v.physical_padding_left),
+                    std::max(0.0,v.physical_padding_top-v.physical_view_inset_top),
+                    std::max(0.0,v.physical_padding_right-v.physical_view_inset_right),
+                    std::max(0.0,v.physical_padding_bottom-v.physical_view_inset_bottom)),
+        GestureSettings(
+            v.physical_touch_slop == ::keels::_kUnsetGestureSetting 
+                ? std::nullopt
+                : std::optional<double>(v.physical_touch_slop),
+            std::nullopt),
+        DisplayFeature::decodeDisplayFeatures(v.physical_display_features_bounds,
+                                              v.physical_display_features_type,
+                                              v.physical_display_features_state,
+                                              v.device_pixel_ratio),
+        v.display_id
+    );
 }
 
 std::string _ViewConfiguration::toString() const {

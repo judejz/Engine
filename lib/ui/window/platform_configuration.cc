@@ -22,13 +22,14 @@
 #include "third_party/tonic/typed_data/dart_byte_data.h"
 
 #include "flutter/fml/platform/ohos/hisysevent_c.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 namespace {
 
-Dart_Handle ToByteData(const fml::Mapping& buffer) {
-  return tonic::DartByteData::Create(buffer.GetMapping(), buffer.GetSize());
-}
+// Dart_Handle ToByteData(const fml::Mapping& buffer) {
+//   return tonic::DartByteData::Create(buffer.GetMapping(), buffer.GetSize());
+// }
 
 }  // namespace
 
@@ -92,36 +93,8 @@ void PlatformConfiguration::AddView(int64_t view_id,
       metrics_.emplace(view_id, view_metrics);
   FML_DCHECK(insertion_happened);
 
-  std::shared_ptr<tonic::DartState> dart_state = add_view_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      add_view_.Get(),
-      {
-          tonic::ToDart(view_id),
-          tonic::ToDart(view_metrics.device_pixel_ratio),
-          tonic::ToDart(view_metrics.physical_width),
-          tonic::ToDart(view_metrics.physical_height),
-          tonic::ToDart(view_metrics.physical_padding_top),
-          tonic::ToDart(view_metrics.physical_padding_right),
-          tonic::ToDart(view_metrics.physical_padding_bottom),
-          tonic::ToDart(view_metrics.physical_padding_left),
-          tonic::ToDart(view_metrics.physical_view_inset_top),
-          tonic::ToDart(view_metrics.physical_view_inset_right),
-          tonic::ToDart(view_metrics.physical_view_inset_bottom),
-          tonic::ToDart(view_metrics.physical_view_inset_left),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_top),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_right),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_bottom),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_left),
-          tonic::ToDart(view_metrics.physical_touch_slop),
-          tonic::ToDart(view_metrics.physical_display_features_bounds),
-          tonic::ToDart(view_metrics.physical_display_features_type),
-          tonic::ToDart(view_metrics.physical_display_features_state),
-          tonic::ToDart(view_metrics.display_id),
-      }));
+  auto cfg = ::keels::_ViewConfiguration::fromViewportMetrics(view_metrics);
+  ::keels::PlatformDispatcher::instance()._addView(view_id, cfg);
 }
 
 bool PlatformConfiguration::RemoveView(int64_t view_id) {
@@ -134,17 +107,7 @@ bool PlatformConfiguration::RemoveView(int64_t view_id) {
     FML_LOG(ERROR) << "View #" << view_id << " doesn't exist.";
     return false;
   }
-
-  std::shared_ptr<tonic::DartState> dart_state =
-      remove_view_.dart_state().lock();
-  if (!dart_state) {
-    return false;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(remove_view_.Get(), {
-                                                tonic::ToDart(view_id),
-                                            }));
+  ::keels::PlatformDispatcher::instance()._removeView(view_id);
   return true;
 }
 
@@ -158,37 +121,8 @@ bool PlatformConfiguration::UpdateViewMetrics(
 
   found_iter->second = view_metrics;
 
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_window_metrics_.dart_state().lock();
-  if (!dart_state) {
-    return false;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      update_window_metrics_.Get(),
-      {
-          tonic::ToDart(view_id),
-          tonic::ToDart(view_metrics.device_pixel_ratio),
-          tonic::ToDart(view_metrics.physical_width),
-          tonic::ToDart(view_metrics.physical_height),
-          tonic::ToDart(view_metrics.physical_padding_top),
-          tonic::ToDart(view_metrics.physical_padding_right),
-          tonic::ToDart(view_metrics.physical_padding_bottom),
-          tonic::ToDart(view_metrics.physical_padding_left),
-          tonic::ToDart(view_metrics.physical_view_inset_top),
-          tonic::ToDart(view_metrics.physical_view_inset_right),
-          tonic::ToDart(view_metrics.physical_view_inset_bottom),
-          tonic::ToDart(view_metrics.physical_view_inset_left),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_top),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_right),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_bottom),
-          tonic::ToDart(view_metrics.physical_system_gesture_inset_left),
-          tonic::ToDart(view_metrics.physical_touch_slop),
-          tonic::ToDart(view_metrics.physical_display_features_bounds),
-          tonic::ToDart(view_metrics.physical_display_features_type),
-          tonic::ToDart(view_metrics.physical_display_features_state),
-          tonic::ToDart(view_metrics.display_id),
-      }));
+  auto cfg = ::keels::_ViewConfiguration::fromViewportMetrics(view_metrics);
+  ::keels::PlatformDispatcher::instance()._updateWindowMetrics(view_id, cfg);
   return true;
 }
 
@@ -206,111 +140,43 @@ void PlatformConfiguration::UpdateDisplays(
     device_pixel_ratios.push_back(display.pixel_ratio);
     refresh_rates.push_back(display.refresh_rate);
   }
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_displays_.dart_state().lock();
-  if (!dart_state) {
-    return;
+  std::vector<::keels::Display> d;
+  for (const auto &dd : displays) {
+    d.emplace_back(dd.id, dd.pixel_ratio, ::keels::Size(dd.width, dd.height), dd.refresh_rate);
   }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      update_displays_.Get(),
-      {
-          tonic::ToDart<std::vector<DisplayId>>(ids),
-          tonic::ToDart<std::vector<double>>(widths),
-          tonic::ToDart<std::vector<double>>(heights),
-          tonic::ToDart<std::vector<double>>(device_pixel_ratios),
-          tonic::ToDart<std::vector<double>>(refresh_rates),
-      }));
+  ::keels::PlatformDispatcher::instance()._updateDisplays(d);
 }
 
 void PlatformConfiguration::UpdateLocales(
     const std::vector<std::string>& locales) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_locales_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(update_locales_.Get(),
-                        {
-                            tonic::ToDart<std::vector<std::string>>(locales),
-                        }));
+  ::keels::PlatformDispatcher::instance()._updateLocales(locales);
 }
 
 void PlatformConfiguration::UpdateUserSettingsData(const std::string& data) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_user_settings_data_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-
-  tonic::CheckAndHandleError(tonic::DartInvoke(update_user_settings_data_.Get(),
-                                               {
-                                                   tonic::StdStringToDart(data),
-                                               }));
+  ::keels::PlatformDispatcher::instance()._updateUserSettingsData(data);
 }
 
 void PlatformConfiguration::UpdateInitialLifecycleState(
     const std::string& data) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_initial_lifecycle_state_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      update_initial_lifecycle_state_.Get(), {
-                                                 tonic::StdStringToDart(data),
-                                             }));
+  ::keels::PlatformDispatcher::instance()._updateInitialLifecycleState(data);
 }
 
 void PlatformConfiguration::UpdateSemanticsEnabled(bool enabled) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_semantics_enabled_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  UIDartState::ThrowIfUIOperationsProhibited();
-
-  tonic::CheckAndHandleError(tonic::DartInvoke(update_semantics_enabled_.Get(),
-                                               {tonic::ToDart(enabled)}));
+  ::keels::PlatformDispatcher::instance()._updateSemanticsEnabled(enabled);
 }
 
 void PlatformConfiguration::UpdateAccessibilityFeatures(int32_t values) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      update_accessibility_features_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      update_accessibility_features_.Get(), {tonic::ToDart(values)}));
+  ::keels::PlatformDispatcher::instance()._updateAccessibilityFeatures(values);
 }
 
 void PlatformConfiguration::DispatchPlatformMessage(
     std::unique_ptr<PlatformMessage> message) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      dispatch_platform_message_.dart_state().lock();
-
-  if (!dart_state) {
-    FML_DLOG(WARNING)
-        << "Dropping platform message for lack of DartState on channel: "
-        << message->channel();
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  Dart_Handle data_handle =
-      (message->hasData()) ? ToByteData(message->data()) : Dart_Null();
-  if (Dart_IsError(data_handle)) {
-    FML_DLOG(WARNING)
-        << "Dropping platform message because of a Dart error on channel: "
-        << message->channel();
-    return;
+  std::optional<::keels::ByteData> data;
+  if(message && message->hasData()) {
+    
+    std::vector<uint8_t> d(message->data().GetMapping(),
+                           message->data().GetMapping()+message->data().GetSize());
+    data = ::keels::ByteData(std::move(d));
   }
 
   int response_id = 0;
@@ -318,105 +184,42 @@ void PlatformConfiguration::DispatchPlatformMessage(
     response_id = next_response_id_++;
     pending_responses_[response_id] = response;
   }
-
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(dispatch_platform_message_.Get(),
-                        {tonic::ToDart(message->channel()), data_handle,
-                         tonic::ToDart(response_id)}));
+  ::keels::PlatformDispatcher::instance()._dispatchPlatformMessage(
+    message->channel(), data, response_id);
 }
 
 void PlatformConfiguration::DispatchPointerDataPacket(
     const PointerDataPacket& packet) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      dispatch_pointer_data_packet_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-
-  const std::vector<uint8_t>& buffer = packet.data();
-  Dart_Handle data_handle =
-      tonic::DartByteData::Create(buffer.data(), buffer.size());
-  if (Dart_IsError(data_handle)) {
-    return;
-  }
-
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(dispatch_pointer_data_packet_.Get(), {data_handle}));
+  ::keels::ByteData data(packet.data());
+  ::keels::PlatformDispatcher::instance()._dispatchPointerDataPacket(data);
 }
 
 void PlatformConfiguration::DispatchSemanticsAction(int32_t node_id,
                                                     SemanticsAction action,
                                                     fml::MallocMapping args) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      dispatch_semantics_action_.dart_state().lock();
-  if (!dart_state) {
-    return;
+  std::optional<::keels::ByteData> data = std::nullopt;
+  if(args.GetSize() > 0) {
+    ::keels::ByteData(std::vector<uint8_t>(args.GetMapping(), args.GetMapping()+args.GetSize()));
   }
-  tonic::DartState::Scope scope(dart_state);
-
-  Dart_Handle args_handle =
-      (args.GetSize() <= 0) ? Dart_Null() : ToByteData(args);
-
-  if (Dart_IsError(args_handle)) {
-    return;
-  }
-  tonic::CheckAndHandleError(tonic::DartInvoke(
-      dispatch_semantics_action_.Get(),
-      {tonic::ToDart(node_id), tonic::ToDart(static_cast<int32_t>(action)),
-       args_handle}));
+  ::keels::PlatformDispatcher::instance()._dispatchSemanticsAction(node_id, static_cast<int32_t>(action), data);
 }
 
 void PlatformConfiguration::BeginFrame(fml::TimePoint frameTime,
                                        uint64_t frame_number) {
   TRACE_EVENT0("flutter", "PlatformConfiguration::BeginFrame");
-  std::shared_ptr<tonic::DartState> dart_state =
-      begin_frame_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
 
   int64_t microseconds = (frameTime - fml::TimePoint()).ToMicroseconds();
 
   TRACE_EVENT0("flutter", "PlatformConfiguration::begin_frame_");
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(begin_frame_.Get(), {
-                                                Dart_NewInteger(microseconds),
-                                                Dart_NewInteger(frame_number),
-                                            }));
-
-  UIDartState::Current()->FlushMicrotasksNow();
+  ::keels::PlatformDispatcher::instance()._beginFrame(microseconds);
+  ::keels::PlatformDispatcher::instance()._updateFrameData(frame_number);
 
   TRACE_EVENT0("flutter", "PlatformConfiguration::draw_frame_");
-  tonic::CheckAndHandleError(tonic::DartInvokeVoid(draw_frame_.Get()));
+  ::keels::PlatformDispatcher::instance()._drawFrame();
 }
 
 void PlatformConfiguration::ReportTimings(std::vector<int64_t> timings) {
-  std::shared_ptr<tonic::DartState> dart_state =
-      report_timings_.dart_state().lock();
-  if (!dart_state) {
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-
-  Dart_Handle data_handle =
-      Dart_NewTypedData(Dart_TypedData_kInt64, timings.size());
-
-  Dart_TypedData_Type type;
-  void* data = nullptr;
-  intptr_t num_acquired = 0;
-  FML_CHECK(!Dart_IsError(
-      Dart_TypedDataAcquireData(data_handle, &type, &data, &num_acquired)));
-  FML_DCHECK(num_acquired == static_cast<int>(timings.size()));
-
-  memcpy(data, timings.data(), sizeof(int64_t) * timings.size());
-  FML_CHECK(Dart_TypedDataReleaseData(data_handle));
-
-  tonic::CheckAndHandleError(
-      tonic::DartInvoke(report_timings_.Get(), {
-                                                   data_handle,
-                                               }));
+  ::keels::PlatformDispatcher::instance()._reportTimings(timings);
 }
 
 const ViewportMetrics* PlatformConfiguration::GetMetrics(int view_id) {

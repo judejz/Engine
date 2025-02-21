@@ -11,6 +11,8 @@
 #include <concepts>
 #include <typeindex>
 #include "external.h"
+#include "flutter/lib/ui/painting/image_filter.h"
+#include "flutter/lib/ui/painting/shader.h"
 
 namespace keels {
 enum class ClassType {
@@ -26,7 +28,13 @@ enum class ClassType {
     opacityLayer,
     textureLayer,
     platformViewLayer,
-    performanceOverlayLayer
+    performanceOverlayLayer,
+    imageFilterLayer,
+    shaderMaskLayer,
+    backdropFilterLayer,
+    followerLayer,
+    leaderLayer,
+    annotatedRegionLayer
 };
 
 // AnnotationEntry template class
@@ -444,7 +452,7 @@ public:
     void addChildrenToScene(SceneBuilder& builder);
 
     // Applies the transform that would be applied when compositing the given child to the given matrix.
-    virtual void applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform);
+    virtual void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform);
 
     // Returns the descendants of this layer in depth first order.
     std::vector<std::shared_ptr<Layer>> depthFirstIterateChildren();
@@ -482,7 +490,7 @@ public:
     OffsetLayer(Offset offset = Offset::zero);
     Offset getOffset() const;
     void setOffset(Offset value);
-    void applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform) override;
+    void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
     void addToScene(SceneBuilder& builder) override;
     void debugFillProperties() const override;
     std::shared_ptr<Scene> createSceneForImage(Rect bounds, double pixelRatio = 1.0);
@@ -590,10 +598,9 @@ private:
 class ColorFilterLayer : public ContainerLayer {
 public:
     // Creates a layer that applies a [ColorFilter] to its children.
-    ColorFilterLayer() = default;
-    ColorFilterLayer(std::optional<ColorFilter> colorFilter);
-    std::optional<ColorFilter> getColorFilter() const;
-    void setColorFilter(std::optional<ColorFilter> value);
+    ColorFilterLayer(std::shared_ptr<ColorFilter> colorFilter = nullptr);
+    std::shared_ptr<ColorFilter> getColorFilter() const;
+    void setColorFilter(std::shared_ptr<ColorFilter> value);
     void addToScene(SceneBuilder& builder) override;
     void debugFillProperties() const override;
     std::string toString() override;
@@ -601,7 +608,41 @@ public:
 
 private:
     // The color filter to apply to children.
-    std::optional<ColorFilter> colorFilter_;
+    std::shared_ptr<ColorFilter> colorFilter_;
+};
+
+class ImageFilterLayer : public OffsetLayer {
+public:
+    // Creates a layer that applies an [ImageFilter] to its children.
+    //
+    // The [imageFilter] property must be non-null before the compositing phase
+    // of the pipeline.
+    explicit ImageFilterLayer(
+        std::shared_ptr<flutter::ImageFilter> imageFilter = nullptr,
+        const Offset& offset = Offset::zero
+    );
+
+    // The image filter to apply to children.
+    //
+    // The scene must be explicitly recomposited after this property is changed
+    // (as described at [Layer]).
+    std::shared_ptr<flutter::ImageFilter> getImageFilter() const;
+
+    void setImageFilter(std::shared_ptr<flutter::ImageFilter> value);
+
+    // Composite the layer and its children into the scene.
+    //
+    // This override applies the image filter to the current scene.
+    void addToScene(SceneBuilder& builder) override;
+
+    // Debugging information for the layer.
+    void debugFillProperties() const override;
+
+    std::string toString() override;
+    ClassType identifyClass() override {return ClassType::imageFilterLayer;}
+
+private:
+    std::shared_ptr<flutter::ImageFilter> imageFilter_;
 };
 
 // A composited layer that applies a given transformation matrix to its children.
@@ -612,7 +653,7 @@ public:
     std::optional<Matrix4> getTransform() const;
     void setTransform(std::optional<Matrix4> value);
     void addToScene(SceneBuilder& builder) override;
-    void applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform) override;
+    void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
     void debugFillProperties() const override;
     std::string toString() override;
     ClassType identifyClass() override {return ClassType::transformLayer;}
@@ -650,5 +691,270 @@ private:
     // The amount to multiply into the alpha channel.
     std::optional<int64_t> alpha_;
 };
+
+// A composited layer that applies a shader to its children.
+class ShaderMaskLayer : public ContainerLayer {
+public:
+    // Creates a shader mask layer.
+    ShaderMaskLayer(
+        std::shared_ptr<flutter::Shader> shader = nullptr,
+        std::shared_ptr<Rect> maskRect = nullptr,
+        std::optional<BlendMode> blendMode = std::nullopt
+    );
+
+    // The shader to apply to the children.
+    std::shared_ptr<flutter::Shader> shader() const;
+    void setShader(std::shared_ptr<flutter::Shader> value);
+
+    /// The position and size of the shader.
+    std::shared_ptr<Rect> maskRect() const;
+    void setMaskRect(std::shared_ptr<Rect> value);
+
+    /// The blend mode to apply when blending the shader with the children.
+    std::optional<BlendMode> blendMode() const;
+    void setBlendMode(std::optional<BlendMode> value);
+
+    /// Adds this layer to the scene.
+    void addToScene(SceneBuilder& builder) override;
+
+    /// Fills the diagnostic properties for debugging.
+    void debugFillProperties() const override;
+
+    std::string toString() override;
+    ClassType identifyClass() override {return ClassType::shaderMaskLayer;}
+
+private:
+    std::shared_ptr<flutter::Shader> shader_;
+    std::shared_ptr<Rect> maskRect_;
+    std::optional<BlendMode> blendMode_;
+};
+
+// A composited layer that applies a filter to the existing contents of the scene.
+class BackdropFilterLayer : public ContainerLayer {
+public:
+    // Creates a backdrop filter layer.
+    BackdropFilterLayer(
+        std::shared_ptr<flutter::ImageFilter> filter = nullptr,
+        BlendMode blendMode = BlendMode::srcOver
+    );
+
+    // The filter to apply to the existing contents of the scene.
+    std::shared_ptr<flutter::ImageFilter> filter() const;
+    void setFilter(std::shared_ptr<flutter::ImageFilter> value);
+
+    // The blend mode to use to apply the filtered background content onto the background
+    // surface.
+    BlendMode blendMode() const;
+    void setBlendMode(BlendMode value);
+
+    // Adds this layer to the scene.
+    void addToScene(SceneBuilder& builder) override;
+
+    // Fills the diagnostic properties for debugging.
+    void debugFillProperties() const override;
+
+    std::string toString() override;
+    ClassType identifyClass() override {return ClassType::backdropFilterLayer;}
+
+private:
+    std::shared_ptr<flutter::ImageFilter> filter_;
+    BlendMode blendMode_;
+};
+
+class LeaderLayer;
+// An object that a [LeaderLayer] can register with.
+class LayerLink {
+public:
+    // Creates a [LayerLink] instance.
+    LayerLink();
+
+    // The [LeaderLayer] connected to this link.
+    std::shared_ptr<LeaderLayer> getLeader() const;
+
+    // Registers a [LeaderLayer] with this link.
+    void registerLeader(std::shared_ptr<LeaderLayer> leader);
+
+    // Unregisters a [LeaderLayer] from this link.
+    void unregisterLeader(std::shared_ptr<LeaderLayer> leader);
+
+    // The total size of the content of the connected [LeaderLayer].
+    std::optional<Size> leaderSize;
+
+    // Returns a string representation of this object.
+    std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::info) const;
+
+private:
+    std::shared_ptr<LeaderLayer> leader_;
+    std::unordered_set<std::shared_ptr<LeaderLayer>> debugPreviousLeaders_;
+    bool debugLeaderCheckScheduled_ = false;
+
+    // Schedules the check as post frame callback to make sure the [debugPreviousLeaders_] is empty.
+    void debugScheduleLeadersCleanUpCheck();
+};
+
+// A composited layer that can be followed by a [FollowerLayer].
+class LeaderLayer : public ContainerLayer {
+public:
+    // Creates a leader layer.
+    LeaderLayer(std::shared_ptr<LayerLink> link, const Offset& offset = Offset::zero);
+
+    // The object with which this layer should register.
+    std::shared_ptr<LayerLink> getLink() const;
+    void setLink(std::shared_ptr<LayerLink> value);
+
+    // Offset from parent in the parent's coordinate system.
+    Offset getOffset() const;
+    void setOffset(const Offset& value);
+
+    // Attaches this layer to the owner.
+    void attach(void* owner) override;
+
+    // Detaches this layer from the owner.
+    void detach() override;
+
+    // Finds annotations at the given local position.
+    // TODO 虚函数且模板函数
+    // template<typename S>
+    // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
+
+    // Adds this layer to the scene.
+    void addToScene(SceneBuilder& builder) override;
+
+    // Applies the transform that would be applied when compositing the given child to the given matrix.
+    void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
+
+    // Fills the diagnostic properties for debugging.
+    void debugFillProperties() const override;
+
+    std::string toString() override;
+    ClassType identifyClass() override {return ClassType::leaderLayer;}
+
+private:
+    std::shared_ptr<LayerLink> link_;
+    Offset offset_;
+};
+
+// A composited layer that applies a transformation matrix to its children such
+// that they are positioned to match a [LeaderLayer].
+class FollowerLayer : public ContainerLayer {
+public:
+    // Creates a follower layer.
+    FollowerLayer(
+        std::shared_ptr<LayerLink> link,
+        bool showWhenUnlinked = true,
+        const Offset& unlinkedOffset = Offset::zero,
+        const Offset& linkedOffset = Offset::zero
+    );
+
+    // The link to the [LeaderLayer].
+    std::shared_ptr<LayerLink> link;
+
+    // Whether to show the layer's contents when the [link] does not point to a [LeaderLayer].
+    std::optional<bool> showWhenUnlinked;
+
+    // Offset from parent in the parent's coordinate system, used when the layer
+    // is not linked to a [LeaderLayer].
+    std::optional<Offset> unlinkedOffset;
+
+    // Offset from the origin of the leader layer to the origin of the child
+    // layers, used when the layer is linked to a [LeaderLayer].
+    std::optional<Offset> linkedOffset;
+
+    // TODO 虚函数且模板函数
+    // template<typename S>
+    // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
+
+    // Returns the transform that was used during the last composition phase.
+    std::shared_ptr<Matrix4> getLastTransform();
+
+    // Adds this layer to the scene.
+    void addToScene(SceneBuilder& builder) override;
+
+    // Applies the transform that would be applied when compositing the given
+    // child to the given matrix.
+    void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
+
+    // Fills the diagnostic properties for debugging.
+    void debugFillProperties() const override;
+
+    // Whether this layer always needs to be added to the scene.
+    bool getAlwaysNeedsAddToScene() const override;
+
+    std::string toString() override;
+    ClassType identifyClass() override {return ClassType::followerLayer;}
+
+private:
+    std::optional<Offset> lastOffset_;
+    std::shared_ptr<Matrix4> lastTransform_;
+    std::shared_ptr<Matrix4> invertedTransform_;
+    bool inverseDirty_ = true;
+
+    // Transforms the given local position using the inverse of the current transform.
+    std::optional<Offset> transformOffset(const Offset& localPosition);
+
+    // Call [applyTransform] for each layer in the provided list.
+    static std::shared_ptr<Matrix4> collectTransformForLayerChain(const std::vector<std::shared_ptr<ContainerLayer>>& layers);
+
+    // Find the common ancestor of two layers [a] and [b].
+    static std::shared_ptr<Layer> pathsToCommonAncestor(
+        std::shared_ptr<Layer> a,
+        std::shared_ptr<Layer> b,
+        std::vector<std::shared_ptr<ContainerLayer>>& ancestorsA,
+        std::vector<std::shared_ptr<ContainerLayer>>& ancestorsB
+    );
+
+    // Checks if the leader comes before the follower in paint order.
+    bool debugCheckLeaderBeforeFollower(
+        const std::vector<std::shared_ptr<ContainerLayer>>& leaderToCommonAncestor,
+        const std::vector<std::shared_ptr<ContainerLayer>>& followerToCommonAncestor
+    );
+
+    // Populate [lastTransform_] given the current state of the tree.
+    void establishTransform();
+};
+
+// A composited layer which annotates its children with a value.
+template <typename T>
+class AnnotatedRegionLayer : public ContainerLayer {
+public:
+    // Creates a new layer that annotates its children with [value].
+    AnnotatedRegionLayer(
+        T value,
+        std::optional<Size> size = std::nullopt,
+        Offset offset = Offset::zero,
+        bool opaque = false
+    ) : value(std::move(value)), size(std::move(size)), offset(offset), opaque(opaque) {}
+
+    // The annotated object, which is added to the result if all restrictions are met.
+    T value;
+
+    // The size of the annotated object.
+    std::optional<Size> size;
+
+    // The position of the annotated object.
+    Offset offset;
+
+    // Whether the annotation of this layer should be opaque during an annotation
+    // search of type `T`, preventing siblings visually behind it from being
+    // searched.
+    bool opaque;
+
+    // Searches the subtree for annotations of type `S` at the location
+    // `localPosition`, then adds the annotation [value] if applicable.
+    // TODO 虚函数且模板函数
+    // template<typename S>
+    // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
+
+    // Fills the diagnostic properties for debugging.
+    // TODO depend on DiagnosticPropertiesBuilder
+    void debugFillProperties() const override {
+    }
+
+    std::string toString() override {
+        return "AnnotatedRegionLayer()";
+    }
+
+    ClassType identifyClass() override {return ClassType::annotatedRegionLayer;}
+};
 } // namespace keels
-#endif // LAYER_H
+#endif // FLUTTER_LIB_RENDERING_LAYER_H_
