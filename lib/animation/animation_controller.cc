@@ -127,7 +127,7 @@ TickerFuture AnimationController::forward(double from) {
     if (!std::isnan(from)) {
         internalSetValue(from);
     }
-    return animateToInternal(upperBound, duration, _linearCurve_);
+    return animateToInternal(upperBound, duration, Linear());
 }
 
 TickerFuture AnimationController::reverse(double from) {
@@ -140,7 +140,7 @@ TickerFuture AnimationController::reverse(double from) {
         internalSetValue(from);
     }
     return animateToInternal(lowerBound, 
-        reverseDuration.inMicroseconds() > 0 ? reverseDuration : duration, _linearCurve_);
+        reverseDuration.inMicroseconds() > 0 ? reverseDuration : duration, Linear());
 }
 
 TickerFuture AnimationController::animateTo(double target, Duration duration_, const Curve& curve) {

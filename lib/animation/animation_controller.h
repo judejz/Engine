@@ -58,8 +58,8 @@ public:
     // Control methods
     TickerFuture forward(double from = std::numeric_limits<double>::quiet_NaN());
     TickerFuture reverse(double from = std::numeric_limits<double>::quiet_NaN());
-    TickerFuture animateTo(double target, Duration duration, const Curve& curve = _linearCurve_);
-    TickerFuture animateBack(double target, Duration duration, const Curve& curve = _linearCurve_);
+    TickerFuture animateTo(double target, Duration duration, const Curve& curve = Linear());
+    TickerFuture animateBack(double target, Duration duration, const Curve& curve = Linear());
     TickerFuture repeat(double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), bool reverse = false, Duration period = Duration(0));
     TickerFuture fling(double velocity = 1.0, SpringDescription springDescription = SpringDescription(), AnimationBehavior animationBehavior = AnimationBehavior::Normal);
     TickerFuture animateWith(std::unique_ptr<Simulation> simulation);

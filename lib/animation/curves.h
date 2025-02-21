@@ -332,7 +332,5 @@ private:
     [[maybe_unused]] double tension_;
 };
 
-static const Curve _linearCurve_;
-
 }   // namespace keels
 #endif // CURVES_H
