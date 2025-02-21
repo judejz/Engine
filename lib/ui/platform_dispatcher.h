@@ -19,6 +19,9 @@
 #include "flutter/lib/ui/window.h"
 #include "flutter/lib/ui/natives.h"
 #include "flutter/lib/ui/channel_buffers.h"
+#include "flutter/lib/ui/window/platform_configuration.h"
+#include "flutter/lib/ui/window/viewport_metrics.h"
+#include "flutter/lib/ui/ui_dart_state.h"
 
 namespace keels {
 
@@ -169,7 +172,8 @@ std::string toString(const DisplayFeatureType&);
 enum class DisplayFeatureState {
     unknown,
     postureFlat,
-    postureHalfOpened
+    postureHalfOpened,
+    _length
 };
 
 std::string toString(const DisplayFeatureState&);
@@ -187,6 +191,11 @@ struct DisplayFeature {
     size_t hashCode() const;
     bool operator == (const DisplayFeature &other) const;
     std::string toString() const;
+
+    static std::vector<DisplayFeature> decodeDisplayFeatures(const std::vector<double> &bounds,
+                                                             const std::vector<int> &type,
+                                                             const std::vector<int> &state,
+                                                             const double devicePixelRatio);
 };
 
 class Locale {
@@ -295,6 +304,7 @@ struct _ViewConfiguration {
                        const GestureSettings &gestureSettings = GestureSettings(),
                        const std::vector<DisplayFeature> &displayFeatures = {},
                        int64_t displayId = 0);
+    static std::shared_ptr<_ViewConfiguration> fromViewportMetrics(const ::flutter::ViewportMetrics&);
   
     int64_t displayId;
     double devicePixelRatio;
@@ -433,6 +443,11 @@ public:
     double scaleFontSize(double unscaledFontSize);
     std::optional<double> _scaleAndMemoize(int64_t unscaledFontSize);
 
+    flutter::PlatformConfiguration* platformConfiguration() {return _platformConfiguration;}
+    void setPlatformConfiguration(flutter::PlatformConfiguration* cfg) {_platformConfiguration=cfg;}
+    flutter::UIDartState::Context* context() {return _context;}
+    void setContext(flutter::UIDartState::Context* ctx){_context = ctx;}
+
     static double _getScaledFontSize(double unscaledFontSize, int64_t configurationId);
     static PlatformDispatcher& instance();
     static ChannelCallback _keyDataListener(KeyDataCallback onKeyData);
@@ -475,6 +490,9 @@ private:
     VoidCallback _onFrameDataChanged;
     ErrorCallback _onError;
     std::map<int64_t, double> _cachedFontSizes;
+
+    flutter::PlatformConfiguration* _platformConfiguration = nullptr;
+    flutter::UIDartState::Context* _context = nullptr;
 };
 
 } // namespace keels
