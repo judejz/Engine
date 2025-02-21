@@ -1,6 +1,8 @@
 #include <cmath>
 #include "matrix_utils.h"
 
+#include "flutter/lib/foundation/debug.h"
+
 namespace keels {
 
     std::optional<Offset> MatrixUtils::getAsTranslation(const Matrix4& transform) {
@@ -245,14 +247,6 @@ namespace keels {
         m.setRow(0, {0.0, 0.0, 0.0, offset.dx()});
         m.setRow(1, {0.0, 0.0, 0.0, offset.dy()});
         return m;
-    }
-
-
-    // TODO 待替换为 foundation\debug.dart中的 debugFormatDouble
-    std::string debugFormatDouble(double value) {
-        std::ostringstream oss;
-        oss << std::fixed << std::setprecision(2) << value;
-        return oss.str();
     }
 
     /// Returns a list of strings representing the given transform in a format
