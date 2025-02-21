@@ -2596,10 +2596,10 @@ RefPtr<FrameNode> FrameNode::GetAncestorNodeOfFrame(bool checkBoundary) const
 //     return pattern_->IsRenderBoundary();
 // }
 
-// const RefPtr<Pattern>& FrameNode::GetPattern() const
-// {
-//     return pattern_;
-// }
+const RefPtr<Pattern>& FrameNode::GetPattern() const
+{
+    return pattern_;
+}
 
 bool FrameNode::IsAtomicNode() const
 {
