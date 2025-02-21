@@ -297,7 +297,7 @@ TEST(LayerTest, ClipRectLayerTriggersNeedsAddToScene) {
       layer->setClipRect(unitRect);
     });
     checkNeedsAddToScene(layer, [&]() {
-      layer->setClipBehavior(Clip::antiAliasWithSaveLayer);
+      layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
     });
 }
 
@@ -307,7 +307,7 @@ TEST(LayerTest, ClipRRectLayerTriggersNeedsAddToScene) {
       layer->setClipRRect(RRect::fromRectAndRadius(unitRect, Radius::zero));
     });
     checkNeedsAddToScene(layer, [&]() {
-      layer->setClipBehavior(Clip::antiAliasWithSaveLayer);
+      layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
     });
 }
 
@@ -319,7 +319,7 @@ TEST(LayerTest, ClipPathTriggersNeedsAddToScene) {
         layer->setClipPath(newPath);
     });
     checkNeedsAddToScene(layer, [&]() {
-        layer->setClipBehavior(Clip::antiAliasWithSaveLayer);
+        layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
     });
 }
 

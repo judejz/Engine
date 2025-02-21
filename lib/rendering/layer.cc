@@ -625,7 +625,7 @@ std::string OffsetLayer::toString() {
 }
 
 ClipRectLayer::ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior) : clipRect_(clipRect), clipBehavior_(clipBehavior) {
-    assert(clipBehavior != Clip::none);
+    assert(clipBehavior != Clip::None);
 }
 
 std::optional<Rect> ClipRectLayer::getClipRect() const {
@@ -648,7 +648,7 @@ Clip ClipRectLayer::getClipBehavior() const {
 }
 
 void ClipRectLayer::setClipBehavior(Clip value) {
-    assert(value != Clip::none);
+    assert(value != Clip::None);
     if (value != clipBehavior_) {
         clipBehavior_ = value;
         markNeedsAddToScene();
@@ -668,7 +668,7 @@ std::string ClipRectLayer::toString() {
 }
 
 ClipRRectLayer::ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior) : clipRRect_(clipRRect), clipBehavior_ (clipBehavior) {
-    assert(clipBehavior != Clip::none);
+    assert(clipBehavior != Clip::None);
 }
 
 std::optional<RRect> ClipRRectLayer::getClipRRect() const {
@@ -695,7 +695,7 @@ Clip ClipRRectLayer::getClipBehavior() const {
 }
 
 void ClipRRectLayer::setClipBehavior(Clip value) {
-    assert(value != Clip::none);
+    assert(value != Clip::None);
     if (value != clipBehavior_) {
         clipBehavior_ = value;
         markNeedsAddToScene();
@@ -715,7 +715,7 @@ std::string ClipRRectLayer::toString() {
 }
 
 ClipPathLayer::ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior) : clipPath_(clipPath), clipBehavior_(clipBehavior) {
-    assert(clipBehavior != Clip::none);
+    assert(clipBehavior != Clip::None);
 }
 
 std::optional<Path> ClipPathLayer::getClipPath() const {
@@ -742,7 +742,7 @@ Clip ClipPathLayer::getClipBehavior() const {
 }
 
 void ClipPathLayer::setClipBehavior(Clip value) {
-    assert(value != Clip::none);
+    assert(value != Clip::None);
     if (value != clipBehavior_) {
         clipBehavior_ = value;
         Layer::markNeedsAddToScene();

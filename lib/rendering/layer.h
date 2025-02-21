@@ -516,7 +516,7 @@ class ClipRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rectangular clip.
     ClipRectLayer() = default;
-    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::hardEdge);
+    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::HardEdge);
     std::optional<Rect> getClipRect() const;
     void setClipRect(std::optional<Rect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -545,7 +545,7 @@ class ClipRRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rounded-rectangular clip.
     ClipRRectLayer() = default;
-    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::antiAlias);
+    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::AntiAlias);
     std::optional<RRect> getClipRRect() const;
     void setClipRRect(std::optional<RRect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -572,7 +572,7 @@ class ClipPathLayer : public ContainerLayer {
 public:
     // Creates a layer with a path-based clip.
     ClipPathLayer() = default;
-    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::antiAlias);
+    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::AntiAlias);
     std::optional<Path> getClipPath() const;
     void setClipPath(std::optional<Path> value);
     std::optional<Rect> describeClipBounds() override;

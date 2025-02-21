@@ -1,6 +1,7 @@
 #include <memory>
 #include <map>
 #include "object.h"
+#include "flutter/lib/ui/painting/canvas.h"
 
 namespace keels {
 
@@ -39,6 +40,342 @@ void _LocalSemanticsHandle::dispose() {
     } 
     _owner->_didDisposeSemanticsHandle();
 } 
+
+PaintingContext::PaintingContext(std::shared_ptr<ContainerLayer> containerLayer, const Rect& estimatedBounds)
+    : _containerLayer(containerLayer), _estimatedBounds(estimatedBounds) {}
+
+void PaintingContext::repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent) {
+    assert(child.getNeedsPaint());
+    _repaintCompositedChild(child, debugAlsoPaintedParent);
+}
+
+void PaintingContext::_repaintCompositedChild(
+    RenderObject& child,
+    bool debugAlsoPaintedParent,
+    std::shared_ptr<PaintingContext> childContext
+) {
+    assert(child.isRepaintBoundary());
+    // FIXME
+    // assert([&]() {
+    //     child.debugRegisterRepaintBoundaryPaint(debugAlsoPaintedParent, true);
+    //     return true;
+    // }());
+
+    // FIXME auto childLayer = std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    auto childLayer = std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    if (!childLayer) {
+        assert(debugAlsoPaintedParent);
+
+        assert(!child._layerHandle.getLayer());
+        // FIXME
+        // auto layer = child.updateCompositedLayer(nullptr);
+        // child._layerHandle = childLayer = layer;
+    } else {
+        // FIXME
+        // assert(debugAlsoPaintedParent || childLayer->attached);
+        Offset debugOldOffset;
+        // FIXME
+        // assert([&]() {
+        //     debugOldOffset = childLayer->offset;
+        //     return true;
+        // }());
+
+        childLayer->removeAllChildren();
+        // FIXME
+        // auto updatedLayer = child.updateCompositedLayer(childLayer);
+        // assert(updatedLayer == childLayer);
+        // assert(debugOldOffset == updatedLayer->offset);
+    }
+    child.setNeedsCompositedLayerUpdate(false);
+
+    assert(child._layerHandle.getLayer() == childLayer);
+    // assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+
+    // FIXME
+    //  assert([&]() {
+    //     childLayer->debugCreator = child.debugCreator ? child.debugCreator : child.runtimeType;
+    //     return true;
+    // }());
+
+    if (!childContext) {
+        childContext = std::make_shared<PaintingContext>(childLayer, child.getPaintBounds());
+    }
+
+    // FIXME
+    // child._paintWithContext(childContext.get(), Offset::zero);
+
+    assert(child._layerHandle.getLayer() == childLayer);
+    childContext->stopRecordingIfNeeded();
+}
+
+void PaintingContext::updateLayerProperties(RenderObject& child) {
+    assert(child.isRepaintBoundary() && child.getWasRepaintBoundary());
+    assert(!child.getNeedsPaint());
+    assert(child._layerHandle.getLayer());
+
+    // FIXME auto childLayer = std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    auto childLayer = std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    Offset debugOldOffset;
+    // FIXME
+    // assert([&]() {
+    //     debugOldOffset = childLayer->offset;
+    //     return true;
+    // }());
+
+    // FIXME
+    // auto updatedLayer = child.updateCompositedLayer(childLayer);
+    // assert(updatedLayer == childLayer);
+    // assert(debugOldOffset == updatedLayer->offset);
+    child.setNeedsCompositedLayerUpdate(false);
+}
+
+void PaintingContext::debugInstrumentRepaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> customContext) {
+    assert([&]() {
+        _repaintCompositedChild(child, debugAlsoPaintedParent, customContext);
+        return true;
+    }());
+}
+
+void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
+    assert([&]() {
+        // debugOnProfilePaint?.call(child);
+        return true;
+    }());
+
+    if (child.isRepaintBoundary()) {
+        stopRecordingIfNeeded();
+        _compositeChild(child, offset);
+    } else if (child.getWasRepaintBoundary()) {
+        // FIXME
+        // assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.layer));
+        // FIXME _layerHandle.layer
+        child._layerHandle.getLayer() = nullptr;
+        // FIXME
+        // child._paintWithContext(this, offset);
+    } else {
+        // FIXME
+        // child._paintWithContext(this, offset);
+    }
+}
+
+void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset) {
+    assert(!_isRecording);
+    assert(child.isRepaintBoundary());
+    assert(!_canvas || _canvas->getSaveCount() == 1);
+
+    if (child.getNeedsPaint() || !child.getWasRepaintBoundary()) {
+        repaintCompositedChild(child, true);
+    } else {
+        if (child.getNeedsCompositedLayerUpdate()) {
+            updateLayerProperties(child);
+        }
+
+        // FIXME
+        // assert([&]() {
+        //     child.debugRegisterRepaintBoundaryPaint();
+        //     child._layerHandle.layer->debugCreator = child.debugCreator ? child.debugCreator : &child;
+        //     return true;
+        // }());
+    }
+    // FIXME assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+
+    // FIXME auto childOffsetLayer = std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    auto childOffsetLayer = std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
+    childOffsetLayer->setOffset(offset);
+    appendLayer(childOffsetLayer);
+}
+
+void PaintingContext::appendLayer(std::shared_ptr<Layer> layer) {
+    assert(!_isRecording);
+    layer->remove();
+    _containerLayer->append(layer);
+}
+
+bool PaintingContext::isRecording() {
+    return _isRecording;
+}
+
+void PaintingContext::_startRecording() {
+    assert(!_isRecording);
+    // TODO fixme
+    // _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
+    _recorder = std::make_shared<flutter::PictureRecorder>();
+    // FIXME
+    // _canvas = std::make_shared<flutter::Canvas>(_recorder.get());
+    // TODO fixme
+    // _containerLayer->append(_currentLayer);
+    _isRecording = true;
+}
+
+void PaintingContext::stopRecordingIfNeeded() {
+    if (!_isRecording) {
+        return;
+    }
+    // TODO fixme
+    // _currentLayer->picture = _recorder->endRecording();
+    // _currentLayer = nullptr;
+    _recorder = nullptr;
+    _canvas = nullptr;
+    _isRecording = false;
+}
+
+flutter::Canvas& PaintingContext::getCanvas() {
+    if (!_canvas) {
+        _startRecording();
+    }
+    return *_canvas;
+}
+
+void PaintingContext::setIsComplexHint() {
+    if (!_currentLayer) {
+        _startRecording();
+    }
+
+    // FIXME
+    // _currentLayer->isComplexHint = true;
+}
+
+void PaintingContext::setWillChangeHint() {
+    if (!_currentLayer) {
+        _startRecording();
+    }
+    // FIXME
+    // _currentLayer->willChangeHint = true;
+}
+
+void PaintingContext::pushLayer(
+    std::shared_ptr<ContainerLayer> childLayer,
+    PaintingContextCallback painter,
+    const Offset& offset,
+    Rect* childPaintBounds
+) {
+    if (childLayer->hasChildren()) {
+        childLayer->removeAllChildren();
+    }
+    stopRecordingIfNeeded();
+    appendLayer(childLayer);
+    auto childContext = createChildContext(childLayer, childPaintBounds ? *childPaintBounds : _estimatedBounds);
+    painter(*(childContext.get()), offset);
+    childContext->stopRecordingIfNeeded();
+}
+
+std::shared_ptr<PaintingContext> PaintingContext::createChildContext(
+    std::shared_ptr<ContainerLayer> childLayer,
+    const Rect& bounds
+) {
+    return std::make_shared<PaintingContext>(childLayer, bounds);
+}
+
+std::shared_ptr<ClipRectLayer> PaintingContext::pushClipRect(bool needsCompositing, const Offset& offset, const Rect& clipRect, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipRectLayer> oldLayer) {
+    if (clipBehavior == Clip::None) {
+        painter(*this, offset);
+        return nullptr;
+    }
+    Rect offsetClipRect = clipRect.shift(offset);
+    if (needsCompositing) {
+        auto layer = oldLayer ? oldLayer : std::make_shared<ClipRectLayer>();
+        layer->setClipRect(offsetClipRect);
+        layer->setClipBehavior(clipBehavior);
+        pushLayer(layer, painter, offset, &offsetClipRect);
+        return layer;
+    } else {
+        // FIXME
+        // clipRectAndPaint(offsetClipRect, clipBehavior, offsetClipRect, [this, &painter, &offset]() {
+        //     painter(*this, offset);
+        // });
+        return nullptr;
+    }
+}
+
+std::shared_ptr<ClipRRectLayer> PaintingContext::pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipRRectLayer> oldLayer) {
+    if (clipBehavior == Clip::None) {
+        painter(*this, offset);
+        return nullptr;
+    }
+    Rect offsetBounds = bounds.shift(offset);
+    RRect offsetClipRRect = clipRRect.shift(offset);
+    if (needsCompositing) {
+        auto layer = oldLayer ? oldLayer : std::make_shared<ClipRRectLayer>();
+        layer->setClipRRect(offsetClipRRect);
+        layer->setClipBehavior(clipBehavior);
+        pushLayer(layer, painter, offset, &offsetBounds);
+        return layer;
+    } else {
+        // FIXME
+        // clipRRectAndPaint(offsetClipRRect, clipBehavior, offsetBounds, [this, &painter, &offset]() {
+        //     painter(*this, offset);
+        // });
+        return nullptr;
+    }
+}
+
+std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipPathLayer> oldLayer) {
+    if (clipBehavior == Clip::None) {
+        painter(*this, offset);
+        return nullptr;
+    }
+    Rect offsetBounds = bounds.shift(offset);
+    // FIXME
+    // Path offsetClipPath = clipPath.shift(offset);
+    if (needsCompositing) {
+        auto layer = oldLayer ? oldLayer : std::make_shared<ClipPathLayer>();
+        // FIXME
+        // layer->setClipPath(offsetClipPath);
+        layer->setClipBehavior(clipBehavior);
+        pushLayer(layer, painter, offset, &offsetBounds);
+        return layer;
+    } else {
+        // FIXME
+        // clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
+        //     painter(*this, offset);
+        // });
+        return nullptr;
+    }
+}
+
+std::shared_ptr<ColorFilterLayer> PaintingContext::pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer) {
+    auto layer = oldLayer ? oldLayer : std::make_shared<ColorFilterLayer>();
+    layer->setColorFilter(colorFilter);
+    pushLayer(layer, painter, offset);
+    return layer;
+}
+
+std::shared_ptr<TransformLayer> PaintingContext::pushTransform(bool needsCompositing, const Offset& offset, const Matrix4& transform, PaintingContextCallback painter, std::shared_ptr<TransformLayer> oldLayer) {
+    Matrix4 effectiveTransform = Matrix4::translationValues(offset.dx(), offset.dy(), 0.0);
+    effectiveTransform.multiply(transform);
+    effectiveTransform.translate(-offset.dx(), -offset.dy());
+    if (needsCompositing) {
+        auto layer = oldLayer ? oldLayer : std::make_shared<TransformLayer>(transform, offset);
+        layer->setTransform(effectiveTransform);
+        // FIXME
+        // pushLayer(layer, painter, offset, &MatrixUtils::inverseTransformRect(effectiveTransform, _estimatedBounds));
+        return layer;
+    } else {
+        _canvas->save();
+        // FIXME
+        // _canvas->transform(effectiveTransform);
+        painter(*this, offset);
+        _canvas->restore();
+        return nullptr;
+    }
+}
+
+std::shared_ptr<OpacityLayer> PaintingContext::pushOpacity(const Offset& offset, int alpha, PaintingContextCallback painter, std::shared_ptr<OpacityLayer> oldLayer) {
+    auto layer = oldLayer ? oldLayer : std::make_shared<OpacityLayer>();
+    layer->setAlpha(alpha);
+    layer->setOffset(offset);
+    pushLayer(layer, painter, Offset::zero);
+    return layer;
+}
+
+std::string PaintingContext::toString() const {
+    return "PaintingContext";
+    // TODO
+    // return "PaintingContext#" + std::to_string(reinterpret_cast<uintptr_t>(this)) + "(layer: " + _containerLayer->toString() + ", canvas bounds: " + _estimatedBounds.toString() + ")";
+}
+// paintingcontext
 
 RenderObject::RenderObject() { 
   // 如果启用了 Flutter 内存分配记录功能 
@@ -1272,7 +1609,25 @@ void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfigura
 //   }); 
 // }
 
+bool RenderObject::getNeedsPaint() {
+    return _needsPaint;
+}
 
+void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate) {
+    _needsCompositedLayerUpdate = needsCompositedLayerUpdate;
+}
+
+bool RenderObject::getWasRepaintBoundary() {
+    return _wasRepaintBoundary;
+}
+
+bool RenderObject::getNeedsCompositedLayerUpdate() {
+    return _needsCompositedLayerUpdate;
+}
+
+// LayerHandle<ContainerLayer> getLayerHandle() {
+//     return _layerHandle;
+// };
 
 } // namespace keels
 

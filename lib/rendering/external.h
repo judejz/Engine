@@ -19,6 +19,7 @@
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/ui/painting/canvas.h"
 namespace keels {
 // gestures/events.dart
 struct PointerEvent{
@@ -198,13 +199,6 @@ struct ChildType {
     int64_t x;
 };
 
-enum class Clip {
-    hardEdge,
-    antiAlias,
-    antiAliasWithSaveLayer,
-    none
-};
-
 class Picture {
 public:
     Picture(const std::string& description) : _description(description) {
@@ -340,11 +334,6 @@ public:
     // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
 };
 
-class PaintingContext {
-    public:
-    virtual ~PaintingContext() = default;
-};
-
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
@@ -374,6 +363,50 @@ class SemanticsNode {
 class HitTestEntry {
     public:
     virtual ~HitTestEntry() = default;
+};
+
+enum Clip {
+    None,
+    HardEdge,
+    AntiAlias,
+    AntiAliasWithSaveLayer
+};
+
+/// Clip utilities used by [PaintingContext].
+class ClipContextMock {
+public:
+    virtual ~ClipContextMock() = default;
+
+    /// The canvas on which to paint.
+    virtual flutter::Canvas& getCanvas() = 0;
+
+    void clipAndPaint(
+
+    );
+
+    /// Clip [canvas] with [Path] according to [Clip] and then paint. [canvas] is
+    /// restored to the pre-clip status afterwards.
+    ///
+    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+    void clipPathAndPaint(
+
+    );
+
+    /// Clip [canvas] with [Path] according to `rrect` and then paint. [canvas] is
+    /// restored to the pre-clip status afterwards.
+    ///
+    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+    void clipRRectAndPaint(
+
+    );
+
+    /// Clip [canvas] with [Path] according to `rect` and then paint. [canvas] is
+    /// restored to the pre-clip status afterwards.
+    ///
+    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
+    void clipRectAndPaint(
+
+    );
 };
 
 enum class BlendMode {
