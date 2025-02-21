@@ -317,10 +317,22 @@ public:
     }
 };
 
+class ChildSemanticsConfigurationsDelegate {
+    public:
+    virtual ~ChildSemanticsConfigurationsDelegate() = default;
+};
+
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
     bool isSemanticBoundary = false;
+    bool explicitChildNodes = false;
+
+    ChildSemanticsConfigurationsDelegate* getChildSemanticsConfigurationsDelegate() {
+        return _childConfigurationsDelegate;
+    }
+private:
+    ChildSemanticsConfigurationsDelegate* _childConfigurationsDelegate;
 };
 
 class SemanticsEvent {
@@ -341,6 +353,11 @@ class _InterestingSemanticsFragment {
 class SemanticsNode {
     public:
     virtual ~SemanticsNode() = default;
+    bool isMergedIntoParent() {
+        return false;
+    }
+    void sendEvent(const SemanticsEvent& semanticsEvent) {}
+    void sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {}
 };
 
 class EdgeInsetsGeometry {
@@ -433,6 +450,11 @@ enum class TextBaseline {
 class MatrixUtils {
 public:
     static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
+};
+
+class SemanticsOwner {
+    public:
+    virtual ~SemanticsOwner() = default;
 };
 
 } // namespace keels
