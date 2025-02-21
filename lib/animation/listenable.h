@@ -41,6 +41,8 @@ public:
 
     // Create a merged Listenable that notifies when any of the Listenable objects trigger
     static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
+
+    virtual std::string toString() const = 0;
 };
 
 // Define ValueListenable interface
@@ -61,7 +63,7 @@ public:
     void addListener(VoidCallback listener) override;
     void removeListener(VoidCallback listener) override;
 
-    std::string toString() const;
+    std::string toString() const override;
 
 private:
     std::vector<std::shared_ptr<Listenable>> _children;
@@ -85,7 +87,7 @@ public:
     // Remove a listener
     void removeListener(VoidCallback listener) override;
 
-    std::string toString() const;
+    std::string toString() const override;
 
 private:
     T _value;

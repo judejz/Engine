@@ -331,5 +331,8 @@ private:
     std::vector<Offset> controlPoints_;
     [[maybe_unused]] double tension_;
 };
-}
+
+static const Curve _linearCurve_ = Linear();
+
+}   // namespace keels
 #endif // CURVES_H

@@ -4,12 +4,12 @@
 #include <functional>
 #include <string>
 #include <memory>
-// #include "tween.h"
 #include "listenable.h"
 
 namespace keels {
 /// The status of an animation.
 enum class AnimationStatus {
+    unknown = 0,// Animation is unknown
     dismissed,  // Animation is stopped at the beginning
     forward,    // Animation runs from start to end
     reverse,    // Animation runs from end to start
@@ -63,7 +63,7 @@ public:
     // }
 
     /// Returns a string representation of the animation.
-    virtual std::string toString() const {
+    std::string toString() const override {
         return "Animation(" + toStringDetails() + ")";
     }
 
@@ -74,14 +74,7 @@ public:
             case AnimationStatus::reverse:   return "◀";
             case AnimationStatus::completed: return "⏭";
             case AnimationStatus::dismissed: return "⏮";
-        }
-    }
-
-protected:
-    /// Notifies all listeners that the value has changed.
-    void notifyListeners() {
-        for (const auto& listener : valueListeners_) {
-            listener();
+            default: return "unknown";
         }
     }
 

@@ -6,7 +6,7 @@
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/paint.h"
 #include "flutter/lib/base/geometry.h"          // class RRect Rect
-#include "flutter/lib/animation/listenable.h"   // struct VoidCallback
+#include "../animation/listenable.h"   // struct VoidCallback
 
 namespace keels {
 
