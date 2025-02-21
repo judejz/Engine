@@ -5,7 +5,6 @@ namespace keels {
 void PointerSignalResolver::registerCallback(std::shared_ptr<PointerSignalEvent> event, std::shared_ptr<PointerSignalResolvedCallback> callback) {
     // Ensure the current event is empty or the same as the incoming event
     assert(!_currentEvent || _isSameEvent(_currentEvent, event));
-
     // If a callback is already registered, ignore subsequent registrations
     if (_firstRegisteredCallback) {
         return;
@@ -26,9 +25,9 @@ void PointerSignalResolver::resolve(std::shared_ptr<PointerSignalEvent> event) {
     // Ensure the current event is the same as the incoming event
     assert(_isSameEvent(_currentEvent, event));
 
-    if (_firstRegisteredCallback && !_currentEvent) {
+    if (_firstRegisteredCallback && _currentEvent) {
         // Call the first registered callback
-        (*_firstRegisteredCallback)(*_currentEvent);
+        (*_firstRegisteredCallback)(_currentEvent);
     } else {
         std::cerr << "Error while resolving a PointerSignalEvent. "  << std::endl;
     }
