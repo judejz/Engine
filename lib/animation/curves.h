@@ -1,5 +1,5 @@
-#ifndef CURVES_H
-#define CURVES_H
+#ifndef FLUTTER_LIB_ANIMATION_CURVES_H
+#define FLUTTER_LIB_ANIMATION_CURVES_H
 
 #include <cmath>
 #include <vector>
@@ -332,7 +332,7 @@ private:
     [[maybe_unused]] double tension_;
 };
 
-static const Curve _linearCurve_ = Linear();
+static const Curve _linearCurve_;
 
 }   // namespace keels
 #endif // CURVES_H

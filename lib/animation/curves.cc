@@ -4,6 +4,9 @@ namespace keels{
 Curve Curve::flipped() const {
     return FlippedCurve(*this);
 }
+
+_linearCurve_ = Linear();
+
 // Global easing curve instances
 const Linear linearCurve;
 const Cubic cubicCurve(0.25, 0.1, 0.25, 1.0);

@@ -1,5 +1,5 @@
-#ifndef ANIMATION_H
-#define ANIMATION_H
+#ifndef FLUTTER_LIB_ANIMATION_ANIMATION_H
+#define FLUTTER_LIB_ANIMATION_ANIMATION_H
 
 #include <functional>
 #include <string>

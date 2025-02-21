@@ -1,6 +1,6 @@
 // animation_controller.h
-#ifndef ANIMATION_CONTROLLER_H
-#define ANIMATION_CONTROLLER_H
+#ifndef FLUTTER_LIB_ANIMATION_ANIMATION_CONTROLLER_H
+#define FLUTTER_LIB_ANIMATION_ANIMATION_CONTROLLER_H
 
 #include <memory>
 #include <functional>
@@ -10,11 +10,11 @@
 #include "animation.h"
 #include "curves.h"
 #include "listener_helpers.h"
-#include "../scheduler/ticker.h"
-#include "../physics/simulation.h"
-#include "../physics/spring_simulation.h"
-#include "../physics/tolerance.h"
-#include "../base/duration.h"
+#include "flutter/lib/scheduler/ticker.h"
+#include "flutter/lib/physics/simulation.h"
+#include "flutter/lib/physics/spring_simulation.h"
+#include "flutter/lib/physics/tolerance.h"
+#include "flutter/lib/base/duration.h"
 
 namespace keels {
 

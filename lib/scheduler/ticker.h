@@ -8,8 +8,6 @@
 #include <atomic>
 #include <optional>
 
-// #include "../animation/listenable.h"
-
 namespace keels {
 
 using TickerCallback = std::function<void(std::chrono::milliseconds)>;

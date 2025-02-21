@@ -1,5 +1,5 @@
-#ifndef SIMULATION_H
-#define SIMULATION_H
+#ifndef FLUTTER_LIB_PHYSICS_SIMULATION_H
+#define FLUTTER_LIB_PHYSICS_SIMULATION_H
 
 #include <string>
 #include <typeinfo>

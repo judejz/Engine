@@ -1,5 +1,5 @@
-#ifndef TWEEN_SEQUENCE_H
-#define TWEEN_SEQUENCE_H
+#ifndef FLUTTER_LIB_ANIMATION_TWEEN_SEQUENCE_H
+#define FLUTTER_LIB_ANIMATION_TWEEN_SEQUENCE_H
 
 #include <vector>
 #include <stdexcept>

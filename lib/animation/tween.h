@@ -1,5 +1,5 @@
-#ifndef TWEEN_H
-#define TWEEN_H
+#ifndef FLUTTER_LIB_ANIMATION_TWEEN_H
+#define FLUTTER_LIB_ANIMATION_TWEEN_H
 
 #include <functional>
 #include <memory>
@@ -10,7 +10,7 @@
 #include <cstdint>
 
 #include "animation.h"
-#include "../base/geometry.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
 
