@@ -66,6 +66,7 @@ public:
     bool hasNaN() const;
 
     bool operator==(const Offset& other) const;
+    bool operator!=(const Offset& other) const;
     size_t hashCode() const;
     std::string toString() const;
 };

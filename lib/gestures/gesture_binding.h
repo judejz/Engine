@@ -190,7 +190,7 @@ private:
     Duration _lastEventTime = Duration::Zero();
 
     // Callback used to handle pointer events.
-    _HandleEventCallback _handlePointerEvent;
+    HandleEventCallback _handlePointerEvent;
 
     // Callback used to handle sample time changes.
     _HandleSampleTimeChangedCallback _handleSampleTimeChanged;
@@ -205,7 +205,7 @@ private:
     Duration _samplingInterval;
 
     // Resamplers used to filter incoming pointer events.
-    std::unordered_map<int, std::unique_ptr<PointerResampler>> _resamplers;
+    std::unordered_map<int, std::unique_ptr<PointerEventResampler>> _resamplers;
 };
 
 class GestureBinding : public BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
