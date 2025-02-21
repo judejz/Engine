@@ -2,10 +2,9 @@
 #include "binding.h"
 #include <iostream>  // 只在源文件中包含
 
-namespace keels {
-// TODO 待适配， foundation/contants.dart 的 kReleaseMode
-const bool kReleaseMode = false;
+#include "flutter/lib/foundation/constants.h"
 
+namespace keels {
 const bool kProfilePlatformChannels = false;
 
 bool debugProfilePlatformChannels = false;
@@ -35,10 +34,6 @@ void ProfiledBinaryMessenger::setMessageHandler(const std::string& channel, std:
         proxy->setMessageHandler(channel, nullptr);
     }
 }
-
-// TODO 后续适配为 foundation\constans.dart
-const bool kIsWeb = false;
-
 
 std::shared_ptr<BinaryMessenger> findBinaryMessenger() {
     if (!kIsWeb && ServicesBinding::getRootIsolateToken()){
