@@ -319,7 +319,7 @@ TEST(LayerTest, ClipPathTriggersNeedsAddToScene) {
         layer->setClipPath(newPath);
     });
     checkNeedsAddToScene(layer, [&]() {
-        layer->setClipBehavior(Clip::antiAliasWithSaveLayer);
+        layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
     });
 }
 

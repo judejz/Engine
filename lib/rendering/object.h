@@ -205,7 +205,7 @@ public:
     std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
 
     /// Blend further painting with a color filter.
-    std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, const ColorFilter& colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
+    std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
 
     /// Transform further painting using a matrix.
     std::shared_ptr<TransformLayer> pushTransform(bool needsCompositing, const Offset& offset, const Matrix4& transform, PaintingContextCallback painter, std::shared_ptr<TransformLayer> oldLayer = nullptr);

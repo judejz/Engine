@@ -335,7 +335,7 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
     }
 }
 
-std::shared_ptr<ColorFilterLayer> PaintingContext::pushColorFilter(const Offset& offset, const ColorFilter& colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer) {
+std::shared_ptr<ColorFilterLayer> PaintingContext::pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer) {
     auto layer = oldLayer ? oldLayer : std::make_shared<ColorFilterLayer>();
     layer->setColorFilter(colorFilter);
     pushLayer(layer, painter, offset);
@@ -1611,11 +1611,11 @@ void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfigura
 
 bool RenderObject::getNeedsPaint() {
     return _needsPaint;
-};
+}
 
 void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate) {
     _needsCompositedLayerUpdate = needsCompositedLayerUpdate;
-};
+}
 
 bool RenderObject::getWasRepaintBoundary() {
     return _wasRepaintBoundary;
