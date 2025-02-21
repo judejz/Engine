@@ -31,6 +31,7 @@ class HitTestResult {
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
+    info
 };
 
 // Keels/packages/flutter/lib/src/foundation/change_notifier.dart
@@ -250,13 +251,30 @@ public:
 
 class Path {
 public:
-    Rect getBounds() { 
-        Rect rect(0, 0, 0, 0);
-        return rect;
+    Path() = default;
+    Rect getBounds() {
+        return rect_;
     }
     bool operator==(const Path& other) const {
         return false;
     }
+
+    void addRect(Rect value) {
+        rect_ = value;
+    }
+
+    Rect rect_ = Rect::zero;
+};
+
+enum class BlendMode;
+
+class Color {
+public:
+    Color(int value) {
+        value_ = value & 0xFFFFFFFF;
+    } 
+
+    int value_;
 };
 
 class ColorFilter {
@@ -264,6 +282,11 @@ public:
     bool operator==(const ColorFilter& other) const {
         return false;
     }
+
+    ColorFilter(Color color, BlendMode blendMode) : color_(color), blendMode_(blendMode) {}
+
+    Color color_;
+    BlendMode blendMode_;
 };
 
 class Image {
@@ -351,6 +374,38 @@ class SemanticsNode {
 class HitTestEntry {
     public:
     virtual ~HitTestEntry() = default;
+};
+
+enum class BlendMode {
+    clear,
+    src,
+    dst,
+    srcOver,
+    dstOver,
+    srcIn,
+    dstIn,
+    srcOut,
+    dstOut,
+    srcATop,
+    dstATop,
+    Xor,
+    plus,
+    modulate,
+    screen,
+    overlay,
+    darken,
+    lighten,
+    colorDodge,
+    colorBurn,
+    hardLight,
+    softLight,
+    difference,
+    exclusion,
+    multiply,
+    hue,
+    saturation,
+    color,
+    luminosity
 };
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

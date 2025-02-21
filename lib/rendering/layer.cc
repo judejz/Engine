@@ -563,8 +563,8 @@ void ContainerLayer::addChildrenToScene(SceneBuilder& builder) {
     }
 }
 
-void ContainerLayer::applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform) {
-    assert(child != std::nullopt);
+void ContainerLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {
+    assert(child != nullptr);
 }
 
 std::vector<std::shared_ptr<Layer>> ContainerLayer::depthFirstIterateChildren() {
@@ -602,8 +602,8 @@ void OffsetLayer::setOffset(Offset value) {
     offset_ = value;
 }
 
-void OffsetLayer::applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform) {
-    assert(child != std::nullopt);
+void OffsetLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {
+    assert(child != nullptr);
     transform.translate(getOffset().dx(), getOffset().dy(), 0.0);
 }
 
@@ -761,16 +761,16 @@ std::string ClipPathLayer::toString() {
     return "ClipPathLayer()";
 }
 
-ColorFilterLayer::ColorFilterLayer(std::optional<ColorFilter> colorFilter) : colorFilter_(colorFilter) {}
+ColorFilterLayer::ColorFilterLayer(std::shared_ptr<ColorFilter> colorFilter) : colorFilter_(std::move(colorFilter)) {}
 
-std::optional<ColorFilter> ColorFilterLayer::getColorFilter() const {
+std::shared_ptr<ColorFilter> ColorFilterLayer::getColorFilter() const {
     return colorFilter_;
 }
 
-void ColorFilterLayer::setColorFilter(std::optional<ColorFilter> value) {
-    assert(value != std::nullopt);
+void ColorFilterLayer::setColorFilter(std::shared_ptr<ColorFilter> value) {
+    assert(value != nullptr);
     if (!(value == colorFilter_)) {
-        colorFilter_ = value;
+        colorFilter_ = std::move(value);
         Layer::markNeedsAddToScene();
     }
 }
@@ -785,6 +785,34 @@ void ColorFilterLayer::debugFillProperties() const{
 
 std::string ColorFilterLayer::toString() {
     return "ColorFilterLayer()";
+}
+
+ImageFilterLayer::ImageFilterLayer(
+    std::shared_ptr<flutter::ImageFilter> imageFilter, const Offset& offset
+) : OffsetLayer(offset), imageFilter_(std::move(imageFilter)) {}
+
+std::shared_ptr<flutter::ImageFilter> ImageFilterLayer::getImageFilter() const {
+    return imageFilter_;
+}
+
+void ImageFilterLayer::setImageFilter(std::shared_ptr<flutter::ImageFilter> value) {
+    assert(value != nullptr);
+    if (value != imageFilter_) {
+        imageFilter_ = std::move(value);
+        markNeedsAddToScene();
+    }
+}
+
+// TODO depend on SceneBuilder.pushImageFilter and ui.ImageFilterEngineLayer
+void ImageFilterLayer::addToScene(SceneBuilder& builder){
+}
+
+//TODO depend on DiagnosticPropertiesBuilder
+void ImageFilterLayer::debugFillProperties() const {
+}
+
+std::string ImageFilterLayer::toString() {
+    return "ImageFilterLayer()";
 }
 
 TransformLayer::TransformLayer(
@@ -809,8 +837,8 @@ void TransformLayer::setTransform(std::optional<Matrix4> value) {
 void TransformLayer::addToScene(SceneBuilder& builder) {
 }
 
-void TransformLayer::applyTransform(std::optional<std::shared_ptr<Layer>> child, Matrix4 transform) {
-    assert(child != std::nullopt);
+void TransformLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {
+    assert(child != nullptr);
     assert(lastEffectiveTransform_ != std::nullopt || getTransform() != std::nullopt);
     if (lastEffectiveTransform_ == std::nullopt) {
       transform.multiply(getTransform().value());
@@ -854,5 +882,340 @@ void OpacityLayer::debugFillProperties() const {
 
 std::string OpacityLayer::toString() {
     return "OpacityLayer()";
+}
+
+ShaderMaskLayer::ShaderMaskLayer(
+    std::shared_ptr<flutter::Shader> shader,
+    std::shared_ptr<Rect> maskRect,
+    std::optional<BlendMode> blendMode
+) : shader_(std::move(shader)), maskRect_(std::move(maskRect)), blendMode_(blendMode) {}
+
+std::shared_ptr<flutter::Shader> ShaderMaskLayer::shader() const {
+    return shader_;
+}
+
+void ShaderMaskLayer::setShader(std::shared_ptr<flutter::Shader> value) {
+    if (value != shader_) {
+        shader_ = std::move(value);
+        markNeedsAddToScene();
+    }
+}
+
+std::shared_ptr<Rect> ShaderMaskLayer::maskRect() const {
+    return maskRect_;
+}
+
+void ShaderMaskLayer::setMaskRect(std::shared_ptr<Rect> value) {
+    if (value != maskRect_) {
+        maskRect_ = std::move(value);
+        markNeedsAddToScene();
+    }
+}
+
+std::optional<BlendMode> ShaderMaskLayer::blendMode() const {
+    return blendMode_;
+}
+
+void ShaderMaskLayer::setBlendMode(std::optional<BlendMode> value) {
+    if (value != blendMode_) {
+        blendMode_ = value;
+        markNeedsAddToScene();
+    }
+}
+
+// TODO SceneBuilder.pushShaderMask
+void ShaderMaskLayer::addToScene(SceneBuilder& builder) {
+}
+
+// TODO DiagnosticPropertiesBuilder
+void ShaderMaskLayer::debugFillProperties() const {
+}
+
+std::string ShaderMaskLayer::toString() {
+    return "ShaderMaskLayer()";
+}
+
+BackdropFilterLayer::BackdropFilterLayer(
+    std::shared_ptr<flutter::ImageFilter> filter,
+    BlendMode blendMode
+) : filter_(std::move(filter)), blendMode_(blendMode) {}
+
+std::shared_ptr<flutter::ImageFilter> BackdropFilterLayer::filter() const {
+    return filter_;
+}
+
+void BackdropFilterLayer::setFilter(std::shared_ptr<flutter::ImageFilter> value) {
+    if (value != filter_) {
+        filter_ = std::move(value);
+        markNeedsAddToScene();
+    }
+}
+
+BlendMode BackdropFilterLayer::blendMode() const {
+    return blendMode_;
+}
+
+void BackdropFilterLayer::setBlendMode(BlendMode value) {
+    if (value != blendMode_) {
+        blendMode_ = value;
+        markNeedsAddToScene();
+    }
+}
+
+// TODO SceneBuilder.pushBackdropFilter and ui.BackdropFilterEngineLayer
+void BackdropFilterLayer::addToScene(SceneBuilder& builder) {
+}
+
+// TODO DiagnosticPropertiesBuilder
+void BackdropFilterLayer::debugFillProperties() const {
+}
+
+std::string BackdropFilterLayer::toString() {
+    return "BackdropFilterLayer()";
+}
+
+LayerLink::LayerLink() = default;
+
+std::shared_ptr<LeaderLayer> LayerLink::getLeader() const {
+    return leader_;
+}
+
+void LayerLink::registerLeader(std::shared_ptr<LeaderLayer> leader) {
+    assert(leader_ != leader);
+    // TODO assert(lambda function) simple implementation:
+    if (leader_) {
+        debugPreviousLeaders_.insert(leader_);
+        debugScheduleLeadersCleanUpCheck();
+    }
+    leader_ = std::move(leader);
+}
+
+void LayerLink::unregisterLeader(std::shared_ptr<LeaderLayer> leader) {
+    if (leader_ == leader) {
+        leader_ = nullptr;
+    } else {
+        assert(debugPreviousLeaders_.erase(leader) > 0);
+    }
+}
+
+void LayerLink::debugScheduleLeadersCleanUpCheck() {
+    assert(!debugPreviousLeaders_.empty());
+    // TODO assert(lambda function) simple implementation:
+    if (!debugLeaderCheckScheduled_) {
+        debugLeaderCheckScheduled_ = true;
+        // TODO SchedulerBinding.instance
+        SchedulerBinding instance;
+        instance.addPostFrameCallback([&](Duration timeStamp) {
+            debugLeaderCheckScheduled_ = false;
+            assert(debugPreviousLeaders_.empty());
+        }, "LayerLink.leadersCleanUpCheck");
+    }
+}
+
+std::string LayerLink::toString(DiagnosticLevel minLevel) const {
+    return "LayerLink(" + std::string((leader_ ? "<linked>" : "<dangling>")) + ")";
+}
+
+LeaderLayer::LeaderLayer(std::shared_ptr<LayerLink> link, const Offset& offset)
+    : link_(std::move(link)), offset_(offset) {
+    assert(link_ != nullptr);
+}
+
+std::shared_ptr<LayerLink> LeaderLayer::getLink() const {
+    return link_;
+}
+
+void LeaderLayer::setLink(std::shared_ptr<LayerLink> value) {
+    if (link_ == value) {
+        return;
+    }
+    if (getAttached()) {
+        link_->unregisterLeader(std::static_pointer_cast<LeaderLayer>(shared_from_this()));
+        value->registerLeader(std::static_pointer_cast<LeaderLayer>(shared_from_this()));
+    }
+    link_ = std::move(value);
+}
+
+Offset LeaderLayer::getOffset() const {
+    return offset_;
+}
+
+void LeaderLayer::setOffset(const Offset& value) {
+    if (value == offset_) {
+        return;
+    }
+    offset_ = value;
+    if (!getAlwaysNeedsAddToScene()) {
+        markNeedsAddToScene();
+    }
+}
+
+void LeaderLayer::attach(void* owner) {
+    ContainerLayer::attach(owner);
+    link_->registerLeader(std::static_pointer_cast<LeaderLayer>(shared_from_this()));
+}
+
+void LeaderLayer::detach() {
+    link_->unregisterLeader(std::static_pointer_cast<LeaderLayer>(shared_from_this()));
+    ContainerLayer::detach();
+}
+
+// TODO depend on SceneBuilder.pushTransform and ui.TransformEngineLayer
+void LeaderLayer::addToScene(SceneBuilder& builder) {
+}
+
+void LeaderLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {
+    if (!(offset_ == Offset::zero)) {
+        transform.translate(offset_.dx(), offset_.dy());
+    }
+}
+
+// TODO depend on DiagnosticPropertiesBuilder
+void LeaderLayer::debugFillProperties() const {
+}
+
+std::string LeaderLayer::toString() {
+    return "LeaderLayer()";
+}
+
+FollowerLayer::FollowerLayer(
+    std::shared_ptr<LayerLink> link,
+    bool showWhenUnlinked,
+    const Offset& unlinkedOffset,
+    const Offset& linkedOffset
+) : link(std::move(link)), showWhenUnlinked(showWhenUnlinked), unlinkedOffset(unlinkedOffset),
+      linkedOffset(linkedOffset) {}
+
+// TODO depend on SceneBuilder.pushTransform and ui.TransformEngineLayer
+void FollowerLayer::addToScene(SceneBuilder& builder) {
+}
+
+void FollowerLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {
+    assert(child != nullptr);
+    if (lastTransform_) {
+        transform.multiply(*lastTransform_);
+    } else {
+        transform.translate(unlinkedOffset.value().dx(), unlinkedOffset.value().dy());
+    }
+}
+
+// TODO depend on DiagnosticPropertiesBuilder
+void FollowerLayer::debugFillProperties() const {
+}
+
+bool FollowerLayer::getAlwaysNeedsAddToScene() const {
+    return true;
+}
+
+// TODO depend on Matrix4::tryInvert and Vector4
+std::optional<Offset> FollowerLayer::transformOffset(const Offset& localPosition) {
+    if (inverseDirty_) {
+        // invertedTransform_ = Matrix4::tryInvert(*getLastTransform());
+        inverseDirty_ = false;
+    }
+    if (!invertedTransform_) {
+        return std::nullopt;
+    }
+    // auto vector = Vector4(localPosition.dx(), localPosition.dy(), 0.0, 1.0);
+    // auto result = invertedTransform_->transform(vector);
+    // return Offset(result[0] - linkedOffset.value().dx(), result[1] - linkedOffset.value().dy());
+    return std::nullopt;
+}
+
+void FollowerLayer::establishTransform() {
+    lastTransform_ = nullptr;
+    auto leader = link->getLeader();
+    if (!leader) {
+        return;
+    }
+    assert(leader->getOwner() == getOwner());
+
+    std::vector<std::shared_ptr<ContainerLayer>> forwardLayers = { leader };
+    std::vector<std::shared_ptr<ContainerLayer>> inverseLayers = { std::static_pointer_cast<FollowerLayer>(shared_from_this()) };
+
+    auto ancestor = pathsToCommonAncestor(leader, std::static_pointer_cast<FollowerLayer>(shared_from_this()), forwardLayers, inverseLayers);
+    assert(ancestor != nullptr);
+    assert(debugCheckLeaderBeforeFollower(forwardLayers, inverseLayers));
+
+    auto forwardTransform = collectTransformForLayerChain(forwardLayers);
+    leader->applyTransform(nullptr, *forwardTransform);
+    forwardTransform->translate(linkedOffset.value().dx(), linkedOffset.value().dy());
+
+    auto inverseTransform = collectTransformForLayerChain(inverseLayers);
+    if (inverseTransform->invert() == 0.0) {
+        return;
+    }
+    inverseTransform->multiply(*forwardTransform);
+    lastTransform_ = inverseTransform;
+    inverseDirty_ = true;
+}
+
+std::shared_ptr<Matrix4> FollowerLayer::getLastTransform() {
+    if (!lastTransform_) {
+        return nullptr;
+    }
+    auto result = Matrix4::translationValues(-lastOffset_.value().dx(), -lastOffset_.value().dy(), 0.0);
+    result.multiply(*lastTransform_);
+    return std::make_shared<Matrix4>(result);
+}
+
+std::shared_ptr<Matrix4> FollowerLayer::collectTransformForLayerChain(const std::vector<std::shared_ptr<ContainerLayer>>& layers) {
+    auto result = Matrix4::identity();
+    for (int i = layers.size() - 1; i > 0; --i) {
+        if(layers[i]) {
+            layers[i]->applyTransform(layers[i - 1], result);
+        }
+    }
+    return std::make_shared<Matrix4>(result);
+}
+
+std::shared_ptr<Layer> FollowerLayer::pathsToCommonAncestor(
+    std::shared_ptr<Layer> a,
+    std::shared_ptr<Layer> b,
+    std::vector<std::shared_ptr<ContainerLayer>>& ancestorsA,
+    std::vector<std::shared_ptr<ContainerLayer>>& ancestorsB
+) {
+    if (!a || !b) {
+        return nullptr;
+    }
+    if (a == b) {
+        return a;
+    }
+    if (a->getDepth() < b->getDepth()) {
+        ancestorsB.push_back(b->getParent());
+        return pathsToCommonAncestor(a, b->getParent(), ancestorsA, ancestorsB);
+    } else if (a->getDepth() > b->getDepth()) {
+        ancestorsA.push_back(a->getParent());
+        return pathsToCommonAncestor(a->getParent(), b, ancestorsA, ancestorsB);
+    }
+    ancestorsA.push_back(a->getParent());
+    ancestorsB.push_back(b->getParent());
+    return pathsToCommonAncestor(a->getParent(), b->getParent(), ancestorsA, ancestorsB);
+}
+
+bool FollowerLayer::debugCheckLeaderBeforeFollower(
+    const std::vector<std::shared_ptr<ContainerLayer>>& leaderToCommonAncestor,
+    const std::vector<std::shared_ptr<ContainerLayer>>& followerToCommonAncestor
+) {
+    if (followerToCommonAncestor.size() <= 1) {
+        return false;
+    }
+    if (leaderToCommonAncestor.size() <= 1) {
+        return true;
+    }
+    auto leaderSubtreeBelowAncestor = leaderToCommonAncestor[leaderToCommonAncestor.size() - 2];
+    auto followerSubtreeBelowAncestor = followerToCommonAncestor[followerToCommonAncestor.size() - 2];
+    auto sibling = leaderSubtreeBelowAncestor;
+    while (sibling) {
+        if (sibling == followerSubtreeBelowAncestor) {
+            return true;
+        }
+        sibling = std::static_pointer_cast<ContainerLayer>(sibling->getNextSibling());
+    }
+    return false;
+}
+
+std::string FollowerLayer::toString() {
+    return "FollowerLayer()";
 }
 } // namespace keels
