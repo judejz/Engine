@@ -64,7 +64,7 @@ namespace keels {
         bool locked() const;
 
         // Called by [lockEvents] when events get unlocked.
-        void unlocked();
+        virtual void unlocked();
 
         bool getDebugConstructed();
 
