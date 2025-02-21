@@ -92,7 +92,8 @@ void PaintingContext::_repaintCompositedChild(
     child.setNeedsCompositedLayerUpdate(false);
 
     assert(child._layerHandle.getLayer() == childLayer);
-    assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    // assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
 
     // FIXME
     //  assert([&]() {
@@ -176,8 +177,8 @@ void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset)
         //     return true;
         // }());
     }
-    // FIXME _layerHandle
-    assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    // FIXME assert(std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
 
     // FIXME auto childOffsetLayer = std::dynamic_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
     auto childOffsetLayer = std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer());
