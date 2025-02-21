@@ -85,6 +85,7 @@ source_set("painting") {
     "//flutter/lib/ui:ui",
     "//flutter/third_party/tonic",
     "//flutter/impeller",
+    "//flutter/lib/animation:animation",
   ]
 
   include_dirs = [

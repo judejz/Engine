@@ -1,5 +1,5 @@
-#ifndef TOLERANCE_H
-#define TOLERANCE_H
+#ifndef FLUTTER_LIB_PHYSICS_TOLERANCE_H
+#define FLUTTER_LIB_PHYSICS_TOLERANCE_H
 
 #include <string>
 namespace keels {

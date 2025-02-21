@@ -8,13 +8,23 @@ import("//flutter/testing/testing.gni")
 
 source_set("animation") {
   sources = [
+    "animation_controller.cc",
+    "animation_controller.h",
+    #"animation_style.cc",
+    #"animation_style.h",
     "animation.h",
     "animations.cc",
     "animations.h",
     "curves.h",
     "curves.cc",
-    # "tween.cc",
-    # "tween.h",
+    "listenable.cc",
+    "listenable.h",
+    "listener_helpers.cc",
+    "listener_helpers.h",
+    "tween_sequence.cc",
+    "tween_sequence.h",
+    "tween.cc",
+    "tween.h",
   ]
   
 
@@ -27,13 +37,16 @@ source_set("animation") {
   deps = [
     "//flutter/lib/ui:ui",
     "//flutter/shell/platform/common:common_cpp_core",
+    "//flutter/lib/physics:physics",
+    "//flutter/lib/scheduler:scheduler"
   ]
 
   include_dirs = [
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
     "//flutter/shell/platform/common",
-    "//flutter/lib/gestures",
+    "//flutter/lib/base",
+    "//flutter/lib/gestures"
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -51,6 +64,7 @@ if (enable_unittests) {
 
     deps = [
       ":animation",
+      ":animation_fixtures",
       "//flutter/common",
       "//flutter/shell/common",
       "//flutter/third_party/tonic",

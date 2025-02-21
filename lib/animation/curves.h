@@ -1,5 +1,5 @@
-#ifndef CURVES_H
-#define CURVES_H
+#ifndef FLUTTER_LIB_ANIMATION_CURVES_H
+#define FLUTTER_LIB_ANIMATION_CURVES_H
 
 #include <cmath>
 #include <vector>
@@ -331,5 +331,6 @@ private:
     std::vector<Offset> controlPoints_;
     [[maybe_unused]] double tension_;
 };
-}
+
+}   // namespace keels
 #endif // CURVES_H

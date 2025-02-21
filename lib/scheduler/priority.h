@@ -1,6 +1,8 @@
 #include <iostream>
 #include <algorithm> // std::abs
 
+namespace keels {
+
 class Priority {
 public:
     // 构造函数是私有的，防止外部直接实例化
@@ -36,3 +38,4 @@ private:
 const Priority Priority::idle(0);
 const Priority Priority::animation(100000);
 const Priority Priority::touch(200000);
+}   // namespace keels

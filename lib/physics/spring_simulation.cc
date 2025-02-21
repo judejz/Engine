@@ -27,4 +27,7 @@ std::string SpringDescription::toString() const {
     oss << "SpringDescription(mass: " << mass_ << ", stiffness: " << stiffness_ << ", damping: " << damping_ << ")";
     return oss.str();
 }
+
+// TODO: Realization of SpringSimulation methods
+
 } // namespace keels
