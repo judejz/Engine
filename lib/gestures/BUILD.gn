@@ -38,6 +38,8 @@ source_set("gestures") {
     "resampler.cc",
     # "scale.cc",
     # "scale.h",
+    "team.cc",
+    "team.h",
     "test_pointer.cc",
     "test_pointer.h",
     "utils.h",
