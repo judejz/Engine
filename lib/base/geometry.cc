@@ -516,6 +516,10 @@ bool Radius::operator==(const Radius& other) const {
     return other.x == x && other.y == y;
 }
 
+bool Radius::operator!=(const Radius& other) const {
+    return !(*this == other);
+}
+
 size_t Radius::hashCode() const {
     return std::hash<double>()(x) ^ std::hash<double>()(y);
 }
