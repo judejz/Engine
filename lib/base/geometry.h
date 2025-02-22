@@ -187,8 +187,9 @@ public:
 
     static const Radius zero;
 
-    Radius clamp(const Radius& minimum, const Radius& maximum) const;
-    Radius clampValues(double minimumX, double minimumY, double maximumX, double maximumY) const;
+    Radius clamp(const Radius& minimum = Radius(-1e308), const Radius& maximum = Radius(1e308)) const;
+    Radius clampValues(double minimumX = -1e308, double minimumY = -1e308,
+                       double maximumX = 1e308, double maximumY = 1e308) const;
 
     Radius operator-() const;
     Radius operator-(const Radius& other) const;
@@ -202,6 +203,7 @@ public:
     bool hasNaN() const;
 
     bool operator==(const Radius& other) const;
+    bool operator!=(const Radius& other) const;
     size_t hashCode() const;
     std::string toString() const;
 
@@ -211,6 +213,7 @@ public:
 
 class RRect {
 public:
+    RRect() = default;
     RRect(double left, double top, double right, double bottom,
           double tlRadiusX, double tlRadiusY,
           double trRadiusX, double trRadiusY,
