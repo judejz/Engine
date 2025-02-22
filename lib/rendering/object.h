@@ -234,18 +234,14 @@ class PipelineManifold{
 public:
     using VoidCallback = std::function<void()>;
 
-    // 构造函数和析构函数
     PipelineManifold() = default;
     virtual ~PipelineManifold() = default;
 
-    // 获取语义是否启用
     virtual bool getSemanticsEnabled() const = 0;
 
-    // 请求视觉更新
     virtual void requestVisualUpdate() = 0;
 
 protected:
-    // 监听器列表
     std::vector<VoidCallback> _listeners;
 };
 
@@ -357,22 +353,18 @@ private:
     bool _debugDoingChildLayout = false;
     bool _debugAllowMutationsToDirtySubtrees = false;
 
-    // 合成和绘制相关
     std::vector<RenderObject*> _nodesNeedingPaint;
     bool _debugDoingPaint = false;
 
-    // 语义相关
     SemanticsOwner* _semanticsOwner;
     int _outstandingSemanticsHandles = 0;
     bool _debugDoingSemantics = false;
     std::set<RenderObject*> _nodesNeedingSemantics;
 
-    // 树结构
     std::set<PipelineOwner*> _children;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;
 
-    // 内部方法
     void _updateSemanticsOwner();
     void _enableMutationsToDirtySubtrees(std::function<void()> callback);
     bool _debugAllowChildListModifications();

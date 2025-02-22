@@ -401,7 +401,6 @@ PipelineOwner::~PipelineOwner() {
     dispose();
 }
 
-// 请求视觉更新
 void PipelineOwner::requestVisualUpdate() {
     if (onNeedVisualUpdate) {
         (onNeedVisualUpdate)();
@@ -431,7 +430,6 @@ static bool compareRenderObjectDepth(RenderObject* a, RenderObject* b) {
 void PipelineOwner::flushLayout() {
     // FIXME
     // if (!kReleaseMode) {
-    //     // 调试时间线记录（假设实现）
     //     FlutterTimeline::startSync("LAYOUT");
     // }
 
@@ -457,7 +455,7 @@ void PipelineOwner::flushLayout() {
             }
         }
 
-        // 处理子节点
+        // manage child layout
         _debugDoingChildLayout = true;
         for (auto child : _children) {
             child->flushLayout();
@@ -500,7 +498,10 @@ void PipelineOwner::_mergeDirtyNodes() {
     _shouldMergeDirtyNodes = false;
 }
 
-// 合成位刷新
+/// Updates the [RenderObject.needsCompositing] bits.
+///
+/// Called as part of the rendering pipeline after [flushLayout] and before
+/// [flushPaint].
 void PipelineOwner::flushCompositingBits() {
     // TODO FIXME
     // if (!kReleaseMode) {
@@ -527,7 +528,13 @@ void PipelineOwner::flushCompositingBits() {
 
 }
 
-// 其他方法实现（部分示意）
+/// Update the display lists for all render objects.
+///
+/// This function is one of the core stages of the rendering pipeline.
+/// Painting occurs after layout and before the scene is recomposited so that
+/// scene is composited with up-to-date display lists for every render object.
+///
+/// See [RendererBinding] for an example of how this function is used.
 void PipelineOwner::flushPaint() {
     // TODO
     // if (!kReleaseMode) {
@@ -565,13 +572,10 @@ void PipelineOwner::flushPaint() {
     // }
 }
 
-// 获取语义所有者
 SemanticsOwner* PipelineOwner::getSemanticsOwner() {
-    // TODO
     return _semanticsOwner;
 }
 
-// 获取未处理的语义句柄数量
 int PipelineOwner::getDebugOutstandingSemanticsHandles() {
     return _outstandingSemanticsHandles;
 }
@@ -583,7 +587,6 @@ int PipelineOwner::getDebugOutstandingSemanticsHandles() {
 //     return new _LocalSemanticsHandle(this, listener);
 // }
 
-// 语义刷新
 void PipelineOwner::flushSemantics() {
     if (_semanticsOwner == nullptr) {
         return;
@@ -622,7 +625,7 @@ void PipelineOwner::flushSemantics() {
         assert(_nodesNeedingSemantics.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
     // }
     // catch (...) {
-    //     // 异常处理
+    //     // handle exception
     // }
 
     _debugDoingSemantics = false;
@@ -633,7 +636,6 @@ void PipelineOwner::flushSemantics() {
     // }
 }
 
-// 调试方法：描述子节点
 std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
     std::vector<DiagnosticsNode*> nodes;
     for (auto child : _children) {
@@ -649,7 +651,7 @@ std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
 //     properties.add(property);
 // }
 
-// 附加到 PipelineManifold
+// attach to PipelineManifold
 void PipelineOwner::attach(PipelineManifold* manifold) {
     assert(_manifold == nullptr);
     _manifold = manifold;
@@ -662,7 +664,7 @@ void PipelineOwner::attach(PipelineManifold* manifold) {
     }
 }
 
-// 分离
+// detach from PipelineManifold
 void PipelineOwner::detach() {
     assert(_manifold != nullptr);
     // TODO FIXME 
@@ -727,7 +729,6 @@ void PipelineOwner::dispose() {
     _nodesNeedingSemantics.clear();
 }
 
-// 内部方法：更新语义所有者
 void PipelineOwner::_updateSemanticsOwner() {
     bool semanticsEnabled = (_manifold != nullptr && _manifold->getSemanticsEnabled()) || _outstandingSemanticsHandles > 0;
 
@@ -750,20 +751,17 @@ void PipelineOwner::_updateSemanticsOwner() {
     }
 }
 
-// 内部方法：处理语义句柄销毁
 void PipelineOwner::_didDisposeSemanticsHandle() {
     assert(_semanticsOwner != nullptr);
     _outstandingSemanticsHandles -= 1;
     _updateSemanticsOwner();
 }
 
-// 内部方法：设置父节点
 bool PipelineOwner::_debugSetParent(PipelineOwner* child, PipelineOwner* parent) {
     child->_debugParent = parent;
     return true;
 }
 
-// 内部方法：获取调试根后缀
 std::string PipelineOwner::_debugRootSuffixForTimelineEventNames() {
     return _debugParent == nullptr ? " (root)" : "";
 }
