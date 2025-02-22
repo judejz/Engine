@@ -382,6 +382,13 @@ class DiagnosticsNode {
 
 };
 
+// TODO mock this is fake
+template <typename T>
+ class DiagnosticsProperty {
+    public:
+        DiagnosticsProperty(bool b){}
+    };
+
 
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

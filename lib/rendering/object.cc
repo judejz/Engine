@@ -2133,5 +2133,387 @@ void _IncompleteSemanticsFragment::markAsExplicit() {
     assert(false && "SemanticsConfiguration created in SemanticsConfiguration.childConfigurationsDelegate must not produce its own semantics node");
 }
 
+_SwitchableSemanticsFragment::_SwitchableSemanticsFragment(
+    bool mergeIntoParent,
+    bool blockUserActions,
+    SemanticsConfiguration* config,
+    const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
+    RenderObject* owner,
+    bool dropsSemanticsOfPreviousSiblings
+) : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings),
+    mergeIntoParent(mergeIntoParent),
+    config(config),
+    isConfigWritable(false),
+    siblingMergeGroups(siblingMergeGroups),
+    isExplicit(false) {
+    // TODO SemanticsConfiguration need to add isBlockingUserActions func
+    // if (blockUserActions && !config->isBlockingUserActions()) {
+    //     config->setBlockingUserActions(true);
+    // }
+}
+
+void _SwitchableSemanticsFragment::compileChildren(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    double elevationAdjustment,
+    std::vector<SemanticsNode*>& result,
+    std::vector<SemanticsNode*>& siblingNodes
+) {
+    std::set<int> usedSemanticsIds;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> compilingFragments = children;
+    for (const auto& siblingGroup : siblingMergeGroups) {
+        compilingFragments.insert(compilingFragments.end(), siblingGroup.begin(), siblingGroup.end());
+    }
+    // TODO FIXME
+    // if (!isExplicit) {
+    //     if (!mergesToSibling) {
+    //         // owner->setSemantics(nullptr);
+    //     }
+    //     mergeSiblingGroup(parentSemanticsClipRect, parentPaintClipRect, siblingNodes, usedSemanticsIds);
+    //     for (const auto& fragment : compilingFragments) {
+    //         assert(ancestorChain.front() == fragment->getAncestorChain().back());
+    //         if (auto switchableFragment = std::dynamic_pointer_cast<_SwitchableSemanticsFragment>(fragment)) {
+    //             // if (switchableFragment->isExplicit &&
+    //             //     switchableFragment->getOwner()->getSemantics() != nullptr &&
+    //             //     usedSemanticsIds.find(switchableFragment->getOwner()->getSemantics()->getId()) != usedSemanticsIds.end()) {
+    //             //     switchableFragment->getOwner()->setSemantics(nullptr);
+    //             // }
+    //         }
+    //         fragment->addAncestors(ancestorChain.begin() + 1, ancestorChain.end());
+    //         fragment->compileChildren(
+    //             parentSemanticsClipRect,
+    //             parentPaintClipRect,
+    //             elevationAdjustment + config->getElevation(),
+    //             result,
+    //             siblingNodes
+    //         );
+    //     }
+    //     return;
+    // }
+
+    // SemanticsGeometry geometry(parentSemanticsClipRect, parentPaintClipRect, ancestorChain);
+    // if (!mergeIntoParent && geometry.dropFromTree()) {
+    //     return; // Drop the node, it's not going to be visible.
+    // }
+    // SemanticsNode* node = owner->getSemantics();
+    // if (node == nullptr) {
+    //     node = new SemanticsNode(owner->showOnScreen());
+    //     owner->setSemantics(node);
+    // }
+
+    // node->setTags(tagsForChildren);
+    // node->setElevationAdjustment(elevationAdjustment);
+    // if (elevationAdjustment != 0.0) {
+    //     config->setElevation(config->getElevation() + elevationAdjustment);
+    // }
+
+    // if (geometry.needsGeometryUpdate()) {
+    //     node->setRect(geometry.getRect());
+    //     node->setTransform(geometry.getTransform());
+    //     node->setParentSemanticsClipRect(geometry.getSemanticsClipRect());
+    //     node->setParentPaintClipRect(geometry.getPaintClipRect());
+    //     if (!mergeIntoParent && geometry.markAsHidden()) {
+    //         config->setHidden(true);
+    //     }
+    // }
+
+    // std::vector<SemanticsNode*> childrenNodes;
+    // mergeSiblingGroup(node->getParentSemanticsClipRect(), node->getParentPaintClipRect(), siblingNodes, usedSemanticsIds);
+    // for (const auto& fragment : compilingFragments) {
+    //     std::vector<SemanticsNode*> childSiblingNodes;
+    //     fragment->compileChildren(
+    //         node->getParentSemanticsClipRect(),
+    //         node->getParentPaintClipRect(),
+    //         0.0,
+    //         childrenNodes,
+    //         childSiblingNodes
+    //     );
+    //     siblingNodes.insert(siblingNodes.end(), childSiblingNodes.begin(), childSiblingNodes.end());
+    // }
+
+    // if (config->isSemanticBoundary()) {
+    //     owner->assembleSemanticsNode(node, config, childrenNodes);
+    // } else {
+    //     node->updateWith(config, childrenNodes);
+    // }
+    // result.push_back(node);
+
+    // for (auto siblingNode : siblingNodes) {
+    //     siblingNode->setTransform(node->getTransform());
+    //     if (tagsForChildren != nullptr) {
+    //         siblingNode->setTags(*tagsForChildren);
+    //     }
+    // }
+    // result.insert(result.end(), siblingNodes.begin(), siblingNodes.end());
+    // siblingNodes.clear();
+}
+
+void _SwitchableSemanticsFragment::mergeSiblingGroup(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    std::vector<SemanticsNode*>& result,
+    std::set<int>& usedSemanticsIds
+) { 
+    // TODO FIXME
+    // for (const auto& group : siblingMergeGroups) {
+    //     Rect rect;
+    //     Rect semanticsClipRect;
+    //     Rect paintClipRect;
+    //     SemanticsConfiguration configuration;
+    //     std::set<SemanticsTag> tags;
+    //     SemanticsNode* node = nullptr;
+
+    //     for (const auto& fragment : group) {
+    //         if (fragment->getConfig() != nullptr) {
+    //             auto switchableFragment = std::dynamic_pointer_cast<_SwitchableSemanticsFragment>(fragment);
+    //             switchableFragment->mergesToSibling = true;
+    //             node = fragment->getOwner()->getSemantics();
+    //             configuration.absorb(switchableFragment->getConfig());
+    //             SemanticsGeometry geometry(
+    //                 parentSemanticsClipRect,
+    //                 parentPaintClipRect,
+    //                 switchableFragment->getAncestorChain()
+    //             );
+    //             Rect fragmentRect = geometry.getRect();
+    //             rect = rect.isEmpty ? fragmentRect : rect.expandToInclude(fragmentRect);
+    //             if (geometry.getSemanticsClipRect() != nullptr) {
+    //                 semanticsClipRect = semanticsClipRect.isEmpty
+    //                     ? *geometry.getSemanticsClipRect()
+    //                     : semanticsClipRect.intersect(*geometry.getSemanticsClipRect());
+    //             }
+    //             if (geometry.getPaintClipRect() != nullptr) {
+    //                 paintClipRect = paintClipRect.isEmpty
+    //                     ? *geometry.getPaintClipRect()
+    //                     : paintClipRect.intersect(*geometry.getPaintClipRect());
+    //             }
+    //             if (switchableFragment->tagsForChildren != nullptr) {
+    //                 tags.insert(switchableFragment->tagsForChildren->begin(), switchableFragment->tagsForChildren->end());
+    //             }
+    //         }
+    //     }
+
+    //     if (!configuration.isEmpty() && !rect.isEmpty) {
+    //         if (node == nullptr || usedSemanticsIds.find(node->getId()) != usedSemanticsIds.end()) {
+    //             node = new SemanticsNode(owner->showOnScreen());
+    //         }
+    //         usedSemanticsIds.insert(node->getId());
+    //         node->setTags(tags);
+    //         node->setRect(rect);
+    //         node->setTransform(nullptr); // Will be set when compiling immediate parent node.
+    //         node->setParentSemanticsClipRect(semanticsClipRect.isEmpty ? nullptr : &semanticsClipRect);
+    //         node->setParentPaintClipRect(paintClipRect.isEmpty ? nullptr : &paintClipRect);
+    //         for (const auto& fragment : group) {
+    //             if (fragment->getConfig() != nullptr) {
+    //                 fragment->getOwner()->setSemantics(node);
+    //             }
+    //         }
+    //         node->updateWith(&configuration);
+    //         result.push_back(node);
+    //     }
+    // }
+}
+
+SemanticsConfiguration* _SwitchableSemanticsFragment::getConfig() {
+    return isExplicit ? nullptr : config;
+}
+
+void _SwitchableSemanticsFragment::markAsExplicit() {
+    isExplicit = true;
+}
+
+bool _SwitchableSemanticsFragment::hasConfigForParent() const {
+    return !isExplicit;
+}
+
+void _SwitchableSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    for (const auto& fragment : fragments) {
+        children.push_back(fragment);
+        if (fragment->getConfig() != nullptr) {
+            if (!isConfigWritable) {
+                config = new SemanticsConfiguration(*config);
+                isConfigWritable = true;
+            }
+
+            // TODO SemanticsConfiguration need absorb func
+            // config->absorb(fragment->getConfig());
+        }
+    }
+}
+
+Matrix4 _SemanticsGeometry::_temporaryTransformHolder = Matrix4::zero();
+
+_SemanticsGeometry::_SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
+                                       std::shared_ptr<Rect> parentPaintClipRect,
+                                       const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+    _computeValues(parentSemanticsClipRect, parentPaintClipRect, ancestors);
+}
+
+const Matrix4& _SemanticsGeometry::getTransform() const {
+    return _transform;
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::getSemanticsClipRect() const {
+    return _semanticsClipRect;
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::getPaintClipRect() const {
+    return _paintClipRect;
+}
+
+const Rect& _SemanticsGeometry::getRect() const {
+    return _rect;
+}
+
+bool _SemanticsGeometry::getDropFromTree() const {
+    return _rect.isEmpty() || _transform == Matrix4::zero();
+}
+
+bool _SemanticsGeometry::getMarkAsHidden() const {
+    return _markAsHidden;
+}
+
+void _SemanticsGeometry::_computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
+                                        std::shared_ptr<Rect> parentPaintClipRect,
+                                        const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+    assert(ancestors.size() > 1);
+
+    _transform = Matrix4::identity();
+    _semanticsClipRect = parentSemanticsClipRect;
+    _paintClipRect = parentPaintClipRect;
+
+    for (int index = ancestors.size() - 1; index > 0; --index) {
+        const auto& semanticsParent = ancestors[index];
+        const auto& semanticsChild = ancestors[index - 1];
+        _applyIntermediatePaintTransforms(semanticsParent, semanticsChild, _transform);
+
+        if (semanticsParent.get() == semanticsChild->getParent()) {
+            _computeClipRect(semanticsParent, semanticsChild, _semanticsClipRect, _paintClipRect);
+        } else {
+            std::vector<std::shared_ptr<RenderObject>> clipPath;
+            clipPath.push_back(semanticsChild);
+
+            auto ancestor = semanticsChild->getParent();
+            // TODO FIXME renderobject semantics
+
+            // while (ancestor != nullptr && ancestor->_semantics == nullptr) {
+            //     clipPath.push_back(ancestor);
+            //     ancestor = ancestor->getParent();
+            // }
+            // _paintClipRect = ancestor? ancestor->_semantics->parentPaintClipRect : nullptr;
+            // _semanticsClipRect = ancestor? ancestor->_semantics->parentSemanticsClipRect : nullptr;
+            // if (ancestor != nullptr) {
+            //     assert(ancestor->_semantics != nullptr);
+            //     assert(!ancestor->_needsSemanticsUpdate);
+            //     auto parent = ancestor;
+            //     for (int i = clipPath.size() - 1; i >= 0; --i) {
+            //         _computeClipRect(parent, clipPath[i], _semanticsClipRect, _paintClipRect);
+            //         parent = clipPath[i].get();
+            //     }
+            // }
+        }
+    }
+
+    const auto& owner = ancestors.front();
+    _rect = _semanticsClipRect? _semanticsClipRect->intersect(owner->getSemanticBounds()) : owner->getSemanticBounds();
+    if (_paintClipRect) {
+        const Rect paintRect = _paintClipRect->intersect(_rect);
+        _markAsHidden = paintRect.isEmpty() && !_rect.isEmpty();
+        if (!_markAsHidden) {
+            _rect = paintRect;
+        }
+    }
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform) {
+    if (!rect) {
+        return nullptr;
+    }
+    if (rect->isEmpty() || transform == Matrix4::zero()) {
+        return std::make_shared<Rect>(Rect::zero);
+    }
+
+    // TODO * and shared_ptr
+    // return MatrixUtils::inverseTransformRect(transform, *rect);
+    std::shared_ptr<Rect> rect;
+    return rect;
+}
+
+void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
+                                                           const std::shared_ptr<RenderObject>& childFragmentOwner,
+                                                           Matrix4& transform) {
+    std::shared_ptr<Matrix4> parentToCommonAncestorTransform;
+    auto from = childFragmentOwner;
+    auto to = parentFragmentOwner;
+
+    while (from.get() != to.get()) {
+        const int fromDepth = from->depth();
+        const int toDepth = to->depth();
+
+        // TODO need to unify * and shared_ptr
+        if (fromDepth >= toDepth) {
+            assert(from->getParent() != nullptr);
+            auto fromParent = from->getParent();
+            fromParent->applyPaintTransform(from.get(), transform);
+            std::shared_ptr<keels::RenderObject> sharedPtr;
+            sharedPtr.reset(fromParent);
+            from = sharedPtr;
+        }
+        if (fromDepth <= toDepth) {
+            assert(to->getParent() != nullptr);
+            auto toParent = to->getParent();
+            // TODO FIXME
+            // toParent->applyPaintTransform(to.get(), parentToCommonAncestorTransform? *parentToCommonAncestorTransform : (parentToCommonAncestorTransform = std::make_shared<Matrix4>(Matrix4::identity())));
+            toParent->applyPaintTransform(to.get(), transform);
+            std::shared_ptr<keels::RenderObject> sharedPtr;
+            sharedPtr.reset(toParent);
+            to = sharedPtr;
+        }
+    }
+
+    if (parentToCommonAncestorTransform) {
+        // TODO NEED FIXME
+        // if (parentToCommonAncestorTransform->inverse() != 0) {
+        //     transform *= *parentToCommonAncestorTransform;
+        // } else {
+        //     transform.setZero();
+        // }
+    }
+}
+
+void _SemanticsGeometry::_computeClipRect(const std::shared_ptr<RenderObject>& parent,
+                                          const std::shared_ptr<RenderObject>& child,
+                                          std::shared_ptr<Rect> parentSemanticsClipRect,
+                                          std::shared_ptr<Rect> parentPaintClipRect) {
+    // FIXME 
+    // assert(child->parent() == parent.get());
+    // _temporaryTransformHolder.setIdentity();
+    // parent->applyPaintTransform(child, _temporaryTransformHolder);
+
+    // auto additionalPaintClip = parent->describeApproximatePaintClip(child);
+    // _paintClipRect = _transformRect(
+    //     _intersectRects(additionalPaintClip, parentPaintClipRect),
+    //     _temporaryTransformHolder
+    // );
+
+    // if (!_paintClipRect) {
+    //     _semanticsClipRect = nullptr;
+    // } else {
+    //     auto semanticsClip = parent->describeSemanticsClip(child)? parent->describeSemanticsClip(child) : _intersectRects(parentSemanticsClipRect, additionalPaintClip);
+    //     _semanticsClipRect = _transformRect(semanticsClip, _temporaryTransformHolder);
+    // }
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b) {
+    if (!b) {
+        return a;
+    }
+    // TODO FIXME
+    // return a? a->intersect(*b) : b;
+    return a;
+}
+
+DiagnosticsDebugCreator::DiagnosticsDebugCreator(Object* value)
+    : DiagnosticsProperty<Object>("debugCreator", value, DiagnosticLevel::Hidden) {}
+
 } // namespace keels
 

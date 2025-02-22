@@ -881,5 +881,90 @@ private:
     SemanticsConfiguration* config;
 };
 
+class _SwitchableSemanticsFragment : public _InterestingSemanticsFragment {
+public:
+    _SwitchableSemanticsFragment(
+        bool mergeIntoParent,
+        bool blockUserActions,
+        SemanticsConfiguration* config,
+        const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
+        RenderObject* owner,
+        bool dropsSemanticsOfPreviousSiblings
+    );
+
+    void mergeSiblingGroup(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        std::vector<SemanticsNode*>& result,
+        std::set<int>& usedSemanticsIds
+    );
+
+    void compileChildren(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        double elevationAdjustment,
+        std::vector<SemanticsNode*>& result,
+        std::vector<SemanticsNode*>& siblingNodes
+    );
+
+    SemanticsConfiguration* getConfig();
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
+    void addTags(const std::vector<SemanticsTag>& tags);
+    void markAsExplicit();
+    bool hasConfigForParent() const;
+
+private:
+    bool mergeIntoParent;
+    bool isConfigWritable = false;
+    bool mergesToSibling = false;
+    SemanticsConfiguration* config;
+    bool isConfigWritable;
+    std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
+    bool isExplicit;
+};
+
+class _SemanticsGeometry {
+public:
+    _SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
+                       std::shared_ptr<Rect> parentPaintClipRect,
+                       const std::vector<std::shared_ptr<RenderObject>>& ancestors);
+
+    const Matrix4& getTransform() const;
+    std::shared_ptr<Rect> getSemanticsClipRect() const;
+    std::shared_ptr<Rect> getPaintClipRect() const;
+    const Rect& getRect() const;
+    bool getDropFromTree() const;
+    bool getMarkAsHidden() const;
+
+private:
+    std::shared_ptr<Rect> _paintClipRect;
+    std::shared_ptr<Rect> _semanticsClipRect;
+    Matrix4 _transform;
+    Rect _rect;
+    bool _markAsHidden;
+
+    void _computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
+                        std::shared_ptr<Rect> parentPaintClipRect,
+                        const std::vector<std::shared_ptr<RenderObject>>& ancestors);
+    static std::shared_ptr<Rect> _transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform);
+    static void _applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
+                                                  const std::shared_ptr<RenderObject>& childFragmentOwner,
+                                                  Matrix4& transform);
+    static Matrix4 _temporaryTransformHolder;
+    void _computeClipRect(const std::shared_ptr<RenderObject>& parent,
+                          const std::shared_ptr<RenderObject>& child,
+                          std::shared_ptr<Rect> parentSemanticsClipRect,
+                          std::shared_ptr<Rect> parentPaintClipRect);
+    static std::shared_ptr<Rect> _intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b);
+};
+
+// TODO this is fake and parameters are wrong
+class DiagnosticsDebugCreator : public DiagnosticsProperty<bool> {
+public:
+    /// Create a DiagnosticsProperty with its value initialized to the input value.
+    /// The property name is set to "debugCreator" and the diagnostic level is set to hidden.
+    DiagnosticsDebugCreator(bool value);
+};
 
 } // namespace keels
