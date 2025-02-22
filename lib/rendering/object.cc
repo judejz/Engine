@@ -2142,8 +2142,8 @@ _SwitchableSemanticsFragment::_SwitchableSemanticsFragment(
     bool dropsSemanticsOfPreviousSiblings
 ) : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings),
     mergeIntoParent(mergeIntoParent),
-    config(config),
     isConfigWritable(false),
+    config(config),
     siblingMergeGroups(siblingMergeGroups),
     isExplicit(false) {
     // TODO SemanticsConfiguration need to add isBlockingUserActions func
@@ -2434,7 +2434,6 @@ std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> r
 
     // TODO * and shared_ptr
     // return MatrixUtils::inverseTransformRect(transform, *rect);
-    std::shared_ptr<Rect> rect;
     return rect;
 }
 
@@ -2511,9 +2510,9 @@ std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> 
     // return a? a->intersect(*b) : b;
     return a;
 }
-
-DiagnosticsDebugCreator::DiagnosticsDebugCreator(Object* value)
-    : DiagnosticsProperty<Object>("debugCreator", value, DiagnosticLevel::Hidden) {}
+// TODO fixme parameters are wrong
+DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
+    : DiagnosticsProperty<bool>(true) {}
 
 } // namespace keels
 

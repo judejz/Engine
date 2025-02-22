@@ -1007,7 +1007,6 @@ private:
     bool isConfigWritable = false;
     bool mergesToSibling = false;
     SemanticsConfiguration* config;
-    bool isConfigWritable;
     std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
     bool isExplicit;
