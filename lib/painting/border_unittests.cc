@@ -122,41 +122,45 @@ TEST(BorderTest, SymmetricConstructor) {
 // }
 
 TEST(BorderTest, Add) {
-    const BorderSide magenta3(Color(0xFFFF00FF), 3.0);
-    const BorderSide magenta6(Color(0xFFFF00FF), 6.0);
-    const BorderSide yellow2(Color(0xFFFFFF00), 2.0);
-    const BorderSide yellowNone0(Color(0xFFFFFF00), 0.0, BorderStyle::none);
-    auto a  = Border(BorderSide::none, BorderSide::none, BorderSide::none, yellow2) + Border(BorderSide::none, magenta3, BorderSide::none, BorderSide::none);
+    BorderSide magenta3(Color(0xFFFF00FF), 3.0);
+    BorderSide magenta6(Color(0xFFFF00FF), 6.0);
+    BorderSide yellow2(Color(0xFFFFFF00), 2.0);
+    BorderSide yellowNone0(Color(0xFFFFFF00), 0.0, BorderStyle::none);
+    auto a  = *static_cast<Border*>(Border(BorderSide::none, BorderSide::none, BorderSide::none, yellow2)
+            .add(std::make_shared<Border>(BorderSide::none, magenta3, BorderSide::none, BorderSide::none)).get());
     auto b = Border(BorderSide::none, magenta3, BorderSide::none, yellow2);
     EXPECT_EQ(
-        Border(BorderSide::none, BorderSide::none, BorderSide::none, yellow2) + Border(BorderSide::none, magenta3, BorderSide::none, BorderSide::none),
+        *static_cast<Border*>(Border(BorderSide::none, BorderSide::none, BorderSide::none, yellow2)
+            .add(std::make_shared<Border>(BorderSide::none, magenta3, BorderSide::none, BorderSide::none)).get()),
         Border(BorderSide::none, magenta3, BorderSide::none, yellow2)
     );
     EXPECT_EQ(
-        Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta3) + Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta3),
+        *static_cast<Border*>(Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta3)
+                             .add(std::make_shared<Border>(BorderSide::none, BorderSide::none, BorderSide::none, magenta3)).get()),
         Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta6)
     );
     EXPECT_EQ(
-        Border(magenta3, yellowNone0, BorderSide::none, BorderSide::none) + Border(BorderSide::none, yellow2, BorderSide::none, BorderSide::none),
+        *static_cast<Border*>(Border(magenta3, yellowNone0, BorderSide::none, BorderSide::none)
+               .add(std::make_shared<Border>(BorderSide::none, yellow2, BorderSide::none, BorderSide::none)).get()),
         Border(magenta3, yellow2, BorderSide::none, BorderSide::none)
     );
     EXPECT_EQ(
-        Border() + Border(),
+        *static_cast<Border*>(Border().add(std::make_shared<Border>()).get()),
         Border()
     );
     // EXPECT_THROW(
     //     Border(magenta3, BorderSide(), BorderSide(), BorderSide()) + Border(yellow2, BorderSide(), BorderSide(), BorderSide()),
     //     std::logic_error
     // );
-    const Border b3 = Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta3);
-    const Border b6 = Border(BorderSide::none, BorderSide::none, BorderSide::none, magenta6);
-    EXPECT_EQ(b3 + b3, b6);
-    const Border b0 = Border(BorderSide::none, BorderSide::none, BorderSide::none, yellowNone0);
-    const Border bZ = Border();
-    EXPECT_EQ(b0 + b0, bZ);
-    EXPECT_EQ(bZ + bZ, bZ);
-    EXPECT_EQ(b0 + bZ, bZ);
-    EXPECT_EQ(bZ + b0, bZ);
+    auto b3 = std::make_shared<Border>(BorderSide::none, BorderSide::none, BorderSide::none, magenta3);
+    auto b6 = std::make_shared<Border>(BorderSide::none, BorderSide::none, BorderSide::none, magenta6);
+    EXPECT_EQ(*static_cast<Border*>(b3->add(b3).get()), *static_cast<Border*>(b6.get()));
+    auto b0 = std::make_shared<Border>(BorderSide::none, BorderSide::none, BorderSide::none, yellowNone0);
+    auto bZ = std::make_shared<Border>();
+    EXPECT_EQ(*static_cast<Border*>(b0->add(b0).get()), *static_cast<Border*>(bZ.get()));
+    EXPECT_EQ(*static_cast<Border*>(bZ->add(bZ).get()), *static_cast<Border*>(bZ.get()));
+    EXPECT_EQ(*static_cast<Border*>(b0->add(bZ).get()), *static_cast<Border*>(bZ.get()));
+    EXPECT_EQ(*static_cast<Border*>(bZ->add(b0).get()), *static_cast<Border*>(bZ.get()));
 }
 
 TEST(BorderTest, Scale) {
@@ -175,12 +179,12 @@ TEST(BorderTest, Scale) {
 
 TEST(BorderTest, Dimensions) {
     EXPECT_EQ(
-        Border(
+        *static_cast<EdgeInsets*>(Border(
             BorderSide(Color(), 2.0),
             BorderSide(Color(), 3.0),
             BorderSide(Color(), 5.0),
             BorderSide(Color(), 7.0)
-        ).dimensions(),
+        ).getDimensions().get()),
         EdgeInsets(7.0, 2.0, 3.0, 5.0)
     );
 }
@@ -298,26 +302,26 @@ TEST(BorderTest, ThrowsCorrectExceptionWithStrokeAlign) {
 }
 
 TEST(BorderTest, Dimension) {
-    const Border insideBorder = Border::all(10);
-    EXPECT_EQ(insideBorder.dimensions(), EdgeInsets(10));
+    const Border insideBorder = Border::all(Color(0xFF000000), 10);
+    EXPECT_EQ(*static_cast<EdgeInsets*>(insideBorder.getDimensions().get()), EdgeInsets(10));
 
-    const Border centerBorder = Border::all(10, BorderStyle::solid, BorderSide::strokeAlignCenter);
-    EXPECT_EQ(centerBorder.dimensions(), EdgeInsets(5));
+    const Border centerBorder = Border::all(Color(0xFF000000), 10, BorderStyle::solid, BorderSide::strokeAlignCenter);
+    EXPECT_EQ(*static_cast<EdgeInsets*>(centerBorder.getDimensions().get()), EdgeInsets(5));
 
-    const Border outsideBorder = Border::all(10, BorderStyle::solid, BorderSide::strokeAlignOutside);
-    EXPECT_EQ(outsideBorder.dimensions(), EdgeInsets(0));
+    const Border outsideBorder = Border::all(Color(0xFF000000), 10, BorderStyle::solid, BorderSide::strokeAlignOutside);
+    EXPECT_EQ(*static_cast<EdgeInsets*>(outsideBorder.getDimensions().get()), EdgeInsets(0));
 
     const BorderSide insideSide = BorderSide(Color(), 10);
     const BorderDirectional insideBorderDirectional = BorderDirectional(insideSide, insideSide, insideSide, insideSide);
-    EXPECT_EQ(insideBorderDirectional.dimensions(), EdgeInsetsDirectional(10));
+    EXPECT_EQ(*static_cast<EdgeInsetsDirectional*>(insideBorderDirectional.getDimensions().get()), EdgeInsetsDirectional(10));
 
     const BorderSide centerSide = BorderSide(Color(), 10, BorderStyle::solid, BorderSide::strokeAlignCenter);
     const BorderDirectional centerBorderDirectional = BorderDirectional(centerSide, centerSide, centerSide, centerSide);
-    EXPECT_EQ(centerBorderDirectional.dimensions(), EdgeInsetsDirectional(5));
+    EXPECT_EQ(*static_cast<EdgeInsetsDirectional*>(centerBorderDirectional.getDimensions().get()), EdgeInsetsDirectional(5));
 
     const BorderSide outsideSide = BorderSide(Color(), 10, BorderStyle::solid, BorderSide::strokeAlignOutside);
     const BorderDirectional outsideBorderDirectional = BorderDirectional(outsideSide, outsideSide, outsideSide, outsideSide);
-    EXPECT_EQ(outsideBorderDirectional.dimensions(), EdgeInsetsDirectional(0));
+    EXPECT_EQ(*static_cast<EdgeInsetsDirectional*>(outsideBorderDirectional.getDimensions().get()), EdgeInsetsDirectional(0));
 
     const Border nonUniformBorder = Border(
         BorderSide(Color(), 5),
@@ -326,7 +330,7 @@ TEST(BorderTest, Dimension) {
         BorderSide(Color(), 20)
     );
     
-    EXPECT_EQ(nonUniformBorder.dimensions(), EdgeInsets(20, 5, 5, 0));
+    EXPECT_EQ(*static_cast<EdgeInsets*>(nonUniformBorder.getDimensions().get()), EdgeInsets(20, 5, 5, 0));
 
     const BorderDirectional nonUniformBorderDirectional = BorderDirectional(
         BorderSide(Color(), 5),
@@ -334,7 +338,7 @@ TEST(BorderTest, Dimension) {
         BorderSide(Color(), 15, BorderStyle::solid, BorderSide::strokeAlignOutside),
         BorderSide(Color(), 20)
     );
-    EXPECT_EQ(nonUniformBorderDirectional.dimensions(), EdgeInsetsDirectional(5, 5, 0, 20));
+    EXPECT_EQ(*static_cast<EdgeInsetsDirectional*>(nonUniformBorderDirectional.getDimensions().get()), EdgeInsetsDirectional(5, 5, 0, 20));
 }
 
 TEST(BorderTest, NonUniformBorderVariations) {
