@@ -1,10 +1,12 @@
-#include "platform_dispatcher.h"
-#include "flutter/lib/ui/window/platform_configuration.h"
 #include <cassert>
 #include <cmath>
 #include <sstream>
 #include <cstring>
 #include <string_view>
+
+#include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/window/platform_configuration.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
 

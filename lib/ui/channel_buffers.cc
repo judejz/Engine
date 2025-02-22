@@ -1,13 +1,13 @@
 #define FLUTTER_LIB_UI_CHANNEL_BUFFERS_CC_
 
-#include "flutter/lib/ui/channel_buffers.h"
-#include "flutter/lib/ui/window/platform_configuration.h"
 #include <cassert>
 #include <string_view>
 #include <string>
-namespace keels{
 
-uint32_t getUint32(const uint8_t* ptr, bool littleEndian=true);
+#include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/channel_buffers.h"
+#include "flutter/lib/ui/window/platform_configuration.h"
+namespace keels{
 
 _StoredMessage::_StoredMessage(const std::optional<ByteData> &d, const PlatformMessageResponseCallback &cb)
     :data(d),_callback(cb)
@@ -152,9 +152,7 @@ std::future<void> ChannelBuffers::drain(const std::string& name, const DrainChan
     }
 
     std::shared_ptr<_Channel> channel = it->second;
-    std::promise<void> promise;
-
-    std::thread([channel, callback, &promise]() mutable {
+    std::function<void()> task = [channel, callback]{
         while (!channel->_queue.empty()) {
             auto message = channel->pop();
             PlatformMessageResponseCallback cb = [&message](const std::optional<ByteData>& data) {
@@ -163,10 +161,9 @@ std::future<void> ChannelBuffers::drain(const std::string& name, const DrainChan
             auto future = callback(message.data,cb);
             future.get();
         }
-        promise.set_value();
-    }).detach();
+    };
 
-    return promise.get_future();
+    return ::keels::CapsuleFuture::PostTask(task);
 }
 
 //TODO, no try cache
