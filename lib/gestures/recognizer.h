@@ -73,9 +73,10 @@ protected:
     PointerDeviceKind getKindForPointer(int pointer) const;
 
     template <typename T>
-    std::optional<T> invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport = nullptr);
+    T invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport = nullptr);
 
     std::optional<std::string> debugOwner;
+    std::optional<DeviceGestureSettings> gestureSettings;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
     AllowedButtonsFilter _allowedButtonsFilter;
 

@@ -71,7 +71,7 @@ PointerDeviceKind GestureRecognizer::getKindForPointer(int pointer) const {
 }
 
 template <typename T>
-std::optional<T> GestureRecognizer::invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport) {
+T GestureRecognizer::invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport) {
     // TODO
     if (callback) {
         return callback();

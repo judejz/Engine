@@ -11,6 +11,48 @@ const int VelocityTracker::_horizonMilliseconds = 100;
 const int VelocityTracker::_minSampleSize = 3;
 const int IOSScrollViewFlingVelocityTracker::_sampleSize = 20;
 
+Velocity::Velocity(const Offset& pixelsPerSecond) : pixelsPerSecond(pixelsPerSecond) {}
+
+Velocity Velocity::operator-() const {
+    return Velocity(-pixelsPerSecond);
+}
+
+Velocity Velocity::operator-(const Velocity& other) const {
+    return Velocity(pixelsPerSecond - other.pixelsPerSecond);
+}
+
+Velocity Velocity::operator+(const Velocity& other) const {
+    return Velocity(pixelsPerSecond + other.pixelsPerSecond);
+}
+
+Velocity Velocity::operator=(const Velocity& other) {
+    return *this;
+}
+
+int Velocity::getHashCode() const {
+    return pixelsPerSecond.hashCode();
+}
+
+Velocity Velocity::clampMagnitude(double minValue, double maxValue) const {
+    assert(minValue >= 0.0);
+    assert(maxValue >= 0.0 && maxValue >= minValue);
+    double valueSquared = pixelsPerSecond.distanceSquared();
+    if (valueSquared > maxValue * maxValue) {
+        return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * maxValue);
+    }
+    if (valueSquared < minValue * minValue) {
+        return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * minValue);
+    }
+    return *this;
+}
+
+bool Velocity::operator==(const Velocity& other) const {
+    return pixelsPerSecond == other.pixelsPerSecond;
+}
+
+std::string Velocity::toString() const {
+    return "Velocity(" + std::to_string(pixelsPerSecond.dx()) + ", " + std::to_string(pixelsPerSecond.dy()) + ")";
+}
 
 VelocityTracker::VelocityTracker(PointerDeviceKind kind) : kind(kind) {
     _samples.resize(VelocityTracker::_historySize, nullptr);
