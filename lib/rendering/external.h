@@ -322,16 +322,6 @@ class SemanticsEvent {
     virtual ~SemanticsEvent() = default;
 };
 
-class _SemanticsFragment {
-    public:
-    virtual ~_SemanticsFragment() = default;
-};
-
-class _InterestingSemanticsFragment {
-    public:
-    virtual ~_InterestingSemanticsFragment() = default;
-};
-
 class SemanticsNode {
     public:
     virtual ~SemanticsNode() = default;
@@ -348,6 +338,8 @@ enum Clip {
     AntiAlias,
     AntiAliasWithSaveLayer
 };
+
+class SemanticsTag {};
 
 /// Clip utilities used by [PaintingContext].
 class ClipContextMock {
@@ -384,6 +376,10 @@ public:
     void clipRectAndPaint(
 
     );
+};
+
+class DiagnosticsNode {
+
 };
 
 

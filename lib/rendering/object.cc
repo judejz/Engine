@@ -1,5 +1,6 @@
 #include <memory>
 #include <map>
+#include <algorithm>
 #include "object.h"
 #include "flutter/lib/ui/painting/canvas.h"
 
@@ -376,6 +377,401 @@ std::string PaintingContext::toString() const {
     // return "PaintingContext#" + std::to_string(reinterpret_cast<uintptr_t>(this)) + "(layer: " + _containerLayer->toString() + ", canvas bounds: " + _estimatedBounds.toString() + ")";
 }
 // paintingcontext
+
+// pipelineowner
+PipelineOwner::PipelineOwner(
+    VoidCallback onNeedVisualUpdate,
+    VoidCallback onSemanticsOwnerCreated,
+    SemanticsUpdateCallback onSemanticsUpdate,
+    VoidCallback onSemanticsOwnerDisposed
+) : onNeedVisualUpdate(onNeedVisualUpdate),
+    onSemanticsOwnerCreated(onSemanticsOwnerCreated),
+    onSemanticsUpdate(onSemanticsUpdate),
+    onSemanticsOwnerDisposed(onSemanticsOwnerDisposed) {
+    if (kFlutterMemoryAllocationsEnabled) {
+        FlutterMemoryAllocations::instance().dispatchObjectCreated(
+            "package:flutter/rendering.dart",
+            "PipelineOwner",
+            this
+        );
+    }
+}
+
+PipelineOwner::~PipelineOwner() {
+    dispose();
+}
+
+// 请求视觉更新
+void PipelineOwner::requestVisualUpdate() {
+    if (onNeedVisualUpdate) {
+        (onNeedVisualUpdate)();
+    } else if (_manifold) {
+        _manifold->requestVisualUpdate();
+    }
+}
+
+// Setter
+void PipelineOwner::setRootNode(RenderObject* value) {
+    if (_rootNode == value) {
+        return;
+    }
+    if (_rootNode != nullptr) {
+        _rootNode->detach();
+    }
+    _rootNode = value;
+    if (_rootNode != nullptr) {
+        _rootNode->attach(this);
+    }
+}
+
+static bool compareRenderObjectDepth(RenderObject* a, RenderObject* b) {
+    return a->depth() < b->depth();
+}
+
+void PipelineOwner::flushLayout() {
+    // FIXME
+    // if (!kReleaseMode) {
+    //     // 调试时间线记录（假设实现）
+    //     FlutterTimeline::startSync("LAYOUT");
+    // }
+
+    assert(!_debugDoingLayout);
+    _debugDoingLayout = true;
+    // TODO FIXME
+    // try {
+        while (!_nodesNeedingLayout.empty()) {
+            std::vector<RenderObject*> dirtyNodes;
+            std::swap(dirtyNodes, _nodesNeedingLayout);
+            std::sort(dirtyNodes.begin(), dirtyNodes.end(), compareRenderObjectDepth);
+
+            for (size_t i = 0; i < dirtyNodes.size(); ++i) {
+                if (_shouldMergeDirtyNodes) {
+                    _mergeDirtyNodes();
+                    break;
+                }
+
+                RenderObject* node = dirtyNodes[i];
+                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->owner() == this) {
+                    node->_layoutWithoutResize();
+                }
+            }
+        }
+
+        // 处理子节点
+        _debugDoingChildLayout = true;
+        for (auto child : _children) {
+            child->flushLayout();
+        }
+        _debugDoingChildLayout = false;
+
+    // } catch(...) {
+    //     // TODO
+    // }
+    // TODO
+    _debugDoingLayout = false;
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+void PipelineOwner::_enableMutationsToDirtySubtrees(std::function<void()> callback) {
+    assert(_debugDoingLayout);
+    bool oldState = _debugAllowMutationsToDirtySubtrees;
+    _debugAllowMutationsToDirtySubtrees = true;
+
+    // TODO FIXME
+    // try {
+        callback();
+    // } catch (...) {
+    //     _debugAllowMutationsToDirtySubtrees = oldState;
+    //     throw;
+    // }
+
+    _shouldMergeDirtyNodes = true;
+    _debugAllowMutationsToDirtySubtrees = oldState;
+}
+
+void PipelineOwner::_mergeDirtyNodes() {
+    _nodesNeedingLayout.insert(
+        _nodesNeedingLayout.end(),
+        std::make_move_iterator(_nodesNeedingLayout.begin()),
+        std::make_move_iterator(_nodesNeedingLayout.end())
+    );
+    _shouldMergeDirtyNodes = false;
+}
+
+// 合成位刷新
+void PipelineOwner::flushCompositingBits() {
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("UPDATING COMPOSITING BITS");
+    // }
+    std::sort(_nodesNeedingCompositingBitsUpdate.begin(), _nodesNeedingCompositingBitsUpdate.end(),
+              [](RenderObject* a, RenderObject* b) { return a->depth() < b->depth(); });
+
+    for (RenderObject* node : _nodesNeedingCompositingBitsUpdate) {
+        if ( node->getNeedsCompositedLayerUpdate() && node->owner() == this) {
+            node->_updateCompositingBits();
+        }
+    }
+
+    _nodesNeedingCompositingBitsUpdate.clear();
+
+    for (PipelineOwner* child : _children) {
+        child->flushCompositingBits();
+    }
+
+    assert(_nodesNeedingCompositingBitsUpdate.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
+    // TODO FIXME
+    // FlutterTimeline::finishSync();
+
+}
+
+// 其他方法实现（部分示意）
+void PipelineOwner::flushPaint() {
+    // TODO
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("PAINT");
+    // }
+
+    assert(!_debugDoingPaint);
+    _debugDoingPaint = true;
+
+    // TODO FIXME
+    // try {
+        std::vector<RenderObject*> dirtyNodes = _nodesNeedingPaint;
+        _nodesNeedingPaint.clear();
+        std::sort(dirtyNodes.begin(), dirtyNodes.end(), [](auto a, auto b) {
+            return a->depth() > b->depth(); // 反向排序
+        });
+
+        for (auto node : dirtyNodes) {
+            if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->owner() == this) {
+                // 实际绘制逻辑（例如调用 PaintingContext）
+            }
+        }
+
+        // 处理子节点
+        for (auto child : _children) {
+            child->flushPaint();
+        }
+    // } catch(...) {
+    //     // TODO
+    // }
+    // TODO
+    _debugDoingPaint = false;
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+// 获取语义所有者
+SemanticsOwner* PipelineOwner::getSemanticsOwner() {
+    // TODO
+    return _semanticsOwner;
+}
+
+// 获取未处理的语义句柄数量
+int PipelineOwner::getDebugOutstandingSemanticsHandles() {
+    return _outstandingSemanticsHandles;
+}
+
+// TODO FIXME
+// _LocalSemanticsHandle* PipelineOwner::ensureSemantics(std::function<void()> listener) {
+//     _outstandingSemanticsHandles += 1;
+//     _updateSemanticsOwner();
+//     return new _LocalSemanticsHandle(this, listener);
+// }
+
+// 语义刷新
+void PipelineOwner::flushSemantics() {
+    if (_semanticsOwner == nullptr) {
+        return;
+    }
+
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
+    // }
+
+    assert(_semanticsOwner != nullptr);
+    _debugDoingSemantics = true;
+
+    // TODO FIXME
+    // try {
+        std::vector<RenderObject*> nodesToProcess(_nodesNeedingSemantics.begin(), _nodesNeedingSemantics.end());
+        std::sort(nodesToProcess.begin(), nodesToProcess.end(), [](RenderObject* a, RenderObject* b) {
+            return a->depth() < b->depth();
+        });
+        _nodesNeedingSemantics.clear();
+
+        for (RenderObject* node : nodesToProcess) {
+            // TODO FIXME
+            // if (node->_needsSemanticsUpdate && node->owner == this) {
+            //     node->_updateSemantics();
+            // }
+        }
+
+        // TODO FIXME
+        // _semanticsOwner->sendSemanticsUpdate();
+
+        for (PipelineOwner* child : _children) {
+            child->flushSemantics();
+        }
+
+        assert(_nodesNeedingSemantics.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
+    // }
+    // catch (...) {
+    //     // 异常处理
+    // }
+
+    _debugDoingSemantics = false;
+
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+// 调试方法：描述子节点
+std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
+    std::vector<DiagnosticsNode*> nodes;
+    for (auto child : _children) {
+        // TODO FIXME
+        // nodes.push_back(child->toDiagnosticsNode());
+    }
+    return nodes;
+}
+
+// TODO FIXME
+// void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+//     std::string property = "rootNode: " + (rootNode ? "RenderObject" : "null");
+//     properties.add(property);
+// }
+
+// 附加到 PipelineManifold
+void PipelineOwner::attach(PipelineManifold* manifold) {
+    assert(_manifold == nullptr);
+    _manifold = manifold;
+    // TODO FIXME
+    // _manifold->addListener([this]() { this->_updateSemanticsOwner(); });
+    _updateSemanticsOwner();
+
+    for (PipelineOwner* child : _children) {
+        child->attach(manifold);
+    }
+}
+
+// 分离
+void PipelineOwner::detach() {
+    assert(_manifold != nullptr);
+    // TODO FIXME 
+    // _manifold->removeListener([this]() { this->_updateSemanticsOwner(); });
+    _manifold = nullptr;
+
+    for (PipelineOwner* child : _children) {
+        child->detach();
+    }
+}
+
+void PipelineOwner::adoptChild(PipelineOwner* child) {
+    assert(child->_debugParent == nullptr);
+    assert(_children.find(child) == _children.end());
+    assert(_debugAllowChildListModifications());
+
+    _children.insert(child);
+    child->_debugParent = this;
+
+    if (_manifold != nullptr) {
+        child->attach(_manifold);
+    }
+}
+
+void PipelineOwner::dropChild(PipelineOwner* child) {
+    assert(child->_debugParent == this);
+    assert(_children.find(child) != _children.end());
+    assert(_debugAllowChildListModifications() && "Cannot modify child list after layout");
+
+    _children.erase(child);
+
+    _debugSetParent(child, nullptr);
+
+    if (_manifold) {
+        child->detach();
+    }
+}
+
+void PipelineOwner::visitChildren(PipelineOwnerVisitor visitor) {
+    for (auto& child : _children) {
+        visitor(*child);
+    }
+}
+
+void PipelineOwner::dispose() {
+    assert(_children.empty());
+    assert(getRootNode() == nullptr);
+    assert(_manifold == nullptr);
+    assert(_debugParent == nullptr);
+
+    FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
+
+    if (_semanticsOwner) {
+        // TODO FIXME
+        // _semanticsOwner->dispose();
+        // _semanticsOwner.reset();
+    }
+
+    _nodesNeedingLayout.clear();
+    _nodesNeedingCompositingBitsUpdate.clear();
+    _nodesNeedingPaint.clear();
+    _nodesNeedingSemantics.clear();
+}
+
+// 内部方法：更新语义所有者
+void PipelineOwner::_updateSemanticsOwner() {
+    bool semanticsEnabled = (_manifold != nullptr && _manifold->getSemanticsEnabled()) || _outstandingSemanticsHandles > 0;
+
+    if (semanticsEnabled) {
+        if (_semanticsOwner == nullptr) {
+            assert(onSemanticsUpdate != nullptr && "Attempted to enable semantics without configuring an onSemanticsUpdate callback.");
+            // TODO FIXME
+            // _semanticsOwner = std::make_unique<SemanticsOwner>(onSemanticsUpdate);
+            if (onSemanticsOwnerCreated) {
+                onSemanticsOwnerCreated();
+            }
+        }
+    } else if (_semanticsOwner != nullptr) {
+        // TODO FIXME
+        // _semanticsOwner->dispose();
+        // _semanticsOwner.reset();
+        if (onSemanticsOwnerDisposed) {
+            onSemanticsOwnerDisposed();
+        }
+    }
+}
+
+// 内部方法：处理语义句柄销毁
+void PipelineOwner::_didDisposeSemanticsHandle() {
+    assert(_semanticsOwner != nullptr);
+    _outstandingSemanticsHandles -= 1;
+    _updateSemanticsOwner();
+}
+
+// 内部方法：设置父节点
+bool PipelineOwner::_debugSetParent(PipelineOwner* child, PipelineOwner* parent) {
+    child->_debugParent = parent;
+    return true;
+}
+
+// 内部方法：获取调试根后缀
+std::string PipelineOwner::_debugRootSuffixForTimelineEventNames() {
+    return _debugParent == nullptr ? " (root)" : "";
+}
+
+bool PipelineOwner::_debugAllowChildListModifications() {
+    return !_debugDoingChildLayout && !_debugDoingPaint && !_debugDoingSemantics;
+}
+// pipelineowner
 
 RenderObject::RenderObject() { 
   // 如果启用了 Flutter 内存分配记录功能 
@@ -1128,8 +1524,8 @@ void RenderObject::_paintWithContext(PaintingContext& context, const Offset& off
 
 //     // Handle default ancestor case
 //     if (ancestor == nullptr) {
-//         if (owner && owner->rootNode) {
-//             ancestor = dynamic_cast<RenderObject*>(owner->rootNode);
+//         if (owner && owner->getRootNode()) {
+//             ancestor = dynamic_cast<RenderObject*>(owner->getRootNode());
 //         }
 //     }
 
@@ -1619,15 +2015,123 @@ void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate
 
 bool RenderObject::getWasRepaintBoundary() {
     return _wasRepaintBoundary;
-}
+};
 
 bool RenderObject::getNeedsCompositedLayerUpdate() {
     return _needsCompositedLayerUpdate;
+};
+
+bool RenderObject::getNeedsLayout() {
+    return _needsLayout;
+};
+
+_SemanticsFragment::_SemanticsFragment(bool dropsSemanticsOfPreviousSiblings)
+    : dropsSemanticsOfPreviousSiblings(dropsSemanticsOfPreviousSiblings) {}
+
+_ContainerSemanticsFragment::_ContainerSemanticsFragment(
+    bool dropsSemanticsOfPreviousSiblings,
+    const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups)
+    : _SemanticsFragment(dropsSemanticsOfPreviousSiblings), siblingMergeGroups(siblingMergeGroups) {}
+
+void _ContainerSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    mergeUpFragments.insert(mergeUpFragments.end(), fragments.begin(), fragments.end());
 }
 
-// LayerHandle<ContainerLayer> getLayerHandle() {
-//     return _layerHandle;
-// };
+std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _ContainerSemanticsFragment::getMergeUpFragments() {
+    return mergeUpFragments;
+}
+
+_InterestingSemanticsFragment::_InterestingSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+    : _SemanticsFragment(dropsSemanticsOfPreviousSiblings), owner(owner) {
+    ancestorChain.push_back(owner);
+}
+
+RenderObject* _InterestingSemanticsFragment::getOwner() const {
+    return owner;
+}
+
+const std::vector<RenderObject*>& _InterestingSemanticsFragment::getAncestorChain() const {
+    return ancestorChain;
+}
+
+void _InterestingSemanticsFragment::addAncestor(RenderObject* ancestor) {
+    ancestorChain.push_back(ancestor);
+}
+
+std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _InterestingSemanticsFragment::getMergeUpFragments() {
+    return mergeUpFragments;
+}
+
+void _InterestingSemanticsFragment::addAncestors(const std::vector<RenderObject*>::iterator& begin, const std::vector<RenderObject*>::iterator& end) {
+    ancestorChain.insert(ancestorChain.end(), begin, end);
+}
+
+void _InterestingSemanticsFragment::addTags(const std::vector<SemanticsTag>& tags) {
+    if (tagsForChildren == nullptr) {
+        tagsForChildren = new std::set<SemanticsTag>();
+    }
+    // TODO FIXME error: invalid operands to binary expression ('const keels::SemanticsTag' and 'const keels::SemanticsTag')
+    // tagsForChildren->insert(tags.begin(), tags.end());
+}
+
+_RootSemanticsFragment::_RootSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+    : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings) {}
+
+void _RootSemanticsFragment::compileChildren(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    double elevationAdjustment,
+    std::vector<SemanticsNode*>& result,
+    std::vector<SemanticsNode*>& siblingNodes
+) {
+    // TODO
+    // if (owner->getSemantics() == nullptr) {
+    //     owner->setSemantics(SemanticsNode::createRoot(owner->showOnScreen(), owner->getOwner()->getSemanticsOwner()));
+    // }
+    // SemanticsNode* node = owner->getSemantics();
+    // node->setRect(owner->getSemanticBounds());
+
+    // std::vector<SemanticsNode*> children;
+    // for (const auto& fragment : children) {
+    //     fragment->compileChildren(parentSemanticsClipRect, parentPaintClipRect, 0.0, children, siblingNodes);
+    // }
+    // TODO FIXME
+    // node->updateWith(nullptr, children);
+    // result.push_back(node);
+}
+
+SemanticsConfiguration* _RootSemanticsFragment::getConfig() {
+    return nullptr;
+}
+
+void _RootSemanticsFragment::markAsExplicit() {}
+
+bool _RootSemanticsFragment::hasConfigForParent() const {
+    return false;
+}
+
+void _RootSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    children.insert(children.end(), fragments.begin(), fragments.end());
+}
+
+_IncompleteSemanticsFragment::_IncompleteSemanticsFragment(SemanticsConfiguration* config, RenderObject* owner)
+    : _InterestingSemanticsFragment(owner, false), config(config) {}
+
+void _IncompleteSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    assert(false && "This fragment must be a leaf node");
+}
+
+void _IncompleteSemanticsFragment::compileChildren(const Rect* parentSemanticsClipRect, const Rect* parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes) {
+    // 无需操作，因为此片段必须是叶节点且不能是显式的
+}
+
+SemanticsConfiguration* _IncompleteSemanticsFragment::getConfig() {
+    return config;
+}
+
+void _IncompleteSemanticsFragment::markAsExplicit() {
+    assert(false && "SemanticsConfiguration created in SemanticsConfiguration.childConfigurationsDelegate must not produce its own semantics node");
+}
 
 } // namespace keels
 
