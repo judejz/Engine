@@ -27,7 +27,7 @@ enum class _ScaleState {
 class _PointerPanZoomData {
 public:
     _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomStartEvent& event);
-    // _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomUpdateEvent& event);
+    _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomUpdateEvent& event);
 
     Offset focalPoint() const;
     double scale() const;
@@ -115,7 +115,8 @@ public:
     void addAllowedPointer(const PointerDownEvent& event) override;
     bool isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event) override;
     void addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) override;
-    void handleEvent(const PointerEvent& event) override;
+    void handleEvent(std::shared_ptr<PointerEvent>) override;
+    void _dispatchOnStartCallbackIfNeeded();
 
 private:
     _ScaleState _state;
@@ -152,8 +153,8 @@ private:
     void _update();
     void _updateLines();
     bool _reconfigure(int64_t pointer);
-    void _advanceStateMachine(bool shouldStartIfAccepted, const PointerEvent& event);
-    void stopTrackingIfPointerNoLongerDown(const PointerEvent& event);
+    void _advanceStateMachine(bool shouldStartIfAccepted, std::shared_ptr<PointerEvent> event);
+    void stopTrackingIfPointerNoLongerDown(std::shared_ptr<PointerEvent> event);
 };
 } // namespace keels
 #endif // FLUTTER_LIB_GESTURES_SCALE_H_
