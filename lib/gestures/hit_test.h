@@ -15,12 +15,12 @@ class HitTestEntry;
 class HitTestTarget {
 public:
     virtual ~HitTestTarget() = default;
-    virtual void handleEvent(const PointerEvent& event, const HitTestEntry& entry) = 0;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) = 0;
 };
 
 class _DummyHitTestTarget : public HitTestTarget {
 public:
-    void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
 };
 
 class HitTestEntry {
@@ -99,7 +99,7 @@ public:
 class HitTestDispatcher {
 public:
     virtual ~HitTestDispatcher() = default;
-    virtual void dispatchEvent(const PointerEvent& event, const HitTestResult& result) = 0;
+    virtual void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> result) = 0;
 };
 
 } // namespace keels

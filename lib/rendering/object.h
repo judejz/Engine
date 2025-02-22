@@ -771,7 +771,7 @@ public:
     void assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children);
 
     // // Override this method to handle pointer events that hit this render object. 
-    virtual void handleEvent(const PointerEvent& event, const HitTestEntry& entry) {}
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {}
 
     // // Returns a human understandable name. 
     virtual std::string toStringShort();
