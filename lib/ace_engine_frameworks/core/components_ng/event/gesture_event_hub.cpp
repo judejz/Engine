@@ -964,17 +964,18 @@ RefPtr<ClickEvent> GestureEventHub::GetUserOnClick()
 //     UpdateModifierGestureHierarchy();
 // }
 
-// void GestureEventHub::AddGesture(const RefPtr<NG::Gesture>& gesture)
-// {
-//     if (!recreateGesture_) {
-//         gestures_.clear();
-//         backupGestures_.clear();
-//     }
-//     gestures_.emplace_back(gesture);
-//     backupGestures_.emplace_back(gesture);
-//     recreateGesture_ = true;
-// }
+void GestureEventHub::AddGesture(const RefPtr<NG::Gesture>& gesture)
+{
+    if (!recreateGesture_) {
+        gestures_.clear();
+        backupGestures_.clear();
+    }
+    gestures_.emplace_back(gesture);
+    backupGestures_.emplace_back(gesture);
+    recreateGesture_ = true;
+}
 
+// [TODO]
 // void GestureEventHub::ClearGesture()
 // {
 //     gestures_.clear();
