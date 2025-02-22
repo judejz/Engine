@@ -1,171 +1,416 @@
 #include "stadium_border.h"
+#include "circle_border.h"
+#include "rounded_rectangle_border.h"
+#include <flutter/lib/base/lerp.h> // For lerpDouble
+#include <sstream>
 #include <cmath>
-#include <functional>
-#include <string>
-#include <memory>
 
 namespace keels {
 
+// StadiumBorder Implementation
 StadiumBorder::StadiumBorder(const BorderSide& side) : OutlinedBorder(side) {}
 
 std::shared_ptr<ShapeBorder> StadiumBorder::scale(double t) {
-    return std::make_shared<StadiumBorder>(side_.lerp(side_, BorderSide::none, t));
+    return std::make_shared<StadiumBorder>(side_.scale(t));
 }
 
 std::shared_ptr<ShapeBorder> StadiumBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
-    if (a == nullptr) {
-        return scale(t);
+    if (a && a->getBorderType() == BorderType::Stadium) {
+        auto aStadium = std::static_pointer_cast<StadiumBorder>(a);
+        return std::make_shared<StadiumBorder>(BorderSide::lerp(aStadium->side_, side_, t));
     }
-    return nullptr;
+    if (a && a->getBorderType() == BorderType::Circle) {
+        auto aCircle = std::static_pointer_cast<CircleBorder>(a);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(aCircle->side_, side_, t),
+            1.0 - t,
+            aCircle->eccentricity()
+        );
+    }
+    if (a && a->getBorderType() == BorderType::RoundedRectangle) {
+        auto aRounded = std::static_pointer_cast<RoundedRectangleBorder>(a);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(aRounded->side_, side_, t),
+            aRounded->borderRadius(),
+            1.0 - t
+        );
+    }
+    return ShapeBorder::lerpFrom(a, t);
 }
 
 std::shared_ptr<ShapeBorder> StadiumBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
-    if (b == nullptr) {
-        return scale(1.0 - t);
+    if (b && b->getBorderType() == BorderType::Stadium) {
+        auto bStadium = std::static_pointer_cast<StadiumBorder>(b);
+        return std::make_shared<StadiumBorder>(BorderSide::lerp(side_, bStadium->side_, t));
     }
-    return nullptr;
-}
-
-std::shared_ptr<StadiumBorder> StadiumBorder::lerp(std::shared_ptr<StadiumBorder> a, std::shared_ptr<StadiumBorder> b, double t) {
-    if (a == b) {
-        return a;
+    if (b && b->getBorderType() == BorderType::Circle) {
+        auto bCircle = std::static_pointer_cast<CircleBorder>(b);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(side_, bCircle->side_, t),
+            t,
+            bCircle->eccentricity()
+        );
     }
-    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return std::static_pointer_cast<StadiumBorder>(result ? result : (t < 0.5 ? a : b));
+    if (b && b->getBorderType() == BorderType::RoundedRectangle) {
+        auto bRounded = std::static_pointer_cast<RoundedRectangleBorder>(b);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(side_, bRounded->side_, t),
+            bRounded->borderRadius(),
+            t
+        );
+    }
+    return ShapeBorder::lerpTo(b, t);
 }
 
-std::string StadiumBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
-    return "OuterPath";
+std::shared_ptr<OutlinedBorder> StadiumBorder::copyWith(const BorderSide& side) {
+    return std::make_shared<StadiumBorder>(side);
 }
 
-std::string StadiumBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
-    return "InnerPath";
+fml::RefPtr<Path> StadiumBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    Radius radius = Radius(rect.shortestSide() / 2.0);
+    RRect borderRect = RRect::fromRectAndRadius(rect, radius);
+    RRect adjustedRect = borderRect.deflate(side_.getStrokeInset());
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(adjustedRect);
+    return path;
 }
 
-void StadiumBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {
-    // TODO: Implement painting logic
+fml::RefPtr<Path> StadiumBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    Radius radius = Radius(rect.shortestSide() / 2.0);
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(RRect::fromRectAndRadius(rect, radius));
+    return path;
+}
+
+void StadiumBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                                  const std::optional<TextDirection>& textDirection) const {
+    Radius radius = Radius(rect.shortestSide() / 2.0);
+    canvas.drawRRect(RRect::fromRectAndRadius(rect, radius), paint);
+}
+
+void StadiumBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    switch (side_.style_) {
+        case BorderStyle::none:
+            break;
+        case BorderStyle::solid:
+            Radius radius = Radius(rect.shortestSide() / 2.0);
+            RRect borderRect = RRect::fromRectAndRadius(rect, radius);
+            canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            break;
+    }
+}
+
+bool StadiumBorder::operator==(const ShapeBorder& other) const {
+    if (other.getBorderType() != BorderType::Stadium) {
+        return false;
+    }
+    const StadiumBorder& otherStadium = static_cast<const StadiumBorder&>(other);
+    return side_ == otherStadium.side_;
+}
+
+int StadiumBorder::getHashCode() const {
+    return side_.getHashCode();
 }
 
 std::string StadiumBorder::toString() const {
-    return "StadiumBorder(side: " + side_.toString() + ")";
+    std::ostringstream oss;
+    oss << "StadiumBorder(" << side_.toString() << ")";
+    return oss.str();
 }
 
-BorderType StadiumBorder::getBorderType() const {
-    return BorderType::Stadium;
-}
-
-_StadiumToCircleBorder::_StadiumToCircleBorder(const BorderSide& side, double circularity, double eccentricity)
+// StadiumToCircleBorder Implementation
+StadiumToCircleBorder::StadiumToCircleBorder(const BorderSide& side, double circularity, double eccentricity)
     : OutlinedBorder(side), circularity_(circularity), eccentricity_(eccentricity) {}
 
-std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::scale(double t) {
-    return std::make_shared<_StadiumToCircleBorder>(side_.lerp(side_, BorderSide::none, t), lerpDouble(circularity_, 1.0, t), lerpDouble(eccentricity_, 1.0, t));
+std::shared_ptr<ShapeBorder> StadiumToCircleBorder::scale(double t) {
+    return std::make_shared<StadiumToCircleBorder>(
+        side_.scale(t),
+        t,
+        eccentricity_
+    );
 }
 
-std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
-    if (a == nullptr) {
-        return scale(t);
+std::shared_ptr<ShapeBorder> StadiumToCircleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
+    if (a && a->getBorderType() == BorderType::Stadium) {
+        auto aStadium = std::static_pointer_cast<StadiumBorder>(a);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(aStadium->side_, side_, t),
+            circularity_ * t,
+            eccentricity_
+        );
     }
-    auto aCast = std::static_pointer_cast<_StadiumToCircleBorder>(a);
-    return std::make_shared<_StadiumToCircleBorder>(
-        side_.lerp(aCast->side_, side_, t),
-        lerpDouble(aCast->circularity_, circularity_, t),
-        lerpDouble(aCast->eccentricity_, eccentricity_, t));
-}
-
-std::shared_ptr<ShapeBorder> _StadiumToCircleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
-    if (b == nullptr) {
-        return scale(1.0 - t);
+    if (a && a->getBorderType() == BorderType::Circle) {
+        auto aCircle = std::static_pointer_cast<CircleBorder>(a);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(aCircle->side_, side_, t),
+            circularity_ + (1.0 - circularity_) * (1.0 - t),
+            aCircle->eccentricity()
+        );
     }
-    auto bCast = std::static_pointer_cast<_StadiumToCircleBorder>(b);
-    return std::make_shared<_StadiumToCircleBorder>(
-        side_.lerp(side_, bCast->side_, t),
-        lerpDouble(circularity_, bCast->circularity_, t),
-        lerpDouble(eccentricity_, bCast->eccentricity_, t));
-}
-
-std::shared_ptr<_StadiumToCircleBorder> _StadiumToCircleBorder::lerp(std::shared_ptr<_StadiumToCircleBorder> a, std::shared_ptr<_StadiumToCircleBorder> b, double t) {
-    if (a == b) {
-        return a;
+    if (a && a->getBorderType() == BorderType::StadiumToCircle) {
+        auto aStadiumToCircle = std::static_pointer_cast<StadiumToCircleBorder>(a);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(aStadiumToCircle->side_, side_, t),
+            lerpDouble(aStadiumToCircle->circularity_, circularity_, t),
+            lerpDouble(aStadiumToCircle->eccentricity_, eccentricity_, t)
+        );
     }
-    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return std::static_pointer_cast<_StadiumToCircleBorder>(result ? result : (t < 0.5 ? a : b));
+    return ShapeBorder::lerpFrom(a, t);
 }
 
-std::string _StadiumToCircleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
-    return "OuterPath";
+std::shared_ptr<ShapeBorder> StadiumToCircleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
+    if (b && b->getBorderType() == BorderType::Stadium) {
+        auto bStadium = std::static_pointer_cast<StadiumBorder>(b);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(side_, bStadium->side_, t),
+            circularity_ * (1.0 - t),
+            eccentricity_
+        );
+    }
+    if (b && b->getBorderType() == BorderType::Circle) {
+        auto bCircle = std::static_pointer_cast<CircleBorder>(b);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(side_, bCircle->side_, t),
+            circularity_ + (1.0 - circularity_) * t,
+            bCircle->eccentricity()
+        );
+    }
+    if (b && b->getBorderType() == BorderType::StadiumToCircle) {
+        auto bStadiumToCircle = std::static_pointer_cast<StadiumToCircleBorder>(b);
+        return std::make_shared<StadiumToCircleBorder>(
+            BorderSide::lerp(side_, bStadiumToCircle->side_, t),
+            lerpDouble(circularity_, bStadiumToCircle->circularity_, t),
+            lerpDouble(eccentricity_, bStadiumToCircle->eccentricity_, t)
+        );
+    }
+    return ShapeBorder::lerpTo(b, t);
 }
 
-std::string _StadiumToCircleBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
-    return "InnerPath";
+std::shared_ptr<OutlinedBorder> StadiumToCircleBorder::copyWith(const BorderSide& side) {
+    return std::make_shared<StadiumToCircleBorder>(side, circularity_, eccentricity_);
 }
 
-void _StadiumToCircleBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {
-    // TODO: Implement painting logic
+Rect StadiumToCircleBorder::adjustRect(const Rect& rect) const {
+    if (circularity_ == 0.0 || rect.width() == rect.height()) {
+        return rect;
+    }
+    if (rect.width() < rect.height()) {
+        double partialDelta = (rect.height() - rect.width()) / 2.0;
+        double delta = circularity_ * partialDelta * (1.0 - eccentricity_);
+        return Rect::fromLTRB(rect.left, rect.top + delta, rect.right, rect.bottom - delta);
+    } else {
+        double partialDelta = (rect.width() - rect.height()) / 2.0;
+        double delta = circularity_ * partialDelta * (1.0 - eccentricity_);
+        return Rect::fromLTRB(rect.left + delta, rect.top, rect.right - delta, rect.bottom);
+    }
 }
 
-std::string _StadiumToCircleBorder::toString() const {
-    return "_StadiumToCircleBorder(side: " + side_.toString() + ", circularity: " + std::to_string(circularity_) + ", eccentricity: " + std::to_string(eccentricity_) + ")";
+BorderRadius StadiumToCircleBorder::adjustBorderRadius(const Rect& rect) const {
+    BorderRadius circleRadius = BorderRadius::circular(rect.shortestSide() / 2.0);
+    if (eccentricity_ != 0.0) {
+        if (rect.width() < rect.height()) {
+            return *BorderRadius::lerp(
+                circleRadius,
+                BorderRadius::all(Radius(rect.width() / 2.0, (0.5 + eccentricity_ / 2.0) * rect.height() / 2.0)),
+                circularity_
+            );
+        } else {
+            return *BorderRadius::lerp(
+                circleRadius,
+                BorderRadius::all(Radius((0.5 + eccentricity_ / 2.0) * rect.width() / 2.0, rect.height() / 2.0)),
+                circularity_
+            );
+        }
+    }
+    return circleRadius;
 }
 
-BorderType _StadiumToCircleBorder::getBorderType() const {
-    return BorderType::StadiumToCircle;
+fml::RefPtr<Path> StadiumToCircleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(adjustBorderRadius(rect).toRRect(adjustRect(rect)).deflate(side_.getStrokeInset()));
+    return path;
 }
 
-_StadiumToRoundedRectangleBorder::_StadiumToRoundedRectangleBorder(const BorderSide& side, const std::string& borderRadius, double rectilinearity)
+fml::RefPtr<Path> StadiumToCircleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(adjustBorderRadius(rect).toRRect(adjustRect(rect)));
+    return path;
+}
+
+void StadiumToCircleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                                          const std::optional<TextDirection>& textDirection) const {
+    canvas.drawRRect(adjustBorderRadius(rect).toRRect(adjustRect(rect)), paint);
+}
+
+void StadiumToCircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    switch (side_.style_) {
+        case BorderStyle::none:
+            break;
+        case BorderStyle::solid:
+            RRect borderRect = adjustBorderRadius(rect).toRRect(adjustRect(rect));
+            canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            break;
+    }
+}
+
+bool StadiumToCircleBorder::operator==(const ShapeBorder& other) const {
+    if (other.getBorderType() != BorderType::StadiumToCircle) {
+        return false;
+    }
+    const StadiumToCircleBorder& otherStadiumToCircle = static_cast<const StadiumToCircleBorder&>(other);
+    return side_ == otherStadiumToCircle.side_ && circularity_ == otherStadiumToCircle.circularity_;
+}
+
+int StadiumToCircleBorder::getHashCode() const {
+    std::hash<double> doubleHasher;
+    return side_.getHashCode() ^ doubleHasher(circularity_);
+}
+
+std::string StadiumToCircleBorder::toString() const {
+    std::ostringstream oss;
+    oss << "StadiumBorder(" << side_.toString() << ", " << (circularity_ * 100.0) << "% of the way to being a CircleBorder";
+    if (eccentricity_ != 0.0) {
+        oss << " that is " << (eccentricity_ * 100.0) << "% oval";
+    }
+    oss << ")";
+    return oss.str();
+}
+
+// StadiumToRoundedRectangleBorder Implementation
+StadiumToRoundedRectangleBorder::StadiumToRoundedRectangleBorder(const BorderSide& side, const BorderRadius& borderRadius, double rectilinearity)
     : OutlinedBorder(side), borderRadius_(borderRadius), rectilinearity_(rectilinearity) {}
 
-std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::scale(double t) {
-    return std::make_shared<_StadiumToRoundedRectangleBorder>(side_.lerp(side_, BorderSide::none, t), borderRadius_, lerpDouble(rectilinearity_, 1.0, t));
+std::shared_ptr<ShapeBorder> StadiumToRoundedRectangleBorder::scale(double t) {
+    return std::make_shared<StadiumToRoundedRectangleBorder>(
+        side_.scale(t),
+        borderRadius_ * t,
+        t
+    );
 }
 
-std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
-    if (a == nullptr) {
-        return scale(t);
+std::shared_ptr<ShapeBorder> StadiumToRoundedRectangleBorder::lerpFrom(std::shared_ptr<ShapeBorder> a, double t) {
+    if (a && a->getBorderType() == BorderType::Stadium) {
+        auto aStadium = std::static_pointer_cast<StadiumBorder>(a);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(aStadium->side_, side_, t),
+            borderRadius_,
+            rectilinearity_ * t
+        );
     }
-    auto aCast = std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(a);
-    return std::make_shared<_StadiumToRoundedRectangleBorder>(
-        side_.lerp(aCast->side_, side_, t),
+    if (a && a->getBorderType() == BorderType::RoundedRectangle) {
+        auto aRounded = std::static_pointer_cast<RoundedRectangleBorder>(a);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(aRounded->side_, side_, t),
+            borderRadius_,
+            rectilinearity_ + (1.0 - rectilinearity_) * (1.0 - t)
+        );
+    }
+    if (a && a->getBorderType() == BorderType::StadiumToRoundedRectangle) {
+        auto aStadiumToRounded = std::static_pointer_cast<StadiumToRoundedRectangleBorder>(a);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(aStadiumToRounded->side_, side_, t),
+            *BorderRadiusGeometry::lerp(aStadiumToRounded->borderRadius_, borderRadius_, t),
+            lerpDouble(aStadiumToRounded->rectilinearity_, rectilinearity_, t)
+        );
+    }
+    return ShapeBorder::lerpFrom(a, t);
+}
+
+std::shared_ptr<ShapeBorder> StadiumToRoundedRectangleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
+    if (b && b->getBorderType() == BorderType::Stadium) {
+        auto bStadium = std::static_pointer_cast<StadiumBorder>(b);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(side_, bStadium->side_, t),
+            borderRadius_,
+            rectilinearity_ * (1.0 - t)
+        );
+    }
+    if (b && b->getBorderType() == BorderType::RoundedRectangle) {
+        auto bRounded = std::static_pointer_cast<RoundedRectangleBorder>(b);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(side_, bRounded->side_, t),
+            borderRadius_,
+            rectilinearity_ + (1.0 - rectilinearity_) * t
+        );
+    }
+    if (b && b->getBorderType() == BorderType::StadiumToRoundedRectangle) {
+        auto bStadiumToRounded = std::static_pointer_cast<StadiumToRoundedRectangleBorder>(b);
+        return std::make_shared<StadiumToRoundedRectangleBorder>(
+            BorderSide::lerp(side_, bStadiumToRounded->side_, t),
+            *BorderRadiusGeometry::lerp(borderRadius_, bStadiumToRounded->borderRadius_, t),
+            lerpDouble(rectilinearity_, bStadiumToRounded->rectilinearity_, t)
+        );
+    }
+    return ShapeBorder::lerpTo(b, t);
+}
+
+std::shared_ptr<OutlinedBorder> StadiumToRoundedRectangleBorder::copyWith(const BorderSide& side) {
+    return std::make_shared<StadiumToRoundedRectangleBorder>(side, borderRadius_, rectilinearity_);
+}
+
+BorderRadius StadiumToRoundedRectangleBorder::adjustBorderRadius(const Rect& rect) const {
+    return *BorderRadiusGeometry::lerp(
         borderRadius_,
-        lerpDouble(aCast->rectilinearity_, rectilinearity_, t));
+        BorderRadius::circular(rect.shortestSide() / 2.0),
+        1.0 - rectilinearity_
+    );
 }
 
-std::shared_ptr<ShapeBorder> _StadiumToRoundedRectangleBorder::lerpTo(std::shared_ptr<ShapeBorder> b, double t) {
-    if (b == nullptr) {
-        return scale(1.0 - t);
+fml::RefPtr<Path> StadiumToRoundedRectangleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    RRect borderRect = adjustBorderRadius(rect).toRRect(rect);
+    RRect adjustedRect = borderRect.deflate(side_.getStrokeInset());
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(adjustedRect);
+    return path;
+}
+
+fml::RefPtr<Path> StadiumToRoundedRectangleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
+    path->addRRect(adjustBorderRadius(rect).toRRect(rect));
+    return path;
+}
+
+void StadiumToRoundedRectangleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                                                    const std::optional<TextDirection>& textDirection) const {
+    BorderRadius adjustedBorderRadius = adjustBorderRadius(rect);
+    if (adjustedBorderRadius == BorderRadius::zero) {
+        canvas.drawRect(rect, paint);
+    } else {
+        canvas.drawRRect(adjustedBorderRadius.toRRect(rect), paint);
     }
-    auto bCast = std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(b);
-    return std::make_shared<_StadiumToRoundedRectangleBorder>(
-        side_.lerp(side_, bCast->side_, t),
-        borderRadius_,
-        lerpDouble(rectilinearity_, bCast->rectilinearity_, t));
 }
 
-std::shared_ptr<_StadiumToRoundedRectangleBorder> _StadiumToRoundedRectangleBorder::lerp(std::shared_ptr<_StadiumToRoundedRectangleBorder> a, std::shared_ptr<_StadiumToRoundedRectangleBorder> b, double t) {
-    if (a == b) {
-        return a;
+void StadiumToRoundedRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
+    switch (side_.style_) {
+        case BorderStyle::none:
+            break;
+        case BorderStyle::solid:
+            RRect borderRect = adjustBorderRadius(rect).toRRect(rect);
+            canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            break;
     }
-    std::shared_ptr<ShapeBorder> result = b ? b->lerpFrom(a, t) : (a ? a->lerpTo(b, t) : nullptr);
-    return std::static_pointer_cast<_StadiumToRoundedRectangleBorder>(result ? result : (t < 0.5 ? a : b));
 }
 
-std::string _StadiumToRoundedRectangleBorder::getOuterPath(const std::string& rect, const std::string& textDirection) const {
-    return "OuterPath";
+bool StadiumToRoundedRectangleBorder::operator==(const ShapeBorder& other) const {
+    if (other.getBorderType() != BorderType::StadiumToRoundedRectangle) {
+        return false;
+    }
+    const StadiumToRoundedRectangleBorder& otherStadiumToRounded = static_cast<const StadiumToRoundedRectangleBorder&>(other);
+    return side_ == otherStadiumToRounded.side_ &&
+           borderRadius_ == otherStadiumToRounded.borderRadius_ &&
+           rectilinearity_ == otherStadiumToRounded.rectilinearity_;
 }
 
-std::string _StadiumToRoundedRectangleBorder::getInnerPath(const std::string& rect, const std::string& textDirection) const {
-    return "InnerPath";
+int StadiumToRoundedRectangleBorder::getHashCode() const {
+    std::hash<double> doubleHasher;
+    return side_.getHashCode() ^ borderRadius_.getHashCode() ^ doubleHasher(rectilinearity_);
 }
 
-void _StadiumToRoundedRectangleBorder::paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const {
-    // TODO: Implement painting logic
-}
-
-std::string _StadiumToRoundedRectangleBorder::toString() const {
-    return "_StadiumToRoundedRectangleBorder(side: " + side_.toString() + ", borderRadius: " + borderRadius_ + ", rectilinearity: " + std::to_string(rectilinearity_) + ")";
-}
-
-BorderType _StadiumToRoundedRectangleBorder::getBorderType() const {
-    return BorderType::StadiumToRoundedRectangle;
+std::string StadiumToRoundedRectangleBorder::toString() const {
+    std::ostringstream oss;
+    oss << "StadiumBorder(" << side_.toString() << ", " << borderRadius_.toString() << ", "
+        << (rectilinearity_ * 100.0) << "% of the way to being a RoundedRectangleBorder)";
+    return oss.str();
 }
 
 } // namespace keels

@@ -4,9 +4,11 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <list> // Changed from <vector> for _CompoundBorder
 #include <cassert>
 #include <cmath>
 #include <memory>
+#include <optional> // Added for std::optional
 #include "alignment.h"
 #include "edge_insets.h"
 #include "flutter/lib/base/geometry.h"
@@ -14,7 +16,6 @@
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/path.h"
 #include "flutter/lib/ui/painting.h"
-
 namespace keels {
 
 enum class BorderStyle {
@@ -47,7 +48,7 @@ public:
 
     bool operator==(const BorderSide& other) const;
     bool operator!=(const BorderSide& other) const;
-    BorderSide operator+(const BorderSide& other) const;
+    BorderSide operator+(const BorderSide& other) const;  // Keep this!
 
     friend std::ostream& operator<<(std::ostream& os, const BorderSide& side);
 
@@ -55,13 +56,13 @@ public:
     BorderSide scale(double t) const;
     BorderSide copyWith(const Color& color = Color(0xFF000000), double width = 1.0,
                         BorderStyle style = BorderStyle::solid, double strokeAlign = -1.0) const;
-    // Paint toPaint() const;
+    Paint toPaint() const;
 
 private:
     static Color lerpColor(const Color& a, const Color& b, double t);
 };
 
-enum class BorderType {
+enum class BorderType {  //keep this
     Stadium,
     StadiumToCircle,
     StadiumToRoundedRectangle,
@@ -69,12 +70,17 @@ enum class BorderType {
     RoundedRectangle,
     RoundedRectangleToCircle,
     Shape,
+    BoxBorder,
     Border,
     BorderDirectional,
     LinearBorder,
     Circle,
+    BeveledRectangleBorder,
+    ContinuousRectangleBorder,
     None,
 };
+
+using Path = flutter::CanvasPath; // Keep this
 
 class ShapeBorder {
 public:
@@ -91,21 +97,24 @@ public:
 
     static std::shared_ptr<ShapeBorder> lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t);
 
-    virtual std::string getOuterPath(const std::string& rect, const std::string& textDirection) const = 0;
-    virtual std::string getInnerPath(const std::string& rect, const std::string& textDirection) const = 0;
+    virtual fml::RefPtr<Path> getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const = 0; // Corrected parameter types
+    virtual fml::RefPtr<Path> getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const = 0; // Corrected parameter types
 
-    virtual void paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const;
+    virtual void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, const std::optional<TextDirection>& textDirection = std::nullopt) const; // Corrected parameter types
     virtual bool preferPaintInterior() const;
 
-    virtual void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const = 0;
-    virtual BorderType getBorderType() const {
+    virtual void paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const = 0;// Corrected parameter types
+    virtual BorderType getBorderType() const { //keep this
         return BorderType::None;
     }
 
+
     virtual std::string toString() const;
 
-    bool operator==(const ShapeBorder& other) const;
-    bool operator!=(const ShapeBorder& other) const;
+    // These *should* be virtual, even if the base class doesn't define them.
+    // Derived classes will want to override them.
+    virtual bool operator==(const ShapeBorder& other) const = 0; // Make pure virtual
+    virtual bool operator!=(const ShapeBorder& other) const = 0; // Make pure virtual
 };
 
 class OutlinedBorder : public ShapeBorder {
@@ -116,31 +125,33 @@ public:
 
     BorderSide side_;
 
-    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side);
+    virtual std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side); // Changed return type
 
     std::shared_ptr<ShapeBorder> scale(double t) override;
 
     std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static std::shared_ptr<OutlinedBorder> lerp(std::shared_ptr<OutlinedBorder> a, std::shared_ptr<OutlinedBorder> b, double t);
-
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
-
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
-
+    static std::shared_ptr<OutlinedBorder> lerp(std::shared_ptr<OutlinedBorder> a, std::shared_ptr<OutlinedBorder> b, double t); // Changed return type
     std::string toString() const override;
-    virtual BorderType getBorderType() const override {
+
+     virtual BorderType getBorderType() const override { //keep this
         return BorderType::Outlined;
     }
+    bool operator==(const ShapeBorder& other) const override; // Keep these, implementation exists
+    bool operator!=(const ShapeBorder& other) const override;
+    //Add virtual overrides, since the cpp implements them.
+    virtual fml::RefPtr<Path> getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    virtual fml::RefPtr<Path> getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    void paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+
 };
 
 class _CompoundBorder : public ShapeBorder {
 public:
     _CompoundBorder(const std::vector<std::shared_ptr<ShapeBorder>>& borders);
 
-    std::vector<std::shared_ptr<ShapeBorder>> borders_;
+    std::list<std::shared_ptr<ShapeBorder>> borders_; // Changed to std::list
 
     std::shared_ptr<EdgeInsetsGeometry> getDimensions() const override;
 
@@ -153,23 +164,23 @@ public:
 
     static std::shared_ptr<_CompoundBorder> lerp(std::shared_ptr<ShapeBorder> a, std::shared_ptr<ShapeBorder> b, double t);
 
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-
-    void paintInterior(const std::string& canvas, const std::string& rect, const std::string& paint, const std::string& textDirection) const override;
+    //Corrected overrides.
+    fml::RefPtr<Path> getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    fml::RefPtr<Path> getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    void paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
     bool preferPaintInterior() const override;
 
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
 
-    bool operator==(const _CompoundBorder& other) const;
-    bool operator!=(const _CompoundBorder& other) const;
+    bool operator==(const ShapeBorder& other) const override; // Keep these, implementation exists
+    bool operator!=(const ShapeBorder& other) const override;
 
     std::string toString() const override;
 };
 
 } // namespace keels
 
-// Custom hash specialization for BorderSide
+// Custom hash specialization for BorderSide (Keep this)
 namespace std {
     template <>
     struct hash<keels::BorderSide> {

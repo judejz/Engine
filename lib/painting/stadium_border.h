@@ -2,74 +2,123 @@
 #define STADIUM_BORDER_H
 
 #include "borders.h"
+#include "border_radius.h"
+#include <memory>
 #include <string>
 
 namespace keels {
 
 class StadiumBorder : public OutlinedBorder {
 public:
-    StadiumBorder(const BorderSide& side);
+    explicit StadiumBorder(const BorderSide& side = BorderSide::none);
 
     std::shared_ptr<ShapeBorder> scale(double t) override;
     std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static std::shared_ptr<StadiumBorder> lerp(std::shared_ptr<StadiumBorder> a, std::shared_ptr<StadiumBorder> b, double t);
+    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
 
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
+    fml::RefPtr<Path> getInnerPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    fml::RefPtr<Path> getOuterPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
 
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
+    void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                       const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    bool preferPaintInterior() const override { return true; }
 
+    void paint(flutter::Canvas& canvas, const Rect& rect,
+               const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+
+    BorderType getBorderType() const override { return BorderType::Stadium; }
+
+    bool operator==(const ShapeBorder& other) const override;
+    bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
+    int getHashCode() const;
     std::string toString() const override;
-
-    BorderType getBorderType() const override;
 };
 
-class _StadiumToCircleBorder : public OutlinedBorder {
+class StadiumToCircleBorder : public OutlinedBorder {
 public:
-    _StadiumToCircleBorder(const BorderSide& side, double circularity, double eccentricity);
+    StadiumToCircleBorder(const BorderSide& side = BorderSide::none,
+                          double circularity = 0.0,
+                          double eccentricity = 0.0);
 
+    double circularity() const { return circularity_; }
+    double eccentricity() const { return eccentricity_; }
+
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
+
+    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
+
+    fml::RefPtr<Path> getInnerPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    fml::RefPtr<Path> getOuterPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+
+    void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                       const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    bool preferPaintInterior() const override { return true; }
+
+    void paint(flutter::Canvas& canvas, const Rect& rect,
+               const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+
+    BorderType getBorderType() const override { return BorderType::StadiumToCircle; }
+
+    bool operator==(const ShapeBorder& other) const override;
+    bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
+    int getHashCode() const;
+    std::string toString() const override;
+
+private:
     double circularity_;
     double eccentricity_;
 
-    std::shared_ptr<ShapeBorder> scale(double t) override;
-    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
-    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
-
-    static std::shared_ptr<_StadiumToCircleBorder> lerp(std::shared_ptr<_StadiumToCircleBorder> a, std::shared_ptr<_StadiumToCircleBorder> b, double t);
-
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
-
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
-
-    std::string toString() const override;
-
-    BorderType getBorderType() const override;
+    Rect adjustRect(const Rect& rect) const;
+    BorderRadius adjustBorderRadius(const Rect& rect) const;
 };
 
-class _StadiumToRoundedRectangleBorder : public OutlinedBorder {
+class StadiumToRoundedRectangleBorder : public OutlinedBorder {
 public:
-    _StadiumToRoundedRectangleBorder(const BorderSide& side, const std::string& borderRadius, double rectilinearity);
+    StadiumToRoundedRectangleBorder(const BorderSide& side = BorderSide::none,
+                                    const BorderRadius& borderRadius = BorderRadius::zero,
+                                    double rectilinearity = 0.0);
 
-    std::string borderRadius_;
-    double rectilinearity_;
+    const BorderRadius& borderRadius() const { return borderRadius_; }
+    double rectilinearity() const { return rectilinearity_; }
 
     std::shared_ptr<ShapeBorder> scale(double t) override;
     std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    static std::shared_ptr<_StadiumToRoundedRectangleBorder> lerp(std::shared_ptr<_StadiumToRoundedRectangleBorder> a, std::shared_ptr<_StadiumToRoundedRectangleBorder> b, double t);
+    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
 
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
+    fml::RefPtr<Path> getInnerPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    fml::RefPtr<Path> getOuterPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
 
-    void paint(const std::string& canvas, const std::string& rect, const std::string& textDirection) const override;
+    void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                       const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    bool preferPaintInterior() const override { return true; }
 
+    void paint(flutter::Canvas& canvas, const Rect& rect,
+               const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+
+    BorderType getBorderType() const override { return BorderType::StadiumToRoundedRectangle; }
+
+    bool operator==(const ShapeBorder& other) const override;
+    bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
+    int getHashCode() const;
     std::string toString() const override;
 
-    BorderType getBorderType() const override;
+private:
+    BorderRadius borderRadius_;
+    double rectilinearity_;
+
+    BorderRadius adjustBorderRadius(const Rect& rect) const;
 };
 
 } // namespace keels
