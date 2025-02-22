@@ -9,12 +9,12 @@
 #include <vector>
 
 #include "constants.h"
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/ui/pointer.h"
 #include "lsq_solver.h"
 #include "gesture_settings.h"
-#include "matrix4.h"
+#include "flutter/lib/base/matrix4.h"
 
 namespace keels {
 /// The bit of [PointerEvent.buttons] that corresponds to a cross-device

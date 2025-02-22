@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "ticker.h"
 
+namespace keels {
+
 TEST(TickerCanceledTest, testcase0) {
   Ticker ticker([](std::chrono::milliseconds elapsed) {
     std::cout << "Tick: " << elapsed.count() << "ms" << std::endl;
@@ -13,3 +15,4 @@ TEST(TickerCanceledTest, testcase0) {
   ticker.future_->GetFuture().wait();
   std::cout << "Ticker completed." << std::endl;
 }
+}   // namespace keels

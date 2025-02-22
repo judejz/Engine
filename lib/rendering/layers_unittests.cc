@@ -116,6 +116,67 @@ TEST(LayerTest, updateSubtreeNeedsAddToSceneNeedsAddToScene) {
     EXPECT_TRUE(g->getDebugSubtreeNeedsAddToScene().value());
 }
 
+TEST(LayerTest, followerLayersAreAlwaysDirty) {
+    auto link = std::make_shared<LayerLink>();
+    auto leaderLayer = std::make_shared<LeaderLayer>(link);
+    auto followerLayer = std::make_shared<FollowerLayer>(link);
+    leaderLayer->debugMarkClean();
+    followerLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    followerLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_TRUE(followerLayer->getDebugSubtreeNeedsAddToScene().value());
+}
+
+TEST(LayerTest, leaderLayersNotDirtyWhenConnectedToFollowerLayer) {
+    auto root = std::make_shared<ContainerLayer>();
+    int tmp = 1;
+    root->attach(&tmp);
+
+    auto link = std::make_shared<LayerLink>();
+    auto leaderLayer = std::make_shared<LeaderLayer>(link);
+    auto followerLayer = std::make_shared<FollowerLayer>(link);
+
+    root->append(leaderLayer);
+    root->append(followerLayer);
+
+    leaderLayer->debugMarkClean();
+    followerLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    followerLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+}
+
+TEST(LayerTest, leaderLayersAreNotDirtyWhenAllFollowersDisconnects) {
+    auto root = std::make_shared<ContainerLayer>();
+    int tmp = 1;
+    root->attach(&tmp);
+
+    auto link = std::make_shared<LayerLink>();
+    auto leaderLayer = std::make_shared<LeaderLayer>(link);
+    root->append(leaderLayer);
+
+    leaderLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+
+    auto followerLayer1 = std::make_shared<FollowerLayer>(link);
+    root->append(followerLayer1);
+    leaderLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+
+    auto followerLayer2 = std::make_shared<FollowerLayer>(link);
+    root->append(followerLayer2);
+    leaderLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+
+    followerLayer2->remove();
+    leaderLayer->debugMarkClean();
+    leaderLayer->updateSubtreeNeedsAddToScene();
+    EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+}
+
 TEST(LayerTest, depthFirstIterateChildren) {
     auto a = std::make_shared<ContainerLayer>();
     auto b = std::make_shared<ContainerLayer>();
@@ -206,7 +267,29 @@ TEST(LayerTest, OffsetLayerTriggersNeedsAddToScene) {
     });
 }
 
+TEST(LayerTest, PictureLayerTriggersNeedsAddToScene) {
+    auto pictureLayer = std::make_shared<PictureLayer>(Rect::zero);
+    // TODO
+
+    pictureLayer->setIsComplexHint(false);
+    checkNeedsAddToScene(pictureLayer, [&]() {
+        pictureLayer->setIsComplexHint(true);
+    });
+
+    pictureLayer->setWillChangeHint(false);
+    checkNeedsAddToScene(pictureLayer, [&]() {
+        pictureLayer->setWillChangeHint(true);
+    });
+}
+
 const Rect unitRect = Rect::fromLTRB(0, 0, 1, 1);
+
+TEST(LayerTest, PerformanceOverlayLayerTriggersNeedsAddToScene) {
+    auto layer = std::make_shared<PerformanceOverlayLayer>(Rect::zero, 0, 0, false, false);
+    checkNeedsAddToScene(layer, [&]() {
+      layer->setOverlayRect(unitRect);
+    });
+}
 
 TEST(LayerTest, ClipRectLayerTriggersNeedsAddToScene) {
     auto layer = std::make_shared<ClipRectLayer>(Rect::zero);
@@ -228,6 +311,18 @@ TEST(LayerTest, ClipRRectLayerTriggersNeedsAddToScene) {
     });
 }
 
+TEST(LayerTest, ClipPathTriggersNeedsAddToScene) {
+    auto layer = std::make_shared<ClipPathLayer>(Path());
+    checkNeedsAddToScene(layer, [&]() {
+        Path newPath = Path();
+        newPath.addRect(unitRect);
+        layer->setClipPath(newPath);
+    });
+    checkNeedsAddToScene(layer, [&]() {
+        layer->setClipBehavior(Clip::AntiAliasWithSaveLayer);
+    });
+}
+
 TEST(LayerTest, OpacityLayerTriggersNeedsAddToScene) {
     auto layer = std::make_shared<OpacityLayer>(0);
     checkNeedsAddToScene(layer, [&]() {
@@ -238,7 +333,16 @@ TEST(LayerTest, OpacityLayerTriggersNeedsAddToScene) {
     });
 }
 
-TEST(LayerTest, PictureLayerNotCallDisposeUnlessRefcountIs0) { // TODO
+TEST(LayerTest, ColorFilterLayerTriggersNeedsAddToScene) {
+    auto colorFilter = std::make_shared<ColorFilter>(Color(0xFFFF0000), BlendMode::color);
+    auto layer = std::make_shared<ColorFilterLayer>(colorFilter);
+    checkNeedsAddToScene(layer, [&]() {
+        auto colorFilter2 = std::make_shared<ColorFilter>(Color(0xFF00FF00), BlendMode::color);
+        layer->setColorFilter(colorFilter2);
+    });
+}
+
+TEST(LayerTest, PictureLayerNotCallDisposeUnlessRefcountIs0) {
     auto layer = std::make_shared<PictureLayer>(Rect::zero);
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
     layer->dispose();
@@ -247,12 +351,20 @@ TEST(LayerTest, PictureLayerNotCallDisposeUnlessRefcountIs0) { // TODO
     layer = std::make_shared<PictureLayer>(Rect::zero);
     LayerHandle<PictureLayer> handle(layer);
     EXPECT_EQ(layer->getDebugHandleCount(), 1);
-    // layer->dispose();
-    // EXPECT_THROW(layer->dispose(), std::logic_error);
+    #ifdef NDEBUG
+        // GTEST_SKIP() << "This test is skipped in release mode.";
+    #else
+        EXPECT_DEATH(layer->dispose(),""); // 断言失败
+    #endif
     handle.setLayer(nullptr);
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
     EXPECT_TRUE(layer->getDebugDisposed());
-    // EXPECT_THROW(layer->dispose(), std::logic_error); // already disposed.
+    // already disposed.
+    #ifdef NDEBUG
+        // GTEST_SKIP() << "This test is skipped in release mode.";
+    #else
+        EXPECT_DEATH(layer->dispose(),""); // 断言失败
+    #endif
 }
 
 TEST(LayerTest, LayerAppendOrRemoveIncreasesOrDecreasesHandleCount) {
@@ -304,7 +416,11 @@ TEST(LayerTest, LayerHandleDisposesTheLayer) {
     EXPECT_EQ(layer2->getDebugHandleCount(), 0);
     EXPECT_TRUE(layer2->getDebugDisposed());
 
-    // holder.setLayer(layer); TODO
+    #ifdef NDEBUG
+        // GTEST_SKIP() << "This test is skipped in release mode.";
+    #else
+        EXPECT_DEATH(holder.setLayer(layer),""); // 断言失败
+    #endif
 }
 
 TEST(LayerTest, LayersDescribeClipBounds) {
@@ -320,7 +436,10 @@ TEST(LayerTest, LayersDescribeClipBounds) {
     layer = std::make_shared<ClipRRectLayer>(rbounds);
     EXPECT_EQ(layer->describeClipBounds().value(), rbounds.outerRect());
 
-    // TODO Path..addRect()
+    Path path = Path();
+    path.addRect(bounds);
+    layer = std::make_shared<ClipPathLayer>(path);
+    EXPECT_EQ(layer->describeClipBounds().value(), bounds);
 }
 
 TEST(LayerTest, SubtreeHasCompositionCallbacks) {
@@ -446,7 +565,7 @@ TEST(LayerTest, DoubleRemovingAObserveCallbackThrows) {
     VoidCallback callback = root->addCompositionCallback([](std::shared_ptr<Layer> layerTemp){});
     callback();
     #ifdef NDEBUG
-        GTEST_SKIP() << "This test is skipped in release mode.";
+        // GTEST_SKIP() << "This test is skipped in release mode.";
     #else
         EXPECT_DEATH(callback(),""); // 断言失败
     #endif
@@ -458,5 +577,29 @@ TEST(LayerTest, RemovingAnObserveCallbackOnADisposedLayerDoesNotThrow) {
     root->dispose();
 
     callback();
+}
+
+TEST(LayerTest, LayerTypesThatSupportRasterization) {
+    auto offsetLayer = std::make_shared<OffsetLayer>();
+    auto opacityLayer = std::make_shared<OpacityLayer>();
+    auto clipRectLayer = std::make_shared<ClipRectLayer>();
+    auto clipRRectLayer = std::make_shared<ClipRRectLayer>();
+    auto imageFilterLayer = std::make_shared<ImageFilterLayer>();
+    auto backdropFilterLayer = std::make_shared<BackdropFilterLayer>();
+    auto colorFilterLayer = std::make_shared<ColorFilterLayer>();
+    auto shaderMaskLayer = std::make_shared<ShaderMaskLayer>();
+    auto textureLayer = std::make_shared<TextureLayer>(Rect::zero, 1);
+    EXPECT_TRUE(offsetLayer->supportsRasterization());
+    EXPECT_TRUE(opacityLayer->supportsRasterization());
+    EXPECT_TRUE(clipRectLayer->supportsRasterization());
+    EXPECT_TRUE(clipRRectLayer->supportsRasterization());
+    EXPECT_TRUE(imageFilterLayer->supportsRasterization());
+    EXPECT_TRUE(backdropFilterLayer->supportsRasterization());
+    EXPECT_TRUE(colorFilterLayer->supportsRasterization());
+    EXPECT_TRUE(shaderMaskLayer->supportsRasterization());
+    EXPECT_TRUE(textureLayer->supportsRasterization());
+
+    auto platformViewLayer = std::make_shared<PlatformViewLayer>(Rect::zero, 1);
+    EXPECT_FALSE(platformViewLayer->supportsRasterization());
 }
 } // namespace keels

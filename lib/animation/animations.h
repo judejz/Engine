@@ -1,5 +1,5 @@
-#ifndef ANIMATIONS_H
-#define ANIMATIONS_H
+#ifndef FLUTTER_LIB_ANIMATION_ANIMATIONS_H
+#define FLUTTER_LIB_ANIMATION_ANIMATIONS_H
 
 #include <functional>
 #include <memory>
@@ -9,6 +9,7 @@
 
 #include "animation.h"
 #include "curves.h"
+#include "listener_helpers.h"
 
 namespace keels {
 /// An animation that is always complete.
@@ -57,8 +58,8 @@ class AlwaysStoppedAnimation : public Animation<T> {
 public:
     explicit AlwaysStoppedAnimation(T value) : value(value) {}
 
-    void addListener(std::function<void()> listener) override {}
-    void removeListener(std::function<void()> listener) override {}
+    void addListener(VoidCallback listener) override {}
+    void removeListener(VoidCallback listener) override {}
     void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
     void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
 
@@ -81,6 +82,14 @@ class ProxyAnimation : public Animation<double> {
 public:
     explicit ProxyAnimation(std::shared_ptr<Animation<double>> animation = nullptr);
 
+    AnimationLazyListener lazyListener = AnimationLazyListener();
+    AnimationLocalListeners localListeners = AnimationLocalListeners();
+    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
+
+    void didStartListening();
+
+    void didStopListening();
+
     std::shared_ptr<Animation<double>> getParent() const { return parent; }
     void setParent(std::shared_ptr<Animation<double>> value);
 
@@ -100,7 +109,15 @@ private:
 /// If the parent animation runs from 0.0 to 1.0 in the forward direction, this animation runs from 1.0 to 0.0 in the reverse direction.
 class ReverseAnimation : public Animation<double> {
 public:
-    explicit ReverseAnimation(std::shared_ptr<Animation<double>> parent);
+    explicit ReverseAnimation(std::shared_ptr<Animation<double>> parent_);
+
+    AnimationLazyListener lazyListener = AnimationLazyListener();
+    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
+
+    void addListener(VoidCallback listener) override;
+    void removeListener(VoidCallback listener) override;
+    void didStartListening();
+    void didStopListening();
 
     AnimationStatus getStatus() const override;
     double getValue() const override;
@@ -122,6 +139,8 @@ public:
         std::shared_ptr<Curve> reverseCurve = nullptr
     );
 
+    void updateCurveDirection(AnimationStatus status);
+    void dispose();
     AnimationStatus getStatus() const override;
     double getValue() const override;
 
@@ -131,9 +150,72 @@ private:
     std::shared_ptr<Animation<double>> parent;
     std::shared_ptr<Curve> curve;
     std::shared_ptr<Curve> reverseCurve;
+    bool isDisposed = false;
 
     AnimationStatus curveDirection = AnimationStatus::dismissed;
     bool useForwardCurve() const;
+};
+
+enum class TrainHoppingMode { Minimize, Maximize };
+/// This animation starts by proxying one animation, but when the value of that
+/// animation crosses the value of the second (either because the second is
+/// going in the opposite direction, or because the one overtakes the other),
+/// the animation hops over to proxying the second animation.
+class TrainHoppingAnimation : public Animation<double>,
+                              public AnimationEagerListener {
+public:
+    /// Creates a train-hopping animation.
+    ///
+    /// The current train argument must not be null but the next train argument
+    /// can be null. If the next train is null, then this object will just proxy
+    /// the first animation and never hop.
+    TrainHoppingAnimation(
+        std::shared_ptr<Animation<double>> currentTrain,
+        std::shared_ptr<Animation<double>> nextTrain,
+        std::function<void()> onSwitchedTrain = nullptr
+    );
+
+    /// The animation that is currently driving this animation.
+    ///
+    /// The identity of this object will change from the first animation to the
+    /// second animation when [onSwitchedTrain] is called.
+    std::shared_ptr<Animation<double>> getCurrentTrain() const {
+        return currentTrain;
+    }
+
+    /// Called when this animation switches to be driven by the second animation.
+    ///
+    /// This is not called if the two animations provided to the constructor have
+    /// the same value at the time of the call to the constructor. In that case,
+    /// the second animation is used from the start, and the first is ignored.
+    std::function<void()> onSwitchedTrain;
+
+    AnimationStatus getStatus() const override {
+        return currentTrain->getStatus();
+    }
+
+    double getValue() const override {
+        return currentTrain->getValue();
+    }
+
+    /// Frees all the resources used by this performance.
+    /// After this is called, this object is no longer usable.
+    void dispose() override;
+
+    std::string toString() const override;
+
+private:
+    void statusChangeHandler(AnimationStatus status);
+    void valueChangeHandler();
+
+    std::shared_ptr<Animation<double>> currentTrain;
+    std::shared_ptr<Animation<double>> nextTrain;
+    std::optional<TrainHoppingMode> mode;
+    std::optional<AnimationStatus> lastStatus;
+    std::optional<double> lastValue;
+    
+    AnimationLocalListeners localListeners = AnimationLocalListeners();
+    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 };
 
 /// An interface for combining multiple animations.
@@ -145,11 +227,21 @@ public:
         std::shared_ptr<Animation<T>> next
     );
 
+    void didStartListening();
+    void didStopListening();
+    void maybeNotifyStatusListeners(AnimationStatus status);
+    void maybeNotifyListeners();
+
     AnimationStatus getStatus() const override;
+    // T getValue() const override;
 
 protected:
     std::shared_ptr<Animation<T>> first;
     std::shared_ptr<Animation<T>> next;
+    AnimationStatus lastStatus;
+    T lastValue;
+    AnimationLocalListeners localListener = AnimationLocalListeners();
+    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 };
 
 /// An animation that tracks the average value of two animations.

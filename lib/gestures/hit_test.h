@@ -4,10 +4,10 @@
 #include <memory>
 #include <vector>
 #include <cassert>
-#include "matrix4.h"
+#include "flutter/lib/base/matrix4.h"
 // #include "offset.h"
 #include "flutter/lib/base/geometry.h"
-#include "events.h"
+#include "flutter/lib/gestures/events.h"
 
 namespace keels {
 
@@ -68,7 +68,14 @@ private:
 class HitTestResult {
 public:
     HitTestResult();
-    static HitTestResult wrap(const HitTestResult& other);
+    template<typename TestResult>
+    static TestResult wrap(const HitTestResult& other) {
+        TestResult newResult;
+        newResult.path_ = other.path_;
+        newResult.transforms_ = other.transforms_;
+        newResult.localTransforms_ = other.localTransforms_;
+        return newResult;
+    }
     void add(HitTestEntry& entry);
     const std::vector<HitTestEntry>& path() const;
     void pushTransform(const Matrix4& transform);
@@ -86,7 +93,7 @@ class HitTestable {
 public:
     virtual ~HitTestable() = default;
     virtual void hitTest(HitTestResult& result, const Offset& position) = 0;
-    virtual void hitTestInView(HitTestResult& result, const Offset& position, int viewId) = 0;
+    virtual void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) = 0;
 };
 
 class HitTestDispatcher {

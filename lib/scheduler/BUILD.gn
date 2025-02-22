@@ -31,6 +31,7 @@ source_set("scheduler") {
   sources = [
     "priority.h",
     "ticker.h",
+    "ticker.cc",
   ]
 
   public_configs = [ "//flutter:config" ]

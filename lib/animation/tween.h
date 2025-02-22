@@ -1,5 +1,5 @@
-#ifndef TWEEN_H
-#define TWEEN_H
+#ifndef FLUTTER_LIB_ANIMATION_TWEEN_H
+#define FLUTTER_LIB_ANIMATION_TWEEN_H
 
 #include <functional>
 #include <memory>
@@ -8,15 +8,11 @@
 #include <iostream>
 #include <cassert>
 #include <cstdint>
-#include "flutter/shell/platform/common/geometry.h"
+
+#include "animation.h"
+#include "flutter/lib/base/geometry.h"
 
 namespace keels {
-
-// Forward declaration of Animation
-template <typename T>
-class Animation;
-
-enum class AnimationStatus;
 
 class Color {
 public:
@@ -106,24 +102,46 @@ public:
 
     virtual T transform(double t) = 0;
 
+    virtual std::string toString() const = 0;
+
     T evaluate(Animation<double>& animation);
 
-    virtual std::shared_ptr<Animation<T>> animate(Animation<double>& parent);
+    std::shared_ptr<Animation<T>> animate(Animation<double>& parent);
 
-    virtual std::shared_ptr<Animatable<T>> chain(Animatable<double>& parent);
+    std::shared_ptr<Animatable<T>> chain(Animatable<double>& parent);
+
+    static Animatable<T> fromCallback(std::function<T(double)> callback_);
 };
 
-// Define _AnimatedEvaluation class
-template <typename T>
-class _AnimatedEvaluation : public Animation<T> {
+/// A concrete subclass of `Animatable` used by `Animatable.fromCallback`.
+template<typename T>
+class CallbackAnimatable : public Animatable<T> {
 public:
-    _AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable);
+    explicit CallbackAnimatable(std::function<T(double)> callback_)
+        : callback(std::move(callback_)) {}
+
+    T transform(double t) override {
+        return callback(t);
+    }
+
+private:
+    std::function<T(double)> callback;
+};
+
+// Define AnimatedEvaluation class
+template <typename T>
+class AnimatedEvaluation : public Animation<T> {
+public:
+    AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable);
 
     AnimationStatus getStatus() const override;
 
     T getValue() const override;
 
     std::string toString() const override;
+
+    void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
+    void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
 
 private:
     Animation<double>& parent_;
@@ -132,9 +150,9 @@ private:
 
 // Define _ChainedEvaluation class
 template <typename T>
-class _ChainedEvaluation : public Animatable<T> {
+class ChainedEvaluation : public Animatable<T> {
 public:
-    _ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable);
+    ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable);
 
     T transform(double t) override;
 
@@ -153,9 +171,9 @@ public:
 
     T transform(double t) override;
 
+    virtual T lerp(double t) = 0;
+    
 protected:
-    virtual T lerp(double t);
-
     T begin_;
     T end_;
 };
@@ -197,19 +215,19 @@ public:
 };
 
 // Define IntTween class
-class IntTween : public Tween<int> {
+class IntTween : public Tween<int64_t> {
 public:
-    IntTween(int begin, int end);
+    IntTween(int64_t begin, int64_t end);
 
-    int lerp(double t) override;
+    int64_t lerp(double t) override;
 };
 
 // Define StepTween class
-class StepTween : public Tween<int> {
+class StepTween : public Tween<int64_t> {
 public:
-    StepTween(int begin, int end);
+    StepTween(int64_t begin, int64_t end);
 
-    int lerp(double t) override;
+    int64_t lerp(double t) override;
 };
 
 // Define ConstantTween class

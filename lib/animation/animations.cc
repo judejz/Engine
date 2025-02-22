@@ -4,8 +4,52 @@ ProxyAnimation::ProxyAnimation(std::shared_ptr<Animation<double>> animation) {
     setParent(animation);
 }
 
-void ProxyAnimation::setParent(std::shared_ptr<Animation<double>> value) {
-    // TODO
+void ProxyAnimation::didStartListening() {
+    if (parent) {
+        VoidCallback listener = VoidCallback([this]() {localListeners.notifyListeners();});
+        parent->addListener(listener);
+        parent->addStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
+    }
+}
+
+void ProxyAnimation::didStopListening() {
+    if (parent) {
+        VoidCallback listener = VoidCallback([this]() {localListeners.notifyListeners();});
+        parent->removeListener(listener);
+        parent->removeStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
+    }
+}
+
+void ProxyAnimation::setParent(std::shared_ptr<Animation> parent_) {
+    if (parent_ == parent) {
+        return;
+    }
+
+    if (parent) {
+        status = parent->getStatus();
+        value = parent->getValue();
+        if (lazyListener.isListening()) {
+            didStopListening();
+        }
+    }
+
+    parent = parent_;
+
+    if (parent) {
+        if (lazyListener.isListening()) {
+            didStartListening();
+        }
+
+        if (value != parent->getValue()) {
+            localListeners.notifyListeners();
+        }
+        if (status != parent->getStatus()) {
+            localStatusListeners.notifyStatusListeners(parent->getStatus());
+        }
+
+        status = AnimationStatus::unknown;
+        value = 0.0;
+    }
 }
 
 AnimationStatus ProxyAnimation::getStatus() const {
@@ -21,6 +65,25 @@ std::string ProxyAnimation::toString() const {
 }
 
 ReverseAnimation::ReverseAnimation(std::shared_ptr<Animation<double>> parent) : parent(parent) {}
+   
+void ReverseAnimation::addListener(VoidCallback listener) {
+    lazyListener.didRegisterListener();
+    parent->addListener(listener);
+}
+
+void ReverseAnimation::removeListener(VoidCallback listener) {
+    parent->removeListener(listener);
+    lazyListener.didUnregisterListener();
+}
+
+void ReverseAnimation::didStartListening() {
+    parent->addStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(reverseStatus(status)); });
+}
+
+void ReverseAnimation::didStopListening() {
+    parent->removeStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(reverseStatus(status)); });
+}
+
 
 AnimationStatus ReverseAnimation::getStatus() const {
     return reverseStatus(parent->getStatus());
@@ -40,14 +103,21 @@ AnimationStatus ReverseAnimation::reverseStatus(AnimationStatus status) const {
         case AnimationStatus::reverse: return AnimationStatus::forward;
         case AnimationStatus::completed: return AnimationStatus::dismissed;
         case AnimationStatus::dismissed: return AnimationStatus::completed;
+        default: return AnimationStatus::unknown;
     }
 }
 
 CurvedAnimation::CurvedAnimation(
-    std::shared_ptr<Animation<double>> parent,
+    std::shared_ptr<Animation<double>> parent_,
     std::shared_ptr<Curve> curve,
     std::shared_ptr<Curve> reverseCurve
-) : parent(parent), curve(curve), reverseCurve(reverseCurve) {}
+) : parent(parent_), curve(curve), reverseCurve(reverseCurve) {
+    // TODO: if (kFlutterMemoryAllocationsEnabled)
+    updateCurveDirection(parent->getStatus());
+    parent->addStatusListener([this](AnimationStatus status) {
+        updateCurveDirection(status);
+    });
+}
 
 AnimationStatus CurvedAnimation::getStatus() const {
     return parent->getStatus();
@@ -61,15 +131,169 @@ std::string CurvedAnimation::toString() const {
     return parent->toString() + "→CurvedAnimation";
 }
 
+void CurvedAnimation::updateCurveDirection(AnimationStatus status) {
+    switch (status) {
+        case AnimationStatus::dismissed:
+        case AnimationStatus::completed: 
+            curveDirection = AnimationStatus::unknown;
+            break;
+        case AnimationStatus::forward:
+        case AnimationStatus::reverse: 
+            if(curveDirection == AnimationStatus::unknown)
+                curveDirection = status;
+            break;
+        default: break;
+    };
+}
+
+void CurvedAnimation::dispose() {
+    // TODO: if (kFlutterMemoryAllocationsEnabled)
+    isDisposed = true;
+    parent->removeStatusListener([this](AnimationStatus status) {
+        switch (status) {
+            case AnimationStatus::dismissed:
+            case AnimationStatus::completed: 
+                curveDirection = AnimationStatus::unknown; break;
+            case AnimationStatus::forward:
+            case AnimationStatus::reverse: 
+                curveDirection = status; break;
+            default: return;
+        };
+    });
+}
+
 bool CurvedAnimation::useForwardCurve() const {
     return !reverseCurve || curveDirection != AnimationStatus::reverse;
 }
+
+
+TrainHoppingAnimation::TrainHoppingAnimation(
+    std::shared_ptr<Animation<double>> currentTrain_,
+    std::shared_ptr<Animation<double>> nextTrain_,
+    std::function<void()> onSwitchedTrain_
+) : onSwitchedTrain(onSwitchedTrain_), currentTrain(currentTrain_), nextTrain(nextTrain_) {
+    // TODO: if (kFlutterMemoryAllocationsEnabled) {
+    if (nextTrain) {
+        if (currentTrain->getValue() == nextTrain->getValue()) {
+            currentTrain = nextTrain;
+            nextTrain = nullptr;
+        } else if (currentTrain->getValue() > nextTrain->getValue()) {
+            mode = TrainHoppingMode::Maximize;
+        } else {
+            assert(currentTrain->getValue() < nextTrain->getValue());
+            mode = TrainHoppingMode::Minimize;
+        }
+    }
+    currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+    currentTrain->addListener(VoidCallback([this](){valueChangeHandler();}));
+    if (nextTrain) {
+        nextTrain->addListener(VoidCallback([this](){valueChangeHandler();}));
+    }
+    assert(mode.has_value() || !nextTrain);
+}
+
+void TrainHoppingAnimation::statusChangeHandler(AnimationStatus status) {
+    assert(currentTrain);
+    if (status != lastStatus) {
+        localListeners.notifyListeners();
+        lastStatus = status;
+    }
+    assert(lastStatus.has_value());
+}
+
+void TrainHoppingAnimation::valueChangeHandler() {
+    assert(currentTrain);
+    bool hop = false;
+    if (nextTrain) {
+        assert(mode.has_value());
+        switch (mode.value()) {
+            case TrainHoppingMode::Minimize:
+                hop = nextTrain->getValue() <= currentTrain->getValue();
+                break;
+            case TrainHoppingMode::Maximize:
+                hop = nextTrain->getValue() >= currentTrain->getValue();
+                break;
+        }
+        if (hop) {
+            currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+            currentTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+            currentTrain = nextTrain;
+            nextTrain = nullptr;
+            currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+            statusChangeHandler(currentTrain->getStatus());
+        }
+    }
+    double newValue = getValue();
+    if (newValue != lastValue) {
+        localListeners.notifyListeners();
+        lastValue = newValue;
+    }
+    assert(lastValue.has_value());
+    if (hop && onSwitchedTrain) {
+        onSwitchedTrain();
+    }
+}
+
+void TrainHoppingAnimation::dispose() {
+    // TODO: if (kFlutterMemoryAllocationsEnabled) {
+    assert(currentTrain);
+    currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+    currentTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+    currentTrain = nullptr;
+    if (nextTrain) {
+        nextTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+        nextTrain = nullptr;
+    }
+    localListeners.clearListeners();
+    localStatusListeners.clearStatusListeners();
+}
+
+std::string TrainHoppingAnimation::toString() const {
+    if (nextTrain) {
+        return currentTrain->toString() + "→TrainHoppingAnimation(next: " + nextTrain->toString() + ")";
+    }
+    return currentTrain->toString() + "→TrainHoppingAnimation(no next)";
+}
+
 
 template <typename T>
 CompoundAnimation<T>::CompoundAnimation(
     std::shared_ptr<Animation<T>> first,
     std::shared_ptr<Animation<T>> next
 ) : first(first), next(next) {}
+
+template <typename T>
+void CompoundAnimation<T>::didStartListening() {
+    first->addListener([this](){maybeNotifyListeners();});
+    first->addStatusListener([this](){maybeNotifyStatusListeners();});
+    next->addListener([this](){maybeNotifyListeners();});
+    next->addStatusListener([this](){maybeNotifyStatusListeners();});
+}
+
+template <typename T>
+void CompoundAnimation<T>::didStopListening() {
+    first->removeListener([this](){maybeNotifyListeners();});
+    first->removeStatusListener([this](){maybeNotifyStatusListeners();});
+    next->removeListener([this](){maybeNotifyListeners();});
+    next->removeStatusListener([this](){maybeNotifyStatusListeners();});
+}
+
+template <typename T>
+void CompoundAnimation<T>::maybeNotifyStatusListeners(AnimationStatus _) {
+    AnimationStatus status = getStatus();
+    if (status != lastStatus) {
+        lastStatus = status;
+        localStatusListeners.notifyStatusListeners(status);
+    }
+}
+
+template <typename T>
+void CompoundAnimation<T>::maybeNotifyListeners() {
+    if (this->getValue() != lastValue) {
+        lastValue = this->getValue();
+        localListener.notifyListeners();
+    }
+}
 
 template <typename T>
 AnimationStatus CompoundAnimation<T>::getStatus() const {

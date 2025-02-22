@@ -21,17 +21,11 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/painting/canvas.h"
 namespace keels {
-// gestures/events.dart
-struct PointerEvent{
 
-};
-// gestures/hit_test.dart
-class HitTestResult {
-    // TODO
-};
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
+    info
 };
 
 // Keels/packages/flutter/lib/src/foundation/change_notifier.dart
@@ -191,9 +185,6 @@ public:
     }
 };
 
-class HitTestable {
-
-};
 struct ChildType {
     int64_t x;
 };
@@ -244,13 +235,30 @@ public:
 
 class Path {
 public:
-    Rect getBounds() { 
-        Rect rect(0, 0, 0, 0);
-        return rect;
+    Path() = default;
+    Rect getBounds() {
+        return rect_;
     }
     bool operator==(const Path& other) const {
         return false;
     }
+
+    void addRect(Rect value) {
+        rect_ = value;
+    }
+
+    Rect rect_ = Rect::zero;
+};
+
+enum class BlendMode;
+
+class Color {
+public:
+    Color(int value) {
+        value_ = value & 0xFFFFFFFF;
+    } 
+
+    int value_;
 };
 
 class ColorFilter {
@@ -258,6 +266,11 @@ public:
     bool operator==(const ColorFilter& other) const {
         return false;
     }
+
+    ColorFilter(Color color, BlendMode blendMode) : color_(color), blendMode_(blendMode) {}
+
+    Color color_;
+    BlendMode blendMode_;
 };
 
 class Image {
@@ -304,13 +317,6 @@ public:
     }
 };
 
-class HitTestTarget {
-public:
-    virtual ~HitTestTarget() = default;
-    
-    // virtual bool handleEvent(void* event) = 0; // 使用void*简化事件对象 
-};
-
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
@@ -327,9 +333,10 @@ class SemanticsNode {
     virtual ~SemanticsNode() = default;
 };
 
-class HitTestEntry {
-    public:
-    virtual ~HitTestEntry() = default;
+class EdgeInsetsGeometry {
+public:
+    double horizontal() const {return 0.0;}
+    double vertical() const {return 0.0;}
 };
 
 enum Clip {
@@ -389,6 +396,47 @@ template <typename T>
         DiagnosticsProperty(bool b){}
     };
 
+enum class BlendMode {
+    clear,
+    src,
+    dst,
+    srcOver,
+    dstOver,
+    srcIn,
+    dstIn,
+    srcOut,
+    dstOut,
+    srcATop,
+    dstATop,
+    Xor,
+    plus,
+    modulate,
+    screen,
+    overlay,
+    darken,
+    lighten,
+    colorDodge,
+    colorBurn,
+    hardLight,
+    softLight,
+    difference,
+    exclusion,
+    multiply,
+    hue,
+    saturation,
+    color,
+    luminosity
+};
+
+enum class TextBaseline {
+    alphabetic,
+    ideographic,
+};
+
+class MatrixUtils {
+public:
+    static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
+};
 
 } // namespace keels
 #endif // RENDERING_BINDING_EXTERNAL_H

@@ -12,48 +12,53 @@ T Animatable<T>::evaluate(Animation<double>& animation) {
     return transform(animation.getValue());
 }
 
+template<typename T>
+Animatable<T> Animatable<T>::fromCallback(std::function<T(double)> callback_) {
+    return CallbackAnimatable<T>(std::move(callback_));
+}
+
 template <typename T>
 std::shared_ptr<Animation<T>> Animatable<T>::animate(Animation<double>& parent) {
-    return std::make_shared<_AnimatedEvaluation<T>>(parent, *this);
+    return std::make_shared<AnimatedEvaluation<T>>(parent, *this);
 }
 
 template <typename T>
 std::shared_ptr<Animatable<T>> Animatable<T>::chain(Animatable<double>& parent) {
-    return std::make_shared<_ChainedEvaluation<T>>(parent, *this);
+    return std::make_shared<ChainedEvaluation<T>>(parent, *this);
 }
 
-// Implementation of _AnimatedEvaluation class
+// Implementation of AnimatedEvaluation class
 template <typename T>
-_AnimatedEvaluation<T>::_AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable)
+AnimatedEvaluation<T>::AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable)
     : parent_(parent), evaluatable_(evaluatable) {}
 
 template <typename T>
-AnimationStatus _AnimatedEvaluation<T>::getStatus() const {
+AnimationStatus AnimatedEvaluation<T>::getStatus() const {
     return parent_.getStatus();
 }
 
 template <typename T>
-T _AnimatedEvaluation<T>::getValue() const {
+T AnimatedEvaluation<T>::getValue() const {
     return evaluatable_.evaluate(parent_);
 }
 
 template <typename T>
-std::string _AnimatedEvaluation<T>::toString() const {
+std::string AnimatedEvaluation<T>::toString() const {
     return parent_.toString() + "->" + evaluatable_.toString();
 }
 
-// Implementation of _ChainedEvaluation class
+// Implementation of ChainedEvaluation class
 template <typename T>
-_ChainedEvaluation<T>::_ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable)
+ChainedEvaluation<T>::ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable)
     : parent_(parent), evaluatable_(evaluatable) {}
 
 template <typename T>
-T _ChainedEvaluation<T>::transform(double t) {
+T ChainedEvaluation<T>::transform(double t) {
     return evaluatable_.transform(parent_.transform(t));
 }
 
 template <typename T>
-std::string _ChainedEvaluation<T>::toString() const {
+std::string ChainedEvaluation<T>::toString() const {
     return parent_.toString() + "->" + evaluatable_.toString();
 }
 
@@ -98,28 +103,28 @@ Color ColorTween::lerp(double t) {
 SizeTween::SizeTween(Size begin, Size end) : Tween<Size>(begin, end) {}
 
 Size SizeTween::lerp(double t) {
-    return Size::lerp(begin_, end_, t);
+    return Size::lerp(&begin_, &end_, t);
 }
 
 // Implementation of RectTween class
 RectTween::RectTween(Rect begin, Rect end) : Tween<Rect>(begin, end) {}
 
 Rect RectTween::lerp(double t) {
-    return Rect::lerp(begin_, end_, t);
+    return Rect::lerp(&begin_, &end_, t);
 }
 
 // Implementation of IntTween class
-IntTween::IntTween(int begin, int end) : Tween<int>(begin, end) {}
+IntTween::IntTween(int64_t begin, int64_t end) : Tween<int64_t>(begin, end) {}
 
-int IntTween::lerp(double t) {
-    return static_cast<int>(std::round(begin_ + (end_ - begin_) * t));
+int64_t IntTween::lerp(double t) {
+    return static_cast<int64_t>(std::round(begin_ + (end_ - begin_) * t));
 }
 
 // Implementation of StepTween class
-StepTween::StepTween(int begin, int end) : Tween<int>(begin, end) {}
+StepTween::StepTween(int64_t begin, int64_t end) : Tween<int64_t>(begin, end) {}
 
-int StepTween::lerp(double t) {
-    return static_cast<int>(std::floor(begin_ + (end_ - begin_) * t));
+int64_t StepTween::lerp(double t) {
+    return static_cast<int64_t>(std::floor(begin_ + (end_ - begin_) * t));
 }
 
 // Implementation of ConstantTween class

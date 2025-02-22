@@ -19,8 +19,10 @@
 // #include "flutter/lib/semantics/semantics.h"
 // #include "flutter/lib/painting/matrix_utils.h"
 // #include "flutter/lib/ui/painting/canvas.h"
-#include "flutter/lib/ui/painting/picture_recorder.h"
-#include "flutter/lib/ui/painting/color_filter.h"
+// #include "flutter/lib/ui/painting/picture_recorder.h"
+// #include "flutter/lib/ui/painting/color_filter.h"
+#include "flutter/lib/gestures/events.h"
+#include "flutter/lib/gestures/hit_test.h"
 
 namespace keels {
 
@@ -45,10 +47,10 @@ public:
     virtual ~Constraints() = default;
 
     // Whether there is exactly one size possible given these constraints
-    virtual bool isTight() const = 0;
+    bool isTight() const { return tight_; };
 
     // Whether the constraint is expressed in a consistent manner
-    virtual bool isNormalized() const = 0;
+    bool isNormalized() const { return normalized_; };
 
     // Asserts that the constraints are valid
     virtual bool debugAssertIsValid(
@@ -58,20 +60,9 @@ public:
         assert(isNormalized());
         return isNormalized();
     }
-
-    // Override equality operator
-    virtual bool operator==(const Constraints& other) const = 0;
-
-    // Override inequality operator
-    bool operator!=(const Constraints& other) const {
-        return !(*this == other);
-    }
-
-    // Override hash function
-    virtual size_t hashCode() const = 0;
-
-    // Override toString method
-    virtual std::string toString() const = 0;
+private:
+    bool tight_ = false;
+    bool normalized_ = false;
 };
 
 class RenderObject;     // 建议后续包含RenderObject.h 
@@ -214,7 +205,7 @@ public:
     std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::AntiAlias, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
 
     /// Blend further painting with a color filter.
-    std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, const ColorFilter& colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
+    std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
 
     /// Transform further painting using a matrix.
     std::shared_ptr<TransformLayer> pushTransform(bool needsCompositing, const Offset& offset, const Matrix4& transform, PaintingContextCallback painter, std::shared_ptr<TransformLayer> oldLayer = nullptr);
@@ -384,17 +375,23 @@ private:
     PipelineOwner* _owner; 
 };
 
+enum class ParentDataKind : uint8_t {
+    OBJECT,
+    BOX,
+};
 
 class ParentData {
 public:
     virtual ~ParentData() = default;
+    virtual ParentDataKind getParengDataKind() { return parentDataKind; }
     virtual std::string toString() const {
         return "<none>";
     }
 
 protected:
+    // [NOTE]: mustCallSuper
     virtual void detach() { }
-
+    ParentDataKind parentDataKind = ParentDataKind::OBJECT;
 };
 
 static constexpr const char* _flutterRenderingLibrary = "flutter/rendering";
@@ -413,7 +410,7 @@ public:
     bool debugDisposed() const;
     void dispose();
 
-    void setupParentData(RenderObject* child);
+    virtual void setupParentData(RenderObject* child);
 
     void redepthChild(RenderObject* child);
 
@@ -437,7 +434,7 @@ public:
 
     bool debugNeedsLayout();
 
-    void markNeedsLayout();
+    virtual void markNeedsLayout();
 
     void markParentNeedsLayout();
 
@@ -447,7 +444,7 @@ public:
 
     void layout(const Constraints& constraints, bool parentUsesSize = false);
 
-    const Constraints& constraints() const {
+    virtual const Constraints& constraints() const {
         assert(_constraints != nullptr && "A RenderObject does not have any constraints before it has been laid out.");
         return *_constraints;
     }
@@ -602,7 +599,7 @@ public:
         return nullptr;
     }
 
-    virtual Rect getPaintBounds() = 0;
+    virtual Rect getPaintBounds() const = 0;
 
     // // Schedule initial semantics for this render object
     void scheduleInitialSemantics();
@@ -611,7 +608,7 @@ public:
     void sendSemanticsEvent(const SemanticsEvent& semanticsEvent);
 
     // // The bounding box of this render object's semantic information
-    virtual Rect getSemanticBounds() = 0;
+    virtual Rect getSemanticBounds() const = 0;
 
     // // Clear all semantics information from this node and its descendants
     virtual void clearSemantics();
@@ -699,6 +696,8 @@ public:
     void _layoutWithoutResize();
     void _updateCompositingBits();
 
+    std::shared_ptr<ParentData> parentData;
+
 protected:
     PipelineOwner* _owner = nullptr;
     bool _needsLayout = true;
@@ -709,7 +708,6 @@ protected:
     bool _doingThisLayoutWithCallback = false;
     bool _debugDoingThisLayout = false;
 
-    std::unique_ptr<ParentData> parentData;
     int64_t _depth = 0;
     RenderObject* _parent = nullptr;
 
@@ -737,7 +735,7 @@ protected:
 
     /// @protected bool get alwaysNeedsCompositing => false;
     virtual bool alwaysNeedsCompositing() const { return false; }
-    virtual void debugAssertDoesMeetConstraints() {
+    virtual void debugAssertDoesMeetConstraints() const {
     }
 
 

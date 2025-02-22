@@ -190,7 +190,7 @@ private:
     Duration _lastEventTime = Duration::Zero();
 
     // Callback used to handle pointer events.
-    _HandleEventCallback _handlePointerEvent;
+    HandleEventCallback _handlePointerEvent;
 
     // Callback used to handle sample time changes.
     _HandleSampleTimeChangedCallback _handleSampleTimeChanged;
@@ -205,16 +205,16 @@ private:
     Duration _samplingInterval;
 
     // Resamplers used to filter incoming pointer events.
-    std::unordered_map<int, std::unique_ptr<PointerResampler>> _resamplers;
+    std::unordered_map<int, std::unique_ptr<PointerEventResampler>> _resamplers;
 };
 
 class GestureBinding : public BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
 public:
     static std::shared_ptr<GestureBinding> getInstance() {
         // [TODO] Check if instance is initialized
-        if (!_instance) {
-            _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
-        }
+        // if (!_instance) {
+        //     _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
+        // }
         return _instance;
     }
 
@@ -227,6 +227,8 @@ public:
     void setResamplingEnabled(bool enabled);
     void setSamplingOffset(const Duration& offset);
     void hitTest(HitTestResult& result, const Offset& position) override {}
+    PointerRouter pointerRouter = PointerRouter();
+    GestureArenaManager gestureArena = GestureArenaManager();
 
 protected:
     virtual SamplingClock* getDebugSamplingClock() const { return nullptr; }
@@ -239,13 +241,11 @@ private:
     void _flushPointerEventQueue();
     void _handlePointerEventImmediately(const PointerEvent& event);
     void _handleSampleTimeChanged();
-    void hitTestInView(HitTestResult& result, const Offset& position, int viewId) override;
+    void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     void dispatchEvent(const PointerEvent& event, const HitTestResult& hitTestResult) override;
     void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
-
     std::queue<PointerEvent> _pendingPointerEvents;
-    PointerRouter pointerRouter = PointerRouter();
-    GestureArenaManager gestureArena = GestureArenaManager();
+
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;
     _Resampler _resampler;

@@ -62,13 +62,7 @@ struct KeyData {
     std::optional<std::string> character;
     bool synthesized;
     static int64_t _nonValueBits(int64_t n) {
-        const int64_t valueMask = 0x000FFFFFFFF;
-        const int64_t divisorForValueMask = valueMask + 1;
         const int64_t valueMaskWidth = 32;
-
-        const int64_t firstDivisorWidth = 28;
-        assert(divisorForValueMask == (1LL << firstDivisorWidth) * (1LL << (valueMaskWidth - firstDivisorWidth)));
-
         const int maxSafeIntegerWidth = 52;
         const int nonValueMask = (1 << (maxSafeIntegerWidth - valueMaskWidth)) - 1;
 

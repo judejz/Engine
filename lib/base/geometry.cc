@@ -137,6 +137,10 @@ bool Offset::operator==(const Offset& other) const {
     return other._dx == _dx && other._dy == _dy;
 }
 
+bool Offset::operator!=(const Offset& other) const {
+    return !(*this == other);
+}
+
 size_t Offset::hashCode() const {
     return std::hash<double>()(_dx) ^ std::hash<double>()(_dy);
 }

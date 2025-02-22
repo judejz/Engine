@@ -65,7 +65,7 @@ class ByteData {
                 Endianness endianness = Endianness::little) {
     if (index + sizeof(int32_t) <= buffer.size()) {
       int32_t storageValue =
-          (endianness == Endianness::little) ? htonl(value) : value;
+          (endianness == Endianness::little) ? htonl_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(int32_t));
     }
   }
@@ -75,7 +75,7 @@ class ByteData {
     if (index + sizeof(int32_t) < buffer.size()) {
       int32_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(int32_t));
-      return (endianness == Endianness::little) ? ntohl(storageValue)
+      return (endianness == Endianness::little) ? ntohl_(storageValue)
                                                 : storageValue;
     }
     return -1;
@@ -86,7 +86,7 @@ class ByteData {
                 Endianness endianness = Endianness::little) {
     if (index + sizeof(int64_t) <= buffer.size()) {
       int64_t storageValue =
-          (endianness == Endianness::little) ? htonl64(value) : value;
+          (endianness == Endianness::little) ? htonl64_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(int64_t));
     }
   }
@@ -96,7 +96,7 @@ class ByteData {
     if (index + sizeof(int64_t) <= buffer.size()) {
       int64_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(int64_t));
-      return (endianness == Endianness::little) ? ntohl64(storageValue)
+      return (endianness == Endianness::little) ? ntohl64_(storageValue)
                                                 : storageValue;
     }
     return -1;  // TODO: throw exception
@@ -130,7 +130,7 @@ class ByteData {
                  Endianness endianness = Endianness::little) {
     if (index + sizeof(uint64_t) <= buffer.size()) {
       uint64_t storageValue =
-          (endianness == Endianness::little) ? htonl64(value) : value;
+          (endianness == Endianness::little) ? htonl64_(value) : value;
       std::memcpy(&buffer[index], &storageValue, sizeof(uint64_t));
     }
   }
@@ -140,7 +140,7 @@ class ByteData {
     if (index + sizeof(uint64_t) <= buffer.size()) {
       uint64_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(uint64_t));
-      return (endianness == Endianness::little) ? ntohl64(storageValue)
+      return (endianness == Endianness::little) ? ntohl64_(storageValue)
                                                 : storageValue;
     }
     return 0;  // TODO: throw exception
@@ -195,17 +195,17 @@ class ByteData {
  private:
   std::vector<uint8_t> buffer;
 
-  uint32_t htonl(uint32_t hostlong) const {
+  uint32_t htonl_(uint32_t hostlong) const {
     return ((hostlong >> 24) & 0x000000FF) | ((hostlong >> 8) & 0x0000FF00) |
            ((hostlong << 8) & 0x00FF0000) | ((hostlong << 24) & 0xFF000000);
   }
 
-  uint32_t ntohl(uint32_t netlong) const {
+  uint32_t ntohl_(uint32_t netlong) const {
     return ((netlong >> 24) & 0x000000FF) | ((netlong >> 8) & 0x0000FF00) |
            ((netlong << 8) & 0x00FF0000) | ((netlong << 24) & 0xFF000000);
   }
 
-  uint64_t htonl64(uint64_t hostlong) const {
+  uint64_t htonl64_(uint64_t hostlong) const {
     return ((hostlong >> 56) & 0x00000000000000FF) |
            ((hostlong >> 40) & 0x000000000000FF00) |
            ((hostlong >> 24) & 0x0000000000FF0000) |
@@ -216,7 +216,7 @@ class ByteData {
            ((hostlong << 56) & 0xFF00000000000000);
   }
 
-  uint64_t ntohl64(uint64_t netlong) const {
+  uint64_t ntohl64_(uint64_t netlong) const {
     return ((netlong >> 56) & 0x00000000000000FF) |
            ((netlong >> 40) & 0x000000000000FF00) |
            ((netlong >> 24) & 0x0000000000FF0000) |
@@ -230,7 +230,7 @@ class ByteData {
   float convertToNetworkEndianness(float value) const {
     uint32_t intValue;
     std::memcpy(&intValue, &value, sizeof(float));
-    intValue = htonl(intValue);
+    intValue = htonl_(intValue);
     std::memcpy(&value, &intValue, sizeof(float));
     return value;
   }
@@ -238,7 +238,7 @@ class ByteData {
   float convertToHostEndianness(float value) const {
     uint32_t intValue;
     std::memcpy(&intValue, &value, sizeof(float));
-    intValue = ntohl(intValue);
+    intValue = ntohl_(intValue);
     std::memcpy(&value, &intValue, sizeof(float));
     return value;
   }
@@ -246,7 +246,7 @@ class ByteData {
   double convertToNetworkEndianness64(double value) const {
     uint64_t intValue;
     std::memcpy(&intValue, &value, sizeof(double));
-    intValue = htonl64(intValue);
+    intValue = htonl64_(intValue);
     std::memcpy(&value, &intValue, sizeof(double));
     return value;
   }
@@ -254,7 +254,7 @@ class ByteData {
   double convertToHostEndianness64(double value) const {
     uint64_t intValue;
     std::memcpy(&intValue, &value, sizeof(double));
-    intValue = ntohl64(intValue);
+    intValue = ntohl64_(intValue);
     std::memcpy(&value, &intValue, sizeof(double));
     return value;
   }
