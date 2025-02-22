@@ -48,96 +48,22 @@ using _HandleSampleTimeChangedCallback = std::function<void()>;
 
 class BindingBase {
 public:
-    BindingBase() {
-        if (!kReleaseMode) {
-            // [TODO]: Add debug print
-        }
-
-        initInstances();
-        initServiceExtensions();
-
-        if (!kReleaseMode) {
-             // [TODO]: Add debug print
-        }
-    }
-
+    BindingBase();
     virtual ~BindingBase() = default;
 
-    virtual void initInstances() {
-        assert(!_debugInitialized);
-        _debugInitialized = true;
-    }
+    virtual void initInstances();
+    virtual void initServiceExtensions();
 
-    virtual void initServiceExtensions() {
-        assert(!_debugServiceExtensionsRegistered);
+    std::future<void> lockEvents(std::function<std::future<void>()> callback);
+    bool locked() const;
+    virtual void unlocked();
 
-        registerSignalServiceExtension("reassemble", [this]() {
-            return reassembleApplication();
-        });
+    std::future<void> reassembleApplication();
+    virtual std::future<void> performReassemble();
 
-        if (!kReleaseMode) {
-            registerSignalServiceExtension("exit", [this]() {
-                return _exitApplication();
-            });
-        }
+    std::future<void> _exitApplication();
 
-        _debugServiceExtensionsRegistered = true;
-    }
-
-    void registerSignalServiceExtension(const std::string& name, std::function<void()> callback) {
-        registerServiceExtension(name, [callback](const std::map<std::string, std::string>& parameters) {
-            callback();
-            return std::map<std::string, std::string>{};
-        });
-    }
-
-    void registerServiceExtension(const std::string& name, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)> callback) {
-        _serviceExtensions[name] = callback;
-    }
-
-    std::future<void> lockEvents(std::function<std::future<void>()> callback) {
-        _lockCount++;
-        auto future = callback();
-        future.wait();
-        _lockCount--;
-        if (!locked()) {
-            unlocked();
-        }
-        return future;
-    }
-
-    bool locked() const {
-        return _lockCount > 0;
-    }
-
-    virtual void unlocked() {
-        assert(!locked());
-    }
-
-    std::future<void> reassembleApplication() {
-        return lockEvents([this]() {
-            return performReassemble();
-        });
-    }
-
-    virtual std::future<void> performReassemble() {
-        return std::async(std::launch::async, []() {
-            // [TODO]: Add debug print
-        });
-    }
-
-    std::future<void> _exitApplication() {
-        return std::async(std::launch::async, []() {
-            // [TODO]: Add debug print
-            std::exit(0);
-        });
-    }
-
-    static void checkInstance(bool initialized) {
-        if (!initialized) {
-            std::cerr << "Binding has not yet been initialized." << std::endl;
-        }
-    }
+    static void checkInstance(bool initialized);
 
 protected:
     bool _debugInitialized = false;
@@ -146,6 +72,9 @@ protected:
     std::map<std::string, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)>> _serviceExtensions;
 
     static constexpr bool kReleaseMode = false;
+
+    void registerSignalServiceExtension(const std::string& name, std::function<void()> callback);
+    void registerServiceExtension(const std::string& name, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)> callback);
 };
 
 class SamplingClock {
@@ -161,14 +90,14 @@ public:
 
 class _Resampler {
 public:
-    _Resampler(std::function<void(const PointerEvent&)> eventHandler,
-               std::function<void()> timeChangedHandler,
-               Duration sampleInterval)
-        : _eventHandler(eventHandler),
-          _timeChangedHandler(timeChangedHandler),
+    _Resampler(HandleEventCallback handlePointerEvent,
+                _HandleSampleTimeChangedCallback handleSampleTimeChanged,
+                Duration sampleInterval)
+        : _handlePointerEvent(handlePointerEvent),
+          _handleSampleTimeChanged(handleSampleTimeChanged),
           _samplingInterval(sampleInterval) {}
 
-    void addOrDispatch(const PointerEvent& event);
+    void addOrDispatch(std::shared_ptr<PointerEvent> event);
 
     void sample(const Duration& offset, const SamplingClock& clock);
 
@@ -182,7 +111,7 @@ private:
     // Last frame time for resampling.
     Duration _frameTime = Duration::Zero();
     // Time since `_frameTime` was updated.
-    // Stopwatch _frameTimeAge = Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
+    Stopwatch _frameTimeAge = Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
     // Last sample time and time stamp of last event.
     //
     // Only used for debugPrint of resampling margin.
@@ -198,7 +127,6 @@ private:
     // Timer used to schedule resampling.
     std::unique_ptr<Timer> _timer = std::make_unique<Timer>();
 
-    std::function<void(const PointerEvent&)> _eventHandler;
     std::function<void()> _timeChangedHandler;
 
     // Interval used for sampling.
@@ -212,16 +140,16 @@ class GestureBinding : public BindingBase, public HitTestable, public HitTestDis
 public:
     static std::shared_ptr<GestureBinding> getInstance() {
         // [TODO] Check if instance is initialized
-        // if (!_instance) {
-        //     _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
-        // }
+        if (!_instance) {
+            _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
+        }
         return _instance;
     }
 
     void initInstances() override;
     void unlocked() override;
     void cancelPointer(int pointer);
-    void handlePointerEvent(const PointerEvent& event);
+    void handlePointerEvent(std::shared_ptr<PointerEvent> event);
     void resetGestureBinding();
     SamplingClock getSamplingClock() const;
     void setResamplingEnabled(bool enabled);
@@ -235,16 +163,15 @@ protected:
  
 private:
     GestureBinding();
-    // [TODO] 
-    // double _devicePixelRatioForView(int viewId);
+    double _devicePixelRatioForView(int viewId);
     void _handlePointerDataPacket(const flutter::PointerDataPacket& packet);
     void _flushPointerEventQueue();
-    void _handlePointerEventImmediately(const PointerEvent& event);
+    void _handlePointerEventImmediately(std::shared_ptr<PointerEvent> event);
     void _handleSampleTimeChanged();
     void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
-    void dispatchEvent(const PointerEvent& event, const HitTestResult& hitTestResult) override;
-    void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
-    std::queue<PointerEvent> _pendingPointerEvents;
+    void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    std::queue<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
 
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;
