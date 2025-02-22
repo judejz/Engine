@@ -49,14 +49,17 @@ bool debugAssertAllFoundationVarsUnset(const std::string& reason, DebugPrintWrap
 }
 
 // Double formatting function
-std::string debugFormatDouble(double value) {
+std::string debugFormatDouble(const std::optional<double>& value) {
+    if (!value.has_value()) {
+        return "null";
+    }
     if (debugDoublePrecision != nullptr) {
         char buffer[50];
-        snprintf(buffer, sizeof(buffer), "%.*f", *debugDoublePrecision, value);
+        snprintf(buffer, sizeof(buffer), "%.*f", *debugDoublePrecision, value.value());
         return std::string(buffer);
     } else {
         char buffer[50];
-        snprintf(buffer, sizeof(buffer), "%.1f", value);
+        snprintf(buffer, sizeof(buffer), "%.1f", value.value());
         return std::string(buffer);
     }
 }
