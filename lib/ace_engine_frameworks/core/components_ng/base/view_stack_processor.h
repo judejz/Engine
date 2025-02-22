@@ -21,6 +21,7 @@
 #include <unordered_map>
 #include <vector>
 
+// [TODO] remove
 // #include "base/memory/referenced.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
@@ -29,7 +30,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/event/state_style_manager.h"
 // #include "core/components_ng/layout/layout_property.h"
-// #include "core/gestures/gesture_processor.h"
+#include "core/gestures/gesture_processor.h"
 // #include "core/pipeline/base/render_context.h"
 #include "core/pipeline/base/element_register.h" // [TODO] remove this line
 #include "core/common/container_consts.h" // [TODO] remove this line
@@ -214,15 +215,16 @@ public:
         return frameNode->GetEventHub<EventHubType>();
     }
 
-    // RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const
-    // {
-    //     auto frameNode = GetMainFrameNode();
-    //     if (!frameNode) {
-    //         return nullptr;
-    //     }
-    //     return frameNode->GetOrCreateGestureEventHub();
-    // }
+    RefPtr<GestureEventHub> GetMainFrameNodeGestureEventHub() const
+    {
+        auto frameNode = GetMainFrameNode();
+        if (!frameNode) {
+            return nullptr;
+        }
+        return frameNode->GetOrCreateGestureEventHub();
+    }
 
+    // [TODO]
     // RefPtr<InputEventHub> GetMainFrameNodeInputEventHub() const
     // {
     //     auto frameNode = GetMainFrameNode();
@@ -310,18 +312,18 @@ public:
         elementsStack_.swap(emptyStack);
     }
 
-    // RefPtr<GestureProcessor> GetOrCreateGestureProcessor()
-    // {
-    //     if (!gestureStack_) {
-    //         gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
-    //     }
-    //     return gestureStack_;
-    // }
+    RefPtr<GestureProcessor> GetOrCreateGestureProcessor()
+    {
+        if (!gestureStack_) {
+            gestureStack_ = AceType::MakeRefPtr<GestureProcessor>();
+        }
+        return gestureStack_;
+    }
 
-    // void ResetGestureProcessor()
-    // {
-    //     return gestureStack_.Reset();
-    // }
+    void ResetGestureProcessor()
+    {
+        return gestureStack_.Reset();
+    }
 
     /**
      * when nesting observeComponentCreation functions, such as in the case of
@@ -408,6 +410,7 @@ public:
         return currentPage_;
     }
 
+    // [TODO]
     // Sets the implicit animation option. This is needed for 3D Model View.
     // void SetImplicitAnimationOption(const AnimationOption& option);
 
@@ -496,8 +499,7 @@ private:
 
     RefPtr<UINode> customTitleNode_;
     RefPtr<UINode> customButtonNode_;
-    // [TODO]
-    // RefPtr<GestureProcessor> gestureStack_;
+    RefPtr<GestureProcessor> gestureStack_;
 
     std::string viewKey_;
     std::stack<size_t> keyStack_;

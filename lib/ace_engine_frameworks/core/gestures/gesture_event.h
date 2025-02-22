@@ -395,14 +395,14 @@ private:
 using GestureEventFunc = std::function<void(GestureEvent& info)>;
 // using GestureEventNoParameter = std::function<void()>;
 
-// class ACE_EXPORT Gesture : public virtual AceType {
-//     DECLARE_ACE_TYPE(Gesture, AceType);
+class ACE_EXPORT Gesture : public virtual AceType {
+    DECLARE_ACE_TYPE(Gesture, AceType);
 
-// public:
-//     Gesture() = default;
-//     explicit Gesture(int32_t fingers) : fingers_(fingers) {}
-//     ~Gesture() override = default;
-
+public:
+    Gesture() = default;
+    explicit Gesture(int32_t fingers) : fingers_(fingers) {}
+    ~Gesture() override = default;
+// [TODO]
 //     void SetOnActionId(const GestureEventFunc& onActionId)
 //     {
 //         onActionId_ = std::make_unique<GestureEventFunc>(onActionId);
@@ -427,11 +427,12 @@ using GestureEventFunc = std::function<void(GestureEvent& info)>;
 //     {
 //         priority_ = priority;
 //     }
-//     void SetGestureMask(GestureMask gestureMask)
-//     {
-//         gestureMask_ = gestureMask;
-//     }
+    void SetGestureMask(GestureMask gestureMask)
+    {
+        gestureMask_ = gestureMask;
+    }
 
+// [TODO]
 //     GesturePriority GetPriority() const
 //     {
 //         return priority_;
@@ -444,16 +445,17 @@ using GestureEventFunc = std::function<void(GestureEvent& info)>;
 
 //     virtual RefPtr<GestureRecognizer> CreateRecognizer(WeakPtr<PipelineBase> context) = 0;
 
-// protected:
-//     int32_t fingers_ = 1;
+protected:
+    int32_t fingers_ = 1;
+// [TODO]
 //     GesturePriority priority_ = GesturePriority::Low;
-//     GestureMask gestureMask_ = GestureMask::Normal;
+    GestureMask gestureMask_ = GestureMask::Normal;
 //     std::unique_ptr<GestureEventFunc> onActionId_;
 //     std::unique_ptr<GestureEventFunc> onActionStartId_;
 //     std::unique_ptr<GestureEventFunc> onActionUpdateId_;
 //     std::unique_ptr<GestureEventFunc> onActionEndId_;
 //     std::unique_ptr<GestureEventFunc> onActionCancelId_;
-// };
+};
 
 } // namespace OHOS::Ace
 

@@ -26,6 +26,7 @@
 // #include "base/geometry/matrix4.h"
 // #include "base/geometry/offset.h"
 // #include "base/geometry/point.h"
+#include "base/geometry/dimension.h" // [TODO] add
 #include "base/memory/ace_type.h"
 // #include "base/utils/event_callback.h"
 #include "base/utils/macros.h"
@@ -35,9 +36,8 @@
 
 namespace OHOS::Ace {
 
-// [TODO]
-// constexpr int32_t DEFAULT_PAN_FINGER = 1;
-// constexpr Dimension DEFAULT_PAN_DISTANCE = 5.0_vp;
+constexpr int32_t DEFAULT_PAN_FINGER = 1;
+constexpr Dimension DEFAULT_PAN_DISTANCE = 5.0_vp;
 // constexpr Dimension DRAG_PAN_DISTANCE_MOUSE = 1.0_vp;
 // constexpr Dimension DEFAULT_SLIDE_DISTANCE = DEFAULT_PAN_DISTANCE;
 // constexpr int32_t DEFAULT_SLIDE_FINGER = DEFAULT_PAN_FINGER;
@@ -140,52 +140,57 @@ struct PanDirection final {
 // using OnPanDistanceFunc = EventCallback<void(double distance)>;
 // using PanDistanceFuncType = OnPanDistanceFunc::FunctionType;
 
-// [TODO]
-// class PanGestureOption : public AceType {
-//     DECLARE_ACE_TYPE(PanGestureOption, AceType);
+class PanGestureOption : public AceType {
+    DECLARE_ACE_TYPE(PanGestureOption, AceType);
 
-// public:
-//     PanGestureOption() = default;
-//     ~PanGestureOption() override = default;
+public:
+    PanGestureOption() = default;
+    ~PanGestureOption() override = default;
 
-//     void SetDirection(PanDirection direction)
-//     {
-//         direction_ = direction;
-//         for (const auto& callback : onPanDirectionIds_) {
-//             (callback.second.GetCallback())(direction);
-//         }
-//     }
+    void SetDirection(PanDirection direction)
+    {
+        // [TODO]
+        // direction_ = direction;
+        // for (const auto& callback : onPanDirectionIds_) {
+        //     (callback.second.GetCallback())(direction);
+        // }
+    }
 
-//     const PanDirection& GetDirection() const
-//     {
-//         return direction_;
-//     }
+    // [TODO]
+    // const PanDirection& GetDirection() const
+    // {
+    //     return direction_;
+    // }
 
-//     void SetDistance(double distance)
-//     {
-//         distance_ = distance;
-//         for (const auto& callback : onPanDistanceIds_) {
-//             (callback.second.GetCallback())(distance);
-//         }
-//     }
+    void SetDistance(double distance)
+    {
+        // [TODO]
+        // distance_ = distance;
+        // for (const auto& callback : onPanDistanceIds_) {
+        //     (callback.second.GetCallback())(distance);
+        // }
+    }
 
-//     double GetDistance() const
-//     {
-//         return distance_;
-//     }
+    // [TODO]
+    // double GetDistance() const
+    // {
+    //     return distance_;
+    // }
 
-//     void SetFingers(int32_t fingers)
-//     {
-//         fingers_ = fingers;
-//         for (const auto& callback : onPanFingersIds_) {
-//             (callback.second.GetCallback())(fingers);
-//         }
-//     }
+    void SetFingers(int32_t fingers)
+    {
+        // [TODO]
+        // fingers_ = fingers;
+        // for (const auto& callback : onPanFingersIds_) {
+        //     (callback.second.GetCallback())(fingers);
+        // }
+    }
 
-//     int32_t GetFingers() const
-//     {
-//         return fingers_;
-//     }
+    // [TODO]
+    // int32_t GetFingers() const
+    // {
+    //     return fingers_;
+    // }
 
 //     std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc>& GetOnPanFingersIds()
 //     {
@@ -217,14 +222,15 @@ struct PanDirection final {
 //         onPanDistanceIds_.emplace(onPanDistanceId.GetId(), onPanDistanceId);
 //     }
     
-// private:
-//     PanDirection direction_;
-//     double distance_ = DEFAULT_PAN_DISTANCE.ConvertToPx();
-//     int32_t fingers_ = 1;
-//     std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc> onPanFingersIds_;
-//     std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc> onPanDirectionIds_;
-//     std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc> onPanDistanceIds_;
-// };
+private:
+    // [TODO]
+    // PanDirection direction_;
+    // double distance_ = DEFAULT_PAN_DISTANCE.ConvertToPx();
+    // int32_t fingers_ = 1;
+    // std::unordered_map<typename OnPanFingersFunc::IdType, OnPanFingersFunc> onPanFingersIds_;
+    // std::unordered_map<typename OnPanDirectionFunc::IdType, OnPanDirectionFunc> onPanDirectionIds_;
+    // std::unordered_map<typename OnPanDistanceFunc::IdType, OnPanDistanceFunc> onPanDistanceIds_;
+};
 
 // [TODO]
 // struct SwipeDirection final {
