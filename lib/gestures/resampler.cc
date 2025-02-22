@@ -81,8 +81,7 @@ std::shared_ptr<PointerEvent> PointerEventResampler::toMoveEvent(
     const Offset& delta,
     int64_t pointerIdentifier,
     const Duration& timeStamp,
-    int64_t buttons)
-{
+    int64_t buttons) {
   return std::make_shared<PointerMoveEvent>(
       event->getViewId(),        // viewId
       event->getEmbedderId(),    // embedderId
@@ -111,38 +110,39 @@ std::shared_ptr<PointerEvent> PointerEventResampler::toMoveEvent(
 }
 
 std::shared_ptr<PointerEvent> PointerEventResampler::toMoveOrHoverEvent(
-     std::shared_ptr<PointerEvent> event,
-     const Offset& position,
-     const Offset& delta,
-     int64_t pointerIdentifier,
-     const Duration& timeStamp,
-     bool isdown,
-     int64_t buttons){
-    return isdown?
-        toMoveEvent(event, position, delta, pointerIdentifier, timeStamp, buttons) :
-        toHoverEvent(event, position, delta, timeStamp, buttons);
+    std::shared_ptr<PointerEvent> event,
+    const Offset& position,
+    const Offset& delta,
+    int64_t pointerIdentifier,
+    const Duration& timeStamp,
+    bool isdown,
+    int64_t buttons) {
+  return isdown ? toMoveEvent(event, position, delta, pointerIdentifier,
+                              timeStamp, buttons)
+                : toHoverEvent(event, position, delta, timeStamp, buttons);
 }
 
 Offset PointerEventResampler::positionAt(const Duration& sampleTime) {
-    double x = next_ != nullptr ? next_->getPosition().dx()  : 0.0;
-    double y = next_ != nullptr ? next_->getPosition().dy()  : 0.0;
+  double x = next_ != nullptr ? next_->getPosition().dx() : 0.0;
+  double y = next_ != nullptr ? next_->getPosition().dy() : 0.0;
 
-    const auto& nextTimeStamp = next_ ? next_->getTimeStamp() : Duration::Zero();
-    const auto& lastTimeStamp = last_ ? last_->getTimeStamp() : Duration::Zero();
-    
-    if (nextTimeStamp > sampleTime && nextTimeStamp > lastTimeStamp) {
-        const double interval = 
-            static_cast<double>((nextTimeStamp - lastTimeStamp).inMicroseconds());
-        const double scalar = 
-            static_cast<double>((sampleTime - lastTimeStamp).inMicroseconds()) / interval;
-        
-        const double lastX = last_ ? last_->getPosition().dx()  : 0.0;
-        const double lastY = last_ ? last_->getPosition().dy()  : 0.0;
-        
-        x = lastX + (x - lastX) * scalar;
-        y = lastY + (y - lastY) * scalar;
-    }
-    return Offset{x, y};
+  const auto& nextTimeStamp = next_ ? next_->getTimeStamp() : Duration::Zero();
+  const auto& lastTimeStamp = last_ ? last_->getTimeStamp() : Duration::Zero();
+
+  if (nextTimeStamp > sampleTime && nextTimeStamp > lastTimeStamp) {
+    const double interval =
+        static_cast<double>((nextTimeStamp - lastTimeStamp).inMicroseconds());
+    const double scalar =
+        static_cast<double>((sampleTime - lastTimeStamp).inMicroseconds()) /
+        interval;
+
+    const double lastX = last_ ? last_->getPosition().dx() : 0.0;
+    const double lastY = last_ ? last_->getPosition().dy() : 0.0;
+
+    x = lastX + (x - lastX) * scalar;
+    y = lastY + (y - lastY) * scalar;
+  }
+  return Offset{x, y};
 }
 
 void PointerEventResampler::processPointerEvents(const Duration& sampleTime) {
@@ -260,7 +260,7 @@ void PointerEventResampler::dequeueAndSampleNonHoverOrMovePointerEventsUntil(
           std::nullopt,                           // kind
           std::nullopt,                           // device
           std::make_optional(position),           // position
-          std::make_optional(Offset::zero),     // delta
+          std::make_optional(Offset::zero),       // delta
           std::nullopt,                           // buttons
           std::nullopt,                           // obscured
           std::nullopt,                           // pressure
