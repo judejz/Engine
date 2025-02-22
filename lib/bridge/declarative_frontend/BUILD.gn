@@ -34,6 +34,7 @@ ace_source_set("jsview") {
     "jsview/js_swiper.cpp",
     "jsview/js_text.cpp",
     "jsview/js_textfield.cpp",
+    "jsview/js_video.cpp",
     "jsview/js_view_abstract.cpp",
     "jsview/js_view_stack_processor.cpp",
     "jsview/js_view.cpp",

@@ -58,6 +58,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_textarea_ffi.cpp",
     "interfaces/cj_ffi/cj_textfield_ffi.cpp",
     "interfaces/cj_ffi/cj_textinput_ffi.cpp",
+    "interfaces/cj_ffi/cj_video_ffi.cpp",
     "interfaces/cj_ffi/cj_view_abstract_ffi.cpp",
     "interfaces/cj_ffi/cj_view_stack_processor_ffi.cpp",
     "interfaces/cj_ffi/utils.cpp",

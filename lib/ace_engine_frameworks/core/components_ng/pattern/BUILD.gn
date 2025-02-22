@@ -54,5 +54,8 @@ ace_source_set("pattern") {
     "text_field/text_field_model_ng.cpp",
     "text_field/text_field_pattern.cpp",
     "text_field/text_select_controller.cpp",
+    "video/video_model_ng.cpp",
+    "video/video_node.cpp",
+    "video/video_pattern.cpp",
   ]
 }
