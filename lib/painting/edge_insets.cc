@@ -74,6 +74,24 @@ EdgeInsets::EdgeInsets(double left, double top, double right, double bottom)
 EdgeInsets::EdgeInsets(double value)
     : left_(value), top_(value), right_(value), bottom_(value) {}
 
+EdgeInsets EdgeInsets::fromLTRB(double left, double top, double right, double bottom) {
+    return EdgeInsets(left, top, right, bottom);
+}
+EdgeInsets EdgeInsets::symmetric(double vertical, double horizontal) {
+    return EdgeInsets(horizontal, vertical, horizontal, vertical);
+}
+
+EdgeInsets EdgeInsets::all(double value) {
+    return EdgeInsets(value);
+}
+// EdgeInsets EdgeInsets::fromWindowPadding(WindowPadding padding, double devicePixelRatio) {
+//     return EdgeInsets::fromViewPadding(padding, devicePixelRatio);
+// }
+// EdgeInsets EdgeInsets::fromViewPadding(ViewPadding padding, double devicePixelRatio) {
+//     return EdgeInsets(padding.left / devicePixelRatio, padding.top / devicePixelRatio,
+//                       padding.right / devicePixelRatio, padding.bottom / devicePixelRatio);
+// }
+
 double EdgeInsets::left() const { return left_; }
 double EdgeInsets::top() const { return top_; }
 double EdgeInsets::right() const { return right_; }
