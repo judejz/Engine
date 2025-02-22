@@ -1,55 +1,50 @@
 #ifndef CIRCLE_BORDER_H
 #define CIRCLE_BORDER_H
 
-#include <iostream>
-#include <algorithm>
-#include <vector>
-#include <utility>
-#include <string>
-#include "flutter/lib/base/geometry.h"
-#include "alignment.h"
 #include "borders.h"
+#include "flutter/lib/base/lerp.h"
+#include <memory>
+#include <string>
 
 namespace keels {
+
 class CircleBorder : public OutlinedBorder {
 public:
-    CircleBorder(const BorderSide& side, double eccentricity);
+    CircleBorder(const BorderSide& side = BorderSide::none, double eccentricity = 0.0);
 
-    ShapeBorder* scale(double t) override;
+    double eccentricity() const { return eccentricity_; }
 
-    ShapeBorder* lerpFrom(ShapeBorder* a, double t) override;
+    std::shared_ptr<ShapeBorder> scale(double t) override;
+    std::shared_ptr<ShapeBorder> lerpFrom(std::shared_ptr<ShapeBorder> a, double t) override;
+    std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
-    ShapeBorder* lerpTo(ShapeBorder* b, double t) override;
+    std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
 
-    // Rect getInnerPath(const Rect& rect, const TextDirection& textDirection) const override;
+    fml::RefPtr<Path> getInnerPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    fml::RefPtr<Path> getOuterPath(const Rect& rect,
+                                   const std::optional<TextDirection>& textDirection = std::nullopt) const override;
 
-    // Rect getOuterPath(const Rect& rect, const TextDirection& textDirection) const override;
+    void paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
+                       const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    bool preferPaintInterior() const override { return true; }
 
-    std::string getOuterPath(const std::string& rect, const std::string& textDirection) const override;
-    std::string getInnerPath(const std::string& rect, const std::string& textDirection) const override;
+    void paint(flutter::Canvas& canvas, const Rect& rect,
+               const std::optional<TextDirection>& textDirection = std::nullopt) const override;
 
-    void paintInterior(const std::string& canvas, const Rect& rect, const std::string& paint, const TextDirection& textDirection) const override;
+    BorderType getBorderType() const override { return BorderType::Circle; }
 
-    bool getPreferPaintInterior() const;
-
-    CircleBorder copyWith(const BorderSide& side, double eccentricity) const;
-
-    void paint(const std::string& canvas, const Rect& rect, const TextDirection& textDirection) const override;
-
-    bool operator==(const CircleBorder& other) const;
-
-    bool operator!=(const CircleBorder& other) const;
-
-    friend std::ostream& operator<<(std::ostream& os, const CircleBorder& border);
-
-    // Implement getBorderType method
-    BorderType getBorderType() const override {
-        return BorderType::Circle;
-    }
+    bool operator==(const ShapeBorder& other) const override;
+    bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
+    int getHashCode() const;
+    std::string toString() const override;
 
 private:
-    double eccentricity;
-    Rect _adjustRect(const Rect& rect) const;
+    double eccentricity_;
+
+    Rect adjustRect(const Rect& rect) const;
 };
+
 } // namespace keels
+
 #endif // CIRCLE_BORDER_H
