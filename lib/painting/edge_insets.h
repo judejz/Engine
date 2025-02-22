@@ -68,7 +68,11 @@ class EdgeInsets : public EdgeInsetsGeometry {
 public:
     EdgeInsets(double left, double top, double right, double bottom);
     EdgeInsets(double value);
-
+    static EdgeInsets fromLTRB(double left, double top, double right, double bottom);
+    static EdgeInsets symmetric(double vertical, double horizontal);
+    static EdgeInsets all(double value);
+    // static EdgeInsets fromWindowPadding(WindowPadding padding, double devicePixelRatio);
+    // static EdgeInsets fromViewPadding(ViewPadding padding, double devicePixelRatio);
     double left() const override;
     double top() const override;
     double right() const override;
