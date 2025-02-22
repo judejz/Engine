@@ -13,7 +13,7 @@
 #include <chrono>
 #include <future>
 
-#include "flutter/lib/ui/platform_dispatcher.h"
+#include "platform_dispatcher.h"
 #include "flutter/lib/ui/window/pointer_data_packet.h"
 #include "flutter/lib/ui/window/pointer_data.h"
 #include "flutter/lib/base/stopwatch.h"
@@ -161,14 +161,14 @@ public:
 
 class _Resampler {
 public:
-    _Resampler(std::function<void(const PointerEvent&)> eventHandler,
-               std::function<void()> timeChangedHandler,
-               Duration sampleInterval)
-        : _eventHandler(eventHandler),
-          _timeChangedHandler(timeChangedHandler),
+    _Resampler(HandleEventCallback handlePointerEvent,
+                _HandleSampleTimeChangedCallback handleSampleTimeChanged,
+                Duration sampleInterval)
+        : _handlePointerEvent(handlePointerEvent),
+          _handleSampleTimeChanged(handleSampleTimeChanged),
           _samplingInterval(sampleInterval) {}
 
-    void addOrDispatch(const PointerEvent& event);
+    void addOrDispatch(std::shared_ptr<PointerEvent> event);
 
     void sample(const Duration& offset, const SamplingClock& clock);
 
@@ -182,7 +182,7 @@ private:
     // Last frame time for resampling.
     Duration _frameTime = Duration::Zero();
     // Time since `_frameTime` was updated.
-    // Stopwatch _frameTimeAge = Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
+    Stopwatch _frameTimeAge = Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
     // Last sample time and time stamp of last event.
     //
     // Only used for debugPrint of resampling margin.
@@ -198,7 +198,6 @@ private:
     // Timer used to schedule resampling.
     std::unique_ptr<Timer> _timer = std::make_unique<Timer>();
 
-    std::function<void(const PointerEvent&)> _eventHandler;
     std::function<void()> _timeChangedHandler;
 
     // Interval used for sampling.
@@ -221,7 +220,7 @@ public:
     void initInstances() override;
     void unlocked() override;
     void cancelPointer(int pointer);
-    void handlePointerEvent(const PointerEvent& event);
+    void handlePointerEvent(std::shared_ptr<PointerEvent> event);
     void resetGestureBinding();
     SamplingClock getSamplingClock() const;
     void setResamplingEnabled(bool enabled);
@@ -236,15 +235,15 @@ protected:
 private:
     GestureBinding();
     // [TODO] 
-    // double _devicePixelRatioForView(int viewId);
+    double _devicePixelRatioForView(int viewId);
     void _handlePointerDataPacket(const flutter::PointerDataPacket& packet);
     void _flushPointerEventQueue();
-    void _handlePointerEventImmediately(const PointerEvent& event);
+    void _handlePointerEventImmediately(std::shared_ptr<PointerEvent> event);
     void _handleSampleTimeChanged();
     void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
-    void dispatchEvent(const PointerEvent& event, const HitTestResult& hitTestResult) override;
-    void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
-    std::queue<PointerEvent> _pendingPointerEvents;
+    void dispatchEvent(std::shared_ptr<PointerEvent> event, const HitTestResult& hitTestResult) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    std::queue<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
 
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;
@@ -252,7 +251,7 @@ private:
     bool resamplingEnabled = false;
     Duration samplingOffset;
     SamplingClock _samplingClock;
-    PlatformDispatcher platformDispatcher = PlatformDispatcher::instance();
+    PlatformDispatcher platformDispatcher = PlatformDispatcher::GetInstance();
     static std::shared_ptr<GestureBinding> _instance;
 };
 
