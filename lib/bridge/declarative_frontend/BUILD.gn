@@ -20,6 +20,7 @@ ace_source_set("jsview") {
     "jsview/js_divider.cpp",
     "jsview/js_flex.cpp",
     "jsview/js_foreach.cpp",
+    "jsview/js_gesture.cpp",
     "jsview/js_grid_item.cpp",
     "jsview/js_grid.cpp",
     "jsview/js_if_else.cpp",
@@ -38,5 +39,6 @@ ace_source_set("jsview") {
     "jsview/js_view_abstract.cpp",
     "jsview/js_view_stack_processor.cpp",
     "jsview/js_view.cpp",
+    "view_stack_processor.cpp"
   ]
 }

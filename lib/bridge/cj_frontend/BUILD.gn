@@ -24,6 +24,7 @@ ace_source_set("ffi") {
 
   sources = [
     # cppview
+    "cppview/gesture.cpp",
     "cppview/lazy_foreach.cpp",
     "cppview/lazy_foreach_func.cpp",
     "cppview/native_view.cpp",
@@ -40,6 +41,7 @@ ace_source_set("ffi") {
     "interfaces/cj_ffi/cj_divider_ffi.cpp",
     "interfaces/cj_ffi/cj_flex_ffi.cpp",
     "interfaces/cj_ffi/cj_foreach_ffi.cpp",
+    "interfaces/cj_ffi/cj_gesture_ffi.cpp",
     "interfaces/cj_ffi/cj_grid_ffi.cpp",
     "interfaces/cj_ffi/cj_grid_item_ffi.cpp",
     "interfaces/cj_ffi/cj_if_else_ffi.cpp",

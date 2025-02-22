@@ -32,7 +32,7 @@
 // #include "core/components_ng/event/scrollable_event.h"
 // #include "core/components_ng/event/target_component.h"
 // #include "core/components_ng/event/touch_event.h"
-// #include "core/components_ng/gestures/gesture_info.h"
+#include "core/components_ng/gestures/gesture_info.h"
 // #include "core/components_ng/gestures/recognizers/exclusive_recognizer.h"
 // #include "core/components_ng/gestures/recognizers/parallel_recognizer.h"
 // #include "core/components_ng/manager/drag_drop/drag_drop_proxy.h"
@@ -128,8 +128,8 @@ public:
     explicit GestureEventHub(const WeakPtr<EventHub>& eventHub);
     ~GestureEventHub() override = default;
 
+    void AddGesture(const RefPtr<NG::Gesture>& gesture);
     // [TODO] methods below :
-    // void AddGesture(const RefPtr<NG::Gesture>& gesture);
     // // call by CAPI do distinguish with AddGesture called by ARKUI;
     // void ClearGesture();
     // void AttachGesture(const RefPtr<NG::Gesture>& gesture);
@@ -161,6 +161,7 @@ public:
     void SetUserOnClick(GestureEventFunc&& clickEvent,
         double distanceThreshold = std::numeric_limits<double>::infinity());
     RefPtr<ClickEvent> GetUserOnClick();
+    // [TODO]
     // void SetNodeClickDistance(double distanceThreshold = std::numeric_limits<double>::infinity());
     //  // Set by JS FrameNode.
     // void SetJSFrameNodeOnClick(GestureEventFunc&& clickEvent);
@@ -387,10 +388,10 @@ private:
     // RefPtr<DragDropProxy> dragDropProxy_;
 
     // // Set by use gesture, priorityGesture and parallelGesture attribute function.
-    // std::list<RefPtr<NG::Gesture>> gestures_;
+    std::list<RefPtr<NG::Gesture>> gestures_;
     // // set by CAPI or modifier do distinguish with gestures_;
     // std::list<RefPtr<NG::Gesture>> modifierGestures_;
-    // std::list<RefPtr<NG::Gesture>> backupGestures_;
+    std::list<RefPtr<NG::Gesture>> backupGestures_;
     // std::list<RefPtr<NG::Gesture>> backupModifierGestures_;
     // std::list<RefPtr<NGGestureRecognizer>> gestureHierarchy_;
     // std::list<RefPtr<NGGestureRecognizer>> modifierGestureHierarchy_;
@@ -399,7 +400,7 @@ private:
     // RefPtr<ClickEvent> showMenu_;
 
     // HitTestMode hitTestMode_ = HitTestMode::HTMDEFAULT;
-    // bool recreateGesture_ = true;
+    bool recreateGesture_ = true;
     // bool needRecollect_ = false;
     // bool isResponseRegion_ = false;
     // std::vector<DimensionRect> responseRegion_;
