@@ -117,7 +117,7 @@ namespace keels {
     };
     
     // TODO 待替换 foundation\diagnostics.dart DiagnosticLevel
-    enum DiagnosticLevel {info};
+    enum DiagnosticLevel {debug, info};
 
     // TODO 待替换为 foundation\diagnostics.dart TextTreeConfiguration
     class TextTreeConfiguration {

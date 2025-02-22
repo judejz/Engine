@@ -1,9 +1,10 @@
 #include "binding.h"
 namespace keels {
-RendererBinding& RendererBinding::getInstance() {
-    static RendererBinding rendererBinding;
-    return rendererBinding;
-}
+// [TODO]: binding instance
+// RendererBinding& RendererBinding::getInstance() {
+//     static RendererBinding rendererBinding;
+//     return rendererBinding;
+// }
 void RendererBinding::initInstances() {
     // TODO: 此单例需要联合整改
     // _instance = this;
@@ -111,7 +112,7 @@ std::future<void> RendererBinding::performReassemble() {
     });
     return future;
 }
-void RendererBinding::hitTestInView(HitTestResult result, Offset position, int64_t viewId) {
+void RendererBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
     if (renderViews.find(viewId) != renderViews.end()) {
         renderViews[viewId]->hitTest(result, position);
     }

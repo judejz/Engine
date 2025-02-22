@@ -3,6 +3,7 @@
 
 #include "object.h"
 #include "view.h"
+#include "flutter/lib/gestures/hit_test.h"
 #include "service_extensions.h"
 #include <optional>
 namespace keels {
@@ -35,9 +36,9 @@ private:
 
 class RendererBinding : public ServicesBinding, public GestureBinding, public SemanticsBinding, public HitTestable {
 public:
-    void initInstances();
+    void initInstances() override;
     static RendererBinding& getInstance();
-    void initServiceExtensions();
+    void initServiceExtensions() override;
     PipelineOwner createRootPipelineOwner();
     void addRenderView(RenderView& view);
     void removeRenderView(RenderView& view);
@@ -51,8 +52,8 @@ public:
     void allowFirstFrame();
     void resetFirstFrameSent();
     void initMouseTracker(std::optional<MouseTracker> tracker = std::nullopt);
-    std::future<void> performReassemble();
-    void hitTestInView(HitTestResult result, Offset position, int64_t viewId);
+    std::future<void> performReassemble() override;
+    void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     std::future<void> _forceRepaint();
     std::string _debugCollectRenderTrees();
 protected:
@@ -77,9 +78,10 @@ class PaintingBinding {
 class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
     static RendererBinding* ensureInitialized() {
-        if (instance_ == nullptr) {
-            RenderingFlutterBinding();
-        }
+        // [TODO]: instance in binding
+        // if (instance_ == nullptr) {
+        //     RenderingFlutterBinding();
+        // }
         return instance_;
     }
 };

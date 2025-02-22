@@ -212,9 +212,9 @@ class GestureBinding : public BindingBase, public HitTestable, public HitTestDis
 public:
     static std::shared_ptr<GestureBinding> getInstance() {
         // [TODO] Check if instance is initialized
-        if (!_instance) {
-            _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
-        }
+        // if (!_instance) {
+        //     _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
+        // }
         return _instance;
     }
 
@@ -241,7 +241,7 @@ private:
     void _flushPointerEventQueue();
     void _handlePointerEventImmediately(const PointerEvent& event);
     void _handleSampleTimeChanged();
-    void hitTestInView(HitTestResult& result, const Offset& position, int viewId) override;
+    void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     void dispatchEvent(const PointerEvent& event, const HitTestResult& hitTestResult) override;
     void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
     std::queue<PointerEvent> _pendingPointerEvents;
