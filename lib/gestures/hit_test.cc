@@ -3,7 +3,7 @@
 namespace keels {
 
 // Implementation of DummyHitTestTarget
-void _DummyHitTestTarget::handleEvent(const PointerEvent& event, const HitTestEntry& entry) {
+void _DummyHitTestTarget::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
     // Do nothing
 }
 

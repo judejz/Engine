@@ -58,6 +58,15 @@ public:
 
     virtual void dispose();
     virtual std::string debugDescription() const;
+    template <typename T>
+    std::optional<T> invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport) {
+        // TODO
+        if (callback) {
+            return callback();
+        }
+        return std::nullopt;
+    }
+    void invokeCallback(const std::string& name, std::function<void()> callback, std::function<std::string()> debugReport = nullptr);
     // TODO
     // void debugFillProperties(DiagnosticPropertiesBuilder properties);
 
@@ -71,11 +80,8 @@ protected:
     virtual bool isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event);
 
     PointerDeviceKind getKindForPointer(int pointer) const;
-
-    template <typename T>
-    std::optional<T> invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport = nullptr);
-
     std::optional<std::string> debugOwner;
+    std::optional<DeviceGestureSettings> gestureSettings;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
     AllowedButtonsFilter _allowedButtonsFilter;
 

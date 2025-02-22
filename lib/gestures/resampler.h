@@ -11,7 +11,7 @@
 namespace keels {
 /// A callback used by [PointerEventResampler.sample] and
 /// [PointerEventResampler.stop] to process a resampled `event`.
-using HandleEventCallback = void (*)(std::shared_ptr<PointerEvent> event);
+using HandleEventCallback = std::function<void(std::shared_ptr<PointerEvent> event)>;
 
 /// Class for pointer event resampling.
 ///

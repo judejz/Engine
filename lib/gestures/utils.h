@@ -36,6 +36,8 @@ public:
         }
     }
 
+    bool isActive;
+
 private:
     std::atomic<bool> running;
     std::thread timerThread;
