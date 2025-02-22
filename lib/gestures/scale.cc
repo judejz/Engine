@@ -4,10 +4,10 @@
 namespace keels {
 
 _PointerPanZoomData::_PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomStartEvent& event)
-    : parent(parent), _position(event.position), _pan(Offset()), _scale(1), _rotation(0) {}
+    : parent(parent), _position(event.getPosition()), _pan(Offset()), _scale(1), _rotation(0) {}
 
-// _PointerPanZoomData _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomUpdateEvent& event)
-//     : parent(parent), _position(event.position), _pan(event.pan), _scale(event.scale), _rotation(event.rotation) {}
+_PointerPanZoomData::_PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomUpdateEvent& event)
+    : parent(parent), _position(event.getPosition()), _pan(event.getPan()), _scale(event.getscale()), _rotation(event.getRotation()) {}
 
 Offset _PointerPanZoomData::focalPoint() const {
     // If trackpad scrolling causes scaling, return the position directly.
@@ -87,18 +87,18 @@ int64_t ScaleGestureRecognizer::pointerCount() const {
 }
 
 void ScaleGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    // OneSequenceGestureRecognizer::addAllowedPointer(event);
-    // _velocityTrackers[event.pointer_] = std::make_shared<VelocityTracker>(event.kind);
-    // _initialEventTimestamp = event.timeStamp_;
-    // if (_state == _ScaleState::ready) {
-    //     _state = _ScaleState::possible;
-    //     _initialSpan = 0.0;
-    //     _currentSpan = 0.0;
-    //     _initialHorizontalSpan = 0.0;
-    //     _currentHorizontalSpan = 0.0;
-    //     _initialVerticalSpan = 0.0;
-    //     _currentVerticalSpan = 0.0;
-    // }
+    OneSequenceGestureRecognizer::addAllowedPointer(event);
+    _velocityTrackers[event.getPointer()] = std::make_shared<VelocityTracker>(event.getKind());
+    _initialEventTimestamp = std::make_shared<Duration>(event.getTimeStamp());
+    if (_state == _ScaleState::ready) {
+        _state = _ScaleState::possible;
+        _initialSpan = 0.0;
+        _currentSpan = 0.0;
+        _initialHorizontalSpan = 0.0;
+        _currentHorizontalSpan = 0.0;
+        _initialVerticalSpan = 0.0;
+        _currentVerticalSpan = 0.0;
+    }
 }
 
 bool ScaleGestureRecognizer::isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event) {
@@ -106,70 +106,71 @@ bool ScaleGestureRecognizer::isPointerPanZoomAllowed(const PointerPanZoomStartEv
 }
 
 void ScaleGestureRecognizer::addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) {
-    // OneSequenceGestureRecognizer::addAllowedPointerPanZoom(event);
-    // startTrackingPointer(event.pointer_, event.transform); // Need to implement OneSequenceGestureRecognizer's member method
-    // _velocityTrackers[event.pointer_] = std::make_shared<VelocityTracker>(event.kind);
-    // _initialEventTimestamp = event.timeStamp_;
-    // if (_state == _ScaleState::ready) {
-    //     _state = _ScaleState::possible;
-    //     _initialPanZoomScaleFactor = 1.0;
-    //     _initialPanZoomRotationFactor = 0.0;
-    // }
+    OneSequenceGestureRecognizer::addAllowedPointerPanZoom(event);
+    startTrackingPointer(event.getPointer(), event.getTransform());
+    _velocityTrackers[event.getPointer()] = std::make_shared<VelocityTracker>(event.getKind());
+    _initialEventTimestamp = std::make_shared<Duration>(event.getTimeStamp());
+    if (_state == _ScaleState::ready) {
+        _state = _ScaleState::possible;
+        _initialPanZoomScaleFactor = 1.0;
+        _initialPanZoomRotationFactor = 0.0;
+    }
 }
 
-void ScaleGestureRecognizer::handleEvent(const PointerEvent& event) {
+void ScaleGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> event) {
     assert(_state != _ScaleState::ready);
     bool didChangeConfiguration = false;
     bool shouldStartIfAccepted = false;
 
     // Handle different logic based on the event type
-    if (event.type() == PointerEventType::kPointerMove) {
-        const PointerMoveEvent& moveEvent = dynamic_cast<const PointerMoveEvent&>(event);
+    if (event->getType() == PointerEventType::kPointerMove) {
+        std::shared_ptr<PointerMoveEvent> moveEvent = std::static_pointer_cast<PointerMoveEvent>(event);
         // Need to implement VelocityTracker's member method
-        _velocityTrackers[moveEvent.pointer_]->addPosition(moveEvent.timeStamp_, moveEvent.position);
-        _pointerLocations[moveEvent.pointer_] = moveEvent.position;
+        _velocityTrackers[moveEvent->getPointer()]->addPosition(moveEvent->getTimeStamp(), moveEvent->getPosition());
+        _pointerLocations[moveEvent->getPointer()] = moveEvent->getPosition();
         shouldStartIfAccepted = true;
-        _lastTransform = moveEvent.transform;
-    } else if (event.type() == PointerEventType::kPointerDown) {
-        const PointerDownEvent& downEvent = dynamic_cast<const PointerDownEvent&>(event);
-        _pointerLocations[downEvent.pointer_] = downEvent.position;
-        _pointerQueue.push_back(downEvent.pointer_);
+        _lastTransform = moveEvent->getTransform();
+    } else if (event->getType() == PointerEventType::kPointerDown) {
+        std::shared_ptr<PointerDownEvent> downEvent = std::static_pointer_cast<PointerDownEvent>(event);
+        _pointerLocations[downEvent->getPointer()] = downEvent->getPosition();
+        _pointerQueue.push_back(downEvent->getPointer());
         didChangeConfiguration = true;
         shouldStartIfAccepted = true;
-        _lastTransform = downEvent.transform;
-    } else if (event.type() == PointerEventType::kPointerUp || event.type() == PointerEventType::kPointerCancel) {
+        _lastTransform = downEvent->getTransform();
+    } else if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kPointerCancel) {
         // Need to implement PointerEvent's member method
-        _pointerLocations.erase(event.pointer_());
-        _pointerQueue.erase(std::remove(_pointerQueue.begin(), _pointerQueue.end(), event.pointer_()), _pointerQueue.end());
+        _pointerLocations.erase(event->getPointer());
+        _pointerQueue.erase(std::remove(_pointerQueue.begin(), _pointerQueue.end(), event->getPointer()), _pointerQueue.end());
         didChangeConfiguration = true;
-        _lastTransform = event.transform();
-    } else if (event.type() == PointerEventType::kPointerPanZoomStart) {
-        const PointerPanZoomStartEvent& panZoomStartEvent = dynamic_cast<const PointerPanZoomStartEvent&>(event);
-        assert(_pointerPanZooms.find(panZoomStartEvent.pointer_) == _pointerPanZooms.end());
-        _pointerPanZooms[panZoomStartEvent.pointer_] = std::make_shared<_PointerPanZoomData>(this, panZoomStartEvent);
+        _lastTransform = event->getTransform();
+    } else if (event->getType() == PointerEventType::kPointerPanZoomStart) {
+        std::shared_ptr<PointerPanZoomStartEvent> panZoomStartEvent = std::static_pointer_cast<PointerPanZoomStartEvent>(event);
+        assert(_pointerPanZooms.find(panZoomStartEvent->getPointer()) == _pointerPanZooms.end());
+        _pointerPanZooms[panZoomStartEvent->getPointer()] = std::make_shared<_PointerPanZoomData>(std::shared_ptr<ScaleGestureRecognizer>(this), *panZoomStartEvent);
         didChangeConfiguration = true;
         shouldStartIfAccepted = true;
-        _lastTransform = panZoomStartEvent.transform;
-    } else if (event.type() == PointerEventType::kPointerPanZoomUpdate) {
-        const PointerPanZoomUpdateEvent& panZoomUpdateEvent = dynamic_cast<const PointerPanZoomUpdateEvent&>(event);
-        assert(_pointerPanZooms.find(panZoomUpdateEvent.pointer_) != _pointerPanZooms.end());
-        if (!panZoomUpdateEvent.synthesized && !trackpadScrollCausesScale) {
-            _velocityTrackers[panZoomUpdateEvent.pointer_]->addPosition(panZoomUpdateEvent.timeStamp_, panZoomUpdateEvent.pan);
+        _lastTransform = panZoomStartEvent->getTransform();
+    } else if (event->getType() == PointerEventType::kPointerPanZoomUpdate) {
+        std::shared_ptr<PointerPanZoomUpdateEvent> panZoomUpdateEvent = std::static_pointer_cast<PointerPanZoomUpdateEvent>(event);
+        assert(_pointerPanZooms.find(panZoomUpdateEvent->getPointer()) != _pointerPanZooms.end());
+        if (!panZoomUpdateEvent->isSynthesized() && !trackpadScrollCausesScale) {
+            _velocityTrackers[panZoomUpdateEvent->getPointer()]->addPosition(panZoomUpdateEvent->getTimeStamp(), panZoomUpdateEvent->getPan());
         }
-        _pointerPanZooms[panZoomUpdateEvent.pointer_] = std::make_shared<_PointerPanZoomData>(this, panZoomUpdateEvent);
-        _lastTransform = panZoomUpdateEvent.transform;
+        _pointerPanZooms[panZoomUpdateEvent->getPointer()] = std::make_shared<_PointerPanZoomData>(std::shared_ptr<ScaleGestureRecognizer>(this), *panZoomUpdateEvent);
+        _lastTransform = panZoomUpdateEvent->getTransform();
         shouldStartIfAccepted = true;
-    } else if (event.type() == PointerEventType::kPointerPanZoomEnd) {
-        const PointerPanZoomEndEvent& panZoomEndEvent = dynamic_cast<const PointerPanZoomEndEvent&>(event);
-        assert(_pointerPanZooms.find(panZoomEndEvent.pointer_) != _pointerPanZooms.end());
-        _pointerPanZooms.erase(panZoomEndEvent.pointer_);
+    } else if (event->getType() == PointerEventType::kPointerPanZoomEnd) {
+        std::shared_ptr<PointerPanZoomEndEvent> panZoomEndEvent = std::static_pointer_cast<PointerPanZoomEndEvent>(event);
+        assert(_pointerPanZooms.find(panZoomEndEvent->getPointer()) != _pointerPanZooms.end());
+        _pointerPanZooms.erase(panZoomEndEvent->getPointer());
         didChangeConfiguration = true;
     }
+
 
     _updateLines();
     _update();
 
-    if (!didChangeConfiguration || _reconfigure(event.pointer_())) {
+    if (!didChangeConfiguration || _reconfigure(event->getPointer())) {
         _advanceStateMachine(shouldStartIfAccepted, event);
     }
     stopTrackingIfPointerNoLongerDown(event);
@@ -251,19 +252,19 @@ void ScaleGestureRecognizer::_update() {
     // Calculate the focal point.
     Offset focalPoint = Offset();
     for (const auto& pointer : _pointerLocations) {
-        focalPoint += pointer.second;
+        focalPoint = focalPoint + pointer.second;
     }
     for (const auto& p : _pointerPanZooms) {
-        focalPoint += p.second->focalPoint();
+        focalPoint = focalPoint + p.second->focalPoint();
     }
     _currentFocalPoint = std::make_shared<Offset>(focalPoint / std::max(1.0, static_cast<double>(_pointerLocations.size() + _pointerPanZooms.size())));
 
     if (!previousFocalPoint) {
-        _localFocalPoint = PointerEvent::transformPosition(_lastTransform, *_currentFocalPoint);
+        _localFocalPoint = PointerEvent::transformPosition(_lastTransform.get(), *_currentFocalPoint);
         _delta = Offset();
     } else {
         Offset localPreviousFocalPoint = _localFocalPoint;
-        _localFocalPoint = PointerEvent::transformPosition(_lastTransform, *_currentFocalPoint);
+        _localFocalPoint = PointerEvent::transformPosition(_lastTransform.get(), *_currentFocalPoint);
         _delta = _localFocalPoint - localPreviousFocalPoint;
     }
 
@@ -271,7 +272,7 @@ void ScaleGestureRecognizer::_update() {
 
     Offset pointerFocalPoint = Offset();
     for (const auto& pointer : _pointerLocations) {
-        pointerFocalPoint += pointer.second;
+        pointerFocalPoint = pointerFocalPoint + pointer.second;
     }
     if (count > 0) {
         pointerFocalPoint = pointerFocalPoint / static_cast<double>(count);
@@ -302,18 +303,18 @@ void ScaleGestureRecognizer::_updateLines() {
         _initialLine->pointerEndId == _pointerQueue[1]) {
         /// Update rotation, set _currentLine.
         _currentLine = std::make_shared<_LineBetweenPointers>(
-            _pointerQueue[0],
             _pointerLocations.find(_pointerQueue[0])->second,
-            _pointerQueue[1],
-            _pointerLocations.find(_pointerQueue[1])->second
+            _pointerQueue[0],
+            _pointerLocations.find(_pointerQueue[1])->second,
+            _pointerQueue[1]
         );
     } else {
         /// A new rotation process is about to start, set _initialLine.
         _initialLine = std::make_shared<_LineBetweenPointers>(
-            _pointerQueue[0],
             _pointerLocations.find(_pointerQueue[0])->second,
-            _pointerQueue[1],
-            _pointerLocations.find(_pointerQueue[1])->second
+            _pointerQueue[0],
+            _pointerLocations.find(_pointerQueue[1])->second,
+            _pointerQueue[1]
         );
         _currentLine = _initialLine;
     }
@@ -326,17 +327,103 @@ bool ScaleGestureRecognizer::_reconfigure(int64_t pointer) {
     _initialHorizontalSpan = _currentHorizontalSpan;
     _initialVerticalSpan = _currentVerticalSpan;
     if (_pointerPanZooms.empty()) {
-        // TODO
+        _initialPanZoomScaleFactor = 1.0;
+        _initialPanZoomRotationFactor = 0.0;
+    } else {
+        _initialPanZoomScaleFactor = _scaleFactor() / _pointerScaleFactor();
+        for (const auto& p : _pointerPanZooms) {
+            _initialPanZoomRotationFactor += p.second->rotation();
+        }
     }
-    // 
-    return false; // TODO MOCK
+    if (_state == _ScaleState::started) {
+        if (onEnd) {
+            std::shared_ptr<VelocityTracker> tracker = _velocityTrackers[pointer];
+            Velocity velocity = tracker->getVelocity();
+            if (_isFlingGesture(velocity)) {
+                Offset pixelsPerSecond = velocity.pixelsPerSecond;
+                if (pixelsPerSecond.distanceSquared() > kMaxFlingVelocity * kMaxFlingVelocity) {
+                    velocity = Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * kMaxFlingVelocity);
+                }
+                invokeCallback<void>("onEnd", [&](){
+                    double scaleVelocity = _scaleVelocityTracker ? _scaleVelocityTracker->getVelocity().pixelsPerSecond.dx() : -1;
+                    onEnd(ScaleEndDetails(velocity, scaleVelocity, pointerCount()));
+                });
+            } else {
+                invokeCallback<void>("onEnd", [&](){
+                    double scaleVelocity = _scaleVelocityTracker ? _scaleVelocityTracker->getVelocity().pixelsPerSecond.dx() : -1;
+                    onEnd(ScaleEndDetails(Velocity::zero, scaleVelocity, pointerCount()));
+                });
+            }
+        }
+        _state = _ScaleState::accepted;
+        _scaleVelocityTracker = std::make_shared<VelocityTracker>(PointerDeviceKind::TOUCH);
+        return false;
+    }
+    _scaleVelocityTracker = std::make_shared<VelocityTracker>(PointerDeviceKind::TOUCH);
+    return false;
 }
 
-void ScaleGestureRecognizer::_advanceStateMachine(bool shouldStartIfAccepted, const PointerEvent& event) {
-    // TODO
+void ScaleGestureRecognizer::_dispatchOnStartCallbackIfNeeded() {
+    assert(_state == _ScaleState::started);
+    if (onStart) {
+        invokeCallback<void>("onStart", [&](){
+            onStart(ScaleStartDetails(
+                *_currentFocalPoint,
+                _localFocalPoint,
+                pointerCount(),
+                _initialEventTimestamp
+            ));
+        });
+    }
+    _initialEventTimestamp = nullptr;
 }
 
-void ScaleGestureRecognizer::stopTrackingIfPointerNoLongerDown(const PointerEvent& event) {
-    // TODO
+void ScaleGestureRecognizer::_advanceStateMachine(bool shouldStartIfAccepted, std::shared_ptr<PointerEvent> event) {
+    if (_state == _ScaleState::ready) {
+        _state = _ScaleState::possible;
+    }
+    if (_state == _ScaleState::possible) {
+        double spanDelta = std::abs(_currentSpan - _initialSpan);
+        double focalPointDelta = (*_currentFocalPoint - _initialFocalPoint).distance();
+        if (spanDelta > computeScaleSlop(event->getKind()) || focalPointDelta > computePanSlop(event->getKind(), gestureSettings) ||
+            std::max(_scaleFactor() / _pointerScaleFactor(), _pointerScaleFactor() / _scaleFactor()) > 1.05) {
+            resolve(GestureDisposition::accepted);
+        }
+    } else if (_state >= _ScaleState::accepted) {
+        resolve(GestureDisposition::accepted);
+    }
+    if (_state == _ScaleState::accepted && shouldStartIfAccepted) {
+        _initialEventTimestamp = std::make_shared<Duration>(event->getTimeStamp());
+        _state = _ScaleState::started;
+        _dispatchOnStartCallbackIfNeeded();
+    }
+    if (_state == _ScaleState::started) {
+        if (_scaleVelocityTracker) {
+            _scaleVelocityTracker->addPosition(event->getTimeStamp(), Offset(_scaleFactor(), 0.0));
+        }
+        if (onUpdate) {
+            invokeCallback<void>("onUpdate", [&](){
+                onUpdate(ScaleUpdateDetails(
+                    *_currentFocalPoint,
+                    _localFocalPoint,
+                    _scaleFactor(),
+                    _horizontalScaleFactor(),
+                    _verticalScaleFactor(),
+                    _computeRotationFactor(),
+                    _delta,
+                    pointerCount(),
+                    std::make_shared<Duration>(event->getTimeStamp())
+                ));
+            });
+        }
+    }
+}
+
+void ScaleGestureRecognizer::stopTrackingIfPointerNoLongerDown(std::shared_ptr<PointerEvent> event) {
+    if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp ||
+        event->getType() == PointerEventType::kPointerCancel || event->getType() == PointerEventType::kTransPointerCancel ||
+        event->getType() == PointerEventType::kPointerPanZoomEnd || event->getType() == PointerEventType::kTransPointerPanZoomEnd) {
+        stopTrackingPointer(event->getPointer());
+    }
 }
 } // namespace keels
