@@ -647,7 +647,7 @@ Rect RenderBox::getPaintBounds() const {
     return Offset::zero & getSize();
 }
 
-void RenderBox::handleEvent(const PointerEvent& event, const HitTestEntry& entry) {
+void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
     RenderObject::handleEvent(event, entry);
 }
 
