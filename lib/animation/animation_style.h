@@ -32,9 +32,9 @@ class AnimationStyle {
 public:
     /// Creates an instance of Animation Style class.
     AnimationStyle(
-        const Curve* curve = nullptr,
+        std::shared_ptr<const Curve> curve = nullptr,
         std::optional<Duration> duration = std::nullopt,
-        const Curve* reverseCurve = nullptr,
+        std::shared_ptr<const Curve> reverseCurve = nullptr,
         std::optional<Duration> reverseDuration = std::nullopt
     );
 
@@ -44,9 +44,9 @@ public:
     /// Creates a new [AnimationStyle] based on the current selection, with the
     /// provided parameters overridden.
     AnimationStyle copyWith(
-        const Curve* curve = nullptr,
+        std::shared_ptr<const Curve> curve = nullptr,
         std::optional<Duration> duration = std::nullopt,
-        const Curve* reverseCurve = nullptr,
+        std::shared_ptr<const Curve> reverseCurve = nullptr,
         std::optional<Duration> reverseDuration = std::nullopt
     ) const;
 
@@ -57,9 +57,9 @@ public:
         double t
     );
 
-    const Curve* getCurve() const { return curve; }
+    std::shared_ptr<const Curve> getCurve() const { return curve; }
     std::optional<Duration> getDuration() const { return duration; }
-    const Curve* getReverseCurve() const { return reverseCurve; }
+    std::shared_ptr<const Curve> getReverseCurve() const { return reverseCurve; }
     std::optional<Duration> getReverseDuration() const { return reverseDuration; }
 
     bool operator==(const AnimationStyle& other) const;
@@ -71,13 +71,13 @@ public:
 
 private:
     /// When specified, the animation will use this curve.
-    const Curve* curve;
+    std::shared_ptr<const Curve> curve;
 
     /// When specified, the animation will use this duration.
     std::optional<Duration> duration;
 
     /// When specified, the reverse animation will use this curve.
-    const Curve* reverseCurve;
+    std::shared_ptr<const Curve> reverseCurve;
 
     /// When specified, the reverse animation will use this duration.
     std::optional<Duration> reverseDuration;

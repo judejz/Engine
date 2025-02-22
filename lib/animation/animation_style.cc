@@ -15,17 +15,17 @@ const AnimationStyle& AnimationStyle::noAnimation() {
 
 // Constructor
 AnimationStyle::AnimationStyle(
-    const Curve* curve_,
+    std::shared_ptr<const Curve> curve_,
     std::optional<Duration> duration_,
-    const Curve* reverseCurve_,
+    std::shared_ptr<const Curve> reverseCurve_,
     std::optional<Duration> reverseDuration_
 ) : curve(curve_), duration(duration_), reverseCurve(reverseCurve_), reverseDuration(reverseDuration_) {}
 
 // Copy with new parameters
 AnimationStyle AnimationStyle::copyWith(
-    const Curve* curve_,
+    std::shared_ptr<const Curve> curve_,
     std::optional<Duration> duration_,
-    const Curve* reverseCurve_,
+    std::shared_ptr<const Curve> reverseCurve_,
     std::optional<Duration> reverseDuration_
 ) const {
     return AnimationStyle(
@@ -55,7 +55,7 @@ std::optional<AnimationStyle> AnimationStyle::lerp(
 
 // Equality operator
 bool AnimationStyle::operator==(const AnimationStyle& other) const {
-    // TODO: Curve的==并未重载
+    // TODO: Curve的==重载需补充完整
     return curve == other.curve &&
            duration == other.duration &&
            reverseCurve == other.reverseCurve &&
