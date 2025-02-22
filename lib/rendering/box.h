@@ -957,7 +957,7 @@ public:
     ///   // ...
     /// }
     /// ```
-    void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
 
     /// Implements the [debugPaintPointersEnabled] debugging feature.
     ///

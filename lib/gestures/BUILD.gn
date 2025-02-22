@@ -34,6 +34,8 @@ source_set("gestures") {
     "pointer_router.h",
     "pointer_signal_resolver.cc",
     "pointer_signal_resolver.h",
+    "platform_dispatcher.cc",
+    "platform_dispatcher.h",
     "recognizer.cc",
     "recognizer.h",
     "resampler.h",
