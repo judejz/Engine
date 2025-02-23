@@ -1,65 +1,58 @@
 #ifndef DECORATION_H
 #define DECORATION_H
 
-#include <iostream>
+// #include "basic_types.h"
+#include "edge_insets.h"
+#include "flutter/lib/ui/painting/path.h"
+#include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/painting/imageProvider.h"
+#include <memory>
 #include <string>
-#include <vector>
+#include <functional>
+
 namespace keels {
+using Path = flutter::CanvasPath;
 class BoxPainter;
 
 class Decoration {
 public:
+    Decoration() = default;
     virtual ~Decoration() = default;
 
-    virtual std::string toStringShort() const {
-        return "Decoration";
-    }
+    std::string toStringShort() const;
+    bool debugAssertIsValid() const;
+    virtual std::shared_ptr<EdgeInsetsGeometry> padding() const;
+    virtual bool isComplex() const;
 
-    virtual bool debugAssertIsValid() const {
-        return true;
-    }
+    static std::shared_ptr<Decoration> lerp(const std::shared_ptr<Decoration>& a, const std::shared_ptr<Decoration>& b, double t);
 
-    virtual std::string getPadding() const {
-        return "0";
-    }
+    virtual bool hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection = std::nullopt) const;
+    virtual std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) = 0;
+    virtual fml::RefPtr<Path> getClipPath(const Rect& rect, TextDirection textDirection) const;
 
-    virtual bool isComplex() const {
-        return false;
-    }
+protected:
+    virtual std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) const;
+    virtual std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) const;
 
-    virtual Decoration* lerpFrom(Decoration* a, double t) {
-        return nullptr;
-    }
-
-    virtual Decoration* lerpTo(Decoration* b, double t) {
-        return nullptr;
-    }
-
-    static Decoration* lerp(Decoration* a, Decoration* b, double t);
-
-    virtual bool hitTest(const std::string& size, const std::string& position, const std::string& textDirection) const {
-        return true;
-    }
-
-    virtual BoxPainter* createBoxPainter(void (*onChanged)()) const = 0;
-
-    virtual std::string getClipPath(const std::string& rect, const std::string& textDirection) const {
-        std::cerr << "This Decoration subclass does not expect to be used for clipping." << std::endl;
-        return "";
-    }
+private:
+    Decoration(const Decoration&) = delete; // Enforce immutability
+    Decoration& operator=(const Decoration&) = delete;
 };
 
 class BoxPainter {
 public:
-    BoxPainter(void (*onChanged)()) : onChanged_(onChanged) {}
-
+    explicit BoxPainter(std::function<void()> onChanged = nullptr);
     virtual ~BoxPainter() = default;
 
-    virtual void paint(const std::string& canvas, const std::string& offset, const std::string& configuration) const = 0;
+    virtual void paint(flutter::Canvas& canvas, const Offset& offset, const ImageConfiguration& configuration) = 0;
+    std::function<void()> onChanged() const { return onChanged_; }
 
-    void (*onChanged_)();
+    virtual void dispose();
 
-    virtual void dispose() {}
+protected:
+    std::function<void()> onChanged_;
 };
+
 } // namespace keels
+
 #endif // DECORATION_H
