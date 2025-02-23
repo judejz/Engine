@@ -5,20 +5,15 @@
 #include <vector>
 #include <memory>
 #include <functional>
-#include <sstream>
-#include <cassert>
-#include <unordered_set>
+#include <optional>
 #include "text_style.h"
-namespace keels {
-class GestureRecognizer {
-    // Placeholder for GestureRecognizer class
-};
+#include "flutter/lib/gestures/recognizer.h"
 
+namespace keels {
+
+namespace mocked {
 class StringAttribute {
 public:
-    std::string attributeName;
-    std::string attributeValue;
-
     StringAttribute(const std::string& name, const std::string& value)
         : attributeName(name), attributeValue(value) {}
 
@@ -26,81 +21,137 @@ public:
         return attributeName == other.attributeName && attributeValue == other.attributeValue;
     }
 
-    bool operator!=(const StringAttribute& other) const {
-        return !(*this == other);
-    }
+    bool operator!=(const StringAttribute& other) const { return !(*this == other); }
 
     std::size_t hashCode() const {
-        return std::hash<std::string>()(attributeName) ^ std::hash<std::string>()(attributeValue);
+        return std::hash<std::string>{}(attributeName) ^ std::hash<std::string>{}(attributeValue);
     }
+
+    std::string attributeName;
+    std::string attributeValue;
 };
 
 class TextPosition {
-    // TODO Placeholder for TextPosition class
+public:
+    TextPosition(int offset = 0) : offset_(offset) {}
+    int offset() const { return offset_; }
+private:
+    int offset_;
+};
+
+class MouseCursor {
+public:
+    MouseCursor(const std::string& name) : name_(name) {}
+    std::string name() const { return name_; }
+    bool operator==(const MouseCursor& other) const { return name_ == other.name_; }
+    bool operator!=(const MouseCursor& other) const { return !(*this == other); }
+    std::size_t hashCode() const { return std::hash<std::string>{}(name_); }
+
+    static MouseCursor defer() { return MouseCursor("defer"); }
+    static MouseCursor click() { return MouseCursor("click"); }
+
+private:
+    std::string name_;
+};
+} // namespace mocked
+
+enum class RenderComparison {
+    identical,
+    metadata,
+    paint,
+    layout
 };
 
 class Accumulator {
 public:
-    Accumulator(int value = 0) : _value(value) {}
+    Accumulator(int value = 0) : value_(value) {}
 
-    int getValue() const { return _value; }
+    int value() const { return value_; }
     void increment(int addend) {
         assert(addend >= 0);
-        _value += addend;
+        value_ += addend;
     }
 
 private:
-    int _value;
+    int value_;
 };
 
+class InlineSpan;
 class InlineSpanSemanticsInformation {
 public:
-    InlineSpanSemanticsInformation(const std::string& text, bool isPlaceholder = false,
-                                    const std::string& semanticsLabel = "",
-                                    const std::vector<StringAttribute>& stringAttributes = {},
-                                    std::shared_ptr<GestureRecognizer> recognizer = nullptr);
+    InlineSpanSemanticsInformation(const std::string& text,
+                                   bool isPlaceholder = false,
+                                   const std::optional<std::string>& semanticsLabel = std::nullopt,
+                                   const std::vector<mocked::StringAttribute>& stringAttributes = {},
+                                   std::shared_ptr<GestureRecognizer> recognizer = nullptr);
 
     static const InlineSpanSemanticsInformation placeholder;
 
-    std::string text;
-    std::string semanticsLabel;
-    std::shared_ptr<GestureRecognizer> recognizer;
-    bool isPlaceholder;
-    bool requiresOwnNode;
-    std::vector<StringAttribute> stringAttributes;
+    std::string text() const { return text_; }
+    std::optional<std::string> semanticsLabel() const { return semanticsLabel_; }
+    std::shared_ptr<GestureRecognizer> recognizer() const { return recognizer_; }
+    bool isPlaceholder() const { return isPlaceholder_; }
+    bool requiresOwnNode() const { return requiresOwnNode_; }
+    const std::vector<mocked::StringAttribute>& stringAttributes() const { return stringAttributes_; }
 
     bool operator==(const InlineSpanSemanticsInformation& other) const;
-    bool operator!=(const InlineSpanSemanticsInformation& other) const;
+    bool operator!=(const InlineSpanSemanticsInformation& other) const { return !(*this == other); }
     std::size_t hashCode() const;
     std::string toString() const;
+
+private:
+    std::string text_;
+    std::optional<std::string> semanticsLabel_;
+    std::shared_ptr<GestureRecognizer> recognizer_;
+    bool isPlaceholder_;
+    bool requiresOwnNode_;
+    std::vector<mocked::StringAttribute> stringAttributes_;
+};
+
+using InlineSpanVisitor = std::function<bool(std::shared_ptr<InlineSpan>)>;
+
+enum class SpanType {
+    Text,
+    Widget,
+    Placeholder,
 };
 
 class InlineSpan {
 public:
-    InlineSpan(const std::shared_ptr<TextStyle>& style = nullptr);
+    explicit InlineSpan(const std::optional<std::shared_ptr<TextStyle>>& style = std::nullopt);
 
     virtual ~InlineSpan() = default;
 
-    std::shared_ptr<TextStyle> style;
-
     virtual void build() = 0;
-    virtual bool visitChildren(std::function<bool(const InlineSpan&)> visitor) = 0;
-    virtual bool visitDirectChildren(std::function<bool(const InlineSpan&)> visitor) = 0;
-    virtual std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) = 0;
-    virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) = 0;
-    virtual std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) = 0;
-    virtual std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() = 0;
-    virtual void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) = 0;
-    virtual void computeToPlainText(std::stringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) = 0;
-    virtual int codeUnitAt(int index) = 0;
-    virtual int codeUnitAtVisitor(int index, Accumulator& offset) = 0;
-    virtual bool debugAssertIsValid() = 0;
-    virtual int compareTo(const InlineSpan& other) = 0;
+    virtual bool visitChildren(const InlineSpanVisitor& visitor) const = 0;
+    virtual bool visitDirectChildren(const InlineSpanVisitor& visitor) const = 0;
+
+    std::shared_ptr<InlineSpan> getSpanForPosition(const mocked::TextPosition& position) const;
+    std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) const;
+    std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() const;
+    int codeUnitAt(int index) const;
+    bool debugAssertIsValid() const;
+
+    virtual RenderComparison compareTo(const InlineSpan& other) const = 0;
+
+    std::optional<std::shared_ptr<TextStyle>> style() const { return style_; }
 
     bool operator==(const InlineSpan& other) const;
-    bool operator!=(const InlineSpan& other) const;
+    bool operator!=(const InlineSpan& other) const { return !(*this == other); }
     std::size_t hashCode() const;
-    virtual void debugFillProperties() = 0;
+    virtual void debugFillProperties() const = 0;
+    virtual SpanType getType() const = 0;
+    virtual void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const = 0;
+    virtual void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const = 0;
+
+protected:
+    virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const mocked::TextPosition& position, Accumulator& offset) const = 0;
+    virtual int codeUnitAtVisitor(int index, Accumulator& offset) const = 0;
+
+private:
+    std::optional<std::shared_ptr<TextStyle>> style_;
 };
+
 } // namespace keels
+
 #endif // INLINE_SPAN_H
