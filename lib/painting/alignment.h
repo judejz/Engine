@@ -98,6 +98,17 @@ public:
         );
     }
 
+    Rect inscribe(Size size, Rect rect) const {
+        double halfWidthDelta = (rect.width() - size.width()) / 2.0;
+        double halfHeightDelta = (rect.height() - size.height()) / 2.0;
+        return Rect::fromLTWH(
+            rect.left + halfWidthDelta + x_ * halfWidthDelta,
+            rect.top + halfHeightDelta + y_ * halfHeightDelta,
+            size.width(),
+            size.height()
+        );
+    }
+
 private:
     double x_;
     double y_;
