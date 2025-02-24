@@ -70,13 +70,14 @@ PointerDeviceKind GestureRecognizer::getKindForPointer(int pointer) const {
     return it->second;
 }
 
-template <typename T>
-std::optional<T> GestureRecognizer::invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport) {
-    // TODO
-    if (callback) {
-        return callback();
-    }
-    return std::nullopt;
+void GestureRecognizer::invokeCallback(
+    const std::string& name,
+    std::function<void()> callback,
+    std::function<std::string()> debugReport) {
+  // TODO
+  if (callback) {
+    callback();
+  }
 }
 
 OneSequenceGestureRecognizer::OneSequenceGestureRecognizer(
@@ -116,7 +117,7 @@ void OneSequenceGestureRecognizer::dispose() {
     GestureRecognizer::dispose();
 }
 
-void OneSequenceGestureRecognizer::resolve(GestureDisposition disposition) {
+void OneSequenceGestureRecognizer::resolve(const GestureDisposition& disposition) {
     for (auto& entry : _entries) {
         entry.second.resolve(disposition);
     }

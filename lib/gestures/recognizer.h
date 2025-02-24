@@ -73,7 +73,21 @@ protected:
     PointerDeviceKind getKindForPointer(int pointer) const;
 
     template <typename T>
-    std::optional<T> invokeCallback(const std::string& name, std::function<T()> callback, std::function<std::string()> debugReport = nullptr);
+    std::optional<T> invokeCallback(
+        const std::string& name,
+        std::function<T()> callback,
+        std::function<std::string()> debugReport = nullptr) {
+      // TODO
+      if (callback) {
+        return callback();
+      }
+      return std::nullopt;
+    }
+
+    void invokeCallback(
+        const std::string& name,
+        std::function<void()> callback,
+        std::function<std::string()> debugReport = nullptr);
 
     std::optional<std::string> debugOwner;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
@@ -107,7 +121,7 @@ public:
     }
 
 protected:
-    virtual void resolve(GestureDisposition disposition);
+    virtual void resolve(const GestureDisposition& disposition);
     virtual void resolvePointer(int pointer, GestureDisposition disposition);
 
     void startTrackingPointer(int pointer, std::shared_ptr<Matrix4> transform = std::make_shared<Matrix4>(Matrix4::identity()));
