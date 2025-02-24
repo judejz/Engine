@@ -30,6 +30,8 @@ public:
     virtual bool isClamped() const = 0;
 
     virtual TextScaler* clone() const = 0;
+
+    static const TextScaler& noScaling;
 };
 
 class LinearTextScaler : public TextScaler {
