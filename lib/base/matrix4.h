@@ -126,6 +126,10 @@ public:
         return true;
     }
 
+    bool operator!=(const Matrix4& other) const {
+        return !(*this == other);
+    }
+
     Matrix4 operator*(const Matrix4& other) const {
         std::array<std::array<double, 4>, 4> result;
         for (int i = 0; i < 4; ++i) {

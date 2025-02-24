@@ -13,6 +13,7 @@
 #include "external.h"
 #include "flutter/lib/ui/painting/image_filter.h"
 #include "flutter/lib/ui/painting/shader.h"
+#include "flutter/lib/ui/compositing.h"
 
 namespace keels {
 enum class ClassType {
@@ -176,12 +177,12 @@ public:
     // Subclasses may override this to true to disable retained rendering.
     virtual bool getAlwaysNeedsAddToScene() const;
 
-    // Stores the engine layer created for this layer in order to 
+    // Stores the engine layer created for this layer in order to
     // reuse engine resources across frames for better app performance.
-    std::shared_ptr<EngineLayer> getEngineLayer() const;
+    fml::RefPtr<flutter::EngineLayer> getEngineLayer() const;
 
     // Sets the engine layer used to render this layer.
-    void setEngineLayer(std::shared_ptr<EngineLayer> layer);
+    void setEngineLayer(fml::RefPtr<flutter::EngineLayer> layer);
 
     // Traverses the layer subtree starting from this layer and determines whether it needs [addToScene].
     virtual void updateSubtreeNeedsAddToScene();
@@ -231,7 +232,7 @@ public:
 
     // Override this method to upload this layer to the engine.
     virtual void addToScene(SceneBuilder& builder) = 0;
-    void addToSceneWithRetainedRendering(SceneBuilder builder);
+    void addToSceneWithRetainedRendering(SceneBuilder& builder);
     virtual std::string toStringShort();
     virtual void debugFillProperties() const;
     virtual std::string toString();
@@ -245,7 +246,7 @@ protected:
     static int64_t nextCallbackId_;
     bool debugMutationsLocked_ = false;
     bool debugDisposed_ = false;
-    std::shared_ptr<EngineLayer> engineLayer_ = nullptr;
+    fml::RefPtr<flutter::EngineLayer> engineLayer_;
 
     // The owner for this layer (null if unattached).
     std::optional<void*> owner_ = std::nullopt;
@@ -385,7 +386,7 @@ public:
         int64_t rasterizerThreshold,
         bool checkerboardRasterCacheImages,
         bool checkerboardOffscreenLayers);
-    
+
     Rect getOverlayRect();
     void setOverlayRect(Rect value);
     void addToScene(SceneBuilder& builder) override;
@@ -428,7 +429,7 @@ public:
     bool supportsRasterization() override;
 
     // Consider this layer as the root and build a scene (a tree of layers) in the engine.
-    Scene buildScene(SceneBuilder& builder);
+    fml::RefPtr<Scene> buildScene(SceneBuilder& builder);
     void dispose() override;
     void updateSubtreeNeedsAddToScene() override;
     void attach(void* owner) override;
@@ -468,7 +469,7 @@ protected:
     // template<typename S>
     // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
     void redepthChild(std::shared_ptr<Layer> child);
-    
+
 public:
     // The first composited layer in this layer's child list.
     std::shared_ptr<Layer> firstChild_;
@@ -493,7 +494,7 @@ public:
     void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
     void addToScene(SceneBuilder& builder) override;
     void debugFillProperties() const override;
-    std::shared_ptr<Scene> createSceneForImage(Rect bounds, double pixelRatio = 1.0);
+    fml::RefPtr<Scene> createSceneForImage(Rect bounds, double pixelRatio = 1.0);
 
     // Image toImageSync(Rect bounds, double pixelRatio = 1.0);  TODO: dependon Scene.toImageSync
     // Future<ui.Image> toImage(Rect bounds, { double pixelRatio = 1.0 }) async; TODO: depend on Scene.toImage
@@ -531,7 +532,7 @@ protected:
     // // TODO 虚函数且模板函数
     // template<typename S>
     // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
-    
+
 private:
     // The rectangle to clip in the parent's coordinate system.
     std::optional<Rect> clipRect_;
@@ -560,7 +561,7 @@ protected:
     // TODO 虚函数且模板函数
     // template<typename S>
     // bool findAnnotations(AnnotationResult<S>& result, Offset localPosition, bool onlyFirst) override;
-    
+
 private:
     // The rounded-rect to clip in the parent's coordinate system.
     std::optional<RRect> clipRRect_;

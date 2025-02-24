@@ -42,6 +42,7 @@ source_set("rendering") {
     "box.cc",
     "external.h",
     "view.h",
+    "view.cc",
     "mouse_tracker.h",
     "service_extensions.h",
     "box.h",
