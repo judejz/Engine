@@ -106,7 +106,7 @@ namespace keels {
         /// almost always possible to end up seeing the inner side of the cylinder
         /// or the back side of the transformed plane before π / 2 when perspective > 0.
         static Matrix4 createCylindricalProjectionTransform(
-            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::vertical);
+            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::VERTICAL);
     
         /// Returns a matrix that transforms every point to [offset].
         static Matrix4 forceToPoint(const Offset& offset);
