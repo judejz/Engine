@@ -340,16 +340,6 @@ class SemanticsEvent {
     virtual ~SemanticsEvent() = default;
 };
 
-class _SemanticsFragment {
-    public:
-    virtual ~_SemanticsFragment() = default;
-};
-
-class _InterestingSemanticsFragment {
-    public:
-    virtual ~_InterestingSemanticsFragment() = default;
-};
-
 class SemanticsNode {
     public:
     virtual ~SemanticsNode() = default;
@@ -372,6 +362,8 @@ enum Clip {
     AntiAlias,
     AntiAliasWithSaveLayer
 };
+
+class SemanticsTag {};
 
 /// Clip utilities used by [PaintingContext].
 class ClipContextMock {
@@ -409,6 +401,17 @@ public:
 
     );
 };
+
+class DiagnosticsNode {
+
+};
+
+// TODO mock this is fake
+template <typename T>
+ class DiagnosticsProperty {
+    public:
+        DiagnosticsProperty(bool b){}
+    };
 
 enum class BlendMode {
     clear,

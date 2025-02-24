@@ -64,6 +64,8 @@ class SemanticsConfiguration {
 public:
     bool isSemanticBoundary() const;
     void setSemanticBoundary(bool value);
+    // TODO FIXME temporaliy add this
+    double getElevation() {return 0.0;};
 
 private:
     bool is_semantic_boundary_ = false;
