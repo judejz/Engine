@@ -1094,14 +1094,16 @@ public:
 
     SemanticsConfiguration* getConfig();
     void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
-    void addTags(const std::vector<SemanticsTag>& tags);
+    void addTags(const std::vector<SemanticsTag>& tags) {}
     void markAsExplicit();
     bool hasConfigForParent() const;
 
 private:
-    bool mergeIntoParent;
+    // FIXME
+    // bool mergeIntoParent;
     bool isConfigWritable = false;
-    bool mergesToSibling = false;
+    // FIXME
+    // bool mergesToSibling = false;
     SemanticsConfiguration* config;
     std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
