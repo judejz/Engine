@@ -32,9 +32,9 @@ namespace keels {
 
     AxisDirection textDirectionToAxisDirection(TextDirection textDirection) {
         switch (textDirection) {
-            case TextDirection::rtl:
+            case TextDirection::RTL:
                 return AxisDirection::left;
-            case TextDirection::ltr:
+            case TextDirection::LTR:
                 return AxisDirection::right;
             default:
                 // This should never happen as TextDirection only has two values
@@ -74,8 +74,5 @@ namespace keels {
                 return false;
         }
     }
-    
-    // FontWeight implementation
-    FontWeight::FontWeight(Weight weight) : weight(weight) {}
 
 } // namespace keels

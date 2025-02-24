@@ -128,23 +128,23 @@ TEST(EdgeInsetsTest, LerpIdentical) {
 }
 
 TEST(EdgeInsetsTest, Resolve) {
-    EXPECT_EQ(EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::ltr), EdgeInsets(10.0, 20.0, 30.0, 40.0));
-    EXPECT_EQ(EdgeInsetsDirectional(99.0, 98.0, 97.0, 96.0).resolve(TextDirection::rtl), EdgeInsets(97.0, 98.0, 99.0, 96.0));
-    EXPECT_EQ(EdgeInsetsDirectional(50.0).resolve(TextDirection::ltr), EdgeInsets(50.0));
-    EXPECT_EQ(EdgeInsetsDirectional(50.0).resolve(TextDirection::rtl), EdgeInsets(50.0));
-    EXPECT_EQ(EdgeInsetsDirectional(963.25, 0.0, 0.0, 0.0).resolve(TextDirection::ltr), EdgeInsets(963.25, 0.0, 0.0, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 963.25, 0.0, 0.0).resolve(TextDirection::ltr), EdgeInsets(0.0, 963.25, 0.0, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 963.25, 0.0).resolve(TextDirection::ltr), EdgeInsets(0.0, 0.0, 963.25, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 0.0, 963.25).resolve(TextDirection::ltr), EdgeInsets(0.0, 0.0, 0.0, 963.25));
-    EXPECT_EQ(EdgeInsetsDirectional(963.25, 0.0, 0.0, 0.0).resolve(TextDirection::rtl), EdgeInsets(0.0, 0.0, 963.25, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 963.25, 0.0, 0.0).resolve(TextDirection::rtl), EdgeInsets(0.0, 963.25, 0.0, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 963.25, 0.0).resolve(TextDirection::rtl), EdgeInsets(963.25, 0.0, 0.0, 0.0));
-    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 0.0, 963.25).resolve(TextDirection::rtl), EdgeInsets(0.0, 0.0, 0.0, 963.25));
+    EXPECT_EQ(EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::LTR), EdgeInsets(10.0, 20.0, 30.0, 40.0));
+    EXPECT_EQ(EdgeInsetsDirectional(99.0, 98.0, 97.0, 96.0).resolve(TextDirection::RTL), EdgeInsets(97.0, 98.0, 99.0, 96.0));
+    EXPECT_EQ(EdgeInsetsDirectional(50.0).resolve(TextDirection::LTR), EdgeInsets(50.0));
+    EXPECT_EQ(EdgeInsetsDirectional(50.0).resolve(TextDirection::RTL), EdgeInsets(50.0));
+    EXPECT_EQ(EdgeInsetsDirectional(963.25, 0.0, 0.0, 0.0).resolve(TextDirection::LTR), EdgeInsets(963.25, 0.0, 0.0, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 963.25, 0.0, 0.0).resolve(TextDirection::LTR), EdgeInsets(0.0, 963.25, 0.0, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 963.25, 0.0).resolve(TextDirection::LTR), EdgeInsets(0.0, 0.0, 963.25, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 0.0, 963.25).resolve(TextDirection::LTR), EdgeInsets(0.0, 0.0, 0.0, 963.25));
+    EXPECT_EQ(EdgeInsetsDirectional(963.25, 0.0, 0.0, 0.0).resolve(TextDirection::RTL), EdgeInsets(0.0, 0.0, 963.25, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 963.25, 0.0, 0.0).resolve(TextDirection::RTL), EdgeInsets(0.0, 963.25, 0.0, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 963.25, 0.0).resolve(TextDirection::RTL), EdgeInsets(963.25, 0.0, 0.0, 0.0));
+    EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 0.0, 963.25).resolve(TextDirection::RTL), EdgeInsets(0.0, 0.0, 0.0, 963.25));
     EXPECT_EQ(EdgeInsetsDirectional(0.0, 0.0, 0.0, 0.0), EdgeInsetsDirectional(0.0, 0.0, 0.0, 0.0));
     EXPECT_NE(true, (EdgeInsetsDirectional(1.0, 0.0, 0.0, 0.0) == EdgeInsetsDirectional(0.0, 0.0, 0.0, 1.0)));
-    EXPECT_EQ(EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::ltr), EdgeInsetsDirectional(30.0, 20.0, 10.0, 40.0).resolve(TextDirection::rtl));
-    EXPECT_NE(true, (EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::ltr) == EdgeInsetsDirectional(30.0, 20.0, 10.0, 40.0).resolve(TextDirection::ltr)));
-    EXPECT_NE(true, (EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::ltr) == EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::rtl)));
+    EXPECT_EQ(EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::LTR), EdgeInsetsDirectional(30.0, 20.0, 10.0, 40.0).resolve(TextDirection::RTL));
+    EXPECT_NE(true, (EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::LTR) == EdgeInsetsDirectional(30.0, 20.0, 10.0, 40.0).resolve(TextDirection::LTR)));
+    EXPECT_NE(true, (EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::LTR) == EdgeInsetsDirectional(10.0, 20.0, 30.0, 40.0).resolve(TextDirection::RTL)));
 }
 
 TEST(EdgeInsetsTest, Equality) {

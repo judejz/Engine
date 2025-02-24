@@ -258,6 +258,11 @@ namespace keels {
     // TODO 待适配为 lib/src/foundation/diagnostics.dart中的 enum FontStyle
     class Diagnosticable {};
 
+    // TODO 待适配为 lib/ui/text.dart中的 class FontFeature
+    class FontFeature {};
+
+    class FontVariation {};
+
 }
 
 #endif // FLUTTER_LIB_PAINTING_BASIC_TYPES_H
