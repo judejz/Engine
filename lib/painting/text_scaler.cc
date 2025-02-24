@@ -1,5 +1,8 @@
 #include "text_scaler.h"
 namespace keels {
+    
+const TextScaler& TextScaler::noScaling = *new LinearTextScaler(1.0);
+
 LinearTextScaler::LinearTextScaler(double textScaleFactor)
     : textScaleFactor(textScaleFactor) {
     assert(textScaleFactor >= 0);
