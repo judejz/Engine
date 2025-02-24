@@ -12,7 +12,10 @@ using namespace keels;
 class MissingPerformLayoutRenderBox : public RenderBox {
 public:
     void triggerExceptionSettingSizeOutsideOfLayout() {
-        setSize(Size(200, 200));
+        // There is a discrepancy between the Linux and macOS platforms where macOS
+        // has a same-named 'size' causing compilation failure.
+        //  The current modification specifies the 'size' in the Keel namespace.
+        setSize(keels::Size(200, 200));
     }
 
     // performLayout is left unimplemented to test the error reported if it is missing.
