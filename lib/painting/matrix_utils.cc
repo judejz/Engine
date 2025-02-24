@@ -218,7 +218,7 @@ namespace keels {
     }
 
     Matrix4 createCylindricalProjectionTransform(
-            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::vertical) {
+            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::VERTICAL) {
         assert(perspective >= 0 && perspective <= 1.0);
 
         Matrix4 result = Matrix4::identity();
@@ -227,7 +227,7 @@ namespace keels {
         result.setEntry(3, 3, perspective * radius + 1.0);
 
         Matrix4 rotation;
-        if (orientation == Axis::horizontal) {
+        if (orientation == Axis::HORIZONTAL) {
             rotation = Matrix4::rotationY(angle);
         } else {
             rotation = Matrix4::rotationX(angle);
