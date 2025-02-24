@@ -19,14 +19,14 @@ enum class ForceState {
 class ForcePressDetails {
 public:
     // main Constructor
-    ForcePressDetails(Offset global_pos, Offset local_pos, double pressure)
-        : global_(std::move(global_pos)),
-          local_(std::move(local_pos)),
+    ForcePressDetails(const Offset& global_pos, const Offset& local_pos, double pressure)
+        : global_(global_pos),
+          local_(local_pos),
           pressure_(pressure) {}
 
     // delegating Constructor: use global as local when local is not provided.
-    ForcePressDetails(Offset global_pos, double pressure)
-        : ForcePressDetails(std::move(global_pos), global_pos, pressure) {}
+    ForcePressDetails(const Offset& global_pos, double pressure)
+        : ForcePressDetails(global_pos, global_pos, pressure) {}
 
     // Accesors (return const&)
     const Offset& globalPosition() const & noexcept { return global_; }
@@ -55,8 +55,8 @@ public:
     ForcePressGestureRecognizer(
         double startPressure = 0.4,
         double peakPressure = 0.85,
-        GestureForceInterpolation interpolation = &ForcePressGestureRecognizer::inverseLerp,
-        std::optional<std::string> debugOwner = std::nullopt
+        const GestureForceInterpolation& interpolation = ForcePressGestureRecognizer::inverseLerp,
+        const std::optional<std::string>& debugOwner = std::nullopt
     );
 
     // Overridden methods

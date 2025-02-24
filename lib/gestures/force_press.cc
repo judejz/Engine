@@ -7,12 +7,12 @@ namespace keels {
 ForcePressGestureRecognizer::ForcePressGestureRecognizer(
     double startPressure,
     double peakPressure,
-    GestureForceInterpolation interpolation,
-    std::optional<std::string> debugOwner
+    const GestureForceInterpolation& interpolation,
+    const std::optional<std::string>& debugOwner
 ) : OneSequenceGestureRecognizer(debugOwner),
     startPressure(startPressure),
     peakPressure(peakPressure),
-    interpolation(std::move(interpolation)) {
+    interpolation(interpolation) {
     assert(peakPressure > startPressure);
 }
 
@@ -28,6 +28,8 @@ void ForcePressGestureRecognizer::addAllowedPointer(const PointerDownEvent& even
     }
 }
 
+// TODO: change parameter const std::shared_ptr<PointerEvent>&, for now 
+// OneSequenceGestureRecognizer::handleEvent is not changed yet.
 void ForcePressGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> event) {
     assert(state != ForceState::Ready);
 
