@@ -303,6 +303,8 @@ class SemanticsConfiguration {
     virtual ~SemanticsConfiguration() = default;
     bool isSemanticBoundary = false;
     bool explicitChildNodes = false;
+    // TODO FIXME temporaliy add this
+    double getElevation() {return 0.0;};
 
     ChildSemanticsConfigurationsDelegate* getChildSemanticsConfigurationsDelegate() {
         return _childConfigurationsDelegate;

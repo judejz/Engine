@@ -1020,15 +1020,16 @@ public:
         return _debugDoingThisLayout;
     }
  
-    bool getNeedsPaint();
     void setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate);
     // LayerHandle<ContainerLayer> getLayerHandle();
     LayerHandle<ContainerLayer> _layerHandle;
     //     // Painting context handling
     void _paintWithContext(PaintingContext& context, const Offset& offset);
-    bool getWasRepaintBoundary();
-    bool getNeedsCompositedLayerUpdate();
-    bool getNeedsLayout();
+    bool getNeedsPaint() { return _needsPaint; };
+    bool getWasRepaintBoundary() { return _wasRepaintBoundary; };
+    bool getNeedsCompositedLayerUpdate() { return _needsCompositedLayerUpdate; };
+    bool getNeedsLayout(){ return _needsLayout; };
+    bool getNeedsSemanticsUpdate() { return _needsSemanticsUpdate; }
     void _layoutWithoutResize();
     void _updateCompositingBits();
 
@@ -1038,7 +1039,9 @@ public:
     // have to mark our entire detached subtree as dirty and needing to be
     // repainted. That way, we'll eventually be repainted.
     void _skippedPaintingOnLayer();
-    // void getNeedsSemanticsUpdate() { return _needsSemanticsUpdate; }
+    SemanticsNode* getSemantics() { return _semantics; }
+    void setSemantics(SemanticsNode* semantics) { _semantics = semantics; }
+    void _updateSemantics();
     /// When true, a debug method ([debugAssertDoesMeetConstraints], for instance)
     /// is currently executing asserts for verifying the consistent behavior of
     /// intrinsic dimensions methods.
@@ -1071,6 +1074,7 @@ protected:
     PipelineOwner* _owner = nullptr;
     bool _needsLayout = true;
     RenderObject* _relayoutBoundary = nullptr;
+    SemanticsNode* _semantics = nullptr;
     // bool _wasRepaintBoundary = false;
 
     bool _debugCanPerformMutations = true;
@@ -1222,12 +1226,12 @@ private:
 /// merged into the parent's [SemanticsNode].
 class _InterestingSemanticsFragment : public _SemanticsFragment {
 public:
-    _InterestingSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings);
+    _InterestingSemanticsFragment(std::shared_ptr<RenderObject> owner, bool dropsSemanticsOfPreviousSiblings);
     virtual ~_InterestingSemanticsFragment() = default;
-    RenderObject* getOwner() const;
+    std::shared_ptr<RenderObject> getOwner() const;
     virtual void compileChildren(
-        const Rect* parentSemanticsClipRect,
-        const Rect* parentPaintClipRect,
+        std::shared_ptr<Rect> parentSemanticsClipRect,
+        std::shared_ptr<Rect> parentPaintClipRect,
         double elevationAdjustment,
         std::vector<SemanticsNode*>& result,
         std::vector<SemanticsNode*>& siblingNodes
@@ -1240,16 +1244,16 @@ public:
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments();
 
-    virtual void addTags(const std::vector<SemanticsTag>& tags);
-    void addAncestor(RenderObject* ancestor);
-    const std::vector<RenderObject*>& getAncestorChain() const;
-    void addAncestors(const std::vector<RenderObject*>::iterator& begin, const std::vector<RenderObject*>::iterator& end);
+    virtual void addTags(const std::vector<SemanticsTag>& tags) = 0;
+    void addAncestor(std::shared_ptr<RenderObject> ancestor);
+    const std::vector<std::shared_ptr<RenderObject>>& getAncestorChain() const;
+    void addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end);
 
 
 protected:
-    RenderObject* owner;
+    std::shared_ptr<RenderObject> owner;
     std::shared_ptr<SemanticsConfiguration> config;
-    std::vector<RenderObject*> ancestorChain;
+    std::vector<std::shared_ptr<RenderObject>> ancestorChain;
     std::set<SemanticsTag>* tagsForChildren;
 };
 
@@ -1260,11 +1264,11 @@ protected:
 /// [children].
 class _RootSemanticsFragment : public _InterestingSemanticsFragment {
 public:
-    _RootSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings);
+    _RootSemanticsFragment(std::shared_ptr<RenderObject> owner, bool dropsSemanticsOfPreviousSiblings);
 
     void compileChildren(
-        const Rect* parentSemanticsClipRect,
-        const Rect* parentPaintClipRect,
+        std::shared_ptr<Rect> parentSemanticsClipRect,
+        std::shared_ptr<Rect> parentPaintClipRect,
         double elevationAdjustment,
         std::vector<SemanticsNode*>& result,
         std::vector<SemanticsNode*>& siblingNodes
@@ -1286,11 +1290,11 @@ private:
 /// [SemanticsConfiguration.childConfigurationsDelegate].
 class _IncompleteSemanticsFragment : public _InterestingSemanticsFragment {
 public:
-    _IncompleteSemanticsFragment(SemanticsConfiguration* config, RenderObject* owner);
+    _IncompleteSemanticsFragment(SemanticsConfiguration* config, std::shared_ptr<RenderObject> owner);
 
     void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
 
-    void compileChildren(const Rect* parentSemanticsClipRect, const Rect* parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes);
+    void compileChildren(std::shared_ptr<Rect> parentSemanticsClipRect, std::shared_ptr<Rect> parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes);
 
     SemanticsConfiguration* getConfig();
 
@@ -1298,6 +1302,45 @@ public:
 
 private:
     SemanticsConfiguration* config;
+};
+
+/// Helper class that keeps track of the geometry of a [SemanticsNode].
+///
+/// It is used to annotate a [SemanticsNode] with the current information for
+/// [SemanticsNode.rect] and [SemanticsNode.transform].
+class _SemanticsGeometry {
+public:
+    _SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
+                       std::shared_ptr<Rect> parentPaintClipRect,
+                       const std::vector<std::shared_ptr<RenderObject>> ancestors);
+
+    const Matrix4& getTransform() const;
+    std::shared_ptr<Rect> getSemanticsClipRect() const;
+    std::shared_ptr<Rect> getPaintClipRect() const;
+    const Rect& getRect() const;
+    bool getMarkAsHidden() const;
+    bool getDropFromTree() { return _rect.isEmpty() || _transform.isZero(); }
+
+private:
+    std::shared_ptr<Rect> _paintClipRect;
+    std::shared_ptr<Rect> _semanticsClipRect;
+    Matrix4 _transform;
+    Rect _rect;
+    bool _markAsHidden;
+
+    void _computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
+                        std::shared_ptr<Rect> parentPaintClipRect,
+                        const std::vector<std::shared_ptr<RenderObject>> ancestors);
+    static std::shared_ptr<Rect> _transformRect(std::shared_ptr<Rect> rect, Matrix4& transform);
+    static void _applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
+                                                  const std::shared_ptr<RenderObject>& childFragmentOwner,
+                                                  Matrix4& transform);
+    static Matrix4 _temporaryTransformHolder;
+    void _computeClipRect(const std::shared_ptr<RenderObject>& parent,
+                          const std::shared_ptr<RenderObject>& child,
+                          std::shared_ptr<Rect> parentSemanticsClipRect,
+                          std::shared_ptr<Rect> parentPaintClipRect);
+    static std::shared_ptr<Rect> _intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b);
 };
 
 /// An [_InterestingSemanticsFragment] that can be told to only add explicit
@@ -1325,20 +1368,20 @@ public:
         bool blockUserActions,
         SemanticsConfiguration* config,
         const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
-        RenderObject* owner,
+        std::shared_ptr<RenderObject> owner,
         bool dropsSemanticsOfPreviousSiblings
     );
 
     void mergeSiblingGroup(
-        const Rect* parentSemanticsClipRect,
-        const Rect* parentPaintClipRect,
+        std::shared_ptr<Rect> parentSemanticsClipRect,
+        std::shared_ptr<Rect> parentPaintClipRect,
         std::vector<SemanticsNode*>& result,
         std::set<int>& usedSemanticsIds
     );
 
     void compileChildren(
-        const Rect* parentSemanticsClipRect,
-        const Rect* parentPaintClipRect,
+        std::shared_ptr<Rect> parentSemanticsClipRect,
+        std::shared_ptr<Rect> parentPaintClipRect,
         double elevationAdjustment,
         std::vector<SemanticsNode*>& result,
         std::vector<SemanticsNode*>& siblingNodes
@@ -1349,56 +1392,24 @@ public:
     void addTags(const std::vector<SemanticsTag>& tags) {}
     void markAsExplicit();
     bool hasConfigForParent() const;
+    bool needsGeometryUpdate() const;
+
+protected:
+    // virtual void addTagsInternal(const std::vector<SemanticsTag>& tags);
+    void ensureConfigIsWritable();
 
 private:
-    // FIXME
-    // bool mergeIntoParent;
-    bool isConfigWritable = false;
-    // FIXME
-    // bool mergesToSibling = false;
+    bool mergeIntoParent;
+    bool _isConfigWritable = false;
+    bool mergesToSibling = false;
     SemanticsConfiguration* config;
     std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
-    bool isExplicit;
-};
-
-/// Helper class that keeps track of the geometry of a [SemanticsNode].
-///
-/// It is used to annotate a [SemanticsNode] with the current information for
-/// [SemanticsNode.rect] and [SemanticsNode.transform].
-class _SemanticsGeometry {
-public:
-    _SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
-                       std::shared_ptr<Rect> parentPaintClipRect,
-                       const std::vector<std::shared_ptr<RenderObject>>& ancestors);
-
-    const Matrix4& getTransform() const;
-    std::shared_ptr<Rect> getSemanticsClipRect() const;
-    std::shared_ptr<Rect> getPaintClipRect() const;
-    const Rect& getRect() const;
-    bool getDropFromTree() const;
-    bool getMarkAsHidden() const;
-
-private:
-    std::shared_ptr<Rect> _paintClipRect;
-    std::shared_ptr<Rect> _semanticsClipRect;
-    Matrix4 _transform;
-    Rect _rect;
-    bool _markAsHidden;
-
-    void _computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
-                        std::shared_ptr<Rect> parentPaintClipRect,
-                        const std::vector<std::shared_ptr<RenderObject>>& ancestors);
-    static std::shared_ptr<Rect> _transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform);
-    static void _applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
-                                                  const std::shared_ptr<RenderObject>& childFragmentOwner,
-                                                  Matrix4& transform);
-    static Matrix4 _temporaryTransformHolder;
-    void _computeClipRect(const std::shared_ptr<RenderObject>& parent,
-                          const std::shared_ptr<RenderObject>& child,
-                          std::shared_ptr<Rect> parentSemanticsClipRect,
-                          std::shared_ptr<Rect> parentPaintClipRect);
-    static std::shared_ptr<Rect> _intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b);
+    bool _isExplicit;
+    std::shared_ptr<_SemanticsGeometry> _computeSemanticsGeometry(
+        std::shared_ptr<Rect>  parentSemanticsClipRect,
+        std::shared_ptr<Rect>  parentPaintClipRect
+    );
 };
 
 // TODO this is fake and parameters are wrong

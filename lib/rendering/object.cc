@@ -613,7 +613,7 @@ void PipelineOwner::flushSemantics() {
 
         for (RenderObject* node : nodesToProcess) {
             // TODO FIXME
-            if (node->_needsSemanticsUpdate && node->owner == this) {
+            if (node->getNeedsSemanticsUpdate() && node->getOwner() == this) {
                 node->_updateSemantics();
             }
         }
@@ -2030,10 +2030,6 @@ std::string RenderObject::toStringShort() {
 //   }); 
 // }
 
-bool RenderObject::getNeedsPaint() {
-    return _needsPaint;
-}
-
 void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate) {
     _needsCompositedLayerUpdate = needsCompositedLayerUpdate;
 }
@@ -2066,20 +2062,20 @@ std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _ContainerSemanticsF
     return mergeUpFragments;
 }
 
-_InterestingSemanticsFragment::_InterestingSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+_InterestingSemanticsFragment::_InterestingSemanticsFragment(std::shared_ptr<RenderObject> owner, bool dropsSemanticsOfPreviousSiblings)
     : _SemanticsFragment(dropsSemanticsOfPreviousSiblings), owner(owner) {
     ancestorChain.push_back(owner);
 }
 
-RenderObject* _InterestingSemanticsFragment::getOwner() const {
+std::shared_ptr<RenderObject> _InterestingSemanticsFragment::getOwner() const {
     return owner;
 }
 
-const std::vector<RenderObject*>& _InterestingSemanticsFragment::getAncestorChain() const {
+const std::vector<std::shared_ptr<RenderObject>>& _InterestingSemanticsFragment::getAncestorChain() const {
     return ancestorChain;
 }
 
-void _InterestingSemanticsFragment::addAncestor(RenderObject* ancestor) {
+void _InterestingSemanticsFragment::addAncestor(std::shared_ptr<RenderObject> ancestor) {
     ancestorChain.push_back(ancestor);
 }
 
@@ -2087,7 +2083,7 @@ std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _InterestingSemantic
     return mergeUpFragments;
 }
 
-void _InterestingSemanticsFragment::addAncestors(const std::vector<RenderObject*>::iterator& begin, const std::vector<RenderObject*>::iterator& end) {
+void _InterestingSemanticsFragment::addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end) {
     ancestorChain.insert(ancestorChain.end(), begin, end);
 }
 
@@ -2099,12 +2095,12 @@ void _InterestingSemanticsFragment::addTags(const std::vector<SemanticsTag>& tag
     // tagsForChildren->insert(tags.begin(), tags.end());
 }
 
-_RootSemanticsFragment::_RootSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+_RootSemanticsFragment::_RootSemanticsFragment(std::shared_ptr<RenderObject> owner, bool dropsSemanticsOfPreviousSiblings)
     : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings) {}
 
 void _RootSemanticsFragment::compileChildren(
-    const Rect* parentSemanticsClipRect,
-    const Rect* parentPaintClipRect,
+    std::shared_ptr<Rect> parentSemanticsClipRect,
+    std::shared_ptr<Rect> parentPaintClipRect,
     double elevationAdjustment,
     std::vector<SemanticsNode*>& result,
     std::vector<SemanticsNode*>& siblingNodes
@@ -2139,15 +2135,16 @@ void _RootSemanticsFragment::addAll(const std::vector<std::shared_ptr<_Interesti
     children.insert(children.end(), fragments.begin(), fragments.end());
 }
 
-_IncompleteSemanticsFragment::_IncompleteSemanticsFragment(SemanticsConfiguration* config, RenderObject* owner)
+_IncompleteSemanticsFragment::_IncompleteSemanticsFragment(SemanticsConfiguration* config, std::shared_ptr<RenderObject> owner)
     : _InterestingSemanticsFragment(owner, false), config(config) {}
 
 void _IncompleteSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
     assert(false && "This fragment must be a leaf node");
 }
 
-void _IncompleteSemanticsFragment::compileChildren(const Rect* parentSemanticsClipRect, const Rect* parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes) {
-    // 无需操作，因为此片段必须是叶节点且不能是显式的
+void _IncompleteSemanticsFragment::compileChildren(std::shared_ptr<Rect> parentSemanticsClipRect, std::shared_ptr<Rect> parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes) {
+    // There is nothing to do because this fragment must be a leaf node and
+    // must not be explicit.
 }
 
 SemanticsConfiguration* _IncompleteSemanticsFragment::getConfig() {
@@ -2163,15 +2160,14 @@ _SwitchableSemanticsFragment::_SwitchableSemanticsFragment(
     bool blockUserActions,
     SemanticsConfiguration* config,
     const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
-    RenderObject* owner,
+    std::shared_ptr<RenderObject> owner,
     bool dropsSemanticsOfPreviousSiblings
 ) : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings),
-    // FIXME
-    // mergeIntoParent(mergeIntoParent),
-    isConfigWritable(false),
+    mergeIntoParent(mergeIntoParent),
+    _isConfigWritable(false),
     config(config),
     siblingMergeGroups(siblingMergeGroups),
-    isExplicit(false) {
+    _isExplicit(false) {
     // TODO SemanticsConfiguration need to add isBlockingUserActions func
     // if (blockUserActions && !config->isBlockingUserActions()) {
     //     config->setBlockingUserActions(true);
@@ -2179,8 +2175,8 @@ _SwitchableSemanticsFragment::_SwitchableSemanticsFragment(
 }
 
 void _SwitchableSemanticsFragment::compileChildren(
-    const Rect* parentSemanticsClipRect,
-    const Rect* parentPaintClipRect,
+    std::shared_ptr<Rect> parentSemanticsClipRect,
+    std::shared_ptr<Rect> parentPaintClipRect,
     double elevationAdjustment,
     std::vector<SemanticsNode*>& result,
     std::vector<SemanticsNode*>& siblingNodes
@@ -2191,59 +2187,66 @@ void _SwitchableSemanticsFragment::compileChildren(
         compilingFragments.insert(compilingFragments.end(), siblingGroup.begin(), siblingGroup.end());
     }
     // TODO FIXME
-    // if (!isExplicit) {
-    //     if (!mergesToSibling) {
-    //         // owner->setSemantics(nullptr);
-    //     }
-    //     mergeSiblingGroup(parentSemanticsClipRect, parentPaintClipRect, siblingNodes, usedSemanticsIds);
-    //     for (const auto& fragment : compilingFragments) {
-    //         assert(ancestorChain.front() == fragment->getAncestorChain().back());
-    //         if (auto switchableFragment = std::dynamic_pointer_cast<_SwitchableSemanticsFragment>(fragment)) {
-    //             // if (switchableFragment->isExplicit &&
-    //             //     switchableFragment->getOwner()->getSemantics() != nullptr &&
-    //             //     usedSemanticsIds.find(switchableFragment->getOwner()->getSemantics()->getId()) != usedSemanticsIds.end()) {
-    //             //     switchableFragment->getOwner()->setSemantics(nullptr);
-    //             // }
-    //         }
-    //         fragment->addAncestors(ancestorChain.begin() + 1, ancestorChain.end());
-    //         fragment->compileChildren(
-    //             parentSemanticsClipRect,
-    //             parentPaintClipRect,
-    //             elevationAdjustment + config->getElevation(),
-    //             result,
-    //             siblingNodes
-    //         );
-    //     }
-    //     return;
-    // }
+    if (!_isExplicit) {
+        if (!mergesToSibling) {
+            owner->setSemantics(nullptr);
+        }
+        mergeSiblingGroup(parentSemanticsClipRect, parentPaintClipRect, siblingNodes, usedSemanticsIds);
+        for (const auto& fragment : compilingFragments) {
+            assert(ancestorChain.front() == fragment->getAncestorChain().back());
+            // TODO dynamic_pointer_cast , error: use of dynamic_cast requires -frtti
+            if (auto switchableFragment = std::static_pointer_cast<_SwitchableSemanticsFragment>(fragment)) {
+                // if (switchableFragment->isExplicit &&
+                //     switchableFragment->getOwner()->getSemantics() != nullptr &&
+                //     usedSemanticsIds.find(switchableFragment->getOwner()->getSemantics()->getId()) != usedSemanticsIds.end()) {
+                //     switchableFragment->getOwner()->setSemantics(nullptr);
+                // }
+            }
+            fragment->addAncestors(ancestorChain.begin() + 1, ancestorChain.end());
+            fragment->compileChildren(
+                parentSemanticsClipRect,
+                parentPaintClipRect,
+                elevationAdjustment + config->getElevation(),
+                result,
+                siblingNodes
+            );
+        }
+        return;
+    }
 
-    // SemanticsGeometry geometry(parentSemanticsClipRect, parentPaintClipRect, ancestorChain);
-    // if (!mergeIntoParent && geometry.dropFromTree()) {
-    //     return; // Drop the node, it's not going to be visible.
-    // }
-    // SemanticsNode* node = owner->getSemantics();
-    // if (node == nullptr) {
-    //     node = new SemanticsNode(owner->showOnScreen());
-    //     owner->setSemantics(node);
-    // }
+    std::shared_ptr<_SemanticsGeometry> geometry = _computeSemanticsGeometry(parentSemanticsClipRect, parentPaintClipRect);
+    if (!mergeIntoParent && geometry->getDropFromTree()) {
+        return; // Drop the node, it's not going to be visible.
+    }
+    SemanticsNode* node = owner->getSemantics();
+    if (node == nullptr) {
+        // TODO showOnScreen in renderobject is needed
+        // node = new SemanticsNode(owner->showOnScreen());
+        owner->setSemantics(node);
+    }
 
+    // TODO SemanticsNode needs  setTags&setElevationAdjustment func
     // node->setTags(tagsForChildren);
     // node->setElevationAdjustment(elevationAdjustment);
-    // if (elevationAdjustment != 0.0) {
-    //     config->setElevation(config->getElevation() + elevationAdjustment);
-    // }
+    if (elevationAdjustment != 0.0) {
+        // TODO SemanticsConfiguration neds setElevation
+        // config->setElevation(config->getElevation() + elevationAdjustment);
+    }
 
-    // if (geometry.needsGeometryUpdate()) {
-    //     node->setRect(geometry.getRect());
-    //     node->setTransform(geometry.getTransform());
-    //     node->setParentSemanticsClipRect(geometry.getSemanticsClipRect());
-    //     node->setParentPaintClipRect(geometry.getPaintClipRect());
-    //     if (!mergeIntoParent && geometry.markAsHidden()) {
-    //         config->setHidden(true);
-    //     }
-    // }
+    if (geometry != nullptr) {
+        // TODO SemanticsNode needs  flollowing func
+        // node->setRect(geometry.getRect());
+        // node->setTransform(geometry.getTransform());
+        // node->setParentSemanticsClipRect(geometry.getSemanticsClipRect());
+        // node->setParentPaintClipRect(geometry.getPaintClipRect());
+        if (!mergeIntoParent && geometry->getMarkAsHidden()) {
+            // TODO SemanticsConfiguration needs setHidden
+            // config->setHidden(true);
+        }
+    }
 
-    // std::vector<SemanticsNode*> childrenNodes;
+    std::vector<SemanticsNode*> childrenNodes;
+    // TODO SemanticsNode need flollowing func
     // mergeSiblingGroup(node->getParentSemanticsClipRect(), node->getParentPaintClipRect(), siblingNodes, usedSemanticsIds);
     // for (const auto& fragment : compilingFragments) {
     //     std::vector<SemanticsNode*> childSiblingNodes;
@@ -2275,8 +2278,8 @@ void _SwitchableSemanticsFragment::compileChildren(
 }
 
 void _SwitchableSemanticsFragment::mergeSiblingGroup(
-    const Rect* parentSemanticsClipRect,
-    const Rect* parentPaintClipRect,
+    std::shared_ptr<Rect> parentSemanticsClipRect,
+    std::shared_ptr<Rect> parentPaintClipRect,
     std::vector<SemanticsNode*>& result,
     std::set<int>& usedSemanticsIds
 ) { 
@@ -2340,25 +2343,22 @@ void _SwitchableSemanticsFragment::mergeSiblingGroup(
 }
 
 SemanticsConfiguration* _SwitchableSemanticsFragment::getConfig() {
-    return isExplicit ? nullptr : config;
+    return _isExplicit ? nullptr : config;
 }
 
 void _SwitchableSemanticsFragment::markAsExplicit() {
-    isExplicit = true;
+    _isExplicit = true;
 }
 
 bool _SwitchableSemanticsFragment::hasConfigForParent() const {
-    return !isExplicit;
+    return !_isExplicit;
 }
 
 void _SwitchableSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
     for (const auto& fragment : fragments) {
         children.push_back(fragment);
         if (fragment->getConfig() != nullptr) {
-            if (!isConfigWritable) {
-                config = new SemanticsConfiguration(*config);
-                isConfigWritable = true;
-            }
+            ensureConfigIsWritable();
 
             // TODO SemanticsConfiguration need absorb func
             // config->absorb(fragment->getConfig());
@@ -2366,11 +2366,37 @@ void _SwitchableSemanticsFragment::addAll(const std::vector<std::shared_ptr<_Int
     }
 }
 
+void _SwitchableSemanticsFragment::addTags(const std::vector<SemanticsTag>& tags) {
+
+}
+
+void _SwitchableSemanticsFragment::ensureConfigIsWritable() {
+     if (!_isConfigWritable) {
+        // TODO no member named 'copy' in 'keels::SemanticsConfiguration'
+        // config = config->copy();
+        _isConfigWritable = true;
+    }
+}
+
+std::shared_ptr<_SemanticsGeometry> _SwitchableSemanticsFragment::_computeSemanticsGeometry(
+    std::shared_ptr<Rect> parentSemanticsClipRect,
+    std::shared_ptr<Rect> parentPaintClipRect
+) {
+    std::vector<std::shared_ptr<RenderObject>> temp = std::vector<std::shared_ptr<RenderObject>> ();
+    return needsGeometryUpdate()
+            ? std::make_shared<_SemanticsGeometry>(parentSemanticsClipRect, parentPaintClipRect, temp)
+            : nullptr;
+}
+
+bool _SwitchableSemanticsFragment::needsGeometryUpdate() const {
+    return ancestorChain.size() > 1;
+}
+
 Matrix4 _SemanticsGeometry::_temporaryTransformHolder = Matrix4::zero();
 
 _SemanticsGeometry::_SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
                                        std::shared_ptr<Rect> parentPaintClipRect,
-                                       const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+                                       const std::vector<std::shared_ptr<RenderObject>> ancestors) {
     _computeValues(parentSemanticsClipRect, parentPaintClipRect, ancestors);
 }
 
@@ -2390,17 +2416,13 @@ const Rect& _SemanticsGeometry::getRect() const {
     return _rect;
 }
 
-bool _SemanticsGeometry::getDropFromTree() const {
-    return _rect.isEmpty() || _transform == Matrix4::zero();
-}
-
 bool _SemanticsGeometry::getMarkAsHidden() const {
     return _markAsHidden;
 }
 
 void _SemanticsGeometry::_computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
                                         std::shared_ptr<Rect> parentPaintClipRect,
-                                        const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+                                        const std::vector<std::shared_ptr<RenderObject>> ancestors) {
     assert(ancestors.size() > 1);
 
     _transform = Matrix4::identity();
@@ -2450,11 +2472,12 @@ void _SemanticsGeometry::_computeValues(std::shared_ptr<Rect> parentSemanticsCli
     }
 }
 
-std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform) {
+std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> rect, Matrix4& transform) {
     if (!rect) {
         return nullptr;
     }
-    if (rect->isEmpty() || transform == Matrix4::zero()) {
+    
+    if (rect->isEmpty() || transform.isZero()) {
         return std::make_shared<Rect>(Rect::zero);
     }
 
