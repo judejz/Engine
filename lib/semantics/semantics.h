@@ -5,6 +5,7 @@
 #include <vector>
 #include <cassert>
 #include <iostream>
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
 
@@ -21,22 +22,22 @@ public:
     }
 };
 
-class StringAttribute {
-public:
-    Range range;
-    std::string style;
+// class StringAttribute {
+// public:
+//     Range range;
+//     std::string style;
 
-    StringAttribute(const Range& range, const std::string& style)
-        : range(range), style(style) {}
+//     StringAttribute(const Range& range, const std::string& style)
+//         : range(range), style(style) {}
 
-    const Range& getRange() const { return range; }
-    const std::string& getStyle() const { return style; }
+//     const Range& getRange() const { return range; }
+//     const std::string& getStyle() const { return style; }
 
-    void print() const {
-        range.print();
-        std::cout << "Style: " << style << std::endl;
-    }
-};
+//     void print() const {
+//         range.print();
+//         std::cout << "Style: " << style << std::endl;
+//     }
+// };
 
 class AttributedString {
 public:

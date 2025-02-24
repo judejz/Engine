@@ -7,6 +7,7 @@
 #include <optional>
 #include <map>
 #include <vector>
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
 enum class Assertiveness {
@@ -16,12 +17,6 @@ enum class Assertiveness {
     // The assistive technology will interrupt any announcement that it is currently making to notify the user
     // about the change.
     assertive, 
-};
-
-// TODO Temporarily defined here
-enum class TextDirection {
-    LTR,
-    RTL, 
 };
 
 class SemanticsEvent {
