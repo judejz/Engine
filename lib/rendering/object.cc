@@ -582,15 +582,11 @@ void PipelineOwner::flushPaint() {
     // }
 }
 
-int PipelineOwner::getDebugOutstandingSemanticsHandles() {
-    return _outstandingSemanticsHandles;
-}
-
 // TODO FIXME
-// _LocalSemanticsHandle* PipelineOwner::ensureSemantics(std::function<void()> listener) {
+// SemanticsHandle* PipelineOwner::ensureSemantics(std::function<void()> listener) {
 //     _outstandingSemanticsHandles += 1;
 //     _updateSemanticsOwner();
-//     return new _LocalSemanticsHandle(this, listener);
+//     // return new _LocalSemanticsHandle(this, listener);
 // }
 
 void PipelineOwner::flushSemantics() {
@@ -599,9 +595,10 @@ void PipelineOwner::flushSemantics() {
     }
 
     // TODO FIXME
-    // if (!kReleaseMode) {
-    //     FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
-    // }
+    if (!kReleaseMode) {
+        // [TODO]: FlutterTimeline in foundation
+        // FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
+    }
 
     assert(_semanticsOwner != nullptr);
     _debugDoingSemantics = true;
@@ -616,9 +613,9 @@ void PipelineOwner::flushSemantics() {
 
         for (RenderObject* node : nodesToProcess) {
             // TODO FIXME
-            // if (node->_needsSemanticsUpdate && node->owner == this) {
-            //     node->_updateSemantics();
-            // }
+            if (node->_needsSemanticsUpdate && node->owner == this) {
+                node->_updateSemantics();
+            }
         }
 
         // TODO FIXME
@@ -1031,8 +1028,7 @@ void RenderObject::scheduleInitialLayout() {
     assert(attached());
     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
     assert(getOwner() != nullptr);
-    // FIXME
-    // assert(!getOwner()->_debugDoingLayout);
+    assert(!getOwner()->getDebugDoingLayout());
     assert(_relayoutBoundary == nullptr);
 
     _relayoutBoundary = this;
@@ -1271,7 +1267,7 @@ void RenderObject::_updateCompositingBits() {
 
 void RenderObject::markNeedsPaint() {
     assert(!_debugDisposed);
-    assert(getOwner() == nullptr || getOwner()->debugDoingPaint());
+    assert(getOwner() == nullptr || getOwner()->getDebugDoingPaint());
     if (_needsPaint) return;
     _needsPaint = true;
 
@@ -1309,7 +1305,7 @@ void RenderObject::markNeedsPaint() {
 
 void RenderObject::markNeedsCompositedLayerUpdate() {
     assert(!_debugDisposed);
-    assert(getOwner() == nullptr || !getOwner()->debugDoingPaint());
+    assert(getOwner() == nullptr || !getOwner()->getDebugDoingPaint());
     
     if (_needsCompositedLayerUpdate || _needsPaint) return;
     _needsCompositedLayerUpdate = true;
@@ -1351,8 +1347,7 @@ void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLaye
     assert(rootLayer->getAttached());
     assert(attached());
     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
-    // FIXME
-    // assert(!getOwner()->_debugDoingPaint);
+    assert(!getOwner()->getDebugDoingPaint());
     assert(isRepaintBoundary());
     assert(!_layerHandle.getLayer());
     
@@ -1366,7 +1361,7 @@ void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
     assert(rootLayer->getAttached());
     assert(attached());
     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
-    assert(!getOwner()->debugDoingPaint());
+    assert(!getOwner()->getDebugDoingPaint());
     assert(isRepaintBoundary());
     assert(_layerHandle.getLayer() != nullptr);
     
@@ -1532,12 +1527,10 @@ void RenderObject::scheduleInitialSemantics() {
     assert(!_debugDisposed);
     assert(attached());
     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
-    // FIXME
-    // assert(getOwner() && !getOwner()->_debugDoingSemantics);
+    assert(getOwner() && !getOwner()->getDebugDoingSemantics());
     assert(_semantics == nullptr);
     assert(_needsSemanticsUpdate);
-    // FIXME
-    // assert(getOwner()->_semanticsOwner != nullptr);
+    assert(getOwner()->getSemanticsOwner() != nullptr);
 
     getOwner()->_nodesNeedingSemantics.insert(this);
     getOwner()->requestVisualUpdate();
@@ -1577,8 +1570,7 @@ void RenderObject::clearSemantics() {
 
 void RenderObject::markNeedsSemanticsUpdate() {
     assert(!_debugDisposed);
-    // FIXME
-    // assert(!attached() || getOwner()->_debugDoingSemantics);
+    assert(!attached() || getOwner()->getDebugDoingSemantics());
 
     if (!attached() || getOwner()->getSemanticsOwner() == nullptr) {
         _cachedSemanticsConfiguration = nullptr;

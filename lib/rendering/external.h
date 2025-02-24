@@ -22,6 +22,8 @@
 #include "flutter/lib/ui/painting/canvas.h"
 namespace keels {
 
+static constexpr bool kReleaseMode = false;
+
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
