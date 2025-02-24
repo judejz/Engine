@@ -340,10 +340,10 @@ public:
     //     useNewPipeline_ = true;
     // }
 
-    // void SetUsePartialUpdate()
-    // {
-    //     usePartialUpdate_ = true;
-    // }
+    void SetUsePartialUpdate()
+    {
+        usePartialUpdate_ = true;
+    }
 
     // bool IsUseNewPipeline() const
     // {
@@ -358,13 +358,13 @@ public:
         return true;
     }
 
-    // // SetCurrentUsePartialUpdate is called when initial render on a page
-    // // starts, see zyz_view_register loadDocument() implementation
-    // static bool IsCurrentUsePartialUpdate()
-    // {
-    //     auto container = Current();
-    //     return container ? container->usePartialUpdate_ : false;
-    // }
+    // SetCurrentUsePartialUpdate is called when initial render on a page
+    // starts, see zyz_view_register loadDocument() implementation
+    static bool IsCurrentUsePartialUpdate()
+    {
+        auto container = Current();
+        return container ? container->usePartialUpdate_ : false;
+    }
 
     // static void SetCurrentUsePartialUpdate(bool useIt = false)
     // {
@@ -714,7 +714,7 @@ private:
     // std::string bundlePath_;
     // std::string filesDataPath_;
     // std::string tempDir_;
-    // bool usePartialUpdate_ = false;
+    bool usePartialUpdate_ = false;
     // Settings settings_;
     // RefPtr<PageUrlChecker> pageUrlChecker_;
     // RefPtr<NG::NavigationRoute> navigationRoute_;
