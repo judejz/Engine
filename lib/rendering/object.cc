@@ -6,8 +6,6 @@
 
 namespace keels {
 
-// extern const bool kFlutterMemoryAllocationsEnabled;
-
 _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback listener) 
     : listener(listener), _owner(owner) { 
     // TODO(polina-c): stop duplicating code across disposables 
@@ -781,18 +779,14 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 // pipelineowner
 
 RenderObject::RenderObject() { 
-  // 如果启用了 Flutter 内存分配记录功能 
   if (kFlutterMemoryAllocationsEnabled) { 
-    // 调用 FlutterMemoryAllocations 实例的 dispatchObjectCreated 方法，记录对象创建信息 
     FlutterMemoryAllocations::instance().dispatchObjectCreated( 
         _flutterRenderingLibrary, 
         "RenderObject", 
         this 
     ); 
   } 
-  // 根据 isRepaintBoundary 和 alwaysNeedsCompositing 属性的值，确定 _needsCompositing 的值 
   _needsCompositing = isRepaintBoundary() || alwaysNeedsCompositing(); 
-  // 记录当前对象是否为重绘边界 
   _wasRepaintBoundary = isRepaintBoundary(); 
 } 
 
@@ -809,20 +803,6 @@ void RenderObject::reassemble()
     });
 }
 
-/// Release any resources held by this render object.
-///
-/// The object that creates a RenderObject is in charge of disposing it.
-/// If this render object has created any children directly, it must dispose
-/// of those children in this method as well. It must not dispose of any
-/// children that were created by some other object, such as
-/// a [RenderObjectElement]. Those children will be disposed when that
-/// element unmounts, which may be delayed if the element is moved to another
-/// part of the tree.
-///
-/// Implementations of this method must end with a call to the inherited
-/// method, as in `super.dispose()`.
-///
-/// The object is no longer usable after calling dispose.
 void RenderObject::dispose()
 {
     assert(!_debugDisposed && "Double dispose detected");
@@ -837,11 +817,7 @@ void RenderObject::dispose()
     }());
 }
 
-/// Override to setup parent data correctly for your children.
-///
-/// You can call this function to set up the parent data for child before the
-/// child is added to the parent's child list.
-void RenderObject::setupParentData(RenderObject* child)
+void RenderObject::setupParentData(std::shared_ptr<RenderObject> child)
 {
     // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);
@@ -851,11 +827,7 @@ void RenderObject::setupParentData(RenderObject* child)
     }
 }
 
-/// Adjust the [depth] of the given [child] to be greater than this node's own
-/// [depth].
-///
-/// Only call this method from overrides of [redepthChildren].
-void RenderObject::redepthChild(RenderObject* child)
+void RenderObject::redepthChild(std::shared_ptr<RenderObject> child)
 {
     assert(child->getOwner() == getOwner());
     if (child->_depth <= _depth) {
@@ -864,7 +836,7 @@ void RenderObject::redepthChild(RenderObject* child)
     }
 }
 
-void RenderObject::adoptChild(RenderObject* child)
+void RenderObject::adoptChild(std::shared_ptr<RenderObject> child)
 {
     assert(child->_parent == nullptr);
 
@@ -873,7 +845,7 @@ void RenderObject::adoptChild(RenderObject* child)
         while (node->getParent() != nullptr) {
             node = node->getParent();
         }
-        assert(node != child);
+        assert(node != child.get());
         return true;
     }());
 
@@ -889,9 +861,7 @@ void RenderObject::adoptChild(RenderObject* child)
     redepthChild(child);
 }
 
-// /// Original Dart comments preserved:
-// /// Removes a child node from the render tree.
-void RenderObject::dropChild(RenderObject* child)
+void RenderObject::dropChild(std::shared_ptr<RenderObject> child)
 {
     assert(child->_parent == this);
     assert(child->_attached == _attached);
@@ -932,8 +902,6 @@ void RenderObject::detach() {
     assert(getParent() == nullptr || attached() == getParent()->attached());
 }
 
-// /// Original Dart comments preserved:
-// /// Whether layout is needed (debug only).
 bool RenderObject::debugNeedsLayout() {
     bool result = false;
     assert([&]() {
@@ -943,44 +911,6 @@ bool RenderObject::debugNeedsLayout() {
     return result;
 }
 
-/// Mark this render object's layout information as dirty, and either register
-/// this object with its [PipelineOwner], or defer to the parent, depending on
-/// whether this object is a relayout boundary or not respectively.
-///
-/// ## Background
-///
-/// Rather than eagerly updating layout information in response to writes into
-/// a render object, we instead mark the layout information as dirty, which
-/// schedules a visual update. As part of the visual update, the rendering
-/// pipeline updates the render object's layout information.
-///
-/// This mechanism batches the layout work so that multiple sequential writes
-/// are coalesced, removing redundant computation.
-///
-/// If a render object's parent indicates that it uses the size of one of its
-/// render object children when computing its layout information, this
-/// function, when called for the child, will also mark the parent as needing
-/// layout. In that case, since both the parent and the child need to have
-/// their layout recomputed, the pipeline owner is only notified about the
-/// parent; when the parent is laid out, it will call the child's [layout]
-/// method and thus the child will be laid out as well.
-///
-/// Once [markNeedsLayout] has been called on a render object,
-/// [debugNeedsLayout] returns true for that render object until just after
-/// the pipeline owner has called [layout] on the render object.
-///
-/// ## Special cases
-///
-/// Some subclasses of [RenderObject], notably [RenderBox], have other
-/// situations in which the parent needs to be notified if the child is
-/// dirtied (e.g., if the child's intrinsic dimensions or baseline changes).
-/// Such subclasses override markNeedsLayout and either call
-/// `super.markNeedsLayout()`, in the normal case, or call
-/// [markParentNeedsLayout], in the case where the parent needs to be laid out
-/// as well as the child.
-///
-/// If [sizedByParent] has changed, calls
-/// [markNeedsLayoutForSizedByParentChange] instead of [markNeedsLayout].
 void RenderObject::markNeedsLayout() {
     // TODO: implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations && "Should not perform mutations during layout");
@@ -1041,15 +971,6 @@ bool RenderObject::_debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() {
     return true; 
 }
 
-/// Mark this render object's layout information as dirty, and then defer to
-/// the parent.
-///
-/// This function should only be called from [markNeedsLayout] or
-/// [markNeedsLayoutForSizedByParentChange] implementations of subclasses that
-/// introduce more reasons for deferring the handling of dirty layout to the
-/// parent. See [markNeedsLayout] for details.
-///
-/// Only call this if [parent] is not null.
 void RenderObject::markParentNeedsLayout() {
     assert(_debugCanPerformMutations);
     _needsLayout = true;
@@ -1065,13 +986,6 @@ void RenderObject::markParentNeedsLayout() {
     assert(parent == this->getParent());
 }
 
-/// Mark this render object's layout information as dirty (like
-/// [markNeedsLayout]), and additionally also handle any necessary work to
-/// handle the case where [sizedByParent] has changed value.
-///
-/// This should be called whenever [sizedByParent] might have changed.
-///
-/// Only call this if [parent] is not null.
 void RenderObject::markNeedsLayoutForSizedByParentChange() {
     markNeedsLayout();
     markParentNeedsLayout();
@@ -1098,7 +1012,6 @@ void RenderObject::_propagateRelayoutBoundary() {
     }
 }
 
-// Reduces closure allocation for visitChildren use cases.
 void RenderObject::_cleanChildRelayoutBoundary(RenderObject* child) {
     child->_cleanRelayoutBoundary();
 }
@@ -1163,29 +1076,6 @@ void RenderObject::_layoutWithoutResize() {
     markNeedsPaint();
 }
 
-/// Compute the layout for this render object.
-///
-/// This method is the main entry point for parents to ask their children to
-/// update their layout information. The parent passes a constraints object,
-/// which informs the child as to which layouts are permissible. The child is
-/// required to obey the given constraints.
-///
-/// If the parent reads information computed during the child's layout, the
-/// parent must pass true for `parentUsesSize`. In that case, the parent will
-/// be marked as needing layout whenever the child is marked as needing layout
-/// because the parent's layout information depends on the child's layout
-/// information. If the parent uses the default value (false) for
-/// `parentUsesSize`, the child can change its layout information (subject to
-/// the given constraints) without informing the parent.
-///
-/// Subclasses should not override [layout] directly. Instead, they should
-/// override [performResize] and/or [performLayout]. The [layout] method
-/// delegates the actual work to [performResize] and [performLayout].
-///
-/// The parent's [performLayout] method should call the [layout] of all its
-/// children unconditionally. It is the [layout] method's responsibility (as
-/// implemented here) to return early if the child does not need to do any
-/// work to update its layout information.
 void RenderObject::layout(std::shared_ptr<Constraints> constraints, bool parentUsesSize) {
     assert(!_debugDisposed);
 
@@ -1434,11 +1324,6 @@ void RenderObject::markNeedsCompositedLayerUpdate() {
     }
 }
 
-// Called when flushPaint() tries to make us paint but our layer is detached.
-// To make sure that our subtree is repainted when it's finally reattached,
-// even in the case where some ancestor layer is itself never marked dirty, we
-// have to mark our entire detached subtree as dirty and needing to be
-// repainted. That way, we'll eventually be repainted.
 void RenderObject::_skippedPaintingOnLayer() {
     assert(attached());
     assert(isRepaintBoundary());
@@ -1456,12 +1341,6 @@ void RenderObject::_skippedPaintingOnLayer() {
     }
 }
 
-/// Bootstrap the rendering pipeline by scheduling the very first paint.
-///
-/// Requires that this render object is attached, is the root of the render
-/// tree, and has a composited layer.
-///
-/// See [RenderView] for an example of how this function is used.
 void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLayer) {
     assert(rootLayer->getAttached());
     assert(attached());
@@ -1476,11 +1355,6 @@ void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLaye
     getOwner()->_nodesNeedingPaint.push_back(this);
 }
 
-/// Replace the layer. This is only valid for the root of a render
-/// object subtree (whatever object [scheduleInitialPaint] was
-/// called on).
-///
-/// This might be called if, e.g., the device pixel ratio changed.
 void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
     assert(!_debugDisposed);
     assert(rootLayer->getAttached());
@@ -1648,13 +1522,6 @@ Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
     return transform;
 }
 
-/// Bootstrap the semantics reporting mechanism by marking this node
-/// as needing a semantics update.
-///
-/// Requires that this render object is attached, and is the root of
-/// the render tree.
-///
-/// See [RendererBinding] for an example of how this function is used.
 void RenderObject::scheduleInitialSemantics() {
     assert(!_debugDisposed);
     assert(attached());
@@ -1670,14 +1537,6 @@ void RenderObject::scheduleInitialSemantics() {
     getOwner()->requestVisualUpdate();
 }
 
-/// Sends a [SemanticsEvent] associated with this render object's [SemanticsNode].
-///
-/// If this render object has no semantics information, the first parent
-/// render object with a non-null semantic node is used.
-///
-/// If semantics are disabled, no events are dispatched.
-///
-/// See [SemanticsNode.sendEvent] for a full description of the behavior.
 void RenderObject::sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {
     if (!getOwner() || !getOwner()->getSemanticsOwner()) {
         return;
@@ -1701,12 +1560,6 @@ std::shared_ptr<SemanticsConfiguration> RenderObject::_semanticsConfiguration() 
     return _cachedSemanticsConfiguration;
 }
 
-  /// Removes all semantics from this render object and its descendants.
-  ///
-  /// Should only be called on objects whose [parent] is not a [RenderObject].
-  ///
-  /// Override this method if you instantiate new [SemanticsNode]s in an
-  /// overridden [assembleSemanticsNode] method, to dispose of those nodes.
 void RenderObject::clearSemantics() {
     _needsSemanticsUpdate = true;
     _semantics = nullptr;
@@ -1716,11 +1569,6 @@ void RenderObject::clearSemantics() {
     });
 }
 
-/// Mark this node as needing an update to its semantics description.
-///
-/// This must be called whenever the semantics configuration of this
-/// [RenderObject] as annotated by [describeSemanticsConfiguration] changes in
-/// any way to update the semantics tree.
 void RenderObject::markNeedsSemanticsUpdate() {
     assert(!_debugDisposed);
     // FIXME
