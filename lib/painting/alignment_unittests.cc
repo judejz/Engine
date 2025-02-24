@@ -45,15 +45,15 @@ TEST(AlignmentTest, AlignmentGeometryInvariants) {
     const std::shared_ptr<Alignment> topRight = std::make_shared<Alignment>(Alignment::topRight);
     const std::vector<double> numbers = {0.0, 1.0, -1.0, 2.0, 0.25, 0.5, 100.0, -999.75};
 
-    EXPECT_EQ((topEnd->operator*(0.0))->add(*(topRight->operator*(0.0)))->resolve(TextDirection::ltr), *center);
+    EXPECT_EQ((topEnd->operator*(0.0))->add(*(topRight->operator*(0.0)))->resolve(TextDirection::LTR), *center);
     EXPECT_EQ(*(*topEnd->add(*topRight) * 0.0), *((topEnd->operator*(0.0))->add(*(topRight->operator*(0.0)))));
     EXPECT_EQ(*topStart->add(*topLeft), *topLeft->add(*topStart));
-    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::ltr), *(topStart->resolve(TextDirection::ltr)).add(*topLeft));
-    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::rtl), *(topStart->resolve(TextDirection::rtl)).add(*topLeft));
-    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::ltr), *topStart->resolve(TextDirection::ltr).add(*topLeft));
-    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::rtl), *topStart->resolve(TextDirection::rtl).add(*topLeft));
-    EXPECT_EQ(topStart->resolve(TextDirection::ltr), *topLeft);
-    EXPECT_EQ(topStart->resolve(TextDirection::rtl), *topRight);
+    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::LTR), *(topStart->resolve(TextDirection::LTR)).add(*topLeft));
+    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::RTL), *(topStart->resolve(TextDirection::RTL)).add(*topLeft));
+    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::LTR), *topStart->resolve(TextDirection::LTR).add(*topLeft));
+    EXPECT_EQ(topStart->add(*topLeft)->resolve(TextDirection::RTL), *topStart->resolve(TextDirection::RTL).add(*topLeft));
+    EXPECT_EQ(topStart->resolve(TextDirection::LTR), *topLeft);
+    EXPECT_EQ(topStart->resolve(TextDirection::RTL), *topRight);
     EXPECT_EQ((topEnd->operator*(0.0))->getX(), center->getX());
     EXPECT_EQ((topEnd->operator*(0.0))->getY(), center->getY());
     EXPECT_EQ(*(topLeft->operator*(0.0)), *center);
@@ -69,7 +69,7 @@ TEST(AlignmentTest, AlignmentGeometryInvariants) {
         }
     }
     EXPECT_EQ(*(topStart->add(*topStart)->add(*topStart)), *(topStart->operator*(3.0))); // without using "add"
-    for (const TextDirection x : {TextDirection::ltr, TextDirection::rtl}) {
+    for (const TextDirection x : {TextDirection::LTR, TextDirection::RTL}) {
         EXPECT_EQ(((topEnd->operator*(0.0))->add(*(topRight->operator*(0.0)))->resolve(x)), center->add(*center)->resolve(x));
         EXPECT_EQ(((topEnd->operator*(0.0))->add(*topLeft)->resolve(x)), center->add(*topLeft)->resolve(x));
         EXPECT_EQ(*((topEnd->operator*(0.0))->resolve(x).add(topLeft->resolve(x))), *center->resolve(x).add(topLeft->resolve(x)));
@@ -85,22 +85,22 @@ TEST(AlignmentTest, AlignmentGeometryInvariants) {
 }
 
 TEST(AlignmentTest, AlignmentGeometryResolve) {
-    EXPECT_EQ(AlignmentDirectional(0.25, 0.3).resolve(TextDirection::ltr), Alignment(0.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(0.25, 0.3).resolve(TextDirection::rtl), Alignment(-0.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(-0.25, 0.3).resolve(TextDirection::ltr), Alignment(-0.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(-0.25, 0.3).resolve(TextDirection::rtl), Alignment(0.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(1.25, 0.3).resolve(TextDirection::ltr), Alignment(1.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(1.25, 0.3).resolve(TextDirection::rtl), Alignment(-1.25, 0.3));
-    EXPECT_EQ(AlignmentDirectional(0.5, -0.3).resolve(TextDirection::ltr), Alignment(0.5, -0.3));
-    EXPECT_EQ(AlignmentDirectional(0.5, -0.3).resolve(TextDirection::rtl), Alignment(-0.5, -0.3));
-    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::ltr), Alignment(0.0, 0.0));
-    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::rtl), Alignment(0.0, 0.0));
-    EXPECT_EQ(AlignmentDirectional(1.0, 1.0).resolve(TextDirection::ltr), Alignment(1.0, 1.0));
-    EXPECT_EQ(AlignmentDirectional(1.0, 1.0).resolve(TextDirection::rtl), Alignment(-1.0, 1.0));
+    EXPECT_EQ(AlignmentDirectional(0.25, 0.3).resolve(TextDirection::LTR), Alignment(0.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(0.25, 0.3).resolve(TextDirection::RTL), Alignment(-0.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(-0.25, 0.3).resolve(TextDirection::LTR), Alignment(-0.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(-0.25, 0.3).resolve(TextDirection::RTL), Alignment(0.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(1.25, 0.3).resolve(TextDirection::LTR), Alignment(1.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(1.25, 0.3).resolve(TextDirection::RTL), Alignment(-1.25, 0.3));
+    EXPECT_EQ(AlignmentDirectional(0.5, -0.3).resolve(TextDirection::LTR), Alignment(0.5, -0.3));
+    EXPECT_EQ(AlignmentDirectional(0.5, -0.3).resolve(TextDirection::RTL), Alignment(-0.5, -0.3));
+    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::LTR), Alignment(0.0, 0.0));
+    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::RTL), Alignment(0.0, 0.0));
+    EXPECT_EQ(AlignmentDirectional(1.0, 1.0).resolve(TextDirection::LTR), Alignment(1.0, 1.0));
+    EXPECT_EQ(AlignmentDirectional(1.0, 1.0).resolve(TextDirection::RTL), Alignment(-1.0, 1.0));
     EXPECT_EQ(AlignmentDirectional(1.0, 2.0), AlignmentDirectional(1.0, 2.0));
     EXPECT_NE(true, AlignmentDirectional(1.0, 2.0) == AlignmentDirectional(2.0, 1.0));
-    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::ltr), AlignmentDirectional(0.0, 0.0).resolve(TextDirection::rtl));
-    EXPECT_EQ(false, AlignmentDirectional(1.0, 1.0).resolve(TextDirection::ltr) == AlignmentDirectional(1.0, 1.0).resolve(TextDirection::rtl));
+    EXPECT_EQ(AlignmentDirectional(0.0, 0.0).resolve(TextDirection::LTR), AlignmentDirectional(0.0, 0.0).resolve(TextDirection::RTL));
+    EXPECT_EQ(false, AlignmentDirectional(1.0, 1.0).resolve(TextDirection::LTR) == AlignmentDirectional(1.0, 1.0).resolve(TextDirection::RTL));
 }
 
 TEST(AlignmentTest, AlignmentGeometryLerpAdHocTests) {
@@ -108,7 +108,7 @@ TEST(AlignmentTest, AlignmentGeometryLerpAdHocTests) {
     const std::shared_ptr<AlignmentGeometry> mixed2 = std::make_shared<Alignment>(70.0, 110.0)->add(*std::make_shared<AlignmentDirectional>(130.0, 170.0));
     const std::shared_ptr<AlignmentGeometry> mixed3 = std::make_shared<Alignment>(25.0, 42.5)->add(*std::make_shared<AlignmentDirectional>(55.0, 80.0));
 
-    for (const TextDirection direction : {TextDirection::ltr, TextDirection::rtl}) {
+    for (const TextDirection direction : {TextDirection::LTR, TextDirection::RTL}) {
         EXPECT_EQ((AlignmentGeometry::lerp(mixed1, mixed2, 0.0)->resolve(direction)), mixed1->resolve(direction));
         EXPECT_EQ((AlignmentGeometry::lerp(mixed1, mixed2, 1.0)->resolve(direction)), mixed2->resolve(direction));
         EXPECT_EQ((AlignmentGeometry::lerp(mixed1, mixed2, 0.25)->resolve(direction)), mixed3->resolve(direction));
@@ -150,7 +150,7 @@ TEST(AlignmentTest, LerpCommutesWithResolve) {
     };
 
     const std::vector<double> times = {0.25, 0.5, 0.75};
-    for (const TextDirection direction : {TextDirection::ltr, TextDirection::rtl}) {
+    for (const TextDirection direction : {TextDirection::LTR, TextDirection::RTL}) {
         const Alignment defaultValue = AlignmentDirectional(0.0, 0.0).resolve(direction);
         for (const std::shared_ptr<AlignmentGeometry>& a : offsets) {
             const Alignment resolvedA = a ? a->resolve(direction) : defaultValue;
@@ -182,8 +182,8 @@ TEST(AlignmentTest, LerpCommutesWithResolve) {
 TEST(AlignmentTest, AlignmentGeometryAddSubtract) {
     const std::shared_ptr<AlignmentGeometry> directional = std::make_shared<AlignmentDirectional>(1.0, 2.0);
     const std::shared_ptr<AlignmentGeometry> normal = std::make_shared<Alignment>(3.0, 5.0);
-    EXPECT_EQ((directional->add(*normal)->resolve(TextDirection::ltr)), Alignment(4.0, 7.0));
-    EXPECT_EQ((directional->add(*normal)->resolve(TextDirection::rtl)), Alignment(2.0, 7.0));
+    EXPECT_EQ((directional->add(*normal)->resolve(TextDirection::LTR)), Alignment(4.0, 7.0));
+    EXPECT_EQ((directional->add(*normal)->resolve(TextDirection::RTL)), Alignment(2.0, 7.0));
     EXPECT_EQ(*(normal->add(*normal)), *(*normal * 2.0));
     EXPECT_EQ(*(directional->add(*directional)), *(*directional * 2.0));
 }
@@ -193,7 +193,7 @@ TEST(AlignmentTest, AlignmentGeometryOperators) {
     EXPECT_EQ(*(AlignmentDirectional(1.0, 2.0) / 2.0), AlignmentDirectional(0.5, 1.0));
     EXPECT_EQ(*(AlignmentDirectional(1.0, 2.0) % 2.0), AlignmentDirectional(1.0, 0.0));
     EXPECT_EQ(*(AlignmentDirectional(1.0, 2.0) / 2), AlignmentDirectional(0.0, 1.0));
-        for (const TextDirection direction : {TextDirection::ltr, TextDirection::rtl}) {
+        for (const TextDirection direction : {TextDirection::LTR, TextDirection::RTL}) {
         EXPECT_EQ((Alignment(0.0, 0.0).add(*(AlignmentDirectional(1.0, 2.0) * 2.0))->resolve(direction)), AlignmentDirectional(2.0, 4.0).resolve(direction));
         EXPECT_EQ((Alignment(0.0, 0.0).add(*(AlignmentDirectional(1.0, 2.0) / 2.0))->resolve(direction)), AlignmentDirectional(0.5, 1.0).resolve(direction));
         EXPECT_EQ((Alignment(0.0, 0.0).add(*(AlignmentDirectional(1.0, 2.0) % 2.0))->resolve(direction)), AlignmentDirectional(1.0, 0.0).resolve(direction));
