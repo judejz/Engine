@@ -446,29 +446,67 @@ public:
     RenderObject();
 
     virtual ~RenderObject() = default;
+
+    /// Cause the entire subtree rooted at the given [RenderObject] to be marked
+    /// dirty for layout, paint, etc, so that the effects of a hot reload can be
+    /// seen, or so that the effect of changing a global debug flag (such as
+    /// [debugPaintSizeEnabled]) can be applied.
+    ///
+    /// This is called by the [RendererBinding] in response to the
+    /// `ext.flutter.reassemble` hook, which is used by development tools when the
+    /// application code has changed, to cause the widget tree to pick up any
+    /// changed implementations.
+    ///
+    /// This is expensive and should not be called except during development.
+    ///
+    /// See also:
+    ///
+    ///  * [BindingBase.reassembleApplication]
     virtual void reassemble();
 
     /// Whether this has been disposed.
     ///
     /// If asserts are disabled, this property is always null.
     std::optional<bool> getDebugDisposed() const {
-    #ifdef NDEBUG
-        // If asserts are disabled (release mode), return nullopt
-        return std::nullopt;
-    #else
-        // If asserts are enabled (debug mode), return _debugDisposed
-        return _debugDisposed;
-    #endif
-        }
+        std::optional<bool> disposed;
+        assert([&]() {
+            disposed = _debugDisposed;
+            return true;
+        }());
+        return disposed;
+    }
+
+    /// Release any resources held by this render object.
+    ///
+    /// The object that creates a RenderObject is in charge of disposing it.
+    /// If this render object has created any children directly, it must dispose
+    /// of those children in this method as well. It must not dispose of any
+    /// children that were created by some other object, such as
+    /// a [RenderObjectElement]. Those children will be disposed when that
+    /// element unmounts, which may be delayed if the element is moved to another
+    /// part of the tree.
+    ///
+    /// Implementations of this method must end with a call to the inherited
+    /// method, as in `super.dispose()`.
+    ///
+    /// The object is no longer usable after calling dispose.
     void dispose();
 
-    virtual void setupParentData(RenderObject* child);
+    /// Override to setup parent data correctly for your children.
+    ///
+    /// You can call this function to set up the parent data for child before the
+    /// child is added to the parent's child list.
+    virtual void setupParentData(std::shared_ptr<RenderObject> child);
 
-    void redepthChild(RenderObject* child);
+    /// Adjust the [depth] of the given [child] to be greater than this node's own
+    /// [depth].
+    ///
+    /// Only call this method from overrides of [redepthChildren].
+    void redepthChild(std::shared_ptr<RenderObject> child);
 
-    virtual void adoptChild(RenderObject* child);
+    virtual void adoptChild(std::shared_ptr<RenderObject> child);
 
-    virtual void dropChild(RenderObject* child);
+    virtual void dropChild(std::shared_ptr<RenderObject> child);
 
     virtual void visitChildren(RenderObjectVisitor visitor) {}
 
@@ -486,14 +524,91 @@ public:
 
     bool debugNeedsLayout();
 
+    /// Mark this render object's layout information as dirty, and either register
+    /// this object with its [PipelineOwner], or defer to the parent, depending on
+    /// whether this object is a relayout boundary or not respectively.
+    ///
+    /// ## Background
+    ///
+    /// Rather than eagerly updating layout information in response to writes into
+    /// a render object, we instead mark the layout information as dirty, which
+    /// schedules a visual update. As part of the visual update, the rendering
+    /// pipeline updates the render object's layout information.
+    ///
+    /// This mechanism batches the layout work so that multiple sequential writes
+    /// are coalesced, removing redundant computation.
+    ///
+    /// If a render object's parent indicates that it uses the size of one of its
+    /// render object children when computing its layout information, this
+    /// function, when called for the child, will also mark the parent as needing
+    /// layout. In that case, since both the parent and the child need to have
+    /// their layout recomputed, the pipeline owner is only notified about the
+    /// parent; when the parent is laid out, it will call the child's [layout]
+    /// method and thus the child will be laid out as well.
+    ///
+    /// Once [markNeedsLayout] has been called on a render object,
+    /// [debugNeedsLayout] returns true for that render object until just after
+    /// the pipeline owner has called [layout] on the render object.
+    ///
+    /// ## Special cases
+    ///
+    /// Some subclasses of [RenderObject], notably [RenderBox], have other
+    /// situations in which the parent needs to be notified if the child is
+    /// dirtied (e.g., if the child's intrinsic dimensions or baseline changes).
+    /// Such subclasses override markNeedsLayout and either call
+    /// `super.markNeedsLayout()`, in the normal case, or call
+    /// [markParentNeedsLayout], in the case where the parent needs to be laid out
+    /// as well as the child.
+    ///
+    /// If [sizedByParent] has changed, calls
+    /// [markNeedsLayoutForSizedByParentChange] instead of [markNeedsLayout].
     virtual void markNeedsLayout();
 
+    /// Mark this render object's layout information as dirty, and then defer to
+    /// the parent.
+    ///
+    /// This function should only be called from [markNeedsLayout] or
+    /// [markNeedsLayoutForSizedByParentChange] implementations of subclasses that
+    /// introduce more reasons for deferring the handling of dirty layout to the
+    /// parent. See [markNeedsLayout] for details.
+    ///
+    /// Only call this if [parent] is not null.
     void markParentNeedsLayout();
 
+    /// Mark this render object's layout information as dirty (like
+    /// [markNeedsLayout]), and additionally also handle any necessary work to
+    /// handle the case where [sizedByParent] has changed value.
+    ///
+    /// This should be called whenever [sizedByParent] might have changed.
+    ///
+    /// Only call this if [parent] is not null.
     void markNeedsLayoutForSizedByParentChange();
 
     void scheduleInitialLayout();
 
+    /// Compute the layout for this render object.
+    ///
+    /// This method is the main entry point for parents to ask their children to
+    /// update their layout information. The parent passes a constraints object,
+    /// which informs the child as to which layouts are permissible. The child is
+    /// required to obey the given constraints.
+    ///
+    /// If the parent reads information computed during the child's layout, the
+    /// parent must pass true for `parentUsesSize`. In that case, the parent will
+    /// be marked as needing layout whenever the child is marked as needing layout
+    /// because the parent's layout information depends on the child's layout
+    /// information. If the parent uses the default value (false) for
+    /// `parentUsesSize`, the child can change its layout information (subject to
+    /// the given constraints) without informing the parent.
+    ///
+    /// Subclasses should not override [layout] directly. Instead, they should
+    /// override [performResize] and/or [performLayout]. The [layout] method
+    /// delegates the actual work to [performResize] and [performLayout].
+    ///
+    /// The parent's [performLayout] method should call the [layout] of all its
+    /// children unconditionally. It is the [layout] method's responsibility (as
+    /// implemented here) to return early if the child does not need to do any
+    /// work to update its layout information.
     void layout(std::shared_ptr<Constraints> constraints, bool parentUsesSize = false);
 
     virtual const Constraints& constraints() const {
@@ -623,8 +738,19 @@ public:
 
     void markNeedsCompositedLayerUpdate();
 
+    /// Bootstrap the rendering pipeline by scheduling the very first paint.
+    ///
+    /// Requires that this render object is attached, is the root of the render
+    /// tree, and has a composited layer.
+    ///
+    /// See [RenderView] for an example of how this function is used.
     void scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLayer);
 
+    /// Replace the layer. This is only valid for the root of a render
+    /// object subtree (whatever object [scheduleInitialPaint] was
+    /// called on).
+    ///
+    /// This might be called if, e.g., the device pixel ratio changed.
     void replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer);
 
     /// Paint this render object into the given context at the given offset.
@@ -735,19 +861,41 @@ public:
 
     virtual Rect getPaintBounds() const = 0;
 
-    // // Schedule initial semantics for this render object
+    /// Bootstrap the semantics reporting mechanism by marking this node
+    /// as needing a semantics update.
+    ///
+    /// Requires that this render object is attached, and is the root of
+    /// the render tree.
+    ///
+    /// See [RendererBinding] for an example of how this function is used.
     void scheduleInitialSemantics();
 
-    // // Send a semantics event up the tree
+    /// Sends a [SemanticsEvent] associated with this render object's [SemanticsNode].
+    ///
+    /// If this render object has no semantics information, the first parent
+    /// render object with a non-null semantic node is used.
+    ///
+    /// If semantics are disabled, no events are dispatched.
+    ///
+    /// See [SemanticsNode.sendEvent] for a full description of the behavior.
     void sendSemanticsEvent(const SemanticsEvent& semanticsEvent);
 
     // // The bounding box of this render object's semantic information
     virtual Rect getSemanticBounds() const = 0;
 
-    // // Clear all semantics information from this node and its descendants
+    /// Removes all semantics from this render object and its descendants.
+    ///
+    /// Should only be called on objects whose [parent] is not a [RenderObject].
+    ///
+    /// Override this method if you instantiate new [SemanticsNode]s in an
+    /// overridden [assembleSemanticsNode] method, to dispose of those nodes.
     virtual void clearSemantics();
 
-    // // Mark this object as needing a semantics update
+    /// Mark this node as needing an update to its semantics description.
+    ///
+    /// This must be called whenever the semantics configuration of this
+    /// [RenderObject] as annotated by [describeSemanticsConfiguration] changes in
+    /// any way to update the semantics tree.
     void markNeedsSemanticsUpdate();
 
     void buildRendererChain(RenderObject* ancestor, std::vector<RenderObject*>& renderers);
@@ -803,7 +951,14 @@ public:
     bool getNeedsLayout();
     void _layoutWithoutResize();
     void _updateCompositingBits();
+
+    // Called when flushPaint() tries to make us paint but our layer is detached.
+    // To make sure that our subtree is repainted when it's finally reattached,
+    // even in the case where some ancestor layer is itself never marked dirty, we
+    // have to mark our entire detached subtree as dirty and needing to be
+    // repainted. That way, we'll eventually be repainted.
     void _skippedPaintingOnLayer();
+
     /// When true, a debug method ([debugAssertDoesMeetConstraints], for instance)
     /// is currently executing asserts for verifying the consistent behavior of
     /// intrinsic dimensions methods.
@@ -828,7 +983,7 @@ protected:
     bool _debugDoingThisPaint = false;
 
     std::shared_ptr<SemanticsConfiguration> _cachedSemanticsConfiguration;
-    SemanticsNode* _semantics;
+    std::shared_ptr<SemanticsNode> _semantics;
     bool _needsSemanticsUpdate = true;
 
     int64_t _depth = 0;
@@ -844,9 +999,8 @@ protected:
 
     bool _debugDoingThisResize = false;
     std::optional<bool> _debugCanParentUseSize;
-    // bool sizedByParent = false;
 
-    bool _needsCompositing = false; // initialized in the constructor 
+    bool _needsCompositing = false;
     bool _needsCompositingBitsUpdate = true;
     bool _wasRepaintBoundary = false;
     bool _needsPaint = false;
