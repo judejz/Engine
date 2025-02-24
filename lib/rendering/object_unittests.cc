@@ -38,10 +38,10 @@ class TestRenderObject : public RenderObject {
   }
  
   // 描述语义配置 
-  void describeSemanticsConfiguration(SemanticsConfiguration& config) override { 
+  void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) override { 
         // 调用基类的 describeSemanticsConfiguration 方法 
         RenderObject::describeSemanticsConfiguration(config); 
-        config.isSemanticBoundary  = true; 
+        config->isSemanticBoundary  = true; 
         describeSemanticsConfigurationCallCount++; 
     } 
 
@@ -49,27 +49,29 @@ class TestRenderObject : public RenderObject {
     int describeSemanticsConfigurationCallCount = 0; 
 }; 
 
-// class ObjectTest : public ::testing::Test {
-// protected:
-//     void SetUp() override {
-//         // object = std::make_unique<TestRenderObject>();
-//     }
-
-//     void TearDown() override {
-//         // object = nullptr;
-//     }
-
-//     // std::unique_ptr<TestRenderObject> object;
-// };
-
-// TEST_F(ObjectTest, FirstTest) {
-//     auto object = std::make_shared<TestRenderObject>();
-//     EXPECT_TRUE(true);
-// }
-
-TEST(ObjectTest, FirstTest) {
-    auto object = std::make_shared<TestRenderObject>();
+// detached RenderObject does not do semantics
+TEST(ObjectTest, DetachedRenderObjectTest) {
+    auto renderObject = std::make_shared<TestRenderObject>();
     // TestRenderObject test;
-    EXPECT_TRUE(object->describeSemanticsConfigurationCallCount == 0);
+    EXPECT_TRUE(!renderObject->attached());
+    EXPECT_TRUE(renderObject->describeSemanticsConfigurationCallCount == 0);
+    renderObject->markNeedsSemanticsUpdate();
+    EXPECT_TRUE(renderObject->describeSemanticsConfigurationCallCount == 0);
 }
+
+// RenderObject.dispose sets debugDisposed to true
+TEST(ObjectTest, DisposeSetsDebugDisposedToTrue) {
+    auto renderObject = std::make_shared<TestRenderObject>();
+    if (renderObject->getDebugDisposed().has_value()) {
+        bool value = renderObject->getDebugDisposed().value(); // 获取值
+        EXPECT_FALSE(value);
+    }
+    renderObject->dispose();
+    if (renderObject->getDebugDisposed().has_value()) {
+        bool value = renderObject->getDebugDisposed().value(); // 获取值
+        EXPECT_TRUE(value);
+        EXPECT_NE(renderObject->toStringShort().find("DISPOSED"), std::string::npos);
+    }
+}
+
 } // namespace keels
