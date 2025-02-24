@@ -13,7 +13,7 @@ class TestRenderObject : public RenderObject {
   }
  
   // 重写的重绘边界标记 
-  bool isRepaintBoundary() override {
+  bool isRepaintBoundary() const override {
     return false;
   } 
  
