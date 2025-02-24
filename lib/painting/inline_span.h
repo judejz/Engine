@@ -9,31 +9,33 @@
 #include <cassert>
 #include <unordered_set>
 #include "text_style.h"
+#include "flutter/lib/ui/semantics.h"
+
 namespace keels {
 class GestureRecognizer {
     // Placeholder for GestureRecognizer class
 };
 
-class StringAttribute {
-public:
-    std::string attributeName;
-    std::string attributeValue;
+// class StringAttribute {
+// public:
+//     std::string attributeName;
+//     std::string attributeValue;
 
-    StringAttribute(const std::string& name, const std::string& value)
-        : attributeName(name), attributeValue(value) {}
+//     StringAttribute(const std::string& name, const std::string& value)
+//         : attributeName(name), attributeValue(value) {}
 
-    bool operator==(const StringAttribute& other) const {
-        return attributeName == other.attributeName && attributeValue == other.attributeValue;
-    }
+//     bool operator==(const StringAttribute& other) const {
+//         return attributeName == other.attributeName && attributeValue == other.attributeValue;
+//     }
 
-    bool operator!=(const StringAttribute& other) const {
-        return !(*this == other);
-    }
+//     bool operator!=(const StringAttribute& other) const {
+//         return !(*this == other);
+//     }
 
-    std::size_t hashCode() const {
-        return std::hash<std::string>()(attributeName) ^ std::hash<std::string>()(attributeValue);
-    }
-};
+//     std::size_t hashCode() const {
+//         return std::hash<std::string>()(attributeName) ^ std::hash<std::string>()(attributeValue);
+//     }
+// };
 
 class TextPosition {
     // TODO Placeholder for TextPosition class
