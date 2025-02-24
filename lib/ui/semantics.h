@@ -182,6 +182,14 @@ class StringAttribute {
 
   virtual std::string toString() = 0;
 
+  bool operator==(const StringAttribute& other) const {
+    return range == other.range;
+  }
+
+  bool operator!=(const StringAttribute& other) const {
+      return !(*this == other);
+  }
+
  private:
   TextRange range;
 };

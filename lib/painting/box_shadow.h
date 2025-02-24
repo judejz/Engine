@@ -24,6 +24,8 @@ public:
     virtual bool operator!=(const Shadow& other) const;
 
     friend std::ostream& operator<<(std::ostream& os, const Shadow& shadow);
+
+    virtual ~Shadow() = default;
 };
 
 class BoxShadow : public Shadow {
