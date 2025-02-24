@@ -55,7 +55,7 @@ std::optional<AnimationStyle> AnimationStyle::lerp(
 
 // Equality operator
 bool AnimationStyle::operator==(const AnimationStyle& other) const {
-    // TODO: Curve的==重载需补充完整
+    // TODO: Curve == override
     return curve == other.curve &&
            duration == other.duration &&
            reverseCurve == other.reverseCurve &&
@@ -70,7 +70,7 @@ bool AnimationStyle::operator!=(const AnimationStyle& other) const {
 
 // Hash code
 std::size_t AnimationStyle::hashCode() const {
-    // TODO: 实现Style的HashCode 
+    // TODO: Style::HashCode 
     // return std::hash<std::optional<Curve>>()(curve) ^
     //        std::hash<std::optional<Duration>>()(duration) ^
     //        std::hash<std::optional<Curve>>()(reverseCurve) ^
@@ -79,7 +79,7 @@ std::size_t AnimationStyle::hashCode() const {
 }
 
 void AnimationStyle::debugFillProperties() const {
-    // TODO: 实现Style的debugFillProperties
+    // TODO: Style::debugFillProperties
     // std::string result = "AnimationStyle(";
     // if (curve) result += "curve: " + curve->debugDescription() + ", ";
     // if (duration) result += "duration: " + std::to_string(duration->milliseconds) + "ms, ";
