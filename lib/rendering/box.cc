@@ -372,7 +372,7 @@ bool RenderBox::_debugDoingBaseline = false;
 RenderBox::RenderBox() : _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
-void RenderBox::setupParentData(RenderObject* child) {
+void RenderBox::setupParentData(std::shared_ptr<RenderObject> child) {
     assert(child);
     if (child->parentData && (child->parentData->getParengDataKind() == ParentDataKind::BOX)) {
         child->parentData = std::make_unique<BoxParentData>();
