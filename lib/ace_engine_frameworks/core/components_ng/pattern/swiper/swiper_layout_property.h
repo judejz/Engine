@@ -28,6 +28,9 @@
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/property/property.h"
 
+// [TODO] delete include below
+#include "core/components/common/properties/color.h"
+
 namespace OHOS::Ace::NG {
 class ACE_EXPORT SwiperLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(SwiperLayoutProperty, LayoutProperty);
