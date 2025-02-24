@@ -6,12 +6,9 @@
 #include <cassert>
 #include <memory>
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
-enum class TextDirection {
-    ltr,
-    rtl
-};
 
 enum class AlignmentType {
     Alignment,
