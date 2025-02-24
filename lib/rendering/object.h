@@ -60,10 +60,6 @@ private:
 
 class RenderObject;     // 建议后续包含RenderObject.h 
 
-// TODO remove later
-class SemanticsOwner {
-
-};
 /// Signature for a function that is called for each [RenderObject].
 ///
 /// Used by [RenderObject.visitChildren] and [RenderObject.visitChildrenForSemantics].
@@ -331,8 +327,6 @@ public:
     void flushCompositingBits();
     void flushPaint();
     void flushSemantics();
-
-    SemanticsOwner* semanticsOwner() const;
     int debugOutstandingSemanticsHandles() const;
     void _didDisposeSemanticsHandle();
 
@@ -346,27 +340,17 @@ public:
     bool debugDoingSemantics() const { return _debugDoingSemantics; }
 
     std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
-    void dispose();
     std::vector<RenderObject*> _nodesNeedingLayout;
+    std::set<RenderObject*> _nodesNeedingSemantics;
     std::vector<RenderObject*> _nodesNeedingPaint;
-    bool debugDoingLayout() { return _debugDoingLayout; }
-    bool _debugDoingLayout = false;
-    bool debugDoingPaint() { return _debugDoingLayout; }
-    bool _debugDoingPaint = false;
 
+    void dispose();
     RenderObject* getRootNode() {
         return _rootNode;
     }
-
-
-    std::set<RenderObject*> _nodesNeedingSemantics;
-
-    bool _debugDoingSemantics = false;
-
-    void requestVisualUpdate() {}
-
     SemanticsOwner* getSemanticsOwner() { return _semanticsOwner; }
-    SemanticsOwner* _semanticsOwner = nullptr;
+
+    void _enableMutationsToDirtySubtrees(std::function<void()> callback);
 private:
     VoidCallback onNeedVisualUpdate;
     VoidCallback onSemanticsOwnerCreated;
@@ -375,25 +359,20 @@ private:
 
     RenderObject* _rootNode = nullptr;
     bool _shouldMergeDirtyNodes = false;
-    std::vector<RenderObject*> _nodesNeedingLayout;
     bool _debugDoingLayout = false;
     bool _debugDoingChildLayout = false;
     bool _debugAllowMutationsToDirtySubtrees = false;
-
-    std::vector<RenderObject*> _nodesNeedingPaint;
     bool _debugDoingPaint = false;
 
     SemanticsOwner* _semanticsOwner;
     int _outstandingSemanticsHandles = 0;
     bool _debugDoingSemantics = false;
-    std::set<RenderObject*> _nodesNeedingSemantics;
 
     std::set<PipelineOwner*> _children;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;
 
     void _updateSemanticsOwner();
-    void _enableMutationsToDirtySubtrees(std::function<void()> callback);
     bool _debugAllowChildListModifications();
     void _mergeDirtyNodes();
     int getDebugOutstandingSemanticsHandles();
@@ -774,7 +753,7 @@ public:
     void buildRendererChain(RenderObject* ancestor, std::vector<RenderObject*>& renderers);
 
     // /// Returns the semantics that this node would like to add to its parent. 
-    _SemanticsFragment _getSemanticsForParent(bool mergeIntoParent, bool blockUserActions);
+    // _SemanticsFragment _getSemanticsForParent(bool mergeIntoParent, bool blockUserActions);
 
     std::shared_ptr<SemanticsConfiguration> _semanticsConfiguration();
 
@@ -924,9 +903,6 @@ protected:
     // bool _needsCompositing = false;
 
     /// bool _needsCompositingBitsUpdate = false;
-    void _skippedPaintingOnLayer();
-
-
     /// Report the semantics of this node, for example for accessibility purposes.
     ///
     /// This method should be overridden by subclasses that have interesting
@@ -973,7 +949,6 @@ private:
     bool _debugDisposed = false;
     bool _attached = false;
     bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
-    void _updateCompositingBits();
 
     // Debug helpers
     // [TODO]

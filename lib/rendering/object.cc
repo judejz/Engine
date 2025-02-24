@@ -449,7 +449,7 @@ void PipelineOwner::flushLayout() {
                 }
 
                 RenderObject* node = dirtyNodes[i];
-                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->owner() == this) {
+                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
                     node->_layoutWithoutResize();
                 }
             }
@@ -511,7 +511,7 @@ void PipelineOwner::flushCompositingBits() {
               [](RenderObject* a, RenderObject* b) { return a->depth() < b->depth(); });
 
     for (RenderObject* node : _nodesNeedingCompositingBitsUpdate) {
-        if ( node->getNeedsCompositedLayerUpdate() && node->owner() == this) {
+        if ( node->getNeedsCompositedLayerUpdate() && node->getOwner() == this) {
             node->_updateCompositingBits();
         }
     }
@@ -554,7 +554,7 @@ void PipelineOwner::flushPaint() {
         });
 
         for (auto node : dirtyNodes) {
-            if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->owner() == this) {
+            if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
                 // TODO layer have no attached
                 // if (node->_layerHandle.getLayer()->attached) {
                 if (node->_layerHandle.getLayer()) {
@@ -583,10 +583,6 @@ void PipelineOwner::flushPaint() {
     // if (!kReleaseMode) {
     //     FlutterTimeline::finishSync();
     // }
-}
-
-SemanticsOwner* PipelineOwner::getSemanticsOwner() {
-    return _semanticsOwner;
 }
 
 int PipelineOwner::getDebugOutstandingSemanticsHandles() {
@@ -1824,10 +1820,10 @@ void RenderObject::_updateSemantics() {
     //     _semantics ? _semantics->parent->isPartOfNodeMerging : false,
     //     _semantics ? _semantics->areUserActionsBlocked : false
     // );
-    auto fragment = _getSemanticsForParent(
-        false,
-        false
-    );
+    // auto fragment = _getSemanticsForParent(
+    //     false,
+    //     false
+    // );
 
     // [TODO]: debug do not support now
     // if (!kReleaseMode) {
@@ -1867,7 +1863,7 @@ void RenderObject::_updateSemantics() {
 }
 
 // [TODO]: _SemanticsFragment do not support now
-_SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) { 
+// _SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) {
     // assert(!_needsLayout && "Updated layout information required for this to calculate semantics."); 
  
     // const SemanticsConfiguration& config = _semanticsConfiguration(); 
@@ -2005,9 +2001,10 @@ _SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bo
 //     } 
 //     result->addAll(mergeUpFragments); 
 //     return *result; // 这里会调用复制构造函数，可能有性能问题 FIXME: 复制对象会增加性能开销，可考虑使用引用或智能指针避免复制 
-    std::unique_ptr<_SemanticsFragment> result;
-    return *result;
-}
+    // TODO return type '_SemanticsFragment' is an abstract class
+    // std::unique_ptr<_SemanticsFragment> result;
+    // return *result;
+// }
 
 // [TODO]
 void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp) { 
