@@ -783,46 +783,15 @@ public:
     /// subclass should override [debugResetSize] to reapply the current values of
     /// [debugCanParentUseSize] to that state.
     virtual void debugResetSize() { }
-    
-    // // toString default implementation calls toStringShort. 
-    // virtual std::string toString(const int minLevel = 2 /* equivalent to DiagnosticLevel.info  */); 
-    
-    // // Returns a description of the tree rooted at this node. 
-    // // If the prefix argument is provided, then every line in the output 
-    // // will be prefixed by that string. 
-    // virtual std::string toStringDeep(const std::string& prefixLineOne = "", 
-    //                                 const std::string* prefixOtherLines = nullptr, 
-    //                                 const int minLevel = 1 /* equivalent to DiagnosticLevel.debug  */); 
-    
-    // // Returns a one-line detailed description of the render object. 
-    // // This description is often somewhat long. 
-    // // 
-    // // This includes the same information for this RenderObject as given by 
-    // // [toStringDeep], but does not recurse to any children. 
-    // virtual std::string toStringShallow(const std::string& joiner = ", ", 
-    //                                     const int minLevel = 1 /* equivalent to DiagnosticLevel.debug  */);
 
-//     // [TODO] debug is not supported now
-//     // // Object? debugCreator; 
-//     // std::optional<Object> debugCreator; 
- 
- 
-//     // bool debugDoingThisResize() const; 
- 
-//     // bool debugDoingThisLayout() const; 
- 
-//     // static RenderObject* debugActiveLayout(); 
- 
-//     // template<typename T> 
-//     // static T _withDebugActiveLayoutCleared(const std::function<T()>& inner); 
+    bool getDebugDoingThisResize() {
+        return _debugDoingThisResize;
+    }
 
-//     // bool debugCanParentUseSize() const { return _debugCanParentUseSize.value();  }
-
-//     // virtual RenderObject* debugLayoutParent();
-
-//     // bool _debugMutationsLocked = false;
+    bool getDebugDoingThisLayout() {
+        return _debugDoingThisLayout;
+    }
  
-//     // bool _debugCanPerformMutations();
     bool getNeedsPaint();
     void setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate);
     // LayerHandle<ContainerLayer> getLayerHandle();
@@ -872,6 +841,7 @@ protected:
     void _propagateRelayoutBoundary();
 
     bool _debugMutationsLocked = false;
+
     bool _debugDoingThisResize = false;
     std::optional<bool> _debugCanParentUseSize;
     // bool sizedByParent = false;

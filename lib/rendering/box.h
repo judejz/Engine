@@ -1039,7 +1039,7 @@ private:
         const Input& input,
         const std::function<Output(const Input&)>& computer) {
 
-        assert(RenderObject::debugCheckingIntrinsics || !debugDoingThisResize);
+        assert(RenderObject::debugCheckingIntrinsics || !getDebugDoingThisResize());
         bool shouldCache = true;
         // [TODO]: branch on debug mode
         // assert([this, &shouldCache]() {

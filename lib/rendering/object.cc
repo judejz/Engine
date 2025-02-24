@@ -936,9 +936,10 @@ void RenderObject::detach() {
 // /// Whether layout is needed (debug only).
 bool RenderObject::debugNeedsLayout() {
     bool result = false;
-#ifndef NDEBUG
-    result = _needsLayout;
-#endif
+    assert([&]() {
+        result = _needsLayout;
+        return true;
+    }());
     return result;
 }
 
