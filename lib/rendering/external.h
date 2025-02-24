@@ -22,8 +22,6 @@
 #include "flutter/lib/ui/painting/canvas.h"
 namespace keels {
 
-static constexpr bool kReleaseMode = false;
-
 // foundation/diagnostics.dart
 enum DiagnosticLevel {
     debug,
@@ -298,19 +296,25 @@ class ChildSemanticsConfigurationsDelegate {
     virtual ~ChildSemanticsConfigurationsDelegate() = default;
 };
 
+// [TODO] SemanticsConfiguration in semantics
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
     bool isSemanticBoundary = false;
     bool explicitChildNodes = false;
-    // TODO FIXME temporaliy add this
-    double getElevation() {return 0.0;};
+    bool isBlockingSemanticsOfPreviouslyPaintedNodes = false;
+    bool hasBeenAnnotated = fasle;
+    bool isBlockingUserActions = false;
+    bool isMergingSemanticsOfDescendants = false;
 
     ChildSemanticsConfigurationsDelegate* getChildSemanticsConfigurationsDelegate() {
         return _childConfigurationsDelegate;
     }
-private:
+    double getElevation() { return 0.0; }
+    bool isCompatibleWith(std::shared_ptr<SemanticsConfiguration> cofig) { return true;}
+
     ChildSemanticsConfigurationsDelegate* _childConfigurationsDelegate;
+private:
 };
 
 class SemanticsEvent {
@@ -326,6 +330,7 @@ class SemanticsNode {
     }
     void sendEvent(const SemanticsEvent& semanticsEvent) {}
     void sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {}
+    int getId() {return 0;}
 };
 
 class EdgeInsetsGeometry {
@@ -428,14 +433,33 @@ enum class TextBaseline {
     ideographic,
 };
 
+// [TODO] mock lib\painting\marix_utils.cc
 class MatrixUtils {
 public:
     static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
+    static Rect inverseTransformRect2(Matrix4& transform, Rect& rect) { return rect; };
 };
 
 class SemanticsOwner {
     public:
     virtual ~SemanticsOwner() = default;
+};
+
+// Define Listenable interface
+class Listenable {
+public:
+    virtual ~Listenable() = default;
+
+    // Register a callback function to be called when the object notifies its listeners
+    virtual void addListener(VoidCallback listener) = 0;
+
+    // Remove a previously registered callback function
+    virtual void removeListener(VoidCallback listener) = 0;
+
+    // Create a merged Listenable that notifies when any of the Listenable objects trigger
+    static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
+
+    virtual std::string toString() const = 0;
 };
 
 } // namespace keels
