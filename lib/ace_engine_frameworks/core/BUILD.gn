@@ -34,6 +34,7 @@ ace_source_set("ace_core") {
     # pipeline
     "$core_src_root/pipeline/base/element_register.cpp",
     "$core_src_root/pipeline/pipeline_base.cpp",
+    "$core_src_root/pipeline/pipeline_context.cpp",
 
     # pipeline_ng
     "$core_src_root/pipeline_ng/pipeline_context.cpp",
