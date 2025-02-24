@@ -1,5 +1,6 @@
 #include <memory>
 #include <map>
+#include <algorithm>
 #include "object.h"
 #include "flutter/lib/ui/painting/canvas.h"
 
@@ -376,6 +377,408 @@ std::string PaintingContext::toString() const {
     // return "PaintingContext#" + std::to_string(reinterpret_cast<uintptr_t>(this)) + "(layer: " + _containerLayer->toString() + ", canvas bounds: " + _estimatedBounds.toString() + ")";
 }
 // paintingcontext
+
+// pipelineowner
+PipelineOwner::PipelineOwner(
+    VoidCallback onNeedVisualUpdate,
+    VoidCallback onSemanticsOwnerCreated,
+    SemanticsUpdateCallback onSemanticsUpdate,
+    VoidCallback onSemanticsOwnerDisposed
+) : onNeedVisualUpdate(onNeedVisualUpdate),
+    onSemanticsOwnerCreated(onSemanticsOwnerCreated),
+    onSemanticsUpdate(onSemanticsUpdate),
+    onSemanticsOwnerDisposed(onSemanticsOwnerDisposed) {
+    if (kFlutterMemoryAllocationsEnabled) {
+        FlutterMemoryAllocations::instance().dispatchObjectCreated(
+            "package:flutter/rendering.dart",
+            "PipelineOwner",
+            this
+        );
+    }
+}
+
+PipelineOwner::~PipelineOwner() {
+    dispose();
+}
+
+void PipelineOwner::requestVisualUpdate() {
+    if (onNeedVisualUpdate) {
+        (onNeedVisualUpdate)();
+    } else if (_manifold) {
+        _manifold->requestVisualUpdate();
+    }
+}
+
+// Setter
+void PipelineOwner::setRootNode(RenderObject* value) {
+    if (_rootNode == value) {
+        return;
+    }
+    if (_rootNode != nullptr) {
+        _rootNode->detach();
+    }
+    _rootNode = value;
+    if (_rootNode != nullptr) {
+        _rootNode->attach(this);
+    }
+}
+
+static bool compareRenderObjectDepth(RenderObject* a, RenderObject* b) {
+    return a->depth() < b->depth();
+}
+
+void PipelineOwner::flushLayout() {
+    // FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("LAYOUT");
+    // }
+
+    assert(!_debugDoingLayout);
+    _debugDoingLayout = true;
+    // TODO FIXME
+    // try {
+        while (!_nodesNeedingLayout.empty()) {
+            std::vector<RenderObject*> dirtyNodes;
+            std::swap(dirtyNodes, _nodesNeedingLayout);
+            std::sort(dirtyNodes.begin(), dirtyNodes.end(), compareRenderObjectDepth);
+
+            for (size_t i = 0; i < dirtyNodes.size(); ++i) {
+                if (_shouldMergeDirtyNodes) {
+                    _mergeDirtyNodes();
+                    break;
+                }
+
+                RenderObject* node = dirtyNodes[i];
+                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
+                    node->_layoutWithoutResize();
+                }
+            }
+        }
+
+        // manage child layout
+        _debugDoingChildLayout = true;
+        for (auto child : _children) {
+            child->flushLayout();
+        }
+        _debugDoingChildLayout = false;
+
+    // } catch(...) {
+    //     // TODO
+    // }
+    // TODO
+    _debugDoingLayout = false;
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+void PipelineOwner::_enableMutationsToDirtySubtrees(std::function<void()> callback) {
+    assert(_debugDoingLayout);
+    bool oldState = _debugAllowMutationsToDirtySubtrees;
+    _debugAllowMutationsToDirtySubtrees = true;
+
+    // TODO FIXME
+    // try {
+        callback();
+    // } catch (...) {
+    //     _debugAllowMutationsToDirtySubtrees = oldState;
+    //     throw;
+    // }
+
+    _shouldMergeDirtyNodes = true;
+    _debugAllowMutationsToDirtySubtrees = oldState;
+}
+
+void PipelineOwner::_mergeDirtyNodes() {
+    _nodesNeedingLayout.insert(
+        _nodesNeedingLayout.end(),
+        std::make_move_iterator(_nodesNeedingLayout.begin()),
+        std::make_move_iterator(_nodesNeedingLayout.end())
+    );
+    _shouldMergeDirtyNodes = false;
+}
+
+/// Updates the [RenderObject.needsCompositing] bits.
+///
+/// Called as part of the rendering pipeline after [flushLayout] and before
+/// [flushPaint].
+void PipelineOwner::flushCompositingBits() {
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("UPDATING COMPOSITING BITS");
+    // }
+    std::sort(_nodesNeedingCompositingBitsUpdate.begin(), _nodesNeedingCompositingBitsUpdate.end(),
+              [](RenderObject* a, RenderObject* b) { return a->depth() < b->depth(); });
+
+    for (RenderObject* node : _nodesNeedingCompositingBitsUpdate) {
+        if ( node->getNeedsCompositedLayerUpdate() && node->getOwner() == this) {
+            node->_updateCompositingBits();
+        }
+    }
+
+    _nodesNeedingCompositingBitsUpdate.clear();
+
+    for (PipelineOwner* child : _children) {
+        child->flushCompositingBits();
+    }
+
+    assert(_nodesNeedingCompositingBitsUpdate.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
+    // TODO FIXME
+    // FlutterTimeline::finishSync();
+
+}
+
+/// Update the display lists for all render objects.
+///
+/// This function is one of the core stages of the rendering pipeline.
+/// Painting occurs after layout and before the scene is recomposited so that
+/// scene is composited with up-to-date display lists for every render object.
+///
+/// See [RendererBinding] for an example of how this function is used.
+void PipelineOwner::flushPaint() {
+    // TODO
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("PAINT");
+    // }
+
+    assert(!_debugDoingPaint);
+    _debugDoingPaint = true;
+
+    // TODO FIXME
+    // try {
+        std::vector<RenderObject*> dirtyNodes = _nodesNeedingPaint;
+        _nodesNeedingPaint.clear();
+        // TODO use set later
+        std::sort(dirtyNodes.begin(), dirtyNodes.end(), [](auto a, auto b) {
+            return a->depth() > b->depth(); // 反向排序
+        });
+
+        for (auto node : dirtyNodes) {
+            if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
+                // TODO layer have no attached
+                // if (node->_layerHandle.getLayer()->attached) {
+                if (node->_layerHandle.getLayer()) {
+                    assert(node->isRepaintBoundary() && "Node must be a repaint boundary");
+                    // fixme
+                    if (node->getNeedsPaint()) {
+                        PaintingContext::repaintCompositedChild(*node);
+                    } else {
+                        PaintingContext::updateLayerProperties(*node);
+                    }
+                } else {
+                    node->_skippedPaintingOnLayer();
+                }
+            }
+        }
+
+        // 处理子节点
+        for (auto child : _children) {
+            child->flushPaint();
+        }
+    // } catch(...) {
+    //
+    // }
+    // TODO
+    _debugDoingPaint = false;
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+int PipelineOwner::getDebugOutstandingSemanticsHandles() {
+    return _outstandingSemanticsHandles;
+}
+
+// TODO FIXME
+// _LocalSemanticsHandle* PipelineOwner::ensureSemantics(std::function<void()> listener) {
+//     _outstandingSemanticsHandles += 1;
+//     _updateSemanticsOwner();
+//     return new _LocalSemanticsHandle(this, listener);
+// }
+
+void PipelineOwner::flushSemantics() {
+    if (_semanticsOwner == nullptr) {
+        return;
+    }
+
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
+    // }
+
+    assert(_semanticsOwner != nullptr);
+    _debugDoingSemantics = true;
+
+    // TODO FIXME
+    // try {
+        std::vector<RenderObject*> nodesToProcess(_nodesNeedingSemantics.begin(), _nodesNeedingSemantics.end());
+        std::sort(nodesToProcess.begin(), nodesToProcess.end(), [](RenderObject* a, RenderObject* b) {
+            return a->depth() < b->depth();
+        });
+        _nodesNeedingSemantics.clear();
+
+        for (RenderObject* node : nodesToProcess) {
+            // TODO FIXME
+            // if (node->_needsSemanticsUpdate && node->owner == this) {
+            //     node->_updateSemantics();
+            // }
+        }
+
+        // TODO FIXME
+        // _semanticsOwner->sendSemanticsUpdate();
+
+        for (PipelineOwner* child : _children) {
+            child->flushSemantics();
+        }
+
+        assert(_nodesNeedingSemantics.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
+    // }
+    // catch (...) {
+    //     // handle exception
+    // }
+
+    _debugDoingSemantics = false;
+
+    // TODO FIXME
+    // if (!kReleaseMode) {
+    //     FlutterTimeline::finishSync();
+    // }
+}
+
+std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
+    std::vector<DiagnosticsNode*> nodes;
+    for (auto child : _children) {
+        // TODO FIXME
+        // nodes.push_back(child->toDiagnosticsNode());
+    }
+    return nodes;
+}
+
+// TODO FIXME
+// void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+//     std::string property = "rootNode: " + (rootNode ? "RenderObject" : "null");
+//     properties.add(property);
+// }
+
+// attach to PipelineManifold
+void PipelineOwner::attach(PipelineManifold* manifold) {
+    assert(_manifold == nullptr);
+    _manifold = manifold;
+    // TODO FIXME
+    // _manifold->addListener([this]() { this->_updateSemanticsOwner(); });
+    _updateSemanticsOwner();
+
+    for (PipelineOwner* child : _children) {
+        child->attach(manifold);
+    }
+}
+
+// detach from PipelineManifold
+void PipelineOwner::detach() {
+    assert(_manifold != nullptr);
+    // TODO FIXME 
+    // _manifold->removeListener([this]() { this->_updateSemanticsOwner(); });
+    _manifold = nullptr;
+
+    for (PipelineOwner* child : _children) {
+        child->detach();
+    }
+}
+
+void PipelineOwner::adoptChild(PipelineOwner* child) {
+    assert(child->_debugParent == nullptr);
+    assert(_children.find(child) == _children.end());
+    assert(_debugAllowChildListModifications());
+
+    _children.insert(child);
+    child->_debugParent = this;
+
+    if (_manifold != nullptr) {
+        child->attach(_manifold);
+    }
+}
+
+void PipelineOwner::dropChild(PipelineOwner* child) {
+    assert(child->_debugParent == this);
+    assert(_children.find(child) != _children.end());
+    assert(_debugAllowChildListModifications() && "Cannot modify child list after layout");
+
+    _children.erase(child);
+
+    _debugSetParent(child, nullptr);
+
+    if (_manifold) {
+        child->detach();
+    }
+}
+
+void PipelineOwner::visitChildren(PipelineOwnerVisitor visitor) {
+    for (auto& child : _children) {
+        visitor(*child);
+    }
+}
+
+void PipelineOwner::dispose() {
+    assert(_children.empty());
+    assert(getRootNode() == nullptr);
+    assert(_manifold == nullptr);
+    assert(_debugParent == nullptr);
+
+    FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
+
+    if (_semanticsOwner) {
+        // TODO FIXME
+        // _semanticsOwner->dispose();
+        // _semanticsOwner.reset();
+    }
+
+    _nodesNeedingLayout.clear();
+    _nodesNeedingCompositingBitsUpdate.clear();
+    _nodesNeedingPaint.clear();
+    _nodesNeedingSemantics.clear();
+}
+
+void PipelineOwner::_updateSemanticsOwner() {
+    bool semanticsEnabled = (_manifold != nullptr && _manifold->getSemanticsEnabled()) || _outstandingSemanticsHandles > 0;
+
+    if (semanticsEnabled) {
+        if (_semanticsOwner == nullptr) {
+            assert(onSemanticsUpdate != nullptr && "Attempted to enable semantics without configuring an onSemanticsUpdate callback.");
+            // TODO FIXME
+            // _semanticsOwner = std::make_unique<SemanticsOwner>(onSemanticsUpdate);
+            if (onSemanticsOwnerCreated) {
+                onSemanticsOwnerCreated();
+            }
+        }
+    } else if (_semanticsOwner != nullptr) {
+        // TODO FIXME
+        // _semanticsOwner->dispose();
+        // _semanticsOwner.reset();
+        if (onSemanticsOwnerDisposed) {
+            onSemanticsOwnerDisposed();
+        }
+    }
+}
+
+void PipelineOwner::_didDisposeSemanticsHandle() {
+    assert(_semanticsOwner != nullptr);
+    _outstandingSemanticsHandles -= 1;
+    _updateSemanticsOwner();
+}
+
+bool PipelineOwner::_debugSetParent(PipelineOwner* child, PipelineOwner* parent) {
+    child->_debugParent = parent;
+    return true;
+}
+
+std::string PipelineOwner::_debugRootSuffixForTimelineEventNames() {
+    return _debugParent == nullptr ? " (root)" : "";
+}
+
+bool PipelineOwner::_debugAllowChildListModifications() {
+    return !_debugDoingChildLayout && !_debugDoingPaint && !_debugDoingSemantics;
+}
+// pipelineowner
 
 RenderObject::RenderObject() { 
   // 如果启用了 Flutter 内存分配记录功能 
@@ -1417,10 +1820,10 @@ void RenderObject::_updateSemantics() {
     //     _semantics ? _semantics->parent->isPartOfNodeMerging : false,
     //     _semantics ? _semantics->areUserActionsBlocked : false
     // );
-    auto fragment = _getSemanticsForParent(
-        false,
-        false
-    );
+    // auto fragment = _getSemanticsForParent(
+    //     false,
+    //     false
+    // );
 
     // [TODO]: debug do not support now
     // if (!kReleaseMode) {
@@ -1460,7 +1863,7 @@ void RenderObject::_updateSemantics() {
 }
 
 // [TODO]: _SemanticsFragment do not support now
-_SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) { 
+// _SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) {
     // assert(!_needsLayout && "Updated layout information required for this to calculate semantics."); 
  
     // const SemanticsConfiguration& config = _semanticsConfiguration(); 
@@ -1598,9 +2001,10 @@ _SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bo
 //     } 
 //     result->addAll(mergeUpFragments); 
 //     return *result; // 这里会调用复制构造函数，可能有性能问题 FIXME: 复制对象会增加性能开销，可考虑使用引用或智能指针避免复制 
-    std::unique_ptr<_SemanticsFragment> result;
-    return *result;
-}
+    // TODO return type '_SemanticsFragment' is an abstract class
+    // std::unique_ptr<_SemanticsFragment> result;
+    // return *result;
+// }
 
 // [TODO]
 void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp) { 
@@ -1784,15 +2188,504 @@ void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate
 
 bool RenderObject::getWasRepaintBoundary() {
     return _wasRepaintBoundary;
-}
+};
 
 bool RenderObject::getNeedsCompositedLayerUpdate() {
     return _needsCompositedLayerUpdate;
+};
+
+bool RenderObject::getNeedsLayout() {
+    return _needsLayout;
+};
+
+_SemanticsFragment::_SemanticsFragment(bool dropsSemanticsOfPreviousSiblings)
+    : dropsSemanticsOfPreviousSiblings(dropsSemanticsOfPreviousSiblings) {}
+
+_ContainerSemanticsFragment::_ContainerSemanticsFragment(
+    bool dropsSemanticsOfPreviousSiblings,
+    const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups)
+    : _SemanticsFragment(dropsSemanticsOfPreviousSiblings), siblingMergeGroups(siblingMergeGroups) {}
+
+void _ContainerSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    mergeUpFragments.insert(mergeUpFragments.end(), fragments.begin(), fragments.end());
 }
 
-// LayerHandle<ContainerLayer> getLayerHandle() {
-//     return _layerHandle;
-// };
+std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _ContainerSemanticsFragment::getMergeUpFragments() {
+    return mergeUpFragments;
+}
+
+_InterestingSemanticsFragment::_InterestingSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+    : _SemanticsFragment(dropsSemanticsOfPreviousSiblings), owner(owner) {
+    ancestorChain.push_back(owner);
+}
+
+RenderObject* _InterestingSemanticsFragment::getOwner() const {
+    return owner;
+}
+
+const std::vector<RenderObject*>& _InterestingSemanticsFragment::getAncestorChain() const {
+    return ancestorChain;
+}
+
+void _InterestingSemanticsFragment::addAncestor(RenderObject* ancestor) {
+    ancestorChain.push_back(ancestor);
+}
+
+std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _InterestingSemanticsFragment::getMergeUpFragments() {
+    return mergeUpFragments;
+}
+
+void _InterestingSemanticsFragment::addAncestors(const std::vector<RenderObject*>::iterator& begin, const std::vector<RenderObject*>::iterator& end) {
+    ancestorChain.insert(ancestorChain.end(), begin, end);
+}
+
+void _InterestingSemanticsFragment::addTags(const std::vector<SemanticsTag>& tags) {
+    if (tagsForChildren == nullptr) {
+        tagsForChildren = new std::set<SemanticsTag>();
+    }
+    // TODO FIXME error: invalid operands to binary expression ('const keels::SemanticsTag' and 'const keels::SemanticsTag')
+    // tagsForChildren->insert(tags.begin(), tags.end());
+}
+
+_RootSemanticsFragment::_RootSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings)
+    : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings) {}
+
+void _RootSemanticsFragment::compileChildren(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    double elevationAdjustment,
+    std::vector<SemanticsNode*>& result,
+    std::vector<SemanticsNode*>& siblingNodes
+) {
+    // TODO
+    // if (owner->getSemantics() == nullptr) {
+    //     owner->setSemantics(SemanticsNode::createRoot(owner->showOnScreen(), owner->getOwner()->getSemanticsOwner()));
+    // }
+    // SemanticsNode* node = owner->getSemantics();
+    // node->setRect(owner->getSemanticBounds());
+
+    // std::vector<SemanticsNode*> children;
+    // for (const auto& fragment : children) {
+    //     fragment->compileChildren(parentSemanticsClipRect, parentPaintClipRect, 0.0, children, siblingNodes);
+    // }
+    // TODO FIXME
+    // node->updateWith(nullptr, children);
+    // result.push_back(node);
+}
+
+SemanticsConfiguration* _RootSemanticsFragment::getConfig() {
+    return nullptr;
+}
+
+void _RootSemanticsFragment::markAsExplicit() {}
+
+bool _RootSemanticsFragment::hasConfigForParent() const {
+    return false;
+}
+
+void _RootSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    children.insert(children.end(), fragments.begin(), fragments.end());
+}
+
+_IncompleteSemanticsFragment::_IncompleteSemanticsFragment(SemanticsConfiguration* config, RenderObject* owner)
+    : _InterestingSemanticsFragment(owner, false), config(config) {}
+
+void _IncompleteSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    assert(false && "This fragment must be a leaf node");
+}
+
+void _IncompleteSemanticsFragment::compileChildren(const Rect* parentSemanticsClipRect, const Rect* parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes) {
+    // 无需操作，因为此片段必须是叶节点且不能是显式的
+}
+
+SemanticsConfiguration* _IncompleteSemanticsFragment::getConfig() {
+    return config;
+}
+
+void _IncompleteSemanticsFragment::markAsExplicit() {
+    assert(false && "SemanticsConfiguration created in SemanticsConfiguration.childConfigurationsDelegate must not produce its own semantics node");
+}
+
+_SwitchableSemanticsFragment::_SwitchableSemanticsFragment(
+    bool mergeIntoParent,
+    bool blockUserActions,
+    SemanticsConfiguration* config,
+    const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
+    RenderObject* owner,
+    bool dropsSemanticsOfPreviousSiblings
+) : _InterestingSemanticsFragment(owner, dropsSemanticsOfPreviousSiblings),
+    mergeIntoParent(mergeIntoParent),
+    isConfigWritable(false),
+    config(config),
+    siblingMergeGroups(siblingMergeGroups),
+    isExplicit(false) {
+    // TODO SemanticsConfiguration need to add isBlockingUserActions func
+    // if (blockUserActions && !config->isBlockingUserActions()) {
+    //     config->setBlockingUserActions(true);
+    // }
+}
+
+void _SwitchableSemanticsFragment::compileChildren(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    double elevationAdjustment,
+    std::vector<SemanticsNode*>& result,
+    std::vector<SemanticsNode*>& siblingNodes
+) {
+    std::set<int> usedSemanticsIds;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> compilingFragments = children;
+    for (const auto& siblingGroup : siblingMergeGroups) {
+        compilingFragments.insert(compilingFragments.end(), siblingGroup.begin(), siblingGroup.end());
+    }
+    // TODO FIXME
+    // if (!isExplicit) {
+    //     if (!mergesToSibling) {
+    //         // owner->setSemantics(nullptr);
+    //     }
+    //     mergeSiblingGroup(parentSemanticsClipRect, parentPaintClipRect, siblingNodes, usedSemanticsIds);
+    //     for (const auto& fragment : compilingFragments) {
+    //         assert(ancestorChain.front() == fragment->getAncestorChain().back());
+    //         if (auto switchableFragment = std::dynamic_pointer_cast<_SwitchableSemanticsFragment>(fragment)) {
+    //             // if (switchableFragment->isExplicit &&
+    //             //     switchableFragment->getOwner()->getSemantics() != nullptr &&
+    //             //     usedSemanticsIds.find(switchableFragment->getOwner()->getSemantics()->getId()) != usedSemanticsIds.end()) {
+    //             //     switchableFragment->getOwner()->setSemantics(nullptr);
+    //             // }
+    //         }
+    //         fragment->addAncestors(ancestorChain.begin() + 1, ancestorChain.end());
+    //         fragment->compileChildren(
+    //             parentSemanticsClipRect,
+    //             parentPaintClipRect,
+    //             elevationAdjustment + config->getElevation(),
+    //             result,
+    //             siblingNodes
+    //         );
+    //     }
+    //     return;
+    // }
+
+    // SemanticsGeometry geometry(parentSemanticsClipRect, parentPaintClipRect, ancestorChain);
+    // if (!mergeIntoParent && geometry.dropFromTree()) {
+    //     return; // Drop the node, it's not going to be visible.
+    // }
+    // SemanticsNode* node = owner->getSemantics();
+    // if (node == nullptr) {
+    //     node = new SemanticsNode(owner->showOnScreen());
+    //     owner->setSemantics(node);
+    // }
+
+    // node->setTags(tagsForChildren);
+    // node->setElevationAdjustment(elevationAdjustment);
+    // if (elevationAdjustment != 0.0) {
+    //     config->setElevation(config->getElevation() + elevationAdjustment);
+    // }
+
+    // if (geometry.needsGeometryUpdate()) {
+    //     node->setRect(geometry.getRect());
+    //     node->setTransform(geometry.getTransform());
+    //     node->setParentSemanticsClipRect(geometry.getSemanticsClipRect());
+    //     node->setParentPaintClipRect(geometry.getPaintClipRect());
+    //     if (!mergeIntoParent && geometry.markAsHidden()) {
+    //         config->setHidden(true);
+    //     }
+    // }
+
+    // std::vector<SemanticsNode*> childrenNodes;
+    // mergeSiblingGroup(node->getParentSemanticsClipRect(), node->getParentPaintClipRect(), siblingNodes, usedSemanticsIds);
+    // for (const auto& fragment : compilingFragments) {
+    //     std::vector<SemanticsNode*> childSiblingNodes;
+    //     fragment->compileChildren(
+    //         node->getParentSemanticsClipRect(),
+    //         node->getParentPaintClipRect(),
+    //         0.0,
+    //         childrenNodes,
+    //         childSiblingNodes
+    //     );
+    //     siblingNodes.insert(siblingNodes.end(), childSiblingNodes.begin(), childSiblingNodes.end());
+    // }
+
+    // if (config->isSemanticBoundary()) {
+    //     owner->assembleSemanticsNode(node, config, childrenNodes);
+    // } else {
+    //     node->updateWith(config, childrenNodes);
+    // }
+    // result.push_back(node);
+
+    // for (auto siblingNode : siblingNodes) {
+    //     siblingNode->setTransform(node->getTransform());
+    //     if (tagsForChildren != nullptr) {
+    //         siblingNode->setTags(*tagsForChildren);
+    //     }
+    // }
+    // result.insert(result.end(), siblingNodes.begin(), siblingNodes.end());
+    // siblingNodes.clear();
+}
+
+void _SwitchableSemanticsFragment::mergeSiblingGroup(
+    const Rect* parentSemanticsClipRect,
+    const Rect* parentPaintClipRect,
+    std::vector<SemanticsNode*>& result,
+    std::set<int>& usedSemanticsIds
+) { 
+    // TODO FIXME
+    // for (const auto& group : siblingMergeGroups) {
+    //     Rect rect;
+    //     Rect semanticsClipRect;
+    //     Rect paintClipRect;
+    //     SemanticsConfiguration configuration;
+    //     std::set<SemanticsTag> tags;
+    //     SemanticsNode* node = nullptr;
+
+    //     for (const auto& fragment : group) {
+    //         if (fragment->getConfig() != nullptr) {
+    //             auto switchableFragment = std::dynamic_pointer_cast<_SwitchableSemanticsFragment>(fragment);
+    //             switchableFragment->mergesToSibling = true;
+    //             node = fragment->getOwner()->getSemantics();
+    //             configuration.absorb(switchableFragment->getConfig());
+    //             SemanticsGeometry geometry(
+    //                 parentSemanticsClipRect,
+    //                 parentPaintClipRect,
+    //                 switchableFragment->getAncestorChain()
+    //             );
+    //             Rect fragmentRect = geometry.getRect();
+    //             rect = rect.isEmpty ? fragmentRect : rect.expandToInclude(fragmentRect);
+    //             if (geometry.getSemanticsClipRect() != nullptr) {
+    //                 semanticsClipRect = semanticsClipRect.isEmpty
+    //                     ? *geometry.getSemanticsClipRect()
+    //                     : semanticsClipRect.intersect(*geometry.getSemanticsClipRect());
+    //             }
+    //             if (geometry.getPaintClipRect() != nullptr) {
+    //                 paintClipRect = paintClipRect.isEmpty
+    //                     ? *geometry.getPaintClipRect()
+    //                     : paintClipRect.intersect(*geometry.getPaintClipRect());
+    //             }
+    //             if (switchableFragment->tagsForChildren != nullptr) {
+    //                 tags.insert(switchableFragment->tagsForChildren->begin(), switchableFragment->tagsForChildren->end());
+    //             }
+    //         }
+    //     }
+
+    //     if (!configuration.isEmpty() && !rect.isEmpty) {
+    //         if (node == nullptr || usedSemanticsIds.find(node->getId()) != usedSemanticsIds.end()) {
+    //             node = new SemanticsNode(owner->showOnScreen());
+    //         }
+    //         usedSemanticsIds.insert(node->getId());
+    //         node->setTags(tags);
+    //         node->setRect(rect);
+    //         node->setTransform(nullptr); // Will be set when compiling immediate parent node.
+    //         node->setParentSemanticsClipRect(semanticsClipRect.isEmpty ? nullptr : &semanticsClipRect);
+    //         node->setParentPaintClipRect(paintClipRect.isEmpty ? nullptr : &paintClipRect);
+    //         for (const auto& fragment : group) {
+    //             if (fragment->getConfig() != nullptr) {
+    //                 fragment->getOwner()->setSemantics(node);
+    //             }
+    //         }
+    //         node->updateWith(&configuration);
+    //         result.push_back(node);
+    //     }
+    // }
+}
+
+SemanticsConfiguration* _SwitchableSemanticsFragment::getConfig() {
+    return isExplicit ? nullptr : config;
+}
+
+void _SwitchableSemanticsFragment::markAsExplicit() {
+    isExplicit = true;
+}
+
+bool _SwitchableSemanticsFragment::hasConfigForParent() const {
+    return !isExplicit;
+}
+
+void _SwitchableSemanticsFragment::addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {
+    for (const auto& fragment : fragments) {
+        children.push_back(fragment);
+        if (fragment->getConfig() != nullptr) {
+            if (!isConfigWritable) {
+                config = new SemanticsConfiguration(*config);
+                isConfigWritable = true;
+            }
+
+            // TODO SemanticsConfiguration need absorb func
+            // config->absorb(fragment->getConfig());
+        }
+    }
+}
+
+Matrix4 _SemanticsGeometry::_temporaryTransformHolder = Matrix4::zero();
+
+_SemanticsGeometry::_SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
+                                       std::shared_ptr<Rect> parentPaintClipRect,
+                                       const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+    _computeValues(parentSemanticsClipRect, parentPaintClipRect, ancestors);
+}
+
+const Matrix4& _SemanticsGeometry::getTransform() const {
+    return _transform;
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::getSemanticsClipRect() const {
+    return _semanticsClipRect;
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::getPaintClipRect() const {
+    return _paintClipRect;
+}
+
+const Rect& _SemanticsGeometry::getRect() const {
+    return _rect;
+}
+
+bool _SemanticsGeometry::getDropFromTree() const {
+    return _rect.isEmpty() || _transform == Matrix4::zero();
+}
+
+bool _SemanticsGeometry::getMarkAsHidden() const {
+    return _markAsHidden;
+}
+
+void _SemanticsGeometry::_computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
+                                        std::shared_ptr<Rect> parentPaintClipRect,
+                                        const std::vector<std::shared_ptr<RenderObject>>& ancestors) {
+    assert(ancestors.size() > 1);
+
+    _transform = Matrix4::identity();
+    _semanticsClipRect = parentSemanticsClipRect;
+    _paintClipRect = parentPaintClipRect;
+
+    for (int index = ancestors.size() - 1; index > 0; --index) {
+        const auto& semanticsParent = ancestors[index];
+        const auto& semanticsChild = ancestors[index - 1];
+        _applyIntermediatePaintTransforms(semanticsParent, semanticsChild, _transform);
+
+        if (semanticsParent.get() == semanticsChild->getParent()) {
+            _computeClipRect(semanticsParent, semanticsChild, _semanticsClipRect, _paintClipRect);
+        } else {
+            std::vector<std::shared_ptr<RenderObject>> clipPath;
+            clipPath.push_back(semanticsChild);
+
+            auto ancestor = semanticsChild->getParent();
+            // TODO FIXME renderobject semantics
+
+            // while (ancestor != nullptr && ancestor->_semantics == nullptr) {
+            //     clipPath.push_back(ancestor);
+            //     ancestor = ancestor->getParent();
+            // }
+            // _paintClipRect = ancestor? ancestor->_semantics->parentPaintClipRect : nullptr;
+            // _semanticsClipRect = ancestor? ancestor->_semantics->parentSemanticsClipRect : nullptr;
+            // if (ancestor != nullptr) {
+            //     assert(ancestor->_semantics != nullptr);
+            //     assert(!ancestor->_needsSemanticsUpdate);
+            //     auto parent = ancestor;
+            //     for (int i = clipPath.size() - 1; i >= 0; --i) {
+            //         _computeClipRect(parent, clipPath[i], _semanticsClipRect, _paintClipRect);
+            //         parent = clipPath[i].get();
+            //     }
+            // }
+        }
+    }
+
+    const auto& owner = ancestors.front();
+    _rect = _semanticsClipRect? _semanticsClipRect->intersect(owner->getSemanticBounds()) : owner->getSemanticBounds();
+    if (_paintClipRect) {
+        const Rect paintRect = _paintClipRect->intersect(_rect);
+        _markAsHidden = paintRect.isEmpty() && !_rect.isEmpty();
+        if (!_markAsHidden) {
+            _rect = paintRect;
+        }
+    }
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform) {
+    if (!rect) {
+        return nullptr;
+    }
+    if (rect->isEmpty() || transform == Matrix4::zero()) {
+        return std::make_shared<Rect>(Rect::zero);
+    }
+
+    // TODO * and shared_ptr
+    // return MatrixUtils::inverseTransformRect(transform, *rect);
+    return rect;
+}
+
+void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
+                                                           const std::shared_ptr<RenderObject>& childFragmentOwner,
+                                                           Matrix4& transform) {
+    std::shared_ptr<Matrix4> parentToCommonAncestorTransform;
+    auto from = childFragmentOwner;
+    auto to = parentFragmentOwner;
+
+    while (from.get() != to.get()) {
+        const int fromDepth = from->depth();
+        const int toDepth = to->depth();
+
+        // TODO need to unify * and shared_ptr
+        if (fromDepth >= toDepth) {
+            assert(from->getParent() != nullptr);
+            auto fromParent = from->getParent();
+            fromParent->applyPaintTransform(from.get(), transform);
+            std::shared_ptr<keels::RenderObject> sharedPtr;
+            sharedPtr.reset(fromParent);
+            from = sharedPtr;
+        }
+        if (fromDepth <= toDepth) {
+            assert(to->getParent() != nullptr);
+            auto toParent = to->getParent();
+            // TODO FIXME
+            // toParent->applyPaintTransform(to.get(), parentToCommonAncestorTransform? *parentToCommonAncestorTransform : (parentToCommonAncestorTransform = std::make_shared<Matrix4>(Matrix4::identity())));
+            toParent->applyPaintTransform(to.get(), transform);
+            std::shared_ptr<keels::RenderObject> sharedPtr;
+            sharedPtr.reset(toParent);
+            to = sharedPtr;
+        }
+    }
+
+    if (parentToCommonAncestorTransform) {
+        // TODO NEED FIXME
+        // if (parentToCommonAncestorTransform->inverse() != 0) {
+        //     transform *= *parentToCommonAncestorTransform;
+        // } else {
+        //     transform.setZero();
+        // }
+    }
+}
+
+void _SemanticsGeometry::_computeClipRect(const std::shared_ptr<RenderObject>& parent,
+                                          const std::shared_ptr<RenderObject>& child,
+                                          std::shared_ptr<Rect> parentSemanticsClipRect,
+                                          std::shared_ptr<Rect> parentPaintClipRect) {
+    // FIXME 
+    // assert(child->parent() == parent.get());
+    // _temporaryTransformHolder.setIdentity();
+    // parent->applyPaintTransform(child, _temporaryTransformHolder);
+
+    // auto additionalPaintClip = parent->describeApproximatePaintClip(child);
+    // _paintClipRect = _transformRect(
+    //     _intersectRects(additionalPaintClip, parentPaintClipRect),
+    //     _temporaryTransformHolder
+    // );
+
+    // if (!_paintClipRect) {
+    //     _semanticsClipRect = nullptr;
+    // } else {
+    //     auto semanticsClip = parent->describeSemanticsClip(child)? parent->describeSemanticsClip(child) : _intersectRects(parentSemanticsClipRect, additionalPaintClip);
+    //     _semanticsClipRect = _transformRect(semanticsClip, _temporaryTransformHolder);
+    // }
+}
+
+std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b) {
+    if (!b) {
+        return a;
+    }
+    // TODO FIXME
+    // return a? a->intersect(*b) : b;
+    return a;
+}
+// TODO fixme parameters are wrong
+DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
+    : DiagnosticsProperty<bool>(true) {}
 
 } // namespace keels
 

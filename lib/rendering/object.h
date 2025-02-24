@@ -8,12 +8,17 @@
 #include <stack>
 #include <stdexcept>
 #include <vector>
+#include <optional>
 #include <vector>
 #include <set>
 #include "external.h"
 #include "layer.h"
 #include "../base/matrix4.h"
 #include "../base/geometry.h"
+
+#include "flutter/lib/base/matrix4.h"
+// #include "flutter/lib/semantics/semantics.h"
+// #include "flutter/lib/painting/matrix_utils.h"
 // #include "flutter/lib/ui/painting/canvas.h"
 // #include "flutter/lib/ui/painting/picture_recorder.h"
 // #include "flutter/lib/ui/painting/color_filter.h"
@@ -54,7 +59,7 @@ private:
 };
 
 class RenderObject;     // 建议后续包含RenderObject.h 
- 
+
 /// Signature for a function that is called for each [RenderObject].
 ///
 /// Used by [RenderObject.visitChildren] and [RenderObject.visitChildrenForSemantics].
@@ -213,74 +218,178 @@ private:
     static void _repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> childContext = nullptr);
 };
 
-class PipelineManifold {
+// TODO add listenable
+/// Manages a tree of [PipelineOwner]s.
+///
+/// All [PipelineOwner]s within a tree are attached to the same
+/// [PipelineManifold], which gives them access to shared functionality such
+/// as requesting a visual update (by calling [requestVisualUpdate]). As such,
+/// the [PipelineManifold] gives the [PipelineOwner]s access to functionality
+/// usually provided by the bindings without tying the [PipelineOwner]s to a
+/// particular binding implementation.
+///
+/// The root of the [PipelineOwner] tree is attached to a [PipelineManifold] by
+/// passing the manifold to [PipelineOwner.attach]. Children are attached to the
+/// same [PipelineManifold] as their parent when they are adopted via
+/// [PipelineOwner.adoptChild].
+///
+/// [PipelineOwner]s can register listeners with the [PipelineManifold] to be
+/// informed when certain values provided by the [PipelineManifold] change.
+class PipelineManifold{
 public:
+    using VoidCallback = std::function<void()>;
+
+    PipelineManifold() = default;
     virtual ~PipelineManifold() = default;
-    virtual void requestVisualUpdate() = 0;
+
     virtual bool getSemanticsEnabled() const = 0;
+
+    virtual void requestVisualUpdate() = 0;
+
+protected:
+    std::vector<VoidCallback> _listeners;
 };
 
+class PipelineOwner;
+using PipelineOwnerVisitor = std::function<void(PipelineOwner&)>;
+
+/// The pipeline owner manages the rendering pipeline.
+///
+/// The pipeline owner provides an interface for driving the rendering pipeline
+/// and stores the state about which render objects have requested to be visited
+/// in each stage of the pipeline. To flush the pipeline, call the following
+/// functions in order:
+///
+/// 1. [flushLayout] updates any render objects that need to compute their
+///    layout. During this phase, the size and position of each render
+///    object is calculated. Render objects might dirty their painting or
+///    compositing state during this phase.
+/// 2. [flushCompositingBits] updates any render objects that have dirty
+///    compositing bits. During this phase, each render object learns whether
+///    any of its children require compositing. This information is used during
+///    the painting phase when selecting how to implement visual effects such as
+///    clipping. If a render object has a composited child, it needs to use a
+///    [Layer] to create the clip in order for the clip to apply to the
+///    composited child (which will be painted into its own [Layer]).
+/// 3. [flushPaint] visits any render objects that need to paint. During this
+///    phase, render objects get a chance to record painting commands into
+///    [PictureLayer]s and construct other composited [Layer]s.
+/// 4. Finally, if semantics are enabled, [flushSemantics] will compile the
+///    semantics for the render objects. This semantic information is used by
+///    assistive technology to improve the accessibility of the render tree.
+///
+/// The [RendererBinding] holds the pipeline owner for the render objects that
+/// are visible on screen. You can create other pipeline owners to manage
+/// off-screen objects, which can flush their pipelines independently of the
+/// on-screen render objects.
+///
+/// [PipelineOwner]s can be organized in a tree to manage multiple render trees,
+/// where each [PipelineOwner] is responsible for one of the render trees. To
+/// build or modify the tree, call [adoptChild] or [dropChild]. During each of
+/// the different flush phases described above, a [PipelineOwner] will first
+/// perform the phase on the nodes it manages in its own render tree before
+/// calling the same flush method on its children. No assumption must be made
+/// about the order in which child [PipelineOwner]s are flushed.
+///
+/// A [PipelineOwner] may also be [attach]ed to a [PipelineManifold], which
+/// gives it access to platform functionality usually exposed by the bindings
+/// without tying it to a specific binding implementation. All [PipelineOwner]s
+/// in a given tree must be attached to the same [PipelineManifold]. This
+/// happens automatically during [adoptChild].
 class PipelineOwner {
 public:
-    PipelineOwner() {}
-    PipelineOwner(std::function<void()> onSemanticsUpdate) : onSemanticsUpdate_(onSemanticsUpdate) {}
+    using VoidCallback = std::function<void()>;
+    using SemanticsUpdateCallback = std::function<void()>;
 
-    void setRootNode(RenderObject* node) {
-        _rootNode = node;
-    }
-    void onSemanticsUpdate() {
-        if (onSemanticsUpdate_) {
-            onSemanticsUpdate_();
-        }
-    }
-    void flushLayout() {
-        // TODO
-    }
-    void flushCompositingBits() {
-        // TODO
-    }
-    void flushPaint() {
-        // TODO
-    }
-    void flushSemantics() {
-        // TODO
-    }
-    void attach(PipelineManifold* manifold) {
-        // TODO
-        _manifold = manifold;
-    }
-    void _didDisposeSemanticsHandle() {
+    // PipelineOwner() {}
+    // PipelineOwner(std::function<void()> onSemanticsUpdate) : onSemanticsUpdate_(onSemanticsUpdate) {}
+    PipelineOwner(
+        VoidCallback onNeedVisualUpdate = nullptr,
+        VoidCallback onSemanticsOwnerCreated = nullptr,
+        SemanticsUpdateCallback onSemanticsUpdate = nullptr,
+        VoidCallback onSemanticsOwnerDisposed = nullptr
+    );
 
-    }
-    void _enableMutationsToDirtySubtrees() {
+    ~PipelineOwner();
 
+    void requestVisualUpdate();
+    RenderObject* getRootNode() const {
+        return _rootNode;
     }
+    void setRootNode(RenderObject* node);
+    // void onSemanticsUpdate() {
+    //     if (onSemanticsUpdate_) {
+    //         onSemanticsUpdate_();
+    //     }
+    // }
+
+    void flushLayout();
+    void flushCompositingBits();
+    void flushPaint();
+    void flushSemantics();
+    int debugOutstandingSemanticsHandles() const;
+    void _didDisposeSemanticsHandle();
+
+    void attach(PipelineManifold* manifold);
+    void detach();
+    void adoptChild(PipelineOwner* child);
+    void dropChild(PipelineOwner* child);
+    void visitChildren(std::function<void(PipelineOwner*)> visitor);
+    bool debugDoingLayout() const { return _debugDoingLayout; }
+    bool debugDoingPaint() const { return _debugDoingPaint; }
+    bool debugDoingSemantics() const { return _debugDoingSemantics; }
+
     std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
     std::vector<RenderObject*> _nodesNeedingLayout;
+    std::set<RenderObject*> _nodesNeedingSemantics;
     std::vector<RenderObject*> _nodesNeedingPaint;
-    bool debugDoingLayout() { return _debugDoingLayout; }
-    bool _debugDoingLayout = false;
-    bool debugDoingPaint() { return _debugDoingLayout; }
-    bool _debugDoingPaint = false;
 
+    void dispose();
     RenderObject* getRootNode() {
         return _rootNode;
     }
+    SemanticsOwner* getSemanticsOwner() { return _semanticsOwner; }
 
+    void _enableMutationsToDirtySubtrees(std::function<void()> callback);
+private:
+    VoidCallback onNeedVisualUpdate;
+    VoidCallback onSemanticsOwnerCreated;
+    SemanticsUpdateCallback onSemanticsUpdate;
+    VoidCallback onSemanticsOwnerDisposed;
 
-    std::set<RenderObject*> _nodesNeedingSemantics;
+    RenderObject* _rootNode = nullptr;
+    bool _shouldMergeDirtyNodes = false;
+    bool _debugDoingLayout = false;
+    bool _debugDoingChildLayout = false;
+    bool _debugAllowMutationsToDirtySubtrees = false;
+    bool _debugDoingPaint = false;
 
+    SemanticsOwner* _semanticsOwner;
+    int _outstandingSemanticsHandles = 0;
     bool _debugDoingSemantics = false;
 
-    void requestVisualUpdate() {}
+    std::set<PipelineOwner*> _children;
+    PipelineManifold* _manifold = nullptr;
+    PipelineOwner* _debugParent = nullptr;
 
-    SemanticsOwner* getSemanticsOwner() { return _semanticsOwner; }
-    SemanticsOwner* _semanticsOwner = nullptr;
-private:
-    std::function<void()> onSemanticsUpdate_;
-    RenderObject* _rootNode;
-    PipelineManifold* _manifold;
+    void _updateSemanticsOwner();
+    bool _debugAllowChildListModifications();
+    void _mergeDirtyNodes();
+    int getDebugOutstandingSemanticsHandles();
+
+    // TODO FIXME
+    SemanticsHandle* ensureSemantics(std::function<void()> listener);
+
+    std::vector<DiagnosticsNode*> debugDescribeChildren();
+
+    // TODO FIXME
+    // void debugFillProperties(DiagnosticPropertiesBuilder properties) {}
+
+    bool _debugSetParent(PipelineOwner* child, PipelineOwner* parent);
+    std::string _debugRootSuffixForTimelineEventNames();
+    void visitChildren(PipelineOwnerVisitor visitor);
 };
+
 
 class _LocalSemanticsHandle { 
 public: 
@@ -327,6 +436,10 @@ protected:
 };
 
 static constexpr const char* _flutterRenderingLibrary = "flutter/rendering";
+
+
+class _SemanticsFragment;
+class _InterestingSemanticsFragment;
 
 class RenderObject : public DiagnosticableTreeMixin, public HitTestTarget {
 public:
@@ -640,7 +753,7 @@ public:
     void buildRendererChain(RenderObject* ancestor, std::vector<RenderObject*>& renderers);
 
     // /// Returns the semantics that this node would like to add to its parent. 
-    _SemanticsFragment _getSemanticsForParent(bool mergeIntoParent, bool blockUserActions);
+    // _SemanticsFragment _getSemanticsForParent(bool mergeIntoParent, bool blockUserActions);
 
     std::shared_ptr<SemanticsConfiguration> _semanticsConfiguration();
 
@@ -718,6 +831,10 @@ public:
     void _paintWithContext(PaintingContext& context, const Offset& offset);
     bool getWasRepaintBoundary();
     bool getNeedsCompositedLayerUpdate();
+    bool getNeedsLayout();
+    void _layoutWithoutResize();
+    void _updateCompositingBits();
+    void _skippedPaintingOnLayer();
     /// When true, a debug method ([debugAssertDoesMeetConstraints], for instance)
     /// is currently executing asserts for verifying the consistent behavior of
     /// intrinsic dimensions methods.
@@ -754,8 +871,6 @@ protected:
 
     void _propagateRelayoutBoundary();
 
-    void _layoutWithoutResize();
-
     bool _debugMutationsLocked = false;
     bool _debugDoingThisResize = false;
     std::optional<bool> _debugCanParentUseSize;
@@ -775,12 +890,19 @@ protected:
 
     virtual bool alwaysNeedsCompositing() const { return false; }
     virtual void debugAssertDoesMeetConstraints() const {
-
     }
 
-    void _skippedPaintingOnLayer();
+//     /// OffsetLayer updateCompositedLayer({required covariant OffsetLayer? oldLayer}) {
+//     virtual std::shared_ptr<OffsetLayer> updateCompositedLayer(std::shared_ptr<OffsetLayer> oldLayer) {
+//         assert(isRepaintBoundary() && "Should only be called on repaint boundaries");
+        
+//         // FIXME: 使用std::make_shared可能比直接new更高效，但需确保OffsetLayer构造函数可访问
+//         return oldLayer ? std::move(oldLayer) : std::make_shared<OffsetLayer>();
+//     }
 
+    // bool _needsCompositing = false;
 
+    /// bool _needsCompositingBitsUpdate = false;
     /// Report the semantics of this node, for example for accessibility purposes.
     ///
     /// This method should be overridden by subclasses that have interesting
@@ -827,7 +949,240 @@ private:
     bool _debugDisposed = false;
     bool _attached = false;
     bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
-    void _updateCompositingBits();
+
+    // Debug helpers
+    // [TODO]
+    // bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() const;
+};
+
+class _InterestingSemanticsFragment;
+
+/// Describes the semantics information a [RenderObject] wants to add to its
+/// parent.
+///
+/// It has two notable subclasses:
+///  * [_InterestingSemanticsFragment] describing actual semantic information to
+///    be added to the parent.
+///  * [_ContainerSemanticsFragment]: a container class to transport the semantic
+///    information of multiple [_InterestingSemanticsFragment] to a parent.
+class _SemanticsFragment {
+public:
+    _SemanticsFragment(bool dropsSemanticsOfPreviousSiblings);
+    virtual ~_SemanticsFragment() = default;
+    virtual void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) = 0;
+    virtual std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments() = 0;
+    const bool dropsSemanticsOfPreviousSiblings;
+protected:
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
+};
+
+/// A container used when a [RenderObject] wants to add multiple independent
+/// [_InterestingSemanticsFragment] to its parent.
+///
+/// The [_InterestingSemanticsFragment] to be added to the parent can be
+/// obtained via [mergeUpFragments].
+class _ContainerSemanticsFragment : public _SemanticsFragment {
+public:
+    _ContainerSemanticsFragment(bool dropsSemanticsOfPreviousSiblings, const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups);
+
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments();
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
+private:
+    std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
+};
+
+/// A [_SemanticsFragment] that describes which concrete semantic information
+/// a [RenderObject] wants to add to the [SemanticsNode] of its parent.
+///
+/// Specifically, it describes which children (as returned by [compileChildren])
+/// should be added to the parent's [SemanticsNode] and which [config] should be
+/// merged into the parent's [SemanticsNode].
+class _InterestingSemanticsFragment : public _SemanticsFragment {
+public:
+    _InterestingSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings);
+    virtual ~_InterestingSemanticsFragment() = default;
+    RenderObject* getOwner() const;
+    virtual void compileChildren(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        double elevationAdjustment,
+        std::vector<SemanticsNode*>& result,
+        std::vector<SemanticsNode*>& siblingNodes
+    ) = 0;
+
+    virtual SemanticsConfiguration* getConfig() = 0;
+    virtual void markAsExplicit() = 0;
+    virtual void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) = 0;
+    virtual bool hasConfigForParent() const = 0;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments();
+
+    virtual void addTags(const std::vector<SemanticsTag>& tags);
+    void addAncestor(RenderObject* ancestor);
+    const std::vector<RenderObject*>& getAncestorChain() const;
+    void addAncestors(const std::vector<RenderObject*>::iterator& begin, const std::vector<RenderObject*>::iterator& end);
+
+
+protected:
+    RenderObject* owner;
+    std::shared_ptr<SemanticsConfiguration> config;
+    std::vector<RenderObject*> ancestorChain;
+    std::set<SemanticsTag>* tagsForChildren;
+};
+
+/// An [_InterestingSemanticsFragment] that produces the root [SemanticsNode] of
+/// the semantics tree.
+///
+/// The root node is available as the only element in the Iterable returned by
+/// [children].
+class _RootSemanticsFragment : public _InterestingSemanticsFragment {
+public:
+    _RootSemanticsFragment(RenderObject* owner, bool dropsSemanticsOfPreviousSiblings);
+
+    void compileChildren(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        double elevationAdjustment,
+        std::vector<SemanticsNode*>& result,
+        std::vector<SemanticsNode*>& siblingNodes
+    );
+
+    SemanticsConfiguration* getConfig();
+    void markAsExplicit();
+    bool hasConfigForParent() const;
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
+
+private:
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
+};
+
+/// A fragment with partial information that must not form an explicit
+/// semantics node without merging into another _SwitchableSemanticsFragment.
+///
+/// This fragment is generated from synthetic SemanticsConfiguration returned from
+/// [SemanticsConfiguration.childConfigurationsDelegate].
+class _IncompleteSemanticsFragment : public _InterestingSemanticsFragment {
+public:
+    _IncompleteSemanticsFragment(SemanticsConfiguration* config, RenderObject* owner);
+
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
+
+    void compileChildren(const Rect* parentSemanticsClipRect, const Rect* parentPaintClipRect, double elevationAdjustment, std::vector<SemanticsNode*>& result, std::vector<SemanticsNode*>& siblingNodes);
+
+    SemanticsConfiguration* getConfig();
+
+    void markAsExplicit();
+
+private:
+    SemanticsConfiguration* config;
+};
+
+/// An [_InterestingSemanticsFragment] that can be told to only add explicit
+/// [SemanticsNode]s to the parent.
+///
+/// If [markAsExplicit] was not called before this fragment is added to
+/// another fragment it will merge [config] into the parent's [SemanticsNode]
+/// and add its [children] to it.
+///
+/// If [markAsExplicit] was called before adding this fragment to another
+/// fragment it will create a new [SemanticsNode]. The newly created node will
+/// be annotated with the [SemanticsConfiguration] that - without the call to
+/// [markAsExplicit] - would have been merged into the parent's [SemanticsNode].
+/// Similarly, the new node will also take over the children that otherwise
+/// would have been added to the parent's [SemanticsNode].
+///
+/// After a call to [markAsExplicit] the only element returned by [children]
+/// is the newly created node and [config] will return null as the fragment
+/// no longer wants to merge any semantic information into the parent's
+/// [SemanticsNode].
+class _SwitchableSemanticsFragment : public _InterestingSemanticsFragment {
+public:
+    _SwitchableSemanticsFragment(
+        bool mergeIntoParent,
+        bool blockUserActions,
+        SemanticsConfiguration* config,
+        const std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>>& siblingMergeGroups,
+        RenderObject* owner,
+        bool dropsSemanticsOfPreviousSiblings
+    );
+
+    void mergeSiblingGroup(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        std::vector<SemanticsNode*>& result,
+        std::set<int>& usedSemanticsIds
+    );
+
+    void compileChildren(
+        const Rect* parentSemanticsClipRect,
+        const Rect* parentPaintClipRect,
+        double elevationAdjustment,
+        std::vector<SemanticsNode*>& result,
+        std::vector<SemanticsNode*>& siblingNodes
+    );
+
+    SemanticsConfiguration* getConfig();
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
+    void addTags(const std::vector<SemanticsTag>& tags);
+    void markAsExplicit();
+    bool hasConfigForParent() const;
+
+private:
+    bool mergeIntoParent;
+    bool isConfigWritable = false;
+    bool mergesToSibling = false;
+    SemanticsConfiguration* config;
+    std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> children;
+    bool isExplicit;
+};
+
+/// Helper class that keeps track of the geometry of a [SemanticsNode].
+///
+/// It is used to annotate a [SemanticsNode] with the current information for
+/// [SemanticsNode.rect] and [SemanticsNode.transform].
+class _SemanticsGeometry {
+public:
+    _SemanticsGeometry(std::shared_ptr<Rect> parentSemanticsClipRect,
+                       std::shared_ptr<Rect> parentPaintClipRect,
+                       const std::vector<std::shared_ptr<RenderObject>>& ancestors);
+
+    const Matrix4& getTransform() const;
+    std::shared_ptr<Rect> getSemanticsClipRect() const;
+    std::shared_ptr<Rect> getPaintClipRect() const;
+    const Rect& getRect() const;
+    bool getDropFromTree() const;
+    bool getMarkAsHidden() const;
+
+private:
+    std::shared_ptr<Rect> _paintClipRect;
+    std::shared_ptr<Rect> _semanticsClipRect;
+    Matrix4 _transform;
+    Rect _rect;
+    bool _markAsHidden;
+
+    void _computeValues(std::shared_ptr<Rect> parentSemanticsClipRect,
+                        std::shared_ptr<Rect> parentPaintClipRect,
+                        const std::vector<std::shared_ptr<RenderObject>>& ancestors);
+    static std::shared_ptr<Rect> _transformRect(std::shared_ptr<Rect> rect, const Matrix4& transform);
+    static void _applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
+                                                  const std::shared_ptr<RenderObject>& childFragmentOwner,
+                                                  Matrix4& transform);
+    static Matrix4 _temporaryTransformHolder;
+    void _computeClipRect(const std::shared_ptr<RenderObject>& parent,
+                          const std::shared_ptr<RenderObject>& child,
+                          std::shared_ptr<Rect> parentSemanticsClipRect,
+                          std::shared_ptr<Rect> parentPaintClipRect);
+    static std::shared_ptr<Rect> _intersectRects(std::shared_ptr<Rect> a, std::shared_ptr<Rect> b);
+};
+
+// TODO this is fake and parameters are wrong
+class DiagnosticsDebugCreator : public DiagnosticsProperty<bool> {
+public:
+    /// Create a DiagnosticsProperty with its value initialized to the input value.
+    /// The property name is set to "debugCreator" and the diagnostic level is set to hidden.
+    DiagnosticsDebugCreator(bool value);
 };
 
 } // namespace keels
