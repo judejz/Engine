@@ -28,7 +28,7 @@ namespace keels {
 /// All of the parameters are optional. If no parameters are specified,
 /// the default animation will be used.
 class AnimationStyle {
-    // TODO：dart中的AnimationStyle定义是with Diagnosticable，这里尚未包含
+    // TODO：AnimationStyle with Diagnosticable
 public:
     /// Creates an instance of Animation Style class.
     AnimationStyle(

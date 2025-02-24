@@ -16,32 +16,31 @@ enum class ForceState {
     Peaked
 };
 
-/// 封装按压事件相关数据
 class ForcePressDetails {
 public:
-    // 主构造函数
+    // main Constructor
     ForcePressDetails(Offset global_pos, Offset local_pos, double pressure)
         : global_(std::move(global_pos)),
           local_(std::move(local_pos)),
           pressure_(pressure) {}
 
-    // 委托构造函数：当未提供local位置时使用global位置
+    // delegating Constructor: use global as local when local is not provided.
     ForcePressDetails(Offset global_pos, double pressure)
         : ForcePressDetails(std::move(global_pos), global_pos, pressure) {}
 
-    // 访问器 (全部返回const引用避免拷贝)
+    // Accesors (return const&)
     const Offset& globalPosition() const & noexcept { return global_; }
     const Offset& localPosition() const & noexcept  { return local_; }
     double pressure() const noexcept                { return pressure_; }
 
-    // 支持移动语义的访问器重载
+    // Overloading Accessors with Move Semantics Support
     Offset&& globalPosition() && noexcept          { return std::move(global_); }
     Offset&& localPosition() && noexcept           { return std::move(local_); }
 
 private:
-    Offset global_;     // 全局坐标
-    Offset local_;      // 局部坐标
-    double pressure_;   // 标准化压力值 [0.0, 1.0]
+    Offset global_;
+    Offset local_;
+    double pressure_;
 };
 
 
