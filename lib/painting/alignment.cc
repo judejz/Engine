@@ -235,8 +235,8 @@ std::shared_ptr<AlignmentDirectional> AlignmentDirectional::lerp(const std::shar
 }
 
 Alignment AlignmentDirectional::resolve(TextDirection direction) const {
-    assert(direction == TextDirection::ltr || direction == TextDirection::rtl);
-    if (direction == TextDirection::rtl) {
+    assert(direction == TextDirection::LTR || direction == TextDirection::RTL);
+    if (direction == TextDirection::RTL) {
         return Alignment(-start_, y_);
     } else {
         return Alignment(start_, y_);
@@ -327,8 +327,8 @@ std::shared_ptr<AlignmentGeometry> _MixedAlignment::operator%(double other) cons
 }
 
 Alignment _MixedAlignment::resolve(TextDirection direction) const {
-    assert(direction == TextDirection::ltr || direction == TextDirection::rtl);
-    if (direction == TextDirection::rtl) {
+    assert(direction == TextDirection::LTR || direction == TextDirection::RTL);
+    if (direction == TextDirection::RTL) {
         return Alignment(x_ - start_, y_);
     } else {
         return Alignment(x_ + start_, y_);
