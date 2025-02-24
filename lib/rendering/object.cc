@@ -798,7 +798,7 @@ void RenderObject::reassemble()
     markNeedsSemanticsUpdate();
 
     // FIXME: 递归调用可能存在栈溢出风险，深度树结构建议改为迭代实现
-    visitChildren([](RenderObject* child) {
+    visitChildren([](std::shared_ptr<RenderObject> child) {
         child->reassemble();
     });
 }
@@ -1020,11 +1020,11 @@ void RenderObject::_propagateRelayoutBoundary() {
     }
 }
 
-void RenderObject::_cleanChildRelayoutBoundary(RenderObject* child) {
+void RenderObject::_cleanChildRelayoutBoundary(std::shared_ptr<RenderObject> child) {
     child->_cleanRelayoutBoundary();
 }
 
-void RenderObject::_propagateRelayoutBoundaryToChild(RenderObject* child) {
+void RenderObject::_propagateRelayoutBoundaryToChild(std::shared_ptr<RenderObject> child) {
     child->_propagateRelayoutBoundary();
 }
 
@@ -1238,7 +1238,7 @@ void RenderObject::_updateCompositingBits() {
     const bool oldNeedsCompositing = _needsCompositing;
     _needsCompositing = false;
 
-    visitChildren([this](RenderObject* child) {
+    visitChildren([this](std::shared_ptr<RenderObject> child) {
         child->_updateCompositingBits();
         if (child->needsCompositing()) {
             _needsCompositing = true;
@@ -1428,8 +1428,8 @@ void RenderObject::_paintWithContext(PaintingContext& context, const Offset& off
         if (_needsCompositingBitsUpdate) {
             if (auto parent = dynamic_cast<RenderObject*>(this->getParent())) {
                 bool visitedByParent = false;
-                parent->visitChildren([this, &visitedByParent](RenderObject* child) {
-                    if (child == this) {
+                parent->visitChildren([this, &visitedByParent](std::shared_ptr<RenderObject> child) {
+                    if (child.get() == this) {
                         visitedByParent = true;
                     }
                 });
@@ -1572,7 +1572,7 @@ void RenderObject::clearSemantics() {
     _needsSemanticsUpdate = true;
     _semantics = nullptr;
 
-    visitChildren([](RenderObject* child) {
+    visitChildren([](std::shared_ptr<RenderObject> child) {
         child->clearSemantics();
     });
 }
@@ -2549,6 +2549,277 @@ std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> 
 // TODO fixme parameters are wrong
 DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
     : DiagnosticsProperty<bool>(true) {}
+
+template<typename ChildType>
+void ContainerParentDataMixin<ChildType>::detach() {
+    // Pointers to siblings must be nulled before detaching ParentData.
+    assert(previousSibling == nullptr && 
+        "Pointers to siblings must be nulled before detaching ParentData.");
+    assert(nextSibling == nullptr && 
+        "Pointers to siblings must be nulled before detaching ParentData.");
+        
+    ParentData::detach();
+}
+
+template <typename ChildType, typename ParentDataType>
+bool ContainerRenderObjectMixin<ChildType, ParentDataType>::debugValidateChild(std::shared_ptr<ChildType> child) {
+    assert(([this, child]() -> bool {
+        if (std::static_pointer_cast<ChildType>(child) == nullptr) {
+            assert(false && "Child type mismatch");
+        }
+        return true;
+    })());
+    return true;
+}
+
+template <typename ChildType, typename ParentDataType>
+bool ContainerRenderObjectMixin<ChildType, ParentDataType>::_debugUltimatePreviousSiblingOf(
+    std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals) 
+{
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    while (childParentData->previousSibling != nullptr) {
+        assert(childParentData->previousSibling != child);
+        child = childParentData->previousSibling;
+        childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    }
+    return child == equals;
+}
+
+template <typename ChildType, typename ParentDataType>
+bool ContainerRenderObjectMixin<ChildType, ParentDataType>::_debugUltimateNextSiblingOf(
+    std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals) 
+{
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    while (childParentData->nextSibling != nullptr) {
+        assert(childParentData->nextSibling != child);
+        child = childParentData->nextSibling;
+        childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    }
+    return child == equals;
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::_insertIntoChildList(
+    std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after) 
+{
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData->nextSibling == nullptr);
+    assert(childParentData->previousSibling == nullptr);
+
+    _childCount += 1;
+    assert(_childCount > 0);
+
+    if (after == nullptr) {
+        // insert at the start (_firstChild)
+        childParentData->nextSibling = _firstChild;
+        if (_firstChild != nullptr) {
+            std::shared_ptr<ParentDataType> firstChildParentData = 
+                std::static_pointer_cast<ParentDataType>(_firstChild->parentData);
+            firstChildParentData->previousSibling = child;
+        }
+        _firstChild = child;
+        if (_lastChild == nullptr) {
+            _lastChild = child;
+        }
+    } else {
+        assert(_firstChild != nullptr);
+        assert(_lastChild != nullptr);
+        assert(_debugUltimatePreviousSiblingOf(after, _firstChild));
+        assert(_debugUltimateNextSiblingOf(after, _lastChild));
+
+        std::shared_ptr<ParentDataType>afterParentData = 
+            std::static_pointer_cast<ParentDataType>(after->parentData);
+        if (afterParentData->nextSibling == nullptr) {
+            // insert at the end (_lastChild); we'll end up with two or more children
+            assert(after == _lastChild);
+            childParentData->previousSibling = after;
+            afterParentData->nextSibling = child;
+            _lastChild = child;
+        } else {
+            // insert in the middle; we'll end up with three or more children
+            // set up links from child to siblings
+            std::shared_ptr<ParentDataType> childPreviousSiblingParentData = afterParentData;
+            std::shared_ptr<ParentDataType> childNextSiblingParentData = 
+                std::static_pointer_cast<ParentDataType>(afterParentData->nextSibling->parentData);
+            // set up links from siblings to child
+            childParentData->nextSibling = afterParentData->nextSibling;
+            childParentData->previousSibling = after;
+
+            childPreviousSiblingParentData->nextSibling = child;
+            childNextSiblingParentData->previousSibling = child;
+
+            assert(afterParentData->nextSibling == child);
+        }
+    }
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after)
+{
+    assert(child.get() != this && "A RenderObject cannot be inserted into itself.");
+    assert(after.get() != this && "A RenderObject cannot be both parent and sibling.");
+    assert(child != after && "Cannot insert after itself.");
+    assert(child != _firstChild);
+    assert(child != _lastChild);
+
+    adoptChild(child.get());
+    _insertIntoChildList(child, after);
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::add(std::shared_ptr<ChildType> child)
+{
+    insert(child, _lastChild);
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::addAll(std::vector<std::shared_ptr<ChildType>>& children)
+{
+    if (!children.empty()) {
+        for (auto& child : children) {
+            add(child);
+        }
+    }
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::remove(std::shared_ptr<ChildType> child)
+{
+    _removeFromChildList(child);
+    dropChild(child);
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::removeAll()
+{
+    std::shared_ptr<ChildType> child = _firstChild;
+    while (child) {
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        std::shared_ptr<ChildType> next = childParentData->nextSibling;
+        childParentData->previousSibling = nullptr;
+        childParentData->nextSibling = nullptr;
+        
+        dropChild(child.get());
+        child = next;
+    }
+    _firstChild = nullptr;
+    _lastChild = nullptr;
+    _childCount = 0;
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::_removeFromChildList(std::shared_ptr<ChildType> child)
+{
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(_debugUltimatePreviousSiblingOf(child, _firstChild));
+    assert(_debugUltimateNextSiblingOf(child, _lastChild));
+    assert(_childCount > 0);
+
+    if (childParentData->previousSibling) {
+        std::shared_ptr<ParentDataType> prevData = std::static_pointer_cast<ParentDataType>(
+            childParentData->previousSibling->parentData);
+        prevData->nextSibling = childParentData->nextSibling;
+    } else {
+        _firstChild = childParentData->nextSibling;
+    }
+
+    if (childParentData->nextSibling) {
+        std::shared_ptr<ParentDataType> nextData = std::static_pointer_cast<ParentDataType>(
+            childParentData->nextSibling->parentData);
+        nextData->previousSibling = childParentData->previousSibling;
+    } else {
+        _lastChild = childParentData->previousSibling;
+    }
+
+    childParentData->previousSibling = nullptr;
+    childParentData->nextSibling = nullptr;
+    --_childCount;
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after)
+{
+    assert(child.get() != this);
+    assert(after.get() != this);
+    assert(child != after);
+    assert(child->getParent() == this);
+    
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    
+    if (childParentData->previousSibling == after) {
+      return;
+    }
+    
+    _removeFromChildList(child);
+    _insertIntoChildList(child, after);
+    
+    markNeedsLayout();
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::attach(PipelineOwner* owner) {
+  RenderObject::attach(owner);
+  std::shared_ptr<ChildType> child = _firstChild;
+  while (child != nullptr) {
+    child->attach(owner);
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    child = childParentData->nextSibling;
+  }
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::detach() {
+  RenderObject::detach();
+  std::shared_ptr<ChildType> child = _firstChild;
+  while (child != nullptr) {
+    child->detach();
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    child = childParentData->nextSibling;
+  }
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::redepthChildren() {
+  std::shared_ptr<ChildType> child = _firstChild;
+  while (child != nullptr) {
+    redepthChild(child);
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    child = childParentData->nextSibling;
+  }
+}
+
+template <typename ChildType, typename ParentDataType>
+void ContainerRenderObjectMixin<ChildType, ParentDataType>::visitChildren(RenderObjectVisitor visitor) {
+  std::shared_ptr<ChildType> child = _firstChild;
+  while (child != nullptr) {
+    visitor(child);
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    child = childParentData->nextSibling;
+  }
+}
+
+template <typename ChildType, typename ParentDataType>
+std::shared_ptr<ChildType> ContainerRenderObjectMixin<ChildType, ParentDataType>::childBefore(std::shared_ptr<ChildType> child)
+{
+    assert(child->getParent() == this);
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    return childParentData->previousSibling;
+}
+
+template <typename ChildType, typename ParentDataType>
+std::shared_ptr<ChildType> ContainerRenderObjectMixin<ChildType, ParentDataType>::childAfter(std::shared_ptr<ChildType> child)
+{
+    assert(child->getParent() == this);
+    std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+    assert(childParentData != nullptr);
+    return childParentData->nextSibling;
+}
 
 } // namespace keels
 
