@@ -125,11 +125,11 @@ std::optional<bool> Layer::getDebugSubtreeNeedsAddToScene() const {
     return result;
 }
 
-std::shared_ptr<EngineLayer> Layer::getEngineLayer() const {
+fml::RefPtr<flutter::EngineLayer> Layer::getEngineLayer() const {
     return engineLayer_;
 }
 
-void Layer::setEngineLayer(std::shared_ptr<EngineLayer> value) {
+void Layer::setEngineLayer(fml::RefPtr<flutter::EngineLayer> value) {
     assert(!debugMutationsLocked_);
     assert(!debugDisposed_);
     if (engineLayer_) {
@@ -190,9 +190,9 @@ void Layer::remove() {
     }
 }
 
-void Layer::addToSceneWithRetainedRendering(SceneBuilder builder) {
+void Layer::addToSceneWithRetainedRendering(SceneBuilder& builder) {
     assert(!debugMutationsLocked_);
-    if (!needsAddToScene_ && engineLayer_ != nullptr) {
+    if (!needsAddToScene_ && engineLayer_) {
       builder.addRetained(engineLayer_);
       return;
     }
@@ -257,7 +257,8 @@ void PictureLayer::dispose() {
 
 void PictureLayer::addToScene(SceneBuilder& builder) {
     assert(picture_ != std::nullopt);
-    builder.addPicture(Offset::zero, picture_.value(), getIsComplexHint(), getWillChangeHint());
+    // [TODO] use ui.picture
+    // builder.addPicture2(Offset::zero, picture_.value().get(), getIsComplexHint(), getWillChangeHint());
 }
 
 // TODO depend on DiagnosticPropertiesBuilder
@@ -359,14 +360,14 @@ bool ContainerLayer::supportsRasterization() {
     return true;
 }
 
-Scene ContainerLayer::buildScene(SceneBuilder& builder) {
+fml::RefPtr<Scene> ContainerLayer::buildScene(SceneBuilder& builder) {
     updateSubtreeNeedsAddToScene();
     addToScene(builder);
     if (getSubtreeHasCompositionCallbacks()) {
         fireCompositionCallbacks(true);
     }
     needsAddToScene_ = false;
-    return builder.build();
+    return builder.build2();
 }
 
 bool ContainerLayer::debugUltimatePreviousSiblingOf(std::shared_ptr<Layer> child, std::optional<std::shared_ptr<Layer>> equals) {
@@ -616,8 +617,14 @@ void OffsetLayer::addToScene(SceneBuilder& builder) {
 void OffsetLayer::debugFillProperties() const {
 }
 
-std::shared_ptr<Scene> OffsetLayer::createSceneForImage(Rect bounds, double pixelRatio) {
-    return std::make_shared<Scene>();
+fml::RefPtr<Scene> OffsetLayer::createSceneForImage(Rect bounds, double pixelRatio) {
+    auto builder = SceneBuilder::Create2();
+    Matrix4 transform = Matrix4::diagonal3Values(pixelRatio, pixelRatio, 1);
+    transform.translate(-(bounds.left + getOffset().dx()), -(bounds.top + getOffset().dy()));
+    // [TODO]: argument not match
+    // builder->pushTransform2(transform.getStorage(), nullptr);
+    // [TODO]: make it refptr
+    return buildScene(*builder);
 }
 
 std::string OffsetLayer::toString() {

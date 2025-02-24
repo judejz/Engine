@@ -30,6 +30,16 @@ namespace keels {
 constexpr bool kFlutterMemoryAllocationsEnabled = false;
 constexpr bool debugPrintMarkNeedsLayoutStacks = false;
 
+enum class RenderObjectKind {
+    OBJECT,
+    BOX,
+    VIEW
+};
+
+enum class ParentDataKind : uint8_t {
+    OBJECT,
+    BOX,
+};
 
 class Constraints {
 public:
@@ -416,11 +426,6 @@ private:
     PipelineOwner* _owner; 
 };
 
-enum class ParentDataKind : uint8_t {
-    OBJECT,
-    BOX,
-};
-
 class ParentData {
 public:
     virtual ~ParentData() = default;
@@ -443,7 +448,7 @@ class _InterestingSemanticsFragment;
 
 class RenderObject : public DiagnosticableTreeMixin, public HitTestTarget {
 public:
-    RenderObject();
+    RenderObject(RenderObjectKind kind = RenderObjectKind::OBJECT);
 
     virtual ~RenderObject() = default;
 
@@ -463,6 +468,8 @@ public:
     ///
     ///  * [BindingBase.reassembleApplication]
     virtual void reassemble();
+
+    RenderObjectKind getRenderObjectKind() { return renderObjectKind; }
 
     /// Whether this has been disposed.
     ///
@@ -602,11 +609,11 @@ public:
     /// children unconditionally. It is the [layout] method's responsibility (as
     /// implemented here) to return early if the child does not need to do any
     /// work to update its layout information.
-    void layout(std::shared_ptr<Constraints> constraints, bool parentUsesSize = false);
+    virtual void layout(std::shared_ptr<const Constraints> constraints, bool parentUsesSize = false);
 
-    virtual const Constraints& constraints() const {
+    virtual std::shared_ptr<const Constraints> constraints() const {
         assert(_constraints != nullptr && "A RenderObject does not have any constraints before it has been laid out.");
-        return *_constraints;
+        return _constraints;
     }
 
     virtual bool sizedByParent() const { return false; }
@@ -646,7 +653,7 @@ public:
  
         FinallyGuard guard(_doingThisLayoutWithCallback); 
 
-        const auto* p = dynamic_cast<const T*>(&constraints()); 
+        const auto* p = dynamic_cast<const T*>(constraints().get()); 
         assert(p != nullptr);
         assert(getOwner() != nullptr);
         getOwner()->_enableMutationsToDirtySubtrees([&]() { 
@@ -655,35 +662,12 @@ public:
     }
 
     /// bool get isRepaintBoundary => false;
-    virtual bool isRepaintBoundary() { return false; }
+    virtual bool isRepaintBoundary() const { return false; }
 
     /// void debugRegisterRepaintBoundaryPaint({ bool includedParent = true, bool includedChild = false }) { }
     virtual void debugRegisterRepaintBoundaryPaint(bool includedParent = true, bool includedChild = false) {
         // 空实现保持Dart代码行为
     }
-
-    // [TODO]
-    /// @protected ContainerLayer? get layer {
-    ///   assert(!isRepaintBoundary || _layerHandle.layer == null || _layerHandle.layer is OffsetLayer);
-    ///   return _layerHandle.layer;
-    /// }
-    // ContainerLayer* layer() const {
-    //     assert(!isRepaintBoundary() || 
-    //         !_layerHandle.getLayer() || 
-    //         dynamic_cast<OffsetLayer*>(_layerHandle.getLayer()) && 
-    //         "Layer type mismatch for repaint boundary");
-    //     return _layerHandle.getLayer();
-    // }
-
-    // /// @protected set layer(ContainerLayer? newLayer) {
-    // void layer(ContainerLayer* newLayer) {
-    //     assert(!isRepaintBoundary() &&
-    //         "Attempted to set a layer to a repaint boundary render object.\n"
-    //         "The framework creates and assigns an OffsetLayer to a repaint "
-    //         "boundary automatically.");
-
-    //     _layerHandle.setLayer(newLayer);
-    // }
 
     // /// ContainerLayer? get debugLayer {
     // ContainerLayer* debugLayer() const {
@@ -965,6 +949,22 @@ public:
     std::shared_ptr<ParentData> parentData;
 
 protected:
+    // [TODO]
+    std::shared_ptr<ContainerLayer> getLayer() const {
+        // [TODO]: debug info
+        assert(!isRepaintBoundary() || 
+            !_layerHandle.getLayer() || 
+            std::static_pointer_cast<OffsetLayer>(_layerHandle.getLayer()));
+        return _layerHandle.getLayer();
+    }
+
+    void setLayer(std::shared_ptr<ContainerLayer> newLayer) {
+        // [TODO]: debug info
+        assert(!isRepaintBoundary());
+
+        _layerHandle.setLayer(newLayer);
+    }
+
     PipelineOwner* _owner = nullptr;
     bool _needsLayout = true;
     RenderObject* _relayoutBoundary = nullptr;
@@ -982,7 +982,7 @@ protected:
     int64_t _depth = 0;
     RenderObject* _parent = nullptr;
 
-    std::shared_ptr<Constraints> _constraints;
+    std::shared_ptr<const Constraints> _constraints;
 
     void _cleanRelayoutBoundary();
 
@@ -1059,6 +1059,8 @@ protected:
     }
 
     void _updateSemantics();
+
+    RenderObjectKind renderObjectKind;
 
 private:
     static void _cleanChildRelayoutBoundary(std::shared_ptr<RenderObject>);
@@ -1399,5 +1401,109 @@ private:
     std::shared_ptr<ChildType> _firstChild = nullptr;
     std::shared_ptr<ChildType> _lastChild = nullptr;
 };
+
+/// Generic mixin for render objects with one child.
+///
+/// Provides a child model for a render object subclass that has
+/// a unique child, which is accessible via the [child] getter.
+///
+/// This mixin is typically used to implement render objects created
+/// in a [SingleChildRenderObjectWidget].
+template<typename ChildType>
+class RenderObjectWithChild : public RenderObject {
+
+static_assert(std::is_base_of<RenderObject, ChildType>::value, "RenderObject Child must be a subclass of RenderObject");
+
+public:
+    /// Checks whether the given render object has the correct [runtimeType] to be
+    /// a child of this render object.
+    ///
+    /// Does nothing if assertions are disabled.
+    ///
+    /// Always returns true.
+    bool debugValidateChild(const RenderObject& child) {
+        // [TODO]: debug info
+        // assert(() {
+        //   if (child is! ChildType) {
+        //     throw FlutterError.fromParts(<DiagnosticsNode>[
+        //       ErrorSummary(
+        //         'A $runtimeType expected a child of type $ChildType but received a '
+        //         'child of type ${child.runtimeType}.',
+        //       ),
+        //       ErrorDescription(
+        //         'RenderObjects expect specific types of children because they '
+        //         'coordinate with their children during layout and paint. For '
+        //         'example, a RenderSliver cannot be the child of a RenderBox because '
+        //         'a RenderSliver does not understand the RenderBox layout protocol.',
+        //       ),
+        //       ErrorSpacer(),
+        //       DiagnosticsProperty<Object?>(
+        //         'The $runtimeType that expected a $ChildType child was created by',
+        //         debugCreator,
+        //         style: DiagnosticsTreeStyle.errorProperty,
+        //       ),
+        //       ErrorSpacer(),
+        //       DiagnosticsProperty<Object?>(
+        //         'The ${child.runtimeType} that did not match the expected child type '
+        //         'was created by',
+        //         child.debugCreator,
+        //         style: DiagnosticsTreeStyle.errorProperty,
+        //       ),
+        //     ]);
+        //   }
+        //   return true;
+        // }());
+        return true;
+    }
+
+    /// The render object's unique child.
+    std::shared_ptr<ChildType> getChild() { return _child; }
+
+    void setChild(std::shared_ptr<ChildType> value) {
+        if (_child) {
+            dropChild(*_child);
+        }
+        _child = value;
+        if (_child) {
+            adoptChild(*_child);
+        }
+    }
+
+    void attach(PipelineOwner* owner) override {
+        RenderObject::attach(owner);
+        if (_child) {
+            _child->attach(owner);
+        }
+    }
+
+    void detach() override {
+        RenderObject::detach();
+        if (_child) {
+            _child->detach();
+        }
+    }
+
+    void redepthChildren() override {
+        if (_child) {
+          redepthChild(_child);
+        }
+    }
+
+    void visitChildren(RenderObjectVisitor visitor) override {
+        if (_child) {
+          visitor(_child.get());
+        }
+    }
+
+    // [TODO] debug info
+    // @override
+    // List<DiagnosticsNode> debugDescribeChildren() {
+    //   return child != null ? <DiagnosticsNode>[child!.toDiagnosticsNode(name: 'child')] : <DiagnosticsNode>[];
+    // }
+
+protected:
+    std::shared_ptr<ChildType> _child;
+};
+
 
 } // namespace keels

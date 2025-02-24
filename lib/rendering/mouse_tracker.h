@@ -2,10 +2,13 @@
 #define RENDERING_MOUSE_TRACKER_H
 
 #include "external.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/gestures/hit_test.h"
 namespace keels {
+using MouseTrackerHitTest = std::function<HitTestResult(Offset& offset, int64_t viewId)>;
+
 class MouseTracker {
 public:
-    using MouseTrackerHitTest = std::function<HitTestResult(Offset offset, int64_t viewId)>;
     MouseTracker(MouseTrackerHitTest hitTestInView) : _hitTestInView(hitTestInView) {};
     void updateAllDevices() {
         // TODO

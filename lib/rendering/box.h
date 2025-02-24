@@ -176,7 +176,6 @@ public:
     static BoxConstraints expand(std::optional<double> width, std::optional<double> height);
 
     /// Creates box constraints that match the given view constraints.
-    /// [TODO]: wait for implementation for ViewConstraints
     static BoxConstraints fromViewConstraints(ViewConstraints constraints);
 
     /// The minimum width that satisfies the constraints.
@@ -800,7 +799,7 @@ public:
     virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) = 0;
 
     /// The box constraints most recently received from the parent.
-    const Constraints& constraints() const override;
+    std::shared_ptr<const Constraints> constraints() const override;
 
     /// Asserts that this render box meets its constraints.
     void debugAssertDoesMeetConstraints() const override;
