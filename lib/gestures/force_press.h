@@ -1,0 +1,89 @@
+#ifndef FLUTTER_LIB_GESTURES_FORCE_PRESS_H
+#define FLUTTER_LIB_GESTURES_FORCE_PRESS_H
+
+#include "recognizer.h"
+#include "events.h"
+#include <functional>
+#include <memory>
+
+namespace keels {
+
+enum class ForceState {
+    Ready,
+    Possible,
+    Accepted,
+    Started,
+    Peaked
+};
+
+/// 封装按压事件相关数据
+class ForcePressDetails {
+public:
+    // 主构造函数
+    ForcePressDetails(Offset global_pos, Offset local_pos, double pressure)
+        : global_(std::move(global_pos)),
+          local_(std::move(local_pos)),
+          pressure_(pressure) {}
+
+    // 委托构造函数：当未提供local位置时使用global位置
+    ForcePressDetails(Offset global_pos, double pressure)
+        : ForcePressDetails(std::move(global_pos), global_pos, pressure) {}
+
+    // 访问器 (全部返回const引用避免拷贝)
+    const Offset& globalPosition() const & noexcept { return global_; }
+    const Offset& localPosition() const & noexcept  { return local_; }
+    double pressure() const noexcept                { return pressure_; }
+
+    // 支持移动语义的访问器重载
+    Offset&& globalPosition() && noexcept          { return std::move(global_); }
+    Offset&& localPosition() && noexcept           { return std::move(local_); }
+
+private:
+    Offset global_;     // 全局坐标
+    Offset local_;      // 局部坐标
+    double pressure_;   // 标准化压力值 [0.0, 1.0]
+};
+
+
+using GestureForcePressStartCallback = std::function<void(const ForcePressDetails&)>;
+using GestureForcePressUpdateCallback = std::function<void(const ForcePressDetails&)>;
+using GestureForcePressPeakCallback = std::function<void(const ForcePressDetails&)>;
+using GestureForcePressEndCallback = std::function<void(const ForcePressDetails&)>;
+using GestureForceInterpolation = std::function<double(double, double, double)>;
+
+class ForcePressGestureRecognizer : public OneSequenceGestureRecognizer {
+public:
+    ForcePressGestureRecognizer(
+        double startPressure = 0.4,
+        double peakPressure = 0.85,
+        GestureForceInterpolation interpolation = &ForcePressGestureRecognizer::inverseLerp,
+        std::optional<std::string> debugOwner = std::nullopt
+    );
+
+    // Overridden methods
+    void addAllowedPointer(const PointerDownEvent& event) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event) override;
+    void acceptGesture(int pointer) override;
+    void rejectGesture(int pointer) override;
+
+    static double inverseLerp(double min, double max, double t);
+
+private:
+    void didStopTrackingLastPointer(int pointer) override;
+
+    double startPressure;
+    double peakPressure;
+    GestureForceInterpolation interpolation;
+    ForceState state = ForceState::Ready;
+    Offset lastPosition;
+    double lastPressure = 0.0;
+
+    GestureForcePressStartCallback onStart;
+    GestureForcePressUpdateCallback onUpdate;
+    GestureForcePressPeakCallback onPeak;
+    GestureForcePressEndCallback onEnd;
+};
+
+}   // namespace keels
+
+#endif // FLUTTER_LIB_GESTURES_FORCE_PRESS_H
