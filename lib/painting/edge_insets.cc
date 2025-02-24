@@ -342,7 +342,7 @@ int EdgeInsetsDirectional::hashCode() const {
 }
 
 EdgeInsets EdgeInsetsDirectional::resolve(TextDirection direction) const {
-    if (direction == TextDirection::rtl) {
+    if (direction == TextDirection::RTL) {
         return EdgeInsets(end_, top_, start_, bottom_);
     } else {
         return EdgeInsets(start_, top_, end_, bottom_);
@@ -488,7 +488,7 @@ int _MixedEdgeInsets::hashCode() const {
 }
 
 EdgeInsets _MixedEdgeInsets::resolve(TextDirection direction) const {
-    if (direction == TextDirection::rtl) {
+    if (direction == TextDirection::RTL) {
         return EdgeInsets(end_ + left_, top_, start_ + right_, bottom_);
     } else {
         return EdgeInsets(start_ + left_, top_, end_ + right_, bottom_);

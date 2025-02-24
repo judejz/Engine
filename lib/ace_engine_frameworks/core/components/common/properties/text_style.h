@@ -34,23 +34,23 @@
 namespace OHOS::Ace {
 // The normal weight is W400, the larger the number after W, the thicker the font will be.
 // BOLD is equal to W700 and NORMAL is equal to W400, lighter is W100, BOLDER is W900.
-enum class FontWeight {
-    W100 = 0,
-    W200,
-    W300,
-    W400,
-    W500,
-    W600,
-    W700,
-    W800,
-    W900,
-    BOLD,
-    NORMAL,
-    BOLDER,
-    LIGHTER,
-    MEDIUM,
-    REGULAR,
-};
+//enum class FontWeight {
+//    W100 = 0,
+//    W200,
+//    W300,
+//    W400,
+//    W500,
+//    W600,
+//    W700,
+//    W800,
+//    W900,
+//    BOLD,
+//    NORMAL,
+//    BOLDER,
+//    LIGHTER,
+//    MEDIUM,
+//    REGULAR,
+//};
 
 enum class FontStyle {
     NORMAL,
