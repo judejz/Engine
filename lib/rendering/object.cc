@@ -406,68 +406,73 @@ void RenderObject::reassemble()
     });
 }
 
+/// Release any resources held by this render object.
+///
+/// The object that creates a RenderObject is in charge of disposing it.
+/// If this render object has created any children directly, it must dispose
+/// of those children in this method as well. It must not dispose of any
+/// children that were created by some other object, such as
+/// a [RenderObjectElement]. Those children will be disposed when that
+/// element unmounts, which may be delayed if the element is moved to another
+/// part of the tree.
+///
+/// Implementations of this method must end with a call to the inherited
+/// method, as in `super.dispose()`.
+///
+/// The object is no longer usable after calling dispose.
 void RenderObject::dispose()
 {
     assert(!_debugDisposed && "Double dispose detected");
     if (kFlutterMemoryAllocationsEnabled) {
         FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
     }
+    _layerHandle.setLayer(nullptr);
 
-    // 释放图层资源 
-    // [TODO]
-    // _layerHandle.reset();
-
-    // 调试状态更新（仅调试模式编译）
-    auto debugBlock = [this]() -> bool {
+    assert([this]() -> bool {
         this->_debugDisposed = true;
         return true;
-    };
-    assert(debugBlock());
+    }());
 }
 
-bool RenderObject::debugDisposed() const
-{
-    bool disposed = false;
-#ifndef NDEBUG
-    disposed = _debugDisposed;
-#endif
-    return disposed;
-}
-
+/// Override to setup parent data correctly for your children.
+///
+/// You can call this function to set up the parent data for child before the
+/// child is added to the parent's child list.
 void RenderObject::setupParentData(RenderObject* child)
 {
+    // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);
     
     if (!dynamic_cast<ParentData*>(child->parentData.get())) {
-        // FIXME: 可能涉及多线程安全问题
-        child->parentData = std::make_unique<ParentData>();
+        child->parentData = std::make_shared<ParentData>();
     }
 }
 
-/// Original Dart comments preserved:
-/// Adjust depth of child nodes in the tree.
+/// Adjust the [depth] of the given [child] to be greater than this node's own
+/// [depth].
+///
+/// Only call this method from overrides of [redepthChildren].
 void RenderObject::redepthChild(RenderObject* child)
 {
-    assert(child->owner() == owner());
+    assert(child->getOwner() == getOwner());
     if (child->_depth <= _depth) {
         child->_depth = _depth + 1;
-        // FIXME: 递归调用可能存在栈溢出风险
-        // [TODO]
-        // child->redepthChildren();
+        child->redepthChildren();
     }
 }
 
 void RenderObject::adoptChild(RenderObject* child)
 {
     assert(child->_parent == nullptr);
-#ifndef NDEBUG
-    // 循环引用检测
-    RenderObject* node = this;
-    while (node->_parent != nullptr) {
-        node = node->_parent;
-        assert(node != child); // Prevent cyclic reference
-    }
-#endif
+
+    assert([&]() -> bool {
+        RenderObject* node = this;
+        while (node->getParent() != nullptr) {
+            node = node->getParent();
+        }
+        assert(node != child);
+        return true;
+    }());
 
     setupParentData(child);
     markNeedsLayout();
@@ -475,9 +480,8 @@ void RenderObject::adoptChild(RenderObject* child)
     markNeedsSemanticsUpdate();
 
     child->_parent = this;
-    if (_attached) {
-        // [TODO]
-        // child->attach(_owner);
+    if (attached()) {
+        child->attach(_owner);
     }
     redepthChild(child);
 }
@@ -535,20 +539,55 @@ bool RenderObject::debugNeedsLayout() {
     return result;
 }
 
+/// Mark this render object's layout information as dirty, and either register
+/// this object with its [PipelineOwner], or defer to the parent, depending on
+/// whether this object is a relayout boundary or not respectively.
+///
+/// ## Background
+///
+/// Rather than eagerly updating layout information in response to writes into
+/// a render object, we instead mark the layout information as dirty, which
+/// schedules a visual update. As part of the visual update, the rendering
+/// pipeline updates the render object's layout information.
+///
+/// This mechanism batches the layout work so that multiple sequential writes
+/// are coalesced, removing redundant computation.
+///
+/// If a render object's parent indicates that it uses the size of one of its
+/// render object children when computing its layout information, this
+/// function, when called for the child, will also mark the parent as needing
+/// layout. In that case, since both the parent and the child need to have
+/// their layout recomputed, the pipeline owner is only notified about the
+/// parent; when the parent is laid out, it will call the child's [layout]
+/// method and thus the child will be laid out as well.
+///
+/// Once [markNeedsLayout] has been called on a render object,
+/// [debugNeedsLayout] returns true for that render object until just after
+/// the pipeline owner has called [layout] on the render object.
+///
+/// ## Special cases
+///
+/// Some subclasses of [RenderObject], notably [RenderBox], have other
+/// situations in which the parent needs to be notified if the child is
+/// dirtied (e.g., if the child's intrinsic dimensions or baseline changes).
+/// Such subclasses override markNeedsLayout and either call
+/// `super.markNeedsLayout()`, in the normal case, or call
+/// [markParentNeedsLayout], in the case where the parent needs to be laid out
+/// as well as the child.
+///
+/// If [sizedByParent] has changed, calls
+/// [markNeedsLayoutForSizedByParentChange] instead of [markNeedsLayout].
 void RenderObject::markNeedsLayout() {
+    // TODO: implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations && "Should not perform mutations during layout");
 
-    // 实现细节注释：快速返回优化
     if (_needsLayout) {
-        // [TODO]
-        // assert([this]() {
-        //     // 调试专用断言逻辑
-        //     return _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
-        // }() && "Subtree relayout root already marked");
+        assert([this]() -> bool {
+            return _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
+        }());
         return;
     }
 
-    // 实现细节注释：处理无重布局边界的情况
     if (_relayoutBoundary == nullptr) {
         _needsLayout = true;
         if (getParent() != nullptr) {
@@ -560,44 +599,75 @@ void RenderObject::markNeedsLayout() {
         return;
     }
 
-    // 实现细节注释：根据重布局边界决定传播策略
     if (_relayoutBoundary != this) {
         markParentNeedsLayout();
     } else {
         _needsLayout = true;
-        // [TODO]
-        // if (owner() != nullptr) {
-        //     assert([this]() {
-        //         if (debugPrintMarkNeedsLayoutStacks) {
-        //             std::cerr << "markNeedsLayout() called for " << this << std::endl;
-        //             // FIXME: 这里可能需要实现更完整的堆栈打印逻辑
-        //         }
-        //         return true;
-        //     }());
+        if (getOwner() != nullptr) {
+            assert([this]() {
+                if (debugPrintMarkNeedsLayoutStacks) {
+                    std::cerr << "markNeedsLayout() called for " << this << std::endl;
+                }
+                return true;
+            }());
 
-        //     // FIXME: 直接添加可能造成重复插入，建议使用有序容器优化
-        //     owner()->_nodesNeedingLayout.push_back(this);
-        //     owner()->requestVisualUpdate();
-        // }
+            // FIXME: 直接添加可能造成重复插入，建议使用有序容器优化
+            getOwner()->_nodesNeedingLayout.push_back(this);
+            getOwner()->requestVisualUpdate();
+        }
     }
 }
 
+bool RenderObject::_debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout() { 
+    if (_relayoutBoundary == nullptr) { 
+        // We don't know where our relayout boundary is yet.
+        return true; 
+    } 
+    RenderObject* node = this;
+    assert(node != nullptr); 
+    while (node != _relayoutBoundary) { 
+        assert(node->_relayoutBoundary == _relayoutBoundary); 
+        assert(node->getParent() != nullptr); 
+        node = node->getParent(); 
+        if (!node->_needsLayout && !node->_debugDoingThisLayout) { 
+            return false; 
+        } 
+    } 
+    assert(node->_relayoutBoundary == node); 
+    return true; 
+}
+
+/// Mark this render object's layout information as dirty, and then defer to
+/// the parent.
+///
+/// This function should only be called from [markNeedsLayout] or
+/// [markNeedsLayoutForSizedByParentChange] implementations of subclasses that
+/// introduce more reasons for deferring the handling of dirty layout to the
+/// parent. See [markNeedsLayout] for details.
+///
+/// Only call this if [parent] is not null.
 void RenderObject::markParentNeedsLayout() {
-    assert(_debugCanPerformMutations && "Should not perform mutations during layout");
+    assert(_debugCanPerformMutations);
     _needsLayout = true;
-    assert(getParent() != nullptr && "Parent must not be null");
+    assert(this->getParent() != nullptr);
+    RenderObject* parent = this->getParent();
 
-    // 实现细节注释：处理布局回调期间的边界情况
     if (!_doingThisLayoutWithCallback) {
-        getParent()->markNeedsLayout();
+        parent->markNeedsLayout();
     } else {
-        assert(getParent()->_debugDoingThisLayout && "Parent should be in layout");
+        assert(parent->_debugDoingThisLayout);
     }
 
-    // 双重检查父节点一致性
-    assert(getParent() == this->getParent() && "Parent changed during layout propagation");
+    assert(parent == this->getParent());
 }
 
+/// Mark this render object's layout information as dirty (like
+/// [markNeedsLayout]), and additionally also handle any necessary work to
+/// handle the case where [sizedByParent] has changed value.
+///
+/// This should be called whenever [sizedByParent] might have changed.
+///
+/// Only call this if [parent] is not null.
 void RenderObject::markNeedsLayoutForSizedByParentChange() {
     markNeedsLayout();
     markParentNeedsLayout();
@@ -615,9 +685,8 @@ void RenderObject::_propagateRelayoutBoundary() {
         return;
     }
 
-    // 实现细节注释：从父节点继承重布局边界
     auto* parentRelayoutBoundary = getParent() ? getParent()->_relayoutBoundary : nullptr;
-    assert(parentRelayoutBoundary != nullptr && "Parent relayout boundary must exist");
+    assert(parentRelayoutBoundary != nullptr);
 
     if (parentRelayoutBoundary != _relayoutBoundary) {
         _relayoutBoundary = parentRelayoutBoundary;
@@ -625,6 +694,7 @@ void RenderObject::_propagateRelayoutBoundary() {
     }
 }
 
+// Reduces closure allocation for visitChildren use cases.
 void RenderObject::_cleanChildRelayoutBoundary(RenderObject* child) {
     child->_cleanRelayoutBoundary();
 }
@@ -634,237 +704,230 @@ void RenderObject::_propagateRelayoutBoundaryToChild(RenderObject* child) {
 }
 
 void RenderObject::scheduleInitialLayout() {
-// [TODO]
-//     assert(!_debugDisposed);
-//     assert(attached);
-//     // 原Dart代码：assert(parent is! RenderObject)
-//     assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
-//     assert(owner() != nullptr);
-// #ifdef DEBUG
-//     assert(!owner()->_debugDoingLayout);
-// #endif
-//     assert(_relayoutBoundary == nullptr);
+    assert(!_debugDisposed);
+    assert(attached());
+    assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
+    assert(getOwner() != nullptr);
+    assert(!getOwner()->_debugDoingLayout);
+    assert(_relayoutBoundary == nullptr);
 
-//     _relayoutBoundary = this;
+    _relayoutBoundary = this;
 
-// #ifdef DEBUG
-//     // 原Dart assert闭包内的代码
-//     _debugCanParentUseSize = false;
-// #endif
+    assert([&]() -> bool {
+      _debugCanParentUseSize = false;
+      return true;
+    }());
 
-//     // FIXME：直接操作容器可能影响性能，考虑使用更高效的数据结构
-//     // [TODO]
-//     // owner()->_nodesNeedingLayout.add(this);  // 假设Owner类有对应的add方法
+    getOwner()->_nodesNeedingLayout.push_back(this);
 }
 
+RenderObject* RenderObject::_debugActiveLayout = nullptr;
+RenderObject* RenderObject::_debugActivePaint = nullptr;
+bool RenderObject::debugCheckingIntrinsics = false;
+
 void RenderObject::_layoutWithoutResize() {
-    assert(_relayoutBoundary == this && "布局边界校验失败");
+    assert(_relayoutBoundary == this);
     RenderObject* debugPreviousActiveLayout = nullptr;
+    assert(!_debugMutationsLocked);
+    assert(!_doingThisLayoutWithCallback);
+    assert(_debugCanParentUseSize.has_value());
 
-    // 调试断言区块
-    // [TODO]
-    // DEBUG_ASSERT([&]() {
-    //     _debugMutationsLocked = true;
-    //     _doingThisLayoutWithCallback = true;
-    //     debugPreviousActiveLayout = debugActiveLayout;
-    //     debugActiveLayout = this;
-    //     if (debugPrintLayouts) {
-    //         printf("Laying out (without resize) %p\n", this);
-    //     }
-    //     return true;
-    // }());
+    assert([&]() {
+        _debugMutationsLocked = true;
+        _debugDoingThisLayout = true;
+        debugPreviousActiveLayout = _debugActiveLayout;
+        _debugActiveLayout = this;
+        if (debugPrintLayouts) {
+            printf("Laying out (without resize) %p\n", this);
+        }
+        return true;
+    }());
 
-    // try {
-    //     performLayout();
-    //     markNeedsSemanticsUpdate();
-    // } catch (const std::exception& e) {
-    //     // FIXME: stacktrace捕获在C++23前非标准，需确认跨平台实现方式
-    //     // [TODO]
-    //     // _reportException("performLayout", e, std::stacktrace::current());
-    // }
+    // [TODO]: try-catch do not support now
+    performLayout();
+    markNeedsSemanticsUpdate();
 
-    // 调试状态恢复
-    // [TODO]
-    // DEBUG_ASSERT([&]() {
-    //     debugActiveLayout = debugPreviousActiveLayout;
-    //     doingThisLayoutWithCallback_ = false;
-    //     debugMutationsLocked_ = false;
-    //     return true;
-    // }());
+    assert([&]() {
+        _debugActiveLayout = debugPreviousActiveLayout;
+        _debugDoingThisLayout = false;
+        _debugMutationsLocked = false;
+        return true;
+    }());
 
     _needsLayout = false;
     markNeedsPaint();
 }
 
-// [TODO]
-// void RenderObject::layout(const Constraints& constraints, bool parentUsesSize) {
-//     assert(!_debugDisposed && "对象已被释放");
+/// Compute the layout for this render object.
+///
+/// This method is the main entry point for parents to ask their children to
+/// update their layout information. The parent passes a constraints object,
+/// which informs the child as to which layouts are permissible. The child is
+/// required to obey the given constraints.
+///
+/// If the parent reads information computed during the child's layout, the
+/// parent must pass true for `parentUsesSize`. In that case, the parent will
+/// be marked as needing layout whenever the child is marked as needing layout
+/// because the parent's layout information depends on the child's layout
+/// information. If the parent uses the default value (false) for
+/// `parentUsesSize`, the child can change its layout information (subject to
+/// the given constraints) without informing the parent.
+///
+/// Subclasses should not override [layout] directly. Instead, they should
+/// override [performResize] and/or [performLayout]. The [layout] method
+/// delegates the actual work to [performResize] and [performLayout].
+///
+/// The parent's [performLayout] method should call the [layout] of all its
+/// children unconditionally. It is the [layout] method's responsibility (as
+/// implemented here) to return early if the child does not need to do any
+/// work to update its layout information.
+void RenderObject::layout(std::shared_ptr<Constraints> constraints, bool parentUsesSize) {
+    assert(!_debugDisposed);
 
-//     // 性能分析区块
-//     if (!kReleaseMode && debugProfileLayoutsEnabled) {
-//         DEBUG_ASSERT([&]() {
-//             if (debugEnhanceLayoutTimelineArguments) {
-//                 // FIXME: 需要实现诊断参数生成逻辑
-//             }
-//             return true;
-//         }());
-//         FlutterTimeline_startSync(typeid(*this).name());
-//     }
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode && debugProfileLayoutsEnabled) {
+    //     DEBUG_ASSERT([&]() {
+    //         if (debugEnhanceLayoutTimelineArguments) {
+    //             // FIXME: 需要实现诊断参数生成逻辑
+    //         }
+    //         return true;
+    //     }());
+    //     FlutterTimeline_startSync(typeid(*this).name());
+    // }
 
-//     // 约束验证
-//     constraints().debugAssertIsValid([this]() {
-//         auto stack = collectDebugStackInfo();
-//         const std::regex layoutFrameRegex(R"(^#[0-9]+ +Render(?:Object|Box)\.layout \()");
-//         const std::regex targetFrameRegex(R"(^#[0-9]+ +(.+)$)");
+    // [TODO]: debug do not support now
+    // constraints().debugAssertIsValid([this]() {
+    //     auto stack = collectDebugStackInfo();
+    //     const std::regex layoutFrameRegex(R"(^#[0-9]+ +Render(?:Object|Box)\.layout \()");
+    //     const std::regex targetFrameRegex(R"(^#[0-9]+ +(.+)$)");
 
-//         for (size_t i = 0; i < stack.size(); ++i) {
-//             if (std::regex_search(stack[i], layoutFrameRegex)) {
-//                 size_t targetFrame = i + 1;
-//                 if (targetFrame < stack.size()) {
-//                     std::smatch match;
-//                     if (std::regex_match(stack[targetFrame], match, targetFrameRegex)) {
-//                         return std::vector<std::string>{
-//                             "These invalid constraints were provided to " + 
-//                             std::string(typeid(*this).name()) +
-//                             "'s layout() function by:\n" +
-//                             (match.size() > 1 ? match[1].str() : stack[targetFrame])
-//                         };
-//                     }
-//                 }
-//             }
-//         }
-//         return std::vector<std::string>{};
-//     });
+    //     for (size_t i = 0; i < stack.size(); ++i) {
+    //         if (std::regex_search(stack[i], layoutFrameRegex)) {
+    //             size_t targetFrame = i + 1;
+    //             if (targetFrame < stack.size()) {
+    //                 std::smatch match;
+    //                 if (std::regex_match(stack[targetFrame], match, targetFrameRegex)) {
+    //                     return std::vector<std::string>{
+    //                         "These invalid constraints were provided to " + 
+    //                         std::string(typeid(*this).name()) +
+    //                         "'s layout() function by:\n" +
+    //                         (match.size() > 1 ? match[1].str() : stack[targetFrame])
+    //                     };
+    //                 }
+    //             }
+    //         }
+    //     }
+    //     return std::vector<std::string>{};
+    // });
 
-//     assert(!_debugDoingThisResize);
-//     assert(!_debugDoingThisLayout);
+    assert(!_debugDoingThisResize);
+    assert(!_debugDoingThisLayout);
 
-//     const bool isRelayoutBoundary = !parentUsesSize || sizedByParent || 
-//                                   constraints.isTight() || 
-//                                   dynamic_cast<RenderObject*>(parent) == nullptr;
-//     RenderObject* relayoutBoundary = isRelayoutBoundary ? 
-//         this : 
-//         static_cast<RenderObject*>(parent)->_relayoutBoundary;
+    const bool isRelayoutBoundary = !parentUsesSize || sizedByParent() || 
+                                  constraints->isTight() || 
+                                  dynamic_cast<RenderObject*>(getParent()) == nullptr;
+    assert(getParent() != nullptr);
+    RenderObject* relayoutBoundary = isRelayoutBoundary ? 
+        this : 
+        getParent()->_relayoutBoundary;
 
-//     DEBUG_ASSERT([&]() {
-//         _debugCanParentUseSize = parentUsesSize;
-//         return true;
-//     }());
+    assert([&]() {
+        _debugCanParentUseSize = parentUsesSize;
+        return true;
+    }());
 
-//     if (!_needsLayout && constraints() == *_constraints) {
-//         DEBUG_ASSERT([&]() {
-//             _debugDoingThisResize = sizedByParent;
-//             _debugDoingThisLayout = !sizedByParent;
-//             auto* prevLayout = _debugActiveLayout;
-//             _debugActiveLayout = this;
-//             debugResetSize();
-//             _debugActiveLayout = prevLayout;
-//             _debugDoingThisLayout = false;
-//             _debugDoingThisResize = false;
-//             return true;
-//         }());
+    if (!_needsLayout && constraints.get() == _constraints.get()) {
+        assert([&]() {
+            // in case parentUsesSize changed since the last invocation, set size
+            // to itself, so it has the right internal debug values.
+            _debugDoingThisResize = sizedByParent();
+            _debugDoingThisLayout = !sizedByParent();
+            auto debugPreviousActiveLayout = _debugActiveLayout;
+            _debugActiveLayout = this;
+            debugResetSize();
+            _debugActiveLayout = debugPreviousActiveLayout;
+            _debugDoingThisLayout = false;
+            _debugDoingThisResize = false;
+            return true;
+        }());
 
-//         if (relayoutBoundary != _relayoutBoundary) {
-//             _relayoutBoundary = relayoutBoundary;
-//             visitChildren([this](RenderObject* child) {
-//                 _propagateRelayoutBoundaryToChild(child);
-//             });
-//         }
+        if (relayoutBoundary != _relayoutBoundary) {
+            _relayoutBoundary = relayoutBoundary;
+            visitChildren(_propagateRelayoutBoundaryToChild);
+        }
 
-//         if (!kReleaseMode && debugProfileLayoutsEnabled) {
-//             FlutterTimeline_finishSync();
-//         }
-//         return;
-//     }
+        // [TODO]: debug do not support now
+        // if (!kReleaseMode && debugProfileLayoutsEnabled) {
+        //     FlutterTimeline_finishSync();
+        // }
+        return;
+    }
 
-//     _constraints = std::make_unique<Constraints>(constraints);
-//     if (_relayoutBoundary && relayoutBoundary != _relayoutBoundary) {
-//         visitChildren([this](RenderObject* child) {
-//             _cleanChildRelayoutBoundary(child);
-//         });
-//     }
-//     _relayoutBoundary = relayoutBoundary;
+    _constraints = constraints;
+    if (_relayoutBoundary && relayoutBoundary != _relayoutBoundary) {
+        // The local relayout boundary has changed, must notify children in case
+        // they also need updating. Otherwise, they will be confused about what
+        // their actual relayout boundary is later.
+        visitChildren(_cleanChildRelayoutBoundary);
+    }
+    _relayoutBoundary = relayoutBoundary;
 
-//     DEBUG_ASSERT([&]() {
-//         _debugMutationsLocked = true;
-//         if (debugPrintLayouts) {
-//             printf("Laying out (%s) %p\n", 
-//                   sizedByParent ? "with separate resize" : "with resize allowed", 
-//                   this);
-//         }
-//         return true;
-//     }());
+    assert([&]() {
+        _debugMutationsLocked = true;
+        // [TODO]: debug do not support now
+        // if (debugPrintLayouts) {
+        //     printf("Laying out (%s) %p\n", 
+        //           sizedByParent ? "with separate resize" : "with resize allowed", 
+        //           this);
+        // }
+        return true;
+    }());
 
-//     if (sizedByParent) {
-//         DEBUG_ASSERT([&]() {
-//             _debugDoingThisResize = true;
-//             return true;
-//         }());
-//         try {
-//             performResize();
-//             DEBUG_ASSERT([&]() {
-//                 debugAssertDoesMeetConstraints();
-//                 return true;
-//             }());
-//         } catch (const std::exception& e) {
-//             _reportException("performResize", e, std::stacktrace::current());
-//         }
-//         DEBUG_ASSERT([&]() {
-//             _debugDoingThisResize = false;
-//             return true;
-//         }());
-//     }
+    if (sizedByParent()) {
+        assert([&]() {
+            _debugDoingThisResize = true;
+            return true;
+        }());
+        performResize();
+        assert([&]() {
+            debugAssertDoesMeetConstraints();
+            return true;
+        }());
+        assert([&]() {
+            _debugDoingThisResize = false;
+            return true;
+        }());
+    }
 
-//     RenderObject* debugPreviousActiveLayout = nullptr;
-//     DEBUG_ASSERT([&]() {
-//         _debugDoingThisLayout = true;
-//         debugPreviousActiveLayout = _debugActiveLayout;
-//         _debugActiveLayout = this;
-//         return true;
-//     }());
+    RenderObject* debugPreviousActiveLayout = nullptr;
+    assert([&]() {
+        _debugDoingThisLayout = true;
+        debugPreviousActiveLayout = _debugActiveLayout;
+        _debugActiveLayout = this;
+        return true;
+    }());
 
-//     try {
-//         performLayout();
-//         markNeedsSemanticsUpdate();
-//         DEBUG_ASSERT([&]() {
-//             debugAssertDoesMeetConstraints();
-//             return true;
-//         }());
-//     } catch (const std::exception& e) {
-//         _reportException("performLayout", e, std::stacktrace::current());
-//     }
+    performLayout();
+    markNeedsSemanticsUpdate();
+    assert([&]() {
+        debugAssertDoesMeetConstraints();
+        return true;
+    }());
+    assert([&]() {
+        _debugActiveLayout = debugPreviousActiveLayout;
+        _debugDoingThisLayout = false;
+        _debugMutationsLocked = false;
+        return true;
+    }());
 
-//     DEBUG_ASSERT([&]() {
-//         _debugActiveLayout = debugPreviousActiveLayout;
-//         _debugDoingThisLayout = false;
-//         _debugMutationsLocked = false;
-//         return true;
-//     }());
+    _needsLayout = false;
+    markNeedsPaint();
 
-//     _needsLayout = false;
-//     markNeedsPaint();
-
-//     if (!kReleaseMode && debugProfileLayoutsEnabled) {
-//         FlutterTimeline_finishSync();
-//     }
-// }
-
-// // 辅助方法实现
-// std::vector<std::string> RenderObject::collectDebugStackInfo() const {
-//     std::stringstream ss;
-//     ss << std::stacktrace::current();
-//     return splitStackTrace(ss.str());
-// }
-
-// std::vector<std::string> RenderObject::splitStackTrace(const std::string& stack) {
-//     std::vector<std::string> lines;
-//     std::string line;
-//     std::istringstream iss(stack);
-//     while (std::getline(iss, line)) {
-//         lines.push_back(line);
-//     }
-//     return lines;
-// }
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode && debugProfileLayoutsEnabled) {
+    //     FlutterTimeline_finishSync();
+    // }
+}
 
 void RenderObject::_updateCompositingBits() {
     if (!_needsCompositingBitsUpdate) return;
@@ -883,13 +946,17 @@ void RenderObject::_updateCompositingBits() {
         _needsCompositing = true;
     }
 
+    // If a node was previously a repaint boundary, but no longer is one, then
+    // regardless of its compositing state we need to find a new parent to
+    // paint from. To do this, we mark it clean again so that the traversal
+    // in markNeedsPaint is not short-circuited. It is removed from _nodesNeedingPaint
+    // so that we do not attempt to paint from it after locating a parent.
     if (!isRepaintBoundary() && _wasRepaintBoundary) {
         _needsPaint = false;
         _needsCompositedLayerUpdate = false;
-        if (owner()) {
-            // [TODO]
-            // auto& nodes = owner()->_nodesNeedingPaint;
-            // nodes.erase(std::remove(nodes.begin(), nodes.end(), this), nodes.end());
+        if (getOwner()) {
+            getOwner()->_nodesNeedingPaint.erase(std::remove(
+                getOwner()->_nodesNeedingPaint.begin(), getOwner()->_nodesNeedingPaint.end(), this), getOwner()->_nodesNeedingPaint.end());
         }
         _needsCompositingBitsUpdate = false;
         markNeedsPaint();
@@ -903,110 +970,129 @@ void RenderObject::_updateCompositingBits() {
 
 void RenderObject::markNeedsPaint() {
     assert(!_debugDisposed);
-    // [TODO]
-    // assert(owner() == nullptr || owner()->debugDoingPaint);
-    // if (_needsPaint) return;
-    // _needsPaint = true;
+    assert(getOwner() == nullptr || getOwner()->debugDoingPaint());
+    if (_needsPaint) return;
+    _needsPaint = true;
 
-    // if (isRepaintBoundary && _wasRepaintBoundary) {
-    //     // Debug assertion block
-    //     if (debugPrintMarkNeedsPaintStacks) {
-    //         debugPrintStack("markNeedsPaint() called for " + describeForError());
-    //     }
+    if (isRepaintBoundary() && _wasRepaintBoundary) {
+        assert([&]() {
+            // [TODO]: debug do not support now
+            // if (debugPrintMarkNeedsPaintStacks) {
+            //     debugPrintStack("markNeedsPaint() called for " + describeForError());
+            // }
+            return true;
+        }());
         
-    //     assert(_layerHandle.is<OffsetLayer>());
+    assert(static_cast<OffsetLayer*>(_layerHandle.getLayer().get()) != nullptr);
+    
+    if (getOwner()) {
+        getOwner()->_nodesNeedingPaint.push_back(this);
+        getOwner()->requestVisualUpdate();
+    }
+    } else if (auto parentObj = dynamic_cast<RenderObject*>(getParent())) {
+        parentObj->markNeedsPaint();
+    } else {
+        assert([&]() {
+            // [TODO]: debug do not support now
+            // if (debugPrintMarkNeedsPaintStacks) {
+            //     debugPrintStack("markNeedsPaint() called for " + describeForError());
+            // }
+            return true;
+        }());
         
-    //     if (owner) {
-    //         owner->_nodesNeedingPaint.push_back(this);
-    //         owner->requestVisualUpdate();
-    //     }
-    // } else if (auto parentObj = dynamic_cast<RenderObject*>(parent)) {
-    //     parentObj->markNeedsPaint();
-    // } else {
-    //     if (debugPrintMarkNeedsPaintStacks) {
-    //         debugPrintStack("markNeedsPaint() called for " + describeForError() + " (root of render tree)");
-    //     }
-        
-    //     if (owner) {
-    //         owner->requestVisualUpdate();
-    //     }
-    // }
+        if (getOwner()) {
+            getOwner()->requestVisualUpdate();
+        }
+    }
 }
 
 void RenderObject::markNeedsCompositedLayerUpdate() {
-    // [TODO]
-    // assert(!_debugDisposed);
-    // assert(owner() == nullptr || !owner()->debugDoingPaint);
+    assert(!_debugDisposed);
+    assert(getOwner() == nullptr || !getOwner()->debugDoingPaint());
     
-    // if (_needsCompositedLayerUpdate || _needsPaint) return;
-    // _needsCompositedLayerUpdate = true;
+    if (_needsCompositedLayerUpdate || _needsPaint) return;
+    _needsCompositedLayerUpdate = true;
 
-    // if (isRepaintBoundary() && _wasRepaintBoundary) {
-    //     assert(_layerHandle.layer != nullptr);
+    // If this was not previously a repaint boundary it will not have
+    // a layer we can paint from.
+    if (isRepaintBoundary() && _wasRepaintBoundary) {
+        // If we always have our own layer, then we can just repaint
+        // ourselves without involving any other nodes.
+        assert(_layerHandle.getLayer() != nullptr);
         
-    //     if (owner()) {
-    //         owner()->_nodesNeedingPaint.push_back(this);
-    //         owner()->requestVisualUpdate();
-    //     }
-    // } else {
-    //     markNeedsPaint();
-    // }
+        if (getOwner()) {
+            getOwner()->_nodesNeedingPaint.push_back(this);
+            getOwner()->requestVisualUpdate();
+        }
+    } else {
+        markNeedsPaint();
+    }
 }
 
+// Called when flushPaint() tries to make us paint but our layer is detached.
+// To make sure that our subtree is repainted when it's finally reattached,
+// even in the case where some ancestor layer is itself never marked dirty, we
+// have to mark our entire detached subtree as dirty and needing to be
+// repainted. That way, we'll eventually be repainted.
 void RenderObject::_skippedPaintingOnLayer() {
-    // [TODO]
-    // assert(attached);
-    // assert(isRepaintBoundary);
-    // assert(_needsPaint || _needsCompositedLayerUpdate);
-    // assert(_layerHandle.layer && !_layerHandle.layer->attached);
+    assert(attached());
+    assert(isRepaintBoundary());
+    assert(_needsPaint || _needsCompositedLayerUpdate);
+    assert(_layerHandle.getLayer() && !_layerHandle.getLayer()->getAttached());
 
-    // RenderObject* node = parent;
-    // while (node) {
-    //     if (node->isRepaintBoundary) {
-    //         if (!node->_layerHandle.layer) break;
-    //         if (node->_layerHandle.layer->attached) break;
-    //         node->_needsPaint = true;
-    //     }
-    //     node = node->parent;
-    // }
+    RenderObject* node = getParent();
+    while (dynamic_cast<RenderObject*>(node) != nullptr) {
+        if (node->isRepaintBoundary()) {
+            if (!node->_layerHandle.getLayer()) break;
+            if (node->_layerHandle.getLayer()->getAttached()) break;
+            node->_needsPaint = true;
+        }
+        node = node->getParent();
+    }
 }
 
+/// Bootstrap the rendering pipeline by scheduling the very first paint.
+///
+/// Requires that this render object is attached, is the root of the render
+/// tree, and has a composited layer.
+///
+/// See [RenderView] for an example of how this function is used.
 void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLayer) {
-// [TODO]
-//     assert(rootLayer->attached);
-//     assert(attached);
-//     assert(dynamic_cast<RenderObject*>(parent) == nullptr);
-//     assert(!owner->debugDoingPaint);
-//     assert(isRepaintBoundary);
-//     assert(!_layerHandle.layer);
+    assert(rootLayer->getAttached());
+    assert(attached());
+    assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
+    assert(!getOwner()->_debugDoingPaint);
+    assert(isRepaintBoundary());
+    assert(!_layerHandle.getLayer());
     
-//     _layerHandle.layer = std::move(rootLayer);
-//     assert(_needsPaint);
-//     owner->_nodesNeedingPaint.push_back(this);
+    _layerHandle.getLayer() = rootLayer;
+    assert(_needsPaint);
+    getOwner()->_nodesNeedingPaint.push_back(this);
 }
 
+/// Replace the layer. This is only valid for the root of a render
+/// object subtree (whatever object [scheduleInitialPaint] was
+/// called on).
+///
+/// This might be called if, e.g., the device pixel ratio changed.
 void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
-// [TODO]
-//     assert(!_debugDisposed);
-//     assert(rootLayer->attached);
-//     assert(attached);
-//     assert(dynamic_cast<RenderObject*>(parent) == nullptr);
-//     assert(!owner->debugDoingPaint);
-//     assert(isRepaintBoundary);
-//     assert(_layerHandle.layer);
+    assert(!_debugDisposed);
+    assert(rootLayer->getAttached());
+    assert(attached());
+    assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
+    assert(!getOwner()->debugDoingPaint());
+    assert(isRepaintBoundary());
+    assert(_layerHandle.getLayer() != nullptr);
     
-//     _layerHandle.layer->detach();
-//     _layerHandle.layer = std::move(rootLayer);
-//     markNeedsPaint();
+    _layerHandle.getLayer()->detach();
+    _layerHandle.getLayer() = rootLayer;
+    markNeedsPaint();
 }
 
 void RenderObject::_paintWithContext(PaintingContext& context, const Offset& offset) {
-// [TODO]
-//     // Assert that the object has not been disposed
-//     assert(!_debugDisposed);
+    assert(!_debugDisposed);
 
-//     // Check for reentrant painting
-//     // FIXME: 异常构造可能影响性能，建议在release模式下移除错误信息构造
+// [TODO]: debug do not support now
 //     assert(([this]() {
 //         if (_debugDoingThisPaint) {
 //             std::vector<std::unique_ptr<DiagnosticsNode>> nodes;
@@ -1023,11 +1109,18 @@ void RenderObject::_paintWithContext(PaintingContext& context, const Offset& off
 //         return true;
 //     })());
 
-//     if (_needsLayout) {
-//         return;
-//     }
+    // If we still need layout, then that means that we were skipped in the
+    // layout phase and therefore don't need painting. We might not know that
+    // yet (that is, our layer might not have been detached yet), because the
+    // same node that skipped us in layout is above us in the tree (obviously)
+    // and therefore may not have had a chance to paint yet (since the tree
+    // paints in reverse order). In particular this will happen if they have
+    // a different layer, because there's a repaint boundary between us.
+    if (_needsLayout) {
+        return;
+    }
 
-//     // Profile painting in debug mode
+// [TODO]: debug do not support now
 //     bool debugProfilePaintsEnabled = !kReleaseMode && debugProfilePaintsEnabled;
 //     std::map<std::string, std::string> debugTimelineArguments;
 //     if (debugProfilePaintsEnabled) {
@@ -1043,351 +1136,388 @@ void RenderObject::_paintWithContext(PaintingContext& context, const Offset& off
 //         );
 //     }
 
-//     // Validate compositing bits
-//     // FIXME: 多层嵌套断言可能影响性能
-//     assert(([this]() {
-//         if (_needsCompositingBitsUpdate) {
-//             if (auto parent = dynamic_cast<RenderObject*>(this->parent)) {
-//                 bool visitedByParent = false;
-//                 parent->visitChildren([this, &visitedByParent](RenderObject* child) {
-//                     if (child == this) {
-//                         visitedByParent = true;
-//                     }
-//                 });
-//                 if (!visitedByParent) {
-//                     std::vector<std::unique_ptr<DiagnosticsNode>> nodes;
-//                     nodes.emplace_back(new ErrorSummary(
-//                         "A RenderObject was not visited by the parent's visitChildren "
-//                         "during paint."));
-//                     nodes.emplace_back(parent->describeForError("The parent was"));
-//                     nodes.emplace_back(describeForError("The child that was not visited was"));
-//                     nodes.emplace_back(new ErrorDescription(
-//                         "A RenderObject with children must implement visitChildren and "
-//                         "call the visitor exactly once for each child; it also should not "
-//                         "paint children that were removed with dropChild."));
-//                     nodes.emplace_back(new ErrorHint(
-//                         "This usually indicates an error in the Flutter framework itself."));
-//                     throw FlutterError(std::move(nodes));
-//                 }
-//             }
-//             std::vector<std::unique_ptr<DiagnosticsNode>> nodes;
-//             nodes.emplace_back(new ErrorSummary(
-//                 "Tried to paint a RenderObject before its compositing bits were "
-//                 "updated."));
-//             nodes.emplace_back(describeForError(
-//                 "The following RenderObject was marked as having dirty compositing "
-//                 "bits at the time that it was painted"));
-//             nodes.emplace_back(new ErrorDescription(
-//                 "A RenderObject that still has dirty compositing bits cannot be "
-//                 "painted because this indicates that the tree has not yet been "
-//                 "properly configured for creating the layer tree."));
-//             nodes.emplace_back(new ErrorHint(
-//                 "This usually indicates an error in the Flutter framework itself."));
-//             throw FlutterError(std::move(nodes));
-//         }
-//         return true;
-//     })());
+    assert(([this]() {
+        if (_needsCompositingBitsUpdate) {
+            if (auto parent = dynamic_cast<RenderObject*>(this->getParent())) {
+                bool visitedByParent = false;
+                parent->visitChildren([this, &visitedByParent](RenderObject* child) {
+                    if (child == this) {
+                        visitedByParent = true;
+                    }
+                });
+                if (!visitedByParent) {
+                    // [TODO]: debug do not support now
+                    // std::vector<std::unique_ptr<DiagnosticsNode>> nodes;
+                    // nodes.emplace_back(new ErrorSummary(
+                    //     "A RenderObject was not visited by the parent's visitChildren "
+                    //     "during paint."));
+                    // nodes.emplace_back(parent->describeForError("The parent was"));
+                    // nodes.emplace_back(describeForError("The child that was not visited was"));
+                    // nodes.emplace_back(new ErrorDescription(
+                    //     "A RenderObject with children must implement visitChildren and "
+                    //     "call the visitor exactly once for each child; it also should not "
+                    //     "paint children that were removed with dropChild."));
+                    // nodes.emplace_back(new ErrorHint(
+                    //     "This usually indicates an error in the Flutter framework itself."));
+                    // throw FlutterError(std::move(nodes));
+                }
+            }
+            // [TODO]: debug do not support now
+            // std::vector<std::unique_ptr<DiagnosticsNode>> nodes;
+            // nodes.emplace_back(new ErrorSummary(
+            //     "Tried to paint a RenderObject before its compositing bits were "
+            //     "updated."));
+            // nodes.emplace_back(describeForError(
+            //     "The following RenderObject was marked as having dirty compositing "
+            //     "bits at the time that it was painted"));
+            // nodes.emplace_back(new ErrorDescription(
+            //     "A RenderObject that still has dirty compositing bits cannot be "
+            //     "painted because this indicates that the tree has not yet been "
+            //     "properly configured for creating the layer tree."));
+            // nodes.emplace_back(new ErrorHint(
+            //     "This usually indicates an error in the Flutter framework itself."));
+            // throw FlutterError(std::move(nodes));
+        }
+        return true;
+    })());
 
-//     RenderObject* debugLastActivePaint = nullptr;
-//     assert(([this, &debugLastActivePaint]() {
-//         _debugDoingThisPaint = true;
-//         debugLastActivePaint = _debugActivePaint;
-//         _debugActivePaint = this;
-//         assert(!isRepaintBoundary() || _layerHandle.layer != nullptr);
-//         return true;
-//     })());
+    RenderObject* debugLastActivePaint = nullptr;
+    assert(([this, &debugLastActivePaint]() {
+        _debugDoingThisPaint = true;
+        debugLastActivePaint = _debugActivePaint;
+        _debugActivePaint = this;
+        assert(!isRepaintBoundary() || _layerHandle.getLayer() != nullptr);
+        return true;
+    })());
 
-//     _needsPaint = false;
-//     _needsCompositedLayerUpdate = false;
-//     _wasRepaintBoundary = isRepaintBoundary();
+    _needsPaint = false;
+    _needsCompositedLayerUpdate = false;
+    _wasRepaintBoundary = isRepaintBoundary();
 
-//     try {
-//         paint(context, offset);
-//         assert(!_needsLayout); // Verify paint() didn't mark us dirty again
-//         assert(!_needsPaint);  // Verify paint() didn't mark us dirty again
-//     } catch (const std::exception& e) {
-//         _reportException("paint", e, nullptr);
-//     }
+    // [TODO]: try-catch do not support now
+    paint(context, offset);
+    assert(!_needsLayout); // check that the paint() method didn't mark us dirty again
+    assert(!_needsPaint); // check that the paint() method didn't mark us dirty again
+    assert(([this, &debugLastActivePaint, &context, &offset]() {
+        debugPaint(context, offset);
+        _debugActivePaint = debugLastActivePaint;
+        _debugDoingThisPaint = false;
+        return true;
+    })());
 
-//     assert(([this, &debugLastActivePaint, &context, &offset]() {
-//         debugPaint(context, offset);
-//         _debugActivePaint = debugLastActivePaint;
-//         _debugDoingThisPaint = false;
-//         return true;
-//     })());
-
-//     if (debugProfilePaintsEnabled) {
-//         FlutterTimeline::finishSync();
-//     }
+    // [TODO]: debug do not support now
+    // if (debugProfilePaintsEnabled) {
+    //     FlutterTimeline::finishSync();
+    // }
 }
 
-// Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
-// [TODO]
-//     const bool ancestorSpecified = (ancestor != nullptr);
-//     assert(attached);
+Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
+    const bool ancestorSpecified = (ancestor != nullptr);
+    assert(attached());
 
-//     // Handle default ancestor case
-//     if (ancestor == nullptr) {
-//         if (owner && owner->rootNode) {
-//             ancestor = dynamic_cast<RenderObject*>(owner->rootNode);
-//         }
-//     }
+    if (ancestor == nullptr) {
+        if (getOwner() && getOwner()->getRootNode()) {
+            ancestor = dynamic_cast<RenderObject*>(getOwner()->getRootNode());
+        }
+    }
 
-//     std::vector<RenderObject*> renderers;
-//     buildRendererChain(ancestor, renderers);
+    std::vector<RenderObject*> renderers;
+    RenderObject* current = this;
+    while (current != ancestor) {
+        renderers.push_back(current);
+        assert(current->getParent() != nullptr);
+        current = current->getParent();
+    }
 
-//     // Add ancestor if specified
-//     if (ancestorSpecified && ancestor != nullptr) {
-//         renderers.push_back(ancestor);
-//     }
+    // Add ancestor if specified
+    if (ancestorSpecified && ancestor != nullptr) {
+        renderers.push_back(ancestor);
+    }
 
-//     Matrix4 transform = Matrix4::identity();
-//     // FIXME: 反向遍历可能影响缓存局部性，考虑优化遍历顺序
-//     for (int64_t index = static_cast<int64_t>(renderers.size()) - 1; index > 0; --index) {
-//         renderers[index]->applyPaintTransform(renderers[index - 1], transform);
-//     }
+    Matrix4 transform = Matrix4::identity();
+    for (int64_t index = static_cast<int64_t>(renderers.size()) - 1; index > 0; --index) {
+        renderers[index]->applyPaintTransform(renderers[index - 1], transform);
+    }
 
-//     return transform;
-// }
-
-void RenderObject::buildRendererChain(RenderObject* ancestor, std::vector<RenderObject*>& renderers) {
-// [TODO]
-//     RenderObject* current = this;
-//     while (current != ancestor) {
-//         renderers.push_back(current);
-//         assert(current->parent != nullptr && "Failed to find ancestor in parent chain");
-//         current = current->parent;
-//     }
+    return transform;
 }
 
+/// Bootstrap the semantics reporting mechanism by marking this node
+/// as needing a semantics update.
+///
+/// Requires that this render object is attached, and is the root of
+/// the render tree.
+///
+/// See [RendererBinding] for an example of how this function is used.
 void RenderObject::scheduleInitialSemantics() {
-// [TODO]
-//     assert(!_debugDisposed);
-//     assert(attached);
-//     assert(dynamic_cast<RenderObject*>(parent) == nullptr); // parent is not RenderObject
-//     assert(owner() && !owner()->_debugDoingSemantics);
-//     assert(_semantics == nullptr);
-//     assert(_needsSemanticsUpdate);
-//     assert(owner()->_semanticsOwner != nullptr);
+    assert(!_debugDisposed);
+    assert(attached());
+    assert(dynamic_cast<RenderObject*>(getParent()) == nullptr);
+    assert(getOwner() && !getOwner()->_debugDoingSemantics);
+    assert(_semantics == nullptr);
+    assert(_needsSemanticsUpdate);
+    assert(getOwner()->_semanticsOwner != nullptr);
 
-//     owner()->_nodesNeedingSemantics.push_back(this);
-//     owner()->requestVisualUpdate();
+    getOwner()->_nodesNeedingSemantics.insert(this);
+    getOwner()->requestVisualUpdate();
 }
 
+/// Sends a [SemanticsEvent] associated with this render object's [SemanticsNode].
+///
+/// If this render object has no semantics information, the first parent
+/// render object with a non-null semantic node is used.
+///
+/// If semantics are disabled, no events are dispatched.
+///
+/// See [SemanticsNode.sendEvent] for a full description of the behavior.
 void RenderObject::sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {
-// [TODO]
-//     if (!owner() || !owner()->semanticsOwner) {
-//         return;
-//     }
+    if (!getOwner() || !getOwner()->getSemanticsOwner()) {
+        return;
+    }
 
-//     if (_semantics && !_semantics->isMergedIntoParent()) {
-//         _semantics->sendEvent(semanticsEvent);
-//     } else if (parent) {
-//         parent->sendSemanticsEvent(semanticsEvent);
-//     }
+    if (_semantics && !_semantics->isMergedIntoParent()) {
+        _semantics->sendEvent(semanticsEvent);
+    } else if (getParent()) {
+        getParent()->sendSemanticsEvent(semanticsEvent);
+    }
 }
 
-// SemanticsConfiguration& RenderObject::_semanticsConfiguration() {
-// [TODO]
-//     if (!_cachedSemanticsConfiguration) {
-//         _cachedSemanticsConfiguration = std::make_unique<SemanticsConfiguration>();
-//         describeSemanticsConfiguration(*_cachedSemanticsConfiguration);
-//         assert(!_cachedSemanticsConfiguration->explicitChildNodes || 
-//                _cachedSemanticsConfiguration->childConfigurationsDelegate == nullptr &&
-//                "A SemanticsConfiguration with explicitChildNode set to true cannot have a non-null childConfigsDelegate.");
-//     }
-//     return *_cachedSemanticsConfiguration;
-// }
+std::shared_ptr<SemanticsConfiguration> RenderObject::_semanticsConfiguration() {
+    if (!_cachedSemanticsConfiguration) {
+        _cachedSemanticsConfiguration = std::make_unique<SemanticsConfiguration>();
+        describeSemanticsConfiguration(_cachedSemanticsConfiguration);
+        assert(!_cachedSemanticsConfiguration->explicitChildNodes || 
+               _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate() == nullptr &&
+               "A SemanticsConfiguration with explicitChildNode set to true cannot have a non-null childConfigsDelegate.");
+    }
+    return _cachedSemanticsConfiguration;
+}
 
+  /// Removes all semantics from this render object and its descendants.
+  ///
+  /// Should only be called on objects whose [parent] is not a [RenderObject].
+  ///
+  /// Override this method if you instantiate new [SemanticsNode]s in an
+  /// overridden [assembleSemanticsNode] method, to dispose of those nodes.
 void RenderObject::clearSemantics() {
-// [TODO]
-//     _needsSemanticsUpdate = true;
-//     _semantics.reset();
-    
-//     // FIXME: 递归遍历可能引发栈溢出，建议改为迭代实现
-//     visitChildren([](RenderObject* child) {
-//         child->clearSemantics();
-//     });
+    _needsSemanticsUpdate = true;
+    _semantics = nullptr;
+
+    visitChildren([](RenderObject* child) {
+        child->clearSemantics();
+    });
 }
 
+/// Mark this node as needing an update to its semantics description.
+///
+/// This must be called whenever the semantics configuration of this
+/// [RenderObject] as annotated by [describeSemanticsConfiguration] changes in
+/// any way to update the semantics tree.
 void RenderObject::markNeedsSemanticsUpdate() {
-    // [TODO]
-    // assert(!_debugDisposed);
-    // assert(!attached || owner()->_debugDoingSemantics);
+    assert(!_debugDisposed);
+    assert(!attached() || getOwner()->_debugDoingSemantics);
 
-    // if (!attached || owner->_semanticsOwner == nullptr) {
-    //     _cachedSemanticsConfiguration.reset();
-    //     return;
-    // }
+    if (!attached() || getOwner()->getSemanticsOwner() == nullptr) {
+        _cachedSemanticsConfiguration = nullptr;
+        return;
+    }
 
-    // const bool wasSemanticsBoundary = _semantics && 
-    //     (_cachedSemanticsConfiguration ? 
-    //      _cachedSemanticsConfiguration->isSemanticBoundary : 
-    //      false);
+    // Dirty the semantics tree starting at `this` until we have reached a
+    // RenderObject that is a semantics boundary. All semantics past this
+    // RenderObject are still up-to date. Therefore, we will later only rebuild
+    // the semantics subtree starting at the identified semantics boundary.
 
-    // bool mayProduceSiblingNodes = 
-    //     (_cachedSemanticsConfiguration && 
-    //      _cachedSemanticsConfiguration->childConfigurationsDelegate) ||
-    //     _semanticsConfiguration().childConfigurationsDelegate;
+    const bool wasSemanticsBoundary = _semantics && 
+        (_cachedSemanticsConfiguration ? 
+         _cachedSemanticsConfiguration->isSemanticBoundary : 
+         false);
 
-    // _cachedSemanticsConfiguration.reset();
+    bool mayProduceSiblingNodes = 
+        (_cachedSemanticsConfiguration && 
+         _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate()) ||
+        _semanticsConfiguration()->getChildSemanticsConfigurationsDelegate();
 
-    // bool isEffectiveSemanticsBoundary = 
-    //     _semanticsConfiguration().isSemanticBoundary && 
-    //     wasSemanticsBoundary;
+    _cachedSemanticsConfiguration = nullptr;
 
-    // RenderObject* node = this;
+    bool isEffectiveSemanticsBoundary = 
+        _semanticsConfiguration()->isSemanticBoundary && 
+        wasSemanticsBoundary;
 
-    // while (node->parent != nullptr && 
-    //       (mayProduceSiblingNodes || !isEffectiveSemanticsBoundary)) {
-    //     if (node != this && node->_needsSemanticsUpdate) {
-    //         break;
-    //     }
-    //     node->_needsSemanticsUpdate = true;
+    RenderObject* node = this;
+
+    // The sibling nodes will be attached to the parent of immediate semantics
+    // node, thus marking this semantics boundary dirty is not enough, it needs
+    // to find the first parent semantics boundary that does not have any
+    // possible sibling node.
+    while (node->getParent() != nullptr && 
+          (mayProduceSiblingNodes || !isEffectiveSemanticsBoundary)) {
+        if (node != this && node->_needsSemanticsUpdate) {
+            break;
+        }
+        node->_needsSemanticsUpdate = true;
         
-    //     if (isEffectiveSemanticsBoundary) {
-    //         mayProduceSiblingNodes = false;
-    //     }
+        // Since this node is a semantics boundary, the produced sibling nodes will
+        // be attached to the parent semantics boundary. Thus, these sibling nodes
+        // will not be carried to the next loop.
+        if (isEffectiveSemanticsBoundary) {
+            mayProduceSiblingNodes = false;
+        }
 
-    //     node = node->parent;
-    //     isEffectiveSemanticsBoundary = 
-    //         node->_semanticsConfiguration().isSemanticBoundary;
+        node = node->getParent();
+        isEffectiveSemanticsBoundary = 
+            node->_semanticsConfiguration()->isSemanticBoundary;
 
-    //     if (isEffectiveSemanticsBoundary && !node->_semantics) {
-    //         return;
-    //     }
-    // }
+        if (isEffectiveSemanticsBoundary && !node->_semantics) {
+            // We have reached a semantics boundary that doesn't own a semantics node.
+            // That means the semantics of this branch are currently blocked and will
+            // not appear in the semantics tree. We can abort the walk here.
+            return;
+        }
+    }
 
-    // if (node != this && _semantics && _needsSemanticsUpdate) {
-    //     auto& nodes = owner->_nodesNeedingSemantics;
-    //     nodes.erase(std::remove(nodes.begin(), nodes.end(), this), nodes.end());
-    // }
+    if (node != this && _semantics && _needsSemanticsUpdate) {
+        // If `this` node has already been added to [owner._nodesNeedingSemantics]
+        // remove it as it is no longer guaranteed that its semantics
+        // node will continue to be in the tree. If it still is in the tree, the
+        // ancestor `node` added to [owner._nodesNeedingSemantics] at the end of
+        // this block will ensure that the semantics of `this` node actually gets
+        // updated.
+        // (See semantics_10_test.dart for an example why this is required).
+        getOwner()->_nodesNeedingSemantics.erase(this);
+    }
 
-    // if (!node->_needsSemanticsUpdate) {
-    //     node->_needsSemanticsUpdate = true;
-    //     if (node->owner) {
-    //         assert(node->_semanticsConfiguration().isSemanticBoundary || 
-    //               node->parent == nullptr);
-    //         node->owner->_nodesNeedingSemantics.push_back(node);
-    //         node->owner->requestVisualUpdate();
-    //     }
-    // }
+    if (!node->_needsSemanticsUpdate) {
+        node->_needsSemanticsUpdate = true;
+        if (node->getOwner()) {
+            assert(node->_semanticsConfiguration()->isSemanticBoundary || 
+                  node->getParent() == nullptr);
+            node->getOwner()->_nodesNeedingSemantics.insert(node);
+            node->getOwner()->requestVisualUpdate();
+        }
+    }
 }
 
+/// Updates the semantic information of the render object.
 void RenderObject::_updateSemantics() {
-//     assert(_semanticsConfiguration().isSemanticBoundary || parent == nullptr);
+    assert(_semanticsConfiguration()->isSemanticBoundary || getParent() == nullptr);
     
-//     if (_needsLayout) {
-//         // There's not enough information in this subtree to compute semantics.
-//         // The subtree is probably being kept alive by a viewport but not laid out.
-//         return;
-//     }
+    if (_needsLayout) {
+        // There's not enough information in this subtree to compute semantics.
+        // The subtree is probably being kept alive by a viewport but not laid out.
+        return;
+    }
 
-// #ifndef NDEBUG
-//     // FIXME: 频繁的Timeline同步可能影响性能，建议批量处理
-//     FlutterTimeline::startSync("Semantics.GetFragment");
-// #endif
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode) {
+    //   FlutterTimeline.startSync('Semantics.GetFragment');
+    // }
 
-//     auto fragment = _getSemanticsForParent(
-//         _semantics ? _semantics->parent->isPartOfNodeMerging : false,
-//         _semantics ? _semantics->areUserActionsBlocked : false
-//     );
+    // [TODO]: SemanticsNode do not support now
+    // auto fragment = _getSemanticsForParent(
+    //     _semantics ? _semantics->parent->isPartOfNodeMerging : false,
+    //     _semantics ? _semantics->areUserActionsBlocked : false
+    // );
+    auto fragment = _getSemanticsForParent(
+        false,
+        false
+    );
 
-// #ifndef NDEBUG
-//     FlutterTimeline::finishSync();
-// #endif
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode) {
+    //   FlutterTimeline.finishSync();
+    // }
 
-//     // 类型安全转换
-//     auto* interestingFragment = dynamic_cast<_InterestingSemanticsFragment*>(fragment.get());
-//     assert(interestingFragment != nullptr && "Fragment must be interesting type");
+    // [TODO]: _InterestingSemanticsFragment do not support now
+    // auto* interestingFragment = dynamic_cast<_InterestingSemanticsFragment*>(fragment.get());
+    // assert(interestingFragment != nullptr && "Fragment must be interesting type");
 
-//     std::vector<SemanticsNode*> result;
-//     std::vector<SemanticsNode*> siblingNodes;
+    // std::vector<SemanticsNode*> result;
+    // std::vector<SemanticsNode*> siblingNodes;
 
-// #ifndef NDEBUG
-//     FlutterTimeline::startSync("Semantics.compileChildren");
-// #endif
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode) {
+    //   FlutterTimeline.startSync('Semantics.compileChildren');
+    // }
 
-//     interestingFragment->compileChildren(
-//         _semantics ? &_semantics->parentSemanticsClipRect : nullptr,
-//         _semantics ? &_semantics->parentPaintClipRect : nullptr,
-//         _semantics ? _semantics->elevationAdjustment : 0.0f,
-//         result,
-//         siblingNodes
-//     );
+    // [TODO]: _InterestingSemanticsFragment do not support now
+    // interestingFragment->compileChildren(
+    //     _semantics ? &_semantics->parentSemanticsClipRect : nullptr,
+    //     _semantics ? &_semantics->parentPaintClipRect : nullptr,
+    //     _semantics ? _semantics->elevationAdjustment : 0.0f,
+    //     result,
+    //     siblingNodes
+    // );
 
-// #ifndef NDEBUG
-//     FlutterTimeline::finishSync();
-// #endif
+    // [TODO]: debug do not support now
+    // if (!kReleaseMode) {
+    //   FlutterTimeline.finishSync();
+    // }
 
-//     // 验证结果有效性
-//     assert(interestingFragment->config == nullptr && 
-//         std::any_of(result.begin(), result.end(), 
-//             [this](auto* node) { return node == _semantics.get(); }));
+    // [TODO]: _InterestingSemanticsFragment do not support now
+    // assert(interestingFragment->config == nullptr && 
+    //     std::any_of(result.begin(), result.end(), 
+    //         [this](auto* node) { return node == _semantics.get(); }));
 }
 
-// [TODO]
-// _SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) { 
-//     // assert(!_needsLayout, 'Updated layout information required for $this to calculate semantics.'); 
-//     assert(!_needsLayout && "Updated layout information required for this to calculate semantics."); 
+// [TODO]: _SemanticsFragment do not support now
+_SemanticsFragment RenderObject::_getSemanticsForParent(bool mergeIntoParent, bool blockUserActions) { 
+    // assert(!_needsLayout && "Updated layout information required for this to calculate semantics."); 
  
-//     const SemanticsConfiguration& config = _semanticsConfiguration; 
-//     bool dropSemanticsOfPreviousSiblings = config.isBlockingSemanticsOfPreviouslyPaintedNodes;  
-//     bool producesForkingFragment =!config.hasBeenAnnotated  &&!config.isSemanticBoundary;  
-//     const bool blockChildInteractions = blockUserActions || config.isBlockingUserActions;  
-//     const bool childrenMergeIntoParent = mergeIntoParent || config.isMergingSemanticsOfDescendants;  
-//     std::vector<std::shared_ptr<SemanticsConfiguration>> childConfigurations; 
-//     const bool explicitChildNode = config.explicitChildNodes  || parent == nullptr; 
-//     const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = config.childConfigurationsDelegate;  
-//     std::unordered_map<std::shared_ptr<SemanticsConfiguration>, _InterestingSemanticsFragment> configToFragment; 
-//     std::vector<_InterestingSemanticsFragment> mergeUpFragments; 
-//     std::vector<std::vector<_InterestingSemanticsFragment>> siblingMergeFragmentGroups; 
-//     const bool hasTags = config.tagsForChildren!=  nullptr &&!config.tagsForChildren->empty();  
+    // const SemanticsConfiguration& config = _semanticsConfiguration(); 
+    // bool dropSemanticsOfPreviousSiblings = config.isBlockingSemanticsOfPreviouslyPaintedNodes;  
+    // bool producesForkingFragment =!config.hasBeenAnnotated  &&!config.isSemanticBoundary;  
+    // const bool blockChildInteractions = blockUserActions || config.isBlockingUserActions;  
+    // const bool childrenMergeIntoParent = mergeIntoParent || config.isMergingSemanticsOfDescendants;  
+    // std::vector<std::shared_ptr<SemanticsConfiguration>> childConfigurations; 
+    // const bool explicitChildNode = config.explicitChildNodes  || parent == nullptr; 
+    // const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = config.childConfigurationsDelegate;  
+    // std::unordered_map<std::shared_ptr<SemanticsConfiguration>, _InterestingSemanticsFragment> configToFragment; 
+    // std::vector<_InterestingSemanticsFragment> mergeUpFragments; 
+    // std::vector<std::vector<_InterestingSemanticsFragment>> siblingMergeFragmentGroups; 
+    // const bool hasTags = config.tagsForChildren!=  nullptr &&!config.tagsForChildren->empty();  
  
-//     // 遍历子元素以获取语义信息 
-//     visitChildrenForSemantics([&](RenderObject* renderChild) { 
-//         // assert(!_needsLayout); 
-//         assert(!_needsLayout && "Updated layout information required."); 
-//         const _SemanticsFragment parentFragment = renderChild->_getSemanticsForParent( 
-//             childrenMergeIntoParent, 
-//             blockChildInteractions 
-//         ); 
-//         if (parentFragment.dropsSemanticsOfPreviousSiblings)  { 
-//             childConfigurations.clear();  
-//             mergeUpFragments.clear();  
-//             siblingMergeFragmentGroups.clear();  
-//             if (!config.isSemanticBoundary)  { 
-//                 dropSemanticsOfPreviousSiblings = true; 
-//             } 
-//         } 
-//         for (const auto& fragment : parentFragment.mergeUpFragments)  { 
-//             fragment.addAncestor(this);  
-//             if (hasTags) { 
-//                 fragment.addTags(*config.tagsForChildren);  
-//             } 
-//             if (childConfigurationsDelegate!= nullptr && fragment.config!=  nullptr) { 
-//                 // This fragment need to go through delegate to determine whether it 
-//                 // merge up or not. 
-//                 childConfigurations.push_back(fragment.config);  
-//                 configToFragment[fragment.config] = fragment; 
-//             } else { 
-//                 mergeUpFragments.push_back(fragment);  
-//             } 
-//         } 
-//         if (auto containerFragment = dynamic_cast<const _ContainerSemanticsFragment*>(&parentFragment)) { 
-//             // Container fragments needs to propagate sibling merge group to be 
-//             // compiled by _SwitchableSemanticsFragment. 
-//             for (const auto& siblingMergeGroup : containerFragment->siblingMergeGroups) { 
-//                 for (auto& siblingMergingFragment : siblingMergeGroup) { 
-//                     siblingMergingFragment.addAncestor(this);  
-//                     if (hasTags) { 
-//                         siblingMergingFragment.addTags(*config.tagsForChildren);  
-//                     } 
-//                 } 
-//                 siblingMergeFragmentGroups.push_back(siblingMergeGroup);  
-//             } 
-//         } 
-//     }); 
+    // visitChildrenForSemantics([&](RenderObject* renderChild) {
+    //     assert(!_needsLayout); 
+    //     const _SemanticsFragment parentFragment = renderChild->_getSemanticsForParent( 
+    //         childrenMergeIntoParent, 
+    //         blockChildInteractions 
+    //     ); 
+    //     if (parentFragment.dropsSemanticsOfPreviousSiblings)  { 
+    //         childConfigurations.clear();  
+    //         mergeUpFragments.clear();  
+    //         siblingMergeFragmentGroups.clear();  
+    //         if (!config.isSemanticBoundary)  { 
+    //             dropSemanticsOfPreviousSiblings = true; 
+    //         } 
+    //     } 
+    //     for (const auto& fragment : parentFragment.mergeUpFragments)  { 
+    //         fragment.addAncestor(this);  
+    //         if (hasTags) { 
+    //             fragment.addTags(*config.tagsForChildren);  
+    //         } 
+    //         if (childConfigurationsDelegate!= nullptr && fragment.config!=  nullptr) { 
+    //             // This fragment need to go through delegate to determine whether it 
+    //             // merge up or not. 
+    //             childConfigurations.push_back(fragment.config);  
+    //             configToFragment[fragment.config] = fragment; 
+    //         } else { 
+    //             mergeUpFragments.push_back(fragment);  
+    //         } 
+    //     } 
+    //     if (auto containerFragment = dynamic_cast<const _ContainerSemanticsFragment*>(&parentFragment)) { 
+    //         // Container fragments needs to propagate sibling merge group to be 
+    //         // compiled by _SwitchableSemanticsFragment. 
+    //         for (const auto& siblingMergeGroup : containerFragment->siblingMergeGroups) { 
+    //             for (auto& siblingMergingFragment : siblingMergeGroup) { 
+    //                 siblingMergingFragment.addAncestor(this);  
+    //                 if (hasTags) { 
+    //                     siblingMergingFragment.addTags(*config.tagsForChildren);  
+    //                 } 
+    //             } 
+    //             siblingMergeFragmentGroups.push_back(siblingMergeGroup);  
+    //         } 
+    //     } 
+    // }); 
  
 //     // assert(childConfigurationsDelegate!= null || configToFragment.isEmpty);  
 //     assert(childConfigurationsDelegate!= nullptr || configToFragment.empty());  
@@ -1425,7 +1555,7 @@ void RenderObject::_updateSemantics() {
  
 //     _needsSemanticsUpdate = false; 
  
-//     std::unique_ptr<_SemanticsFragment> result; 
+//     std::unique_ptr<_SemanticsFragment> result;
 //     if (parent == nullptr) { 
 //         // assert(!config.hasBeenAnnotated);  
 //         assert(!config.hasBeenAnnotated  && "Configuration should not be annotated."); 
@@ -1468,10 +1598,11 @@ void RenderObject::_updateSemantics() {
 //     } 
 //     result->addAll(mergeUpFragments); 
 //     return *result; // 这里会调用复制构造函数，可能有性能问题 FIXME: 复制对象会增加性能开销，可考虑使用引用或智能指针避免复制 
-// }
+    std::unique_ptr<_SemanticsFragment> result;
+    return *result;
+}
 
 // [TODO]
-// // void _marksExplicitInMergeGroup(List<_InterestingSemanticsFragment> mergeGroup, {bool isMergeUp = false}); 
 void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp) { 
 //     // final Set<_InterestingSemanticsFragment> toBeExplicit = <_InterestingSemanticsFragment>{}; 
 //     std::set<std::shared_ptr<_InterestingSemanticsFragment>> toBeExplicit; 
@@ -1513,18 +1644,32 @@ void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_Inter
 //     } 
 } 
 
-// [TODO]
-// void visitChildrenForSemantics(RenderObjectVisitor visitor); 
+/// Called when collecting the semantics of this node.
+///
+/// The implementation has to return the children in paint order skipping all
+/// children that are not semantically relevant (e.g. because they are
+/// invisible).
+///
+/// The default implementation mirrors the behavior of
+/// [visitChildren] (which is supposed to walk all the children).
 void RenderObject::visitChildrenForSemantics(RenderObjectVisitor visitor) { 
-    // visitChildren(visitor); 
+    visitChildren(visitor); 
 } 
 
-// [TODO]
-// // void assembleSemanticsNode( 
-// //   SemanticsNode node, 
-// //   SemanticsConfiguration config, 
-// //   Iterable<SemanticsNode> children, 
-// // ); 
+/// Assemble the [SemanticsNode] for this [RenderObject].
+///
+/// If [describeSemanticsConfiguration] sets
+/// [SemanticsConfiguration.isSemanticBoundary] to true, this method is called
+/// with the `node` created for this [RenderObject], the `config` to be
+/// applied to that node and the `children` [SemanticsNode]s that descendants
+/// of this RenderObject have generated.
+///
+/// By default, the method will annotate `node` with `config` and add the
+/// `children` to it.
+///
+/// Subclasses can override this method to add additional [SemanticsNode]s
+/// to the tree. If new [SemanticsNode]s are instantiated in this method
+/// they must be disposed in [clearSemantics].
 void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children) { 
     // // assert(node == _semantics); 
     // assert(&node == _semantics); 
@@ -1534,47 +1679,66 @@ void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfigura
     // node.updateWith(config,  childrenList); 
 }
 
-// [TODO]
-// std::string RenderObject::toStringShort() { 
-//   // Returns a human understandable name. 
-//   std::ostringstream headerStream; 
-//   headerStream << static_cast<void*>(this); 
-//   std::string header = headerStream.str();  
- 
-//   if (!kReleaseMode) { 
-//     if (_debugDisposed) { 
-//       header += " DISPOSED"; 
-//       return header; 
-//     } 
-//     if (_relayoutBoundary!= nullptr && _relayoutBoundary!= this) { 
-//       int count = 1; 
-//       RenderObject* target = parent; 
-//       // FIXME: This while loop may cause performance issues if the render object tree is very deep. 
-//       // As the loop depends on traversing up the tree, the time complexity will be O(n), 
-//       // where n is the number of nodes from the current object to the relayout boundary. 
-//       while (target!= nullptr && target!= _relayoutBoundary) { 
-//         target = target->parent; 
-//         count += 1; 
-//       } 
-//       header += " relayoutBoundary=up" + std::to_string(count); 
-//     } 
-//     if (_needsLayout) { 
-//       header += " NEEDS-LAYOUT"; 
-//     } 
-//     if (_needsPaint) { 
-//       header += " NEEDS-PAINT"; 
-//     } 
-//     if (_needsCompositingBitsUpdate) { 
-//       header += " NEEDS-COMPOSITING-BITS-UPDATE"; 
-//     } 
-//     if (!attached) { 
-//       header += " DETACHED"; 
-//     } 
-//   } 
-//   return header; 
-// } 
+// HIT TESTING
+
+// RenderObject subclasses are expected to have a method like the following
+// (with the signature being whatever passes for coordinates for this
+// particular class):
+//
+// bool hitTest(HitTestResult result, { Offset position }) {
+//   // If the given position is not inside this node, then return false.
+//   // Otherwise:
+//   // For each child that intersects the position, in z-order starting from
+//   // the top, call hitTest() for that child, passing it /result/, and the
+//   // coordinates converted to the child's coordinate origin, and stop at
+//   // the first child that returns true.
+//   // Then, add yourself to /result/, and return true.
+// }
+//
+// If you add yourself to /result/ and still return false, then that means you
+// will see events but so will objects below you.
+
+/// Returns a human understandable name.
+std::string RenderObject::toStringShort() { 
+    std::string header = this->describeIdentity();
+
+    #ifndef NDEBUG
+        if (_debugDisposed) { 
+        header += " DISPOSED"; 
+        return header; 
+        } 
+        if (_relayoutBoundary!= nullptr && _relayoutBoundary!= this) { 
+        int count = 1; 
+        RenderObject* target = getParent(); 
+        // FIXME: This while loop may cause performance issues if the render object tree is very deep. 
+        // As the loop depends on traversing up the tree, the time complexity will be O(n), 
+        // where n is the number of nodes from the current object to the relayout boundary. 
+        while (target!= nullptr && target!= _relayoutBoundary) { 
+            target = target->getParent(); 
+            count += 1; 
+        } 
+        header += " relayoutBoundary=up" + std::to_string(count); 
+        } 
+        if (_needsLayout) { 
+        header += " NEEDS-LAYOUT"; 
+        } 
+        if (_needsPaint) { 
+        header += " NEEDS-PAINT"; 
+        } 
+        if (_needsCompositingBitsUpdate) { 
+        header += " NEEDS-COMPOSITING-BITS-UPDATE"; 
+        } 
+        if (!attached()) { 
+        header += " DETACHED"; 
+        } 
+    #endif
+    return header; 
+} 
 
 // [TODO]
+/// Returns a description of the tree rooted at this node.
+/// If the prefix argument is provided, then every line in the output
+/// will be prefixed by that string.
 // std::string RenderObject::toString(const int minLevel) { 
 //   return toStringShort(); 
 // } 
@@ -1602,7 +1766,8 @@ void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfigura
 //     return oss.str();  
 //   }); 
 // } 
- 
+
+// [TODO]
 // std::string RenderObject::toStringShallow(const std::string& joiner, const int minLevel) { 
 //   return _withDebugActiveLayoutCleared([this, &joiner, minLevel]() { 
 //     return toStringShort(); // Simplified call, should call actual super method 
