@@ -12,7 +12,8 @@ namespace keels{
 class CapsuleFuture{
 enum class TaskType{
     IO,
-    UI
+    UI,
+    PLATFORM
 };
 public:
     template<typename T>
@@ -27,6 +28,10 @@ public:
             };
             case TaskType::UI : {
                 ctx->task_runners.GetUITaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
+                break;
+            };
+            case TaskType::PLATFORM : {
+                ctx->task_runners.GetPlatformTaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
                 break;
             };
         };
@@ -48,6 +53,10 @@ public:
             };
             case TaskType::UI : {
                 ctx->task_runners.GetUITaskRunner()->PostTask([&task, &result]() {task();result.set_value();});
+                break;
+            };
+            case TaskType::PLATFORM : {
+                ctx->task_runners.GetPlatformTaskRunner()->PostTask([&task, &result]() {task();result.set_value();});
                 break;
             };
         };
