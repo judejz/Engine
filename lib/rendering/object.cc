@@ -548,13 +548,26 @@ void PipelineOwner::flushPaint() {
     // try {
         std::vector<RenderObject*> dirtyNodes = _nodesNeedingPaint;
         _nodesNeedingPaint.clear();
+        // TODO use set later
         std::sort(dirtyNodes.begin(), dirtyNodes.end(), [](auto a, auto b) {
             return a->depth() > b->depth(); // 反向排序
         });
 
         for (auto node : dirtyNodes) {
             if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->owner() == this) {
-                // 实际绘制逻辑（例如调用 PaintingContext）
+                // TODO layer have no attached
+                // if (node->_layerHandle.getLayer()->attached) {
+                if (node->_layerHandle.getLayer()) {
+                    assert(node->isRepaintBoundary() && "Node must be a repaint boundary");
+                    // fixme
+                    if (node->getNeedsPaint()) {
+                        PaintingContext::repaintCompositedChild(*node);
+                    } else {
+                        PaintingContext::updateLayerProperties(*node);
+                    }
+                } else {
+                    node->_skippedPaintingOnLayer();
+                }
             }
         }
 
@@ -563,7 +576,7 @@ void PipelineOwner::flushPaint() {
             child->flushPaint();
         }
     // } catch(...) {
-    //     // TODO
+    //
     // }
     // TODO
     _debugDoingPaint = false;

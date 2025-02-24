@@ -746,6 +746,7 @@ public:
     bool getNeedsLayout();
     void _layoutWithoutResize();
     void _updateCompositingBits();
+    void _skippedPaintingOnLayer();
 
     std::shared_ptr<ParentData> parentData;
 
@@ -803,8 +804,6 @@ protected:
 
     /// bool _needsCompositingBitsUpdate = false;
     // bool _needsCompositingBitsUpdate = false;
-
-    void _skippedPaintingOnLayer();
 
 
 
