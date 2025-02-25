@@ -22,6 +22,11 @@ void ColorFilter::Create(Dart_Handle wrapper) {
   res->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<ColorFilter> ColorFilter::Create2() {
+  auto res = fml::MakeRefCounted<ColorFilter>();
+  return res;
+}
+
 void ColorFilter::initMode(int color, int blend_mode) {
   filter_ = DlBlendColorFilter::Make(static_cast<DlColor>(color),
                                      static_cast<DlBlendMode>(blend_mode));
@@ -41,6 +46,22 @@ void ColorFilter::initMatrix(const tonic::Float32List& color_matrix) {
   matrix[19] *= 1.0f / 255;
   filter_ = DlMatrixColorFilter::Make(matrix);
 }
+
+void ColorFilter::initMatrix2(const std::vector<double>& color_matrix) {
+  FML_CHECK(color_matrix.size() == 20);
+
+  // Flutter still defines the matrix to be biased by 255 in the last column
+  // (translate). skia is normalized, treating the last column as 0...1, so we
+  // post-scale here before calling the skia factory.
+  float matrix[20];
+  memcpy(matrix, color_matrix.data(), sizeof(matrix));
+  matrix[4] *= 1.0f / 255;
+  matrix[9] *= 1.0f / 255;
+  matrix[14] *= 1.0f / 255;
+  matrix[19] *= 1.0f / 255;
+  filter_ = DlMatrixColorFilter::Make(matrix);
+}
+
 
 void ColorFilter::initLinearToSrgbGamma() {
   filter_ = DlLinearToSrgbGammaColorFilter::kInstance;

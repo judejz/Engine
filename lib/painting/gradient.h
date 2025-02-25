@@ -13,13 +13,6 @@
 #define PI 3.14159265358979323846
 
 namespace keels {
-    enum class TileMode {
-        Clamp,
-        Repeated,
-        Mirror,
-        Decal,
-    };
-
     class ColorsAndStops {
     public:
         ColorsAndStops(
@@ -366,7 +359,7 @@ namespace keels {
             std::shared_ptr<AlignmentGeometry> end = std::make_shared<Alignment>(Alignment::centerRight),
             std::vector<Color> colors = {},
             std::optional<std::vector<double>> stops = std::nullopt,
-            TileMode tileMode = TileMode::Clamp,
+            TileMode tileMode = TileMode::CLAMP,
             std::shared_ptr<GradientTransform> transform = nullptr
         );
     
@@ -543,7 +536,7 @@ namespace keels {
             double radius = 0.5,
             std::vector<Color> colors = {},
             std::optional<std::vector<double>> stops = std::nullopt,
-            TileMode tileMode = TileMode::Clamp,
+            TileMode tileMode = TileMode::CLAMP,
             std::shared_ptr<AlignmentGeometry> focal = nullptr,
             double focalRadius = 0.0,
             std::shared_ptr<GradientTransform> transform = nullptr
@@ -712,7 +705,7 @@ namespace keels {
             double endAngle = PI * 2,
             std::vector<Color> colors = {},
             std::optional<std::vector<double>> stops = std::nullopt,
-            TileMode tileMode = TileMode::Clamp,
+            TileMode tileMode = TileMode::CLAMP,
             std::shared_ptr<GradientTransform> transform = nullptr
         );
     

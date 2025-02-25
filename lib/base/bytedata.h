@@ -13,13 +13,13 @@ enum class Endianness { big, little };
 class ByteData {
  public:
   ByteData(size_t size) : buffer(size, 0) {}
-  ByteData(const std::vector<uint8_t> &d) : buffer(d) {}
-  ByteData(std::vector<uint8_t> &&d) : buffer(std::move(d)) {}
-  ByteData& operator==(const std::vector<uint8_t> &d) {
+  ByteData(const std::vector<uint8_t>& d) : buffer(d) {}
+  ByteData(std::vector<uint8_t>&& d) : buffer(std::move(d)) {}
+  ByteData& operator==(const std::vector<uint8_t>& d) {
     buffer = d;
     return *this;
   }
-  ByteData& operator==(std::vector<uint8_t> &&d) {
+  ByteData& operator==(std::vector<uint8_t>&& d) {
     buffer = std::move(d);
     return *this;
   }
@@ -190,7 +190,7 @@ class ByteData {
     }
     return buffer[index];
   }
-  const uint8_t* data() const{ return buffer.data(); }
+  const uint8_t* data() const { return buffer.data(); }
 
  private:
   std::vector<uint8_t> buffer;
