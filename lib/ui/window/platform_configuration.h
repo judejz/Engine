@@ -588,6 +588,9 @@ class PlatformConfigurationNativeApi {
 
   static Dart_Handle ComputePlatformResolvedLocale(
       Dart_Handle supportedLocalesHandle);
+  
+  static std::vector<std::string> ComputePlatformResolvedLocale2(
+      const std::vector<std::string> &supportedLocalesData);
 
   static void SetIsolateDebugName(const std::string& name);
 
