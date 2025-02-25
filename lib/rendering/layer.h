@@ -238,6 +238,9 @@ public:
     virtual std::string toString();
     virtual ClassType identifyClass() {return ClassType::layer;}
     virtual void fireCompositionCallbacks(bool includeChildren);
+    
+    // The object responsible for creating this layer.
+    std::optional<void*> debugCreator;
 
 protected:
     void updateSubtreeCompositionObserverCount(int64_t delta);
@@ -264,9 +267,6 @@ public:
 
     // Whether this layer has any changes since its last call to [addToScene].
     bool needsAddToScene_ = true;
-
-    // The object responsible for creating this layer.
-    std::optional<void*> debugCreator;
 
     // This layer's next sibling in the parent layer's child list.
     std::shared_ptr<Layer> nextSibling_;

@@ -301,6 +301,18 @@ public:
         return Vector3(x_, y_, z_);
     }
 
+    bool isZero() {
+        for (const auto& row: data) {
+            for (const auto& element: row) {
+                if (element != 0) {
+                    return false;
+                    break;
+                }
+            }
+        }
+        return true;
+    }
+
     static Matrix4 zero() {
         std::array<std::array<double, 4>, 4> zeroMatrix = {{
             {0.0, 0.0, 0.0, 0.0},
