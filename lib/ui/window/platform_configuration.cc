@@ -89,6 +89,9 @@ void PlatformConfiguration::DidCreateIsolate() {
 
 void PlatformConfiguration::AddView(int64_t view_id,
                                     const ViewportMetrics& view_metrics) {
+  FML_LOG(INFO) << "PlatformConfiguration::AddView"
+                 << ",p_physical_width=" << view_metrics.physical_width
+                 << ", p_physical_height=" << view_metrics.physical_height; 
   auto [view_iterator, insertion_happened] =
       metrics_.emplace(view_id, view_metrics);
   FML_DCHECK(insertion_happened);
@@ -114,6 +117,10 @@ bool PlatformConfiguration::RemoveView(int64_t view_id) {
 bool PlatformConfiguration::UpdateViewMetrics(
     int64_t view_id,
     const ViewportMetrics& view_metrics) {
+  
+  FML_LOG(INFO) << "PlatformConfiguration::UpdateViewMetrics"
+                << ",p_physical_width=" << view_metrics.physical_width
+                << ", p_physical_height=" << view_metrics.physical_height;
   auto found_iter = metrics_.find(view_id);
   if (found_iter == metrics_.end()) {
     return false;
@@ -264,17 +271,13 @@ void PlatformConfigurationNativeApi::Render(int64_t view_id,
                                             Scene* scene,
                                             double width,
                                             double height) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  UIDartState::Current()->platform_configuration()->client()->Render(
-      view_id, scene, width, height);
+  ::keels::PlatformDispatcher::instance().platformConfiguration()
+         ->client()->Render(view_id, scene, width, height);
 }
 
 void PlatformConfigurationNativeApi::SetNeedsReportTimings(bool value) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  UIDartState::Current()
-      ->platform_configuration()
-      ->client()
-      ->SetNeedsReportTimings(value);
+  return ::keels::PlatformDispatcher::instance().platformConfiguration()
+         ->client()->SetNeedsReportTimings(value);
 }
 
 namespace {
@@ -393,19 +396,23 @@ Dart_Handle PlatformConfigurationNativeApi::GetPersistentIsolateData() {
 }
 
 void PlatformConfigurationNativeApi::ScheduleFrame() {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  UIDartState::Current()->platform_configuration()->client()->ScheduleFrame();
+  //UIDartState::ThrowIfUIOperationsProhibited();
+  //UIDartState::Current()->platform_configuration()->client()->ScheduleFrame();
+  ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->ScheduleFrame();
 }
 
 void PlatformConfigurationNativeApi::EndWarmUpFrame() {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  UIDartState::Current()->platform_configuration()->client()->EndWarmUpFrame();
+  //UIDartState::ThrowIfUIOperationsProhibited();
+  //UIDartState::Current()->platform_configuration()->client()->EndWarmUpFrame();
+  ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->EndWarmUpFrame();
 }
 
 void PlatformConfigurationNativeApi::UpdateSemantics(SemanticsUpdate* update) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  UIDartState::Current()->platform_configuration()->client()->UpdateSemantics(
-      update);
+  // UIDartState::ThrowIfUIOperationsProhibited();
+  // UIDartState::Current()->platform_configuration()->client()->UpdateSemantics(
+  //     update);
+  ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->UpdateSemantics(update);
+
 }
 
 Dart_Handle PlatformConfigurationNativeApi::ComputePlatformResolvedLocale(
@@ -424,12 +431,22 @@ Dart_Handle PlatformConfigurationNativeApi::ComputePlatformResolvedLocale(
   return tonic::DartConverter<std::vector<std::string>>::ToDart(results);
 }
 
+std::vector<std::string> PlatformConfigurationNativeApi::ComputePlatformResolvedLocale2(
+    const std::vector<std::string> &supportedLocalesData) {
+  return *::keels::PlatformDispatcher::instance().platformConfiguration()
+          ->client()
+          ->ComputePlatformResolvedLocale(supportedLocalesData);
+}
+
 std::string PlatformConfigurationNativeApi::DefaultRouteName() {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  return UIDartState::Current()
-      ->platform_configuration()
-      ->client()
-      ->DefaultRouteName();
+  // UIDartState::ThrowIfUIOperationsProhibited();
+  // return UIDartState::Current()
+  //     ->platform_configuration()
+  //     ->client()
+  //     ->DefaultRouteName();
+  return ::keels::PlatformDispatcher::instance().platformConfiguration()
+         ->client()
+         ->DefaultRouteName();
 }
 
 int64_t PlatformConfigurationNativeApi::GetRootIsolateToken() {
