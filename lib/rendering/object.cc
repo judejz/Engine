@@ -180,10 +180,9 @@ bool PaintingContext::isRecording() {
 void PaintingContext::_startRecording() {
     assert(!_isRecording);
     _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
-    _recorder = std::make_shared<flutter::PictureRecorder>();
-    // FIXME
-    _canvas = std::make_shared<flutter::Canvas>(_recorder.get());
-    // TODO fixme
+    // [TODO] ui.PictureRecorder();
+    // _recorder = std::make_shared<flutter::PictureRecorder>();
+    // _canvas = std::make_shared<flutter::Canvas>(_recorder.get());
     _containerLayer->append(_currentLayer);
     _isRecording = true;
 }
@@ -336,7 +335,8 @@ std::shared_ptr<TransformLayer> PaintingContext::pushTransform(bool needsComposi
     if (needsCompositing) {
         auto layer = oldLayer ? oldLayer : std::make_shared<TransformLayer>(transform, offset);
         layer->setTransform(effectiveTransform);
-        pushLayer(layer, painter, offset, &MatrixUtils::inverseTransformRect2(effectiveTransform, _estimatedBounds));
+        Rect tempRect = MatrixUtils::inverseTransformRect2(effectiveTransform, _estimatedBounds);
+        pushLayer(layer, painter, offset, &tempRect);
         return layer;
     } else {
         _canvas->save();
@@ -525,7 +525,7 @@ void PipelineOwner::flushPaint() {
 
     // [TODO] try catch block
         // try {
-        std::set<RenderObject*> dirtyNodes = _nodesNeedingPaint;
+        std::vector<RenderObject*> dirtyNodes = _nodesNeedingPaint;
         _nodesNeedingPaint.clear();
         std::sort(dirtyNodes.begin(), dirtyNodes.end(), [](auto a, auto b) {
             return a->depth() > b->depth(); // reverse order
@@ -565,7 +565,7 @@ void PipelineOwner::flushPaint() {
 std::shared_ptr<SemanticsHandle> PipelineOwner::ensureSemantics(std::function<void()> listener) {
     _outstandingSemanticsHandles += 1;
     _updateSemanticsOwner();
-    return std::make_shared<_LocalSemanticsHandle>(shared_from_this(), listener);
+    return std::make_shared<_LocalSemanticsHandle>(this, listener);
 }
 
 void PipelineOwner::flushSemantics() {
@@ -1260,7 +1260,7 @@ void RenderObject::markNeedsPaint() {
     assert(static_cast<OffsetLayer*>(_layerHandle.getLayer().get()) != nullptr);
     
     if (getOwner()) {
-        getOwner()->_nodesNeedingPaint.insert(this);
+        getOwner()->_nodesNeedingPaint.push_back(this);
         getOwner()->requestVisualUpdate();
     }
     } else if (auto parentObj = dynamic_cast<RenderObject*>(getParent())) {
@@ -1295,7 +1295,7 @@ void RenderObject::markNeedsCompositedLayerUpdate() {
         assert(_layerHandle.getLayer() != nullptr);
         
         if (getOwner()) {
-            getOwner()->_nodesNeedingPaint.insert(this);
+            getOwner()->_nodesNeedingPaint.push_back(this);
             getOwner()->requestVisualUpdate();
         }
     } else {
@@ -1330,7 +1330,7 @@ void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLaye
     
     _layerHandle.getLayer() = rootLayer;
     assert(_needsPaint);
-    getOwner()->_nodesNeedingPaint.insert(this);
+    getOwner()->_nodesNeedingPaint.push_back(this);
 }
 
 void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
@@ -1661,7 +1661,7 @@ void RenderObject::_updateSemantics() {
     // }
 
     // [TODO]:  fragment is not defined
-    auto* interestingFragment = dynamic_cast<_InterestingSemanticsFragment*>(fragment.get());
+    auto* interestingFragment = static_cast<_InterestingSemanticsFragment*>(fragment.get());
     assert(interestingFragment != nullptr && "Fragment must be interesting type");
 
     std::vector<SemanticsNode*> result;
@@ -1707,12 +1707,12 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
     const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = config._childConfigurationsDelegate;  
     std::unordered_map<std::shared_ptr<SemanticsConfiguration>, _InterestingSemanticsFragment> configToFragment; 
     std::vector<_InterestingSemanticsFragment> mergeUpFragments; 
-    std::vector<std::vector<_InterestingSemanticsFragment>> siblingMergeFragmentGroups; 
+    std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeFragmentGroups;
     // [TODO] SemanticsConfiguration needs tagsForChildren
     // const bool hasTags = config.tagsForChildren!=  nullptr &&!config.tagsForChildren->empty();
-     const bool hasTags = false;
+    const bool hasTags = false;
  
-    visitChildrenForSemantics([&](RenderObject* renderChild) {
+    visitChildrenForSemantics([&](std::shared_ptr<RenderObject> renderChild) {
         assert(!_needsLayout); 
         std::shared_ptr<_SemanticsFragment> parentFragment = renderChild->_getSemanticsForParent( 
             childrenMergeIntoParent, 
@@ -1741,12 +1741,15 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
                 // mergeUpFragments.push_back(fragment);  
             } 
         } 
-        if (auto containerFragment = dynamic_cast<const _ContainerSemanticsFragment*>(parentFragment)) { 
+        auto containerFragment = std::static_pointer_cast<_ContainerSemanticsFragment>(parentFragment);
+        if (containerFragment) { 
             // Container fragments needs to propagate sibling merge group to be 
             // compiled by _SwitchableSemanticsFragment. 
-            for (const auto& siblingMergeGroup : containerFragment->siblingMergeGroups) { 
+            for (const auto& siblingMergeGroup : containerFragment->siblingMergeGroups) {
+                std::vector<_InterestingSemanticsFragment> interestingFragments;
                 for (auto& siblingMergingFragment : siblingMergeGroup) { 
-                    siblingMergingFragment.addAncestor(this);  
+                    siblingMergingFragment->addAncestor(shared_from_this());
+                    // siblingMergingFragment->addAncestor(shared_from_this());  
                     if (hasTags) { 
                         // [TODO] SemanticsConfiguration needs tagsForChildren
                         // siblingMergingFragment.addTags(*config.tagsForChildren);  
@@ -1838,7 +1841,6 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
     // result->addAll(mergeUpFragments); 
     // return *result; // 这里会调用复制构造函数，可能有性能问题 FIXME: 复制对象会增加性能开销，可考虑使用引用或智能指针避免复制 
     // TODO return type '_SemanticsFragment' is an abstract class
-    std::unique_ptr<_SemanticsFragment> result;
     return result;
 }
 
@@ -2050,10 +2052,6 @@ const std::vector<std::shared_ptr<RenderObject>>& _InterestingSemanticsFragment:
 
 void _InterestingSemanticsFragment::addAncestor(std::shared_ptr<RenderObject> ancestor) {
     ancestorChain.push_back(ancestor);
-}
-
-std::vector<std::shared_ptr<_InterestingSemanticsFragment>> _InterestingSemanticsFragment::getMergeUpFragments() {
-    return mergeUpFragments;
 }
 
 void _InterestingSemanticsFragment::addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end) {
@@ -2414,12 +2412,13 @@ void _SemanticsGeometry::_computeValues(std::shared_ptr<Rect> parentSemanticsCli
             clipPath.push_back(semanticsChild);
 
             RenderObject* ancestor = semanticsChild->getParent();
-            std::shared_ptr<RenderObject> sharedPtr(ancestor);
             // TODO FIXME renderobject semantics
+            std::shared_ptr<RenderObject> sharedPtr(ancestor);
 
             while (ancestor != nullptr && ancestor->getSemantics() == nullptr) {
-                clipPath.push_back(ancestor);
-                ancestor = ancestor->getParent();
+                // [TODO] no known conversion from 'RenderObject *' to 'const value_type' (aka 'const std::shared_ptr<keels::RenderObject>')
+                // clipPath.push_back(ancestor);
+                // ancestor = ancestor->getParent();
             }
             // [TODO] SemanticsNode needs parentPaintClipRect & parentSemanticsClipRect
             // _paintClipRect = ancestor? ancestor->getSemantics()->parentPaintClipRect : nullptr;

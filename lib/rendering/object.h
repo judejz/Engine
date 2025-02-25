@@ -24,12 +24,13 @@
 // #include "flutter/lib/ui/painting/color_filter.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
-#include "flutter/lib/foundation/constants.h"
+// #include "flutter/lib/foundation/constants.h"
 
 namespace keels {
 
 constexpr bool kFlutterMemoryAllocationsEnabled = false;
 constexpr bool debugPrintMarkNeedsLayoutStacks = false;
+constexpr bool kReleaseMode = false;
 
 enum class RenderObjectKind {
     OBJECT,
@@ -256,8 +257,8 @@ public:
     virtual bool getSemanticsEnabled() const = 0;
 
     virtual void requestVisualUpdate() = 0;
-    void addListener(VoidCallback listener) override;
-    void removeListener(VoidCallback listener) override;
+    void addListener(VoidCallback listener) override {}
+    void removeListener(VoidCallback listener) override {}
 };
 
 class PipelineOwner;
@@ -306,7 +307,7 @@ using PipelineOwnerVisitor = std::function<void(PipelineOwner&)>;
 /// without tying it to a specific binding implementation. All [PipelineOwner]s
 /// in a given tree must be attached to the same [PipelineManifold]. This
 /// happens automatically during [adoptChild].
-class PipelineOwner : public DiagnosticableTreeMixin, public std::enable_shared_from_this<PipelineOwner>{
+class PipelineOwner : public DiagnosticableTreeMixin {
 public:
     using VoidCallback = std::function<void()>;
     using SemanticsUpdateCallback = std::function<void()>;
@@ -352,7 +353,7 @@ public:
     std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
     std::vector<RenderObject*> _nodesNeedingLayout;
     std::set<RenderObject*> _nodesNeedingSemantics;
-    std::set<RenderObject*> _nodesNeedingPaint;
+    std::vector<RenderObject*> _nodesNeedingPaint;
 
 private:
     VoidCallback onNeedVisualUpdate;
@@ -1219,8 +1220,8 @@ public:
     void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments();
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
-private:
     std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeGroups;
+private:
 };
 
 /// A [_SemanticsFragment] that describes which concrete semantic information
@@ -1234,22 +1235,22 @@ public:
     _InterestingSemanticsFragment(std::shared_ptr<RenderObject> owner, bool dropsSemanticsOfPreviousSiblings);
     virtual ~_InterestingSemanticsFragment() = default;
     std::shared_ptr<RenderObject> getOwner() const;
-    virtual void compileChildren(
+    void compileChildren(
         std::shared_ptr<Rect> parentSemanticsClipRect,
         std::shared_ptr<Rect> parentPaintClipRect,
         double elevationAdjustment,
         std::vector<SemanticsNode*>& result,
         std::vector<SemanticsNode*>& siblingNodes
-    ) = 0;
+    ) {}
 
-    virtual std::shared_ptr<SemanticsConfiguration> getConfig() = 0;
-    virtual void markAsExplicit() = 0;
-    virtual void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) = 0;
-    virtual bool hasConfigForParent() const = 0;
+    std::shared_ptr<SemanticsConfiguration> getConfig() { return config; }
+    void markAsExplicit() {}
+    void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments) {}
+    bool hasConfigForParent() const { return true; }
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeUpFragments;
-    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments();
+    std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments() { return mergeUpFragments; }
 
-    virtual void addTags(const std::vector<SemanticsTag>& tags) = 0;
+    void addTags(const std::vector<SemanticsTag>& tags);
     void addAncestor(std::shared_ptr<RenderObject> ancestor);
     const std::vector<std::shared_ptr<RenderObject>>& getAncestorChain() const;
     void addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end);
@@ -1394,7 +1395,7 @@ public:
 
     std::shared_ptr<SemanticsConfiguration> getConfig();
     void addAll(const std::vector<std::shared_ptr<_InterestingSemanticsFragment>>& fragments);
-    void addTags(const std::vector<SemanticsTag>& tags) {}
+    void addTags(const std::vector<SemanticsTag>& tags);
     void markAsExplicit();
     bool hasConfigForParent() const;
     bool needsGeometryUpdate() const;

@@ -303,7 +303,7 @@ class SemanticsConfiguration {
     bool isSemanticBoundary = false;
     bool explicitChildNodes = false;
     bool isBlockingSemanticsOfPreviouslyPaintedNodes = false;
-    bool hasBeenAnnotated = fasle;
+    bool hasBeenAnnotated = false;
     bool isBlockingUserActions = false;
     bool isMergingSemanticsOfDescendants = false;
 
@@ -459,7 +459,7 @@ public:
     // Create a merged Listenable that notifies when any of the Listenable objects trigger
     static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
 
-    virtual std::string toString() const = 0;
+    // virtual std::string toString() const = 0;
 };
 
 } // namespace keels
