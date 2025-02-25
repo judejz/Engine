@@ -89,7 +89,7 @@ public:
     bool isPointerAllowed(const PointerDownEvent& event) override;
     void didExceedDeadline() override;
     void handlePrimaryPointer(std::shared_ptr<PointerEvent> event) override;
-    void resolve(GestureDisposition disposition) override;
+    void resolve(const GestureDisposition& disposition) override;
     void acceptGesture(int pointer) override;
     std::string debugDescription() const override;
 

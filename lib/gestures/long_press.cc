@@ -254,7 +254,7 @@ void LongPressGestureRecognizer::_reset() {
     _velocityTracker.reset();
 }
 
-void LongPressGestureRecognizer::resolve(GestureDisposition disposition) {
+void LongPressGestureRecognizer::resolve(const GestureDisposition& disposition) {
     if (disposition == GestureDisposition::rejected) {
         if (_longPressAccepted) {
             _reset();
