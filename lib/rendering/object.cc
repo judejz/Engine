@@ -1347,7 +1347,7 @@ void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
     markNeedsPaint();
 }
 
-void RenderObject::_paintWithContext(const PaintingContext& context, const Offset& offset) {
+void RenderObject::_paintWithContext(PaintingContext& context, const Offset& offset) {
     assert(!_debugDisposed);
 
 // [TODO]: debug do not support now
@@ -2008,18 +2008,6 @@ std::string RenderObject::toStringShort() {
 void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate) {
     _needsCompositedLayerUpdate = needsCompositedLayerUpdate;
 }
-
-bool RenderObject::getWasRepaintBoundary() {
-    return _wasRepaintBoundary;
-}
-
-bool RenderObject::getNeedsCompositedLayerUpdate() {
-    return _needsCompositedLayerUpdate;
-};
-
-bool RenderObject::getNeedsLayout() {
-    return _needsLayout;
-};
 
 _SemanticsFragment::_SemanticsFragment(bool dropsSemanticsOfPreviousSiblings)
     : dropsSemanticsOfPreviousSiblings(dropsSemanticsOfPreviousSiblings) {}

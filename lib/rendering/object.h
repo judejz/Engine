@@ -858,10 +858,10 @@ public:
     /// given context), the current canvas held by the context might change
     /// because draw operations before and after painting children might need to
     /// be recorded on separate compositing layers.
-    virtual void paint(const PaintingContext& context, const Offset& offset) {}
+    virtual void paint(PaintingContext& context, const Offset& offset) {}
 
     /// Override this method to paint debugging information.
-    virtual void debugPaint(const PaintingContext& context, const Offset& offset) {}
+    virtual void debugPaint(PaintingContext& context, const Offset& offset) {}
 
 
     /// Applies the transform that would be applied when painting the given child
@@ -1031,7 +1031,7 @@ public:
     void setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate);
     // LayerHandle<ContainerLayer> getLayerHandle();
     LayerHandle<ContainerLayer> _layerHandle;
-    void _paintWithContext(const PaintingContext& context, const Offset& offset);
+    void _paintWithContext(PaintingContext& context, const Offset& offset);
     bool getNeedsPaint() { return _needsPaint; };
     bool getWasRepaintBoundary() { return _wasRepaintBoundary; };
     bool getNeedsCompositedLayerUpdate() { return _needsCompositedLayerUpdate; };
@@ -1087,7 +1087,6 @@ protected:
     PipelineOwner* _owner = nullptr;
     bool _needsLayout = true;
     RenderObject* _relayoutBoundary = nullptr;
-    SemanticsNode* _semantics = nullptr;
     // bool _wasRepaintBoundary = false;
 
     bool _debugCanPerformMutations = true;
@@ -1170,8 +1169,6 @@ protected:
     virtual void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) {
         // Nothing to do by default.
     }
-
-    void _updateSemantics();
 
     RenderObjectKind renderObjectKind;
 
