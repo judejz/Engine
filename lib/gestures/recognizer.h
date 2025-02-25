@@ -90,6 +90,7 @@ protected:
         std::function<std::string()> debugReport = nullptr);
 
     std::optional<std::string> debugOwner;
+    std::optional<DeviceGestureSettings> gestureSettings;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
     AllowedButtonsFilter _allowedButtonsFilter;
 

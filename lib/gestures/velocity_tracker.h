@@ -31,48 +31,18 @@ public:
 
 class Velocity {
 public:
-    Velocity(const Offset& pixelsPerSecond) : pixelsPerSecond(pixelsPerSecond) {}
-
+    Velocity(const Offset& pixelsPerSecond);
     static const Velocity zero;
-
     const Offset pixelsPerSecond;
-
-    Velocity operator-() const {
-        return Velocity(-pixelsPerSecond);
-    }
-
-    Velocity operator-(const Velocity& other) const {
-        return Velocity(pixelsPerSecond - other.pixelsPerSecond);
-    }
-
-    Velocity operator+(const Velocity& other) const {
-        return Velocity(pixelsPerSecond + other.pixelsPerSecond);
-    }
-
-    int getHashCode() const {
-        return pixelsPerSecond.hashCode();
-    }
-
-    Velocity clampMagnitude(double minValue, double maxValue) const {
-        assert(minValue >= 0.0);
-        assert(maxValue >= 0.0 && maxValue >= minValue);
-        double valueSquared = pixelsPerSecond.distanceSquared();
-        if (valueSquared > maxValue * maxValue) {
-            return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * maxValue);
-        }
-        if (valueSquared < minValue * minValue) {
-            return Velocity((pixelsPerSecond / pixelsPerSecond.distance()) * minValue);
-        }
-        return *this;
-    }
-
-    bool operator==(const Velocity& other) const {
-        return pixelsPerSecond == other.pixelsPerSecond;
-    }
-
-    std::string toString() const {
-        return "Velocity(" + std::to_string(pixelsPerSecond.dy()) + ", " + std::to_string(pixelsPerSecond.dy()) + ")";
-    }
+    Velocity operator-() const;
+    Velocity operator-(const Velocity& other) const;
+    Velocity operator+(const Velocity& other) const;
+    int getHashCode() const;
+    Velocity clampMagnitude(double minValue, double maxValue) const;
+    bool operator==(const Velocity& other) const;
+    std::string toString() const;
+    // assists
+    Velocity operator=(const Velocity& other);
 };
 
 class VelocityEstimate {
