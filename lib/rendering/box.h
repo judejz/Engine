@@ -397,7 +397,7 @@ public:
     /// If the child's parent data is not of type [BoxParentData], it is replaced with a new [BoxParentData].
     // TODO: make arg to shared_ptr
     // virtual void setupParentData(std::shared_ptr<RenderObject> child) override;
-    virtual void setupParentData(RenderObject* child) override;
+    virtual void setupParentData(std::shared_ptr<RenderObject> child) override;
 
     /// Returns the minimum width that this box could be without failing to
     /// correctly paint its contents within itself, without clipping.
@@ -739,7 +739,7 @@ public:
     /// Returns the [Rect] that represents the semantic bounds of this render box.
     Rect getSemanticBounds() const override;
 
-    void debugResetSize();
+    void debugResetSize() override;
 
     static bool _debugSetDoingBaseline(bool value);
 
@@ -957,7 +957,7 @@ public:
     ///   // ...
     /// }
     /// ```
-    void handleEvent(const PointerEvent& event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
 
     /// Implements the [debugPaintPointersEnabled] debugging feature.
     ///
@@ -1039,7 +1039,7 @@ private:
         const Input& input,
         const std::function<Output(const Input&)>& computer) {
 
-        assert(RenderObject::debugCheckingIntrinsics || !debugDoingThisResize);
+        assert(RenderObject::debugCheckingIntrinsics || !getDebugDoingThisResize());
         bool shouldCache = true;
         // [TODO]: branch on debug mode
         // assert([this, &shouldCache]() {

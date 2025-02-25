@@ -317,10 +317,22 @@ public:
     }
 };
 
+class ChildSemanticsConfigurationsDelegate {
+    public:
+    virtual ~ChildSemanticsConfigurationsDelegate() = default;
+};
+
 class SemanticsConfiguration {
     public:
     virtual ~SemanticsConfiguration() = default;
     bool isSemanticBoundary = false;
+    bool explicitChildNodes = false;
+
+    ChildSemanticsConfigurationsDelegate* getChildSemanticsConfigurationsDelegate() {
+        return _childConfigurationsDelegate;
+    }
+private:
+    ChildSemanticsConfigurationsDelegate* _childConfigurationsDelegate;
 };
 
 class SemanticsEvent {
@@ -328,19 +340,14 @@ class SemanticsEvent {
     virtual ~SemanticsEvent() = default;
 };
 
-class _SemanticsFragment {
-    public:
-    virtual ~_SemanticsFragment() = default;
-};
-
-class _InterestingSemanticsFragment {
-    public:
-    virtual ~_InterestingSemanticsFragment() = default;
-};
-
 class SemanticsNode {
     public:
     virtual ~SemanticsNode() = default;
+    bool isMergedIntoParent() {
+        return false;
+    }
+    void sendEvent(const SemanticsEvent& semanticsEvent) {}
+    void sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {}
 };
 
 class EdgeInsetsGeometry {
@@ -355,6 +362,8 @@ enum Clip {
     AntiAlias,
     AntiAliasWithSaveLayer
 };
+
+class SemanticsTag {};
 
 /// Clip utilities used by [PaintingContext].
 class ClipContextMock {
@@ -392,6 +401,17 @@ public:
 
     );
 };
+
+class DiagnosticsNode {
+
+};
+
+// TODO mock this is fake
+template <typename T>
+ class DiagnosticsProperty {
+    public:
+        DiagnosticsProperty(bool b){}
+    };
 
 enum class BlendMode {
     clear,
@@ -433,6 +453,11 @@ enum class TextBaseline {
 class MatrixUtils {
 public:
     static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
+};
+
+class SemanticsOwner {
+    public:
+    virtual ~SemanticsOwner() = default;
 };
 
 } // namespace keels

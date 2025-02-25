@@ -206,7 +206,6 @@ group("unittests") {
       "//flutter/lib/foundation:foundation_unittests",
       #"//flutter/lib/rendering:rendering_unittests",
       "//flutter/lib/scheduler:scheduler_unittests",
-      #"//flutter/lib/rendering:rendering_unittests",
       "//flutter/lib/semantics:semantics_unittests",
       "//flutter/lib/services:services_unittests",
       "//flutter/lib/gestures:gestures_unittests",

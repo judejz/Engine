@@ -22,21 +22,34 @@ LongPressGestureRecognizer::LongPressGestureRecognizer(
 bool LongPressGestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
     switch (event.getButtons()) {
         case kPrimaryButton:
-            if (!onLongPressDown && !onLongPressCancel && !onLongPressStart && !onLongPress &&
-                !onLongPressMoveUpdate && !onLongPressEnd && !onLongPressUp) {
+            if (!onLongPressDown && 
+                !onLongPressCancel && 
+                !onLongPressStart && 
+                !onLongPress &&
+                !onLongPressMoveUpdate && 
+                !onLongPressEnd && 
+                !onLongPressUp) {
                 return false;
             }
             break;
         case kSecondaryButton:
-            if (!onSecondaryLongPressDown && !onSecondaryLongPressCancel && !onSecondaryLongPressStart &&
-                !onSecondaryLongPress && !onSecondaryLongPressMoveUpdate && !onSecondaryLongPressEnd &&
+            if (!onSecondaryLongPressDown && 
+                !onSecondaryLongPressCancel && 
+                !onSecondaryLongPressStart &&
+                !onSecondaryLongPress && 
+                !onSecondaryLongPressMoveUpdate && 
+                !onSecondaryLongPressEnd &&
                 !onSecondaryLongPressUp) {
                 return false;
             }
             break;
         case kTertiaryButton:
-            if (!onTertiaryLongPressDown && !onTertiaryLongPressCancel && !onTertiaryLongPressStart &&
-                !onTertiaryLongPress && !onTertiaryLongPressMoveUpdate && !onTertiaryLongPressEnd &&
+            if (!onTertiaryLongPressDown && 
+                !onTertiaryLongPressCancel && 
+                !onTertiaryLongPressStart &&
+                !onTertiaryLongPress && 
+                !onTertiaryLongPressMoveUpdate && 
+                !onTertiaryLongPressEnd &&
                 !onTertiaryLongPressUp) {
                 return false;
             }
@@ -54,36 +67,36 @@ void LongPressGestureRecognizer::didExceedDeadline() {
     _checkLongPressStart();
 }
 
-void LongPressGestureRecognizer::handlePrimaryPointer(const PointerEvent& event) {
-    if (!event.isSynthesized()) {
-        if (event.getType() == PointerEventType::kPointerDown) {
-            _velocityTracker = std::make_unique<VelocityTracker>(event.getKind());
-            _velocityTracker->addPosition(Duration(event.getTimeStamp()), event.getLocalPosition());
-        } else if (event.getType() == PointerEventType::kPointerMove) {
-            _velocityTracker->addPosition(Duration(event.getTimeStamp()), event.getLocalPosition());
+void LongPressGestureRecognizer::handlePrimaryPointer(std::shared_ptr<PointerEvent> event) {
+    if (!event->isSynthesized()) {
+        if (event->getType() == PointerEventType::kPointerDown) {
+            _velocityTracker = std::make_unique<VelocityTracker>(event->getKind());
+            _velocityTracker->addPosition(Duration(event->getTimeStamp()), event->getLocalPosition());
+        } else if (event->getType() == PointerEventType::kPointerMove) {
+            _velocityTracker->addPosition(Duration(event->getTimeStamp()), event->getLocalPosition());
         }
     }
 
-    if (event.getType() == PointerEventType::kPointerUp) {
+    if (event->getType() == PointerEventType::kPointerUp) {
         if (_longPressAccepted) {
-            _checkLongPressEnd(event);
+            _checkLongPressEnd(*event);
         } else {
             resolve(GestureDisposition::rejected);
         }
         _reset();
-    } else if (event.getType() == PointerEventType::kPointerCancel) {
+    } else if (event->getType() == PointerEventType::kPointerCancel) {
         _checkLongPressCancel();
         _reset();
-    } else if (event.getType() == PointerEventType::kPointerDown) {
-        _longPressOrigin = OffsetPair::fromEventPosition(event);
-        _initialButtons = event.getButtons();
-        _checkLongPressDown(static_cast<const PointerDownEvent&>(event));
-    } else if (event.getType() == PointerEventType::kPointerMove) {
-        if (event.getButtons() != _initialButtons && !_longPressAccepted) {
+    } else if (event->getType() == PointerEventType::kPointerDown) {
+        _longPressOrigin = OffsetPair::fromEventPosition(*event);
+        _initialButtons = event->getButtons();
+        _checkLongPressDown(static_cast<const PointerDownEvent&>(*event));
+    } else if (event->getType() == PointerEventType::kPointerMove) {
+        if (event->getButtons() != _initialButtons && !_longPressAccepted) {
             resolve(GestureDisposition::rejected);
             stopTrackingPointer(primaryPointer.value());
         } else if (_longPressAccepted) {
-            _checkLongPressMoveUpdate(event);
+            _checkLongPressMoveUpdate(*event);
         }
     }
 }
@@ -241,7 +254,7 @@ void LongPressGestureRecognizer::_reset() {
     _velocityTracker.reset();
 }
 
-void LongPressGestureRecognizer::resolve(GestureDisposition disposition) {
+void LongPressGestureRecognizer::resolve(const GestureDisposition& disposition) {
     if (disposition == GestureDisposition::rejected) {
         if (_longPressAccepted) {
             _reset();

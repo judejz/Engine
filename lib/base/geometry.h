@@ -124,6 +124,10 @@ public:
 class Rect {
 public:
     Rect(double left, double top, double right, double bottom);
+    //TODO FIXME add new constructor
+    Rect() {
+        Rect(0.0,0.0,0.0,0.0);
+    };
 
     static Rect fromLTRB(double left, double top, double right, double bottom);
     static Rect fromLTWH(double left, double top, double width, double height);

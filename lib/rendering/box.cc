@@ -372,7 +372,7 @@ bool RenderBox::_debugDoingBaseline = false;
 RenderBox::RenderBox() : _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
-void RenderBox::setupParentData(RenderObject* child) {
+void RenderBox::setupParentData(std::shared_ptr<RenderObject> child) {
     assert(child);
     if (child->parentData && (child->parentData->getParengDataKind() == ParentDataKind::BOX)) {
         child->parentData = std::make_unique<BoxParentData>();
@@ -433,6 +433,12 @@ Size RenderBox::getDryLayout(const BoxConstraints& constraints) {
         (_DryLayout::dryLayout, constraints, [this](const BoxConstraints& c) { return _computeDryLayout(c); });
 }
 
+Size RenderBox::computeDryLayout(const Constraints& constraints) {
+    // [TODO]: Only in debug mode
+    // assert(debugCannotComputeDryLayout());
+    return Size::zero;
+}
+
 Size RenderBox::_computeDryLayout(const BoxConstraints& constraints) {
     // [TODO]: Only in debug mode
     // assert(!_computingThisDryLayout);
@@ -466,6 +472,13 @@ BaselineOffset RenderBox::_computeDryBaseline(const std::pair<BoxConstraints, Te
     return result;
 }
 
+std::optional<double> RenderBox::computeDryBaseline(const BoxConstraints& constraints, TextBaseline baseline) {
+    // [TODO]: Only in debug mode
+    // assert(!debugCannotComputeDryLayout());
+    std::optional<double> result;
+    return result;
+}
+
 bool RenderBox::hasSize() const {
     return _size.has_value();
 }
@@ -477,11 +490,14 @@ Size RenderBox::getSize() const {
 }
 
 void RenderBox::setSize(const Size& value) {
-    assert(!(debugDoingThisResize && debugDoingThisLayout));
-    assert(sizedByParent || !debugDoingThisResize);
+    assert(!(getDebugDoingThisResize() && getDebugDoingThisLayout()));
+    assert(sizedByParent() || !getDebugDoingThisResize());
     // [TODO]: info print and throw exception
     _size = value;
-    assert(debugAssertDoesMeetConstraints());
+    assert([&]() {
+        debugAssertDoesMeetConstraints();
+        return true;
+    }());
 }
 
 Rect RenderBox::getSemanticBounds() const {
@@ -499,7 +515,7 @@ bool RenderBox::_debugSetDoingBaseline(bool value) {
 
 std::optional<double> RenderBox::getDistanceToBaseline(TextBaseline baseline, bool onlyReal) {
     assert(!_debugDoingBaseline);
-    assert(!debugNeedsLayout || RenderObject::debugCheckingIntrinsics);
+    assert(!debugNeedsLayout() || RenderObject::debugCheckingIntrinsics);
     assert(_debugSetDoingBaseline(true));
     // [TODO]: exception info
     // try {
@@ -531,7 +547,7 @@ const Constraints& RenderBox::constraints() const {
 }
 
 // [TODO]: 
-// void RenderBox::debugAssertDoesMeetConstraints() {
+void RenderBox::debugAssertDoesMeetConstraints() const {
 //     assert([this]() {
 //         if (!hasSize()) {
 //             throw FlutterError("RenderBox did not set its size during layout.");
@@ -544,7 +560,7 @@ const Constraints& RenderBox::constraints() const {
 //         }
 //         return true;
 //     }());
-// }
+}
 
 void RenderBox::markNeedsLayout() {
     // If `_layoutCacheStorage.clear` returns true, then this [RenderBox]'s layout
@@ -607,7 +623,7 @@ void RenderBox::applyPaintTransform(RenderObject* child, Matrix4& transform) {
     assert(child);
     assert(child->getParent() == this);
     assert(child->parentData);
-    assert(child->parentData->getParengDataKind == ParentDataKind::BOX);
+    assert(child->parentData->getParengDataKind() == ParentDataKind::BOX);
     BoxParentData* childParentData = static_cast<BoxParentData*>(child->parentData.get());
     assert(childParentData);
     transform.translate(childParentData->offset.dx(), childParentData->offset.dy());
@@ -647,7 +663,7 @@ Rect RenderBox::getPaintBounds() const {
     return Offset::zero & getSize();
 }
 
-void RenderBox::handleEvent(const PointerEvent& event, const HitTestEntry& entry) {
+void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
     RenderObject::handleEvent(event, entry);
 }
 

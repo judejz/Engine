@@ -10,8 +10,8 @@ source_set("animation") {
   sources = [
     "animation_controller.cc",
     "animation_controller.h",
-    #"animation_style.cc",
-    #"animation_style.h",
+    "animation_style.cc",
+    "animation_style.h",
     "animation.h",
     "animations.cc",
     "animations.h",
