@@ -354,7 +354,6 @@ _PlatformConfiguration _PlatformConfiguration::copyWith(const std::optional<Acce
 
 PlatformDispatcher::PlatformDispatcher() {
     _setNeedsReportTimings = [](bool value){
-        //TODO, remove UIDartState;
         flutter::PlatformConfigurationNativeApi::SetNeedsReportTimings(value);
     };
 }
@@ -643,14 +642,13 @@ void PlatformDispatcher::_dispatchPlatformMessage(const std::string &name, const
 }
 
 void PlatformDispatcher::scheduleFrame() {
-    //TODO, remove UIDartState
     ::flutter::PlatformConfigurationNativeApi::ScheduleFrame();
 }
 
 void PlatformDispatcher::scheduleWarmUpFrame(const VoidCallback &beginFrame, const VoidCallback &drawFrame) {
     beginFrame();
     drawFrame();
-    ::flutter::PlatformConfigurationNativeApi::EndWarmUpFrame(); //TODO, UIDartState
+    ::flutter::PlatformConfigurationNativeApi::EndWarmUpFrame();
 }
 
 const AccessibilityFeatures& PlatformDispatcher::accessibilityFeatures() const {
@@ -669,7 +667,6 @@ void PlatformDispatcher::_updateAccessibilityFeatures(int64_t values) {
 }
 
 void PlatformDispatcher::updateSemantics(::flutter::SemanticsUpdate &update) {
-    //TODO, remove UIDartState
     ::flutter::PlatformConfigurationNativeApi::UpdateSemantics(&update);
 }
 
@@ -700,10 +697,8 @@ std::optional<Locale> PlatformDispatcher::computePlatformResolvedLocale(const st
     return std::nullopt;
 }
 
-std::vector<std::string> PlatformDispatcher::_computePlatformResolvedLocale(const std::vector<std::string> &supportedLocalesData) {
-    //TODO, 
-    //PlatformConfigurationNativeApi::ComputePlatformResolvedLocale
-    return {};
+std::vector<std::string> PlatformDispatcher::_computePlatformResolvedLocale(const std::vector<std::string> &supportedLocalesData) { 
+    return ::flutter::PlatformConfigurationNativeApi::ComputePlatformResolvedLocale2(supportedLocalesData);
 }
 
 void PlatformDispatcher::_updateLocales(const std::vector<std::string>& locales) {
@@ -797,7 +792,6 @@ bool PlatformDispatcher::_dispatchError(const std::exception &exception) {
 }
 
 std::string PlatformDispatcher::defaultRouteName() {
-    //TODO, remove UIDartState
     return ::flutter::PlatformConfigurationNativeApi::DefaultRouteName();
 }
 

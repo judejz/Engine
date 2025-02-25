@@ -28,6 +28,7 @@
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
 #include "third_party/tonic/typed_data/dart_byte_data.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 namespace {
@@ -365,7 +366,7 @@ ParagraphBuilder::ParagraphBuilder(
 
 ParagraphBuilder::ParagraphBuilder(
     const std::vector<int32_t> &encoded,
-    const std::vector<uint8_t> strutData,
+    const std::vector<uint8_t> &strutData,
     const std::string& fontFamily,
     const std::vector<std::string>& strutFontFamilies,
     double fontSize,
