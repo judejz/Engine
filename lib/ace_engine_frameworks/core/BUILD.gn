@@ -21,9 +21,10 @@ ace_source_set("ace_core") {
     "$core_src_root/common/container.cpp",
     "$core_src_root/common/ace_engine.cpp",
 
-    # conponents
+    # components
     "$core_src_root/components/common/properties/color.cpp",
     "$core_src_root/components/common/properties/alignment.cpp",
+    "$core_src_root/components/tab_bar/tab_controller.cpp",
 
     # components_v2
     "$core_src_root/components_v2/inspector/inspector_constants.cpp",

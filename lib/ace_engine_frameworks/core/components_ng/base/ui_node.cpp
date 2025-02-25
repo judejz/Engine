@@ -295,19 +295,19 @@ std::list<RefPtr<UINode>>::iterator UINode::RemoveChild(const RefPtr<UINode>& ch
 //     RemoveChild(*iter);
 // }
 
-// RefPtr<UINode> UINode::GetChildAtIndex(int32_t index) const
-// {
-//     auto& children = GetChildren();
-//     if ((index < 0) || (index >= static_cast<int32_t>(children.size()))) {
-//         return nullptr;
-//     }
-//     auto iter = children.begin();
-//     std::advance(iter, index);
-//     if (iter != children.end()) {
-//         return *iter;
-//     }
-//     return nullptr;
-// }
+RefPtr<UINode> UINode::GetChildAtIndex(int32_t index) const
+{
+    auto& children = GetChildren();
+    if ((index < 0) || (index >= static_cast<int32_t>(children.size()))) {
+        return nullptr;
+    }
+    auto iter = children.begin();
+    std::advance(iter, index);
+    if (iter != children.end()) {
+        return *iter;
+    }
+    return nullptr;
+}
 
 // int32_t UINode::GetChildIndex(const RefPtr<UINode>& child) const
 // {
@@ -321,18 +321,18 @@ std::list<RefPtr<UINode>>::iterator UINode::RemoveChild(const RefPtr<UINode>& ch
 //     return -1;
 // }
 
-// void UINode::ReplaceChild(const RefPtr<UINode>& oldNode, const RefPtr<UINode>& newNode)
-// {
-//     if (!oldNode) {
-//         if (newNode) {
-//             AddChild(newNode);
-//         }
-//         return;
-//     }
+void UINode::ReplaceChild(const RefPtr<UINode>& oldNode, const RefPtr<UINode>& newNode)
+{
+    if (!oldNode) {
+        if (newNode) {
+            AddChild(newNode);
+        }
+        return;
+    }
 
-//     auto iter = RemoveChild(oldNode);
-//     DoAddChild(iter, newNode, false, false);
-// }
+    auto iter = RemoveChild(oldNode);
+    DoAddChild(iter, newNode, false, false);
+}
 
 void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
 {
@@ -1384,31 +1384,31 @@ void UINode::SetJSViewActive(bool active, bool isLazyForEachNode, bool isReuse)
 //     }
 // }
 
-// std::pair<bool, int32_t> UINode::GetChildFlatIndex(int32_t id)
-// {
-//     if (GetId() == id) {
-//         return { true, 0 };
-//     }
+std::pair<bool, int32_t> UINode::GetChildFlatIndex(int32_t id)
+{
+    if (GetId() == id) {
+        return { true, 0 };
+    }
 
-//     const auto& node = ElementRegister::GetInstance()->GetUINodeById(id);
-//     if (!node) {
-//         return { false, 0 };
-//     }
+    const auto& node = ElementRegister::GetInstance()->GetUINodeById(id);
+    if (!node) {
+        return { false, 0 };
+    }
 
-//     if (node && (node->GetTag() == GetTag())) {
-//         return { false, 1 };
-//     }
+    if (node && (node->GetTag() == GetTag())) {
+        return { false, 1 };
+    }
 
-//     int32_t count = 0;
-//     for (const auto& child : GetChildren()) {
-//         auto res = child->GetChildFlatIndex(id);
-//         if (res.first) {
-//             return { true, count + res.second };
-//         }
-//         count += res.second;
-//     }
-//     return { false, count };
-// }
+    int32_t count = 0;
+    for (const auto& child : GetChildren()) {
+        auto res = child->GetChildFlatIndex(id);
+        if (res.first) {
+            return { true, count + res.second };
+        }
+        count += res.second;
+    }
+    return { false, count };
+}
 
 bool UINode::MarkRemoving()
 {
