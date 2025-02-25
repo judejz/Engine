@@ -4169,10 +4169,12 @@ TextPattern::~TextPattern()
 //     }
 // }
 
-// bool TextPattern::NeedShowAIDetect()
-// {
-//     return CanStartAITask() && !dataDetectorAdapter_->aiSpanMap_.empty();
-// }
+bool TextPattern::NeedShowAIDetect()
+{
+    // [TODO] return false directly
+    // return CanStartAITask() && !dataDetectorAdapter_->aiSpanMap_.empty();
+    return false;
+}
 
 // void TextPattern::BindSelectionMenu(TextSpanType spanType, TextResponseType responseType,
 //     std::function<void()>& menuBuilder, std::function<void(int32_t, int32_t)>& onAppear,
@@ -4784,18 +4786,18 @@ TextPattern::~TextPattern()
 //     return textLayoutProperty->GetTextOverflowValue(TextOverflow::CLIP) == TextOverflow::MARQUEE;
 // }
 
-// void TextPattern::UpdateFontColor(const Color& value)
-// {
-//     auto host = GetHost();
-//     CHECK_NULL_VOID(host);
-//     const auto& children = host->GetChildren();
-//     if (children.empty() && spans_.empty() && contentMod_ && !NeedShowAIDetect()) {
-//         contentMod_->TextColorModifier(value);
-//         host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
-//     } else {
-//         host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-//     }
-// }
+void TextPattern::UpdateFontColor(const Color& value)
+{
+    auto host = GetHost();
+    CHECK_NULL_VOID(host);
+    const auto& children = host->GetChildren();
+    if (children.empty() && spans_.empty() && contentMod_ && !NeedShowAIDetect()) {
+        contentMod_->TextColorModifier(value);
+        host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);
+    } else {
+        host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    }
+}
 
 // void TextPattern::MarkDirtyNodeRender()
 // {

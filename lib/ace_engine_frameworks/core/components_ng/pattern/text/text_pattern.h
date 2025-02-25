@@ -41,10 +41,10 @@
 // #include "core/components_ng/pattern/text/span/mutable_span_string.h"
 // #include "core/components_ng/pattern/text/span/span_object.h"
 // #include "core/components_ng/pattern/text/span/span_string.h"
-// #include "core/components_ng/pattern/text/span_node.h"
+#include "core/components_ng/pattern/text/span_node.h"
 // #include "core/components_ng/pattern/text/text_accessibility_property.h"
 // #include "core/components_ng/pattern/text/text_base.h"
-// #include "core/components_ng/pattern/text/text_content_modifier.h"
+#include "core/components_ng/pattern/text/text_content_modifier.h"
 // #include "core/components_ng/pattern/text/text_controller.h"
 // #include "core/components_ng/pattern/text/text_event_hub.h"
 // #include "core/components_ng/pattern/text/text_layout_algorithm.h"
@@ -508,7 +508,7 @@ public:
 //         CloseSelectOverlay();
 //         ResetSelection();
 //     }
-//     virtual bool NeedShowAIDetect();
+    virtual bool NeedShowAIDetect();
 
 //     int32_t GetDragRecordSize() override
 //     {
@@ -836,7 +836,7 @@ protected:
 //     bool IsSelectableAndCopy();
 //     void SetResponseRegion(const SizeF& frameSize, const SizeF& boundsSize);
 
-//     virtual bool CanStartAITask();
+    // virtual bool CanStartAITask();
 
 //     void MarkDirtySelf();
 //     void OnAttachToMainTree() override
@@ -889,7 +889,7 @@ protected:
 //     // Deprecated: Use the selectOverlay_ instead.
 //     RefPtr<SelectOverlayProxy> selectOverlayProxy_;
 //     RefPtr<Clipboard> clipboard_;
-//     RefPtr<TextContentModifier> contentMod_;
+    RefPtr<TextContentModifier> contentMod_;
 //     RefPtr<TextOverlayModifier> overlayMod_;
 //     CopyOptions copyOption_ = CopyOptions::None;
 
@@ -897,7 +897,7 @@ protected:
 //     std::string paintInfo_ = "NA";
 //     std::string frameRecord_ = "NA";
 //     std::optional<TextStyle> textStyle_;
-//     std::list<RefPtr<SpanItem>> spans_;
+    std::list<RefPtr<SpanItem>> spans_;
 //     mutable std::list<RefPtr<UINode>> childNodes_;
 //     float baselineOffset_ = 0.0f;
 //     int32_t placeholderCount_ = 0;

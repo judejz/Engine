@@ -157,12 +157,13 @@ void TextModelNG::SetTextColor(const Color& value)
     // ACE_UPDATE_RENDER_CONTEXT(ForegroundColor, value);
     // ACE_RESET_RENDER_CONTEXT(RenderContext, ForegroundColorStrategy);
     // ACE_UPDATE_RENDER_CONTEXT(ForegroundColorFlag, true);
-    // auto textPattern = frameNode->GetPattern<TextPattern>();
-    // CHECK_NULL_VOID(textPattern);
-    // textPattern->UpdateFontColor(value);
-    // ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, TextColorFlagByUser, true);
+    auto textPattern = frameNode->GetPattern<TextPattern>();
+    CHECK_NULL_VOID(textPattern);
+    textPattern->UpdateFontColor(value);
+    ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, TextColorFlagByUser, true);
 }
 
+// [TODO]
 // void TextModelNG::SetTextColor(FrameNode* frameNode, const Color& value)
 // {
 //     CHECK_NULL_VOID(frameNode);
@@ -188,6 +189,7 @@ void TextModelNG::SetItalicFontStyle(Ace::FontStyle value)
     ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, ItalicFontStyle, value);
 }
 
+// [TODO]
 // void TextModelNG::SetItalicFontStyle(FrameNode* frameNode, Ace::FontStyle value)
 // {
 //     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextLayoutProperty, ItalicFontStyle, value, frameNode);
