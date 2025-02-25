@@ -1,6 +1,5 @@
 #include <memory>
 #include <map>
-#include <algorithm>
 #include "object.h"
 #include "flutter/lib/ui/painting/canvas.h"
 
@@ -417,7 +416,7 @@ void PipelineOwner::setRootNode(RenderObject* value) {
     }
     _rootNode = value;
     if (_rootNode != nullptr) {
-        _rootNode->attach(this);
+        _rootNode->attach(const_cast<PipelineOwner*>(this));
     }
 }
 
@@ -778,7 +777,7 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 }
 // pipelineowner
 
-RenderObject::RenderObject() { 
+RenderObject::RenderObject(RenderObjectKind kind)  : renderObjectKind(kind) {
   if (kFlutterMemoryAllocationsEnabled) { 
     FlutterMemoryAllocations::instance().dispatchObjectCreated( 
         _flutterRenderingLibrary, 
@@ -902,7 +901,7 @@ void RenderObject::detach() {
 bool RenderObject::debugNeedsLayout() {
     bool result = false;
     assert([&]() {
-        result = _needsLayout;
+    result = _needsLayout;
         return true;
     }());
     return result;
@@ -1083,7 +1082,7 @@ void RenderObject::_layoutWithoutResize() {
     markNeedsPaint();
 }
 
-void RenderObject::layout(std::shared_ptr<Constraints> constraints, bool parentUsesSize) {
+void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool parentUsesSize) {
     assert(!_debugDisposed);
 
     // [TODO]: debug do not support now
@@ -1372,7 +1371,7 @@ void RenderObject::replaceRootLayer(std::shared_ptr<OffsetLayer> rootLayer) {
     assert(_layerHandle.getLayer() != nullptr);
     
     _layerHandle.getLayer()->detach();
-    _layerHandle.getLayer() = rootLayer;
+    _layerHandle.setLayer(rootLayer);
     markNeedsPaint();
 }
 
@@ -2049,7 +2048,7 @@ void RenderObject::setNeedsCompositedLayerUpdate(bool needsCompositedLayerUpdate
 
 bool RenderObject::getWasRepaintBoundary() {
     return _wasRepaintBoundary;
-};
+}
 
 bool RenderObject::getNeedsCompositedLayerUpdate() {
     return _needsCompositedLayerUpdate;

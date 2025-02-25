@@ -207,32 +207,6 @@ private:
     std::string _description;
 };
 
-class EngineLayer {
-public:
-    void dispose() {
-        std::cout << "Disposing EngineLayer" << std::endl;
-    }
-};
-
-class Scene {
-
-};
-
-class SceneBuilder {
-public:
-    void addRetained(std::shared_ptr<EngineLayer> layer) {
-        std::cout << "Adding retained EngineLayer" << std::endl;
-    }
-
-    Scene build() {
-        Scene scene;
-        return scene;
-    }
-
-    void addPicture(
-        Offset offset, std::shared_ptr<Picture> picture, bool isComplexHint = false, bool willChangeHine = false) {}
-};
-
 class Path {
 public:
     Path() = default;

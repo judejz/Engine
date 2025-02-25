@@ -50,13 +50,12 @@ BoxConstraints BoxConstraints::expand(std::optional<double> width, std::optional
     );
 }
 
-// [TODO]: wait for implementation for ViewConstraints
-// static BoxConstraints BoxConstraints::fromViewConstraints(ViewConstraints constraints) {
-//     return BoxConstraints(constraints.minWidth,
-//       constraints.maxWidth,
-//       constraints.minHeight,
-//       constraints.maxHeight);
-// }
+BoxConstraints BoxConstraints::fromViewConstraints(ViewConstraints constraints) {
+    return BoxConstraints(constraints.minWidth,
+      constraints.maxWidth,
+      constraints.minHeight,
+      constraints.maxHeight);
+}
 
 BoxConstraints BoxConstraints::copyWith(std::optional<double> minWidthArg,
                                    std::optional<double> maxWidthArg,
@@ -369,7 +368,9 @@ int RenderBox::_debugIntrinsicsDepth = 0;
 bool RenderBox::_debugDryLayoutCalculationValid = true;
 bool RenderBox::_debugDoingBaseline = false;
 
-RenderBox::RenderBox() : _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
+RenderBox::RenderBox() :
+    RenderObject(RenderObjectKind::BOX),
+    _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
 void RenderBox::setupParentData(std::shared_ptr<RenderObject> child) {
@@ -534,15 +535,15 @@ std::optional<double> RenderBox::getDistanceToBaseline(TextBaseline baseline, bo
 
 std::optional<double> RenderBox::getDistanceToActualBaseline(TextBaseline baseline) {
     assert(_debugDoingBaseline);
-    Constraints curConstraint = constraints();
-    BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-    std::pair<BoxConstraints, TextBaseline> input = std::make_pair(boxConstraint, baseline);
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    std::pair<BoxConstraints, TextBaseline> input = std::make_pair(*boxConstraint, baseline);
     return _computeIntrinsics<std::pair<BoxConstraints, TextBaseline>, BaselineOffset>(_Baseline::baseline, input,
                               [this](const std::pair<BoxConstraints, TextBaseline>& p) { return BaselineOffset(computeDistanceToActualBaseline(p.second)); })
                                   .offset_;
 }
 
-const Constraints& RenderBox::constraints() const {
+std::shared_ptr<const Constraints> RenderBox::constraints() const {
     return RenderObject::constraints();
 }
 
@@ -587,7 +588,7 @@ void RenderBox::markNeedsLayout() {
 
 void RenderBox::performResize() {
     // default behavior for subclasses that have sizedByParent = true
-    setSize(computeDryLayout(constraints()));
+    setSize(computeDryLayout(*constraints()));
     assert(getSize().isFinite());
 }
 
