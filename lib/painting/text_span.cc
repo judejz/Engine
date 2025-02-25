@@ -28,9 +28,9 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
     assert(!(text_.has_value() && !semanticsLabel_.has_value()));
 }
 
-void TextSpan::handleEvent(const PointerEvent& event, const HitTestEntry& entry) {
-    if (event.getType() == PointerEventType::kPointerDown && recognizer_) {
-        const PointerDownEvent& downEvent = static_cast<const PointerDownEvent&>(event);
+void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+    if (event && event->getType() == PointerEventType::kPointerDown && recognizer_) {
+        const PointerDownEvent& downEvent = static_cast<const PointerDownEvent&>(*event);
         recognizer_->addPointer(downEvent);
     }
 }
