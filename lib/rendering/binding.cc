@@ -38,20 +38,26 @@ PipelineOwner RendererBinding::createRootPipelineOwner() {
     return _DefaultRootPipelineOwner();
 }
 void RendererBinding::addRenderView(RenderView& view) {
-    int64_t viewId = view.getViewId();
+    int64_t viewId = view.getFlutterView().viewId;
     renderViews[viewId] = &view;
-    view.createViewConfigurationFor();
+    view.setConfiguration(createViewConfigurationFor(view));
 }
+
 void RendererBinding::removeRenderView(RenderView& view) {
-    int64_t viewId = view.getViewId();
+    int64_t viewId = view.getFlutterView().viewId;
     renderViews.erase(viewId);
 }
+
+std::shared_ptr<ViewConfiguration> RendererBinding::createViewConfigurationFor(RenderView& renderView) {
+    return ViewConfiguration::fromView(renderView.getFlutterView());
+}
+
 void RendererBinding::handleMetricsChanged() {
     bool forceFrame = false;
     for (auto& it : renderViews) {
         RenderView* view = it.second;
-        forceFrame = forceFrame || view->childEmpty();
-        view->createViewConfigurationFor();
+        forceFrame = forceFrame || view->getChild();
+        view->setConfiguration(createViewConfigurationFor(*view));
     }
     if (forceFrame) {
         scheduleForcedFrame();
@@ -131,7 +137,8 @@ std::string RendererBinding::_debugCollectRenderTrees() {
     std::string res = "";
     for (auto& it : renderViews) {
         RenderView* renderView = it.second;
-        res += renderView->toStringDeep();
+        // [TODO] RenderObject::toStringDeep
+        // res += renderView->toStringDeep();
         res += "\n\n";
     }
     return res;

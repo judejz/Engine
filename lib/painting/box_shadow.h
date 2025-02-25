@@ -31,7 +31,7 @@ public:
     double spreadRadius;
     BlurStyle blurStyle;
 
-    BoxShadow(const Color& color, const Offset& offset, double blurRadius, double spreadRadius = 0.0, BlurStyle blurStyle = BlurStyle::normal);
+    BoxShadow(const Color& color, const Offset& offset, double blurRadius, double spreadRadius = 0.0, BlurStyle blurStyle = BlurStyle::NORMAL);
     virtual ~BoxShadow() = default;
 
     BoxShadow* scale(double factor) const override;

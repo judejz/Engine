@@ -34,6 +34,11 @@ void Picture::CreateAndAssociateWithDartWrapper(
   canvas_picture->AssociateWithDartWrapper(dart_handle);
 }
 
+fml::RefPtr<Picture> Picture::CreateAndAssociateWithDartWrapper(sk_sp<DisplayList>&& display_list) {
+  auto canvas_picture = fml::MakeRefCounted<Picture>(std::move(display_list));
+  return canvas_picture;
+}
+
 Picture::Picture(sk_sp<DisplayList> display_list)
     : display_list_(std::move(display_list)) {}
 

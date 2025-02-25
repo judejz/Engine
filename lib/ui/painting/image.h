@@ -36,8 +36,11 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   int height() { return image_ ? image_->height() : 0; }
 
   Dart_Handle toByteData(int format, Dart_Handle callback);
+  std::string toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
 
   void dispose();
+  
+  bool isDisposed() { return disposed_; }
 
   sk_sp<DlImage> image() const { return image_; }
 
@@ -50,7 +53,7 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
 
  private:
   CanvasImage();
-
+  bool disposed_ = false;
   sk_sp<DlImage> image_;
 };
 

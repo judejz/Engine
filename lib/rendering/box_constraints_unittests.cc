@@ -113,11 +113,10 @@ TEST(BoxConstraintsTest, Normalize) {
     EXPECT_EQ(copy.maxHeight, 18.0);
 }
 
-// [TODO]: ViewConstraints
-// TEST(BoxConstraintsTest, FromViewConstraints) {
-//     const BoxConstraints unconstrained = BoxConstraints::fromViewConstraints(ViewConstraints());
-//     EXPECT_EQ(unconstrained, BoxConstraints());
-// 
-//     const BoxConstraints constraints = BoxConstraints::fromViewConstraints(ViewConstraints(1, 2, 3, 4));
-//     EXPECT_EQ(constraints, BoxConstraints(1, 2, 3, 4));
-// }
+TEST(BoxConstraintsTest, FromViewConstraints) {
+    const BoxConstraints unconstrained = BoxConstraints::fromViewConstraints(ViewConstraints());
+    EXPECT_EQ(unconstrained, BoxConstraints());
+
+    const BoxConstraints constraints = BoxConstraints::fromViewConstraints(ViewConstraints(1, 2, 3, 4));
+    EXPECT_EQ(constraints, BoxConstraints(1, 2, 3, 4));
+}

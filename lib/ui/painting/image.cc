@@ -39,8 +39,13 @@ Dart_Handle CanvasImage::toByteData(int format, Dart_Handle callback) {
   return EncodeImage(this, format, callback);
 }
 
+std::string CanvasImage::toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback){
+  return EncodeImage(this, format, callback);
+}
+
 void CanvasImage::dispose() {
   image_.reset();
+  disposed_ = true;
   ClearDartWrapper();
 }
 

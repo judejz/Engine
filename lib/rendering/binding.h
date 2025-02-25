@@ -1,6 +1,7 @@
 #ifndef RENDERING_BINDING_H
 #define RENDERING_BINDING_H
 
+#include "mouse_tracker.h"
 #include "object.h"
 #include "view.h"
 #include "flutter/lib/gestures/hit_test.h"
@@ -61,6 +62,7 @@ protected:
     bool sendFramesToEngine();
     void handleTextScaleFactorChanged() { }
     void handlePlatformBrightnessChanged() { }
+    std::shared_ptr<ViewConfiguration> createViewConfigurationFor(RenderView& renderView);
 public:
     bool semanticsEnabled;
     PipelineOwner _rootPipelineOwner;

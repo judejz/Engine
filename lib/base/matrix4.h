@@ -126,6 +126,10 @@ public:
         return true;
     }
 
+    bool operator!=(const Matrix4& other) const {
+        return !(*this == other);
+    }
+
     Matrix4 operator*(const Matrix4& other) const {
         std::array<std::array<double, 4>, 4> result;
         for (int i = 0; i < 4; ++i) {
@@ -514,4 +518,5 @@ private:
     const double epsilon{1e-6};
 };
 } // namespace keels
+
 #endif // FLUTTER_LIB_BASE_MATRIX4_H_
