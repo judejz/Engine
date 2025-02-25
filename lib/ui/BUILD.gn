@@ -28,6 +28,9 @@ source_set("ui") {
   }
 
   sources = [
+    "annotations.h",
+    "annotations.cc",
+    "capsule_future.h",
     "channel_buffers.cc",
     "channel_buffers.h",
     "compositing.h",
