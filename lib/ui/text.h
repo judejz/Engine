@@ -16,7 +16,6 @@
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/lerp.h"
 #include "flutter/lib/base/clamp.h"
-// #include "flutter/lib/ui/text/font_collection.h"
 #include "flutter/lib/ui/text/paragraph.h"
 #include "flutter/lib/ui/text/paragraph_builder.h"
 #include "flutter/lib/ui/painting.h"
@@ -30,19 +29,40 @@ class FontWeight {
  public:
   FontWeight(int index, int value) : index(index), value(value) {}
 
+  /// Thin, the least thick.
   static const FontWeight w100;
+
+  /// Extra-light.
   static const FontWeight w200;
+
+  /// Light.
   static const FontWeight w300;
+
+  /// Normal / regular / plain.
   static const FontWeight w400;
+
+  /// Medium. 
   static const FontWeight w500;
+
+  /// Semi-bold. 
   static const FontWeight w600;
+
+  /// Bold.
   static const FontWeight w700;
+
+  /// Extra-bold.
   static const FontWeight w800;
+
+  /// Black, the most thick.  
   static const FontWeight w900;
 
+  /// The default font weight.
   static const FontWeight normal;
+
+  /// A commonly used font weight that is heavier than normal.
   static const FontWeight bold;
 
+  /// A list of all the font weights.  
   static const std::vector<FontWeight> values;
 
   int getIndex() const { return index; }
@@ -104,7 +124,7 @@ class FontFeature {
 
   static constexpr int _kEncodedSize = 0;
 
-  std::string getFeature() { return feature; }
+  std::string getFeature() const { return feature; }
   int getValue() { return value; }
 
   void _encode(std::vector<uint8_t>& byteData) const;
@@ -121,10 +141,10 @@ class FontVariation {
   public:
   FontVariation(const std::string& axis, double value)
       : axis(axis), value(value) {
-    // assert(axis.length() ==
-    //        4);  // Axis tag must be exactly four characters long
-    // assert(value >= -32768.0 &&
-    //        value < 32768.0);  // Value must be within the valid range
+    assert(axis.length() ==
+           4);  // Axis tag must be exactly four characters long
+    assert(value >= -32768.0 &&
+           value < 32768.0);  // Value must be within the valid range
   }
 
   // Constructor for FontVariation class with specific axis tags
