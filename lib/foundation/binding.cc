@@ -56,6 +56,10 @@ namespace keels {
         }
     }
 
+    PlatformDispatcher& BindingBase::getPlatformDispatcher() {
+        return PlatformDispatcher::instance();
+    }
+
     void BindingBase::initInstances() {
         assert(!debugInitializedType_.has_value());
         assert([&](){

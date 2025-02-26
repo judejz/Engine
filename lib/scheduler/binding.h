@@ -9,6 +9,7 @@ public:
     void addPersistentFrameCallback(FrameCallback callback) {
         _persistentCallbacks.push_back(callback);
     }
+    void scheduleFrame();
     void addPostFrameCallback(FrameCallback callback, std::string debugLabel = "callback") {
         // TODO
     }
