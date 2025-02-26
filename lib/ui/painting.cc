@@ -1,6 +1,7 @@
 
 #include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/painting.h"
+
 namespace keels {
 
 template <typename T>
@@ -818,7 +819,7 @@ std::string Image::toString() const {
 std::optional<ImageEventCallback> Image::onCreate = std::nullopt;
 std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
 
-Image::Image(std::shared_ptr<_Image> image, int64_t width, int64_t height)
+Image::Image(fml::RefPtr<_Image> image, int64_t width, int64_t height)
     : _image(std::move(image)), width(width), height(height) {
   _debugStack = keels::currentStackTrace;
   _handles.insert(std::shared_ptr<Image>(this));
@@ -827,7 +828,7 @@ Image::Image(std::shared_ptr<_Image> image, int64_t width, int64_t height)
   }
 }
 
-std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image) {
+std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image) {
   return std::make_shared<Image>(image, image->width(), image->height());
 }
 
