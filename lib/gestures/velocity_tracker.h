@@ -76,10 +76,10 @@ public:
     virtual std::shared_ptr<VelocityEstimate> getVelocityEstimate();
 
     Velocity getVelocity();
-
-protected:
-    std::shared_ptr<Stopwatch> getSinceLastSample();
     PointerDeviceKind kind;
+
+   protected:
+    std::shared_ptr<Stopwatch> getSinceLastSample();
     int _index = 0;
 
 private:
