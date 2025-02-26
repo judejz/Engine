@@ -271,6 +271,11 @@ executable("flutter_ohos_unittests") {
   ldflags += [ "-limage_source" ]
   ldflags += [ "-lqos" ]
   ldflags += [ "-ldeviceinfo_ndk.z" ]
+  
+  ldflags = [
+    "-lfrontend",
+    "-L", "/home/litengfei/cjmp/CrossPlatformFramework/out/framework/bridge"
+  ]
 }
 
 shared_library("flutter_shell_native") {
@@ -314,6 +319,11 @@ shared_library("flutter_shell_native") {
   ldflags += [ "-lqos" ]
 
   public_configs = [ "//flutter:config" ]
+
+  ldflags = [
+    "-lfrontend",
+    "-L", "/home/litengfei/cjmp/CrossPlatformFramework/out/framework/bridge"
+  ]
 }
 
 #copy("publish_headers_ohos") {

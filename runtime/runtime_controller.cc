@@ -8,9 +8,12 @@
 
 #include "flutter/common/constants.h"
 #include "flutter/common/settings.h"
+#include "flutter/fml/make_copyable.h"
 #include "flutter/fml/message_loop.h"
 #include "flutter/fml/trace_event.h"
+#include "flutter/lib/frontend/startup_frontend.h"
 #include "flutter/lib/ui/compositing/scene.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
 #include "flutter/lib/ui/window/viewport_metrics.h"
@@ -18,8 +21,6 @@
 #include "flutter/runtime/isolate_configuration.h"
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
-#include "flutter/fml/make_copyable.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 
@@ -481,7 +482,7 @@ bool RuntimeController::LaunchCapsule(
 
   auto view = keels::PlatformDispatcher::instance().implicitView();
   context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
-    //keels::Helloworld();
+    keels::StartupFrontend();
   }));
 
   return true;
