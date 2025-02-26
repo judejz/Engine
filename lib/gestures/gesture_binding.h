@@ -109,8 +109,12 @@ private:
 
 class GestureBinding : public BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
 public:
+    GestureBinding(const GestureBinding&) = delete;
+    GestureBinding& operator=(const GestureBinding&) = delete;
+    GestureBinding(GestureBinding&&) = delete;
+    GestureBinding& operator=(GestureBinding&&) = delete;
+
     static std::shared_ptr<GestureBinding> getInstance() {
-        // [TODO] Check if instance is initialized
         if (!_instance) {
             _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
         }
