@@ -29,11 +29,11 @@ source_set("scheduler") {
   }
 
   sources = [
-    "binding.h",
     "binding.cc",
+    "binding.h",
     "priority.h",
-    "ticker.h",
     "ticker.cc",
+    "ticker.h",
   ]
 
   public_configs = [ "//flutter:config" ]
