@@ -773,21 +773,22 @@ public:
     }
 
     /// bool get isRepaintBoundary => false;
-    virtual bool isRepaintBoundary() const { return false; }
-
+    virtual bool isRepaintBoundary() const { return _isRepaintBoundary; }
+    void setRepaintBoundary(bool val) { _isRepaintBoundary = val; }
     /// void debugRegisterRepaintBoundaryPaint({ bool includedParent = true, bool includedChild = false }) { }
     virtual void debugRegisterRepaintBoundaryPaint(bool includedParent = true, bool includedChild = false) {
         // 空实现保持Dart代码行为
     }
 
-    // /// ContainerLayer? get debugLayer {
-    // ContainerLayer* debugLayer() const {
-    //     ContainerLayer* result = nullptr;
-    //     #ifndef NDEBUG
-    //         result = _layerHandle.getLayer();
-    //     #endif
-    //     return result;
-    // }
+    /// ContainerLayer? get debugLayer {
+    ContainerLayer* getDebugLayer() const {
+        ContainerLayer* result = nullptr;
+        assert([&]() {
+            result = _layerHandle.getLayer().get();
+            return true; // Always return true to allow execution
+        }());
+        return result;
+    }
 
     /// void markNeedsCompositingBitsUpdate() {
     void markNeedsCompositingBitsUpdate() {
@@ -1177,6 +1178,7 @@ private:
     static void _propagateRelayoutBoundaryToChild(std::shared_ptr<RenderObject>);
     bool _debugDisposed = false;
     bool _attached = false;
+    bool _isRepaintBoundary = false;
     bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
 
     // Debug helpers
