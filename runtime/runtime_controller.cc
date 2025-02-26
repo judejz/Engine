@@ -4,14 +4,18 @@
 
 #include "flutter/runtime/runtime_controller.h"
 
-#include <utility>
+#include <dlfcn.h>
 #include <thread>
+#include <utility>
 
 #include "flutter/common/constants.h"
 #include "flutter/common/settings.h"
+#include "flutter/fml/make_copyable.h"
 #include "flutter/fml/message_loop.h"
 #include "flutter/fml/trace_event.h"
 #include "flutter/lib/ui/compositing/scene.h"
+#include "flutter/lib/ui/compositing/scene_builder.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
 #include "flutter/lib/ui/window/viewport_metrics.h"
@@ -19,10 +23,6 @@
 #include "flutter/runtime/isolate_configuration.h"
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
-#include "flutter/fml/make_copyable.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
-#include "flutter/lib/ui/floating_point.h"
-#include "flutter/lib/ui/compositing/scene_builder.h"
 
 namespace flutter {
 
@@ -484,81 +484,22 @@ bool RuntimeController::LaunchCapsule(
 
   auto _ = ::keels::PlatformDispatcher::instance().implicitView();
 
-  //====================================================== begin of hello world ================================================
-  std::function<void(const ::keels::Duration &)> begin_frame = [](const ::keels::Duration&) {
-    auto view = ::keels::PlatformDispatcher::instance().implicitView();
-    if(view->physicalSize().width()>0 && view->physicalSize().height()>0) {
-      double devicePixelRatio = view->devicePixelRatio();
-      auto logicSize = view->physicalSize() / devicePixelRatio;
-      FML_LOG(ERROR) << "======================================================="
-                     << ",devicePixelRatio=" << devicePixelRatio
-                     << ",logicSize=" << logicSize.width() << "," << logicSize.width();
+  // [TODO] optimize loading and starting up
+  void* handle = dlopen("libfrontend.so", RTLD_LAZY);
+  if (handle == nullptr) {
+      FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
+      return false;
+  }
+  auto startup = reinterpret_cast<void(*)()>(dlsym(handle, "StartupFrontend"));
+  if (startup == nullptr) {
+      FML_DLOG(FATAL) << "Error finding symbol 'StartupFrontend': " << dlerror() << std::endl;
+      dlclose(handle);
+      return false;
+  }
 
-    //====================== encode ===================
-      std::vector<int32_t> encode;
-      encode.resize(7, 0);
-      encode[0] |= 1 << 2;
-      encode[2] |= static_cast<int32_t>(::keels::TextDirection::LTR);
-    //======================= end =====================
-
-      auto paragraphBuilder = fml::MakeRefCounted<ParagraphBuilder>(
-        encode,std::vector<uint8_t>{},"",std::vector<std::string>{},0.0,0.0,u"",""
-      );
-      paragraphBuilder->addText2(u"Hello world");
-      auto paragraph = paragraphBuilder->build2();
-      paragraph->layout(logicSize.width());
-
-      FML_LOG(ERROR) << "=======================================================paragraph"
-                     << ",maxIntrinsicWidth=" << paragraph->maxIntrinsicWidth()
-                     << ",height=" << paragraph->height();
-
-      ::keels::Rect physicalBounds(0.0,0.0,logicSize.width()*devicePixelRatio,logicSize.height()*devicePixelRatio);
-      fml::RefPtr<PictureRecorder> recorder = fml::MakeRefCounted<PictureRecorder>();
-      fml::RefPtr<Canvas> canvas = fml::MakeRefCounted<Canvas>(
-                                    recorder->BeginRecording(SkRect::MakeLTRB(
-                                              SafeNarrow(physicalBounds.left), 
-                                              SafeNarrow(physicalBounds.top), 
-                                              SafeNarrow(physicalBounds.right),
-                                              SafeNarrow(physicalBounds.bottom))));
-      recorder->set_canvas(canvas);
-      canvas->scale(devicePixelRatio,devicePixelRatio);
-
-      ::keels::Offset offset(logicSize.width()-paragraph->maxIntrinsicWidth(), logicSize.height()-paragraph->height());
-      offset = offset/2.0;
-
-      FML_LOG(ERROR) << "=======================================================offset"
-                     << ",dx=" << offset.dx()
-                     << ",dy=" << offset.dy();
-      
-      paragraph->paint(canvas.get(), offset.dx(), offset.dy());
-      auto picture = recorder->endRecording2();
-      fml::RefPtr<SceneBuilder> sceneBuilder = fml::MakeRefCounted<SceneBuilder>();
-      auto layer = sceneBuilder->pushClipRect2(physicalBounds.left,physicalBounds.right,physicalBounds.top,physicalBounds.bottom,flutter::Clip::kAntiAlias, nullptr);
-
-      bool isComplexHint = false;
-      bool willChangeHint = false;
-      int hints = (isComplexHint ? 1 : 0) | (willChangeHint ? 2 : 0);
-      sceneBuilder->addPicture(0.0, 0.0, picture.get(), hints);
-      sceneBuilder->pop();
-      auto scene = sceneBuilder->build2();
-      view->render(scene.get());
-      
-    } else {
-      FML_LOG(ERROR) << "======================================================= empty";
-    }
-  };
-
-
-  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([begin_frame](){
-    ::keels::PlatformDispatcher::instance().setOnBeginFrame(begin_frame);
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([startup]()mutable{
+    startup();
   }));
-
-  //====================================================== end of hello world ================================================
-
-
-  // context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{  
-  //   //keels::Helloworld();
-  // }));
 
   return true;
 }
