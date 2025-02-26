@@ -78,7 +78,7 @@ std::shared_future<std::optional<T>> debugInstrumentAction(const std::string& de
     }
 }
 
-std::string debugFormatDouble(double value);
+std::string debugFormatDouble(const std::optional<double>& value);
 } // namespace keels
 
 #endif // FLUTTER_LIB_FOUNDATION_DEBUG_H_
