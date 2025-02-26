@@ -445,6 +445,11 @@ class SemanticsOwner {
     virtual ~SemanticsOwner() = default;
 };
 
+class Diagnosticable {
+    public:
+    virtual ~Diagnosticable() = default;
+};
+
 // Define Listenable interface
 class Listenable {
 public:
@@ -460,6 +465,18 @@ public:
     static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
 
     // virtual std::string toString() const = 0;
+};
+
+template <typename T>
+class ValueListenable : public Listenable {
+public:
+    virtual ~ValueListenable() = default;
+
+    // Get the current value
+    virtual T getValue() const = 0;
+
+    virtual void removeListener(VoidCallback listener) {}
+    virtual void addListener(VoidCallback listener) {}
 };
 
 } // namespace keels
