@@ -113,7 +113,7 @@ void BoxBorder::_paintUniformBorderWithRadius(flutter::Canvas& canvas, const Rec
         return;
     }
     Paint paint;
-    paint.setColor(side.color_);
+    paint.setColor(std::make_shared<Color>(side.color_));
     double width = side.width_;
     if (width == 0.0) {
         paint.setStyle(PaintingStyle::stroke);
@@ -159,7 +159,7 @@ void BoxBorder::paintNonUniformBorder(
         }
     }
     Paint paint;
-    paint.setColor(color);
+    paint.setColor(std::make_shared<Color>(color));
     RRect inner = _deflateRRect(borderRect, EdgeInsets::fromLTRB(left.getStrokeInset(), top.getStrokeInset(), right.getStrokeInset(), bottom.getStrokeInset()));
     RRect outer = _inflateRRect(borderRect, EdgeInsets::fromLTRB(left.getStrokeOutset(), top.getStrokeOutset(), right.getStrokeOutset(), bottom.getStrokeOutset()));
     // dart handle func call
@@ -220,7 +220,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
     // Top border
     switch (top.style_) {
         case BorderStyle::solid:
-            paint.setColor(top.color_);
+            paint.setColor(std::make_shared<Color>(top.color_));
             path->reset();
             path->moveTo(rect.left, rect.top);
             path->lineTo(rect.right, rect.top);
@@ -241,7 +241,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
     // Right border
     switch (right.style_) {
         case BorderStyle::solid:
-            paint.setColor(right.color_);
+            paint.setColor(std::make_shared<Color>(right.color_));
             path->reset();
             path->moveTo(rect.right, rect.top);
             path->lineTo(rect.right, rect.bottom);
@@ -262,7 +262,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
     // Bottom border
     switch (bottom.style_) {
         case BorderStyle::solid:
-            paint.setColor(bottom.color_);
+            paint.setColor(std::make_shared<Color>(bottom.color_));
             path->reset();
             path->moveTo(rect.right, rect.bottom);
             path->lineTo(rect.left, rect.bottom);
@@ -283,7 +283,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
     // Left border
     switch (left.style_) {
         case BorderStyle::solid:
-            paint.setColor(left.color_);
+            paint.setColor(std::make_shared<Color>(left.color_));
             path->reset();
             path->moveTo(rect.left, rect.bottom);
             path->lineTo(rect.left, rect.top);

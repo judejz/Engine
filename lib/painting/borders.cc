@@ -138,12 +138,12 @@ Paint BorderSide::toPaint() const {
             case BorderStyle::solid:
                 paint.setStyle(PaintingStyle::stroke);
                 paint.setStrokeWidth(width_);
-                paint.setColor(color_);
+                paint.setColor(std::make_shared<Color>(color_));
                 break;
             case BorderStyle::none:
                 paint.setStyle(PaintingStyle::stroke);
                 paint.setStrokeWidth(0);
-                paint.setColor(Color(0x00000000));
+                paint.setColor(std::make_shared<Color>(Color(0x00000000)));
                 break;
             default:
                 break;

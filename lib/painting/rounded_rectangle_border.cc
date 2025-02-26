@@ -108,7 +108,7 @@ void RoundedRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, co
                 // canvas.drawRRect(borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect), nullptr, side_.toPaint().dartHandle());
             } else {
                 Paint paint;
-                paint.setColor(side_.color_);
+                paint.setColor(std::make_shared<Color>(side_.color_));
                 RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect);
                 RRect inner = borderRect.deflate(side_.getStrokeInset());
                 RRect outer = borderRect.inflate(side_.getStrokeOutset());
@@ -315,7 +315,7 @@ void RoundedRectangleToCircleBorder::paint(flutter::Canvas& canvas, const Rect& 
                 // canvas.drawRRect(rrect, nullptr, side_.toPaint().dartHandle());
             } else {
                 Paint paint;
-                paint.setColor(side_.color_);
+                paint.setColor(std::make_shared<Color>(side_.color_));
                 RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect);
                 RRect inner = borderRect.deflate(side_.getStrokeInset());
                 RRect outer = borderRect.inflate(side_.getStrokeOutset());
