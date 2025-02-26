@@ -5,12 +5,16 @@
 #include "flutter/runtime/runtime_controller.h"
 
 #include <utility>
+#include <dlfcn.h>
 
 #include "flutter/common/constants.h"
 #include "flutter/common/settings.h"
+#include "flutter/fml/make_copyable.h"
 #include "flutter/fml/message_loop.h"
 #include "flutter/fml/trace_event.h"
+#include "flutter/lib/frontend/startup_frontend.h"
 #include "flutter/lib/ui/compositing/scene.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
 #include "flutter/lib/ui/window/viewport_metrics.h"
@@ -18,8 +22,6 @@
 #include "flutter/runtime/isolate_configuration.h"
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
-#include "flutter/fml/make_copyable.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 
@@ -480,8 +482,22 @@ bool RuntimeController::LaunchCapsule(
   FML_DLOG(INFO) << "run capsule main";
 
   auto view = keels::PlatformDispatcher::instance().implicitView();
-  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
-    //keels::Helloworld();
+
+  // [TODO] optimize loading and starting up
+  void* handle = dlopen("libfrontend.so", RTLD_LAZY);
+  if (handle == nullptr) {
+      FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
+      return false;
+  }
+  auto startup = reinterpret_cast<void(*)()>(dlsym(handle, "StartupFrontend"));
+  if (startup == nullptr) {
+      FML_DLOG(FATAL) << "Error finding symbol 'StartupFrontend': " << dlerror() << std::endl;
+      dlclose(handle);
+      return false;
+  }
+
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([startup]()mutable{
+    startup();
   }));
 
   return true;
