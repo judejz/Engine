@@ -88,7 +88,7 @@ void LongPressGestureRecognizer::handlePrimaryPointer(std::shared_ptr<PointerEve
         _checkLongPressCancel();
         _reset();
     } else if (event->getType() == PointerEventType::kPointerDown) {
-        _longPressOrigin = OffsetPair::fromEventPosition(*event);
+        _longPressOrigin = OffsetPair::fromEventPosition(event);
         _initialButtons = event->getButtons();
         _checkLongPressDown(static_cast<const PointerDownEvent&>(*event));
     } else if (event->getType() == PointerEventType::kPointerMove) {
