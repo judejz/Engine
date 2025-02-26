@@ -33,6 +33,8 @@ source_set("gestures") {
     "long_press.h",
     "lsq_solver.cc",
     "lsq_solver.h",
+    "monodrag.cc",
+    "monodrag.h",
     "pointer_router.cc",
     "pointer_router.h",
     "pointer_signal_resolver.cc",
