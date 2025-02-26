@@ -83,6 +83,7 @@ source_set("painting") {
     "//flutter/fml",
     "//flutter/lib/ui",
     "//flutter/lib/base:base",
+    "//flutter/lib/gestures:gestures"
   ]
 
   deps = [

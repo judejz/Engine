@@ -337,7 +337,7 @@ TextStyle TextStyle::copyWith(
       letterSpacing.value_or(this->letterSpacing.value_or(0.0)),
       wordSpacing.value_or(this->wordSpacing.value_or(0.0)),
       textBaseline.value_or(
-          this->textBaseline.value_or(TextBaseline::alphabetic)),
+          this->textBaseline.value_or(TextBaseline::ALPHABETIC)),
       height.value_or(this->height.value_or(1.0)),
       leadingDistribution.value_or(this->leadingDistribution.value_or(
           TextLeadingDistribution::proportional)),
