@@ -1,6 +1,7 @@
 #include "border_radius.h"
 
 namespace keels {
+BorderRadius BorderRadius::zero = BorderRadius(Radius::zero);
 BorderRadius::BorderRadius(const Radius& radius)
     : topLeft_(radius), topRight_(radius), bottomLeft_(radius), bottomRight_(radius) {}
 
@@ -38,26 +39,26 @@ std::shared_ptr<BorderRadiusGeometry> BorderRadius::add(const BorderRadiusGeomet
                                   Radius() + other.bottomStart(), Radius() + other.bottomEnd());
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadius::negate() const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadius::operator-() const {
     return std::make_shared<BorderRadius>(-topLeft_, -topRight_, -bottomLeft_, -bottomRight_);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadius::scale(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadius::operator*(double factor) const {
     return std::make_shared<BorderRadius>(topLeft_ * factor, topRight_ * factor, bottomLeft_ * factor, bottomRight_ * factor);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadius::divide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadius::operator/(double factor) const {
     return std::make_shared<BorderRadius>(topLeft_ / factor, topRight_ / factor, bottomLeft_ / factor, bottomRight_ / factor);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadius::integerDivide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadius::floorDiv(double factor) const {
     return std::make_shared<BorderRadius>(Radius(std::floor(topLeft_.x / factor), std::floor(topLeft_.y / factor)),
                            Radius(std::floor(topRight_.x / factor), std::floor(topRight_.y / factor)),
                            Radius(std::floor(bottomLeft_.x / factor), std::floor(bottomLeft_.y / factor)),
                            Radius(std::floor(bottomRight_.x / factor), std::floor(bottomRight_.y / factor)));
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadius::modulus(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadius::operator%(double factor) const {
     return std::make_shared<BorderRadius>(topLeft_ % factor, topRight_ % factor, bottomLeft_ % factor, bottomRight_ % factor);
 }
 
@@ -71,6 +72,10 @@ bool BorderRadius::operator==(const BorderRadiusGeometry& other) const {
            bottomLeft_ == other.bottomLeft() && bottomRight_ == other.bottomRight() && getType() == other.getType();
 }
 
+bool BorderRadius::operator!=(const BorderRadiusGeometry& other) const {
+    return !(*this == other);
+}
+
 int BorderRadius::hashCode() const {
     return std::hash<Radius>()(topLeft_) ^ std::hash<Radius>()(topRight_) ^
            std::hash<Radius>()(bottomLeft_) ^ std::hash<Radius>()(bottomRight_);
@@ -80,8 +85,22 @@ std::shared_ptr<BorderRadius> BorderRadius::resolve(TextDirection direction) con
     return std::make_shared<BorderRadius>(*this);
 }
 
+RRect BorderRadius::toRRect(const Rect& rect) const {
+    return RRect::fromRectAndCorners(
+        rect,
+        topLeft_.clamp(Radius::zero, Radius(1e10)),
+        topRight_.clamp(Radius::zero, Radius(1e10)),
+        bottomLeft_.clamp(Radius::zero, Radius(1e10)),
+        bottomRight_.clamp(Radius::zero, Radius(1e10))
+    );
+}
+
 BorderRadius BorderRadius::copyWith(const Radius& topLeft, const Radius& topRight, const Radius& bottomLeft, const Radius& bottomRight) const {
     return BorderRadius(topLeft, topRight, bottomLeft, bottomRight);
+}
+
+BorderRadius BorderRadius::circular(double radius) {
+    return BorderRadius(Radius(radius));
 }
 
 BorderRadiusDirectional::BorderRadiusDirectional(const Radius& radius)
@@ -121,26 +140,26 @@ std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::add(const BorderR
                                   bottomStart_ + other.bottomStart(), bottomEnd_ + other.bottomEnd());
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::negate() const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::operator-() const {
     return std::make_shared<BorderRadiusDirectional>(-topStart_, -topEnd_, -bottomStart_, -bottomEnd_);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::scale(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::operator*(double factor) const {
     return std::make_shared<BorderRadiusDirectional>(topStart_ * factor, topEnd_ * factor, bottomStart_ * factor, bottomEnd_ * factor);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::divide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::operator/(double factor) const {
     return std::make_shared<BorderRadiusDirectional>(topStart_ / factor, topEnd_ / factor, bottomStart_ / factor, bottomEnd_ / factor);
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::integerDivide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::floorDiv(double factor) const {
     return std::make_shared<BorderRadiusDirectional>(Radius(std::floor(topStart_.x / factor), std::floor(topStart_.y / factor)),
                                       Radius(std::floor(topEnd_.x / factor), std::floor(topEnd_.y / factor)),
                                       Radius(std::floor(bottomStart_.x / factor), std::floor(bottomStart_.y / factor)),
                                       Radius(std::floor(bottomEnd_.x / factor), std::floor(bottomEnd_.y / factor)));
 }
 
-std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::modulus(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> BorderRadiusDirectional::operator%(double factor) const {
     return std::make_shared<BorderRadiusDirectional>(topStart_ % factor, topEnd_ % factor, bottomStart_ % factor, bottomEnd_ % factor);
 }
 
@@ -152,6 +171,10 @@ std::string BorderRadiusDirectional::toString() const {
 bool BorderRadiusDirectional::operator==(const BorderRadiusGeometry& other) const {
     return topStart_ == other.topStart() && topEnd_ == other.topEnd() &&
            bottomStart_ == other.bottomStart() && bottomEnd_ == other.bottomEnd() && getType() == other.getType();
+}
+
+bool BorderRadiusDirectional::operator!=(const BorderRadiusGeometry& other) const {
+    return !(*this == other);
 }
 
 int BorderRadiusDirectional::hashCode() const {
@@ -174,15 +197,15 @@ std::shared_ptr<BorderRadiusGeometry> BorderRadiusGeometry::lerp(std::shared_ptr
         return nullptr;
     }
     if (!a) {
-        return b->scale(t);
+        return b->operator*(t);
     }
     if (!b) {
-        return a->scale(1.0 - t);
+        return a->operator*(1.0 - t);
     }
     if (a == b) {
         return a;
     }
-    return a->add(*b->subtract(*a)->scale(t));
+    return a->add(*b->subtract(*a)->operator*(t));
 }
 
 
@@ -233,7 +256,7 @@ std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::add(const BorderRadius
     );
 }
 
-std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::negate() const {
+std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::operator-() const {
     return std::make_shared<_MixedBorderRadius>(
         -topLeft_,
         -topRight_,
@@ -246,7 +269,7 @@ std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::negate() const {
     );
 }
 
-std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::scale(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::operator*(double factor) const {
     return std::make_shared<_MixedBorderRadius>(
         topLeft_ * factor,
         topRight_ * factor,
@@ -259,7 +282,7 @@ std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::scale(double factor) c
     );
 }
 
-std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::divide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::operator/(double factor) const {
     return std::make_shared<_MixedBorderRadius>(
         topLeft_ / factor,
         topRight_ / factor,
@@ -272,7 +295,7 @@ std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::divide(double factor) 
     );
 }
 
-std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::integerDivide(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::floorDiv(double factor) const {
     return std::make_shared<_MixedBorderRadius>(
         Radius(std::floor(topLeft_.x / factor), std::floor(topLeft_.y / factor)),
         Radius(std::floor(topRight_.x / factor), std::floor(topRight_.y / factor)),
@@ -285,7 +308,7 @@ std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::integerDivide(double f
     );
 }
 
-std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::modulus(double factor) const {
+std::shared_ptr<BorderRadiusGeometry> _MixedBorderRadius::operator%(double factor) const {
     return std::make_shared<_MixedBorderRadius>(
         topLeft_ % factor,
         topRight_ % factor,
@@ -310,6 +333,10 @@ bool _MixedBorderRadius::operator==(const BorderRadiusGeometry& other) const {
            bottomLeft_ == other.bottomLeft() && bottomRight_ == other.bottomRight() &&
            topStart_ == other.topStart() && topEnd_ == other.topEnd() &&
            bottomStart_ == other.bottomStart() && bottomEnd_ == other.bottomEnd() && getType() == other.getType();
+}
+
+bool _MixedBorderRadius::operator!=(const BorderRadiusGeometry& other) const {
+    return !(*this == other);
 }
 
 int _MixedBorderRadius::hashCode() const {

@@ -304,6 +304,7 @@ class Color {
 
   bool operator==(const Color& other) const { return value == other.value; }
   bool operator!=(const Color& other) const { return !(*this == other); }
+  bool operator < (const Color& other) const { return value < other.value; }
   size_t hashCode() const;
   std::string toString() const;
 

@@ -10,6 +10,9 @@
 #include <algorithm>
 #include "lerp.h"
 namespace keels {
+constexpr double MIN_RADIUS = -1e308;
+constexpr double MAX_RADIUS = 1e308;
+
 class OffsetBase {
 public:
     OffsetBase(double dx, double dy);
@@ -191,8 +194,9 @@ public:
 
     static const Radius zero;
 
-    Radius clamp(const Radius& minimum, const Radius& maximum) const;
-    Radius clampValues(double minimumX, double minimumY, double maximumX, double maximumY) const;
+    Radius clamp(const Radius& minimum = Radius(MIN_RADIUS), const Radius& maximum = Radius(MAX_RADIUS)) const;
+    Radius clampValues(double minimumX = MIN_RADIUS, double minimumY = MIN_RADIUS,
+                       double maximumX = MAX_RADIUS, double maximumY = MAX_RADIUS) const;
 
     Radius operator-() const;
     Radius operator-(const Radius& other) const;
@@ -206,6 +210,7 @@ public:
     bool hasNaN() const;
 
     bool operator==(const Radius& other) const;
+    bool operator!=(const Radius& other) const;
     size_t hashCode() const;
     std::string toString() const;
 
@@ -215,6 +220,7 @@ public:
 
 class RRect {
 public:
+    RRect() = default;
     RRect(double left, double top, double right, double bottom,
           double tlRadiusX, double tlRadiusY,
           double trRadiusX, double trRadiusY,
