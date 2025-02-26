@@ -89,11 +89,11 @@ fml::RefPtr<Path> ContinuousRectangleBorder::getPath(const RRect& rrect) const {
 }
 
 fml::RefPtr<Path> ContinuousRectangleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect).deflate(side_.width_));
+    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect).deflate(side_.width_));
 }
 
 fml::RefPtr<Path> ContinuousRectangleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect));
+    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect));
 }
 
 void ContinuousRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {

@@ -141,7 +141,7 @@ void BoxBorder::paintNonUniformBorder(
     BorderSide left,
     const Color& color
 ) {
-    auto tDirc = textDirection.value_or(TextDirection::ltr);
+    auto tDirc = textDirection.value_or(TextDirection::LTR);
     RRect borderRect;
     switch (shape) {
         case BoxShape::rectangle: {
@@ -809,7 +809,7 @@ void BorderDirectional::paintBox(flutter::Canvas& canvas, const Rect& rect, cons
     }
     assert(textDirection.has_value() && "Non-uniform BorderDirectional objects require a TextDirection when painting.");
     BorderSide left, right;
-    if (textDirection.value() == TextDirection::rtl) {
+    if (textDirection.value() == TextDirection::RTL) {
         left = end_;
         right = start_;
     } else {

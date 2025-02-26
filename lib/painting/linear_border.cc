@@ -152,7 +152,7 @@ std::shared_ptr<OutlinedBorder> LinearBorder::copyWith(const BorderSide& side) {
 }
 
 fml::RefPtr<Path> LinearBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    auto adjustedRect = getDimensions()->resolve(textDirection.value_or(TextDirection::ltr)).deflateRect(rect);
+    auto adjustedRect = getDimensions()->resolve(textDirection.value_or(TextDirection::LTR)).deflateRect(rect);
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     path->addRect(adjustedRect.left, adjustedRect.top, adjustedRect.right, adjustedRect.bottom);
     return path;
@@ -189,8 +189,8 @@ void LinearBorder::drawEdge(flutter::Canvas& canvas, const Rect& rect, const Col
 }
 
 void LinearBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    auto insets = getDimensions()->resolve(textDirection.value_or(TextDirection::ltr));
-    bool rtl = textDirection == TextDirection::rtl;
+    auto insets = getDimensions()->resolve(textDirection.value_or(TextDirection::LTR));
+    bool rtl = textDirection == TextDirection::RTL;
 
     if (start_ && start_->size() != 0.0 && side_.style_ != BorderStyle::none) {
         Rect insetRect = Rect::fromLTWH(rect.left, rect.top + insets.top(), rect.width(), rect.height() - insets.vertical());

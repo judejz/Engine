@@ -369,7 +369,7 @@ fml::RefPtr<Path> _CompoundBorder::getOuterPath(const Rect& rect, const std::opt
     return (*i)->getOuterPath(rect, textDirection);
 }
 fml::RefPtr<Path> _CompoundBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const  {
-    TextDirection resolvedDirection = TextDirection::ltr; // Default to LTR if no direction is provided.
+    TextDirection resolvedDirection = TextDirection::LTR; // Default to LTR if no direction is provided.
     if (textDirection) {
         resolvedDirection = textDirection.value();
     }
@@ -394,7 +394,7 @@ void  _CompoundBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, 
     borders_.front()->paintInterior(canvas, rect, paint, textDirection);
 }
 void _CompoundBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    TextDirection resolvedDirection = TextDirection::ltr; // Default to LTR
+    TextDirection resolvedDirection = TextDirection::LTR; // Default to LTR
 
     if (textDirection.has_value()) {
         resolvedDirection = textDirection.value(); // Use provided direction if available

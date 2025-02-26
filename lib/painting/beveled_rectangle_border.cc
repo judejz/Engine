@@ -89,11 +89,11 @@ fml::RefPtr<Path> BeveledRectangleBorder::getPath(const RRect& rrect) const {
 }
 
 fml::RefPtr<Path> BeveledRectangleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect).deflate(side_.getStrokeInset()));
+    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect).deflate(side_.getStrokeInset()));
 }
 
 fml::RefPtr<Path> BeveledRectangleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect));
+    return getPath(borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect));
 }
 
 void BeveledRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -104,7 +104,7 @@ void BeveledRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, co
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::ltr))->toRRect(rect);
+            RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect);
             RRect adjustedRect = borderRect.inflate(side_.getStrokeOutset());
             fml::RefPtr<Path> path = getPath(adjustedRect);
             path->addPath(getInnerPath(rect, textDirection).get(), 0.0, 0.0);
