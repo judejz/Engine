@@ -7,14 +7,10 @@
 #include <algorithm>
 #include <cmath>
 #include "alignment.h"
+#include "basic_types.h"
 #include "flutter/lib/base/geometry.h"
 
 namespace keels {
-
-enum class Axis {
-    horizontal,
-    vertical
-};
 
 enum class EdgeType {
     Insets,
