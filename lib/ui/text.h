@@ -13,36 +13,57 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include "flutter/lib/base/clamp.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/lerp.h"
-#include "flutter/lib/base/clamp.h"
-// #include "flutter/lib/ui/text/font_collection.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/text/paragraph.h"
 #include "flutter/lib/ui/text/paragraph_builder.h"
-#include "flutter/lib/ui/painting.h"
+#include "flutter/lib/ui/text_glyphinfo.h"
 #include "flutter/lib/ui/uilocale.h"
 
 namespace keels {
 
 enum class FontStyle : int32_t { NORMAL, ITALIC };
-enum class TextDirection : int32_t { RTL, LTR };
+
 class FontWeight {
  public:
   FontWeight(int index, int value) : index(index), value(value) {}
 
+  /// Thin, the least thick.
   static const FontWeight w100;
+
+  /// Extra-light.
   static const FontWeight w200;
+
+  /// Light.
   static const FontWeight w300;
+
+  /// Normal / regular / plain.
   static const FontWeight w400;
+
+  /// Medium.
   static const FontWeight w500;
+
+  /// Semi-bold.
   static const FontWeight w600;
+
+  /// Bold.
   static const FontWeight w700;
+
+  /// Extra-bold.
   static const FontWeight w800;
+
+  /// Black, the most thick.
   static const FontWeight w900;
 
+  /// The default font weight.
   static const FontWeight normal;
+
+  /// A commonly used font weight that is heavier than normal.
   static const FontWeight bold;
 
+  /// A list of all the font weights.
   static const std::vector<FontWeight> values;
 
   int getIndex() const { return index; }
@@ -104,7 +125,7 @@ class FontFeature {
 
   static constexpr int _kEncodedSize = 0;
 
-  std::string getFeature() { return feature; }
+  std::string getFeature() const { return feature; }
   int getValue() { return value; }
 
   void _encode(std::vector<uint8_t>& byteData) const;
@@ -118,13 +139,13 @@ class FontFeature {
 };
 
 class FontVariation {
-  public:
+ public:
   FontVariation(const std::string& axis, double value)
       : axis(axis), value(value) {
-    // assert(axis.length() ==
-    //        4);  // Axis tag must be exactly four characters long
-    // assert(value >= -32768.0 &&
-    //        value < 32768.0);  // Value must be within the valid range
+    assert(axis.length() ==
+           4);  // Axis tag must be exactly four characters long
+    assert(value >= -32768.0 &&
+           value < 32768.0);  // Value must be within the valid range
   }
 
   // Constructor for FontVariation class with specific axis tags
@@ -153,60 +174,6 @@ class FontVariation {
   double value;
 };
 
-/// A range of characters in a string of text.
-class TextRange {
- public:
-  TextRange(int start, int end) ;
-
-  static TextRange collapsed(int offset) ;
-
-  static const TextRange empty;
-
-  int getStart() const;
-  int getEnd() const;
-  bool isValid() const ;
-  bool isCollapsed() const ;
-  bool isNormalized() const ;
-
-  std::string textBefore(const std::string& text) const ;
-  std::string textAfter(const std::string& text) const ;
-
-  std::string textInside(const std::string& text) const;
-
-  bool operator==(const TextRange& other) const ;
-  size_t hashCode() const ;
-  std::string toString() const;
-
- private:
-  int start;
-  int end;
-};
-
-class GlyphInfo {
- public:
-  Rect graphemeClusterLayoutBounds;
-  TextRange graphemeClusterCodeUnitRange;
-  TextDirection writingDirection;
-
-  GlyphInfo(const Rect& bounds,
-            const TextRange& codeUnitRange,
-            TextDirection direction);
-
-  // Static constructor for creating GlyphInfo with specific arguments (similar
-  // to Dart's private constructor)
-  static GlyphInfo create(double left,
-                          double top,
-                          double right,
-                          double bottom,
-                          int graphemeStart,
-                          int graphemeEnd,
-                          bool isLTR) ;
-
-  bool operator==(const GlyphInfo& other) const;
-  size_t hashCode() ;
-  std::string toString() const ;
-};
-
 enum class TextAlign {
   LEFT,     // Align the text on the left edge of the container.
   RIGHT,    // Align the text on the right edge of the container.
@@ -226,29 +193,28 @@ class TextDecoration {
  public:
   explicit TextDecoration(int mask);
 
-  static TextDecoration combine(
-      const std::vector<TextDecoration>& decorations);
-  bool contains(const TextDecoration& other) const ;
+  static TextDecoration combine(const std::vector<TextDecoration>& decorations);
+  bool contains(const TextDecoration& other) const;
 
-    /// Do not draw a decoration
-  static const TextDecoration none ;
+  /// Do not draw a decoration
+  static const TextDecoration none;
 
-    /// Draw a line underneath each line of text
+  /// Draw a line underneath each line of text
   static const TextDecoration underline;
 
-    /// Draw a line above each line of text
+  /// Draw a line above each line of text
   static const TextDecoration overline;
 
-    /// Draw a line through each line of text
+  /// Draw a line through each line of text
   static const TextDecoration lineThrough;
 
-  bool operator==(const TextDecoration& other) const ;
+  bool operator==(const TextDecoration& other) const;
 
-  int hashCode() const ;
+  int hashCode() const;
 
-  int getMask() const ;
+  int getMask() const;
 
-  std::string toString() const ;
+  std::string toString() const;
 
  private:
   int _mask;
@@ -276,19 +242,19 @@ class TextHeightBehavior {
 
   TextHeightBehavior(int encoded, TextLeadingDistribution leadingDistribution);
 
-  int _encode() const ;
+  int _encode() const;
 
-  bool operator==(const TextHeightBehavior& other) const ;
-  size_t hashCode() const ;
-  std::string toString() const ;
+  bool operator==(const TextHeightBehavior& other) const;
+  size_t hashCode() const;
+  std::string toString() const;
 
   bool applyHeightToFirstAscent;  // Whether to apply the height modifier to the
                                   // ascent of the first line
   bool applyHeightToLastDescent;  // Whether to apply the height modifier to the
                                   // descent of the last line
-  TextLeadingDistribution leadingDistribution; 
+  TextLeadingDistribution leadingDistribution;
   std::string textLeadingDistributionToString(
-    TextLeadingDistribution distribution) const;
+      TextLeadingDistribution distribution) const;
 };
 
 std::vector<int32_t> _encodeTextStyle(
@@ -311,11 +277,11 @@ std::vector<int32_t> _encodeTextStyle(
     const std::optional<Paint>& foreground,
     const std::optional<std::vector<UIShadow>>& shadows,
     const std::optional<std::vector<FontFeature>>& fontFeatures,
-    const std::optional<std::vector<FontVariation>>& fontVariations) ;
+    const std::optional<std::vector<FontVariation>>& fontVariations);
 
 class UITextStyle {
  public:
- UITextStyle(
+  UITextStyle(
       std::optional<Color> color = std::nullopt,
       std::optional<TextDecoration> decoration = std::nullopt,
       std::optional<Color> decorationColor = std::nullopt,
@@ -338,9 +304,9 @@ class UITextStyle {
       std::optional<std::vector<FontFeature>> fontFeatures = std::nullopt,
       std::optional<std::vector<FontVariation>> fontVariations = std::nullopt);
 
-  bool operator==(const UITextStyle& other) const ;
-  size_t hashCode() ;
-  std::string toString() const ;
+  bool operator==(const UITextStyle& other) const;
+  size_t hashCode();
+  std::string toString() const;
 
  private:
   std::vector<int32_t> _encoded;
@@ -360,33 +326,34 @@ class UITextStyle {
   std::optional<TextLeadingDistribution> _leadingDistribution;
 
   template <typename T>
-  std::string toString(const std::optional<T>& opt) const ;
+  std::string toString(const std::optional<T>& opt) const;
 };
 
 class UIStrutStyle {
-  public:
-  UIStrutStyle(std::optional<std::string> fontFamily = std::nullopt ,
-              std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
-              std::optional<double> fontSize = std::nullopt,
-              std::optional<double> height = std::nullopt,
-              std::optional<TextLeadingDistribution> leadingDistribution = std::nullopt,
-              std::optional<double> leading = std::nullopt,
-              std::optional<FontWeight> fontWeight = std::nullopt,
-              std::optional<FontStyle> fontStyle = std::nullopt,
-              std::optional<bool> forceStrutHeight = std::nullopt);
- 
-   bool enabled() const;
- 
-   bool operator==(const UIStrutStyle& other) const ;
- 
-   size_t hashCode() const ;
- 
-  private:
-   ByteData _encoded; 
-   std::optional<std::string> _fontFamily;
-   std::optional<std::vector<std::string>> _fontFamilyFallback;
-   std::optional<TextLeadingDistribution> _leadingDistribution;
- };
+ public:
+  UIStrutStyle(
+      std::optional<std::string> fontFamily = std::nullopt,
+      std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
+      std::optional<double> fontSize = std::nullopt,
+      std::optional<double> height = std::nullopt,
+      std::optional<TextLeadingDistribution> leadingDistribution = std::nullopt,
+      std::optional<double> leading = std::nullopt,
+      std::optional<FontWeight> fontWeight = std::nullopt,
+      std::optional<FontStyle> fontStyle = std::nullopt,
+      std::optional<bool> forceStrutHeight = std::nullopt);
+
+  bool enabled() const;
+
+  bool operator==(const UIStrutStyle& other) const;
+
+  size_t hashCode() const;
+
+ private:
+  ByteData _encoded;
+  std::optional<std::string> _fontFamily;
+  std::optional<std::vector<std::string>> _fontFamilyFallback;
+  std::optional<TextLeadingDistribution> _leadingDistribution;
+};
 
 std::vector<int32_t> _encodeParagraphStyle(
     std::optional<TextAlign> textAlign,
@@ -399,8 +366,8 @@ std::vector<int32_t> _encodeParagraphStyle(
     std::optional<FontWeight> fontWeight,
     std::optional<FontStyle> fontStyle,
     std::optional<UIStrutStyle> strutStyle,
-    std::optional<std::string> ellipsis,    
-    std::optional<Locale> locale) ;
+    std::optional<std::string> ellipsis,
+    std::optional<Locale> locale);
 
 class ParagraphStyle {
  public:
@@ -418,11 +385,11 @@ class ParagraphStyle {
       std::optional<std::string> ellipsis = std::nullopt,
       std::optional<Locale> locale = std::nullopt);
 
-  bool operator==(const ParagraphStyle& other) const ;
-  size_t hashCode() const ;
-  std::string toString() const ;
-  const std::vector<int32_t>& encoded() const ;
-  TextLeadingDistribution leadingDistribution() const ;
+  bool operator==(const ParagraphStyle& other) const;
+  size_t hashCode() const;
+  std::string toString() const;
+  const std::vector<int32_t>& encoded() const;
+  TextLeadingDistribution leadingDistribution() const;
 
  private:
   std::vector<int32_t> _encoded;
@@ -436,7 +403,7 @@ class ParagraphStyle {
 };
 
 template <typename T>
-bool listEquals(const std::vector<T>* a, const std::vector<T>* b) ;
+bool listEquals(const std::vector<T>* a, const std::vector<T>* b);
 
 ByteData _encodeStrut(
     std::optional<std::string> fontFamily,
@@ -447,9 +414,7 @@ ByteData _encodeStrut(
     std::optional<double> leading,
     std::optional<FontWeight> fontWeight,
     std::optional<FontStyle> fontStyle,
-    std::optional<bool> forceStrutHeight) ;
-
-
+    std::optional<bool> forceStrutHeight);
 
 // dart:ParagraphBuilder
 class NativeParagraphBuilder {
@@ -471,16 +436,17 @@ class TextBox {
           double bottom,
           TextDirection direction);
 
-  double getStart() const ;
-  double getEnd() const ;
+  double getStart() const;
+  double getEnd() const;
   Rect toRect() const;
 
   // Equality operator
-  bool operator==(const TextBox& other) const ;
-  size_t hashCode() const ;
+  bool operator==(const TextBox& other) const;
+  size_t hashCode() const;
 
   // To string function (similar to Dart's toString)
-  std::string toString() const ;
+  std::string toString() const;
+
  private:
   double left;
   double top;
@@ -496,7 +462,7 @@ class TextPosition {
   TextPosition(int offset, TextAffinity affinity = TextAffinity::DOWNSTREAM);
 
   // Equality operator
-  bool operator==(const TextPosition& other) const ;
+  bool operator==(const TextPosition& other) const;
 
   // Hash code function (mimicking Dart's hashCode)
   size_t hashCode() const;
@@ -515,12 +481,12 @@ class TextPosition {
 
 class ParagraphConstraints {
  public:
-  explicit ParagraphConstraints(double width) ;
-  double getWidth() const ;
+  explicit ParagraphConstraints(double width);
+  double getWidth() const;
   bool operator==(const ParagraphConstraints& other) const;
 
-  size_t hashCode() const ;
-  std::string toString() const ;
+  size_t hashCode() const;
+  std::string toString() const;
 
  private:
   double width;  // The width constraint for the paragraph
@@ -556,40 +522,12 @@ enum class PlaceholderAlignment {
   MIDDLE   // Align the middle of the placeholder with the middle of the text.
 };
 
-class LineMetrics {
- public:
-  LineMetrics(bool hardBreak,
-              double ascent,
-              double descent,
-              double unscaledAscent,
-              double height,
-              double width,
-              double left,
-              double baseline,
-              int lineNumber);
-
-  // Overloaded equality operator
-  bool operator==(const LineMetrics& other) const ;
-  size_t hashCode() ;
-  std::string toString() const ;
-
-  bool hardBreak;
-  double ascent;
-  double descent;
-  double unscaledAscent;
-  double height;
-  double width;
-  double left;
-  double baseline;
-  int lineNumber;
-};
-
 using Paragraph = ::flutter::Paragraph;
 using ParagraphBuilder = ::flutter::ParagraphBuilder;
 
 std::future<void> loadFontFromList(const std::vector<uint8_t>& list,
-                                   const std::string& fontFamily = "") ;
-void _sendFontChangeMessage() ;
+                                   const std::string& fontFamily = "");
+void _sendFontChangeMessage();
 
 }  // namespace keels
 
