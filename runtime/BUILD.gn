@@ -125,6 +125,14 @@ source_set("runtime") {
     # instead puts Observatory into the runner's package.
     deps += [ "$dart_src/runtime/observatory:embedded_observatory_archive" ]
   }
+
+  libs = [
+    "frontend",
+  ]
+
+  ldflags = [
+    "-L", "/home/litengfei/cjmp/CrossPlatformFramework/out/framework/bridge"
+  ]
 }
 
 if (enable_unittests) {
