@@ -23,6 +23,11 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
     paragraph->AssociateWithDartWrapper(paragraph_handle);
   }
 
+  static fml::RefPtr<Paragraph> Create2(std::unique_ptr<txt::Paragraph> txt_paragraph) {
+    auto paragraph = fml::MakeRefCounted<Paragraph>(std::move(txt_paragraph));
+    return paragraph;
+  }
+
   ~Paragraph() override;
 
   double width();
@@ -41,17 +46,39 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
                                       unsigned end,
                                       unsigned boxHeightStyle,
                                       unsigned boxWidthStyle);
+  std::vector<float> getRectsForRange2(unsigned start,
+    unsigned end,
+    unsigned boxHeightStyle,
+    unsigned boxWidthStyle);
+
   tonic::Float32List getRectsForPlaceholders();
+  std::vector<float> getRectsForPlaceholders2();
+
   Dart_Handle getPositionForOffset(double dx, double dy);
+  std::vector<size_t> getPositionForOffset2(double dx, double dy);
+
   Dart_Handle getGlyphInfoAt(unsigned utf16Offset,
                              Dart_Handle constructor) const;
+  std::optional<skia::textlayout::Paragraph::GlyphInfo> getGlyphInfoAt2(unsigned utf16Offset) const;
+  
   Dart_Handle getClosestGlyphInfo(double dx,
                                   double dy,
                                   Dart_Handle constructor) const;
+  std::optional<skia::textlayout::Paragraph::GlyphInfo> getClosestGlyphInfo2(double dx,
+    double dy) const;
+  
   Dart_Handle getWordBoundary(unsigned offset);
+  std::vector<size_t> getWordBoundary2(unsigned offset);
+
   Dart_Handle getLineBoundary(unsigned offset);
+  std::vector<int> getLineBoundary2(unsigned offset);
+
   tonic::Float64List computeLineMetrics() const;
+  std::vector<double> computeLineMetrics2() const;
+
   Dart_Handle getLineMetricsAt(int lineNumber, Dart_Handle constructor) const;
+  std::optional<skia::textlayout::LineMetrics> getLineMetricsAt2(int lineNumber) const;
+
   size_t getNumberOfLines() const;
   int getLineNumberAt(size_t utf16Offset) const;
 

@@ -1,7 +1,6 @@
 
-#include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/painting.h"
-
+#include "flutter/lib/ui/capsule_future.h"
 namespace keels {
 
 template <typename T>
@@ -49,16 +48,16 @@ std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
   // rethrow that error instead of adding it to the completer. This
   // prevents the Zone from receiving an uncaught exception.
   bool isSync = true;
-  auto  callbackWithError = [&promise, &isSync,&future](T* t,
-                                               const std::string* error) {
-    if (t!=nullptr) {
+  auto callbackWithError = [&promise, &isSync, &future](
+                               T* t, const std::string* error) {
+    if (t != nullptr) {
       promise.set_value(*t);
     } else {
-      // TODO: store Exception 
+      // TODO: store Exception
       if (isSync) {
         // TODO: Exception
         // throw std::runtime_error(error ? *error : "operation failed");
-        assert(isSync ==true);
+        assert(isSync == true);
       } else {
         promise.set_exception(std::make_exception_ptr(
             std::runtime_error(error ? *error : "operation failed")));
@@ -74,10 +73,8 @@ std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
   //   throw std::runtime_error(error);
   // }
 
-  return std::move(future);  
+  return std::move(future);
 }
-
-
 
 bool _rectIsValid(const keels::Rect& rect) {
   assert(!rect.hasNaN() && "Rect argument contained a NaN value.");
@@ -324,7 +321,7 @@ std::string Color::toString() const {
   return oss.str();
 }
 
-bool Paint::operator==(const Paint& other) const{
+bool Paint::operator==(const Paint& other) const {
   return _objects == other._objects;
 }
 
@@ -765,19 +762,22 @@ bool Image::debugDisposed() const {
   return _disposed;
 }
 
-std::future<ByteData> Image::toByteData(
-  ImageByteFormat format ) const {
-assert(!_disposed && !_image->isDisposed());
-return _futurizeWithError<ByteData>([format, this](_CallbackWithError<ByteData> callback) {
-  return _image->toByteData2(static_cast<int>(format), [callback](std::optional<std::vector<uint8_t>> encoded, const std::string* error) {
-          if (error == nullptr && encoded.has_value()) {
-              ByteData byteData(encoded.value());
-              callback(&byteData, nullptr); 
-          } else {
-              callback(nullptr, error);
-          }
+std::future<ByteData> Image::toByteData(ImageByteFormat format) const {
+  assert(!_disposed && !_image->isDisposed());
+  return _futurizeWithError<ByteData>(
+      [format, this](_CallbackWithError<ByteData> callback) {
+        return _image->toByteData2(
+            static_cast<int>(format),
+            [callback](std::optional<std::vector<uint8_t>> encoded,
+                       const std::string* error) {
+              if (error == nullptr && encoded.has_value()) {
+                ByteData byteData(encoded.value());
+                callback(&byteData, nullptr);
+              } else {
+                callback(nullptr, error);
+              }
+            });
       });
-  });
 }
 
 ColorSpace Image::getColorSpace() const {
@@ -855,32 +855,33 @@ std::string TargetImageSize::toString() const {
   }
 }
 
-TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight) {
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
+                                     int64_t intrinsicHeight) {
   return TargetImageSize();
 }
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<TargetImageSizeCallback> getTargetSize) {
-      std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
-        auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
-        // try {
-        TargetImageSize targetSize =
-            getTargetSize.value()(descriptor->width(), descriptor->height());
-    
-        assert(targetSize.width() == std::nullopt ||
-               targetSize.width().value() > 0);
-        assert(targetSize.height() == std::nullopt ||
-               targetSize.height().value() > 0);
-    
-        auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
-                                                   targetSize.height().value());
-        return codec;
-        // } finally {
-        // buffer->dispose();
-        // }
-      };
-    return ::keels::CapsuleFuture::PostTask(fn);
+  std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
+    auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
+    // try {
+    TargetImageSize targetSize =
+        getTargetSize.value()(descriptor->width(), descriptor->height());
+
+    assert(targetSize.width() == std::nullopt ||
+           targetSize.width().value() > 0);
+    assert(targetSize.height() == std::nullopt ||
+           targetSize.height().value() > 0);
+
+    auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
+                                               targetSize.height().value());
+    return codec;
+    // } finally {
+    // buffer->dispose();
+    // }
+  };
+  return ::keels::CapsuleFuture::PostTask(fn);
 }
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
@@ -889,8 +890,8 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
   return instantiateImageCodecWithSize(
-      buffer, [&targetWidth, &targetHeight, &allowUpscaling](int64_t intrinsicWidth,
-                                                          int64_t intrinsicHeight) {
+      buffer, [&targetWidth, &targetHeight, &allowUpscaling](
+                  int64_t intrinsicWidth, int64_t intrinsicHeight) {
         int64_t finalWidth = targetWidth.value_or(intrinsicWidth);
         int64_t finalHeight = targetHeight.value_or(intrinsicHeight);
         if (!allowUpscaling) {
@@ -911,10 +912,9 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetWidth,
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
-    
-    auto buffer = ImmutableBuffer::init2(list);
-    return instantiateImageCodecFromBuffer(buffer, targetWidth,
-                                               targetHeight, allowUpscaling);
+  auto buffer = ImmutableBuffer::init2(list);
+  return instantiateImageCodecFromBuffer(buffer, targetWidth, targetHeight,
+                                         allowUpscaling);
 };
 
 std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
@@ -936,8 +936,7 @@ std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
       promise.set_exception(
           std::make_exception_ptr(std::runtime_error(decodeError)));
     } else {
-      FrameInfo frameInfo(Duration(durationMilliseconds),
-                          image);
+      FrameInfo frameInfo(Duration(durationMilliseconds), image);
       promise.set_value(frameInfo);
     }
   });
