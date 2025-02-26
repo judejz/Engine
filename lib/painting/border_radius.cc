@@ -348,6 +348,8 @@ int _MixedBorderRadius::hashCode() const {
 
 std::shared_ptr<BorderRadius> _MixedBorderRadius::resolve(TextDirection direction) const {
     switch (direction) {
+        case TextDirection::UNSET:
+            // [TODO] unreachable
         case TextDirection::RTL:
             return std::make_shared<BorderRadius>(
                 topLeft_ + topEnd_,
