@@ -66,8 +66,8 @@ void PaintingContext::_repaintCompositedChild(
 
         assert(!child._layerHandle.getLayer());
         auto layer = child.updateCompositedLayer(nullptr);
-        // [TODO] keels::LayerHandle<keels::ContainerLayer> = std::shared_ptr<keels::OffsetLayer>
-        // child._layerHandle = childLayer = layer;
+        childLayer = layer;
+        child._layerHandle.setLayer(layer);
     } else {
         assert(debugAlsoPaintedParent || childLayer->getAttached());
         Offset debugOldOffset;
