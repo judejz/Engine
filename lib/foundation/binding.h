@@ -8,6 +8,7 @@
 #include "utils.h"
 #include "platform.h"
 #include "flutter/lib/developer/extension.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 #include <string>
 #include <map>

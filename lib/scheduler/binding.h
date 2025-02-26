@@ -1,3 +1,6 @@
+#ifndef FLUTTER_LIB_SCHEDULER_RENDERING_H
+#define FLUTTER_LIB_SCHEDULER_RENDERING_H
+
 #include <functional>
 #include "flutter/lib/foundation/binding.h"
 
@@ -9,6 +12,7 @@ public:
     void addPersistentFrameCallback(FrameCallback callback) {
         _persistentCallbacks.push_back(callback);
     }
+    void scheduleFrame();
     void addPostFrameCallback(FrameCallback callback, std::string debugLabel = "callback") {
         // TODO
     }
@@ -25,3 +29,5 @@ public:
 };
 
 }
+
+#endif // FLUTTER_LIB_SCHEDULER_RENDERING_H
