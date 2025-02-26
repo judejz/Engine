@@ -305,12 +305,6 @@ namespace keels {
                 [](const Color& a, const Color& b) { return a == b; }) &&
             (stops == other.stops);
     }
-    
-    template <typename T>
-    inline void hash_combine(size_t& seed, const T& value) {
-        std::hash<T> hasher;
-        seed ^= hasher(value) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
-    }
 
     size_t LinearGradient::hashCode() const {
         size_t seed = 0;

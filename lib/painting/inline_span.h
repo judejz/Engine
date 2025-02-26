@@ -8,6 +8,7 @@
 #include <optional>
 #include "text_style.h"
 #include "flutter/lib/gestures/recognizer.h"
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
 

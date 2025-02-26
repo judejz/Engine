@@ -30,13 +30,21 @@ source_set("foundation") {
   sources = [
     "persistent_hash_map.cc",
     "persistent_hash_map.h",
+    "timeline.h",
+    "timeline.cc",
+    "assertions.h",
+    "assertions.cc",
     "licenses.h",
     "licenses.cc",
     "annotations.h",
+    "diagnostics.h",
+    "diagnostics.cc",
     "key.h",
     "key.cc",
     "serialization.h",
     "serialization.cc",
+    "stack_frame.h",
+    "stack_frame.cc",
     "debug.h",
     "debug.cc",
     "constants.h",
@@ -46,7 +54,11 @@ source_set("foundation") {
     "unicode.h",
     "unicode.cc",
     "utils.h",
-    "utils.cc"
+    "utils.cc",
+    "binding.h",
+    "binding.cc",
+    "platform.h",
+    "platform.cc"
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -57,12 +69,15 @@ source_set("foundation") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/lib/developer",
+    "//flutter/lib/base",
   ]
 
   deps = [
     "//flutter/common",
     "//flutter/fml",
     "//flutter/third_party/rapidjson",
+    "//flutter/third_party/json",
     "//third_party/zlib:zlib",
   ]
 }
@@ -84,7 +99,9 @@ if (enable_unittests) {
       "serialization_unittest.cc",
       "collections_unittest.cc",
       "observer_list_unittest.cc",
-      "unicode_unittest.cc"
+      "unicode_unittest.cc",
+      "stack_frame_unittest.cc",
+      "binding_unittest.cc"
     ]
 
     if (is_debug) {

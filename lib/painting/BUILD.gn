@@ -30,8 +30,8 @@ source_set("painting") {
     "linear_border.h",
     "imageProvider.cc",
     "imageProvider.h",
-    "strutStyle.cc",
-    "strutStyle.h",
+    "strut_style.cc",
+    "strut_style.h",
     "colors.cc",
     "colors.h",
     #"circle_border.cpp",
@@ -72,6 +72,10 @@ source_set("painting") {
     "clip.h",
     "gradient.h",
     "gradient.cc",
+    "basic_types.h",
+    "basic_types.cc",
+    "geometry.h",
+    "geometry.cc",
   ]
   
 

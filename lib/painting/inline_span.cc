@@ -39,9 +39,6 @@ std::size_t InlineSpanSemanticsInformation::hashCode() const {
                        (semanticsLabel_.has_value() ? std::hash<std::string>{}(semanticsLabel_.value()) : 0) ^
                        std::hash<std::shared_ptr<GestureRecognizer>>{}(recognizer_) ^
                        std::hash<bool>{}(isPlaceholder_);
-    for (const auto& attr : stringAttributes_) {
-        hash ^= attr.hashCode();
-    }
     return hash;
 }
 
