@@ -18,7 +18,7 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/window/pointer_data_packet.h"
 #include "flutter/lib/ui/window/pointer_data.h"
-
+#include "flutter/lib/base/stopwatch.h"
 #include "events.h"
 #include "pointer_router.h"
 #include "arena.h"

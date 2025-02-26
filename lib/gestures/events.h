@@ -25,7 +25,7 @@ namespace keels {
 ///  * [kTouchContact]: The pointer contacts the touch screen.
 ///  * [kStylusContact]: The stylus contacts the screen.
 ///  * [kPrimaryMouseButton]: The primary mouse button.
-const int64_t kPrimaryButton = 0x01;
+const int kPrimaryButton = 0x01;
 
 /// The bit of [PointerEvent.buttons] that corresponds to a cross-device
 /// behavior of "secondary operation".
