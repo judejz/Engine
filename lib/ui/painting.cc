@@ -3,6 +3,81 @@
 #include "flutter/lib/ui/painting.h"
 namespace keels {
 
+template <typename T>
+std::future<T> _futurize(_Callbacker<T> callbacker) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+
+  auto callback = [&promise, &isSync](std::optional<T> t) {
+    if (!t.has_value()) {
+      // TODO: Exception
+      if (isSync) {
+        return future;
+        // throw std::runtime_error("operation failed");
+      } else {
+        promise.set_exception(
+            std::make_exception_ptr(std::runtime_error("operation failed")));
+      }
+    } else {
+      promise.set_value(t.value());
+    }
+  };
+
+  std::string error = callbacker(callback);
+  isSync = false;
+
+  // TODO: Exception
+  //   throw std::runtime_error(error);
+  // }
+
+  assert(!error.empty());
+  return future;
+}
+
+template <typename T>
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+  auto  callbackWithError = [&promise, &isSync,&future](T* t,
+                                               const std::string* error) {
+    if (t!=nullptr) {
+      promise.set_value(*t);
+    } else {
+      // TODO: store Exception 
+      if (isSync) {
+        // TODO: Exception
+        // throw std::runtime_error(error ? *error : "operation failed");
+        assert(isSync ==true);
+      } else {
+        promise.set_exception(std::make_exception_ptr(
+            std::runtime_error(error ? *error : "operation failed")));
+      }
+    }
+    return std::move(future);
+  };
+  std::string error = callbackerWithError(callbackWithError);
+  isSync = false;
+  assert(error.empty());
+  // TODO : Exception
+  // if (!error.empty()) {
+  //   throw std::runtime_error(error);
+  // }
+
+  return std::move(future);  
+}
+
+
+
 bool _rectIsValid(const keels::Rect& rect) {
   assert(!rect.hasNaN() && "Rect argument contained a NaN value.");
   return true;
@@ -248,6 +323,10 @@ std::string Color::toString() const {
   return oss.str();
 }
 
+bool Paint::operator==(const Paint& other) const{
+  return _objects == other._objects;
+}
+
 std::vector<std::shared_ptr<std::any>> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
     _objects = std::vector<std::shared_ptr<std::any>>(_kObjectCount, nullptr);
@@ -296,12 +375,12 @@ void Paint::setStyle(PaintingStyle value) {
 
 double Paint::getStrokeWidth() const {
   return static_cast<double>(
-      _data.getFloat32(_kStrokeWidthOffset, Endianness::little));
+      _data.getFloat32(_kStrokeWidthOffset, Endianness::LITTLE));
 }
 
 void Paint::setStrokeWidth(double value) {
   _data.setFloat32(_kStrokeWidthOffset, static_cast<float>(value),
-                   Endianness::little);
+                   Endianness::LITTLE);
 }
 
 StrokeCap Paint::getStrokeCap() const {
@@ -479,17 +558,17 @@ std::string Paint::toString() const {
   std::ostringstream oss;
   std::string semicolon = "";
   oss << "Paint(";
-  if (getStyle() == PaintingStyle::stroke) {
+  if (getStyle() == PaintingStyle::STROKE) {
     oss << "stroke";
     if (getStrokeWidth() != 0.0) {
       oss << " " << std::to_string(getStrokeWidth());
     } else {
       oss << " hairline";
     }
-    if (getStrokeCap() != StrokeCap::butt) {
+    if (getStrokeCap() != StrokeCap::BUTT) {
       oss << " " << getStrokeCapString(getStrokeCap());
     }
-    if (getStrokeJoin() == StrokeJoin::miter) {
+    if (getStrokeJoin() == StrokeJoin::MITER) {
       if (getStrokeMiterLimit() != _kStrokeMiterLimitDefault) {
         oss << " " << getStrokeJoinString(getStrokeJoin()) << " up to "
             << std::to_string(getStrokeMiterLimit());
@@ -544,11 +623,11 @@ std::string Paint::toString() const {
 
 std::string Paint::getStrokeCapString(StrokeCap cap) const {
   switch (cap) {
-    case StrokeCap::butt:
+    case StrokeCap::BUTT:
       return "butt";
-    case StrokeCap::round:
+    case StrokeCap::ROUND:
       return "round";
-    case StrokeCap::square:
+    case StrokeCap::SQUARE:
       return "square";
     default:
       return "";
@@ -557,11 +636,11 @@ std::string Paint::getStrokeCapString(StrokeCap cap) const {
 
 std::string Paint::getStrokeJoinString(StrokeJoin join) const {
   switch (join) {
-    case StrokeJoin::miter:
+    case StrokeJoin::MITER:
       return "miter";
-    case StrokeJoin::round:
+    case StrokeJoin::ROUND:
       return "round";
-    case StrokeJoin::bevel:
+    case StrokeJoin::BEVEL:
       return "bevel";
     default:
       return "";
@@ -1507,7 +1586,7 @@ ByteData UIShadow::_encodeShadows(
   return shadowsData;
 }
 
-std::string UIShadow::toString() {
+std::string UIShadow::toString() const {
   return "TextShadow( " + color->toString() + ", " + offset.toString() + ", " +
          std::to_string(blurRadius) + " )";
 }

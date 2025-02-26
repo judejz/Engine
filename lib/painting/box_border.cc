@@ -116,7 +116,7 @@ void BoxBorder::_paintUniformBorderWithRadius(flutter::Canvas& canvas, const Rec
     paint.setColor(std::make_shared<Color>(side.color_));
     double width = side.width_;
     if (width == 0.0) {
-        paint.setStyle(PaintingStyle::stroke);
+        paint.setStyle(PaintingStyle::STROKE);
         paint.setStrokeWidth(0.0);
         // dart handle
         // canvas.drawRRect(borderRadius.toRRect(rect), paint);
@@ -225,9 +225,9 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
             path->moveTo(rect.left, rect.top);
             path->lineTo(rect.right, rect.top);
             if (top.width_ == 0.0) {
-                paint.setStyle(PaintingStyle::stroke);
+                paint.setStyle(PaintingStyle::STROKE);
             } else {
-                paint.setStyle(PaintingStyle::fill);
+                paint.setStyle(PaintingStyle::FILL);
                 path->lineTo(rect.right - right.width_, rect.top + top.width_);
                 path->lineTo(rect.left + right.width_, rect.top + top.width_);
                 path->close();  // Ensure the path forms a closed shape
@@ -246,9 +246,9 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
             path->moveTo(rect.right, rect.top);
             path->lineTo(rect.right, rect.bottom);
             if (right.width_ == 0.0) {
-                paint.setStyle(PaintingStyle::stroke);
+                paint.setStyle(PaintingStyle::STROKE);
             } else {
-                paint.setStyle(PaintingStyle::fill);
+                paint.setStyle(PaintingStyle::FILL);
                 path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
                 path->lineTo(rect.right - right.width_, rect.top + top.width_);
                 path->close();
@@ -267,9 +267,9 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
             path->moveTo(rect.right, rect.bottom);
             path->lineTo(rect.left, rect.bottom);
             if (bottom.width_ == 0.0) {
-                paint.setStyle(PaintingStyle::stroke);
+                paint.setStyle(PaintingStyle::STROKE);
             } else {
-                paint.setStyle(PaintingStyle::fill);
+                paint.setStyle(PaintingStyle::FILL);
                 path->lineTo(rect.left + right.width_, rect.bottom - bottom.width_);
                 path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
                 path->close();
@@ -288,9 +288,9 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
             path->moveTo(rect.left, rect.bottom);
             path->lineTo(rect.left, rect.top);
             if (right.width_ == 0.0) {
-                paint.setStyle(PaintingStyle::stroke);
+                paint.setStyle(PaintingStyle::STROKE);
             } else {
-                paint.setStyle(PaintingStyle::fill);
+                paint.setStyle(PaintingStyle::FILL);
                 path->lineTo(rect.left + right.width_, rect.top + top.width_);
                 path->lineTo(rect.left + right.width_, rect.bottom - bottom.width_);
                 path->close();
