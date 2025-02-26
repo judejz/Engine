@@ -177,7 +177,7 @@ void LinearBorder::drawEdge(flutter::Canvas& canvas, const Rect& rect, const Col
         path->lineTo(rect.left, rect.bottom);
     }
     Paint paint;
-    paint.setColor(color);
+    paint.setColor(std::make_shared<Color>(color));
     paint.setStrokeWidth(0.0);
     if (rect.width() == 0.0 || rect.height() == 0.0) {
         paint.setStyle(PaintingStyle::stroke);
