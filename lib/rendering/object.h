@@ -67,7 +67,7 @@ private:
     bool normalized_ = false;
 };
 
-class RenderObject;     // 建议后续包含RenderObject.h 
+class RenderObject;
 
 /// Signature for a function that is called for each [RenderObject].
 ///

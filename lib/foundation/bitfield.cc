@@ -1,5 +1,9 @@
 #include "bitfield.h"
 
+// [TODO] temporarily to ignore compiling error caused by:
+//        unused private field, BitField::length_, which is only used in assertion
+#pragma clang diagnostic ignored "-Wunused-private-field"
+
 namespace keels {
     extern const int64_t kMaxUnsignedSMI = 0x3FFFFFFFFFFFFFFF;
 
