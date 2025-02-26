@@ -56,13 +56,6 @@ private:
 };
 } // namespace mocked
 
-enum class RenderComparison {
-    identical,
-    metadata,
-    paint,
-    layout
-};
-
 class Accumulator {
 public:
     Accumulator(int value = 0) : value_(value) {}

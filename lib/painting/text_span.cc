@@ -152,26 +152,26 @@ bool TextSpan::debugAssertIsValid() const {
 }
 
 RenderComparison TextSpan::compareTo(const InlineSpan& other) const {
-    if (this == &other) return RenderComparison::identical;
-    if (getType() != other.getType()) return RenderComparison::layout;
+    if (this == &other) return RenderComparison::IDENTICAL;
+    if (getType() != other.getType()) return RenderComparison::LAYOUT;
     const TextSpan* otherSpan = static_cast<const TextSpan*>(&other);
     if (text_ != otherSpan->text_ ||
         (children_.has_value() != otherSpan->children_.has_value()) ||
         (children_.has_value() && children_->size() != otherSpan->children_->size()) ||
         style().has_value() != otherSpan->style().has_value()) {
-        return RenderComparison::layout;
+        return RenderComparison::LAYOUT;
     }
-    RenderComparison result = recognizer_ == otherSpan->recognizer_ ? RenderComparison::identical : RenderComparison::metadata;
+    RenderComparison result = recognizer_ == otherSpan->recognizer_ ? RenderComparison::IDENTICAL : RenderComparison::METADATA;
     if (style().has_value()) {
-        RenderComparison styleComp = RenderComparison::identical; // Placeholder
+        RenderComparison styleComp = RenderComparison::IDENTICAL; // Placeholder
         if (styleComp > result) result = styleComp;
-        if (result == RenderComparison::layout) return result;
+        if (result == RenderComparison::LAYOUT) return result;
     }
     if (children_.has_value()) {
         for (size_t i = 0; i < children_->size(); ++i) {
             RenderComparison childComp = (*children_)[i]->compareTo(*(*otherSpan->children_)[i]);
             if (childComp > result) result = childComp;
-            if (result == RenderComparison::layout) return result;
+            if (result == RenderComparison::LAYOUT) return result;
         }
     }
     return result;

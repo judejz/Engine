@@ -77,17 +77,17 @@ bool PlaceholderSpan::debugAssertIsValid() const {
 
 RenderComparison PlaceholderSpan::compareTo(const InlineSpan& other) const {
     if (this == &other) {
-      return RenderComparison::identical;
+      return RenderComparison::IDENTICAL;
     }
     if (other.getType() != SpanType::Placeholder) {
-        return RenderComparison::layout;
+        return RenderComparison::LAYOUT;
     }
     // Add type identifier or assume type safety
     const PlaceholderSpan* otherSpan = static_cast<const PlaceholderSpan*>(&other); // Risky without type check
     if (alignment() != otherSpan->alignment() || baseline() != otherSpan->baseline()) {
-        return RenderComparison::paint;
+        return RenderComparison::PAINT;
     }
-    return style() == otherSpan->style() ? RenderComparison::identical : RenderComparison::metadata;
+    return style() == otherSpan->style() ? RenderComparison::IDENTICAL : RenderComparison::METADATA;
 }
 
 void PlaceholderSpan::debugFillProperties() const {

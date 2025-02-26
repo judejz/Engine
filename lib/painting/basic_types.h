@@ -278,6 +278,23 @@ namespace keels {
     
     // TODO 待适配为 lib/ui/text.dart中的 class FontVariation
     class FontVariation {};
+    
+    // TODO 待适配为 lib/ui/text.dart中的 enum PlaceholderAlignment
+    enum class PlaceholderAlignment {
+        BASELINE,
+        ABOVEBASELINE,
+        BELOWBASELINE,
+        TOP,
+        BOTTOM,
+        MIDDLE,
+    };
+    
+    // TODO 待适配为 lib/ui/text.dart中的 enum TextBaseline
+    enum class TextBaseline {
+        ALPHABETIC,
+        IDEOGRAPHIC
+    };
+    
 
 }
 

@@ -2,25 +2,15 @@
 #define PLACEHOLDER_SPAN_H
 
 #include "inline_span.h"
+#include "basic_types.h"
 #include <memory>
 #include <optional>
 
 namespace keels {
 
-enum class TextBaseline {
-    Alphabetic,
-    Ideographic
-};
-
-enum class PlaceholderAlignment {
-    Top,
-    Bottom,
-    Middle
-};
-
 class PlaceholderSpan : public InlineSpan {
 public:
-    PlaceholderSpan(const std::optional<PlaceholderAlignment>& alignment = PlaceholderAlignment::Bottom,
+    PlaceholderSpan(const std::optional<PlaceholderAlignment>& alignment = PlaceholderAlignment::BOTTOM,
                     const std::optional<TextBaseline>& baseline = std::nullopt,
                     const std::optional<std::shared_ptr<TextStyle>>& style = std::nullopt);
 
@@ -44,7 +34,7 @@ public:
     RenderComparison compareTo(const InlineSpan& other) const override;
     void debugFillProperties() const override;
 
-    PlaceholderAlignment alignment() const { return alignment_.value_or(PlaceholderAlignment::Bottom); }
+    PlaceholderAlignment alignment() const { return alignment_.value_or(PlaceholderAlignment::BOTTOM); }
     std::optional<TextBaseline> baseline() const { return baseline_; }
     SpanType getType() const override { return SpanType::Placeholder; }
 
