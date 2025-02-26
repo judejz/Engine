@@ -40,6 +40,10 @@ public:
     std::shared_ptr<const Locale> locale() const { return locale_; }
     std::optional<bool> spellOut() const { return spellOut_; }
 
+    // [TODO] other setters
+    void setText(const std::optional<std::string>& text) { text_ = text; }
+    void setStyle(const std::optional<std::shared_ptr<TextStyle>>& style) { InlineSpan::setStyle(style); }
+
     void build() override;
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;

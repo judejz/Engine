@@ -21,6 +21,7 @@ config("ace_config") {
     "$ace_engine_intfs_include_dir",
     "//framework",
     "//third_party",
+    "/home/litengfei/cjmp/Keels/engine/src",
   ]
 
   defines = ace_common_defines
