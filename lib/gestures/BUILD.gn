@@ -55,8 +55,9 @@ source_set("gestures") {
   ]
 
   public_deps = [
-    "//flutter/lib/base:base",
     "//flutter/fml",
+    "//flutter/lib/base:base",
+    "//flutter/lib/foundation",
     "//flutter/lib/ui",
   ]
   cflags_cc = ["-Wno-unused-variable"]
