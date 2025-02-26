@@ -183,7 +183,7 @@ int BorderRadiusDirectional::hashCode() const {
 }
 
 std::shared_ptr<BorderRadius> BorderRadiusDirectional::resolve(TextDirection direction) const {
-    if (direction == TextDirection::rtl) {
+    if (direction == TextDirection::RTL) {
         return std::make_shared<BorderRadius>(topEnd_, topStart_, bottomEnd_, bottomStart_);
     } else {
         return std::make_shared<BorderRadius>(topStart_, topEnd_, bottomStart_, bottomEnd_);
@@ -348,14 +348,14 @@ int _MixedBorderRadius::hashCode() const {
 
 std::shared_ptr<BorderRadius> _MixedBorderRadius::resolve(TextDirection direction) const {
     switch (direction) {
-        case TextDirection::rtl:
+        case TextDirection::RTL:
             return std::make_shared<BorderRadius>(
                 topLeft_ + topEnd_,
                 topRight_ + topStart_,
                 bottomLeft_ + bottomEnd_,
                 bottomRight_ + bottomStart_
             );
-        case TextDirection::ltr:
+        case TextDirection::LTR:
             return std::make_shared<BorderRadius>(
                 topLeft_ + topStart_,
                 topRight_ + topEnd_,

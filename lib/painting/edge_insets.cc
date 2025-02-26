@@ -118,7 +118,7 @@ bool EdgeInsets::isNonNegative() const {
 double EdgeInsets::horizontal() const { return left_ + right_; }
 double EdgeInsets::vertical() const { return top_ + bottom_; }
 double EdgeInsets::along(Axis axis) const {
-    return axis == Axis::horizontal ? horizontal() : vertical();
+    return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
 SkSize EdgeInsets::collapsedSize() const {
@@ -258,7 +258,7 @@ bool EdgeInsetsDirectional::isNonNegative() const {
 double EdgeInsetsDirectional::horizontal() const { return start_ + end_; }
 double EdgeInsetsDirectional::vertical() const { return top_ + bottom_; }
 double EdgeInsetsDirectional::along(Axis axis) const {
-    return axis == Axis::horizontal ? horizontal() : vertical();
+    return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
 SkSize EdgeInsetsDirectional::collapsedSize() const {
@@ -360,7 +360,7 @@ int EdgeInsetsDirectional::hashCode() const {
 }
 
 EdgeInsets EdgeInsetsDirectional::resolve(TextDirection direction) const {
-    if (direction == TextDirection::rtl) {
+    if (direction == TextDirection::RTL) {
         return EdgeInsets(end_, top_, start_, bottom_);
     } else {
         return EdgeInsets(start_, top_, end_, bottom_);
@@ -392,7 +392,7 @@ bool _MixedEdgeInsets::isNonNegative() const {
 double _MixedEdgeInsets::horizontal() const { return left_ + right_ + start_ + end_; }
 double _MixedEdgeInsets::vertical() const { return top_ + bottom_; }
 double _MixedEdgeInsets::along(Axis axis) const {
-    return axis == Axis::horizontal ? horizontal() : vertical();
+    return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
 SkSize _MixedEdgeInsets::collapsedSize() const {
@@ -506,7 +506,7 @@ int _MixedEdgeInsets::hashCode() const {
 }
 
 EdgeInsets _MixedEdgeInsets::resolve(TextDirection direction) const {
-    if (direction == TextDirection::rtl) {
+    if (direction == TextDirection::RTL) {
         return EdgeInsets(end_ + left_, top_, start_ + right_, bottom_);
     } else {
         return EdgeInsets(start_ + left_, top_, end_ + right_, bottom_);
