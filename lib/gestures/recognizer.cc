@@ -284,12 +284,12 @@ void PrimaryPointerGestureRecognizer::_stopTimer() {
     }
 }
 
-OffsetPair OffsetPair::fromEventPosition(const PointerEvent& event) {
-    return OffsetPair(event.getLocalPosition(), event.getPosition());
+OffsetPair OffsetPair::fromEventPosition(const std::shared_ptr<PointerEvent>& event) {
+    return OffsetPair(event->getLocalPosition(), event->getPosition());
 }
 
-OffsetPair OffsetPair::fromEventDelta(const PointerEvent& event) {
-    return OffsetPair(event.getLocalDelta(), event.getDelta());
+OffsetPair OffsetPair::fromEventDelta(const std::shared_ptr<PointerEvent>& event) {
+    return OffsetPair(event->getLocalDelta(), event->getDelta());
 }
 
 OffsetPair OffsetPair::operator+(const OffsetPair& other) const {

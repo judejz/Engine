@@ -25,7 +25,7 @@ Velocity Velocity::operator+(const Velocity& other) const {
     return Velocity(pixelsPerSecond + other.pixelsPerSecond);
 }
 
-Velocity Velocity::operator=(const Velocity& other) {
+Velocity& Velocity::operator=(const Velocity& other) {
     return *this;
 }
 
