@@ -94,6 +94,25 @@ static tonic::Float32List EncodeTextBoxes(
   return result;
 }
 
+static std::vector<float> EncodeTextBoxes2(
+  const std::vector<txt::Paragraph::TextBox>& boxes) {
+// Layout:
+// First value is the number of values.
+// Then there are boxes.size() groups of 5 which are LTRBD, where D is the
+// text direction index.
+  std::vector<float> result(boxes.size() * 5);
+  uint64_t position = 0;
+  for (uint64_t i = 0; i < boxes.size(); i++) {
+    const txt::Paragraph::TextBox& box = boxes[i];
+    result[position++] = box.rect.fLeft;
+    result[position++] = box.rect.fTop;
+    result[position++] = box.rect.fRight;
+    result[position++] = box.rect.fBottom;
+    result[position++] = static_cast<float>(box.direction);
+  }
+  return result;
+}
+
 tonic::Float32List Paragraph::getRectsForRange(unsigned start,
                                                unsigned end,
                                                unsigned boxHeightStyle,
@@ -104,10 +123,26 @@ tonic::Float32List Paragraph::getRectsForRange(unsigned start,
   return EncodeTextBoxes(boxes);
 }
 
+std::vector<float> Paragraph::getRectsForRange2(unsigned start,
+  unsigned end,
+  unsigned boxHeightStyle,
+  unsigned boxWidthStyle) {
+  std::vector<txt::Paragraph::TextBox> boxes = m_paragraph_->GetRectsForRange(
+  start, end, static_cast<txt::Paragraph::RectHeightStyle>(boxHeightStyle),
+  static_cast<txt::Paragraph::RectWidthStyle>(boxWidthStyle));
+  return EncodeTextBoxes2(boxes);
+}
+
 tonic::Float32List Paragraph::getRectsForPlaceholders() {
   std::vector<txt::Paragraph::TextBox> boxes =
       m_paragraph_->GetRectsForPlaceholders();
   return EncodeTextBoxes(boxes);
+}
+
+std::vector<float> Paragraph::getRectsForPlaceholders2() {
+  std::vector<txt::Paragraph::TextBox> boxes =
+      m_paragraph_->GetRectsForPlaceholders();
+  return EncodeTextBoxes2(boxes);
 }
 
 Dart_Handle Paragraph::getPositionForOffset(double dx, double dy) {
@@ -118,6 +153,16 @@ Dart_Handle Paragraph::getPositionForOffset(double dx, double dy) {
       static_cast<size_t>(pos.affinity)  // affinity (enum)
   };
   return tonic::DartConverter<decltype(result)>::ToDart(result);
+}
+
+std::vector<size_t> Paragraph::getPositionForOffset2(double dx, double dy) {
+  txt::Paragraph::PositionWithAffinity pos =
+      m_paragraph_->GetGlyphPositionAtCoordinate(dx, dy);
+  std::vector<size_t> result = {
+      pos.position,                      // size_t already
+      static_cast<size_t>(pos.affinity)  // affinity (enum)
+  };
+  return result;
 }
 
 Dart_Handle glyphInfoFrom(
@@ -148,6 +193,15 @@ Dart_Handle Paragraph::getGlyphInfoAt(unsigned utf16Offset,
   return handle;
 }
 
+std::optional<skia::textlayout::Paragraph::GlyphInfo> Paragraph::getGlyphInfoAt2(unsigned utf16Offset) const {
+    skia::textlayout::Paragraph::GlyphInfo glyphInfo;
+    const bool found = m_paragraph_->GetGlyphInfoAt(utf16Offset, &glyphInfo);
+    if (!found) {
+      return std::nullopt;
+    }
+    return glyphInfo;
+}
+
 Dart_Handle Paragraph::getClosestGlyphInfo(double dx,
                                            double dy,
                                            Dart_Handle constructor) const {
@@ -162,11 +216,29 @@ Dart_Handle Paragraph::getClosestGlyphInfo(double dx,
   return handle;
 }
 
+std::optional<skia::textlayout::Paragraph::GlyphInfo> Paragraph::getClosestGlyphInfo2(double dx,
+  double dy) const {
+    skia::textlayout::Paragraph::GlyphInfo glyphInfo;
+    const bool found =
+    m_paragraph_->GetClosestGlyphInfoAtCoordinate(dx, dy, &glyphInfo);
+    if (!found) {
+      return std::nullopt;
+    }
+    return glyphInfo;
+}
+
 Dart_Handle Paragraph::getWordBoundary(unsigned utf16Offset) {
   txt::Paragraph::Range<size_t> point =
       m_paragraph_->GetWordBoundary(utf16Offset);
   std::vector<size_t> result = {point.start, point.end};
   return tonic::DartConverter<decltype(result)>::ToDart(result);
+}
+
+std::vector<size_t> Paragraph::getWordBoundary2(unsigned utf16Offset) {
+  txt::Paragraph::Range<size_t> point =
+      m_paragraph_->GetWordBoundary(utf16Offset);
+  std::vector<size_t> result = {point.start, point.end};
+  return result;
 }
 
 Dart_Handle Paragraph::getLineBoundary(unsigned utf16Offset) {
@@ -182,6 +254,21 @@ Dart_Handle Paragraph::getLineBoundary(unsigned utf16Offset) {
   }
   std::vector<int> result = {line_start, line_end};
   return tonic::DartConverter<decltype(result)>::ToDart(result);
+}
+
+std::vector<int> Paragraph::getLineBoundary2(unsigned utf16Offset) {
+  std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
+  int line_start = -1;
+  int line_end = -1;
+  for (txt::LineMetrics& line : metrics) {
+    if (utf16Offset >= line.start_index && utf16Offset <= line.end_index) {
+      line_start = line.start_index;
+      line_end = line.end_index;
+      break;
+    }
+  }
+  std::vector<int> result = {line_start, line_end};
+  return result;
 }
 
 tonic::Float64List Paragraph::computeLineMetrics() const {
@@ -212,6 +299,32 @@ tonic::Float64List Paragraph::computeLineMetrics() const {
   return result;
 }
 
+std::vector<double> Paragraph::computeLineMetrics2() const {
+  std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
+
+  // Layout:
+  // boxes.size() groups of 9 which are the line metrics
+  // properties
+  std::vector<double> result(metrics.size() * 9);
+  uint64_t position = 0;
+  for (uint64_t i = 0; i < metrics.size(); i++) {
+    const txt::LineMetrics& line = metrics[i];
+    result[position++] = static_cast<double>(line.hard_break);
+    result[position++] = line.ascent;
+    result[position++] = line.descent;
+    result[position++] = line.unscaled_ascent;
+    // We add then round to get the height. The
+    // definition of height here is different
+    // than the one in LibTxt.
+    result[position++] = round(line.ascent + line.descent);
+    result[position++] = line.width;
+    result[position++] = line.left;
+    result[position++] = line.baseline;
+    result[position++] = static_cast<double>(line.line_number);
+  }
+  return result;
+}
+
 Dart_Handle Paragraph::getLineMetricsAt(int lineNumber,
                                         Dart_Handle constructor) const {
   skia::textlayout::LineMetrics line;
@@ -238,6 +351,15 @@ Dart_Handle Paragraph::getLineMetricsAt(int lineNumber,
       Dart_InvokeClosure(constructor, arguments.size(), arguments.data());
   tonic::CheckAndHandleError(handle);
   return handle;
+}
+
+std::optional<skia::textlayout::LineMetrics> Paragraph::getLineMetricsAt2(int lineNumber) const {
+  skia::textlayout::LineMetrics line;
+  const bool found = m_paragraph_->GetLineMetricsAt(lineNumber, &line);
+  if (!found) {
+    return std::nullopt;
+  }
+  return line;
 }
 
 size_t Paragraph::getNumberOfLines() const {
