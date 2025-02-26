@@ -1,3 +1,6 @@
+#ifndef FLUTTER_LIB_SCHEDULER_RENDERING_H
+#define FLUTTER_LIB_SCHEDULER_RENDERING_H
+
 #include <functional>
 #include "flutter/lib/foundation/binding.h"
 
@@ -17,6 +20,7 @@ public:
 
     static SchedulerBinding& getInstance();
 
+    void scheduleFrame();
     int scheduleFrameCallback(FrameCallback callback, bool rescheduling = false);
 
     SchedulerPhase getSchedulerPhase();
@@ -34,3 +38,5 @@ private:
 };
 
 }
+
+#endif // FLUTTER_LIB_SCHEDULER_RENDERING_H

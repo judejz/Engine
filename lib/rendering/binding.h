@@ -54,6 +54,7 @@ public:
     RendererBinding();
     ~RendererBinding() = default;
     void initInstances() override;
+    static std::unique_ptr<RendererBinding> getInstance();
     void initServiceExtensions() override;
     PipelineOwner createRootPipelineOwner();
     PipelineOwner getRootPipelineOwner();

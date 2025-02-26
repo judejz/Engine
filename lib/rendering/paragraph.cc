@@ -301,14 +301,14 @@ void RenderParagraph::setTextAlign(TextAlign value) {
 }
 
 TextDirection RenderParagraph::getTextDirection() const {
-    return *(_textPainter->getTextDirection());
+    return _textPainter->getTextDirection();
 }
 
 void RenderParagraph::setTextDirection(TextDirection value) {
-    if (*(_textPainter->getTextDirection()) == value) {
+    if (_textPainter->getTextDirection() == value) {
         return;
     }
-    _textPainter->setTextDirection(std::make_shared<TextDirection>(value));
+    _textPainter->setTextDirection(value);
     markNeedsLayout();
 }
 
