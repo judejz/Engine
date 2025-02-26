@@ -54,6 +54,23 @@ public:
     std::vector<FrameCallback> _persistentCallbacks;
 };
 
+class ServicesBinding : public SchedulerBinding {
+
+};
+class SemanticsBinding : public BindingBase {
+public:
+    void addSemanticsEnabledListener(std::function<void()> listener) {
+        // TODO
+    }
+    void removeSemanticsEnabledListener(std::function<void()> listener) {
+        // TODO
+    }
+};
+
+struct ChildType {
+    int64_t x;
+};
+
 class Path {
 public:
     Path() = default;
