@@ -441,6 +441,11 @@ shared_library("flutter_engine_library") {
   deps = [ ":embedder" ]
 
   public_configs = [ "//flutter:config" ]
+
+  # ldflags = [
+  #   "-lfrontend",
+  #   "-L", "/home/litengfei/cjmp/CrossPlatformFramework/out/framework/bridge"
+  # ]
 }
 
 copy("copy_headers") {
