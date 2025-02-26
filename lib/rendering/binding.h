@@ -47,7 +47,7 @@ private:
 class RendererBinding : virtual public ServicesBinding, virtual public SchedulerBinding, virtual public GestureBinding, virtual public SemanticsBinding {
 public:
     void initInstances() override;
-    static RendererBinding& getInstance();
+    static std::unique_ptr<RendererBinding> getInstance();
     void initServiceExtensions() override;
     PipelineOwner createRootPipelineOwner();
     void addRenderView(RenderView& view);
@@ -88,9 +88,9 @@ class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
     static RendererBinding* ensureInitialized() {
         // [TODO]: instance in binding
-        // if (instance_ == nullptr) {
-        //     RenderingFlutterBinding();
-        // }
+        if (RendererBinding::getInstance() == nullptr) {
+            ;
+        }
         return instance_;
     }
 };
