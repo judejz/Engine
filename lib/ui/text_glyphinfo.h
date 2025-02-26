@@ -7,7 +7,7 @@
 
 namespace keels {
 
-enum class TextDirection : int32_t { RTL, LTR };
+enum class TextDirection : uint8_t { UNSET, RTL, LTR };
 /// A range of characters in a string of text.
 class TextRange {
  public:

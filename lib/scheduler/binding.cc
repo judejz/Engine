@@ -11,6 +11,22 @@ SchedulerBinding& SchedulerBinding::getInstance() {
     return instance;
 }
 
+void SchedulerBinding::scheduleFrame() {
+    // [TODO]
+    // if (_hasScheduledFrame || !framesEnabled) {
+    //     return;
+    // }
+    // assert(() {
+    //     if (debugPrintScheduleFrameStacks) {
+    //     debugPrintStack(label: 'scheduleFrame() called. Current phase is $schedulerPhase.');
+    //     }
+    //     return true;
+    // }());
+    // ensureFrameCallbacksRegistered();
+    PlatformDispatcher::instance().scheduleFrame();
+    // _hasScheduledFrame = true;
+}
+
 int SchedulerBinding::scheduleFrameCallback(FrameCallback callback, bool rescheduling) {
     // TODO
     return 0;

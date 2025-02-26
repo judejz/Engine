@@ -175,7 +175,7 @@ RenderParagraph::RenderParagraph(
     _textPainter = std::make_shared<TextPainter>(
         text,
         textAlign,
-        std::make_shared<TextDirection>(textDirection),
+        textDirection,
         1.0,
         textScaler == TextScaler::noScaling ? static_cast<TextScaler*>(new LinearTextScaler(textScaleFactor)) : textScaler,
         std::make_shared<int64_t>(maxLines),
@@ -301,14 +301,14 @@ void RenderParagraph::setTextAlign(TextAlign value) {
 }
 
 TextDirection RenderParagraph::getTextDirection() const {
-    return *(_textPainter->getTextDirection());
+    return _textPainter->getTextDirection();
 }
 
 void RenderParagraph::setTextDirection(TextDirection value) {
-    if (*(_textPainter->getTextDirection()) == value) {
+    if (_textPainter->getTextDirection() == value) {
         return;
     }
-    _textPainter->setTextDirection(std::make_shared<TextDirection>(value));
+    _textPainter->setTextDirection(value);
     markNeedsLayout();
 }
 
@@ -643,10 +643,10 @@ void RenderParagraph::performLayout() {
                 );
                 fadeSizePainter.layout();
                 if (didOverflowWidth) {
-                    auto fadeStart = *(_textPainter->getTextDirection()) == TextDirection::RTL
+                    auto fadeStart = _textPainter->getTextDirection() == TextDirection::RTL
                         ? fadeSizePainter.width()
                         : getSize().width() - fadeSizePainter.width();
-                    auto fadeEnd = *(_textPainter->getTextDirection()) == TextDirection::RTL
+                    auto fadeEnd = _textPainter->getTextDirection() == TextDirection::RTL
                         ? 0.0
                         : getSize().width();
                     // [TODO] : depend on ui.Gradient.linear(UIGradient没有该静态方法)

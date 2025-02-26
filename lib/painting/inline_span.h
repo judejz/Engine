@@ -89,6 +89,7 @@ public:
     virtual RenderComparison compareTo(const InlineSpan& other) const = 0;
 
     std::optional<std::shared_ptr<TextStyle>> style() const { return style_; }
+    void setStyle(const std::optional<std::shared_ptr<TextStyle>>& style) { style_ = style; }
 
     bool operator==(const InlineSpan& other) const;
     bool operator!=(const InlineSpan& other) const { return !(*this == other); }
