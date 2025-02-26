@@ -4,7 +4,7 @@
 
 namespace keels {
 
-std::shared_ptr<GestureBinding> GestureBinding::_instance = GestureBinding::getInstance();
+std::shared_ptr<GestureBinding> GestureBinding::_instance = nullptr;
 
 void _Resampler::addOrDispatch(std::shared_ptr<PointerEvent> event) {
     if (event->getKind() == PointerDeviceKind::TOUCH) {
