@@ -194,6 +194,7 @@ source_set("ui") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/third_party/tonic",
     "//flutter/lib/base:base",
   ]
 

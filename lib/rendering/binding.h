@@ -1,14 +1,17 @@
-#ifndef RENDERING_BINDING_H
-#define RENDERING_BINDING_H
+#ifndef FLUTTER_LIB_RENDERING_BINDING_H
+#define FLUTTER_LIB_RENDERING_BINDING_H
 
 #include "mouse_tracker.h"
 #include "object.h"
 #include "view.h"
+#include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/gestures/hit_test.h"
+#include "flutter/lib/gestures/gesture_binding.h"
+#include "flutter/lib/painting/binding.h"
+#include "flutter/lib/semantics/binding.h"
 #include "service_extensions.h"
 #include <optional>
 namespace keels {
-constexpr bool kIsWeb = false;
 
 class _DefaultRootPipelineOwner : public PipelineOwner {
 public:
@@ -30,12 +33,14 @@ public:
     void requestVisualUpdate();
     bool getSemanticsEnabled() const;
     void dispose();
+    std::string toString() const;
 private:
     RendererBinding* _binding;
     std::function<void()> notifyListeners;
 };
 
-class RendererBinding : public ServicesBinding, public GestureBinding, public SemanticsBinding, public HitTestable {
+// [TODO]: multi inheritance need correction
+class RendererBinding : virtual public ServicesBinding, virtual public SchedulerBinding, virtual public GestureBinding, virtual public SemanticsBinding {
 public:
     void initInstances() override;
     static RendererBinding& getInstance();
@@ -44,7 +49,7 @@ public:
     void addRenderView(RenderView& view);
     void removeRenderView(RenderView& view);
     void handleMetricsChanged();
-    void dispatchEvent(PointerEvent* event, HitTestResult* hitTestResult = nullptr);
+    void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult = nullptr) override;
     void performSemanticsAction(SemanticsActionEvent action);
     void _handleWebFirstFrame(Duration _);
     void _handlePersistentFrameCallback(Duration timeStamp);
@@ -74,9 +79,7 @@ public:
     MouseTracker* mouseTracker;
     static RendererBinding* instance_;
 };
-class PaintingBinding {
 
-};
 class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
     static RendererBinding* ensureInitialized() {

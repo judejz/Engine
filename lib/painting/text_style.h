@@ -15,6 +15,8 @@
 #include "gradient.h"
 #include "text_painter.h"
 #include "text_scaler.h"
+#include "flutter/lib/services/mouse_cursor.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
 constexpr double kDefaultFontSize = 14.0;

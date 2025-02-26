@@ -96,7 +96,8 @@ T ReverseTween<T>::lerp(double t) {
 ColorTween::ColorTween(Color begin, Color end) : Tween<Color>(begin, end) {}
 
 Color ColorTween::lerp(double t) {
-    return Color::lerp(begin_, end_, t);
+    // [FIXME] maybe nullopt?
+    return Color::lerp(&begin_, &end_, t).value();
 }
 
 // Implementation of SizeTween class

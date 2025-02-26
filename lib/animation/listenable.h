@@ -7,26 +7,9 @@
 #include <string>
 #include <iostream>
 #include <cassert>
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
-// Define VoidCallback type
-static uint64_t nextId = 0;
-static uint64_t getNextId() {
-    return nextId++;
-}
-struct VoidCallback {
-    std::function<void()> callback;
-    uint64_t id;  // Unique identifier
-
-    VoidCallback(std::function<void()> cb) : callback(cb), id(getNextId()) {}
-
-    bool operator==(const VoidCallback& other) const {
-        return id == other.id;
-    }
-    void operator()() const {
-        callback();
-    }
-};
 
 // Define Listenable interface
 class Listenable {

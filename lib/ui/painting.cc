@@ -784,9 +784,9 @@ ColorSpace Image::getColorSpace() const {
   return static_cast<ColorSpace>(colorSpaceValue);
 }
 
-std::optional<std::vector<std::shared_ptr<StackTraceMock>>>
+std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
 Image::debugGetOpenHandleStackTraces() const {
-  std::vector<std::shared_ptr<StackTraceMock>> stacks;
+  std::vector<std::shared_ptr<LifeStackTrace>> stacks;
   for (const auto& handle : keels::_handles) {
     if (handle->_debugStack) {
       stacks.push_back(handle->_debugStack);
@@ -1593,7 +1593,7 @@ std::string UIShadow::toString() const {
 
 PictureRasterizationException::PictureRasterizationException(
     const std::string& message,
-    const std::optional<StackTraceMock>& stack)
+    const std::optional<LifeStackTrace>& stack)
     : message_(message), stack_(stack) {
   constructMessage();
 }

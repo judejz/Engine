@@ -563,10 +563,10 @@ class Image;
 using _Image = ::flutter::CanvasImage;
 
 /// Signature for [Image] lifecycle events.
-using StackTraceMock = std::stack<std::string>; // [TODO] replace with a real common definiton of StackTrace
+using LifeStackTrace = std::stack<std::string>;
 
-static std::shared_ptr<StackTraceMock> currentStackTrace =
-    std::make_shared<StackTraceMock>();
+static std::shared_ptr<LifeStackTrace> currentStackTrace =
+    std::make_shared<LifeStackTrace>();
 
 static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
@@ -586,7 +586,7 @@ class Image {
 
   ColorSpace getColorSpace() const;
 
-  std::optional<std::vector<std::shared_ptr<StackTraceMock>>>
+  std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
   debugGetOpenHandleStackTraces() const;
 
   std::shared_ptr<Image> clone();
@@ -608,7 +608,7 @@ class Image {
   int64_t width;
   int64_t height;
   bool _disposed = false;
-  std::shared_ptr<StackTraceMock> _debugStack;
+  std::shared_ptr<LifeStackTrace> _debugStack;
 };
 
 inline std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image);
@@ -1030,13 +1030,13 @@ class PictureRasterizationException : public std::exception {
  public:
   PictureRasterizationException(
       const std::string& message,
-      const std::optional<StackTraceMock>& stack = std::nullopt);
+      const std::optional<LifeStackTrace>& stack = std::nullopt);
 
   const char* what() const noexcept override;
 
  private:
   std::string message_;
-  std::optional<StackTraceMock> stack_;
+  std::optional<LifeStackTrace> stack_;
 
   void constructMessage();
 };

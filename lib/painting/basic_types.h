@@ -229,9 +229,6 @@ namespace keels {
     /// Specifically, returns true for [AxisDirection.up] and [AxisDirection.left]
     /// and false for [AxisDirection.down] and [AxisDirection.right].
     bool axisDirectionIsReversed(AxisDirection axisDirection);
-
-    // TODO 待适配为 lib/src/foundation/diagnostics.dart中的 enum FontStyle
-    class Diagnosticable {};
     
 }
 

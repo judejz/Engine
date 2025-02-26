@@ -1,18 +1,12 @@
 #include "binding.h"
 
 namespace keels {
-    SemanticsActionEvent SemanticsActionEvent::copyWith(std::optional<std::any> arguments) const {
-        SemanticsActionEvent newEvent;
-        newEvent.arguments = arguments ? arguments : this->arguments;
-        return newEvent;
-    }
-
     // Static member initialization
     SemanticsBinding*   SemanticsBinding::instance_ = nullptr;
 
     // Constructor
     SemanticsBinding::SemanticsBinding()
-        : accessibilityFeatures_(), // TODO 待适配，默认构造 AccessibilityFeatures 对象
+        : accessibilityFeatures_(0), // TODO not correct，默认构造 AccessibilityFeatures 对象, from BindingBase
           outstandingHandles_(0),
           semanticsEnabledFlag_(false) {}
 
@@ -48,8 +42,8 @@ namespace keels {
     }
 
     void SemanticsBinding::handleAccessibilityFeaturesChanged() {
-        // TODO 待适配 platformDispatcher.accessibilityFeatures
-        accessibilityFeatures_ = AccessibilityFeatures();
+        // TODO not correct: platformDispatcher.accessibilityFeatures, from BindingBase
+        accessibilityFeatures_ = AccessibilityFeatures(0);
     }
 
     bool SemanticsBinding::semanticsEnabled() const {
@@ -62,6 +56,8 @@ namespace keels {
     void SemanticsBinding::addSemanticsEnabledListener(std::function<void()> listener) {
         semanticsEnabledListeners_.push_back(listener);
     }
+
+    void SemanticsBinding::removeSemanticsEnabledListener(std::function<void()> listener) {}
 
     void SemanticsBinding::setSemanticsEnabled(bool enabled) {
         semanticsEnabledFlag_ = enabled;

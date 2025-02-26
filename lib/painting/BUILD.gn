@@ -77,6 +77,7 @@ source_set("painting") {
     "matrix_utils.cc",
     "matrix_utils.h",
     "paint_utilities.h",
+    "paint_utilities.cc",
     "clip.h",
     "gradient.h",
     "gradient.cc",
@@ -93,6 +94,10 @@ source_set("painting") {
     "//flutter/lib/foundation",
     "//flutter/lib/gestures",
     "//flutter/lib/ui",
+    "//flutter/lib/base:base",
+    "//flutter/lib/gestures:gestures",
+    "//flutter/lib/foundation",
+    "//flutter/lib/services",
   ]
 
   deps = [

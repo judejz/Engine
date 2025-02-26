@@ -21,13 +21,13 @@ public:
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
     // These are not virtual in InlineSpan, so remove 'override'
-    std::shared_ptr<InlineSpan> getSpanForPosition(const mocked::TextPosition& position) const;
+    std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) const;
     std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) const;
     std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() const;
     int codeUnitAt(int index) const;
     bool debugAssertIsValid() const;
 
-    std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const mocked::TextPosition& position, Accumulator& offset) const override;
+    std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const override;
     void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const override;
     void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const override;
     int codeUnitAtVisitor(int index, Accumulator& offset) const override;

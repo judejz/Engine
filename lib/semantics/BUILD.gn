@@ -28,7 +28,6 @@ source_set("semantics") {
   }
 
   sources = [
-    "bind_base.h",
     "binding.h",
     "binding.cc",
     "semantics.h",
@@ -41,6 +40,8 @@ source_set("semantics") {
 
   public_deps = [
     "//flutter/flow",
+    "//flutter/lib/ui",
+    "//flutter/lib/foundation",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",

@@ -1,5 +1,5 @@
-#ifndef BINDING_H
-#define BINDING_H
+#ifndef FLUTTER_LIB_PAINTING_BINDING_H
+#define FLUTTER_LIB_PAINTING_BINDING_H
 
 #include <string>
 #include <vector>
@@ -9,36 +9,22 @@
 #include <future>
 #include "image_cache.h"
 #include "shader_warm_up.h"
-#include "flutter/shell/platform/common/geometry.h"
+#include "flutter/lib/animation/listenable.h"
+#include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/ui/painting/codec.h"
 #include "flutter/lib/ui/painting/image_decoder.h"
 #include "flutter/lib/ui/painting/image_decoder_skia.h"
 #include "flutter/shell/common/platform_view.h"
+#include "flutter/shell/platform/common/geometry.h"
 
 namespace keels {
-
-struct TargetImageSize {
-    int width;
-    int height;
-};
-
-class BindingBase {
-public:
-    virtual void initInstances() {}
-    virtual void evict(const std::string& asset) {}
-    virtual void handleMemoryPressure() {}
-    virtual std::future<void> handleSystemMessage(const std::string& systemMessage) { return std::async(std::launch::async, []() {}); }
-};
 
 class ServicesBinding : public BindingBase {
 public:
     // Implementation of ServicesBinding methods
-};
-
-class Listenable {
-public:
-    virtual void addListener(std::function<void()> listener) = 0;
-    virtual void removeListener(std::function<void()> listener) = 0;
+    virtual void evict(const std::string& asset) {}
+    virtual void handleMemoryPressure() {}
+    virtual std::future<void> handleSystemMessage(const std::string& systemMessage) { return std::async(std::launch::async, []() {}); }
 };
 
 class _SystemFontsNotifier : public Listenable {
@@ -46,6 +32,7 @@ public:
     void notifyListeners();
     void addListener(std::function<void()> listener) override;
     void removeListener(std::function<void()> listener) override;
+    std::string toString() const override;
 
 private:
     struct Listener {

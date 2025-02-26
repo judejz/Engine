@@ -3,13 +3,9 @@
 
 #include <string>
 #include <memory>
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
-// TODO 临时定义，待适配 foundation/diagnostics.dart中的Diagnosticable
-class Diagnosticable {
-public:
-    virtual ~Diagnosticable() = default;
-};
 
 enum class MouseCursorType {
     MouseCursorBase,
@@ -30,7 +26,7 @@ public:
     MouseCursor(const MouseCursor&) = default;
     bool operator==(const MouseCursor& other) const;
 
-    virtual MouseCursorType getType() const{
+    virtual MouseCursorType getMouseCursorType() const{
         return MouseCursorType::MouseCursorBase;
     };
 
@@ -48,7 +44,7 @@ private:
     DeferringMouseCursor(const DeferringMouseCursor&) = delete;
     DeferringMouseCursor& operator=(const DeferringMouseCursor&) = delete;
 
-    MouseCursorType getType() const override { return MouseCursorType::DeferringMouseCursor; }
+    MouseCursorType getMouseCursorType() const override { return MouseCursorType::DeferringMouseCursor; }
 
     friend class MouseCursor;
 };
@@ -61,7 +57,7 @@ private:
     NoopMouseCursor(const NoopMouseCursor&) = delete;
     NoopMouseCursor& operator=(const NoopMouseCursor&) = delete;
 
-    MouseCursorType getType() const override { return MouseCursorType::NoopMouseCursor; }
+    MouseCursorType getMouseCursorType() const override { return MouseCursorType::NoopMouseCursor; }
 
     friend class MouseCursor;
 };
@@ -70,9 +66,12 @@ class SystemMouseCursor : public MouseCursor {
 public:
     SystemMouseCursor(const std::string& kind);
 
+    static const SystemMouseCursor click();
+    // [TODO] more static constructors
+
     bool operator==(const MouseCursor& other) const;
 
-    MouseCursorType getType() const override { return MouseCursorType::SystemMouseCursor; }
+    MouseCursorType getMouseCursorType() const override { return MouseCursorType::SystemMouseCursor; }
 
     std::string kind;
 };

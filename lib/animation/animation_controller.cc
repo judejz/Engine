@@ -1,6 +1,7 @@
 // animation_controller.cpp
 #include "animation_controller.h"
 #include <algorithm>
+#include "flutter/lib/base/clamp.h"
 
 namespace keels {
 
@@ -294,11 +295,6 @@ double InterpolationSimulation::dx(double timeInSeconds) {
 
 bool InterpolationSimulation::isDone(double timeInSeconds) {
     return timeInSeconds > durationInSeconds;
-}
-
-
-double clampDouble(double value, double min, double max) {
-    return (value < min) ? min : (value > max) ? max : value;
 }
 
 RepeatingSimulation::RepeatingSimulation(

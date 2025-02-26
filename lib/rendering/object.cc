@@ -1,11 +1,12 @@
 #include <memory>
 #include <map>
 #include "object.h"
+#include "flutter/lib/painting/matrix_utils.h"
 
 namespace keels {
 
 _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback listener) 
-    : listener(listener), _owner(owner) { 
+    : SemanticsHandle(nullptr), listener(listener), _owner(owner) { 
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
@@ -335,7 +336,9 @@ std::shared_ptr<TransformLayer> PaintingContext::pushTransform(bool needsComposi
     if (needsCompositing) {
         auto layer = oldLayer ? oldLayer : std::make_shared<TransformLayer>(transform, offset);
         layer->setTransform(effectiveTransform);
-        Rect tempRect = MatrixUtils::inverseTransformRect2(effectiveTransform, _estimatedBounds);
+        // [TODO]: debug compile
+        // Rect tempRect = MatrixUtils::inverseTransformRect(effectiveTransform, _estimatedBounds);
+        Rect tempRect(0.0, 0.0, 0.0, 0.0);
         pushLayer(layer, painter, offset, &tempRect);
         return layer;
     } else {
@@ -1530,9 +1533,9 @@ std::shared_ptr<SemanticsConfiguration> RenderObject::_semanticsConfiguration() 
         _cachedSemanticsConfiguration = std::make_unique<SemanticsConfiguration>();
         describeSemanticsConfiguration(_cachedSemanticsConfiguration);
         // [TODO] semantics.h
-        assert(!_cachedSemanticsConfiguration->explicitChildNodes || 
-               _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate() == nullptr &&
-               "A SemanticsConfiguration with explicitChildNode set to true cannot have a non-null childConfigsDelegate.");
+        // assert(!_cachedSemanticsConfiguration->explicitChildNodes || 
+        //        _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate() == nullptr &&
+        //        "A SemanticsConfiguration with explicitChildNode set to true cannot have a non-null childConfigsDelegate.");
     }
     return _cachedSemanticsConfiguration;
 }
@@ -1562,18 +1565,19 @@ void RenderObject::markNeedsSemanticsUpdate() {
 
     const bool wasSemanticsBoundary = _semantics && 
         (_cachedSemanticsConfiguration ? 
-         _cachedSemanticsConfiguration->isSemanticBoundary : 
+         _cachedSemanticsConfiguration->isSemanticBoundary() : 
          false);
 
     bool mayProduceSiblingNodes = 
-        (_cachedSemanticsConfiguration && 
-         _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate()) ||
-        _semanticsConfiguration()->getChildSemanticsConfigurationsDelegate();
+        (_cachedSemanticsConfiguration != nullptr);
+        // [TODO] semantics.h
+        // && _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate()) ||
+        // _semanticsConfiguration()->getChildSemanticsConfigurationsDelegate();
 
     _cachedSemanticsConfiguration = nullptr;
 
     bool isEffectiveSemanticsBoundary = 
-        _semanticsConfiguration()->isSemanticBoundary && 
+        _semanticsConfiguration()->isSemanticBoundary() && 
         wasSemanticsBoundary;
 
     RenderObject* node = this;
@@ -1598,7 +1602,7 @@ void RenderObject::markNeedsSemanticsUpdate() {
 
         node = node->getParent();
         isEffectiveSemanticsBoundary = 
-            node->_semanticsConfiguration()->isSemanticBoundary;
+            node->_semanticsConfiguration()->isSemanticBoundary();
 
         if (isEffectiveSemanticsBoundary && !node->_semantics) {
             // We have reached a semantics boundary that doesn't own a semantics node.
@@ -1622,7 +1626,7 @@ void RenderObject::markNeedsSemanticsUpdate() {
     if (!node->_needsSemanticsUpdate) {
         node->_needsSemanticsUpdate = true;
         if (node->getOwner()) {
-            assert(node->_semanticsConfiguration()->isSemanticBoundary || 
+            assert(node->_semanticsConfiguration()->isSemanticBoundary() || 
                   node->getParent() == nullptr);
             node->getOwner()->_nodesNeedingSemantics.insert(node);
             node->getOwner()->requestVisualUpdate();
@@ -1632,7 +1636,7 @@ void RenderObject::markNeedsSemanticsUpdate() {
 
 /// Updates the semantic information of the render object.
 void RenderObject::_updateSemantics() {
-    assert(_semanticsConfiguration()->isSemanticBoundary || getParent() == nullptr);
+    assert(_semanticsConfiguration()->isSemanticBoundary() || getParent() == nullptr);
     
     if (_needsLayout) {
         // There's not enough information in this subtree to compute semantics.
@@ -1696,15 +1700,22 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
     assert(!_needsLayout && "Updated layout information required for this to calculate semantics."); 
  
     const SemanticsConfiguration& config = *_semanticsConfiguration(); 
-    bool dropSemanticsOfPreviousSiblings = config.isBlockingSemanticsOfPreviouslyPaintedNodes;  
-    bool producesForkingFragment =!config.hasBeenAnnotated  &&!config.isSemanticBoundary;  
-    const bool blockChildInteractions = blockUserActions || config.isBlockingUserActions;  
-    const bool childrenMergeIntoParent = mergeIntoParent || config.isMergingSemanticsOfDescendants;  
+    // [TODO] SemanticsConfig
+    bool dropSemanticsOfPreviousSiblings = false;
+    bool producesForkingFragment = false;
+    const bool blockChildInteractions = blockUserActions;
+    const bool childrenMergeIntoParent = mergeIntoParent;
+    // bool dropSemanticsOfPreviousSiblings = config.isBlockingSemanticsOfPreviouslyPaintedNodes;  
+    // bool producesForkingFragment =!config.hasBeenAnnotated  &&!config.isSemanticBoundary();  
+    // const bool blockChildInteractions = blockUserActions || config.isBlockingUserActions;  
+    // const bool childrenMergeIntoParent = mergeIntoParent || config.isMergingSemanticsOfDescendants;  
     std::vector<std::shared_ptr<SemanticsConfiguration>> childConfigurations; 
     // [TODO] parent not sure
     // const bool explicitChildNode = config.explicitChildNodes  || parent == nullptr;
-    const bool explicitChildNode = config.explicitChildNodes;
-    const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = config._childConfigurationsDelegate;  
+    const bool explicitChildNode = false;
+    const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = nullptr;
+    // const bool explicitChildNode = config.explicitChildNodes;
+    // const ChildSemanticsConfigurationsDelegate* childConfigurationsDelegate = config._childConfigurationsDelegate;  
     std::unordered_map<std::shared_ptr<SemanticsConfiguration>, _InterestingSemanticsFragment> configToFragment; 
     std::vector<_InterestingSemanticsFragment> mergeUpFragments; 
     std::vector<std::vector<std::shared_ptr<_InterestingSemanticsFragment>>> siblingMergeFragmentGroups;
@@ -1722,7 +1733,7 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
             childConfigurations.clear();  
             mergeUpFragments.clear();  
             siblingMergeFragmentGroups.clear();  
-            if (!config.isSemanticBoundary)  { 
+            if (!config.isSemanticBoundary())  { 
                 dropSemanticsOfPreviousSiblings = true; 
             } 
         } 
@@ -1831,7 +1842,7 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
     //         this, 
     //         dropSemanticsOfPreviousSiblings 
     //     ); 
-    //     if (config.isSemanticBoundary)  { 
+    //     if (config.isSemanticBoundary())  { 
     //         auto fragment = dynamic_cast<_SwitchableSemanticsFragment*>(result.get());  
     //         if (fragment) { 
     //             fragment->markAsExplicit(); 
@@ -1855,7 +1866,9 @@ void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_Inter
             continue; 
         } 
  
-        if (isMergeUp &&!_semanticsConfiguration()->isCompatibleWith(fragment->getConfig()))  { 
+        // [TODO]: SemanticsConfiguration
+        // if (isMergeUp &&!_semanticsConfiguration()->isCompatibleWith(fragment->getConfig()))  { 
+        if (isMergeUp)  { 
             toBeExplicit.insert(fragment);  
         } 
  
@@ -1863,10 +1876,11 @@ void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_Inter
         for (size_t j = 0; j < siblingLength; ++j) {
             auto siblingFragment = mergeGroup[j]; 
  
-            if (!fragment->getConfig()->isCompatibleWith(siblingFragment->getConfig())) { 
-                toBeExplicit.insert(fragment);  
-                toBeExplicit.insert(siblingFragment);  
-            } 
+            // [TODO]: SemanticsConfiguration
+            // if (!fragment->getConfig()->isCompatibleWith(siblingFragment->getConfig())) { 
+            //     toBeExplicit.insert(fragment);  
+            //     toBeExplicit.insert(siblingFragment);  
+            // } 
         } 
     } 
  
@@ -2165,7 +2179,9 @@ void _SwitchableSemanticsFragment::compileChildren(
             fragment->compileChildren(
                 parentSemanticsClipRect,
                 parentPaintClipRect,
-                elevationAdjustment + config->getElevation(),
+                elevationAdjustment,
+                // [TODO] SemanticConfiguration
+                // elevationAdjustment + config->getElevation(),
                 result,
                 siblingNodes
             );
@@ -2443,8 +2459,10 @@ std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> r
         return std::make_shared<Rect>(Rect::zero);
     }
 
-    Rect a = MatrixUtils::inverseTransformRect2(transform, *rect);
-    return std::make_shared<Rect>(a);
+    // [TODO]: debug compile
+    // Rect a = MatrixUtils::inverseTransformRect(transform, *rect);
+    // return std::make_shared<Rect>(a);
+    return std::make_shared<Rect>(0.0, 0.0, 0.0, 0.0);
 }
 
 void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,
@@ -2520,9 +2538,9 @@ std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> 
     // return a? a->intersect(*b) : b;
     return a;
 }
-// TODO fixme parameters are wrong
+// TODO setting diags level to DiagnosticLevel::HIDDEN
 DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
-    : DiagnosticsProperty<bool>(true) {}
+    : DiagnosticsProperty<bool>("debugCreator", value) {}
 
 template<typename ChildType>
 void ContainerParentDataMixin<ChildType>::detach() {

@@ -13,8 +13,8 @@ AttributedString::AttributedString(const std::string& str, const std::vector<Str
     : string_(str), attributes_(attrs) {
     assert(!string_.empty() || attributes_.empty());
     for (size_t i = 0; i < attributes_.size(); ++i) {
-        assert(string_.length() >= attributes_[i].getRange().start &&
-        string_.length() >= attributes_[i].getRange().end &&
+        assert(static_cast<int>(string_.length()) >= attributes_[i].getRange().getStart() &&
+            static_cast<int>(string_.length()) >= attributes_[i].getRange().getEnd() &&
                "The range in attribute is outside of the string.");
     }
 }

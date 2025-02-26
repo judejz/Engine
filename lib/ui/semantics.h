@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/ui/semantics/string_attribute.h"
 #include "flutter/lib/ui/uilocale.h"
 #include "flutter/lib/ui/text.h"

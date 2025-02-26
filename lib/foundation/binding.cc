@@ -315,7 +315,6 @@ namespace keels {
 
     void BindingBase::registerServiceExtension(const std::string &name, const ServiceExtensionCallback& callback) {
         std::string methodName = "ext.flutter." + name;
-        std::cout << "Registered service extension: " << methodName << std::endl;
         // TODO mock developer.registerExtension
         auto handler = [methodName, callback](std::string& method, std::map<std::string, std::string>& parameters) -> std::future<ServiceExtensionResponse> {
             return std::async(std::launch::async, [methodName, callback, method, parameters]()-> ServiceExtensionResponse {

@@ -66,8 +66,6 @@ protected:
 /// by inheriting from another class, such as [AnimationLazyListener].
 class AnimationLocalListeners {
 public:
-    using VoidCallback = std::function<void()>;
-
     /// Called immediately before a listener is added via [addListener].
     void didRegisterListener();
 
