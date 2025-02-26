@@ -60,10 +60,11 @@ source_set("rendering") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/ui",
+    "//flutter/lib/ui:ui",
     "//flutter/lib/base",
     "//flutter/lib/painting",
     "//flutter/lib/gestures",
+    "//flutter/lib/semantics",
     "//flutter/third_party/tonic"
   ]
 
@@ -96,6 +97,7 @@ if (enable_unittests) {
       ":rendering",
       ":rendering_fixtures",
       "//flutter/common",
+      "//flutter/lib/painting",
       "//flutter/testing",
       "//flutter/testing:dart",
       "//flutter/testing:fixture_test",

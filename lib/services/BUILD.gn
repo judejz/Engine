@@ -66,6 +66,7 @@ source_set("services") {
   public_deps = [
     "//flutter/flow",
     "//flutter/lib/foundation",
+    "//flutter/lib/ui",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",

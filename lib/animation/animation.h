@@ -32,10 +32,11 @@ public:
 
     /// Removes a listener.
     void removeListener(VoidCallback listener) override {
-        auto it = std::find(valueListeners_.begin(), valueListeners_.end(), listener);
-        if (it != valueListeners_.end()) {
-            valueListeners_.erase(it);
-        }
+        // [TODO]: listener comparation
+        // auto it = std::find(valueListeners_.begin(), valueListeners_.end(), listener);
+        // if (it != valueListeners_.end()) {
+        //     valueListeners_.erase(it);
+        // }
     }
 
     /// Adds a status listener that is called whenever the animation's status changes.

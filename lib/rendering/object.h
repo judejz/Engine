@@ -17,22 +17,17 @@
 #include "../base/geometry.h"
 
 #include "flutter/lib/base/matrix4.h"
-// #include "flutter/lib/semantics/semantics.h"
-// #include "flutter/lib/painting/matrix_utils.h"
-#include "flutter/lib/ui/painting/canvas.h"
-// #include "flutter/lib/ui/painting/picture_recorder.h"
-// #include "flutter/lib/ui/painting/color_filter.h"
+#include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
-// #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/ui/painting.h"
-
+#include "flutter/lib/painting/clip.h"
+#include "flutter/lib/semantics/binding.h"
+#include "flutter/lib/ui/painting/canvas.h"
 
 namespace keels {
 
-constexpr bool kFlutterMemoryAllocationsEnabled = false;
 constexpr bool debugPrintMarkNeedsLayoutStacks = false;
-constexpr bool kReleaseMode = false;
 
 enum class RenderObjectKind {
     OBJECT,
@@ -92,8 +87,6 @@ struct LayoutCallbackType {
 template<typename T>
 using LayoutCallback = typename LayoutCallbackType<T>::type;
 
-using VoidCallback = std::function<void()>;
-
 /// A place to paint.
 ///
 /// Rather than holding a canvas directly, [RenderObject]s paint using a painting
@@ -109,7 +102,7 @@ using VoidCallback = std::function<void()>;
 ///
 /// New [PaintingContext] objects are created automatically when using
 /// [PaintingContext.repaintCompositedChild] and [pushLayer].
-class PaintingContext : public ClipContextMock {
+class PaintingContext : public ClipContext {
 public:
     using PaintingContextCallback = std::function<void(PaintingContext& context, const Offset& offset)>;
 
@@ -251,8 +244,6 @@ private:
 /// informed when certain values provided by the [PipelineManifold] change.
 class PipelineManifold : public Listenable{
 public:
-    using VoidCallback = std::function<void()>;
-
     PipelineManifold() = default;
     virtual ~PipelineManifold() = default;
 
@@ -311,7 +302,6 @@ using PipelineOwnerVisitor = std::function<void(PipelineOwner&)>;
 /// happens automatically during [adoptChild].
 class PipelineOwner : public DiagnosticableTreeMixin {
 public:
-    using VoidCallback = std::function<void()>;
     using SemanticsUpdateCallback = std::function<void()>;
     PipelineOwner(
         VoidCallback onNeedVisualUpdate = nullptr,

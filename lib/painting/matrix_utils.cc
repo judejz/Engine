@@ -289,8 +289,12 @@ namespace keels {
         return result;
     }
 
-    std::string TransformProperty::valueToString(std::optional<TextTreeConfiguration> parentConfiguration) {
-        Matrix4 value = getValue();
+    std::string TransformProperty::valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) {
+        auto valueOpt = getValue2();
+        if (!valueOpt.has_value()) {
+            return "";
+        }
+        Matrix4 value = valueOpt.value();
         if (parentConfiguration && !parentConfiguration->lineBreakProperties) {
             std::vector<std::string> values;
             for (int row = 0; row < 4; ++row) {

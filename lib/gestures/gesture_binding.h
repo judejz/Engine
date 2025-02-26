@@ -26,7 +26,8 @@
 #include "pointer_signal_resolver.h"
 #include "resampler.h"
 #include "hit_test.h"
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
+#include "flutter/lib/foundation/binding.h"
 
 namespace keels {
 

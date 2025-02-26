@@ -215,11 +215,11 @@ std::string Layer::toString() {
 PictureLayer::PictureLayer(const Rect& canvasBounds): canvasBounds_(canvasBounds) {}
 
 
-std::optional<std::shared_ptr<Picture>> PictureLayer::getPicture() const {
+std::optional<std::shared_ptr<flutter::Picture>> PictureLayer::getPicture() const {
     return picture_;
 }
 
-void PictureLayer::setPicture(std::optional<std::shared_ptr<Picture>> picture) {
+void PictureLayer::setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture) {
     assert(!debugDisposed_);
     markNeedsAddToScene();
     if (picture) {

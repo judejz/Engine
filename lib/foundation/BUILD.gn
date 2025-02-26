@@ -75,6 +75,7 @@ source_set("foundation") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/third_party/tonic",
   ]
 
   deps = [
@@ -120,6 +121,9 @@ if (enable_unittests) {
       "//flutter/common",
       "//flutter/testing",
       "//flutter/testing:dart",
+      "//flutter/lib/base",
+      "//flutter/lib/ui",
+      "//flutter/lib/developer",
     ]
   }
 }

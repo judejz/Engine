@@ -11,13 +11,6 @@
 
 namespace keels {
 
-    enum Clip {
-        None,
-        HardEdge,
-        AntiAlias,
-        AntiAliasWithSaveLayer
-    };
-    
     /// Clip utilities used by [PaintingContext].
     class ClipContext {
     public:

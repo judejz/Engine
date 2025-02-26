@@ -10,6 +10,7 @@
 #include <unordered_map>
 #include <memory>
 #include <future>
+#include "flutter/lib/ui/window.h"
 
 #include "flutter/lib/ui/window.h"
 

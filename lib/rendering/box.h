@@ -7,7 +7,7 @@
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
-// #include "flutter/lib/painting/edge_insets.h"
+#include "flutter/lib/painting/edge_insets.h"
 // #include "flutter/lib/painting/text_painter.h"
 #include "object.h"
 

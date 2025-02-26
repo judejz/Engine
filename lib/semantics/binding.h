@@ -1,36 +1,16 @@
-#ifndef BINDING_H
-#define BINDING_H
+#ifndef FLUTTER_LIB_SEMANTICE_BINDING_H
+#define FLUTTER_LIB_SEMANTICE_BINDING_H
 
 #include <functional>
 #include <memory>
 #include <iostream>
 #include <any>
 #include <optional>
-#include "bind_base.h"
-
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/ui/window.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
-
-// TODO ui下面的，临时定义
-class SemanticsActionEvent {
-public:
-    std::optional<std::any> arguments;
-
-    SemanticsActionEvent copyWith(std::optional<std::any> arguments = nullptr) const;
-private:
-
-};
-
-// TODO ui\windows.dart 暂时定义一个空的类
-class AccessibilityFeatures {
-public:
-    // 默认构造函数
-    AccessibilityFeatures() = default;
-
-    // 默认析构函数
-    ~AccessibilityFeatures() = default;
-};
-
 
 class SemanticsHandle {
 public:
@@ -41,7 +21,6 @@ private:
     std::function<void()> onDispose_;
 };
 
-// TODO 待foundation合入后适配 BindingBase 在 foundation\binding.dart中
 class SemanticsBinding : public BindingBase {
 public:
     // Singleton instance
@@ -65,6 +44,8 @@ public:
 
     // Add a listener (callback) for when semanticsEnabled changes
     void addSemanticsEnabledListener(std::function<void()> listener);
+
+    void removeSemanticsEnabledListener(std::function<void()> listener);
 
     // Set semanticsEnabled
     void setSemanticsEnabled(bool enabled);
@@ -95,4 +76,4 @@ private:
 
 }
 
-#endif // BINDING_H
+#endif // FLUTTER_LIB_SEMANTICS_BINDING_H

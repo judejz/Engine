@@ -20,13 +20,10 @@
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/painting/canvas.h"
-namespace keels {
+#include "flutter/lib/semantics/semantics.h"
+#include "flutter/lib/foundation/binding.h"
 
-// foundation/diagnostics.dart
-enum DiagnosticLevel {
-    debug,
-    info
-};
+namespace keels {
 
 // Keels/packages/flutter/lib/src/foundation/change_notifier.dart
 class ChangeNotifier {
@@ -34,116 +31,6 @@ public:
     void maybeDispatchObjectCreation() {
         // TODO
     }
-};
-
-// Keels/packages/flutter/lib/src/foundation/binding.dart
-class BindingBase {
-public:
-    BindingBase() {
-        if (!kReleaseMode) {
-            //TODO: Add debug print
-        }
-
-        initInstances();
-        initServiceExtensions();
-
-        if (!kReleaseMode) {
-             //TODO: Add debug print
-        }
-    }
-
-    virtual ~BindingBase() = default;
-
-    virtual void initInstances() {
-        assert(!_debugInitialized);
-        _debugInitialized = true;
-    }
-
-    virtual void initServiceExtensions() {
-        assert(!_debugServiceExtensionsRegistered);
-
-        registerSignalServiceExtension("reassemble", [this]() {
-            return reassembleApplication();
-        });
-
-        if (!kReleaseMode) {
-            registerSignalServiceExtension("exit", [this]() {
-                return _exitApplication();
-            });
-        }
-
-        _debugServiceExtensionsRegistered = true;
-    }
-
-    void registerSignalServiceExtension(const std::string& name, std::function<void()> callback) {
-        registerServiceExtension(name, [callback](const std::map<std::string, std::string>& parameters) {
-            callback();
-            return std::map<std::string, std::string>{};
-        });
-    }
-    using ServiceExtensionCallback = std::function<std::future<std::map<std::string, std::variant<int64_t, double, std::string>>> (const std::map<std::string, std::string>& parameters)>;
-
-    // void registerServiceExtension_(const std::string& name, ServiceExtensionCallback callback) {
-    //     _serviceExtensions[name] = callback;
-    // }
-
-    void registerServiceExtension(const std::string& name, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)> callback) {
-        _serviceExtensions[name] = callback;
-    }
-
-    std::future<void> lockEvents(std::function<std::future<void>()> callback) {
-        _lockCount++;
-        auto future = callback();
-        future.wait();
-        _lockCount--;
-        if (!locked()) {
-            unlocked();
-        }
-        return future;
-    }
-
-    bool locked() const {
-        return _lockCount > 0;
-    }
-
-    virtual void unlocked() {
-        assert(!locked());
-    }
-
-    std::future<void> reassembleApplication() {
-        return lockEvents([this]() {
-            return performReassemble();
-        });
-    }
-
-    virtual std::future<void> performReassemble() {
-        return std::async(std::launch::async, []() {
-            //TODO: Add debug print
-        });
-    }
-
-    std::future<void> _exitApplication() {
-        return std::async(std::launch::async, []() {
-            // TODO: Add debug print
-            std::exit(0);
-        });
-    }
-
-    static void checkInstance(bool initialized) {
-        if (!initialized) {
-            std::cerr << "Binding has not yet been initialized." << std::endl;
-        }
-    }
-public:
-    //TODO, PlatformDispatcher::instance() to get PlatformDispatcher
-    PlatformDispatcher *platformDispatcher;
-protected:
-    bool _debugInitialized = false;
-    bool _debugServiceExtensionsRegistered = false;
-    int64_t _lockCount = 0;
-    std::map<std::string, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)>> _serviceExtensions;
-
-    static constexpr bool kReleaseMode = false;
 };
 
 class SchedulerBinding : public BindingBase {
@@ -167,28 +54,6 @@ public:
     std::vector<FrameCallback> _persistentCallbacks;
 };
 
-class ServicesBinding : public SchedulerBinding {
-
-};
-
-class GestureBinding : public BindingBase {
-
-};
-
-class SemanticsBinding : public BindingBase {
-public:
-    void addSemanticsEnabledListener(std::function<void()> listener) {
-        // TODO
-    }
-    void removeSemanticsEnabledListener(std::function<void()> listener) {
-        // TODO
-    }
-};
-
-struct ChildType {
-    int64_t x;
-};
-
 class Path {
 public:
     Path() = default;
@@ -204,12 +69,6 @@ public:
     }
 
     Rect rect_ = Rect::zero;
-};
-
-class SemanticsHandle {
-public:
-    virtual ~SemanticsHandle() {}
-    virtual void dispose() = 0;
 };
 
 class FlutterMemoryAllocations {
@@ -228,40 +87,9 @@ public:
     }
 };
 
-class DiagnosticableTreeMixin {
-public:
-    virtual ~DiagnosticableTreeMixin() = default;
-    
-    void debugFillProperties() {
-        // 实现调试信息填充逻辑 
-        // 这里保持空实现作为示例 
-    }
-};
-
 class ChildSemanticsConfigurationsDelegate {
     public:
     virtual ~ChildSemanticsConfigurationsDelegate() = default;
-};
-
-// [TODO] SemanticsConfiguration in semantics
-class SemanticsConfiguration {
-    public:
-    virtual ~SemanticsConfiguration() = default;
-    bool isSemanticBoundary = false;
-    bool explicitChildNodes = false;
-    bool isBlockingSemanticsOfPreviouslyPaintedNodes = false;
-    bool hasBeenAnnotated = false;
-    bool isBlockingUserActions = false;
-    bool isMergingSemanticsOfDescendants = false;
-
-    ChildSemanticsConfigurationsDelegate* getChildSemanticsConfigurationsDelegate() {
-        return _childConfigurationsDelegate;
-    }
-    double getElevation() { return 0.0; }
-    bool isCompatibleWith(std::shared_ptr<SemanticsConfiguration> cofig) { return true;}
-
-    ChildSemanticsConfigurationsDelegate* _childConfigurationsDelegate;
-private:
 };
 
 class SemanticsEvent {
@@ -280,90 +108,9 @@ class SemanticsNode {
     int getId() {return 0;}
 };
 
-class EdgeInsetsGeometry {
-public:
-    double horizontal() const {return 0.0;}
-    double vertical() const {return 0.0;}
-};
-
-class SemanticsTag {};
-
-/// Clip utilities used by [PaintingContext].
-class ClipContextMock {
-public:
-    virtual ~ClipContextMock() = default;
-
-    /// The canvas on which to paint.
-    virtual flutter::Canvas& getCanvas() = 0;
-
-    void clipAndPaint(
-
-    );
-
-    /// Clip [canvas] with [Path] according to [Clip] and then paint. [canvas] is
-    /// restored to the pre-clip status afterwards.
-    ///
-    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
-    void clipPathAndPaint(
-
-    );
-
-    /// Clip [canvas] with [Path] according to `rrect` and then paint. [canvas] is
-    /// restored to the pre-clip status afterwards.
-    ///
-    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
-    void clipRRectAndPaint(
-
-    );
-
-    /// Clip [canvas] with [Path] according to `rect` and then paint. [canvas] is
-    /// restored to the pre-clip status afterwards.
-    ///
-    /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
-    void clipRectAndPaint(
-
-    );
-};
-
-class DiagnosticsNode {
-
-};
-
-// TODO mock this is fake
-template <typename T>
- class DiagnosticsProperty {
-    public:
-        DiagnosticsProperty(bool b){}
-    };
-
-
-// [TODO] mock lib\painting\marix_utils.cc
-class MatrixUtils {
-public:
-    static Offset transformPoint(const Matrix4& transform, const Offset& point) { return Offset::zero; }
-    static Rect inverseTransformRect2(Matrix4& transform, Rect& rect) { return rect; };
-};
-
 class SemanticsOwner {
     public:
     virtual ~SemanticsOwner() = default;
-};
-
-// Define Listenable interface
-class Listenable {
-public:
-    virtual ~Listenable() = default;
-
-    // Register a callback function to be called when the object notifies its listeners
-    virtual void addListener(VoidCallback listener) = 0;
-
-    // Remove a previously registered callback function
-    virtual void removeListener(VoidCallback listener) = 0;
-
-    // Create a merged Listenable that notifies when any of the Listenable objects trigger
-    static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
-
-    // virtual std::string toString() const = 0;
 };
 
 } // namespace keels
