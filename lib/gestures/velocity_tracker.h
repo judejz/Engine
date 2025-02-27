@@ -42,7 +42,7 @@ public:
     bool operator==(const Velocity& other) const;
     std::string toString() const;
     // assists
-    Velocity operator=(const Velocity& other);
+    Velocity& operator=(const Velocity& other);
 };
 
 class VelocityEstimate {
