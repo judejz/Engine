@@ -4,6 +4,7 @@
 
 #include "flutter/lib/ui/text/paragraph_builder.h"
 
+#include <any>
 #include <cstring>
 
 #include "flutter/common/settings.h"
@@ -161,6 +162,21 @@ void ParagraphBuilder::Create(Dart_Handle wrapper,
   res->AssociateWithDartWrapper(wrapper);
 }
 
+// static fml::RefPtr<ParagraphBuilder> Create2(
+//     const std::vector<int32_t>& encoded,
+//     const std::vector<uint8_t>& strutData,
+//     const std::string& fontFamily,
+//     const std::vector<std::string>& strutFontFamilies,
+//     double fontSize,
+//     double height,
+//     const std::u16string& ellipsis,
+//     const std::string& locale) {
+//   auto res = fml::MakeRefCounted<ParagraphBuilder>(
+//       encoded, strutData, fontFamily, strutFontFamilies, fontSize, height,
+//       ellipsis, locale);
+//   return res;
+// }
+
 // returns true if there is a font family defined. Font family is the only
 // parameter passed directly.
 void decodeStrut(Dart_Handle strut_data,
@@ -224,7 +240,7 @@ void decodeStrut(Dart_Handle strut_data,
   }
 }
 
-void decodeStrut(const std::vector<uint8_t> &strut_data,
+void decodeStrut(const std::vector<uint8_t>& strut_data,
                  const std::vector<std::string>& strut_font_families,
                  txt::ParagraphStyle& paragraph_style) {  // NOLINT
   if (strut_data.empty()) {
@@ -253,8 +269,7 @@ void decodeStrut(const std::vector<uint8_t> &strut_data,
 
   std::vector<float> float_data;
   float_data.resize((strut_data.size() - byte_count) / 4);
-  memcpy(float_data.data(),
-         (const char*)(strut_data.data()) + byte_count,
+  memcpy(float_data.data(), (const char*)(strut_data.data()) + byte_count,
          strut_data.size() - byte_count);
   size_t float_count = 0;
   if (mask & kSFontSizeMask) {
@@ -280,7 +295,6 @@ void decodeStrut(const std::vector<uint8_t> &strut_data,
     paragraph_style.strut_font_families.push_back("");
   }
 }
-
 
 ParagraphBuilder::ParagraphBuilder(
     Dart_Handle encoded_data,
@@ -362,9 +376,8 @@ ParagraphBuilder::ParagraphBuilder(
       style, font_collection.GetFontCollection(), impeller_enabled);
 }
 
-
 ParagraphBuilder::ParagraphBuilder(
-    const std::vector<int32_t> &encoded,
+    const std::vector<int32_t>& encoded,
     const std::vector<uint8_t> strutData,
     const std::string& fontFamily,
     const std::vector<std::string>& strutFontFamilies,
@@ -431,8 +444,8 @@ ParagraphBuilder::ParagraphBuilder(
     style.locale = locale;
   }
 
-  
-  FontCollection& font_collection = ::keels::PlatformDispatcher::instance().platformConfiguration()
+  FontCollection& font_collection = ::keels::PlatformDispatcher::instance()
+                                        .platformConfiguration()
                                         ->client()
                                         ->GetFontCollection();
 
@@ -468,6 +481,31 @@ void decodeTextShadows(
   }
 }
 
+void decodeTextShadows(
+    const std::vector<uint8_t>& shadows_data,
+    std::vector<txt::TextShadow>& decoded_shadows) {  // NOLINT
+  decoded_shadows.clear();
+
+  std::vector<uint8_t> byte_data(shadows_data);
+  FML_CHECK(byte_data.size() % kBytesPerShadow == 0);
+
+  const uint32_t* uint_data = (const uint32_t*)(byte_data.data());
+  const float* float_data = (const float*)(byte_data.data());
+
+  size_t shadow_count = byte_data.size() / kBytesPerShadow;
+  size_t shadow_count_offset = 0;
+  for (size_t shadow_index = 0; shadow_index < shadow_count; ++shadow_index) {
+    shadow_count_offset = shadow_index * kShadowPropertiesCount;
+    SkColor color =
+        uint_data[shadow_count_offset + kColorOffset] ^ kColorDefault;
+    decoded_shadows.emplace_back(
+        color,
+        SkPoint::Make(float_data[shadow_count_offset + kXOffset],
+                      float_data[shadow_count_offset + kYOffset]),
+        float_data[shadow_count_offset + kBlurOffset]);
+  }
+}
+
 void decodeFontFeatures(Dart_Handle font_features_data,
                         txt::FontFeatures& font_features) {  // NOLINT
   tonic::DartByteData byte_data(font_features_data);
@@ -482,6 +520,26 @@ void decodeFontFeatures(Dart_Handle font_features_data,
     std::string tag(feature_bytes, kFontFeatureTagLength);
     int32_t value = *(reinterpret_cast<const int32_t*>(feature_bytes +
                                                        kFontFeatureTagLength));
+    font_features.SetFeature(tag, value);
+  }
+}
+
+void decodeFontFeatures(std::optional<std::vector<uint8_t>> font_features_data,
+                        txt::FontFeatures& font_features) {  // NOLINT
+  if (!font_features_data.has_value()) {
+    return;
+  }
+  std::vector<uint8_t> byte_data(font_features_data.value());
+  FML_CHECK(byte_data.size() % kBytesPerFontFeature == 0);
+
+  size_t feature_count = byte_data.size() / kBytesPerFontFeature;
+  for (size_t feature_index = 0; feature_index < feature_count;
+       ++feature_index) {
+    size_t feature_offset = feature_index * kBytesPerFontFeature;
+    const char* feature_bytes =
+        (const char*)(byte_data.data()) + feature_offset;
+    std::string tag(feature_bytes, kFontFeatureTagLength);
+    int32_t value = *((const int32_t*)(feature_bytes + kFontFeatureTagLength));
     font_features.SetFeature(tag, value);
   }
 }
@@ -504,6 +562,27 @@ void decodeFontVariations(Dart_Handle font_variations_data,
   }
 }
 
+void decodeFontVariations(
+    std::optional<std::vector<uint8_t>> font_variations_data,
+    txt::FontVariations& font_variations) {  // NOLINT
+  if (!font_variations_data.has_value()) {
+    return;
+  }
+  std::vector<uint8_t> byte_data(font_variations_data.value());
+  FML_CHECK(byte_data.size() % kBytesPerFontVariation == 0);
+
+  size_t variation_count = byte_data.size() / kBytesPerFontVariation;
+  for (size_t variation_index = 0; variation_index < variation_count;
+       ++variation_index) {
+    size_t variation_offset = variation_index * kBytesPerFontVariation;
+    const char* variation_bytes =
+        (const char*)(byte_data.data()) + variation_offset;
+    std::string tag(variation_bytes, kFontVariationTagLength);
+    float value = *((const float*)(variation_bytes + kFontVariationTagLength));
+    font_variations.SetAxisValue(tag, value);
+  }
+}
+
 void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
                                  const std::vector<std::string>& fontFamilies,
                                  double fontSize,
@@ -520,6 +599,134 @@ void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
                                  Dart_Handle font_features_data,
                                  Dart_Handle font_variations_data) {
   FML_DCHECK(encoded.num_elements() == 9);
+
+  int32_t mask = encoded[0];
+
+  // Set to use the properties of the previous style if the property is not
+  // explicitly given.
+  txt::TextStyle style = m_paragraph_builder_->PeekStyle();
+
+  style.half_leading = mask & kTSLeadingDistributionMask;
+  // Only change the style property from the previous value if a new explicitly
+  // set value is available
+  if (mask & kTSColorMask) {
+    style.color = encoded[kTSColorIndex];
+  }
+
+  if (mask & kTSTextDecorationMask) {
+    style.decoration =
+        static_cast<txt::TextDecoration>(encoded[kTSTextDecorationIndex]);
+  }
+
+  if (mask & kTSTextDecorationColorMask) {
+    style.decoration_color = encoded[kTSTextDecorationColorIndex];
+  }
+
+  if (mask & kTSTextDecorationStyleMask) {
+    style.decoration_style = static_cast<txt::TextDecorationStyle>(
+        encoded[kTSTextDecorationStyleIndex]);
+  }
+
+  if (mask & kTSTextDecorationThicknessMask) {
+    style.decoration_thickness_multiplier = decorationThickness;
+  }
+
+  if (mask & kTSTextBaselineMask) {
+    // TODO(abarth): Implement TextBaseline. The CSS version of this
+    // property wasn't wired up either.
+  }
+
+  if (mask & (kTSFontWeightMask | kTSFontStyleMask | kTSFontSizeMask |
+              kTSLetterSpacingMask | kTSWordSpacingMask)) {
+    if (mask & kTSFontWeightMask) {
+      style.font_weight =
+          static_cast<txt::FontWeight>(encoded[kTSFontWeightIndex]);
+    }
+
+    if (mask & kTSFontStyleMask) {
+      style.font_style =
+          static_cast<txt::FontStyle>(encoded[kTSFontStyleIndex]);
+    }
+
+    if (mask & kTSFontSizeMask) {
+      style.font_size = fontSize;
+    }
+
+    if (mask & kTSLetterSpacingMask) {
+      style.letter_spacing = letterSpacing;
+    }
+
+    if (mask & kTSWordSpacingMask) {
+      style.word_spacing = wordSpacing;
+    }
+  }
+
+  if (mask & kTSHeightMask) {
+    style.height = height;
+    style.has_height_override = true;
+  }
+
+  if (mask & kTSLocaleMask) {
+    style.locale = locale;
+  }
+
+  if (mask & kTSBackgroundMask) {
+    Paint background(background_objects, background_data);
+    if (background.isNotNull()) {
+      DlPaint dl_paint;
+      background.toDlPaint(dl_paint);
+      style.background = dl_paint;
+    }
+  }
+
+  if (mask & kTSForegroundMask) {
+    Paint foreground(foreground_objects, foreground_data);
+    if (foreground.isNotNull()) {
+      DlPaint dl_paint;
+      foreground.toDlPaint(dl_paint);
+      style.foreground = dl_paint;
+    }
+  }
+
+  if (mask & kTSTextShadowsMask) {
+    decodeTextShadows(shadows_data, style.text_shadows);
+  }
+
+  if (mask & kTSFontFamilyMask) {
+    // The child style's font families override the parent's font families.
+    // If the child's fonts are not available, then the font collection will
+    // use the system fallback fonts (not the parent's fonts).
+    style.font_families = fontFamilies;
+  }
+
+  if (mask & kTSFontFeaturesMask) {
+    decodeFontFeatures(font_features_data, style.font_features);
+  }
+
+  if (mask & kTSFontVariationsMask) {
+    decodeFontVariations(font_variations_data, style.font_variations);
+  }
+
+  m_paragraph_builder_->PushStyle(style);
+}
+
+void ParagraphBuilder::pushStyle2(
+    const std::vector<int32_t>& encoded,
+    const std::vector<std::string>& fontFamilies,
+    double fontSize,
+    double letterSpacing,
+    double wordSpacing,
+    double height,
+    double decorationThickness,
+    const std::string& locale,
+    std::vector<std::shared_ptr<std::any>> background_objects,
+    std::optional<std::vector<uint8_t>> background_data,
+    std::vector<std::shared_ptr<std::any>> foreground_objects,
+    std::optional<std::vector<uint8_t>> foreground_data,
+    std::vector<uint8_t> shadows_data,
+    std::optional<std::vector<uint8_t>> font_features_data,
+    std::optional<std::vector<uint8_t>> font_variations_data) {
+  FML_DCHECK(encoded.size() == 9);
 
   int32_t mask = encoded[0];
 
@@ -694,8 +901,8 @@ void ParagraphBuilder::build(Dart_Handle paragraph_handle) {
 }
 
 fml::RefPtr<Paragraph> ParagraphBuilder::build2() {
-  auto ret =  fml::MakeRefCounted<Paragraph>(m_paragraph_builder_->Build());
-  m_paragraph_builder_.reset();;
+  auto ret = fml::MakeRefCounted<Paragraph>(m_paragraph_builder_->Build());
+  m_paragraph_builder_.reset();
   return ret;
 }
 

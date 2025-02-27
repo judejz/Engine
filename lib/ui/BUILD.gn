@@ -21,6 +21,7 @@ source_set("ui") {
     # via SafeNarrow.
     "-Wimplicit-float-conversion",
   ]
+  cflags_cc = ["-Wno-unused-function"]
 
   if (is_win) {
     # This causes build failures in third_party dependencies on Windows.
