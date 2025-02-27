@@ -447,13 +447,14 @@ class TextBox {
   // To string function (similar to Dart's toString)
   std::string toString() const;
 
- private:
   double left;
   double top;
   double right;
   double bottom;
   TextDirection direction;
 };
+
+std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded);
 
 enum class TextAffinity { UPSTREAM, DOWNSTREAM };
 
