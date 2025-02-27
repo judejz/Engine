@@ -4,7 +4,7 @@
 #include <functional>
 #include <string>
 #include <memory>
-#include "listenable.h"
+#include "flutter/lib/foundation/change_notifier.h"
 
 namespace keels {
 /// The status of an animation.

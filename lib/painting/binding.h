@@ -9,8 +9,8 @@
 #include <future>
 #include "image_cache.h"
 #include "shader_warm_up.h"
-#include "flutter/lib/animation/listenable.h"
 #include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/ui/painting/codec.h"
 #include "flutter/lib/ui/painting/image_decoder.h"
 #include "flutter/lib/ui/painting/image_decoder_skia.h"

@@ -3,10 +3,10 @@
 
 
 #include "paint_utilities.h"                    // class Path
+#include "flutter/lib/base/geometry.h"          // class RRect Rect
+#include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/paint.h"
-#include "flutter/lib/base/geometry.h"          // class RRect Rect
-#include "flutter/lib/animation/listenable.h"   // struct VoidCallback
 
 
 namespace keels {
@@ -31,7 +31,7 @@ namespace keels {
         ///
         /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
         void clipPathAndPaint(
-            const Path& path,
+            fml::RefPtr<Path>& path,
             Clip clipBehavior,
             const Rect& bounds,
             const VoidCallback& painter

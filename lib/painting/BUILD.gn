@@ -98,6 +98,7 @@ source_set("painting") {
     "//flutter/lib/gestures:gestures",
     "//flutter/lib/foundation",
     "//flutter/lib/services",
+    "//flutter/lib/scheduler",
   ]
 
   deps = [

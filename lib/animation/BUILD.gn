@@ -17,8 +17,6 @@ source_set("animation") {
     "animations.h",
     "curves.h",
     "curves.cc",
-    "listenable.cc",
-    "listenable.h",
     "listener_helpers.cc",
     "listener_helpers.h",
     "tween_sequence.cc",
