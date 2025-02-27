@@ -41,6 +41,9 @@
 #include "painting/vertices.h"
 
 namespace keels {
+
+using Path = flutter::CanvasPath;
+
 using Uint8List = std::vector<uint8_t>;
 class Color;
 static constexpr Endianness _kFakeHostEndian = Endianness::LITTLE;

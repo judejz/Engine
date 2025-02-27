@@ -127,6 +127,7 @@ public:
 class Rect {
 public:
     Rect(double left, double top, double right, double bottom);
+    Rect(std::vector<float>& bounds);
     //TODO FIXME add new constructor
     Rect() {
         Rect(0.0,0.0,0.0,0.0);

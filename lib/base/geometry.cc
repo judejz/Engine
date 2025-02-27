@@ -296,6 +296,9 @@ std::string Size::toString() const {
 Rect::Rect(double left, double top, double right, double bottom)
     : left(left), top(top), right(right), bottom(bottom) {}
 
+Rect::Rect(std::vector<float>& bounds)
+    : left(bounds[0]), top(bounds[1]), right(bounds[2]), bottom(bounds[3]) {}
+
 Rect Rect::fromLTRB(double left, double top, double right, double bottom) {
     return Rect(left, top, right, bottom);
 }

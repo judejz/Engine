@@ -6,8 +6,24 @@
 #include <cassert>
 #include <iostream>
 #include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/semantics/semantics_event.h"
 
 namespace keels {
+
+/// [TODO]
+/// Signature for the [SemanticsConfiguration.childConfigurationsDelegate].
+///
+/// The input list contains all [SemanticsConfiguration]s that rendering
+/// children want to merge upward. One can tag a render child with a
+/// [SemanticsTag] and look up its [SemanticsConfiguration]s through
+/// [SemanticsConfiguration.tagsChildrenWith].
+///
+/// The return value is the arrangement of these configs, including which
+/// configs continue to merge upward and which configs form sibling merge group.
+///
+/// Use [ChildSemanticsConfigurationsResultBuilder] to generate the return
+/// value.
+using ChildSemanticsConfigurationsDelegate = std::function<void()>;
 
 class Range {
 public:
@@ -73,6 +89,22 @@ public:
 
 private:
     double order_;
+};
+
+class SemanticsOwner {
+    public:
+    virtual ~SemanticsOwner() = default;
+};
+
+class SemanticsNode {
+    public:
+    virtual ~SemanticsNode() = default;
+    bool isMergedIntoParent() {
+        return false;
+    }
+    void sendEvent(const SemanticsEvent& semanticsEvent) {}
+    void sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {}
+    int getId() {return 0;}
 };
 }
 

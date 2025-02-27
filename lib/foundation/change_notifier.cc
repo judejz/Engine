@@ -1,4 +1,4 @@
-#include "listenable.h"
+#include "change_notifier.h"
 
 namespace keels {
 

@@ -5,9 +5,11 @@
 #include "object.h"
 #include "view.h"
 #include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/gestures/gesture_binding.h"
 #include "flutter/lib/painting/binding.h"
+#include "flutter/lib/scheduler/binding.h"
 #include "flutter/lib/semantics/binding.h"
 #include "service_extensions.h"
 #include <optional>
@@ -25,7 +27,7 @@ public:
 };
 
 class RendererBinding;
-class _BindingPipelineManifold : public PipelineManifold, ChangeNotifier {
+class _BindingPipelineManifold : public PipelineManifold, public ChangeNotifier {
 public:
     _BindingPipelineManifold(RendererBinding* binding);
 
@@ -34,6 +36,8 @@ public:
     bool getSemanticsEnabled() const;
     void dispose();
     std::string toString() const;
+    void addListener(VoidCallback listener) {}
+    void removeListener(VoidCallback listener) {}
 private:
     RendererBinding* _binding;
     std::function<void()> notifyListeners;

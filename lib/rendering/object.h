@@ -11,18 +11,18 @@
 #include <optional>
 #include <vector>
 #include <set>
-#include "external.h"
 #include "layer.h"
-#include "../base/matrix4.h"
-#include "../base/geometry.h"
-
+#include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/foundation/constants.h"
+#include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/painting/clip.h"
 #include "flutter/lib/semantics/binding.h"
+#include "flutter/lib/semantics/semantics.h"
 #include "flutter/lib/ui/painting/canvas.h"
 
 namespace keels {
@@ -198,7 +198,7 @@ public:
     std::shared_ptr<ClipRRectLayer> pushClipRRect(bool needsCompositing, const Offset& offset, const Rect& bounds, const RRect& clipRRect, PaintingContextCallback painter, Clip clipBehavior = Clip::ANTI_ALIAS, std::shared_ptr<ClipRRectLayer> oldLayer = nullptr);
     
     /// Clip further painting using a path.
-    std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::ANTI_ALIAS, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
+    std::shared_ptr<ClipPathLayer> pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, fml::RefPtr<Path> clipPath, PaintingContextCallback painter, Clip clipBehavior = Clip::ANTI_ALIAS, std::shared_ptr<ClipPathLayer> oldLayer = nullptr);
 
     /// Blend further painting with a color filter.
     std::shared_ptr<ColorFilterLayer> pushColorFilter(const Offset& offset, std::shared_ptr<ColorFilter> colorFilter, PaintingContextCallback painter, std::shared_ptr<ColorFilterLayer> oldLayer = nullptr);
