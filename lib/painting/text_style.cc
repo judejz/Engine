@@ -758,17 +758,6 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
   };
 }
 
-template <typename T>
-bool listEquals(const std::optional<std::vector<T>>& a,
-                const std::optional<std::vector<T>>& b) {
-  if (!a && !b)
-    return true;
-  if (!a || !b)
-    return false;
-
-  // Ensure both have same size and elements at each position are equal
-  return a->size() == b->size() && std::equal(a->begin(), a->end(), b->begin());
-}
 
 bool TextStyle::operator==(const TextStyle& other) const {
   return (inherit == other.inherit) && (color == other.color) &&

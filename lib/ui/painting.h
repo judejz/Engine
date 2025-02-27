@@ -543,9 +543,9 @@ class Paint {
 
   bool operator==(const Paint& other) const;
 
- private:
   ByteData _data = ByteData(_kDataByteCount);
   std::vector<std::shared_ptr<std::any>> _objects;
+ private:
 
   std::string getStrokeCapString(StrokeCap cap) const;
   std::string getStrokeJoinString(StrokeJoin join) const;

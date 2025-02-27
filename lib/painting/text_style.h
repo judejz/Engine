@@ -24,10 +24,6 @@ class StrutStyle;
 class DiagnosticPropertiesBuilder;
 enum class TextOverflow;
 
-template <typename T>
-bool listEquals(const std::optional<std::vector<T>>& a,
-                const std::optional<std::vector<T>>& b) ;
-
 class TextStyle : public Diagnosticable {
  public:
   TextStyle(

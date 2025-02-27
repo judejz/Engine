@@ -191,6 +191,13 @@ class ByteData {
   }
   const uint8_t* data() const { return buffer.data(); }
 
+  // TODO complete in future
+  static ByteData view(std::shared_ptr<ByteData> buffer,
+                int64_t offsetInBytes = 0,
+                int64_t length = 0) {
+    return *buffer;
+  }
+
  private:
   std::vector<uint8_t> buffer;
 
