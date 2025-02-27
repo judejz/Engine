@@ -9,7 +9,7 @@ PlaceholderSpan::PlaceholderSpan(const std::optional<PlaceholderAlignment>& alig
                                  const std::optional<std::shared_ptr<TextStyle>>& style)
     : InlineSpan(style), alignment_(alignment), baseline_(baseline) {}
 
-void PlaceholderSpan::build() {
+void PlaceholderSpan::build() const {
     // Placeholder implementation; adjust when integrating with actual UI
 }
 
