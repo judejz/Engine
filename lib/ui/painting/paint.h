@@ -5,6 +5,7 @@
 #ifndef FLUTTER_LIB_UI_PAINTING_PAINT_H_
 #define FLUTTER_LIB_UI_PAINTING_PAINT_H_
 
+#include <any>
 #include "flutter/display_list/display_list.h"
 #include "flutter/display_list/dl_op_flags.h"
 #include "third_party/skia/include/core/SkPaint.h"
@@ -16,20 +17,28 @@ class Paint {
  public:
   Paint() = default;
   Paint(Dart_Handle paint_objects, Dart_Handle paint_data);
+  Paint(const std::vector<std::shared_ptr<std::any>>& paint_objects2,
+        const std::optional<std::vector<uint8_t>>& paint_data2);
 
   const DlPaint* paint(DlPaint& paint,
                        const DisplayListAttributeFlags& flags) const;
 
   void toDlPaint(DlPaint& paint) const;
+  void toDlPaint2(DlPaint& paint) const;
 
   bool isNull() const { return Dart_IsNull(paint_data_); }
+  bool isNull2() const { return paint_data2_ == std::nullopt; }
   bool isNotNull() const { return !Dart_IsNull(paint_data_); }
+  bool isNotNull2() const { return !isNull2(); }
 
  private:
   friend struct tonic::DartConverter<Paint>;
 
   Dart_Handle paint_objects_;
   Dart_Handle paint_data_;
+
+  std::vector<std::shared_ptr<std::any>> paint_objects2_;
+  std::optional<std::vector<uint8_t>> paint_data2_;
 };
 
 // The PaintData argument is a placeholder to receive encoded data for Paint
