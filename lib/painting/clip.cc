@@ -30,13 +30,13 @@ namespace keels {
     }
     
     void ClipContext::clipPathAndPaint(
-        const Path& path, 
+        fml::RefPtr<Path>& path, 
         Clip clipBehavior, 
         const Rect& bounds, 
         const VoidCallback& painter
     ) {
         clipAndPaint([&](bool doAntiAlias) {
-            getCanvas().clipPath(path, doAntiAlias);
+            getCanvas().clipPath(path.get(), doAntiAlias);
         }, clipBehavior, bounds, painter);
     }
     

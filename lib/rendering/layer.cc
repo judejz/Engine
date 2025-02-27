@@ -1,4 +1,5 @@
 #include "layer.h"
+#include "flutter/lib/scheduler/binding.h"
 
 namespace keels {
 
@@ -721,15 +722,15 @@ std::string ClipRRectLayer::toString() {
     return "ClipRRectLayer()";
 }
 
-ClipPathLayer::ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior) : clipPath_(clipPath), clipBehavior_(clipBehavior) {
+ClipPathLayer::ClipPathLayer(fml::RefPtr<Path> clipPath, Clip clipBehavior) : clipPath_(clipPath), clipBehavior_(clipBehavior) {
     assert(clipBehavior != Clip::NONE);
 }
 
-std::optional<Path> ClipPathLayer::getClipPath() const {
+fml::RefPtr<Path> ClipPathLayer::getClipPath() const {
     return clipPath_;
 }
 
-void ClipPathLayer::setClipPath(std::optional<Path> value) {
+void ClipPathLayer::setClipPath(fml::RefPtr<Path> value) {
     if (!(value == clipPath_)) {
       clipPath_ = value;
       Layer::markNeedsAddToScene();
@@ -738,7 +739,7 @@ void ClipPathLayer::setClipPath(std::optional<Path> value) {
 
 std::optional<Rect> ClipPathLayer::describeClipBounds() {
     if (getClipPath()) {
-        return getClipPath()->getBounds();
+        return getClipPath()->getBounds2();
     } else {
         return std::nullopt;
     }

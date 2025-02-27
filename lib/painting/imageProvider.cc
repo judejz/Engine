@@ -69,11 +69,11 @@ std::shared_ptr<ImageStream> AssetBundleImageProvider::resolve(const ImageConfig
     return stream;
 }
 
-std::future<std::string> AssetBundleImageProvider::obtainKey(const ImageConfiguration& configuration) {
-    return std::async(std::launch::async, [this, configuration]() {
-        return getKeyName();
-    });
-}
+// std::future<std::string> AssetBundleImageProvider::obtainKey(const ImageConfiguration& configuration) {
+//     return std::async(std::launch::async, [this, configuration]() {
+//         return getKeyName();
+//     });
+// }
 
 void AssetBundleImageProvider::resolveStreamForKey(const ImageConfiguration& configuration, std::shared_ptr<ImageStream> stream, const std::string& key, std::function<void(std::exception_ptr)> handleError) {
     // TODO Implement resolution logic

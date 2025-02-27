@@ -1,5 +1,5 @@
-#ifndef FLUTTER_LIB_ANIMATION_LISTENABLE_H
-#define FLUTTER_LIB_ANIMATION_LISTENABLE_H
+#ifndef FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H
+#define FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H
 
 #include <functional>
 #include <vector>
@@ -76,5 +76,12 @@ private:
     T _value;
     std::vector<VoidCallback> _listeners;
 };
+
+class ChangeNotifier :public Listenable {
+public:
+    void maybeDispatchObjectCreation() {
+        // TODO
+    }
+};
 } // namespace keels
-#endif // LISTENABLE_H
+#endif

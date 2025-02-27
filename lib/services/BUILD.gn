@@ -28,6 +28,7 @@ source_set("services") {
   }
 
   sources = [
+    "asset_bundle.h",
     "autofill.h",
     "binary_messenger.h",
     "binding.h",
@@ -44,6 +45,7 @@ source_set("services") {
     "text_input.h",
     "tmpclass.h",
     "weak.h",
+    "asset_bundle.cc",
     "autofill.cc",
     "binding.cc",
     "hardware_keyboard.cc",

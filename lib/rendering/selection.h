@@ -11,7 +11,6 @@
 #include <optional>
 #include <vector>
 #include <set>
-#include "external.h"
 #include "object.h"
 #include "../base/matrix4.h"
 #include "../base/geometry.h"

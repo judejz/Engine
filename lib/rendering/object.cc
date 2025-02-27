@@ -1,6 +1,7 @@
 #include <memory>
 #include <map>
 #include "object.h"
+#include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
 
 namespace keels {
@@ -297,7 +298,7 @@ std::shared_ptr<ClipRRectLayer> PaintingContext::pushClipRRect(bool needsComposi
     }
 }
 
-std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, Path& clipPath, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipPathLayer> oldLayer) {
+std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositing, const Offset& offset, const Rect& bounds, fml::RefPtr<Path> clipPath, PaintingContextCallback painter, Clip clipBehavior, std::shared_ptr<ClipPathLayer> oldLayer) {
     if (clipBehavior == Clip::NONE) {
         painter(*this, offset);
         return nullptr;
@@ -306,7 +307,7 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
     Rect offsetBounds = bounds.shift(offset);
     // [TODO] lib/ui/painting/path.cc CanvasPath::shift
     // Path offsetClipPath = clipPath.shift(offset);
-    Path offsetClipPath = clipPath;
+    fml::RefPtr<Path> offsetClipPath = clipPath;
     if (needsCompositing) {
         auto layer = oldLayer ? oldLayer : std::make_shared<ClipPathLayer>();
         layer->setClipPath(offsetClipPath);
@@ -315,9 +316,9 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
         return layer;
     } else {
         // [TODO] lib/painting/clip
-        // clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
-        //     painter(*this, offset);
-        // });
+        clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
+            painter(*this, offset);
+        });
         return nullptr;
     }
 }

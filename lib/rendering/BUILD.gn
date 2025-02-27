@@ -36,11 +36,11 @@ source_set("rendering") {
   ]
 
   sources = [
+    # "mock_check.cc",
     "binding.h",
     "binding.cc",
     "box.h",
     "box.cc",
-    "external.h",
     "view.h",
     "view.cc",
     "mouse_tracker.h",

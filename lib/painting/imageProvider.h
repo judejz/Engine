@@ -8,6 +8,8 @@
 #include <functional>
 #include <iostream>
 #include <stdexcept>
+#include "flutter/lib/services/asset_bundle.h"
+
 namespace keels {
 class ImageConfiguration {
 public:
@@ -41,13 +43,14 @@ public:
     // Add methods for ImageStream as needed
 };
 
+// template <typename T>
 class ImageProvider {
 public:
     virtual ~ImageProvider() = default;
 
     virtual std::shared_ptr<ImageStream> resolve(const ImageConfiguration& configuration) = 0;
 
-    virtual std::future<std::string> obtainKey(const ImageConfiguration& configuration) = 0;
+    // virtual std::future<std::string> obtainKey(const ImageConfiguration& configuration) = 0;
 
     virtual std::shared_ptr<ImageStream> createStream(const ImageConfiguration& configuration) {
         return std::make_shared<ImageStream>();
@@ -58,6 +61,18 @@ public:
     virtual std::shared_ptr<ImageStream> loadImage(const std::string& key, std::function<std::future<void>(std::string)> decode) = 0;
 };
 
+class AssetBundleImageKey {
+public:
+    AssetBundleImageKey(std::shared_ptr<AssetBundle> bundle, const std::string& name, double scale)
+        : bundle(bundle), name(name), scale(scale) {}
+
+    std::shared_ptr<AssetBundle> bundle;
+    std::string name;
+    double scale;
+};
+    
+
+// class AssetBundleImageProvider : public ImageProvider<AssetBundleImageKey> {
 class AssetBundleImageProvider : public ImageProvider {
 public:
     AssetBundleImageProvider(const std::string& assetName, double scale = 1.0, std::optional<std::string> bundle = std::nullopt, std::optional<std::string> package = std::nullopt);
@@ -71,7 +86,7 @@ public:
 
     std::shared_ptr<ImageStream> resolve(const ImageConfiguration& configuration) override;
 
-    std::future<std::string> obtainKey(const ImageConfiguration& configuration) override;
+    // std::future<std::string> obtainKey(const ImageConfiguration& configuration) override;
 
     void resolveStreamForKey(const ImageConfiguration& configuration, std::shared_ptr<ImageStream> stream, const std::string& key, std::function<void(std::exception_ptr)> handleError) override;
 
