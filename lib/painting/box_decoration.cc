@@ -131,8 +131,12 @@ std::shared_ptr<BoxDecoration> BoxDecoration::lerp(const std::shared_ptr<BoxDeco
     if (t == 1.0) {
         return b;
     }
+    // TOOD 适配成指针之后可以不用转换
+    const Color* aColor = a->color_.has_value()?&a->color_.value():nullptr;
+    const Color* bColor = b->color_.has_value()?&b->color_.value():nullptr;
+
     return std::make_shared<BoxDecoration>(
-        Color::lerp(a->color_, b->color_, t),
+        Color::lerp(aColor, bColor, t),
         DecorationImage::lerp(a->image_, b->image_, t),
         BoxBorder::lerp(a->border_, b->border_, t),
         BorderRadiusGeometry::lerp(a->borderRadius_, b->borderRadius_, t),
