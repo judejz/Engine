@@ -61,16 +61,21 @@ source_set("foundation") {
     "platform.cc"
   ]
 
-  public_configs = [ "//flutter:config" ]
+  public_configs = [
+    "//flutter:config",
+    "//flutter/third_party/tonic:config",
+  ]
 
   public_deps = [
     "//flutter/flow",
+    "//flutter/lib/base",
+    "//flutter/lib/developer",
+    "//flutter/lib/ui",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/developer",
-    "//flutter/lib/base",
+    "//flutter/third_party/tonic",
   ]
 
   deps = [
@@ -115,6 +120,10 @@ if (enable_unittests) {
       ":foundation_fixtures",
       "//flutter/common",
       "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/lib/base",
+      "//flutter/lib/ui",
+      "//flutter/lib/developer",
     ]
   }
 }

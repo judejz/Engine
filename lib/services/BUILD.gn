@@ -65,6 +65,8 @@ source_set("services") {
 
   public_deps = [
     "//flutter/flow",
+    "//flutter/lib/foundation",
+    "//flutter/lib/ui",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
@@ -72,10 +74,12 @@ source_set("services") {
   ]
 
   deps = [
+    "//flutter/lib/ui:ui",
     "//flutter/common",
     "//flutter/fml",
     "//flutter/third_party/rapidjson",
     "//flutter/third_party/json",
+    "//flutter/third_party/tonic",
     "//third_party/zlib:zlib",
   ]
 }

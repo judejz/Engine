@@ -11,89 +11,9 @@
 
 #include "animation.h"
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/painting.h"
 
 namespace keels {
-
-class Color {
-public:
-    // Default constructor, creates a transparent black color (ARGB: 0x00000000)
-    constexpr Color() : value_(0x00000000) {}
-
-    // Construct color from ARGB value
-    constexpr explicit Color(uint32_t argb) : value_(argb) {}
-
-    // Construct color from individual A, R, G, B components
-    constexpr Color(uint8_t a, uint8_t r, uint8_t g, uint8_t b)
-        : value_((static_cast<uint32_t>(a) << 24) |
-                 (static_cast<uint32_t>(r) << 16) |
-                 (static_cast<uint32_t>(g) << 8)  |
-                 static_cast<uint32_t>(b)) {}
-
-    // Get the ARGB value of the color
-    constexpr uint32_t value() const { return value_; }
-
-    // Get the Alpha component
-    constexpr uint8_t alpha() const { return static_cast<uint8_t>((value_ >> 24) & 0xFF); }
-
-    // Get the Red component
-    constexpr uint8_t red() const { return static_cast<uint8_t>((value_ >> 16) & 0xFF); }
-
-    // Get the Green component
-    constexpr uint8_t green() const { return static_cast<uint8_t>((value_ >> 8) & 0xFF); }
-
-    // Get the Blue component
-    constexpr uint8_t blue() const { return static_cast<uint8_t>(value_ & 0xFF); }
-
-    // Set the Alpha component
-    constexpr void setAlpha(uint8_t a) {
-        value_ = (value_ & 0x00FFFFFF) | (static_cast<uint32_t>(a) << 24);
-    }
-
-    // Set the Red component
-    constexpr void setRed(uint8_t r) {
-        value_ = (value_ & 0xFF00FFFF) | (static_cast<uint32_t>(r) << 16);
-    }
-
-    // Set the Green component
-    constexpr void setGreen(uint8_t g) {
-        value_ = (value_ & 0xFFFF00FF) | (static_cast<uint32_t>(g) << 8);
-    }
-
-    // Set the Blue component
-    constexpr void setBlue(uint8_t b) {
-        value_ = (value_ & 0xFFFFFF00) | static_cast<uint32_t>(b);
-    }
-
-    // Return a string representation of the color
-    std::string toString() const {
-        char buffer[9];  // 8 characters + 1 null terminator
-        snprintf(buffer, sizeof(buffer), "%08X", value_);
-        return "Color(ARGB: 0x" + std::string(buffer) + ")";
-    }
-
-    // Check if two colors are equal
-    constexpr bool operator==(const Color& other) const {
-        return value_ == other.value_;
-    }
-
-    // Check if two colors are not equal
-    constexpr bool operator!=(const Color& other) const {
-        return value_ != other.value_;
-    }
-
-    static Color lerp(const Color& begin, const Color& end, double t) {
-        return Color(
-            static_cast<uint8_t>(begin.alpha() + (end.alpha() - begin.alpha()) * t),
-            static_cast<uint8_t>(begin.red() + (end.red() - begin.red()) * t),
-            static_cast<uint8_t>(begin.green() + (end.green() - begin.green()) * t),
-            static_cast<uint8_t>(begin.blue() + (end.blue() - begin.blue()) * t)
-        );
-    }
-
-private:
-    // Store the ARGB value of the color
-    uint32_t value_;
-};
 
 template <typename T>
 class Animatable {

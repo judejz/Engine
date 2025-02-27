@@ -1,6 +1,8 @@
 #include <cmath>
 #include "matrix_utils.h"
 
+#include "flutter/lib/foundation/debug.h"
+
 namespace keels {
 
     std::optional<Offset> MatrixUtils::getAsTranslation(const Matrix4& transform) {
@@ -247,14 +249,6 @@ namespace keels {
         return m;
     }
 
-
-    // TODO 待替换为 foundation\debug.dart中的 debugFormatDouble
-    std::string debugFormatDouble(double value) {
-        std::ostringstream oss;
-        oss << std::fixed << std::setprecision(2) << value;
-        return oss.str();
-    }
-
     /// Returns a list of strings representing the given transform in a format
     /// useful for [TransformProperty].
     ///
@@ -295,8 +289,12 @@ namespace keels {
         return result;
     }
 
-    std::string TransformProperty::valueToString(std::optional<TextTreeConfiguration> parentConfiguration) {
-        Matrix4 value = getValue();
+    std::string TransformProperty::valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) {
+        auto valueOpt = getValue2();
+        if (!valueOpt.has_value()) {
+            return "";
+        }
+        Matrix4 value = valueOpt.value();
         if (parentConfiguration && !parentConfiguration->lineBreakProperties) {
             std::vector<std::string> values;
             for (int row = 0; row < 4; ++row) {

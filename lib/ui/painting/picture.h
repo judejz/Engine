@@ -5,11 +5,16 @@
 #ifndef FLUTTER_LIB_UI_PAINTING_PICTURE_H_
 #define FLUTTER_LIB_UI_PAINTING_PICTURE_H_
 
+#include <future>
 #include "flutter/display_list/display_list.h"
 #include "flutter/flow/layers/layer_tree.h"
 #include "flutter/lib/ui/dart_wrapper.h"
 #include "flutter/lib/ui/painting/image.h"
 #include "flutter/lib/ui/ui_dart_state.h"
+
+namespace keels{
+class Image;
+};
 
 namespace flutter {
 class Canvas;
@@ -20,11 +25,16 @@ class Picture : public RefCountedDartWrappable<Picture> {
 
  public:
   ~Picture() override;
+
+  static std::function<void(const Picture&)> onCreate;
+  static std::function<void(const Picture&)> onDispose;
+
   static void CreateAndAssociateWithDartWrapper(
       Dart_Handle dart_handle,
       sk_sp<DisplayList> display_list);
 
   static fml::RefPtr<Picture> CreateAndAssociateWithDartWrapper(sk_sp<DisplayList>&& display_list);
+  static fml::RefPtr<Picture> Create(sk_sp<DisplayList>&& display_list);
 
   sk_sp<DisplayList> display_list() const { return display_list_; }
 
@@ -32,13 +42,21 @@ class Picture : public RefCountedDartWrappable<Picture> {
                       uint32_t height,
                       Dart_Handle raw_image_callback);
 
+  std::future<std::shared_ptr<::keels::Image>> toImage2(int64_t width, int64_t height);
+
   void toImageSync(uint32_t width,
                    uint32_t height,
                    Dart_Handle raw_image_handle);
 
+  std::shared_ptr<::keels::Image> toImageSync2(int64_t width, int64_t height);
+
   void dispose();
 
+  void dispose2();
+
   size_t GetAllocationSize() const;
+
+  size_t approximateBytesUsed() const { return GetAllocationSize();};
 
   static void RasterizeToImageSync(sk_sp<DisplayList> display_list,
                                    uint32_t width,
@@ -63,6 +81,8 @@ class Picture : public RefCountedDartWrappable<Picture> {
                                         uint32_t width,
                                         uint32_t height,
                                         Dart_Handle raw_image_callback);
+
+  
 
  private:
   explicit Picture(sk_sp<DisplayList> display_list);

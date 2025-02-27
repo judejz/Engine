@@ -5,83 +5,104 @@
 #include <vector>
 #include <memory>
 #include <functional>
-#include <sstream>
-#include <cassert>
-#include <unordered_set>
+#include <optional>
 #include "text_style.h"
+#include "flutter/lib/gestures/recognizer.h"
 #include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/ui/text.h"
 
 namespace keels {
-class GestureRecognizer {
-    // Placeholder for GestureRecognizer class
-};
-
-class TextPosition {
-    // TODO Placeholder for TextPosition class
-};
 
 class Accumulator {
 public:
-    Accumulator(int value = 0) : _value(value) {}
+    Accumulator(int value = 0) : value_(value) {}
 
-    int getValue() const { return _value; }
+    int value() const { return value_; }
     void increment(int addend) {
         assert(addend >= 0);
-        _value += addend;
+        value_ += addend;
     }
 
 private:
-    int _value;
+    int value_;
 };
 
+class InlineSpan;
 class InlineSpanSemanticsInformation {
 public:
-    InlineSpanSemanticsInformation(const std::string& text, bool isPlaceholder = false,
-                                    const std::string& semanticsLabel = "",
-                                    const std::vector<StringAttribute>& stringAttributes = {},
-                                    std::shared_ptr<GestureRecognizer> recognizer = nullptr);
+    InlineSpanSemanticsInformation(const std::string& text,
+                                   bool isPlaceholder = false,
+                                   const std::optional<std::string>& semanticsLabel = std::nullopt,
+                                   const std::vector<StringAttribute>& stringAttributes = {},
+                                   std::shared_ptr<GestureRecognizer> recognizer = nullptr);
 
     static const InlineSpanSemanticsInformation placeholder;
 
-    std::string text;
-    std::string semanticsLabel;
-    std::shared_ptr<GestureRecognizer> recognizer;
-    bool isPlaceholder;
-    bool requiresOwnNode;
-    std::vector<StringAttribute> stringAttributes;
+    std::string text() const { return text_; }
+    std::optional<std::string> semanticsLabel() const { return semanticsLabel_; }
+    std::shared_ptr<GestureRecognizer> recognizer() const { return recognizer_; }
+    bool isPlaceholder() const { return isPlaceholder_; }
+    bool requiresOwnNode() const { return requiresOwnNode_; }
+    const std::vector<StringAttribute>& stringAttributes() const { return stringAttributes_; }
 
     bool operator==(const InlineSpanSemanticsInformation& other) const;
-    bool operator!=(const InlineSpanSemanticsInformation& other) const;
+    bool operator!=(const InlineSpanSemanticsInformation& other) const { return !(*this == other); }
     std::size_t hashCode() const;
     std::string toString() const;
+
+private:
+    std::string text_;
+    std::optional<std::string> semanticsLabel_;
+    std::shared_ptr<GestureRecognizer> recognizer_;
+    bool isPlaceholder_;
+    bool requiresOwnNode_;
+    std::vector<StringAttribute> stringAttributes_;
+};
+
+using InlineSpanVisitor = std::function<bool(std::shared_ptr<InlineSpan>)>;
+
+enum class SpanType {
+    Text,
+    Widget,
+    Placeholder,
 };
 
 class InlineSpan {
 public:
-    InlineSpan(const std::shared_ptr<TextStyle>& style = nullptr);
+    explicit InlineSpan(const std::optional<std::shared_ptr<TextStyle>>& style = std::nullopt);
 
     virtual ~InlineSpan() = default;
 
-    std::shared_ptr<TextStyle> style;
-
     virtual void build() = 0;
-    virtual bool visitChildren(std::function<bool(const InlineSpan&)> visitor) = 0;
-    virtual bool visitDirectChildren(std::function<bool(const InlineSpan&)> visitor) = 0;
-    virtual std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) = 0;
-    virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) = 0;
-    virtual std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) = 0;
-    virtual std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() = 0;
-    virtual void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) = 0;
-    virtual void computeToPlainText(std::stringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) = 0;
-    virtual int codeUnitAt(int index) = 0;
-    virtual int codeUnitAtVisitor(int index, Accumulator& offset) = 0;
-    virtual bool debugAssertIsValid() = 0;
-    virtual int compareTo(const InlineSpan& other) = 0;
+    virtual bool visitChildren(const InlineSpanVisitor& visitor) const = 0;
+    virtual bool visitDirectChildren(const InlineSpanVisitor& visitor) const = 0;
+
+    std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) const;
+    std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) const;
+    std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() const;
+    int codeUnitAt(int index) const;
+    bool debugAssertIsValid() const;
+
+    virtual RenderComparison compareTo(const InlineSpan& other) const = 0;
+
+    std::optional<std::shared_ptr<TextStyle>> style() const { return style_; }
 
     bool operator==(const InlineSpan& other) const;
-    bool operator!=(const InlineSpan& other) const;
+    bool operator!=(const InlineSpan& other) const { return !(*this == other); }
     std::size_t hashCode() const;
-    virtual void debugFillProperties() = 0;
+    virtual void debugFillProperties() const = 0;
+    virtual SpanType getType() const = 0;
+    virtual void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const = 0;
+    virtual void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const = 0;
+
+protected:
+    virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const = 0;
+    virtual int codeUnitAtVisitor(int index, Accumulator& offset) const = 0;
+
+private:
+    std::optional<std::shared_ptr<TextStyle>> style_;
 };
+
 } // namespace keels
+
 #endif // INLINE_SPAN_H

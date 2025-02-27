@@ -21,7 +21,7 @@ class TestRenderObject : public RenderObject {
  
   void debugAssertDoesMeetConstraints() const override { }
 
-  Rect getPaintBounds() const override { 
+  Rect getPaintBounds() const override {
         assert(this->allowPaintBounds); 
         return Rect::zero; 
     } 
@@ -34,9 +34,9 @@ class TestRenderObject : public RenderObject {
     return Rect::fromLTWH(0.0, 0.0, 10.0, 20.0);
   }
  
-  void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) override {
+  void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) override { 
         RenderObject::describeSemanticsConfiguration(config); 
-        config->isSemanticBoundary  = true; 
+        config->setSemanticBoundary(true); 
         describeSemanticsConfigurationCallCount++; 
     } 
 
@@ -227,7 +227,7 @@ TEST(ObjectTest, pushOpacityTest) {
 }
 
 // RenderObject.dispose sets debugDisposed to true
-TEST(ObjectTest, DisposeSetsDebugDisposedToTrue) {
+TEST(ObjectTest, DisposeSetsDebugDisposedToTrueTest) {
     auto renderObject = std::make_shared<TestRenderObject>();
     if (renderObject->getDebugDisposed().has_value()) {
         bool value = renderObject->getDebugDisposed().value();

@@ -53,6 +53,7 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
   void pop();
 
   Dart_Handle addText(const std::u16string& text);
+  std::string addText2(const std::u16string& text);
 
   // Pushes the information required to leave an open space, where Flutter may
   // draw a custom placeholder into.
@@ -68,9 +69,20 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
 
   void build(Dart_Handle paragraph_handle);
 
+  fml::RefPtr<Paragraph> build2();
+
  private:
   explicit ParagraphBuilder(Dart_Handle encoded,
                             Dart_Handle strutData,
+                            const std::string& fontFamily,
+                            const std::vector<std::string>& strutFontFamilies,
+                            double fontSize,
+                            double height,
+                            const std::u16string& ellipsis,
+                            const std::string& locale);
+
+  explicit ParagraphBuilder(const std::vector<int32_t> &encoded,
+                            const std::vector<uint8_t> strutData,
                             const std::string& fontFamily,
                             const std::vector<std::string>& strutFontFamilies,
                             double fontSize,

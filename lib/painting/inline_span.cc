@@ -1,60 +1,115 @@
 #include "inline_span.h"
 #include <functional>
-namespace keels {
-const InlineSpanSemanticsInformation InlineSpanSemanticsInformation::placeholder = InlineSpanSemanticsInformation("\uFFFC", true);
+#include <sstream>
 
-InlineSpanSemanticsInformation::InlineSpanSemanticsInformation(const std::string& text, bool isPlaceholder,
-                                                               const std::string& semanticsLabel,
+namespace keels {
+
+const InlineSpanSemanticsInformation InlineSpanSemanticsInformation::placeholder =
+    InlineSpanSemanticsInformation("\uFFFC", true);
+
+InlineSpanSemanticsInformation::InlineSpanSemanticsInformation(const std::string& text,
+                                                               bool isPlaceholder,
+                                                               const std::optional<std::string>& semanticsLabel,
                                                                const std::vector<StringAttribute>& stringAttributes,
                                                                std::shared_ptr<GestureRecognizer> recognizer)
-    : text(text), semanticsLabel(semanticsLabel), recognizer(recognizer), isPlaceholder(isPlaceholder),
-      requiresOwnNode(isPlaceholder || recognizer != nullptr), stringAttributes(stringAttributes) {
-    if (isPlaceholder) {
-        assert(text == "\uFFFC" && semanticsLabel.empty() && recognizer == nullptr);
+    : text_(text),
+      semanticsLabel_(semanticsLabel),
+      recognizer_(recognizer),
+      isPlaceholder_(isPlaceholder),
+      requiresOwnNode_(isPlaceholder || recognizer != nullptr),
+      stringAttributes_(stringAttributes) {
+    if (isPlaceholder_) {
+        assert(text_ == "\uFFFC" && !semanticsLabel_.has_value() && recognizer_ == nullptr);
     }
 }
 
+// [FIXME] maybe incorrect
 bool InlineSpanSemanticsInformation::operator==(const InlineSpanSemanticsInformation& other) const {
-    return text == other.text &&
-           semanticsLabel == other.semanticsLabel &&
-           recognizer == other.recognizer &&
-           isPlaceholder == other.isPlaceholder &&
-           stringAttributes == other.stringAttributes;
+    if (stringAttributes_.size() != other.stringAttributes_.size()) return false;
+    for (size_t i = 0; i < stringAttributes_.size(); ++i) {
+        if (stringAttributes_[i] != other.stringAttributes_[i]) return false;
+    }
+    return text_ == other.text_ &&
+           semanticsLabel_ == other.semanticsLabel_ &&
+           recognizer_ == other.recognizer_ &&
+           isPlaceholder_ == other.isPlaceholder_;
 }
 
-bool InlineSpanSemanticsInformation::operator!=(const InlineSpanSemanticsInformation& other) const {
-    return !(*this == other);
-}
-
+// [FIXME] maybe incorrect
 std::size_t InlineSpanSemanticsInformation::hashCode() const {
-    std::size_t hash = std::hash<std::string>()(text) ^
-                       std::hash<std::string>()(semanticsLabel) ^
-                       std::hash<std::shared_ptr<GestureRecognizer>>()(recognizer) ^
-                       std::hash<bool>()(isPlaceholder);
-
+    std::size_t hash = std::hash<std::string>{}(text_) ^
+                       (semanticsLabel_.has_value() ? std::hash<std::string>{}(semanticsLabel_.value()) : 0) ^
+                       std::hash<std::shared_ptr<GestureRecognizer>>{}(recognizer_) ^
+                       std::hash<bool>{}(isPlaceholder_);
     return hash;
 }
 
 std::string InlineSpanSemanticsInformation::toString() const {
-    return "InlineSpanSemanticsInformation{text: " + text + ", semanticsLabel: " + semanticsLabel + ", recognizer: " + (recognizer ? "true" : "false") + "}";
+    std::ostringstream oss;
+    oss << "InlineSpanSemanticsInformation{text: " << text_;
+    if (semanticsLabel_.has_value()) {
+        oss << ", semanticsLabel: " << semanticsLabel_.value();
+    }
+    oss << ", recognizer: " << (recognizer_ ? "true" : "false") << "}";
+    return oss.str();
 }
 
-InlineSpan::InlineSpan(const std::shared_ptr<TextStyle>& style)
-    : style(style) {}
+InlineSpan::InlineSpan(const std::optional<std::shared_ptr<TextStyle>>& style)
+    : style_(style) {}
+
+std::shared_ptr<InlineSpan> InlineSpan::getSpanForPosition(const TextPosition& position) const {
+    assert(debugAssertIsValid());
+    Accumulator offset;
+    std::shared_ptr<InlineSpan> result;
+    visitChildren([&](std::shared_ptr<InlineSpan> span) {
+        result = span->getSpanForPositionVisitor(position, offset);
+        return result == nullptr;
+    });
+    return result;
+}
+
+std::string InlineSpan::toPlainText(bool includeSemanticsLabels, bool includePlaceholders) const {
+    std::ostringstream buffer;
+    computeToPlainText(buffer, includeSemanticsLabels, includePlaceholders);
+    return buffer.str();
+}
+
+std::vector<InlineSpanSemanticsInformation> InlineSpan::getSemanticsInformation() const {
+    std::vector<InlineSpanSemanticsInformation> collector;
+    computeSemanticsInformation(collector);
+    return collector;
+}
+
+int InlineSpan::codeUnitAt(int index) const {
+    if (index < 0) return -1; // Dart returns null; C++ uses -1 for invalid
+    Accumulator offset;
+    int result = -1;
+    visitChildren([&](std::shared_ptr<InlineSpan> span) {
+        result = span->codeUnitAtVisitor(index, offset);
+        return result == -1;
+    });
+    return result;
+}
+
+bool InlineSpan::debugAssertIsValid() const {
+    return true;
+}
 
 bool InlineSpan::operator==(const InlineSpan& other) const {
-    return style == other.style;
-}
-
-bool InlineSpan::operator!=(const InlineSpan& other) const {
-    return !(*this == other);
+    if (this == &other) return true;
+    // Removed typeid check to avoid RTTI; rely on virtual methods or type safety
+    return style_ == other.style_;
 }
 
 std::size_t InlineSpan::hashCode() const {
-    return std::hash<std::shared_ptr<TextStyle>>()(style);
+    // Simplified hash; implement TextStyle::hashCode if needed
+    // return style_.has_value() ? std::hash<std::size_t>{}(style_.value()->fontSize()) : 0;
+    // fix me
+    return 0;
 }
 
-void InlineSpan::debugFillProperties() {
-    // TODO Implementation here
+void InlineSpan::debugFillProperties() const {
+    // Placeholder; implement as needed for debugging
 }
+
 } // namespace keels

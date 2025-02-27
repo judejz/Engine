@@ -3,18 +3,10 @@
 
 #include <string>
 #include <optional>
+#include "flutter/lib/ui/window.h"
+#include "flutter/lib/ui/painting.h"
 
 namespace keels {
-
-enum class Brightness { Light, Dark };
-
-class Color {
-public:
-    Color(int r = 0, int g = 0, int b = 0, int a = 255)
-        : red(r), green(g), blue(b), alpha(a) {}
-
-    int red, green, blue, alpha;
-};
 
 class SystemUiOverlayStyle {
 public:

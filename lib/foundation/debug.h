@@ -10,10 +10,12 @@
 #include <unordered_map>
 #include <memory>
 #include <future>
+#include "flutter/lib/ui/window.h"
+
+#include "flutter/lib/ui/window.h"
 
 namespace keels {
 // Define types and constants
-enum class Brightness { light, dark };
 extern std::unordered_map<Brightness, std::string> brightnessName;
 std::string brightnessToString(Brightness brightness);
 

@@ -5,21 +5,9 @@
 #include <cstdint>
 #include <cmath>
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/ui/text.h"
 
 namespace keels {
-enum class PlaceholderAlignment {
-    baseline,
-    aboveBaseline,
-    belowBaseline,
-    top,
-    bottom,
-    middle,
-};
-
-enum class TextBaseline {
-    alphabetic,
-    ideographic,
-};
 
 class PlaceholderDimensions {
 public:
@@ -27,7 +15,7 @@ public:
         Size size,
         PlaceholderAlignment alignment,
         double baselineOffset = 0.0,
-        TextBaseline baseline = TextBaseline::alphabetic
+        TextBaseline baseline = TextBaseline::ALPHABETIC
     );
 
     static const PlaceholderDimensions empty;

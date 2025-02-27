@@ -55,9 +55,11 @@ source_set("gestures") {
   ]
 
   public_deps = [
-    "//flutter/lib/base:base",
     "//flutter/fml",
+    "//flutter/lib/base:base",
+    "//flutter/lib/foundation",
     "//flutter/lib/ui",
+    "//flutter/lib/foundation",
   ]
   cflags_cc = ["-Wno-unused-variable"]
 
@@ -69,7 +71,7 @@ source_set("gestures") {
     "//flutter/lib/base/",
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
-    "//flutter/third_party"
+    "//flutter/third_party",
   ]
 
   public_configs = [ "//flutter:config" ]

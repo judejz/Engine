@@ -8,18 +8,16 @@
 #include <functional>
 #include <string>
 
-#include "flutter/lib/base/geometry.h"
 #include "arena.h"
-#include "team.h"
-#include "pointer_router.h"
 #include "duration.h"
 #include "matrix4.h"
+#include "pointer_router.h"
+#include "team.h"
 #include "utils.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/foundation/constants.h"
 
 namespace keels {
-
-// MOCK
-const bool kFlutterMemoryAllocationsEnabled = false;
 
 using AllowedButtonsFilter = std::function<bool(int)>;
 

@@ -19,7 +19,7 @@ NoopMouseCursor::NoopMouseCursor() {
 }
 
 bool MouseCursor::operator==(const MouseCursor& other) const {
-    return this->getType() == other.getType();
+    return this->getMouseCursorType() == other.getMouseCursorType();
 }
 
 bool MouseCursor::operator!=(const MouseCursor& other) const {
@@ -28,8 +28,12 @@ bool MouseCursor::operator!=(const MouseCursor& other) const {
 
 SystemMouseCursor::SystemMouseCursor(const std::string& kind) : kind(kind) {}
 
+const SystemMouseCursor SystemMouseCursor::click() {
+    return SystemMouseCursor("click");
+}
+
 bool SystemMouseCursor::operator==(const MouseCursor& other) const {
-    if (this->getType() != other.getType()){
+    if (this->getMouseCursorType() != other.getMouseCursorType()){
         return false;
     }
     const SystemMouseCursor& otherCursor = static_cast<const SystemMouseCursor&>(other);

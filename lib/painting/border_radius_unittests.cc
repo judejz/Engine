@@ -58,31 +58,31 @@ TEST(BorderRadiusTest, ControlTest) {
     EXPECT_EQ(d->bottomLeft(), Radius(4.0, 7.0));
     EXPECT_EQ(d->bottomRight(), Radius(4.0, 7.0));
 
-    auto e = std::static_pointer_cast<BorderRadius>(a.negate());
+    auto e = std::static_pointer_cast<BorderRadius>(a.operator-());
     EXPECT_EQ(e->topLeft(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->topRight(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->bottomLeft(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->bottomRight(), Radius(-1.0, -2.0));
 
-    auto f = std::static_pointer_cast<BorderRadius>(a.scale(2.0));
+    auto f = std::static_pointer_cast<BorderRadius>(a.operator*(2.0));
     EXPECT_EQ(f->topLeft(), Radius(2.0, 4.0));
     EXPECT_EQ(f->topRight(), Radius(2.0, 4.0));
     EXPECT_EQ(f->bottomLeft(), Radius(2.0, 4.0));
     EXPECT_EQ(f->bottomRight(), Radius(2.0, 4.0));
 
-    auto g = std::static_pointer_cast<BorderRadius>(a.divide(2.0));
+    auto g = std::static_pointer_cast<BorderRadius>(a.operator/(2.0));
     EXPECT_EQ(g->topLeft(), Radius(0.5, 1.0));
     EXPECT_EQ(g->topRight(), Radius(0.5, 1.0));
     EXPECT_EQ(g->bottomLeft(), Radius(0.5, 1.0));
     EXPECT_EQ(g->bottomRight(), Radius(0.5, 1.0));
 
-    auto h = std::static_pointer_cast<BorderRadius>(a.integerDivide(2.0));
+    auto h = std::static_pointer_cast<BorderRadius>(a.floorDiv(2.0));
     EXPECT_EQ(h->topLeft(), Radius(0.0, 1.0));
     EXPECT_EQ(h->topRight(), Radius(0.0, 1.0));
     EXPECT_EQ(h->bottomLeft(), Radius(0.0, 1.0));
     EXPECT_EQ(h->bottomRight(), Radius(0.0, 1.0));
 
-    auto i = std::static_pointer_cast<BorderRadius>(a.modulus(2.0));
+    auto i = std::static_pointer_cast<BorderRadius>(a.operator%(2.0));
     EXPECT_EQ(i->topLeft(), Radius(1.0, 0.0));
     EXPECT_EQ(i->topRight(), Radius(1.0, 0.0));
     EXPECT_EQ(i->bottomLeft(), Radius(1.0, 0.0));
@@ -145,31 +145,31 @@ TEST(BorderRadiusDirectionalTest, ControlTest) {
     EXPECT_EQ(d->bottomStart(), Radius(4.0, 7.0));
     EXPECT_EQ(d->bottomEnd(), Radius(4.0, 7.0));
 
-    auto e = std::static_pointer_cast<BorderRadiusDirectional>(a.negate());
+    auto e = std::static_pointer_cast<BorderRadiusDirectional>(a.operator-());
     EXPECT_EQ(e->topStart(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->topEnd(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->bottomStart(), Radius(-1.0, -2.0));
     EXPECT_EQ(e->bottomEnd(), Radius(-1.0, -2.0));
 
-    auto f = std::static_pointer_cast<BorderRadiusDirectional>(a.scale(2.0));
+    auto f = std::static_pointer_cast<BorderRadiusDirectional>(a.operator*(2.0));
     EXPECT_EQ(f->topStart(), Radius(2.0, 4.0));
     EXPECT_EQ(f->topEnd(), Radius(2.0, 4.0));
     EXPECT_EQ(f->bottomStart(), Radius(2.0, 4.0));
     EXPECT_EQ(f->bottomEnd(), Radius(2.0, 4.0));
 
-    auto g = std::static_pointer_cast<BorderRadiusDirectional>(a.divide(2.0));
+    auto g = std::static_pointer_cast<BorderRadiusDirectional>(a.operator/(2.0));
     EXPECT_EQ(g->topStart(), Radius(0.5, 1.0));
     EXPECT_EQ(g->topEnd(), Radius(0.5, 1.0));
     EXPECT_EQ(g->bottomStart(), Radius(0.5, 1.0));
     EXPECT_EQ(g->bottomEnd(), Radius(0.5, 1.0));
 
-    auto h = std::static_pointer_cast<BorderRadiusDirectional>(a.integerDivide(2.0));
+    auto h = std::static_pointer_cast<BorderRadiusDirectional>(a.floorDiv(2.0));
     EXPECT_EQ(h->topStart(), Radius(0.0, 1.0));
     EXPECT_EQ(h->topEnd(), Radius(0.0, 1.0));
     EXPECT_EQ(h->bottomStart(), Radius(0.0, 1.0));
     EXPECT_EQ(h->bottomEnd(), Radius(0.0, 1.0));
 
-    auto i = std::static_pointer_cast<BorderRadiusDirectional>(a.modulus(2.0));
+    auto i = std::static_pointer_cast<BorderRadiusDirectional>(a.operator%(2.0));
     EXPECT_EQ(i->topStart(), Radius(1.0, 0.0));
     EXPECT_EQ(i->topEnd(), Radius(1.0, 0.0));
     EXPECT_EQ(i->bottomStart(), Radius(1.0, 0.0));
@@ -244,8 +244,8 @@ TEST(BorderRadiusGeometryTest, AddAndMultiply) {
     BorderRadiusDirectional b(Radius(), Radius(100.0, 110.0), Radius(120.0, 130.0), Radius(140.0, 150.0));
     BorderRadius ltr((Radius(10.0, 20.0) + Radius()) / 2.0, (Radius(30.0, 40.0) + Radius(100.0, 110.0)) / 2.0, (Radius(50.0, 60.0) + Radius(120.0, 130.0)) / 2.0, (Radius() + Radius(140.0, 150.0)) / 2.0);
     BorderRadius rtl((Radius(10.0, 20.0) + Radius(100.0, 110.0)) / 2.0, (Radius(30.0, 40.0) + Radius()) / 2.0, (Radius(50.0, 60.0) + Radius(140.0, 150.0)) / 2.0, (Radius() + Radius(120.0, 130.0)) / 2.0);
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(b)->scale(0.5))->resolve(TextDirection::LTR)), ltr);
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(b)->scale(0.5))->resolve(TextDirection::RTL)), rtl);
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(b)->operator*(0.5))->resolve(TextDirection::LTR)), ltr);
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(b)->operator*(0.5))->resolve(TextDirection::RTL)), rtl);
 }
 
 TEST(BorderRadiusGeometryTest, AddAndSubtract) {
@@ -276,10 +276,10 @@ TEST(BorderRadiusGeometryTest, Operators) {
 
     BorderRadius ltr(Radius(5.0, 10.0), Radius(65.0, 75.0), Radius(85.0, 95.0), Radius(70.0, 75.0));
     BorderRadius rtl(Radius(55.0, 65.0), Radius(15.0, 20.0), Radius(95.0, 105.0), Radius(60.0, 65.0));
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->scale(0.5)))->resolve(TextDirection::LTR)), ltr);
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->scale(0.5)))->resolve(TextDirection::RTL)), rtl);
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->scale(0.0)))->resolve(TextDirection::LTR)), a);
-    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->scale(1.0)))->resolve(TextDirection::RTL)), *std::static_pointer_cast<BorderRadius>(b.resolve(TextDirection::RTL)));
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->operator*(0.5)))->resolve(TextDirection::LTR)), ltr);
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->operator*(0.5)))->resolve(TextDirection::RTL)), rtl);
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->operator*(0.0)))->resolve(TextDirection::LTR)), a);
+    EXPECT_EQ(*std::static_pointer_cast<BorderRadius>((a.add(*b.subtract(a)->operator*(1.0)))->resolve(TextDirection::RTL)), *std::static_pointer_cast<BorderRadius>(b.resolve(TextDirection::RTL)));
 }
 
 TEST(BorderRadiusTest, CopyWithMergeBasics) {
