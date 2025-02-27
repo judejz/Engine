@@ -66,7 +66,7 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
       const fml::RefPtr<ImmutableBuffer>& data,
       int width,
       int height,
-      int row_bytes,
+      int row_bytes, //default is -1
       int pixel_format);
 
   /// @brief  Associates a flutter::Codec object with the dart.ui Codec handle.

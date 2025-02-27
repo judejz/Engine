@@ -538,6 +538,8 @@ class Paint {
   void setInvertColors(bool value);
 
   std::string toString() const;
+  ByteData getData() const { return _data; }
+  std::vector<std::shared_ptr<std::any>> getObjects() const { return _objects; }
 
   bool operator==(const Paint& other) const;
 
@@ -990,9 +992,9 @@ enum ClipOp {
   INTERSECT,   // Intersect the new region from the existing region.
 };
 
-using _NativePictureRecorder = ::flutter::PictureRecorder;
-using _NativeCanvas = ::flutter::Canvas;
-using _NativePicture = ::flutter::Picture;
+// using _NativePictureRecorder = ::flutter::PictureRecorder;
+using Canvas = ::flutter::Canvas;
+// using _NativePicture = ::flutter::Picture;
 
 using PictureRecorder = ::flutter::PictureRecorder;
 using Picture = ::flutter::Picture;

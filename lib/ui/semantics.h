@@ -10,8 +10,8 @@
 #include <vector>
 #include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/ui/semantics/string_attribute.h"
-#include "flutter/lib/ui/uilocale.h"
 #include "flutter/lib/ui/text.h"
+#include "flutter/lib/ui/uilocale.h"
 
 namespace keels {
 
@@ -151,51 +151,30 @@ class SemanticsFlag {
   int index_;
   std::string name_;
 };
-class StringAttribute {
- public:
-  explicit StringAttribute(const TextRange& range) ;
-  virtual ~StringAttribute() = default;
 
-  TextRange getRange() const ;
-
-  virtual std::shared_ptr<StringAttribute> copy(const TextRange& newRange) {
-    return nullptr;
-  }
-  
-  virtual std::string toString() {
-    return "class StringAttribute";
-  }
-
-  bool operator==(const StringAttribute& other) const {
-    return range == other.range;
-  }
-
-  bool operator!=(const StringAttribute& other) const {
-      return !(*this == other);
-  }
-
- private:
-  TextRange range;
-};
+using StringAttribute = ::flutter::NativeStringAttribute;
 
 class SpellOutStringAttribute : public StringAttribute {
  public:
-  SpellOutStringAttribute(const TextRange& range) ;
+  SpellOutStringAttribute(const TextRange& range);
 
-  std::shared_ptr<StringAttribute> copy(const TextRange& range) override;
-  std::string toString() override;
+  std::shared_ptr<StringAttribute> copy(const TextRange& range);
+  std::string toString();
+
+ private:
+  TextRange range;
 };
 
 class LocaleStringAttribute : public StringAttribute {
  public:
   LocaleStringAttribute(const TextRange& range, const Locale& locale);
 
-  // Overriding the copy method
-  std::shared_ptr<StringAttribute> copy(const TextRange& newRange) override;
-  std::string toString() override;
+  std::shared_ptr<StringAttribute> copy(const TextRange& newRange);
+  std::string toString();
   Locale getLocale() const { return locale; }
 
  private:
+ TextRange range;
   Locale locale;
 };
 }  // namespace keels

@@ -9,7 +9,7 @@ const std::string& SemanticsTag::getName() const {
     return name_;
 }
 
-AttributedString::AttributedString(const std::string& str, const std::vector<StringAttribute>& attrs)
+AttributedString::AttributedString(const std::string& str, const std::vector<StringAttribute*>& attrs)
     : string_(str), attributes_(attrs) {
     assert(!string_.empty() || attributes_.empty());
     for (size_t i = 0; i < attributes_.size(); ++i) {
@@ -24,7 +24,7 @@ const std::string& AttributedString::getString() const {
     return string_;
 }
 
-const std::vector<StringAttribute>& AttributedString::getAttributes() const {
+const std::vector<StringAttribute*>& AttributedString::getAttributes() const {
     return attributes_;
 }
 

@@ -26,4 +26,8 @@ void EngineLayer::dispose() {
   ClearDartWrapper();
 }
 
+void EngineLayer::dispose2() {
+  layer_.reset();
+}
+
 }  // namespace flutter

@@ -33,7 +33,7 @@ public:
     InlineSpanSemanticsInformation(const std::string& text,
                                    bool isPlaceholder = false,
                                    const std::optional<std::string>& semanticsLabel = std::nullopt,
-                                   const std::vector<StringAttribute>& stringAttributes = {},
+                                   const std::vector<StringAttribute*>& stringAttributes = {},
                                    std::shared_ptr<GestureRecognizer> recognizer = nullptr);
 
     static const InlineSpanSemanticsInformation placeholder;
@@ -43,7 +43,7 @@ public:
     std::shared_ptr<GestureRecognizer> recognizer() const { return recognizer_; }
     bool isPlaceholder() const { return isPlaceholder_; }
     bool requiresOwnNode() const { return requiresOwnNode_; }
-    const std::vector<StringAttribute>& stringAttributes() const { return stringAttributes_; }
+    const std::vector<StringAttribute*>& stringAttributes() const { return stringAttributes_; }
 
     bool operator==(const InlineSpanSemanticsInformation& other) const;
     bool operator!=(const InlineSpanSemanticsInformation& other) const { return !(*this == other); }
@@ -56,7 +56,7 @@ private:
     std::shared_ptr<GestureRecognizer> recognizer_;
     bool isPlaceholder_;
     bool requiresOwnNode_;
-    std::vector<StringAttribute> stringAttributes_;
+    std::vector<StringAttribute*> stringAttributes_;
 };
 
 using InlineSpanVisitor = std::function<bool(std::shared_ptr<InlineSpan>)>;
