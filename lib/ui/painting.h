@@ -19,6 +19,7 @@
 #include <unordered_set>
 #include "flutter/lib/base/bytedata.h"
 #include "flutter/lib/base/clamp.h"
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "math.h"
@@ -38,9 +39,11 @@
 #include "painting/picture_recorder.h"
 #include "painting/shader.h"
 #include "painting/vertices.h"
-#include "flutter/lib/base/duration.h"
 
 namespace keels {
+
+using Path = flutter::CanvasPath;
+
 using Uint8List = std::vector<uint8_t>;
 class Color;
 static constexpr Endianness _kFakeHostEndian = Endianness::LITTLE;
@@ -66,7 +69,8 @@ template <typename T>
 using _Callbacker = std::function<std::string(_Callback<T>)>;
 
 // Typedef for _CallbackerWithError<T>
-// using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
+// using _CallbackerWithError =
+// std::function<std::string(_CallbackWithError<T>)>;
 template <typename T>
 using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
 
@@ -75,7 +79,7 @@ std::future<T> _futurize(_Callbacker<T> callbacker);
 
 // Function to futurize a _CallbackerWithError<T>
 template <typename T>
-std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) ;
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError);
 
 /// An immutable 32 bit color value in ARGB format.
 class Color {
@@ -237,12 +241,12 @@ class Color {
 
   bool operator==(const Color& other) const { return value == other.value; }
   bool operator!=(const Color& other) const { return !(*this == other); }
-  bool operator < (const Color& other) const { return value < other.value; }
+  bool operator<(const Color& other) const { return value < other.value; }
   size_t hashCode() const;
   std::string toString() const;
 
  private:
- int32_t value{0};  // 32-bit ARGB value
+  int32_t value{0};  // 32-bit ARGB value
   static double hue2rgb(double p, double q, double t);
 };
 
@@ -648,9 +652,11 @@ class TargetImageSize {
   std::optional<int64_t> height_;
 };
 
-using TargetImageSizeCallback = std::function<TargetImageSize(int64_t, int64_t)>;
+using TargetImageSizeCallback =
+    std::function<TargetImageSize(int64_t, int64_t)>;
 
-TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight);
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
+                                     int64_t intrinsicHeight);
 
 using _NativeImageDescriptor = ::flutter::ImageDescriptor;
 
@@ -813,13 +819,15 @@ class ImageFilter {
   ImageFilter() {}
   virtual ~ImageFilter() {}
   virtual bool operator==(const ImageFilter& other) const { return false; }
-  virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const { return nullptr; }
+  virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const {
+    return nullptr;
+  }
   virtual size_t hashCode() const { return 0; }
   virtual std::string toString() { return "ImageFilter"; }
 };
 
 class ColorFilter : public ImageFilter {
-  public:
+ public:
   ColorFilter(Color color, BlendMode blendMode);
 
   ColorFilter(std::optional<Color> color,
@@ -838,8 +846,10 @@ class ColorFilter : public ImageFilter {
 
   static constexpr int64_t _kTypeMode = 1;    // MakeModeFilter
   static constexpr int64_t _kTypeMatrix = 2;  // MakeMatrixFilterRowMajor255
-  static constexpr int64_t _kTypeLinearToSrgbGamma = 3;  // MakeLinearToSRGBGamma
-  static constexpr int64_t _kTypeSrgbToLinearGamma = 4;  // MakeSRGBToLinearGamma
+  static constexpr int64_t _kTypeLinearToSrgbGamma =
+      3;  // MakeLinearToSRGBGamma
+  static constexpr int64_t _kTypeSrgbToLinearGamma =
+      4;  // MakeSRGBToLinearGamma
 
   fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
 
@@ -1024,7 +1034,7 @@ class UIShadow {
   size_t hashCode();
   static ByteData _encodeShadows(std::optional<std::vector<UIShadow>> shadows);
 
-  std::string toString() const ;
+  std::string toString() const;
 };
 
 using ImmutableBuffer = ::flutter::ImmutableBuffer;

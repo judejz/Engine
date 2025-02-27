@@ -58,7 +58,10 @@ source_set("foundation") {
     "binding.h",
     "binding.cc",
     "platform.h",
-    "platform.cc"
+    "platform.cc",
+    "change_notifier.h",
+    "change_notifier.cc",
+    "memory_allocations.h",
   ]
 
   public_configs = [
@@ -94,6 +97,7 @@ if (enable_unittests) {
   }
   executable("foundation_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
     sources = [
@@ -106,7 +110,7 @@ if (enable_unittests) {
       "observer_list_unittest.cc",
       "unicode_unittest.cc",
       "stack_frame_unittest.cc",
-      "binding_unittest.cc"
+      "binding_unittest.cc",
     ]
 
     if (is_debug) {

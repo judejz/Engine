@@ -82,8 +82,6 @@ enum class BorderType {  //keep this
     None,
 };
 
-using Path = flutter::CanvasPath; // Keep this
-
 class ShapeBorder {
 public:
     virtual ~ShapeBorder() = default;

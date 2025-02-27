@@ -40,12 +40,12 @@ source_set("rendering") {
     "binding.cc",
     "box.h",
     "box.cc",
-    "external.h",
     "view.h",
     "view.cc",
     "mouse_tracker.h",
+    "selection.h",
+    "selection.cc",
     "service_extensions.h",
-    "box.h",
     "layer.h",
     "layer.cc",
     "object.h",
@@ -83,12 +83,13 @@ if (enable_unittests) {
   }
   executable("rendering_unittests") {
     testonly = true
-
+    configs += ["//flutter:coverage"]
     sources = [
       "binding_unittests.cc",
       "box_constraints_unittests.cc",
       "box_unittests.cc",
       "layers_unittests.cc",
+      "selection_unittests.cc",
       "object_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]

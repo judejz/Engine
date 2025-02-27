@@ -10,7 +10,6 @@
 #include <functional>
 #include <concepts>
 #include <typeindex>
-#include "external.h"
 #include "flutter/lib/foundation/diagnostics.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/picture.h"
@@ -575,9 +574,9 @@ class ClipPathLayer : public ContainerLayer {
 public:
     // Creates a layer with a path-based clip.
     ClipPathLayer() = default;
-    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::ANTI_ALIAS);
-    std::optional<Path> getClipPath() const;
-    void setClipPath(std::optional<Path> value);
+    ClipPathLayer(fml::RefPtr<Path> clipPath, Clip clipBehavior = Clip::ANTI_ALIAS);
+    fml::RefPtr<Path> getClipPath() const;
+    void setClipPath(fml::RefPtr<Path> value);
     std::optional<Rect> describeClipBounds() override;
     Clip getClipBehavior() const;
     void setClipBehavior(Clip value);
@@ -593,7 +592,7 @@ protected:
 
 private:
     // The path to clip in the parent's coordinate system.
-    std::optional<Path> clipPath_;
+    fml::RefPtr<Path> clipPath_;
     Clip clipBehavior_;
 };
 

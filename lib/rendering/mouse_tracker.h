@@ -1,7 +1,7 @@
 #ifndef RENDERING_MOUSE_TRACKER_H
 #define RENDERING_MOUSE_TRACKER_H
 
-#include "external.h"
+#include <functional>
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/gestures/hit_test.h"
 namespace keels {
