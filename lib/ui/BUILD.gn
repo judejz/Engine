@@ -147,6 +147,8 @@ source_set("ui") {
     "snapshot_delegate.h",
     "text.cc",
     "text.h",
+    "text_glyphinfo.cc",
+    "text_glyphinfo.h",
     "text/asset_manager_font_provider.cc",
     "text/asset_manager_font_provider.h",
     "text/font_collection.cc",
