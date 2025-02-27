@@ -208,11 +208,15 @@ TEST(ObjectTest, pushClipPathTest) {
 // PaintingContext.pushColorFilter reuses the layer
 TEST(ObjectTest, pushColorFilterTest) {
   // [TODO] ColorFilter is needed 
-  // auto painter = [](auto superPaint, auto& context, auto offset, auto oldLayer) {
-  //       return context.pushColorFilter(offset, ColorFilter.mode(Color.fromRGBO(0, 0, 0, 1.0), BlendMode.clear), superPaint, std::static_pointer_cast<ColorFilterLayer>(oldLayer));
-  //   };
+  auto painter = [](auto superPaint, auto& context, auto offset, auto oldLayer) {
+        Color color;
+        BlendMode blendMode = BlendMode::CLEAR;
+        ColorFilter filterPtr = ColorFilter::mode(color, blendMode);
+        std::shared_ptr<ColorFilter> filterSharedPtr(&filterPtr);
+        return context.pushColorFilter(offset, filterSharedPtr, superPaint, std::static_pointer_cast<ColorFilterLayer>(oldLayer));
+    };
 
-  //   _testPaintingContextLayerReuse<ColorFilterLayer>(painter);
+    _testPaintingContextLayerReuse<ColorFilterLayer>(painter);
 }
 
 // PaintingContext.pushTransform reuses the layer
