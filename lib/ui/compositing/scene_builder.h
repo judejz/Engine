@@ -40,8 +40,6 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
     return res;
   }
 
-  SceneBuilder();
-  
   ~SceneBuilder() override;
 
   void pushTransformHandle(Dart_Handle layer_handle,
@@ -210,6 +208,8 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
   }
 
  private:
+  SceneBuilder();
+
   void AddLayer(std::shared_ptr<Layer> layer);
   void PushLayer(std::shared_ptr<ContainerLayer> layer);
   void PopLayer();

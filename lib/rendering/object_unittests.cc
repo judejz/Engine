@@ -290,9 +290,11 @@ TEST(ObjectTest, AddCompositionTest) {
     object.paint(context, Offset::zero);
     EXPECT_FALSE(calledBack);
 
-    // SceneBuilder sceneBuilder = SceneBuilder();
-    // root->buildScene(sceneBuilder)->dispose();
-    // EXPECT_TRUE(calledBack);
+    fml::RefPtr<flutter::SceneBuilder> refPtr = fml::MakeRefCounted<flutter::SceneBuilder>();
+    SceneBuilder& sceneBuilder = *refPtr;
+    sceneBuilder.Create2();
+    root->buildScene(sceneBuilder)->dispose2();
+    EXPECT_TRUE(calledBack);
 }
 
 } // namespace keels
