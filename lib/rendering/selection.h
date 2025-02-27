@@ -297,7 +297,9 @@ public:
           status_(status),
           hasContent_(hasContent)
     {
-        assert((startSelectionPoint_ == nullptr && endSelectionPoint_ == nullptr) || status_ != SelectionStatus.none);
+      assert(
+          (startSelectionPoint_ == nullptr && endSelectionPoint_ == nullptr) ||
+          status_ != SelectionStatus::NONE);
     }
 
     /// Makes a copy of this object with the given values updated.
@@ -686,7 +688,7 @@ public:
     virtual std::vector<std::shared_ptr<Rect>> getBoundingBoxes() const = 0;
 
     /// Disposes resources held by the mixer
-    virtual void dispose() = 0;
+    virtual void dispose() {};
 
     virtual ~Selectable() = default;
 };
