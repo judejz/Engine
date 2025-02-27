@@ -10,8 +10,13 @@
 #include "flutter/lib/ui/dart_wrapper.h"
 #include "flutter/lib/ui/painting/paint.h"
 #include "flutter/lib/ui/text/paragraph.h"
+// #include "flutter/lib/ui/text.h"
 #include "flutter/third_party/txt/src/txt/paragraph_builder.h"
 #include "third_party/tonic/typed_data/typed_list.h"
+
+namespace keels {
+class UITextStyle;
+}
 
 namespace flutter {
 
@@ -33,8 +38,8 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                      const std::string& locale);
 
   static fml::RefPtr<ParagraphBuilder> Create2(
-      std::vector<int32_t> encoded,
-      std::optional<std::vector<uint8_t>> strutData,
+      const std::vector<int32_t>& encoded,
+      const std::vector<uint8_t>& strutData,
       const std::string& fontFamily,
       const std::vector<std::string>& strutFontFamilies,
       double fontSize,
@@ -75,6 +80,8 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                   std::vector<uint8_t> shadows_data,
                   std::optional<std::vector<uint8_t>> font_features_data,
                   std::optional<std::vector<uint8_t>> font_variations_data);
+
+  void pushStyle3(const keels::UITextStyle& style);
 
   void popStyle();
 
