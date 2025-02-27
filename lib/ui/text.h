@@ -1,5 +1,3 @@
-// #ifdef ENABLE_RUN_CAPSULE
-
 #ifndef KEELS_LIB_UI_TEXT_H_
 #define KEELS_LIB_UI_TEXT_H_
 

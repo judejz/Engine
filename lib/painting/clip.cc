@@ -19,7 +19,7 @@ namespace keels {
                 break;
             case Clip::ANTI_ALIAS_WITH_SAVE_LAYER: {
                 canvasClipCall(true);
-                flutter::Paint paint;
+                ::keels::Paint paint;
                 getCanvas().saveLayer2(bounds, paint);
                 break;
             }
