@@ -84,7 +84,7 @@ if (enable_unittests) {
   }
   executable("rendering_unittests") {
     testonly = true
-
+    configs += ["//flutter:coverage"]
     sources = [
       "binding_unittests.cc",
       "box_constraints_unittests.cc",

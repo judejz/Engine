@@ -89,6 +89,7 @@ if (enable_unittests) {
   test_fixtures("gestures_fixtures") {
     fixtures = []
   }
+
   source_set("gestures_unittests_lib") {
     testonly = true
 
@@ -123,6 +124,7 @@ if (enable_unittests) {
 
   executable("gestures_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
 
     deps = [
       ":gestures_fixtures",
