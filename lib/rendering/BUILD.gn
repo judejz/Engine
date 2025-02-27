@@ -40,7 +40,6 @@ source_set("rendering") {
     "binding.cc",
     "box.h",
     "box.cc",
-    "external.h",
     "view.h",
     "view.cc",
     "mouse_tracker.h",
