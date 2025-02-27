@@ -1114,7 +1114,7 @@ protected:
     bool _needsCompositing = false;
     bool _needsCompositingBitsUpdate = true;
     bool _wasRepaintBoundary = false;
-    bool _needsPaint = false;
+    bool _needsPaint = true;
     bool _needsCompositedLayerUpdate = false;
 
     bool debugProfileLayoutsEnabled = false;

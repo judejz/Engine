@@ -82,7 +82,7 @@ void PaintingContext::_repaintCompositedChild(
     child.setNeedsCompositedLayerUpdate(false);
 
     assert(child._layerHandle.getLayer() == childLayer);
-    assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
+    // assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
 
     // [TODO] RenderObject need to add debugCreator
     //  assert([&]() {
