@@ -44,8 +44,9 @@ source_set("rendering") {
     "view.h",
     "view.cc",
     "mouse_tracker.h",
+    "selection.h",
+    "selection.cc",
     "service_extensions.h",
-    "box.h",
     "layer.h",
     "layer.cc",
     "object.h",
@@ -89,6 +90,7 @@ if (enable_unittests) {
       "box_constraints_unittests.cc",
       "box_unittests.cc",
       "layers_unittests.cc",
+      "selection_unittests.cc",
       "object_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
