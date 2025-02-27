@@ -154,6 +154,12 @@ public:
     /// Adds a composited leaf layer to the recording.
     void addLayer(std::shared_ptr<Layer> layer);
 
+    /// Adds a [CompositionCallback] for the current [ContainerLayer] used by this
+    /// context.
+    VoidCallback addCompositionCallback(CompositionCallback callback) {
+        return _containerLayer->addCompositionCallback(callback);
+    }
+
     /// Appends the given layer to the recording, and calls the `painter` callback
     /// with that layer, providing the `childPaintBounds` as the estimated paint
     /// bounds of the child. The `childPaintBounds` can be used for debugging but
