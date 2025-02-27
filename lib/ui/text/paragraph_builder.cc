@@ -162,7 +162,7 @@ void ParagraphBuilder::Create(Dart_Handle wrapper,
   res->AssociateWithDartWrapper(wrapper);
 }
 
-static fml::RefPtr<ParagraphBuilder> Create2(
+fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
     const std::vector<int32_t>& encoded,
     const std::vector<uint8_t>& strutData,
     const std::string& fontFamily,
@@ -709,6 +709,63 @@ void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
 
   m_paragraph_builder_->PushStyle(style);
 }
+
+
+// void ParagraphBuilder::pushStyle3(const UITextStyle& textStyle){
+//   std::vector<std::string> fullFontFamilies;
+//   fullFontFamilies.push_back(style._fontFamily);
+//   if (!style._fontFamilyFallback.empty()) {
+//     fullFontFamilies.insert(fullFontFamilies.end(), style._fontFamilyFallback.begin(), style._fontFamilyFallback.end());
+//   }
+//   Int32List encoded = style._encoded;
+
+//   TextLeadingDistribution finalLeadingDistribution = style._leadingDistribution;
+//   if (!finalLeadingDistribution) {
+//   TextLeadingDistribution finalLeadingDistribution = style._leadingDistribution;
+//       finalLeadingDistribution = TextLeadingDistribution::PROPORTIONAL;
+//   }
+//   encoded[0] |= static_cast<int32_t>(finalLeadingDistribution) << 0;
+//   ByteData* encodedFontFeatures = nullptr;
+//   const std::vector<FontFeature>& fontFeatures = style._fontFeatures;
+//   if (!fontFeatures.empty()) {
+//       encodedFontFeatures = new ByteData(fontFeatures.size() * FontFeature::_kEncodedSize);
+//       int byteOffset = 0;
+//       for (const auto& feature : fontFeatures) {
+//           feature._encode(ByteData::view(encodedFontFeatures->buffer, byteOffset, FontFeature::_kEncodedSize));
+//           byteOffset += FontFeature::_kEncodedSize;
+//       }
+//   }
+
+//   ByteData* encodedFontVariations = nullptr;
+//   const std::vector<FontVariation>& fontVariations = style._fontVariations;
+//   if (!fontVariations.empty()) {
+//       encodedFontVariations = new ByteData(fontVariations.size() * FontVariation::_kEncodedSize);
+//       int byteOffset = 0;
+//       for (const auto& variation : fontVariations) {
+//           variation._encode(ByteData::view(encodedFontVariations->buffer, byteOffset, FontVariation::_kEncodedSize));
+//           byteOffset += FontVariation::_kEncodedSize;
+//       }
+//   }
+
+//   this->pushStyle2(
+//     textStyle._encoded,
+//     fullFontFamilies,
+//     textStyle._fontSize.value_or(0.0),
+//     textStyle._letterSpacing.value_or(0.0),
+//     textStyle._wordSpacing.value_or(0.0),
+//     textStyle._height.value_or(0.0),
+//     textStyle._decorationThickness.value_or(0.0),
+//     textStyle._locale->toString(),
+//     textStyle._background_objects,
+//     textStyle._background_data,
+//     textStyle._foreground_objects,
+//     textStyle._foreground_data,
+//     _encodeShadows(textStyle._shadows_data),
+//     encodedFontFeatures,
+//     encodedFontVariations,
+//   );
+  
+// }
 
 void ParagraphBuilder::pushStyle2(
     const std::vector<int32_t>& encoded,

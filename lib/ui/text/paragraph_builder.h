@@ -33,8 +33,8 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                      const std::string& locale);
 
   static fml::RefPtr<ParagraphBuilder> Create2(
-      std::vector<int32_t> encoded,
-      std::optional<std::vector<uint8_t>> strutData,
+    const std::vector<int32_t>& encoded,
+    const std::vector<uint8_t>& strutData,
       const std::string& fontFamily,
       const std::vector<std::string>& strutFontFamilies,
       double fontSize,
@@ -75,6 +75,8 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                   std::vector<uint8_t> shadows_data,
                   std::optional<std::vector<uint8_t>> font_features_data,
                   std::optional<std::vector<uint8_t>> font_variations_data);
+
+  // void pushStyle3(const UITextStyle& textStyle);
 
   void popStyle();
 

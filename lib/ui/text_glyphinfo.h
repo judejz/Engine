@@ -94,6 +94,8 @@ class LineMetrics {
   int lineNumber;
 };
 
+std::vector<LineMetrics> _computeLineMetrics(const std::vector<double>& encoded);
+
 }  // namespace keels
 
 #endif
