@@ -289,7 +289,7 @@ void paintImage(flutter::Canvas& canvas,
     auto paint = std::make_shared<Paint>();
     paint->setIsAntiAlias(isAntiAlias);
     if (colorFilter) paint->setColorFilter(*colorFilter);
-    paint->setColor(Color::fromRGBO(0, 0, 0, clampDouble(opacity, 0.0, 1.0)));
+    paint->setColor(std::optional<Color>(Color::fromRGBO(0, 0, 0, clampDouble(opacity, 0.0, 1.0))));
     paint->setFilterQuality(static_cast<FilterQuality>(filterQuality));
     paint->setInvertColors(invertColors);
     paint->setBlendMode(static_cast<BlendMode>(blendMode));
@@ -369,10 +369,10 @@ std::string toString(ImageRepeat repeat) {
 
 std::string toString(FilterQuality quality) {
     switch (quality) {
-        case FilterQuality::none: return "none";
-        case FilterQuality::low: return "low";
-        case FilterQuality::medium: return "medium";
-        case FilterQuality::high: return "high";
+        case FilterQuality::NONE: return "none";
+        case FilterQuality::LOW: return "low";
+        case FilterQuality::MEDIUM: return "medium";
+        case FilterQuality::HIGH: return "high";
     }
     return "unknown";
 }

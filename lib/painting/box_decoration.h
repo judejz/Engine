@@ -16,59 +16,62 @@ namespace keels {
 
 class BoxDecoration : public Decoration {
 public:
-    BoxDecoration(const std::optional<Color>& color = std::nullopt,
-                  const std::optional<std::shared_ptr<DecorationImage>>& image = std::nullopt,
-                  const std::optional<std::shared_ptr<BoxBorder>>& border = std::nullopt,
-                  const std::optional<std::shared_ptr<BorderRadiusGeometry>>& borderRadius = std::nullopt,
-                  const std::optional<std::vector<BoxShadow>>& boxShadow = std::nullopt,
-                  const std::optional<std::shared_ptr<Gradient>>& gradient = std::nullopt,
-                  const std::optional<BlendMode>& backgroundBlendMode = std::nullopt,
-                  BoxShape shape = BoxShape::rectangle);
+    // 构造函数
+    BoxDecoration(
+        std::shared_ptr<Color> color = nullptr,
+        std::shared_ptr<DecorationImage> image = nullptr,
+        std::shared_ptr<BoxBorder> border = nullptr,
+        std::shared_ptr<BorderRadiusGeometry> borderRadius = nullptr,
+        std::optional<std::vector<BoxShadow>> boxShadow = std::nullopt,
+        std::shared_ptr<Gradient> gradient = nullptr,
+        std::optional<BlendMode> backgroundBlendMode = std::nullopt,
+        BoxShape shape = BoxShape::rectangle);
 
+    // copyWith 方法
     std::shared_ptr<BoxDecoration> copyWith(
-        const std::optional<Color>& color = std::nullopt,
-        const std::optional<std::shared_ptr<DecorationImage>>& image = std::nullopt,
-        const std::optional<std::shared_ptr<BoxBorder>>& border = std::nullopt,
-        const std::optional<std::shared_ptr<BorderRadiusGeometry>>& borderRadius = std::nullopt,
-        const std::optional<std::vector<BoxShadow>>& boxShadow = std::nullopt,
-        const std::optional<std::shared_ptr<Gradient>>& gradient = std::nullopt,
-        const std::optional<BlendMode>& backgroundBlendMode = std::nullopt,
-        const std::optional<BoxShape>& shape = std::nullopt) const;
+        std::shared_ptr<Color> color = nullptr,
+        std::shared_ptr<DecorationImage> image = nullptr,
+        std::shared_ptr<BoxBorder> border = nullptr,
+        std::shared_ptr<BorderRadiusGeometry> borderRadius = nullptr,
+        std::optional<std::vector<BoxShadow>> boxShadow = std::nullopt,
+        std::shared_ptr<Gradient> gradient = nullptr,
+        std::optional<BlendMode> backgroundBlendMode = std::nullopt,
+        std::optional<BoxShape> shape = std::nullopt) const;
 
-    bool debugAssertIsValid() const /*override*/;
+    bool debugAssertIsValid() const;
     std::shared_ptr<EdgeInsetsGeometry> padding() const override;
     fml::RefPtr<Path> getClipPath(const Rect& rect, TextDirection textDirection) const override;
     std::shared_ptr<BoxDecoration> scale(double factor) const;
     bool isComplex() const override;
     std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) const override;
     std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) const override;
-
     static std::shared_ptr<BoxDecoration> lerp(const std::shared_ptr<BoxDecoration>& a,
-                                               const std::shared_ptr<BoxDecoration>& b,
-                                               double t);
-
+                                              const std::shared_ptr<BoxDecoration>& b,
+                                              double t);
     bool operator==(const BoxDecoration& other) const;
     std::size_t hashCode() const;
-    void debugFillProperties() const /*override*/;
+    void debugFillProperties() const;
     bool hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
     std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) override;
 
-    std::optional<Color> color() const { return color_; }
-    std::optional<std::shared_ptr<DecorationImage>> image() const { return image_; }
-    std::optional<std::shared_ptr<BoxBorder>> border() const { return border_; }
-    std::optional<std::shared_ptr<BorderRadiusGeometry>> borderRadius() const { return borderRadius_; }
+    // 访问器方法
+    std::shared_ptr<Color> color() const { return color_; }
+    std::shared_ptr<DecorationImage> image() const { return image_; }
+    std::shared_ptr<BoxBorder> border() const { return border_; }
+    std::shared_ptr<BorderRadiusGeometry> borderRadius() const { return borderRadius_; }
     std::optional<std::vector<BoxShadow>> boxShadow() const { return boxShadow_; }
-    std::optional<std::shared_ptr<Gradient>> gradient() const { return gradient_; }
+    std::shared_ptr<Gradient> gradient() const { return gradient_; }
     std::optional<BlendMode> backgroundBlendMode() const { return backgroundBlendMode_; }
     BoxShape shape() const { return shape_; }
 
 private:
-    std::optional<Color> color_;
-    std::optional<std::shared_ptr<DecorationImage>> image_;
-    std::optional<std::shared_ptr<BoxBorder>> border_;
-    std::optional<std::shared_ptr<BorderRadiusGeometry>> borderRadius_;
+    // 成员变量
+    std::shared_ptr<Color> color_;
+    std::shared_ptr<DecorationImage> image_;
+    std::shared_ptr<BoxBorder> border_;
+    std::shared_ptr<BorderRadiusGeometry> borderRadius_;
     std::optional<std::vector<BoxShadow>> boxShadow_;
-    std::optional<std::shared_ptr<Gradient>> gradient_;
+    std::shared_ptr<Gradient> gradient_;
     std::optional<BlendMode> backgroundBlendMode_;
     BoxShape shape_;
 };

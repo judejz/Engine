@@ -24,10 +24,10 @@ enum class ImageRepeat {
 
 class DecorationImagePainter;
 
-using Image = flutter::CanvasImage;
+// using Image = flutter::CanvasImage;
 using Canvas = flutter::Canvas;
 using Path = flutter::CanvasPath;
-using ColorFilter = AColorFilter;
+// using ColorFilter = AColorFilter;
 
 class ImageInfo {
 public:
@@ -43,7 +43,7 @@ public:
     }
 
     int64_t sizeBytes() const {
-        return image_->height() * image_->width() * 4; // Assuming RGBA
+        return image_->getHeight() * image_->getWidth() * 4; // Assuming RGBA
     }
 
     double scale() const { return scale_; }
@@ -82,7 +82,7 @@ public:
                     bool matchTextDirection = false,
                     double scale = 1.0,
                     double opacity = 1.0,
-                    FilterQuality filterQuality = FilterQuality::low,
+                    FilterQuality filterQuality = FilterQuality::LOW,
                     bool invertColors = false,
                     bool isAntiAlias = false);
 
@@ -135,7 +135,7 @@ public:
                        fml::RefPtr<Path> clipPath,
                        const ImageConfiguration& configuration,
                        double blend = 1.0,
-                       BlendMode blendMode = BlendMode::srcOver) = 0;
+                       BlendMode blendMode = BlendMode::SRC_OVER) = 0;
     virtual void dispose() = 0;
     virtual std::string toString() const = 0;
 };
@@ -149,7 +149,7 @@ public:
                fml::RefPtr<Path> clipPath,
                const ImageConfiguration& configuration,
                double blend = 1.0,
-               BlendMode blendMode = BlendMode::srcOver) override;
+               BlendMode blendMode = BlendMode::SRC_OVER) override;
     void dispose() override;
     std::string toString() const override;
 
@@ -191,7 +191,7 @@ public:
                fml::RefPtr<Path> clipPath,
                const ImageConfiguration& configuration,
                double blend = 1.0,
-               BlendMode blendMode = BlendMode::srcOver) override;
+               BlendMode blendMode = BlendMode::SRC_OVER) override;
     void dispose() override;
     std::string toString() const override;
 
@@ -215,9 +215,9 @@ void paintImage(
     ImageRepeat repeat = ImageRepeat::NoRepeat,
     bool flipHorizontally = false,
     bool invertColors = false,
-    FilterQuality filterQuality = FilterQuality::low,
+    FilterQuality filterQuality = FilterQuality::LOW,
     bool isAntiAlias = false,
-    BlendMode blendMode = BlendMode::srcOver);
+    BlendMode blendMode = BlendMode::SRC_OVER);
 
 std::vector<Rect> generateImageTileRects(const Rect& outputRect, const Rect& fundamentalRect, ImageRepeat repeat);
 Rect scaleRect(const Rect& rect, double scale);
