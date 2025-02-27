@@ -156,7 +156,7 @@ RenderParagraph::RenderParagraph(
     bool softWrap,
     TextOverflow overflow,
     double textScaleFactor,
-    std::shared_ptr<TextScaler> textScaler,
+    TextScaler* textScaler,
     int64_t maxLines,
     std::shared_ptr<Locale> locale,
     std::shared_ptr<StrutStyle> strutStyle,
@@ -290,10 +290,10 @@ void RenderParagraph::dispose() {
 }
 
 std::shared_ptr<TextAlign> RenderParagraph::getTextAlign() const {
-    return _textPainter->getTextAlign();
+    return std::make_shared<TextAlign>(_textPainter->getTextAlign());
 }
 
-void RenderParagraph::setTextAlign(std::shared_ptr<TextAlign> value) {
+void RenderParagraph::setTextAlign(TextAlign value) {
     if (_textPainter->getTextAlign() == value) {
         return;
     }
@@ -302,14 +302,14 @@ void RenderParagraph::setTextAlign(std::shared_ptr<TextAlign> value) {
 }
 
 TextDirection RenderParagraph::getTextDirection() const {
-    return _textPainter->getTextDirection();
+    return *(_textPainter->getTextDirection());
 }
 
 void RenderParagraph::setTextDirection(TextDirection value) {
-    if (_textPainter->getTextDirection() == value) {
+    if (*(_textPainter->getTextDirection()) == value) {
         return;
     }
-    _textPainter->setTextDirection(value);
+    _textPainter->setTextDirection(std::make_shared<TextDirection>(value));
     markNeedsLayout();
 }
 
@@ -334,7 +334,8 @@ void RenderParagraph::setOverflow(TextOverflow value) {
         return;
     }
     _overflow = value;
-    _textPainter->setEllipsis(value == TextOverflow::ELLIPSIS ? _kEllipsis : ""); // [TODO] : cunyi
+    std::string els = value == TextOverflow::ELLIPSIS ? _kEllipsis : "";
+    _textPainter->setEllipsis(std::make_shared<std::string>(els)); // [TODO] : cunyi
     markNeedsLayout();
 }
 
@@ -343,14 +344,14 @@ double RenderParagraph::getTextScaleFactor() const {
 }
 
 void RenderParagraph::setTextScaleFactor(double value) {
-    setTextScaler(std::make_shared<LinearTextScaler>(value));  // [TODO] : cunyi
+    setTextScaler(new LinearTextScaler(value));  // [TODO] : cunyi
 }
 
-std::shared_ptr<TextScaler> RenderParagraph::getTextScaler() const {
+TextScaler* RenderParagraph::getTextScaler() const {
     return _textPainter->getTextScaler();
 }
 
-void RenderParagraph::setTextScaler(std::shared_ptr<TextScaler> value) {
+void RenderParagraph::setTextScaler(TextScaler* value) {
     if (_textPainter->getTextScaler() == value) {
         return;
     }
@@ -359,11 +360,11 @@ void RenderParagraph::setTextScaler(std::shared_ptr<TextScaler> value) {
     markNeedsLayout();
 }
 
-std::optional<int64_t> RenderParagraph::getMaxLines() const {
+std::shared_ptr<int64_t> RenderParagraph::getMaxLines() const {
     return _textPainter->getMaxLines();
 }
 
-void RenderParagraph::setMaxLines(std::optional<int64_t> value) {
+void RenderParagraph::setMaxLines(std::shared_ptr<int64_t> value) {
     assert(value == 0 || value > 0);  // [TODO] : cunyi
     if (_textPainter->getMaxLines() == value) {
         return;
@@ -400,14 +401,14 @@ void RenderParagraph::setStrutStyle(std::shared_ptr<StrutStyle> value) {
 }
 
 std::shared_ptr<TextWidthBasis> RenderParagraph::getTextWidthBasis() const {
-    return _textPainter->getTextWidthBasis();
+    return std::make_shared<TextWidthBasis>(_textPainter->getTextWidthBasis());
 }
 
 void RenderParagraph::setTextWidthBasis(std::shared_ptr<TextWidthBasis> value) {
-    if (_textPainter->getTextWidthBasis() == value) {
+    if (_textPainter->getTextWidthBasis() == *value) {
         return;
     }
-    _textPainter->setTextWidthBasis(value);
+    _textPainter->setTextWidthBasis(*value);
     _overflowShader = nullptr;
     markNeedsLayout();
 }
@@ -1168,7 +1169,8 @@ double RenderParagraph::_adjustMaxWidth(double maxWidth) const {
 }
 
 void RenderParagraph::_layoutTextWithConstraints(BoxConstraints& constraints) {
-    _textPainter->setPlaceholderDimensions(_placeholderDimensions);
+    std::optional<std::vector<PlaceholderDimensions>> optVec = std::make_optional(_placeholderDimensions);
+    _textPainter->setPlaceholderDimensions(optVec);
     _textPainter->layout(constraints.minWidth, _adjustMaxWidth(constraints.maxWidth));
 }
 

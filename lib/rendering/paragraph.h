@@ -17,7 +17,7 @@
 #include "flutter/lib/foundation/key.h" // Key
 // #include "flutter/lib/painting/strut_style.h"
 #include "flutter/lib/painting/inline_span.h" // InlineSpanSemanticsInformation
-// #include "flutter/lib/painting/text_painter.h" // PlaceholderDimensions TextBaseline PlaceholderAlignment
+#include "flutter/lib/painting/text_painter.h" // PlaceholderDimensions TextBaseline PlaceholderAlignment
 
 namespace keels {
 using _WordBoundaryRecord = std::pair<TextPosition, TextPosition>;
@@ -189,7 +189,7 @@ public:
         bool softWrap = true,
         TextOverflow overflow = TextOverflow::CLIP,
         double textScaleFactor = 1.0,
-        std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling,
+        TextScaler* textScaler = TextScaler::noScaling,
         int64_t maxLines = 0,
         std::shared_ptr<Locale> locale = nullptr,
         std::shared_ptr<StrutStyle> strutStyle = nullptr,
@@ -226,7 +226,7 @@ public:
     /// How the text should be aligned horizontally.
     std::shared_ptr<TextAlign> getTextAlign() const;
 
-    void setTextAlign(std::shared_ptr<TextAlign> value);
+    void setTextAlign(TextAlign value);
 
     /// The directionality of the text.
     ///
@@ -267,16 +267,16 @@ public:
     void setTextScaleFactor(double value);
 
     /// {@macro flutter.painting.textPainter.textScaler}
-    std::shared_ptr<TextScaler> getTextScaler() const;
-    void setTextScaler(std::shared_ptr<TextScaler> value);
+    TextScaler* getTextScaler() const;
+    void setTextScaler(TextScaler* value);
 
     /// An optional maximum number of lines for the text to span, wrapping if
     /// necessary. If the text exceeds the given number of lines, it will be
     /// truncated according to [overflow] and [softWrap].
-    std::optional<int64_t> getMaxLines() const;
+    std::shared_ptr<int64_t> getMaxLines() const;
     /// The value may be null. If it is not null, then it must be greater than
     /// zero.
-    void setMaxLines(std::optional<int64_t> value);
+    void setMaxLines(std::shared_ptr<int64_t> value);
 
     /// Used by this paragraph's internal [TextPainter] to select a
     /// locale-specific font.

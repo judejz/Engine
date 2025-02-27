@@ -1222,6 +1222,22 @@ void _sendFontChangeMessage() {
     ::keels::channelBuffers.push(kSystemChannelName, _fontChangeMessage, fn);
   }
 }
+
+std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded) {
+  const int count = encoded.size() / 5;
+  std::vector<TextBox> boxes;
+  int position = 0;
+  for (int index = 0; index < count; index += 1) {
+    float x = encoded[position++];
+    float y = encoded[position++];
+    float width = encoded[position++];
+    float height = encoded[position++];
+    TextDirection direction = static_cast<TextDirection>(static_cast<int>(encoded[position++]));
+    boxes.emplace_back(TextBox(x, y, width, height, direction));
+}
+  return boxes;
+}
+
 }  // namespace keels
 
 // #endif
