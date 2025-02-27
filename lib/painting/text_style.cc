@@ -758,17 +758,6 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
   };
 }
 
-template <typename T>
-bool listEquals(const std::optional<std::vector<T>>& a,
-                const std::optional<std::vector<T>>& b) {
-  if (!a && !b)
-    return true;
-  if (!a || !b)
-    return false;
-
-  // Ensure both have same size and elements at each position are equal
-  return a->size() == b->size() && std::equal(a->begin(), a->end(), b->begin());
-}
 
 bool TextStyle::operator==(const TextStyle& other) const {
   return (inherit == other.inherit) && (color == other.color) &&
@@ -796,7 +785,7 @@ bool TextStyle::operator==(const TextStyle& other) const {
 }
 
 UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
-                                    const std::shared_ptr<TextScaler> textScaler) {
+                                    TextScaler* textScaler) {
   assert((std::addressof(textScaler) == std::addressof(TextScaler::noScaling) ||
           !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
   std::optional<double> fontSize = std::nullopt;
@@ -823,7 +812,7 @@ UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
 ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<TextAlign>& textAlign,
     const std::optional<TextDirection>& textDirection,
-    std::shared_ptr<TextScaler> textScaler,
+    TextScaler* textScaler,
     const std::optional<std::string>& ellipsis,
     const std::optional<int64_t>& maxLines,
     const std::optional<TextHeightBehavior>& textHeightBehavior,
