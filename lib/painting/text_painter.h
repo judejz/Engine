@@ -1,32 +1,36 @@
 #ifndef TEXT_PAINTER_H
 #define TEXT_PAINTER_H
 
-#include <string>
-#include <cstdint>
 #include <cmath>
+#include <cstdint>
+#include <string>
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/ui/text.h"
+#include "flutter/lib/ui/uilocale.h"
+#include "inline_span.h"
+#include "text_scaler.h"
+#include "flutter/lib/foundation/utils.h"
 
 namespace keels {
+class StrutStyle;
 
 class PlaceholderDimensions {
-public:
-    PlaceholderDimensions(
-        Size size,
-        PlaceholderAlignment alignment,
-        double baselineOffset = 0.0,
-        TextBaseline baseline = TextBaseline::ALPHABETIC
-    );
+ public:
+  PlaceholderDimensions(Size size,
+                        PlaceholderAlignment alignment,
+                        double baselineOffset = 0.0,
+                        TextBaseline baseline = TextBaseline::ALPHABETIC);
 
-    static const PlaceholderDimensions empty;
-    Size size;
-    PlaceholderAlignment alignment;
-    double baselineOffset;
-    TextBaseline baseline;
-    bool operator==(const PlaceholderDimensions& other) const;
-    bool operator!=(const PlaceholderDimensions& other) const;
-    size_t hash() const;
-    std::string toString() const;
+  static const PlaceholderDimensions empty;
+  Size size;
+  PlaceholderAlignment alignment;
+  double baselineOffset;
+  TextBaseline baseline;
+  bool operator==(const PlaceholderDimensions& other) const;
+  bool operator!=(const PlaceholderDimensions& other) const;
+  size_t hash() const;
+  std::string toString() const;
 };
 
 /// How overflowing text should be handled.
@@ -34,17 +38,208 @@ public:
 /// A [TextOverflow] can be passed to [Text] and [RichText] via their
 /// [Text.overflow] and [RichText.overflow] properties respectively.
 enum class TextOverflow {
-    /// Clip the overflowing text to fix its container.
-    CLIP,
+  /// Clip the overflowing text to fix its container.
+  CLIP,
 
-    /// Fade the overflowing text to transparent.
-    FADE,
+  /// Fade the overflowing text to transparent.
+  FADE,
 
-    /// Use an ellipsis to indicate that the text has overflowed.
-    ELIPSIS,
+  /// Use an ellipsis to indicate that the text has overflowed.
+  ELIPSIS,
 
-    /// Render overflowing text outside of its container.
-    VISIBLE,
+  /// Render overflowing text outside of its container.
+  VISIBLE,
 };
-} // namespace keels
-#endif // TEXT_PAINTER_H
+
+enum TextWidthBasis {
+  /// multiline text will take up the full width given by the parent. For single
+  /// line text, only the minimum amount of width needed to contain the text
+  /// will be used. A common use case for this is a standard series of
+  /// paragraphs.
+  PARENT,
+
+  /// The width will be exactly enough to contain the longest line and no
+  /// longer. A common use case for this is chat bubbles.
+  LONGEST_LINE,
+};
+
+class LineCaretMetrics {
+ public:
+  Offset offset;
+  TextDirection writingDirection;
+
+  LineCaretMetrics(Offset off, TextDirection dir);
+
+  LineCaretMetrics shift(const Offset& delta) const;
+};
+
+class _TextLayout {
+ public:
+  _TextLayout(std::shared_ptr<Paragraph> paragraph,
+              TextDirection writingDirection,
+              const std::string& rawString);
+
+  bool getDebugDisposed() const { return paragraph->debugDisposed; }
+  double getWidth() const { return paragraph->width(); }
+  double getHeight() const { return paragraph->height(); }
+  double getMinIntrinsicLineExtent() const {
+    return paragraph->minIntrinsicWidth();
+  }
+  double getMaxIntrinsicLineExtent() const {
+    return paragraph->maxIntrinsicWidth();
+  }
+  double getLongestLine() const { return paragraph->longestLine(); }
+
+  double getDistanceToBaseline(TextBaseline baseline) const;
+
+  LineCaretMetrics getEndOfTextCaretMetrics() const;
+
+  std::shared_ptr<Paragraph> paragraph;
+  LineCaretMetrics computeEndOfTextCaretAnchorOffset() const;
+  double contentWidthFor(double minWidth,
+                         double maxWidth,
+                         TextWidthBasis widthBasis) const;
+
+ private:
+  TextDirection writingDirection;
+  std::string rawString;
+
+  mutable std::optional<LineCaretMetrics> originalEndOfTextCaretMetrics;
+};
+
+class TextPainterLayoutCacheWithOffset {
+ public:
+  TextPainterLayoutCacheWithOffset(std::shared_ptr<_TextLayout> layout,
+                                   double textAlignment,
+                                   double layoutMaxWidth,
+                                   double contentWidth);
+
+  double layoutMaxWidth;
+  std::shared_ptr<_TextLayout> layout;
+  double contentWidth;
+  double textAlignment;
+  int64_t previousCaretPositionKey;
+
+  Offset getPaintOffset() const;
+
+  std::shared_ptr<Paragraph> getParagraph() const;
+
+  bool resizeToFit(double minWidth, double maxWidth, TextWidthBasis widthBasis);
+
+  // ---- Cached Values ----
+  std::vector<TextBox> getInlinePlaceholderBoxes();
+  std::vector<LineMetrics> getLineMetrics();
+
+ private:
+  std::optional<std::vector<TextBox>> cachedInlinePlaceholderBoxes;
+  std::optional<std::vector<LineMetrics>> cachedLineMetrics;
+};
+
+class TextPainter {
+ public:
+  TextPainter(
+      std::shared_ptr<InlineSpan> text = nullptr,
+      TextAlign textAlign = TextAlign::START,
+      std::shared_ptr<TextDirection> textDirection = nullptr,
+      double textScaleFactor = 1.0,
+      std::shared_ptr<TextScaler> textScaler = std::make_shared<TextScaler>(
+          *const_cast<TextScaler*>(&TextScaler::noScaling)),
+      std::shared_ptr<int64_t> maxLines = nullptr,
+      std::shared_ptr<std::string> ellipsis = nullptr,
+      std::shared_ptr<Locale> locale = nullptr,
+      std::shared_ptr<StrutStyle> strutStyle = nullptr,
+      TextWidthBasis textWidthBasis = TextWidthBasis::PARENT,
+      std::shared_ptr<TextHeightBehavior> textHeightBehavior = nullptr);
+
+  /// The (potentially styled) text to paint.
+  ///
+  /// After this is set, you must call [layout] before the next call to [paint].
+  /// This and [textDirection] must be non-null before you call [layout].
+  ///
+  /// The [InlineSpan] this provides is in the form of a tree that may contain
+  /// multiple instances of [TextSpan]s and [WidgetSpan]s. To obtain a plain
+  /// text representation of the contents of this [TextPainter], use
+  /// [plainText].
+  std::shared_ptr<InlineSpan> getText() const;
+  void setText(const std::shared_ptr<InlineSpan>& value);
+
+  /// Returns a plain text version of the text to paint.
+  ///
+  /// This uses [InlineSpan.toPlainText] to get the full contents of all nodes
+  /// in the tree.
+  std::string getPlainText();
+
+  /// How the text should be aligned horizontally.
+  ///
+  /// After this is set, you must call [layout] before the next call to [paint].
+  ///
+  /// The [textAlign] property defaults to [TextAlign.start].
+  TextAlign getTextAlign() const;
+  void setTextAlign(TextAlign value);
+
+  /// The default directionality of the text.
+  ///
+  /// This controls how the [TextAlign.start], [TextAlign.end], and
+  /// [TextAlign.justify] values of [textAlign] are resolved.
+  ///
+  /// This is also used to disambiguate how to render bidirectional text. For
+  /// example, if the [text] is an English phrase followed by a Hebrew phrase,
+  /// in a [TextDirection.ltr] context the English phrase will be on the left
+  /// and the Hebrew phrase to its right, while in a [TextDirection.rtl]
+  /// context, the English phrase will be on the right and the Hebrew phrase on
+  /// its left.
+  ///
+  /// After this is set, you must call [layout] before the next call to [paint].
+  ///
+  /// This and [text] must be non-null before you call [layout].
+  std::shared_ptr<TextDirection> getTextDirection() const;
+  void setTextDirection(const std::shared_ptr<TextDirection>& value);
+
+  /// Marks this text painter's layout information as dirty and removes cached
+  /// information.
+  ///
+  /// Uses this method to notify text painter to relayout in the case of
+  /// layout changes in engine. In most cases, updating text painter properties
+  /// in framework will automatically invoke this method.
+  void markNeedsLayout();
+
+  /// Deprecated. Will be removed in a future version of Flutter. Use
+  /// [textScaler] instead.
+  ///
+  /// The number of font pixels for each logical pixel.
+  ///
+  /// For example, if the text scale factor is 1.5, text will be 50% larger than
+  /// the specified font size.
+  ///
+  /// After this is set, you must call [layout] before the next call to [paint].
+  void setTextScaleFactor(double value);
+  double getTextScaleFactor();
+
+ private:
+  std::shared_ptr<InlineSpan> text_;
+  TextAlign textAlign_;
+  std::shared_ptr<TextDirection> textDirection_;
+  std::shared_ptr<TextScaler> textScaler_;
+  std::shared_ptr<TextScaler> textScaler; // Deprecated
+  std::shared_ptr<int64_t> maxLines_;
+  std::shared_ptr<std::string> ellipsis_;
+  std::shared_ptr<Locale> locale_;
+  std::shared_ptr<StrutStyle> strutStyle_;
+  TextWidthBasis textWidthBasis_;
+  std::shared_ptr<TextHeightBehavior> textHeightBehavior_;
+
+  std::shared_ptr<std::string> cachedPlainText_;
+  std::shared_ptr<Paragraph> layoutTemplate_;
+  std::shared_ptr<TextPainterLayoutCacheWithOffset> layoutCache_;
+  std::shared_ptr<StackTrace> debugMarkNeedsLayoutCallStack_;
+
+
+  Paragraph createLayoutTemplate();
+
+  bool rebuildParagraphForPaint_ = true;
+
+  void disposeLayoutTemplate();
+};
+
+}  // namespace keels
+#endif  // TEXT_PAINTER_H

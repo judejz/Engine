@@ -455,6 +455,8 @@ class TextBox {
   TextDirection direction;
 };
 
+std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded);
+
 enum class TextAffinity { UPSTREAM, DOWNSTREAM };
 
 class TextPosition {
