@@ -3,6 +3,10 @@ namespace keels {
     
 const TextScaler& TextScaler::noScaling = *new LinearTextScaler(1.0);
 
+bool TextScaler::isNoScaling() const {
+    return this == &noScaling;
+}
+
 LinearTextScaler::LinearTextScaler(double textScaleFactor)
     : textScaleFactor(textScaleFactor) {
     assert(textScaleFactor >= 0);
@@ -45,6 +49,10 @@ int LinearTextScaler::getHashCode() const {
 
 std::string LinearTextScaler::toString() const {
     return textScaleFactor == 1.0 ? "no scaling" : "linear (" + std::to_string(textScaleFactor) + "x)";
+}
+
+std::shared_ptr<TextScaler> LinearTextScaler::linear(double textScaleFactor) {
+    return std::make_unique<LinearTextScaler>(textScaleFactor);
 }
 
 ClampedTextScaler::ClampedTextScaler(const TextScaler& scaler, double minScale, double maxScale)
