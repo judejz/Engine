@@ -94,6 +94,7 @@ if (enable_unittests) {
   }
   executable("foundation_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
     sources = [

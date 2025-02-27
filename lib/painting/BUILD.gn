@@ -152,6 +152,7 @@ if (enable_unittests) {
 
   executable("painting_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
     deps = [
       ":painting_unittests_lib",
       "$dart_src/runtime/bin:elf_loader",
