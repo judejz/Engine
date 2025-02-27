@@ -3,14 +3,11 @@
 
 #include "recognizer.h"
 #include "events.h"
+#include "velocity_tracker.h"
 #include <set>
 // #include <memory>
 // #include <functional>
 #include <chrono>
-
-// 发布版删除
-// #include "../ui/pointer.h"
-#include "velocity_tracker.h"
 
 namespace keels {
 

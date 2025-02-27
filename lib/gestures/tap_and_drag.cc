@@ -2,9 +2,6 @@
 #include <cmath>
 #include <cassert>
 
-// 发布版删除
-#include "../base/duration.h"
-
 namespace keels {
 //====================== BaseTapAndDragGestureRecognizer ======================//
 BaseTapAndDragGestureRecognizer::BaseTapAndDragGestureRecognizer(
