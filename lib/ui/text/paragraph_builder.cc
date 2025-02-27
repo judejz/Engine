@@ -163,7 +163,7 @@ void ParagraphBuilder::Create(Dart_Handle wrapper,
   res->AssociateWithDartWrapper(wrapper);
 }
 
-static fml::RefPtr<ParagraphBuilder> Create2(
+fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
     const std::vector<int32_t>& encoded,
     const std::vector<uint8_t>& strutData,
     const std::string& fontFamily,
@@ -709,6 +709,72 @@ void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
   }
 
   m_paragraph_builder_->PushStyle(style);
+}
+
+void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
+  std::vector<std::string> fullFontFamilies;
+  fullFontFamilies.push_back(style._fontFamily);
+  if (!style._fontFamilyFallback->empty()) {
+    fullFontFamilies.insert(fullFontFamilies.end(),
+                            style._fontFamilyFallback->begin(),
+                            style._fontFamilyFallback->end());
+  }
+  keels::Int32List encoded = style._encoded;
+
+  keels::TextLeadingDistribution finalLeadingDistribution =
+      style._leadingDistribution.value_or(
+          keels::TextLeadingDistribution::PROPORTIONAL);
+
+  encoded[0] |= static_cast<int32_t>(finalLeadingDistribution) << 0;
+
+  std::shared_ptr<keels::ByteData> encodedFontFeatures = nullptr;
+  std::vector<keels::FontFeature> fontFeatures;
+  if (style._fontFeatures.has_value()) {
+    fontFeatures = style._fontFeatures.value();
+  }
+  if (!fontFeatures.empty()) {
+    encodedFontFeatures = std::make_shared<keels::ByteData>(
+        fontFeatures.size() * keels::FontFeature::_kEncodedSize);
+    int byteOffset = 0;
+    for (const auto& feature : fontFeatures) {
+      auto constVec = (keels::ByteData::view(encodedFontFeatures, byteOffset,
+                                             keels::FontFeature::_kEncodedSize))
+                          .getBuffer();
+      std::vector<uint8_t> nonConstVec(constVec);
+      feature._encode(nonConstVec);
+      byteOffset += keels::FontFeature::_kEncodedSize;
+    }
+  }
+
+  std::shared_ptr<keels::ByteData> encodedFontVariations = nullptr;
+  std::vector<keels::FontVariation> fontVariations;
+  if (style._fontVariations.has_value()) {
+    fontVariations = style._fontVariations.value();
+  }
+  if (!fontVariations.empty()) {
+    encodedFontVariations = std::make_shared<keels::ByteData>(
+        fontVariations.size() * keels::FontVariation::_kEncodedSize);
+    int byteOffset = 0;
+    for (const auto& variation : fontVariations) {
+      auto constVec =
+          (keels::ByteData::view(encodedFontVariations, byteOffset,
+                                 keels::FontVariation::_kEncodedSize))
+              .getBuffer();
+      std::vector<uint8_t> nonConstVec(constVec);
+      variation._encode(nonConstVec);
+      byteOffset += keels::FontVariation::_kEncodedSize;
+    }
+  }
+
+  this->pushStyle2(
+      style._encoded, fullFontFamilies, style._fontSize.value_or(0.0),
+      style._letterSpacing.value_or(0.0), style._wordSpacing.value_or(0.0),
+      style._height.value_or(0.0), style._decorationThickness.value_or(0.0),
+      style._locale->toString(), style._background->_objects,
+      style._background->_data.getBuffer(), style._foreground->_objects,
+      style._foreground->_data.getBuffer(),
+      keels::UIShadow::_encodeShadows(style._shadows).getBuffer(),
+      encodedFontFeatures->getBuffer(), encodedFontVariations->getBuffer());
 }
 
 void ParagraphBuilder::pushStyle2(

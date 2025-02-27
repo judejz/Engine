@@ -24,10 +24,6 @@ class StrutStyle;
 class DiagnosticPropertiesBuilder;
 enum class TextOverflow;
 
-template <typename T>
-bool listEquals(const std::optional<std::vector<T>>& a,
-                const std::optional<std::vector<T>>& b) ;
-
 class TextStyle : public Diagnosticable {
  public:
   TextStyle(
@@ -186,12 +182,12 @@ class TextStyle : public Diagnosticable {
 
   UITextStyle getTextStyle(
       std::optional<double> textScaleFactor = std::nullopt,
-      const std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling);
+      TextScaler* textScaler = TextScaler::noScaling);
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,
       const std::optional<TextDirection>& textDirection = std::nullopt,
-      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling,
+      TextScaler* textScaler = TextScaler::noScaling,
       const std::optional<std::string>& ellipsis = std::nullopt,
       const std::optional<int64_t>& maxLines = std::nullopt,
       const std::optional<TextHeightBehavior>& textHeightBehavior =
