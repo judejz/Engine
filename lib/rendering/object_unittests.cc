@@ -8,7 +8,7 @@
 #include "flutter/lib/ui/compositing/scene_builder.h"
 
 namespace keels {
-// 实现类似 isA 的函数
+
 template<typename T>
 bool isSameType(const ContainerLayer& obj) {
     // [TODO] error: use of typeid requires -frtti
@@ -21,10 +21,6 @@ class TestRenderObject : public RenderObject {
   TestRenderObject(bool allowPaintBounds = false) : RenderObject() {
     this->allowPaintBounds = allowPaintBounds;
   }
- 
-  // bool isRepaintBoundary() override {
-  //   return false;
-  // }
  
   void debugAssertDoesMeetConstraints() const override { }
 
