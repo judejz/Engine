@@ -18,11 +18,13 @@ class PictureRecorder : public RefCountedDartWrappable<PictureRecorder> {
 
  public:
   static void Create(Dart_Handle wrapper);
+  static fml::RefPtr<PictureRecorder> Create2();
 
   ~PictureRecorder() override;
 
   sk_sp<DisplayListBuilder> BeginRecording(SkRect bounds);
   void endRecording(Dart_Handle dart_picture);
+  fml::RefPtr<Picture> endRecording2();
 
   void set_canvas(fml::RefPtr<Canvas> canvas) { canvas_ = std::move(canvas); }
 

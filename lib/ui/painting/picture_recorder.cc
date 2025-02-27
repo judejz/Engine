@@ -21,6 +21,10 @@ void PictureRecorder::Create(Dart_Handle wrapper) {
   res->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<PictureRecorder> PictureRecorder::Create2() {
+  return fml::MakeRefCounted<PictureRecorder>();
+}
+
 PictureRecorder::PictureRecorder() {}
 
 PictureRecorder::~PictureRecorder() {}
@@ -45,6 +49,22 @@ void PictureRecorder::endRecording(Dart_Handle dart_picture) {
   canvas_->Invalidate();
   canvas_ = nullptr;
   ClearDartWrapper();
+}
+
+fml::RefPtr<Picture> PictureRecorder::endRecording2() {
+  if (!canvas_) {
+    return nullptr;
+  }
+
+  auto display_list = display_list_builder_->Build();
+  display_list_builder_ = nullptr;
+
+  FML_DCHECK(display_list->has_rtree());
+  auto pic = Picture::Create(std::move(display_list));
+
+  canvas_->Invalidate();
+  canvas_ = nullptr;
+  return pic;
 }
 
 }  // namespace flutter

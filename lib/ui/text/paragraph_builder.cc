@@ -10,6 +10,8 @@
 #include "flutter/common/task_runners.h"
 #include "flutter/fml/logging.h"
 #include "flutter/fml/task_runner.h"
+#include "flutter/lib/ui/natives.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/text/font_collection.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
@@ -222,6 +224,64 @@ void decodeStrut(Dart_Handle strut_data,
   }
 }
 
+void decodeStrut(const std::vector<uint8_t> &strut_data,
+                 const std::vector<std::string>& strut_font_families,
+                 txt::ParagraphStyle& paragraph_style) {  // NOLINT
+  if (strut_data.empty()) {
+    return;
+  }
+
+  paragraph_style.strut_enabled = true;
+
+  const uint8_t* uint8_data = (const uint8_t*)(strut_data.data());
+  uint8_t mask = uint8_data[0];
+
+  // Data is stored in order of increasing size, eg, 8 bit ints will be before
+  // any 32 bit ints. In addition, the order of decoding is the same order
+  // as it is encoded, and the order is used to maintain consistency.
+  size_t byte_count = 1;
+  if (mask & kSFontWeightMask) {
+    paragraph_style.strut_font_weight =
+        static_cast<txt::FontWeight>(uint8_data[byte_count++]);
+  }
+  if (mask & kSFontStyleMask) {
+    paragraph_style.strut_font_style =
+        static_cast<txt::FontStyle>(uint8_data[byte_count++]);
+  }
+
+  paragraph_style.strut_half_leading = mask & kSLeadingDistributionMask;
+
+  std::vector<float> float_data;
+  float_data.resize((strut_data.size() - byte_count) / 4);
+  memcpy(float_data.data(),
+         (const char*)(strut_data.data()) + byte_count,
+         strut_data.size() - byte_count);
+  size_t float_count = 0;
+  if (mask & kSFontSizeMask) {
+    paragraph_style.strut_font_size = float_data[float_count++];
+  }
+  if (mask & kSHeightMask) {
+    paragraph_style.strut_height = float_data[float_count++];
+    paragraph_style.strut_has_height_override = true;
+  }
+  if (mask & kSLeadingMask) {
+    paragraph_style.strut_leading = float_data[float_count++];
+  }
+
+  // The boolean is stored as the last bit in the bitmask, as null
+  // and false have the same behavior.
+  paragraph_style.force_strut_height = mask & kSForceStrutHeightMask;
+
+  if (mask & kSFontFamilyMask) {
+    paragraph_style.strut_font_families = strut_font_families;
+  } else {
+    // Provide an empty font name so that the platform default font will be
+    // used.
+    paragraph_style.strut_font_families.push_back("");
+  }
+}
+
+
 ParagraphBuilder::ParagraphBuilder(
     Dart_Handle encoded_data,
     Dart_Handle strutData,
@@ -298,6 +358,85 @@ ParagraphBuilder::ParagraphBuilder(
                                         ->GetFontCollection();
 
   auto impeller_enabled = UIDartState::Current()->IsImpellerEnabled();
+  m_paragraph_builder_ = txt::ParagraphBuilder::CreateSkiaBuilder(
+      style, font_collection.GetFontCollection(), impeller_enabled);
+}
+
+
+ParagraphBuilder::ParagraphBuilder(
+    const std::vector<int32_t> &encoded,
+    const std::vector<uint8_t> strutData,
+    const std::string& fontFamily,
+    const std::vector<std::string>& strutFontFamilies,
+    double fontSize,
+    double height,
+    const std::u16string& ellipsis,
+    const std::string& locale) {
+  int32_t mask = 0;
+  txt::ParagraphStyle style;
+  {
+    mask = encoded[0];
+
+    if (mask & kPSTextAlignMask) {
+      style.text_align =
+          static_cast<txt::TextAlign>(encoded[kPSTextAlignIndex]);
+    }
+
+    if (mask & kPSTextDirectionMask) {
+      style.text_direction =
+          static_cast<txt::TextDirection>(encoded[kPSTextDirectionIndex]);
+    }
+
+    if (mask & kPSFontWeightMask) {
+      style.font_weight =
+          static_cast<txt::FontWeight>(encoded[kPSFontWeightIndex]);
+    }
+
+    if (mask & kPSFontStyleMask) {
+      style.font_style =
+          static_cast<txt::FontStyle>(encoded[kPSFontStyleIndex]);
+    }
+
+    if (mask & kPSFontFamilyMask) {
+      style.font_family = fontFamily;
+    }
+
+    if (mask & kPSFontSizeMask) {
+      style.font_size = fontSize;
+    }
+
+    if (mask & kPSHeightMask) {
+      style.height = height;
+      style.has_height_override = true;
+    }
+
+    if (mask & kPSTextHeightBehaviorMask) {
+      style.text_height_behavior = encoded[kPSTextHeightBehaviorIndex];
+    }
+
+    if (mask & kPSMaxLinesMask) {
+      style.max_lines = encoded[kPSMaxLinesIndex];
+    }
+  }
+
+  if (mask & kPSStrutStyleMask) {
+    decodeStrut(strutData, strutFontFamilies, style);
+  }
+
+  if (mask & kPSEllipsisMask) {
+    style.ellipsis = ellipsis;
+  }
+
+  if (mask & kPSLocaleMask) {
+    style.locale = locale;
+  }
+
+  
+  FontCollection& font_collection = ::keels::PlatformDispatcher::instance().platformConfiguration()
+                                        ->client()
+                                        ->GetFontCollection();
+
+  auto impeller_enabled = ::keels::_impellerEnabled;
   m_paragraph_builder_ = txt::ParagraphBuilder::CreateSkiaBuilder(
       style, font_collection.GetFontCollection(), impeller_enabled);
 }
@@ -516,6 +655,26 @@ Dart_Handle ParagraphBuilder::addText(const std::u16string& text) {
   return Dart_Null();
 }
 
+std::string ParagraphBuilder::addText2(const std::u16string& text) {
+  if (text.empty()) {
+    return "";
+  }
+
+  // Use ICU to validate the UTF-16 input.  Calling u_strToUTF8 with a null
+  // output buffer will return U_BUFFER_OVERFLOW_ERROR if the input is well
+  // formed.
+  const UChar* text_ptr = reinterpret_cast<const UChar*>(text.data());
+  UErrorCode error_code = U_ZERO_ERROR;
+  u_strToUTF8(nullptr, 0, nullptr, text_ptr, text.size(), &error_code);
+  if (error_code != U_BUFFER_OVERFLOW_ERROR) {
+    return "string is not well-formed UTF-16";
+  }
+
+  m_paragraph_builder_->AddText(text);
+
+  return "";
+}
+
 void ParagraphBuilder::addPlaceholder(double width,
                                       double height,
                                       unsigned alignment,
@@ -532,6 +691,12 @@ void ParagraphBuilder::build(Dart_Handle paragraph_handle) {
   Paragraph::Create(paragraph_handle, m_paragraph_builder_->Build());
   m_paragraph_builder_.reset();
   ClearDartWrapper();
+}
+
+fml::RefPtr<Paragraph> ParagraphBuilder::build2() {
+  auto ret =  fml::MakeRefCounted<Paragraph>(m_paragraph_builder_->Build());
+  m_paragraph_builder_.reset();;
+  return ret;
 }
 
 }  // namespace flutter

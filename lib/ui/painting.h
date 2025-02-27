@@ -572,7 +572,7 @@ static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
 class Image {
  public:
-  Image(std::shared_ptr<_Image> image, int64_t width, int64_t height);
+  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
 
   static std::optional<ImageEventCallback> onCreate;
   static std::optional<ImageEventCallback> onDispose;
@@ -602,7 +602,7 @@ class Image {
   bool getDisposed() const { return _disposed; }
   void setDisposed(bool disposed) { _disposed = disposed; }
 
-  std::shared_ptr<_Image> _image;
+  fml::RefPtr<_Image> _image;
 
  private:
   int64_t width;
@@ -611,7 +611,7 @@ class Image {
   std::shared_ptr<LifeStackTrace> _debugStack;
 };
 
-inline std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image);
+inline std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image);
 
 /// Callback signature for [decodeImageFromList].
 using ImageDecoderCallback = std::function<void(_Image*)>;
@@ -982,6 +982,9 @@ enum ClipOp {
 
 using _NativePictureRecorder = ::flutter::PictureRecorder;
 using _NativeCanvas = ::flutter::Canvas;
+using _NativePicture = ::flutter::Picture;
+
+using PictureRecorder = ::flutter::PictureRecorder;
 using Picture = ::flutter::Picture;
 using PictureEventCallback = std::function<void(const Picture&)>;
 
