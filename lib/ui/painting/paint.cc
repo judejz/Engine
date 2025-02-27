@@ -61,6 +61,10 @@ enum MaskFilterType { kNull, kBlur };
 Paint::Paint(Dart_Handle paint_objects, Dart_Handle paint_data)
     : paint_objects_(paint_objects), paint_data_(paint_data) {}
 
+Paint::Paint(std::vector<std::shared_ptr<std::any>> paint_objects2,
+             std::optional<std::vector<uint8_t>> paint_data2)
+    : paint_objects2_(paint_objects2), paint_data2_(paint_data2) {}
+
 const DlPaint* Paint::paint(DlPaint& paint,
                             const DisplayListAttributeFlags& flags) const {
   if (isNull()) {
@@ -238,6 +242,93 @@ void Paint::toDlPaint(DlPaint& paint) const {
     if (!Dart_IsNull(image_filter)) {
       ImageFilter* decoded =
           tonic::DartConverter<ImageFilter*>::FromDart(image_filter);
+      paint.setImageFilter(decoded->filter());
+    }
+  }
+
+  paint.setAntiAlias(uint_data[kIsAntiAliasIndex] == 0);
+
+  uint32_t encoded_color = uint_data[kColorIndex];
+  paint.setColor(DlColor(encoded_color ^ kColorDefault));
+
+  uint32_t encoded_blend_mode = uint_data[kBlendModeIndex];
+  uint32_t blend_mode = encoded_blend_mode ^ kBlendModeDefault;
+  paint.setBlendMode(static_cast<DlBlendMode>(blend_mode));
+
+  uint32_t style = uint_data[kStyleIndex];
+  paint.setDrawStyle(static_cast<DlDrawStyle>(style));
+
+  float stroke_width = float_data[kStrokeWidthIndex];
+  paint.setStrokeWidth(stroke_width);
+
+  float stroke_miter_limit = float_data[kStrokeMiterLimitIndex];
+  paint.setStrokeMiter(stroke_miter_limit + kStrokeMiterLimitDefault);
+
+  uint32_t stroke_cap = uint_data[kStrokeCapIndex];
+  paint.setStrokeCap(static_cast<DlStrokeCap>(stroke_cap));
+
+  uint32_t stroke_join = uint_data[kStrokeJoinIndex];
+  paint.setStrokeJoin(static_cast<DlStrokeJoin>(stroke_join));
+
+  paint.setInvertColors(uint_data[kInvertColorIndex] != 0);
+
+  switch (uint_data[kMaskFilterIndex]) {
+    case kNull:
+      break;
+    case kBlur:
+      DlBlurStyle blur_style =
+          static_cast<DlBlurStyle>(uint_data[kMaskFilterBlurStyleIndex]);
+      float sigma = SafeNarrow(float_data[kMaskFilterSigmaIndex]);
+      // Make could return a nullptr here if the values are NOP or
+      // do not make sense. We could interpret that as if there was
+      // no value passed from Dart at all (i.e. don't change the
+      // setting in the paint object as in the kNull branch right
+      // above here), but the maskfilter flag was actually set
+      // indicating that the developer "tried" to set a mask, so we
+      // should set the null value rather than do nothing.
+      paint.setMaskFilter(DlBlurMaskFilter::Make(blur_style, sigma));
+      break;
+  }
+}
+
+void Paint::toDlPaint2(DlPaint& paint) const {
+  if (isNull()) {
+    return;
+  }
+  FML_DCHECK(paint == DlPaint());
+
+  auto byte_data = paint_data2_.value();
+  FML_CHECK(byte_data.size() == kDataByteCount);
+
+  const uint32_t* uint_data = (const uint32_t*)(byte_data.data());
+  const float* float_data = (const float*)(byte_data.data());
+
+  std::vector<std::shared_ptr<std::any>> values(kObjectCount);
+  values = paint_objects2_;
+  if (!paint_objects2_.empty()) {
+    intptr_t length = paint_objects2_.size();
+    FML_CHECK(length == kObjectCount);
+
+    std::shared_ptr<std::any> shader = values[kShaderIndex];
+    if (!shader) {
+      std::shared_ptr<Shader> decoded =
+          std::any_cast<std::shared_ptr<Shader>>(shader);
+      auto sampling =
+          ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+      paint.setColorSource(decoded->shader(sampling));
+    }
+
+    std::shared_ptr<std::any> color_filter = values[kColorFilterIndex];
+    if (!color_filter) {
+      std::shared_ptr<ColorFilter> decoded =
+          std::any_cast<std::shared_ptr<ColorFilter>>(color_filter);
+      paint.setColorFilter(decoded->filter());
+    }
+
+    std::shared_ptr<std::any> image_filter = values[kImageFilterIndex];
+    if (!image_filter) {
+      std::shared_ptr<ImageFilter> decoded =
+          std::any_cast<std::shared_ptr<ImageFilter>>(image_filter);
       paint.setImageFilter(decoded->filter());
     }
   }
