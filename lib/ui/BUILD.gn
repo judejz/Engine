@@ -157,6 +157,8 @@ source_set("ui") {
     "text/paragraph.h",
     "text/paragraph_builder.cc",
     "text/paragraph_builder.h",
+    "tools.cc",
+    "tools.h",
     "ui_dart_state.cc",
     "ui_dart_state.h",
     "volatile_path_tracker.cc",
@@ -332,6 +334,36 @@ if (enable_unittests) {
     if (shell_enable_gl) {
       sources += [ "painting/image_decoder_unittests.cc" ]
 
+      deps += [ "//flutter/testing:opengl" ]
+    }
+  }
+
+  executable("ui_test") {
+    testonly = true
+
+    public_configs = [ "//flutter:export_dynamic_symbols" ]
+
+    sources = [
+      "ui_test.cc",
+      "ui_test2.cc",
+    ]
+
+    deps = [
+      ":ui",
+      ":ui_unittests_fixtures",
+      "$dart_src/runtime/bin:elf_loader",
+      "//flutter/common",
+      "//flutter/impeller",
+      "//flutter/lib/snapshot",
+      "//flutter/shell/common:shell_test_fixture_sources",
+      "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/testing:fixture_test",
+      "//flutter/third_party/tonic",
+    ]
+
+    # TODO(https://github.com/flutter/flutter/issues/63837): This test is hard-coded to use a TestGLSurface so it cannot run on fuchsia.
+    if (shell_enable_gl) {
       deps += [ "//flutter/testing:opengl" ]
     }
   }

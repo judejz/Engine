@@ -175,14 +175,11 @@ std::string SemanticsFlag::toString() const {
   return "SemanticsFlag." + name_;
 }
 
-StringAttribute::StringAttribute(const TextRange& range) : range(range) {}
-
-TextRange StringAttribute::getRange() const { return range; }
-
-SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {
-    flutter::NativeStringAttribute::initSpellOutStringAttribute2(
-        range.getStart(), range.getEnd());
-  }
+SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range)
+    : range(range) {
+  flutter::NativeStringAttribute::initSpellOutStringAttribute2(range.getStart(),
+                                                               range.getEnd());
+}
 
 std::shared_ptr<StringAttribute> SpellOutStringAttribute::copy(
     const TextRange& range) {
@@ -193,13 +190,14 @@ std::shared_ptr<StringAttribute> SpellOutStringAttribute::copy(
 }
 
 std::string SpellOutStringAttribute::toString() {
-  return "SpellOutStringAttribute(" + getRange().toString() + ")";
+  return "SpellOutStringAttribute(" + range.toString() + ")";
 }
 
-LocaleStringAttribute::LocaleStringAttribute(const TextRange& range, const Locale& locale)
-: StringAttribute(range), locale(locale) {
-flutter::NativeStringAttribute::initLocaleStringAttribute2(
-  range.getStart(), range.getEnd(), locale.toLanguageTag());
+LocaleStringAttribute::LocaleStringAttribute(const TextRange& range,
+                                             const Locale& locale)
+    : range(range), locale(locale) {
+  flutter::NativeStringAttribute::initLocaleStringAttribute2(
+      range.getStart(), range.getEnd(), locale.toLanguageTag());
 }
 
 std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(
@@ -211,7 +209,7 @@ std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(
 }
 
 std::string LocaleStringAttribute::toString() {
-  return "LocaleStringAttribute(" + getRange().toString() + "," +
+  return "LocaleStringAttribute(" + range.toString() + "," +
          getLocale().toString() + ")";
 }
 }  // namespace keels

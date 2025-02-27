@@ -1,5 +1,3 @@
-// #ifdef ENABLE_RUN_CAPSULE
-
 #include "flutter/lib/ui/text.h"
 #include <sstream>
 #include "flutter/lib/ui/channel_buffers.h"

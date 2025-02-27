@@ -40,14 +40,14 @@ public:
 
 class AttributedString {
 public:
-    AttributedString(const std::string& str, const std::vector<StringAttribute>& attrs = {});
+    AttributedString(const std::string& str, const std::vector<StringAttribute*>& attrs = {});
 
     const std::string& getString() const;
-    const std::vector<StringAttribute>& getAttributes() const;
+    const std::vector<StringAttribute*>& getAttributes() const;
 
 private:
     std::string string_;
-    std::vector<StringAttribute> attributes_;
+    std::vector<StringAttribute*> attributes_;
 };
 
 class SemanticsTag {

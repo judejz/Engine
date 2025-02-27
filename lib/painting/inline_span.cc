@@ -10,7 +10,7 @@ const InlineSpanSemanticsInformation InlineSpanSemanticsInformation::placeholder
 InlineSpanSemanticsInformation::InlineSpanSemanticsInformation(const std::string& text,
                                                                bool isPlaceholder,
                                                                const std::optional<std::string>& semanticsLabel,
-                                                               const std::vector<StringAttribute>& stringAttributes,
+                                                               const std::vector<StringAttribute*>& stringAttributes,
                                                                std::shared_ptr<GestureRecognizer> recognizer)
     : text_(text),
       semanticsLabel_(semanticsLabel),

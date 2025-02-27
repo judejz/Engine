@@ -26,6 +26,13 @@ class Vertices : public RefCountedDartWrappable<Vertices> {
                    Dart_Handle colors_handle,
                    Dart_Handle indices_handle);
 
+  static fml::RefPtr<Vertices> init2(
+      int vertex_mode,
+      const std::vector<float>& positions_handle,
+      const std::optional<std::vector<float>>& texture_coordinates_handle,
+      const std::optional<std::vector<int32_t>>& colors_handle,
+      const std::optional<std::vector<uint16_t>>& indices_handle);
+
   const DlVertices* vertices() const { return vertices_.get(); }
 
   void dispose();
