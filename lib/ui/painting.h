@@ -544,10 +544,10 @@ class Paint {
 
   bool operator==(const Paint& other) const;
 
- private:
   ::keels::ByteData _data = ::keels::ByteData(_kDataByteCount);
   std::vector<std::any> _objects;
 
+ private:
   std::string getStrokeCapString(StrokeCap cap) const;
   std::string getStrokeJoinString(StrokeJoin join) const;
   std::string getBlendModeString(BlendMode mode) const;

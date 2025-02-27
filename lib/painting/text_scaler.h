@@ -31,7 +31,9 @@ public:
 
     virtual TextScaler* clone() const = 0;
 
-    static std::shared_ptr<TextScaler> noScaling;
+    static TextScaler* noScaling;
+
+    bool isNoScaling() const;
 };
 
 class LinearTextScaler : public TextScaler {
@@ -55,6 +57,8 @@ public:
     bool isClamped() const override { return false; }
 
     TextScaler* clone() const override { return new LinearTextScaler(*this); }
+
+    static std::shared_ptr<TextScaler> linear(double textScaleFactor);
 
 private:
     double textScaleFactor;
