@@ -123,7 +123,7 @@ class FontFeature {
   CREATE_FONT_FEATURE_FUNCTION(tabularFigures, "tnum")
   CREATE_FONT_FEATURE_FUNCTION(slashedZero, "zero")
 
-  static constexpr int _kEncodedSize = 0;
+  static constexpr int64_t _kEncodedSize = 0;
 
   std::string getFeature() const { return feature; }
   int getValue() { return value; }
@@ -155,7 +155,7 @@ class FontVariation {
   static FontVariation width(double value);
   static FontVariation weight(double value);
 
-  static constexpr int _kEncodedSize = 0;
+  static constexpr int64_t _kEncodedSize = 0;
 
   void _encode(std::vector<uint8_t>& byteData) const;
 
@@ -308,7 +308,6 @@ class UITextStyle {
   size_t hashCode();
   std::string toString() const;
 
- private:
   std::vector<int32_t> _encoded;
   std::string _fontFamily;
   std::optional<std::vector<std::string>> _fontFamilyFallback;
@@ -348,7 +347,6 @@ class UIStrutStyle {
 
   size_t hashCode() const;
 
- private:
   ByteData _encoded;
   std::optional<std::string> _fontFamily;
   std::optional<std::vector<std::string>> _fontFamilyFallback;
@@ -391,7 +389,6 @@ class ParagraphStyle {
   const std::vector<int32_t>& encoded() const;
   TextLeadingDistribution leadingDistribution() const;
 
- private:
   std::vector<int32_t> _encoded;
   std::optional<std::string> _fontFamily;
   std::optional<double> _fontSize;
@@ -447,13 +444,14 @@ class TextBox {
   // To string function (similar to Dart's toString)
   std::string toString() const;
 
- private:
   double left;
   double top;
   double right;
   double bottom;
   TextDirection direction;
 };
+
+std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded);
 
 enum class TextAffinity { UPSTREAM, DOWNSTREAM };
 

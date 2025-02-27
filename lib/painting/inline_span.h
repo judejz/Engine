@@ -6,12 +6,14 @@
 #include <memory>
 #include <functional>
 #include <optional>
-#include "text_style.h"
+#include "basic_types.h"
 #include "flutter/lib/gestures/recognizer.h"
 #include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/ui/text.h"
 
 namespace keels {
+
+class TextStyle;
 
 class Accumulator {
 public:
@@ -73,7 +75,7 @@ public:
 
     virtual ~InlineSpan() = default;
 
-    virtual void build() = 0;
+    virtual void build() const = 0;
     virtual bool visitChildren(const InlineSpanVisitor& visitor) const = 0;
     virtual bool visitDirectChildren(const InlineSpanVisitor& visitor) const = 0;
 

@@ -23,10 +23,6 @@ constexpr double kDefaultFontSize = 14.0;
 class StrutStyle;
 class DiagnosticPropertiesBuilder;
 
-template <typename T>
-bool listEquals(const std::optional<std::vector<T>>& a,
-                const std::optional<std::vector<T>>& b) ;
-
 class TextStyle : public Diagnosticable {
  public:
   TextStyle(
