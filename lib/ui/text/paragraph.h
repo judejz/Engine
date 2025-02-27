@@ -83,7 +83,11 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
   size_t getNumberOfLines() const;
   int getLineNumberAt(size_t utf16Offset) const;
 
+  bool debugDisposed;
+
   void dispose();
+
+  
 
  private:
   std::unique_ptr<txt::Paragraph> m_paragraph_;

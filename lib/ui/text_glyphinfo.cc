@@ -115,4 +115,27 @@ std::string LineMetrics::toString() const {
          "lineNumber: " + std::to_string(lineNumber) + ")";
 }
 
+std::vector<LineMetrics> _computeLineMetrics(
+    const std::vector<double>& encoded) {
+  size_t count = encoded.size() / 9;
+  size_t position = 0;
+  std::vector<LineMetrics> metrics;
+  metrics.reserve(count);
+  for (size_t index = 0; index < count; index++) {
+    bool isValid = static_cast<bool>(encoded[position++] != 0.0);
+    double ascent = encoded[position++];
+    double descent = encoded[position++];
+    double unscaledAscent = encoded[position++];
+    double unscaledDescent = encoded[position++];
+    double baseline = encoded[position++];
+    double height = encoded[position++];
+    double width = encoded[position++];
+    int64_t startIndex = static_cast<int64_t>(encoded[position++]);
+    
+    metrics.emplace_back(LineMetrics(isValid, ascent, descent, unscaledAscent, unscaledDescent,
+                                    baseline, height, width, startIndex));
+}
+  return metrics;
+}
+
 }  // namespace keels

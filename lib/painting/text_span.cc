@@ -35,7 +35,7 @@ void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEnt
     }
 }
 
-void TextSpan::build() {
+void TextSpan::build() const {
     assert(debugAssertIsValid());
     // Placeholder; implement with ParagraphBuilder when integrating UI
 }

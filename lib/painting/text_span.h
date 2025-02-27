@@ -40,7 +40,7 @@ public:
     std::optional<Locale> locale() const { return locale_; }
     std::optional<bool> spellOut() const { return spellOut_; }
 
-    void build() override;
+    void build() const override;
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
