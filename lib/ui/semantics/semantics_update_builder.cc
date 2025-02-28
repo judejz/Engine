@@ -120,6 +120,96 @@ void SemanticsUpdateBuilder::updateNode(
   nodes_[id] = node;
 }
 
+void SemanticsUpdateBuilder::updateNode2(
+    int id,
+    int flags,
+    int actions,
+    int maxValueLength,
+    int currentValueLength,
+    int textSelectionBase,
+    int textSelectionExtent,
+    int platformViewId,
+    int scrollChildren,
+    int scrollIndex,
+    double scrollPosition,
+    double scrollExtentMax,
+    double scrollExtentMin,
+    double left,
+    double top,
+    double right,
+    double bottom,
+    double elevation,
+    double thickness,
+    std::string identifier,
+    std::string label,
+    const std::vector<NativeStringAttribute*>& labelAttributes,
+    std::string value,
+    const std::vector<NativeStringAttribute*>& valueAttributes,
+    std::string increasedValue,
+    const std::vector<NativeStringAttribute*>& increasedValueAttributes,
+    std::string decreasedValue,
+    const std::vector<NativeStringAttribute*>& decreasedValueAttributes,
+    std::string hint,
+    const std::vector<NativeStringAttribute*>& hintAttributes,
+    std::string tooltip,
+    int textDirection,
+    const std::vector<double>& transform,
+    const std::vector<int32_t>& childrenInTraversalOrder,
+    const std::vector<int32_t>& childrenInHitTestOrder,
+    const std::vector<int32_t>& localContextActions) {
+  FML_CHECK(scrollChildren == 0 ||
+            (scrollChildren > 0 && childrenInHitTestOrder.data()))
+      << "Semantics update contained scrollChildren but did not have "
+         "childrenInHitTestOrder";
+  SemanticsNode node;
+  node.id = id;
+  node.flags = flags;
+  node.actions = actions;
+  node.maxValueLength = maxValueLength;
+  node.currentValueLength = currentValueLength;
+  node.textSelectionBase = textSelectionBase;
+  node.textSelectionExtent = textSelectionExtent;
+  node.platformViewId = platformViewId;
+  node.scrollChildren = scrollChildren;
+  node.scrollIndex = scrollIndex;
+  node.scrollPosition = scrollPosition;
+  node.scrollExtentMax = scrollExtentMax;
+  node.scrollExtentMin = scrollExtentMin;
+  node.rect = SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top),
+                               SafeNarrow(right), SafeNarrow(bottom));
+  node.elevation = elevation;
+  node.thickness = thickness;
+  node.identifier = std::move(identifier);
+  node.label = std::move(label);
+  pushStringAttributes(node.labelAttributes, labelAttributes);
+  node.value = std::move(value);
+  pushStringAttributes(node.valueAttributes, valueAttributes);
+  node.increasedValue = std::move(increasedValue);
+  pushStringAttributes(node.increasedValueAttributes, increasedValueAttributes);
+  node.decreasedValue = std::move(decreasedValue);
+  pushStringAttributes(node.decreasedValueAttributes, decreasedValueAttributes);
+  node.hint = std::move(hint);
+  pushStringAttributes(node.hintAttributes, hintAttributes);
+  node.tooltip = std::move(tooltip);
+  node.textDirection = textDirection;
+  SkScalar scalarTransform[16];
+  for (int i = 0; i < 16; ++i) {
+    scalarTransform[i] = SafeNarrow(transform.data()[i]);
+  }
+  node.transform = SkM44::ColMajor(scalarTransform);
+  node.childrenInTraversalOrder =
+      std::vector<int32_t>(childrenInTraversalOrder.data(),
+                           childrenInTraversalOrder.data() +
+                               childrenInTraversalOrder.size());
+  node.childrenInHitTestOrder = std::vector<int32_t>(
+      childrenInHitTestOrder.data(),
+      childrenInHitTestOrder.data() + childrenInHitTestOrder.size());
+  node.customAccessibilityActions = std::vector<int32_t>(
+      localContextActions.data(),
+      localContextActions.data() + localContextActions.size());
+  nodes_[id] = node;
+}
+
 void SemanticsUpdateBuilder::updateCustomAction(int id,
                                                 std::string label,
                                                 std::string hint,

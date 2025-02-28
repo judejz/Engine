@@ -26,6 +26,7 @@ class EngineLayer : public RefCountedDartWrappable<EngineLayer> {
   }
 
   void dispose();
+  void dispose2();
 
   std::shared_ptr<flutter::ContainerLayer> Layer() const { return layer_; }
 
