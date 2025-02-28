@@ -271,11 +271,17 @@ void PlatformConfigurationNativeApi::Render(int64_t view_id,
                                             Scene* scene,
                                             double width,
                                             double height) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return;
+  }
   ::keels::PlatformDispatcher::instance().platformConfiguration()
          ->client()->Render(view_id, scene, width, height);
 }
 
 void PlatformConfigurationNativeApi::SetNeedsReportTimings(bool value) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return;
+  }
   return ::keels::PlatformDispatcher::instance().platformConfiguration()
          ->client()->SetNeedsReportTimings(value);
 }
@@ -396,14 +402,23 @@ Dart_Handle PlatformConfigurationNativeApi::GetPersistentIsolateData() {
 }
 
 void PlatformConfigurationNativeApi::ScheduleFrame() {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return;
+  }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->ScheduleFrame();
 }
 
 void PlatformConfigurationNativeApi::EndWarmUpFrame() {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return;
+  }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->EndWarmUpFrame();
 }
 
 void PlatformConfigurationNativeApi::UpdateSemantics(SemanticsUpdate* update) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return;
+  }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->UpdateSemantics(update);
 
 }
@@ -426,12 +441,18 @@ Dart_Handle PlatformConfigurationNativeApi::ComputePlatformResolvedLocale(
 
 std::vector<std::string> PlatformConfigurationNativeApi::ComputePlatformResolvedLocale2(
     const std::vector<std::string> &supportedLocalesData) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return {};
+  }
   return *::keels::PlatformDispatcher::instance().platformConfiguration()
           ->client()
           ->ComputePlatformResolvedLocale(supportedLocalesData);
 }
 
 std::string PlatformConfigurationNativeApi::DefaultRouteName() {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+    return "";
+  }
   return ::keels::PlatformDispatcher::instance().platformConfiguration()
          ->client()
          ->DefaultRouteName();

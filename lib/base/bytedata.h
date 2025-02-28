@@ -14,14 +14,27 @@ class ByteData {
   ByteData(size_t size = 0) : buffer(size, 0) {}
   ByteData(const std::vector<uint8_t>& d) : buffer(d) {}
   ByteData(std::vector<uint8_t>&& d) : buffer(std::move(d)) {}
-  ByteData& operator==(const std::vector<uint8_t>& d) {
+  ByteData& operator=(const std::vector<uint8_t>& d) {
     buffer = d;
     return *this;
   }
-  ByteData& operator==(std::vector<uint8_t>&& d) {
+  ByteData& operator=(std::vector<uint8_t>&& d) {
     buffer = std::move(d);
     return *this;
   }
+
+  bool operator==(const ByteData& other) const {
+    if(buffer.size() != other.buffer.size()) {
+      return false;
+    }
+    for(size_t i = 0; i < buffer.size(); i++) {
+      if(buffer[i] != other.buffer[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  bool operator!=(const ByteData& other) const { return !(*this == other); }
 
   void setInt8(size_t index, int8_t value) {
     if (index < buffer.size()) {

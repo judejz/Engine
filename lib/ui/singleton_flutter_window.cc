@@ -1,3 +1,4 @@
+#define FLUTTER_LIB_UI_SINGLETON_FLUTTER_WINDOW_CC_
 #include "flutter/lib/ui/singleton_flutter_window.h"
 
 namespace keels {
@@ -191,6 +192,8 @@ const PlatformMessageCallback& SingletonFlutterWindow::onPlatformMessage() const
 void SingletonFlutterWindow::setOnPlatformMessage(const PlatformMessageCallback& cb) {
     platformDispatcher.setOnPlatformMessage(cb);
 }
+
+auto window = std::make_unique<SingletonFlutterWindow>();
 
 
 }

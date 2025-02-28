@@ -322,12 +322,60 @@ std::string Color::toString() const {
 }
 
 bool Paint::operator==(const Paint& other) const {
-  return _objects == other._objects;
+  auto shader = _objects[_kShaderIndex];
+  auto otherShader = other._objects[_kShaderIndex];
+  if (shader.has_value() && otherShader.has_value()) {
+    auto shaderValue = std::any_cast<std::shared_ptr<Shader>>(shader);
+    auto otherShaderValue = std::any_cast<std::shared_ptr<Shader>>(otherShader);
+    if (shaderValue != otherShaderValue) {
+      return false;
+    }
+  }
+
+  auto color = _objects[_kColorIndex];
+  auto otherColor = other._objects[_kColorIndex];
+  if (color.has_value() && otherColor.has_value()) {
+    auto colorValue = std::any_cast<Color>(color);
+    auto otherColorValue = std::any_cast<Color>(otherColor);
+    if (colorValue != otherColorValue) {
+      return false;
+    }
+  }
+
+  auto colorFilter = _objects[_kColorFilterIndex];
+  auto otherColorFilter = other._objects[_kColorFilterIndex];
+  if (colorFilter.has_value() && otherColorFilter.has_value()) {
+    auto colorFilterValue =
+        std::any_cast<fml::RefPtr<_ColorFilter>>(colorFilter);
+    auto otherColorFilterValue =
+        std::any_cast<fml::RefPtr<_ColorFilter>>(otherColorFilter);
+    if (colorFilterValue != otherColorFilterValue) {
+      return false;
+    }
+  }
+
+  auto imageFilter = _objects[_kImageFilterIndex];
+  auto otherImageFilter = other._objects[_kImageFilterIndex];
+  if (imageFilter.has_value() && otherImageFilter.has_value()) {
+    auto imageFilterValue =
+        std::any_cast<fml::RefPtr<_ImageFilter>>(imageFilter);
+    auto otherImageFilterValue =
+        std::any_cast<fml::RefPtr<_ImageFilter>>(otherImageFilter);
+    if (imageFilterValue != otherImageFilterValue) {
+      return false;
+    }
+  }
+
+  // if (_data != other._data) {
+  //   return false;
+  // }
+
+  return true;
 }
 
-std::vector<std::shared_ptr<std::any>> Paint::_ensureObjectsInitialized() {
+std::vector<std::any> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
-    _objects = std::vector<std::shared_ptr<std::any>>(_kObjectCount, nullptr);
+    _objects = std::vector<std::any>(_kObjectCount, nullptr);
   }
   return _objects;
 }
@@ -452,7 +500,7 @@ void Paint::setFilterQuality(FilterQuality value) {
 }
 
 std::shared_ptr<Shader> Paint::getShader() const {
-  if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex]) {
+  if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex].has_value()) {
     // TODO： Exception
     // try {
     auto shader =
@@ -460,7 +508,8 @@ std::shared_ptr<Shader> Paint::getShader() const {
     return shader;
     // }
     // catch (const std::bad_any_cast& e) {
-    //   throw std::runtime_error("Object at _kShaderIndex is not a Shader");
+    //   throw std::runtime_error("Object at _kShaderIndex is not a
+    //   Shader");
     // }
   }
   return nullptr;
@@ -470,7 +519,8 @@ void Paint::setShader(std::shared_ptr<Shader> value) {
   // assert([&]() {
   //   if (value && value.value()->getDebugDisposed()) {
   //     return false;
-  //     // throw std::runtime_error("Attempted to set a disposed shader.");
+  //     // throw std::runtime_error("Attempted to set a disposed
+  //     shader.");
   //   }
   //   return true;
   // }());
@@ -485,61 +535,47 @@ void Paint::setShader(std::shared_ptr<Shader> value) {
     }
     return true;
   }());
-  _ensureObjectsInitialized()[_kShaderIndex] =
-      std::make_shared<std::any>(value);
+  _ensureObjectsInitialized()[_kShaderIndex] = value;
 }
 
-std::shared_ptr<_ColorFilter> Paint::getColorFilter() const {
-  if (_objects.size() > _kColorFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ColorFilter>>(
-            &_objects[_kColorFilterIndex])) {
+fml::RefPtr<_ColorFilter> Paint::getColorFilter() const {
+  if (_objects.size() > _kColorFilterIndex &&
+      _objects[_kColorFilterIndex].has_value()) {
+    if (auto nativeFilter = std::any_cast<fml::RefPtr<_ColorFilter>>(
+            _objects[_kColorFilterIndex])) {
       return nativeFilter;
     }
   }
   return nullptr;
 }
 
-void Paint::setColorFilter(std::shared_ptr<_ColorFilter> value) {
+void Paint::setColorFilter(fml::RefPtr<_ColorFilter> value) {
   // Setter: Convert ColorFilter to _ColorFilter and update
   // _objects[_kColorFilterIndex]
   // std::optional<_ColorFilter> nativeFilter = value;
 
-  if (!value) {
-    if (!_objects.empty()) {
-      _objects[_kColorFilterIndex] = nullptr;
-    }
-  } else {
+  if (value) {
     _ensureObjectsInitialized();
-    _objects[_kColorFilterIndex] = std::make_shared<std::any>(value);
+    _objects[_kColorFilterIndex] = value;
   }
 }
 
-std::shared_ptr<_ImageFilter> Paint::getImageFilter() const {
-  if (_objects.size() > _kImageFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
-            &_objects[_kImageFilterIndex])) {
+fml::RefPtr<_ImageFilter> Paint::getImageFilter() const {
+  if (_objects.size() > _kImageFilterIndex &&
+      _objects[_kImageFilterIndex].has_value()) {
+    if (auto nativeFilter = std::any_cast<fml::RefPtr<_ImageFilter>>(
+            _objects[_kImageFilterIndex])) {
       return nativeFilter;
     }
   }
   return nullptr;
 }
 
-void Paint::setImageFilter(std::shared_ptr<_ImageFilter> value) {
-  if (!value) {
-    if (_objects.size() > _kImageFilterIndex) {
-      _objects[_kImageFilterIndex] = nullptr;
-    }
-  } else {
+void Paint::setImageFilter(fml::RefPtr<_ImageFilter> value) {
+  if (value) {
     _ensureObjectsInitialized();
     if (_objects.size() > _kImageFilterIndex) {
-      if (auto existingFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
-              &_objects[_kImageFilterIndex])) {
-        if (existingFilter) {
-          _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
-        }
-      } else {
-        _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
-      }
+      _objects[_kImageFilterIndex] = value;
     }
   }
 }
@@ -920,7 +956,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
 std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
   std::promise<FrameInfo> promise;
   std::future<FrameInfo> future = promise.get_future();
-
+  
   std::string decodeError;
   codec->getNextFrame2([&promise, &decodeError](fml::RefPtr<_Image> image,
                                                 int64_t durationMilliseconds,
@@ -928,7 +964,8 @@ std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
     if (image.get() == nullptr) {
       if (error.empty()) {
         decodeError =
-            "Codec failed to produce an image, possibly due to invalid image "
+            "Codec failed to produce an image, possibly due to "
+            "invalid image "
             "data.";
       } else {
         decodeError = error;
@@ -977,9 +1014,10 @@ void decodeImageFromPixels(const Uint8List& pixels,
   auto bufferFuture = ImmutableBuffer::init2(pixels);
 
   fml::RefPtr<flutter::ImageDescriptor> descriptor =
-      flutter::ImageDescriptor::initRaw2(bufferFuture, width, height,
-                                         rowBytes.value(),
-                                         static_cast<int64_t>(format));
+      flutter::ImageDescriptor::initRaw2(
+          bufferFuture, width, height,
+          rowBytes.has_value() ? rowBytes.value() : -1,
+          static_cast<int64_t>(format));
 
   if (!allowUpscaling) {
     if (targetWidth != std::nullopt && targetWidth > descriptor->width()) {
@@ -1215,7 +1253,8 @@ std::string ColorFilter::toString() {
     case _kTypeSrgbToLinearGamma:
       return "ColorFilter.srgbToLinearGamma()";
     default:
-      return "Unknown ColorFilter type. This is an error. If you're seeing "
+      return "Unknown ColorFilter type. This is an error. If you're "
+             "seeing "
              "this, please file an issue at "
              "https://github.com/flutter/flutter/issues/new.";
   }

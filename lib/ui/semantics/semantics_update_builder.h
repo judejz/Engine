@@ -13,6 +13,10 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/tonic/typed_data/typed_list.h"
 
+namespace keels{
+  class StringAttribute;
+}
+
 namespace flutter {
 
 class SemanticsUpdateBuilder
@@ -94,15 +98,15 @@ class SemanticsUpdateBuilder
         double thickness,
         std::string identifier,
         std::string label,
-        const std::vector<NativeStringAttribute*>& labelAttributes,
+        const std::vector<::keels::StringAttribute*>& labelAttributes,
         std::string value,
-        const std::vector<NativeStringAttribute*>& valueAttributes,
+        const std::vector<::keels::StringAttribute*>& valueAttributes,
         std::string increasedValue,
-        const std::vector<NativeStringAttribute*>& increasedValueAttributes,
+        const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
         std::string decreasedValue,
-        const std::vector<NativeStringAttribute*>& decreasedValueAttributes,
+        const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
         std::string hint,
-        const std::vector<NativeStringAttribute*>& hintAttributes,
+        const std::vector<::keels::StringAttribute*>& hintAttributes,
         std::string tooltip,
         int textDirection,
         const std::vector<double>& transform,

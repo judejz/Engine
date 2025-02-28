@@ -17,11 +17,14 @@ class Paint {
  public:
   Paint() = default;
   Paint(Dart_Handle paint_objects, Dart_Handle paint_data);
-  Paint(const std::vector<std::shared_ptr<std::any>>& paint_objects2,
+  Paint(const std::vector<std::any>& paint_objects2,
         const std::optional<std::vector<uint8_t>>& paint_data2);
 
   const DlPaint* paint(DlPaint& paint,
                        const DisplayListAttributeFlags& flags) const;
+  
+  const DlPaint* paint2(DlPaint& paint,
+                        const DisplayListAttributeFlags& flags) const;
 
   void toDlPaint(DlPaint& paint) const;
   void toDlPaint2(DlPaint& paint) const;
@@ -37,7 +40,7 @@ class Paint {
   Dart_Handle paint_objects_;
   Dart_Handle paint_data_;
 
-  std::vector<std::shared_ptr<std::any>> paint_objects2_;
+  std::vector<std::any> paint_objects2_;
   std::optional<std::vector<uint8_t>> paint_data2_;
 };
 
