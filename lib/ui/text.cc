@@ -1129,6 +1129,10 @@ bool TextBox::operator==(const TextBox& other) const {
          bottom == other.bottom && direction == other.direction;
 }
 
+TextBox TextBox::fromLTRBD(double left, double top, double right, double bottom, TextDirection direction) {
+  return TextBox(left, top, right, bottom, direction);
+}
+
 size_t TextBox::hashCode() const {
   size_t hash = 0;
   hash ^= std::hash<double>{}(left) + 0x9e3779b9 + (hash << 6) + (hash >> 2);

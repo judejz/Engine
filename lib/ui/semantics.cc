@@ -175,41 +175,44 @@ std::string SemanticsFlag::toString() const {
   return "SemanticsFlag." + name_;
 }
 
-SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range)
-    : range(range) {
-  flutter::NativeStringAttribute::initSpellOutStringAttribute2(range.getStart(),
-                                                               range.getEnd());
-}
+StringAttribute::StringAttribute(const TextRange& range) : range(range) {}	
 
-std::shared_ptr<StringAttribute> SpellOutStringAttribute::copy(
-    const TextRange& range) {
-  std::shared_ptr<SpellOutStringAttribute> spellOutStringAttribute =
-      std::make_shared<SpellOutStringAttribute>(range);
-  return std::static_pointer_cast<keels::StringAttribute>(
-      spellOutStringAttribute);
-}
+TextRange StringAttribute::getRange() const { return range; }	
 
-std::string SpellOutStringAttribute::toString() {
-  return "SpellOutStringAttribute(" + range.toString() + ")";
-}
+SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {	
+    flutter::NativeStringAttribute::initSpellOutStringAttribute2(
+        range.getStart(), range.getEnd());
+  }
 
-LocaleStringAttribute::LocaleStringAttribute(const TextRange& range,
-                                             const Locale& locale)
-    : range(range), locale(locale) {
-  flutter::NativeStringAttribute::initLocaleStringAttribute2(
-      range.getStart(), range.getEnd(), locale.toLanguageTag());
-}
+std::shared_ptr<StringAttribute> SpellOutStringAttribute::copy(	
+    const TextRange& range) {	
+  std::shared_ptr<SpellOutStringAttribute> spellOutStringAttribute =	
+      std::make_shared<SpellOutStringAttribute>(range);	
+  return std::static_pointer_cast<keels::StringAttribute>(	
+      spellOutStringAttribute);	
+}	
 
-std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(
-    const TextRange& newRange) {
-  std::shared_ptr<LocaleStringAttribute> localeStringAttribute =
-      std::make_shared<LocaleStringAttribute>(newRange, getLocale());
-  return std::static_pointer_cast<keels::StringAttribute>(
-      localeStringAttribute);
-}
+std::string SpellOutStringAttribute::toString() {	
+  return "SpellOutStringAttribute(" + getRange().toString() + ")";	
+}	
 
-std::string LocaleStringAttribute::toString() {
-  return "LocaleStringAttribute(" + range.toString() + "," +
-         getLocale().toString() + ")";
+LocaleStringAttribute::LocaleStringAttribute(const TextRange& range, const Locale& locale)	
+: StringAttribute(range), locale(locale) {	
+flutter::NativeStringAttribute::initLocaleStringAttribute2(	
+  range.getStart(), range.getEnd(), locale.toLanguageTag());	
+
+}	
+
+std::shared_ptr<StringAttribute> LocaleStringAttribute::copy(	
+    const TextRange& newRange) {	
+  std::shared_ptr<LocaleStringAttribute> localeStringAttribute =	
+      std::make_shared<LocaleStringAttribute>(newRange, getLocale());	
+  return std::static_pointer_cast<keels::StringAttribute>(	
+      localeStringAttribute);	
+}	
+
+std::string LocaleStringAttribute::toString() {	
+  return "LocaleStringAttribute(" + getRange().toString() + "," +	
+         getLocale().toString() + ")";	
 }
 }  // namespace keels

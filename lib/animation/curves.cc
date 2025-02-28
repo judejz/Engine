@@ -16,4 +16,6 @@ const BounceInOutCurve bounceInOutCurve;
 const Threshold thresholdCurve(0.5);
 const ElasticInOutCurve elasticInOutCurve;
 const SawTooth sawToothCurve(5);
+
+const Cubic Curves::ease = Cubic(0.25, 0.1, 0.25, 1.0);
 } // namespace keels

@@ -24,6 +24,7 @@
 #include "flutter/lib/semantics/binding.h"
 #include "flutter/lib/semantics/semantics.h"
 #include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/animation/curves.h"
 
 namespace keels {
 
@@ -411,6 +412,9 @@ public:
     virtual std::string toString() const {
         return "<none>";
     }
+    virtual std::string getType() {
+        return "ParentData";
+    }
 
 protected:
     // [NOTE]: mustCallSuper
@@ -593,7 +597,7 @@ public:
     /// method, as in `super.dispose()`.
     ///
     /// The object is no longer usable after calling dispose.
-    void dispose();
+    virtual void dispose();
 
     /// Override to setup parent data correctly for your children.
     ///
@@ -996,7 +1000,7 @@ public:
     // //   SemanticsConfiguration config, 
     // //   Iterable<SemanticsNode> children, 
     // // ); 
-    void assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children);
+    virtual void assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children);
 
     // // Override this method to handle pointer events that hit this render object. 
     virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {}
@@ -1058,6 +1062,33 @@ public:
         // FIXME: 使用std::make_shared可能比直接new更高效，但需确保OffsetLayer构造函数可访问
         return oldLayer ? std::move(oldLayer) : std::make_shared<OffsetLayer>();
     }
+
+    /// Attempt to make (a portion of) this or a descendant [RenderObject] visible
+    /// on screen.
+    ///
+    /// If `descendant` is provided, that [RenderObject] is made visible. If
+    /// `descendant` is omitted, this [RenderObject] is made visible.
+    ///
+    /// The optional `rect` parameter describes which area of that [RenderObject]
+    /// should be shown on screen. If `rect` is null, the entire
+    /// [RenderObject] (as defined by its [paintBounds]) will be revealed. The
+    /// `rect` parameter is interpreted relative to the coordinate system of
+    /// `descendant` if that argument is provided and relative to this
+    /// [RenderObject] otherwise.
+    ///
+    /// The `duration` parameter can be set to a non-zero value to bring the
+    /// target object on screen in an animation defined by `curve`.
+    ///
+    /// See also:
+    ///
+    /// * [RenderViewportBase.showInViewport], which [RenderViewportBase] and
+    ///   [SingleChildScrollView] delegate this method to.
+    void showOnScreen(
+        std::shared_ptr<RenderObject> descendant,
+        std::optional<Rect> rect,
+        Duration duration = Duration::Zero(),
+        Curve curve = Curves::ease
+    );
 
 protected:
     // [TODO]
@@ -1158,7 +1189,7 @@ protected:
     /// }
     /// ```
     /// {@end-tool}
-    virtual void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) {
+    virtual void describeSemanticsConfiguration(SemanticsConfiguration& config) {
         // Nothing to do by default.
     }
 
@@ -1434,11 +1465,19 @@ public:
     std::shared_ptr<ChildType> nextSibling = nullptr;
 
     /// Clear the sibling pointers.
-    void detach() override;
+    void detach() override {
+        // Pointers to siblings must be nulled before detaching ParentData.
+        assert(previousSibling == nullptr && 
+            "Pointers to siblings must be nulled before detaching ParentData.");
+        assert(nextSibling == nullptr && 
+            "Pointers to siblings must be nulled before detaching ParentData.");
+            
+        ParentData::detach();
+    }
 };
 
 template <typename ChildType, typename ParentDataType>
-class ContainerRenderObjectMixin : public RenderObject {
+class ContainerRenderObjectMixin : virtual public RenderObject {
     static_assert(std::is_base_of<ContainerParentDataMixin<ChildType>, ParentDataType>::value, 
                   "ParentDataType must extend ContainerParentDataMixin<ChildType>");
     static_assert(std::is_base_of<RenderObject, ChildType>::value,
@@ -1453,57 +1492,261 @@ public:
     /// Does nothing if assertions are disabled.
     ///
     /// Always returns true.
-    bool debugValidateChild(std::shared_ptr<ChildType> child);
+    bool debugValidateChild(std::shared_ptr<ChildType> child) {
+        assert(([this, child]() -> bool {
+            if (std::static_pointer_cast<ChildType>(child) == nullptr) {
+                assert(false && "Child type mismatch");
+            }
+            return true;
+        })());
+        return true;
+    }
 
     /// Insert child into this render object's child list after the given child.
     ///
     /// If `after` is null, then this inserts the child at the start of the list,
     /// and the child becomes the new [firstChild].
-    void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr);
+    void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+        // [TODO] : assert需要进一步修改
+        // assert(child.get() != this && "A RenderObject cannot be inserted into itself.");
+        // assert(after.get() != this && "A RenderObject cannot be both parent and sibling.");
+        assert(child != after && "Cannot insert after itself.");
+        assert(child != _firstChild);
+        assert(child != _lastChild);
+    
+        // adoptChild(child.get());
+        adoptChild(child);
+        _insertIntoChildList(child, after);
+    }
 
     /// Append child to the end of this render object's child list.
-    void add(std::shared_ptr<ChildType> child);
+    void add(std::shared_ptr<ChildType> child) {
+        insert(child, _lastChild);
+    }
 
 
     /// Add all the children to the end of this render object's child list.
-    void addAll(std::vector<std::shared_ptr<ChildType>>& children);
+    void addAll(std::vector<std::shared_ptr<ChildType>>& children) {
+        if (!children.empty()) {
+            for (auto& child : children) {
+                add(child);
+            }
+        }
+    }
 
     /// Remove this child from the child list.
     ///
     /// Requires the child to be present in the child list.
-    void remove(std::shared_ptr<ChildType> child);
+    void remove(std::shared_ptr<ChildType> child) {
+        _removeFromChildList(child);
+        dropChild(child);
+    }
 
     /// Remove all children from this render object's child list.
     ///
     /// More efficient than removing them individually.
-    void removeAll();
+    void removeAll() {
+        std::shared_ptr<ChildType> child = _firstChild;
+        while (child) {
+            std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            std::shared_ptr<ChildType> next = childParentData->nextSibling;
+            childParentData->previousSibling = nullptr;
+            childParentData->nextSibling = nullptr;
+            
+            dropChild(child.get());
+            child = next;
+        }
+        _firstChild = nullptr;
+        _lastChild = nullptr;
+        _childCount = 0;
+    }
 
     /// Move the given `child` in the child list to be after another child.
     ///
     /// More efficient than removing and re-adding the child. Requires the child
     /// to already be in the child list at some position. Pass null for `after` to
     /// move the child to the start of the child list.
-    void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr);
+    void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+        assert(child.get() != this);
+        assert(after.get() != this);
+        assert(child != after);
+        assert(child->getParent() == this);
+        
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        assert(childParentData != nullptr);
+        
+        if (childParentData->previousSibling == after) {
+          return;
+        }
+        
+        _removeFromChildList(child);
+        _insertIntoChildList(child, after);
+        
+        markNeedsLayout();
+    }
 
-    void attach(PipelineOwner* owner) override;
-    void detach() override;
-    void redepthChildren() override;
-    void visitChildren(RenderObjectVisitor visitor) override;
+    void attach(PipelineOwner* owner) override {
+        RenderObject::attach(owner);
+        std::shared_ptr<ChildType> child = _firstChild;
+        while (child != nullptr) {
+          child->attach(owner);
+          std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+          assert(childParentData != nullptr);
+          child = childParentData->nextSibling;
+        }
+    }
+
+    void detach() override {
+        RenderObject::detach();
+        std::shared_ptr<ChildType> child = _firstChild;
+        while (child != nullptr) {
+          child->detach();
+          std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+          assert(childParentData != nullptr);
+          child = childParentData->nextSibling;
+        }
+    }
+
+    void redepthChildren() override {
+        std::shared_ptr<ChildType> child = _firstChild;
+        while (child != nullptr) {
+          redepthChild(child);
+          std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+          assert(childParentData != nullptr);
+          child = childParentData->nextSibling;
+        }
+    }
+
+    void visitChildren(RenderObjectVisitor visitor) override {
+        std::shared_ptr<ChildType> child = _firstChild;
+        while (child != nullptr) {
+            visitor(child);
+            std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            assert(childParentData != nullptr);
+            child = childParentData->nextSibling;
+        }
+    }
 
     // [TODO]: debug do not support now
     // std::vector<DiagnosticsNode> debugDescribeChildren() override;
+    std::shared_ptr<ChildType> getFirstChild() {return _firstChild;}
+    std::shared_ptr<ChildType> getLastChild() {return _lastChild;}
 
     /// The previous child before the given child in the child list.
-    std::shared_ptr<ChildType> childBefore(std::shared_ptr<ChildType> child);
+    std::shared_ptr<ChildType> childBefore(std::shared_ptr<ChildType> child) {
+        assert(child->getParent() == this);
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        assert(childParentData != nullptr);
+        return childParentData->previousSibling;
+    }
 
     /// The next child after the given child in the child list.
-    std::shared_ptr<ChildType> childAfter(std::shared_ptr<ChildType> child);
+    std::shared_ptr<ChildType> childAfter(std::shared_ptr<ChildType> child){
+        assert(child->getParent() == this);
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        assert(childParentData != nullptr);
+        return childParentData->nextSibling;
+    }
 
 protected:
-    bool _debugUltimatePreviousSiblingOf(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals = nullptr);
-    bool _debugUltimateNextSiblingOf(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals = nullptr);
-    void _insertIntoChildList(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr);
-    void _removeFromChildList(std::shared_ptr<ChildType> child);
+    bool _debugUltimatePreviousSiblingOf(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals = nullptr) {
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        while (childParentData->previousSibling != nullptr) {
+            assert(childParentData->previousSibling != child);
+            child = childParentData->previousSibling;
+            childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        }
+        return child == equals;
+    }
+
+    bool _debugUltimateNextSiblingOf(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> equals = nullptr) {
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        while (childParentData->nextSibling != nullptr) {
+            assert(childParentData->nextSibling != child);
+            child = childParentData->nextSibling;
+            childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        }
+        return child == equals;
+    }
+
+    void _insertIntoChildList(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        assert(childParentData->nextSibling == nullptr);
+        assert(childParentData->previousSibling == nullptr);
+    
+        _childCount += 1;
+        assert(_childCount > 0);
+    
+        if (after == nullptr) {
+            // insert at the start (_firstChild)
+            childParentData->nextSibling = _firstChild;
+            if (_firstChild != nullptr) {
+                std::shared_ptr<ParentDataType> firstChildParentData = 
+                    std::static_pointer_cast<ParentDataType>(_firstChild->parentData);
+                firstChildParentData->previousSibling = child;
+            }
+            _firstChild = child;
+            if (_lastChild == nullptr) {
+                _lastChild = child;
+            }
+        } else {
+            assert(_firstChild != nullptr);
+            assert(_lastChild != nullptr);
+            assert(_debugUltimatePreviousSiblingOf(after, _firstChild));
+            assert(_debugUltimateNextSiblingOf(after, _lastChild));
+    
+            std::shared_ptr<ParentDataType>afterParentData = 
+                std::static_pointer_cast<ParentDataType>(after->parentData);
+            if (afterParentData->nextSibling == nullptr) {
+                // insert at the end (_lastChild); we'll end up with two or more children
+                assert(after == _lastChild);
+                childParentData->previousSibling = after;
+                afterParentData->nextSibling = child;
+                _lastChild = child;
+            } else {
+                // insert in the middle; we'll end up with three or more children
+                // set up links from child to siblings
+                std::shared_ptr<ParentDataType> childPreviousSiblingParentData = afterParentData;
+                std::shared_ptr<ParentDataType> childNextSiblingParentData = 
+                    std::static_pointer_cast<ParentDataType>(afterParentData->nextSibling->parentData);
+                // set up links from siblings to child
+                childParentData->nextSibling = afterParentData->nextSibling;
+                childParentData->previousSibling = after;
+    
+                childPreviousSiblingParentData->nextSibling = child;
+                childNextSiblingParentData->previousSibling = child;
+    
+                assert(afterParentData->nextSibling == child);
+            }
+        }
+    }
+    
+    void _removeFromChildList(std::shared_ptr<ChildType> child) {
+        std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+        assert(_debugUltimatePreviousSiblingOf(child, _firstChild));
+        assert(_debugUltimateNextSiblingOf(child, _lastChild));
+        assert(_childCount > 0);
+    
+        if (childParentData->previousSibling) {
+            std::shared_ptr<ParentDataType> prevData = std::static_pointer_cast<ParentDataType>(
+                childParentData->previousSibling->parentData);
+            prevData->nextSibling = childParentData->nextSibling;
+        } else {
+            _firstChild = childParentData->nextSibling;
+        }
+    
+        if (childParentData->nextSibling) {
+            std::shared_ptr<ParentDataType> nextData = std::static_pointer_cast<ParentDataType>(
+                childParentData->nextSibling->parentData);
+            nextData->previousSibling = childParentData->previousSibling;
+        } else {
+            _lastChild = childParentData->previousSibling;
+        }
+    
+        childParentData->previousSibling = nullptr;
+        childParentData->nextSibling = nullptr;
+        --_childCount;
+    }
 
 private:
     int64_t _childCount = 0;
