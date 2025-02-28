@@ -316,7 +316,6 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
         pushLayer(layer, painter, offset, &offsetBounds);
         return layer;
     } else {
-        // [TODO] lib/painting/clip
         clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
             painter(*this, offset);
         });
@@ -338,9 +337,7 @@ std::shared_ptr<TransformLayer> PaintingContext::pushTransform(bool needsComposi
     if (needsCompositing) {
         auto layer = oldLayer ? oldLayer : std::make_shared<TransformLayer>(transform, offset);
         layer->setTransform(effectiveTransform);
-        // [TODO]: debug compile
-        // Rect tempRect = MatrixUtils::inverseTransformRect(effectiveTransform, _estimatedBounds);
-        Rect tempRect(0.0, 0.0, 0.0, 0.0);
+        Rect tempRect = MatrixUtils::inverseTransformRect(effectiveTransform, _estimatedBounds);
         pushLayer(layer, painter, offset, &tempRect);
         return layer;
     } else {
@@ -1571,10 +1568,9 @@ void RenderObject::markNeedsSemanticsUpdate() {
          false);
 
     bool mayProduceSiblingNodes = 
-        (_cachedSemanticsConfiguration != nullptr);
-        // [TODO] semantics.h
-        // && _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate()) ||
-        // _semanticsConfiguration()->getChildSemanticsConfigurationsDelegate();
+        (_cachedSemanticsConfiguration != nullptr
+            && _cachedSemanticsConfiguration->getChildSemanticsConfigurationsDelegate()) ||
+            _semanticsConfiguration()->getChildSemanticsConfigurationsDelegate();
 
     _cachedSemanticsConfiguration = nullptr;
 
@@ -2461,10 +2457,8 @@ std::shared_ptr<Rect> _SemanticsGeometry::_transformRect(std::shared_ptr<Rect> r
         return std::make_shared<Rect>(Rect::zero);
     }
 
-    // [TODO]: debug compile
-    // Rect a = MatrixUtils::inverseTransformRect(transform, *rect);
-    // return std::make_shared<Rect>(a);
-    return std::make_shared<Rect>(0.0, 0.0, 0.0, 0.0);
+    Rect a = MatrixUtils::inverseTransformRect(transform, *rect);
+    return std::make_shared<Rect>(a);
 }
 
 void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr<RenderObject>& parentFragmentOwner,

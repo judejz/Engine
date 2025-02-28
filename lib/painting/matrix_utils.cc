@@ -208,7 +208,7 @@ namespace keels {
         }
     }
 
-    Rect inverseTransformRect(const Matrix4& transform, const Rect& rect) {
+    Rect MatrixUtils::inverseTransformRect(const Matrix4& transform, const Rect& rect) {
         if (MatrixUtils::isIdentity(transform)) {
             return rect;
         }
@@ -219,8 +219,8 @@ namespace keels {
         return MatrixUtils::transformRect(invertedTransform, rect);
     }
 
-    Matrix4 createCylindricalProjectionTransform(
-            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::VERTICAL) {
+    Matrix4 MatrixUtils::createCylindricalProjectionTransform(
+            double radius, double angle, double perspective, Axis orientation) {
         assert(perspective >= 0 && perspective <= 1.0);
 
         Matrix4 result = Matrix4::identity();
@@ -242,7 +242,7 @@ namespace keels {
         return result;
     }
 
-    Matrix4 forceToPoint(const Offset& offset) {
+    Matrix4 MatrixUtils::forceToPoint(const Offset& offset) {
         Matrix4 m = Matrix4::identity();
         m.setRow(0, {0.0, 0.0, 0.0, offset.dx()});
         m.setRow(1, {0.0, 0.0, 0.0, offset.dy()});
