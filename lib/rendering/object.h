@@ -381,7 +381,7 @@ private:
 
 class _LocalSemanticsHandle: public SemanticsHandle { 
 public: 
-    /** 
+    /**
      * Constructs a _LocalSemanticsHandle with the given owner and listener. 
      * 
      * TODO(polina-c): stop duplicating code across disposables 
@@ -721,8 +721,8 @@ public:
 
     virtual bool sizedByParent() const { return false; }
 
-    virtual void performLayout() = 0;
-    virtual void performResize() = 0;
+    virtual void performLayout() {}
+    virtual void performResize() {}
 
     bool needsCompositing() const {
         assert(!_needsCompositingBitsUpdate); // make sure we don't use this bit when it is dirty 
@@ -939,7 +939,7 @@ public:
         return nullptr;
     }
 
-    virtual Rect getPaintBounds() const = 0;
+    virtual Rect getPaintBounds() const { return Rect(); }
 
     /// Bootstrap the semantics reporting mechanism by marking this node
     /// as needing a semantics update.
@@ -961,7 +961,7 @@ public:
     void sendSemanticsEvent(const SemanticsEvent& semanticsEvent);
 
     // // The bounding box of this render object's semantic information
-    virtual Rect getSemanticBounds() const = 0;
+    virtual Rect getSemanticBounds() const { return Rect(); }
 
     /// Removes all semantics from this render object and its descendants.
     ///
@@ -1613,6 +1613,27 @@ public:
 protected:
     std::shared_ptr<ChildType> _child;
 };
-
-
 } // namespace keels
+
+namespace std {
+    template <>
+    struct hash<keels::_LocalSemanticsHandle> {
+        std::size_t operator()(const keels::_LocalSemanticsHandle& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+
+    template <>
+    struct hash<keels::PipelineOwner> {
+        std::size_t operator()(const keels::PipelineOwner& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+
+    template <>
+    struct hash<keels::RenderObject> {
+        std::size_t operator()(const keels::RenderObject& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+} // namespace std

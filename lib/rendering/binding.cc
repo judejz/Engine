@@ -164,7 +164,7 @@ RendererBinding* RendererBinding::instance_ = nullptr;
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;
     if (kFlutterMemoryAllocationsEnabled) {
-        maybeDispatchObjectCreation();
+        maybeDispatchObjectCreation(nullptr);
     }
     _binding->addSemanticsEnabledListener(notifyListeners);
 }
