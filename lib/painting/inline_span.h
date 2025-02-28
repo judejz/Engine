@@ -67,6 +67,7 @@ enum class SpanType {
     Placeholder,
 };
 
+class TextStyle;
 class InlineSpan {
 public:
     explicit InlineSpan(const std::optional<std::shared_ptr<TextStyle>>& style = std::nullopt);
@@ -108,6 +109,9 @@ private:
     std::optional<std::shared_ptr<TextStyle>> style_;
 };
 
+// [TODO] : 待补充
+std::vector<std::shared_ptr<InlineSpanSemanticsInformation>> combineSemanticsInfo (
+    std::vector<std::shared_ptr<InlineSpanSemanticsInformation>> infoList);
 } // namespace keels
 
 #endif // INLINE_SPAN_H

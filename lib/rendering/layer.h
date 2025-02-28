@@ -785,10 +785,11 @@ public:
     // Returns a string representation of this object.
     std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::INFO) const;
 
+    bool debugLeaderCheckScheduled_ = false;
+
 private:
     std::shared_ptr<LeaderLayer> leader_;
     std::unordered_set<std::shared_ptr<LeaderLayer>> debugPreviousLeaders_;
-    bool debugLeaderCheckScheduled_ = false;
 
     // Schedules the check as post frame callback to make sure the [debugPreviousLeaders_] is empty.
     void debugScheduleLeadersCleanUpCheck();

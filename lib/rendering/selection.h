@@ -714,13 +714,13 @@ public:
     ///
     /// A [Selectable] must register with the [SelectionRegistrar] in order to
     /// receive selection events.
-    virtual void add(Selectable *selectable) = 0;
+    virtual void add(Selectable* selectable) = 0;
 
     /// Removes the [selectable] from the registrar.
     ///
     /// A [Selectable] must unregister itself if it is removed from the rendering
     /// tree.
-    virtual void remove(Selectable *selectable) = 0;
+    virtual void remove(Selectable* selectable) = 0;
 
     // Ensure proper cleanup for polymorphic classes
     virtual ~SelectionRegistrar() = default;
