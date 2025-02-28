@@ -89,6 +89,18 @@ void Canvas::saveLayer(double left,
   }
 }
 
+void Canvas::saveLayer2(const keels::Rect& rect,
+                       Paint& paint) {
+  SkRect bounds = SkRect::MakeLTRB(SafeNarrow(rect.left), SafeNarrow(rect.top),
+                                   SafeNarrow(rect.right), SafeNarrow(rect.bottom));
+  if (display_list_builder_) {
+    DlPaint dl_paint;
+    const DlPaint* save_paint = paint.paint(dl_paint, kSaveLayerWithPaintFlags);
+    FML_DCHECK(save_paint);
+    builder()->SaveLayer(&bounds, save_paint);
+  }
+}
+
 void Canvas::restore() {
   if (display_list_builder_) {
     builder()->Restore();
@@ -173,7 +185,13 @@ void Canvas::clipRect(double left,
   }
 }
 
-void Canvas::clipRRect(const RRect& rrect, bool doAntiAlias) {
+void Canvas::clipRect2(const keels::Rect& rect,
+                      DlCanvas::ClipOp clipOp,
+                       bool doAntiAlias) {
+  return clipRect(rect.left, rect.top, rect.right, rect.bottom, clipOp, doAntiAlias);
+}
+
+void Canvas::clipRRect(const flutter::RRect& rrect, bool doAntiAlias) {
   if (display_list_builder_) {
     builder()->ClipRRect(rrect.sk_rrect, DlCanvas::ClipOp::kIntersect,
                          doAntiAlias);
@@ -273,7 +291,7 @@ void Canvas::drawRect(double left,
   }
 }
 
-void Canvas::drawRRect(const RRect& rrect,
+void Canvas::drawRRect(const flutter::RRect& rrect,
                        Dart_Handle paint_objects,
                        Dart_Handle paint_data) {
   Paint paint(paint_objects, paint_data);
@@ -286,8 +304,8 @@ void Canvas::drawRRect(const RRect& rrect,
   }
 }
 
-void Canvas::drawDRRect(const RRect& outer,
-                        const RRect& inner,
+void Canvas::drawDRRect(const flutter::RRect& outer,
+                        const flutter::RRect& inner,
                         Dart_Handle paint_objects,
                         Dart_Handle paint_data) {
   Paint paint(paint_objects, paint_data);

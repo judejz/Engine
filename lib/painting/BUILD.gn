@@ -79,6 +79,7 @@ source_set("painting") {
     "paint_utilities.h",
     "paint_utilities.cc",
     "clip.h",
+    "clip.cc",
     "gradient.h",
     "gradient.cc",
     "basic_types.h",

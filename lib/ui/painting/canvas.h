@@ -8,6 +8,7 @@
 #include "flutter/display_list/dl_blend_mode.h"
 #include "flutter/display_list/dl_op_flags.h"
 #include "flutter/lib/ui/dart_wrapper.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/path.h"
 #include "flutter/lib/ui/painting/picture.h"
 #include "flutter/lib/ui/painting/picture_recorder.h"
@@ -17,6 +18,7 @@
 
 namespace flutter {
 class CanvasImage;
+class Paint;
 
 class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
   DEFINE_WRAPPERTYPEINFO();
@@ -43,6 +45,9 @@ class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
                  Dart_Handle paint_objects,
                  Dart_Handle paint_data);
 
+  void saveLayer2(const keels::Rect& rect,
+                       Paint& paint);
+
   void restore();
   int getSaveCount();
   void restoreToCount(int count);
@@ -60,7 +65,11 @@ class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
                 double bottom,
                 DlCanvas::ClipOp clipOp,
                 bool doAntiAlias = true);
-  void clipRRect(const RRect& rrect, bool doAntiAlias = true);
+  void clipRect2(const keels::Rect& rect,
+                 DlCanvas::ClipOp clipOp,
+                 bool doAntiAlias = true);
+
+  void clipRRect(const flutter::RRect& rrect, bool doAntiAlias = true);
   void clipPath(const CanvasPath* path, bool doAntiAlias = true);
   void getDestinationClipBounds(Dart_Handle rect_handle);
   void getLocalClipBounds(Dart_Handle rect_handle);
@@ -83,12 +92,12 @@ class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
                 Dart_Handle paint_objects,
                 Dart_Handle paint_data);
 
-  void drawRRect(const RRect& rrect,
+  void drawRRect(const flutter::RRect& rrect,
                  Dart_Handle paint_objects,
                  Dart_Handle paint_data);
 
-  void drawDRRect(const RRect& outer,
-                  const RRect& inner,
+  void drawDRRect(const flutter::RRect& outer,
+                  const flutter::RRect& inner,
                   Dart_Handle paint_objects,
                   Dart_Handle paint_data);
 
