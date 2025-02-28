@@ -38,10 +38,10 @@ class TestRenderObject : public RenderObject {
   }
  
   // 描述语义配置 
-  void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) override { 
+  void describeSemanticsConfiguration(SemanticsConfiguration& config) override { 
         // 调用基类的 describeSemanticsConfiguration 方法 
         RenderObject::describeSemanticsConfiguration(config); 
-        config->setSemanticBoundary(true); 
+        config.setIsSemanticBoundary(true); 
         describeSemanticsConfigurationCallCount++; 
     } 
 

@@ -14,6 +14,9 @@ public:
 };
 
 TEST(LayerTest, updateSubtreeNeedsAddToSceneAlwaysNeedsAddToScene) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto a = std::make_shared<ContainerLayer>();
     auto b = std::make_shared<ContainerLayer>();
     auto c = std::make_shared<ContainerLayer>();
@@ -57,9 +60,13 @@ TEST(LayerTest, updateSubtreeNeedsAddToSceneAlwaysNeedsAddToScene) {
     EXPECT_TRUE(d->getDebugSubtreeNeedsAddToScene().value());
     EXPECT_FALSE(e->getDebugSubtreeNeedsAddToScene().value());
     EXPECT_FALSE(f->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, updateSubtreeNeedsAddToSceneNeedsAddToScene) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto a = std::make_shared<ContainerLayer>();
     auto b = std::make_shared<ContainerLayer>();
     auto c = std::make_shared<ContainerLayer>();
@@ -115,9 +122,13 @@ TEST(LayerTest, updateSubtreeNeedsAddToSceneNeedsAddToScene) {
     EXPECT_FALSE(e->getDebugSubtreeNeedsAddToScene().value());
     EXPECT_FALSE(f->getDebugSubtreeNeedsAddToScene().value());
     EXPECT_TRUE(g->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, followerLayersAreAlwaysDirty) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto link = std::make_shared<LayerLink>();
     auto leaderLayer = std::make_shared<LeaderLayer>(link);
     auto followerLayer = std::make_shared<FollowerLayer>(link);
@@ -126,9 +137,13 @@ TEST(LayerTest, followerLayersAreAlwaysDirty) {
     leaderLayer->updateSubtreeNeedsAddToScene();
     followerLayer->updateSubtreeNeedsAddToScene();
     EXPECT_TRUE(followerLayer->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, leaderLayersNotDirtyWhenConnectedToFollowerLayer) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto root = std::make_shared<ContainerLayer>();
     int tmp = 1;
     root->attach(&tmp);
@@ -145,9 +160,13 @@ TEST(LayerTest, leaderLayersNotDirtyWhenConnectedToFollowerLayer) {
     leaderLayer->updateSubtreeNeedsAddToScene();
     followerLayer->updateSubtreeNeedsAddToScene();
     EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, leaderLayersAreNotDirtyWhenAllFollowersDisconnects) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto root = std::make_shared<ContainerLayer>();
     int tmp = 1;
     root->attach(&tmp);
@@ -176,6 +195,7 @@ TEST(LayerTest, leaderLayersAreNotDirtyWhenAllFollowersDisconnects) {
     leaderLayer->debugMarkClean();
     leaderLayer->updateSubtreeNeedsAddToScene();
     EXPECT_FALSE(leaderLayer->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, depthFirstIterateChildren) {
@@ -253,12 +273,16 @@ TEST(LayerTest, depthFirstIterateChildren) {
 }
 
 void checkNeedsAddToScene(std::shared_ptr<Layer> layer, std::function<void()> mutateCallback) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     layer->debugMarkClean();
     layer->updateSubtreeNeedsAddToScene();
     EXPECT_FALSE(layer->getDebugSubtreeNeedsAddToScene().value());
     mutateCallback();
     layer->updateSubtreeNeedsAddToScene();
     EXPECT_TRUE(layer->getDebugSubtreeNeedsAddToScene().value());
+#endif
 }
 
 TEST(LayerTest, OffsetLayerTriggersNeedsAddToScene) {
@@ -346,6 +370,9 @@ TEST(LayerTest, ColorFilterLayerTriggersNeedsAddToScene) {
 }
 
 TEST(LayerTest, PictureLayerNotCallDisposeUnlessRefcountIs0) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto layer = std::make_shared<PictureLayer>(Rect::zero);
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
     layer->dispose();
@@ -354,23 +381,20 @@ TEST(LayerTest, PictureLayerNotCallDisposeUnlessRefcountIs0) {
     layer = std::make_shared<PictureLayer>(Rect::zero);
     LayerHandle<PictureLayer> handle(layer);
     EXPECT_EQ(layer->getDebugHandleCount(), 1);
-    #ifdef NDEBUG
-        // GTEST_SKIP() << "This test is skipped in release mode.";
-    #else
-        EXPECT_DEATH(layer->dispose(),""); // 断言失败
-    #endif
+    
+    EXPECT_DEATH(layer->dispose(),""); // 断言失败
     handle.setLayer(nullptr);
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
     EXPECT_TRUE(layer->getDebugDisposed());
     // already disposed.
-    #ifdef NDEBUG
-        // GTEST_SKIP() << "This test is skipped in release mode.";
-    #else
-        EXPECT_DEATH(layer->dispose(),""); // 断言失败
-    #endif
+    EXPECT_DEATH(layer->dispose(),""); // 断言失败
+#endif
 }
 
 TEST(LayerTest, LayerAppendOrRemoveIncreasesOrDecreasesHandleCount) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto layer = std::make_shared<PictureLayer>(Rect::zero);
     auto parent = std::make_shared<ContainerLayer>();
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
@@ -382,6 +406,7 @@ TEST(LayerTest, LayerAppendOrRemoveIncreasesOrDecreasesHandleCount) {
     layer->remove();
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
     EXPECT_TRUE(layer->getDebugDisposed());
+#endif
 }
 
 class ConcreteLayer : public Layer {
@@ -390,6 +415,9 @@ public:
 };
 
 TEST(LayerTest, LayerHandleDisposesTheLayer) {
+#ifdef NDEBUG
+    GTEST_SKIP() << "This test is skipped in release mode.";
+#else
     auto layer = std::make_shared<ConcreteLayer>();
     auto layer2 = std::make_shared<ConcreteLayer>();
     EXPECT_EQ(layer->getDebugHandleCount(), 0);
@@ -419,11 +447,8 @@ TEST(LayerTest, LayerHandleDisposesTheLayer) {
     EXPECT_EQ(layer2->getDebugHandleCount(), 0);
     EXPECT_TRUE(layer2->getDebugDisposed());
 
-    #ifdef NDEBUG
-        // GTEST_SKIP() << "This test is skipped in release mode.";
-    #else
-        EXPECT_DEATH(holder.setLayer(layer),""); // 断言失败
-    #endif
+    EXPECT_DEATH(holder.setLayer(layer),""); // 断言失败
+#endif
 }
 
 // [TODO] Path::Create2 can not be used isolated

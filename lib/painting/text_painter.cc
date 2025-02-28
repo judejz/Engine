@@ -47,4 +47,110 @@ std::string PlaceholderDimensions::toString() const {
             return "PlaceholderDimensions(unknown)";
     }
 }
+
+void TextPainter::dispose() {
+    // [TODO]
+}
+
+std::shared_ptr<InlineSpan> TextPainter::getText() {
+    return _text;
+}
+
+void TextPainter::setText(std::shared_ptr<InlineSpan> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _text = value;
+}
+
+std::shared_ptr<TextAlign> TextPainter::getTextAlign() {
+    return _textAlign;
+}
+
+void TextPainter::setTextAlign(std::shared_ptr<TextAlign> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _textAlign = value;
+}
+
+TextDirection TextPainter::getTextDirection() {
+    return _textDirection;
+}
+
+void TextPainter::setTextDirection(TextDirection value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _textDirection = value;
+}
+
+std::optional<std::string> TextPainter::getEllipsis() {
+    return _ellipsis;
+}
+
+void TextPainter::setEllipsis(std::optional<std::string> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _ellipsis = value;
+}
+
+double TextPainter::getTextScaleFactor() {
+    return getTextScaler()->getTextScaleFactor();
+}
+
+std::shared_ptr<TextScaler> TextPainter::getTextScaler() {
+    return _textScaler;
+}
+
+void TextPainter::setTextScaler(std::shared_ptr<TextScaler> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _textScaler = value;
+}
+
+std::optional<int64_t> TextPainter::getMaxLines() {
+    return _maxLines;
+}
+
+void TextPainter::setMaxLines(std::optional<int64_t> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _maxLines = value;
+}
+
+std::shared_ptr<Locale> TextPainter::getLocale() {
+    return _locale;
+}
+
+void TextPainter::setLocale(std::shared_ptr<Locale> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _locale = value;
+}
+
+std::shared_ptr<StrutStyle> TextPainter::getStrutStyle() {
+    return _strutStyle;
+}
+
+void TextPainter::setStrutStyle(std::shared_ptr<StrutStyle> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _strutStyle = value;
+}
+
+std::shared_ptr<TextWidthBasis> TextPainter::getTextWidthBasis() {
+    return _textWidthBasis;
+}
+
+void TextPainter::setTextWidthBasis(std::shared_ptr<TextWidthBasis> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _textWidthBasis = value;
+}
+
+std::shared_ptr<TextHeightBehavior> TextPainter::getTextHeightBehavior() {
+    return _textHeightBehavior;
+}
+
+void TextPainter::setTextHeightBehavior(std::shared_ptr<TextHeightBehavior> value) {
+    // [TODO] 需要完善，当前只是简单mock
+    _textHeightBehavior = value;
+}
+
+void TextPainter::setPlaceholderDimensions(std::vector<PlaceholderDimensions>) {
+    // [TODO]
+}
+
+void TextPainter::layout(double minWidth, double maxWidth) {
+    // [TODO]
+}
 } // namespace keels

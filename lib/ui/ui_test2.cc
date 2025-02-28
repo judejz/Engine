@@ -34,27 +34,27 @@ TEST(UI_TEST, sendSemanticsUpdate) {
 
   std::string identifier = "identifier";
   std::string label = "label";
-  std::vector<StringAttribute*> labelAttributes = {
+  std::vector<NativeStringAttribute*> labelAttributes = {
       new SpellOutStringAttribute(TextRange(1, 2)),
   };
 
   std::string value = "value";
-  std::vector<StringAttribute*> valueAttributes = {
+  std::vector<NativeStringAttribute*> valueAttributes = {
       new SpellOutStringAttribute(TextRange(2, 3)),
   };
 
   std::string increasedValue = "increasedValue";
-  std::vector<StringAttribute*> increasedValueAttributes = {
+  std::vector<NativeStringAttribute*> increasedValueAttributes = {
       new SpellOutStringAttribute(TextRange(4, 5)),
   };
 
   std::string decreasedValue = "decreasedValue";
-  std::vector<StringAttribute*> decreasedValueAttributes = {
+  std::vector<NativeStringAttribute*> decreasedValueAttributes = {
       new SpellOutStringAttribute(TextRange(5, 6)),
   };
 
   std::string hint = "hint";
-  std::vector<StringAttribute*> hintAttributes = {
+  std::vector<NativeStringAttribute*> hintAttributes = {
       new LocaleStringAttribute(TextRange(0, 1), Locale("en")),
   };
 
