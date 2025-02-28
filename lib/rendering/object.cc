@@ -11,11 +11,11 @@ _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback 
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations::instance().dispatchObjectCreated( 
-            "package:flutter/rendering.dart",  
-            "_LocalSemanticsHandle", 
-            this 
-        ); 
+        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectCreated(
+            "package:flutter/rendering.dart",
+            "_LocalSemanticsHandle",
+            *this
+        );
     } 
  
     if (listener) { 
@@ -29,7 +29,7 @@ void _LocalSemanticsHandle::dispose() {
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations::instance().dispatchObjectDisposed(this); 
+        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectDisposed(*this);
     } 
  
     if (listener) { 
@@ -316,9 +316,9 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
         return layer;
     } else {
         // [TODO] lib/painting/clip
-        clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
-            painter(*this, offset);
-        });
+        // clipPathAndPaint(offsetClipPath, clipBehavior, offsetBounds, [this, &painter, &offset]() {
+        //     painter(*this, offset);
+        // });
         return nullptr;
     }
 }
@@ -377,10 +377,10 @@ PipelineOwner::PipelineOwner(
     onSemanticsUpdate(onSemanticsUpdate),
     onSemanticsOwnerDisposed(onSemanticsOwnerDisposed) {
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations::instance().dispatchObjectCreated(
+        FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectCreated(
             "package:flutter/rendering.dart",
             "PipelineOwner",
-            this
+            *this
         );
     }
 }
@@ -700,7 +700,7 @@ void PipelineOwner::dispose() {
     assert(_manifold == nullptr);
     assert(_debugParent == nullptr);
 
-    FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
+    FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectDisposed(*this);
 
     if (_semanticsOwner) {
         // [TODO] semanticsOwner in semantics
@@ -758,11 +758,11 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 
 RenderObject::RenderObject(RenderObjectKind kind)  : renderObjectKind(kind) {
   if (kFlutterMemoryAllocationsEnabled) { 
-    FlutterMemoryAllocations::instance().dispatchObjectCreated( 
-        _flutterRenderingLibrary, 
-        "RenderObject", 
-        this 
-    ); 
+    FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectCreated(
+        _flutterRenderingLibrary,
+        "RenderObject",
+        *this
+    );
   } 
   _needsCompositing = isRepaintBoundary() || alwaysNeedsCompositing(); 
   _wasRepaintBoundary = isRepaintBoundary(); 
@@ -784,7 +784,7 @@ void RenderObject::dispose()
 {
     assert(!_debugDisposed && "Double dispose detected");
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
+        FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectDisposed(*this);
     }
     _layerHandle.setLayer(nullptr);
 

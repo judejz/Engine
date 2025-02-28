@@ -78,4 +78,8 @@ namespace keels {
             onDispose_();
         }
     }
+
+    bool SemanticsHandle::operator==(const SemanticsHandle& other) const {
+        return this == &other;
+    }
 }

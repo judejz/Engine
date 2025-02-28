@@ -17,6 +17,8 @@ public:
     explicit SemanticsHandle(std::function<void()> onDispose);
     void dispose();
 
+    bool operator==(const SemanticsHandle& other) const;
+
 private:
     std::function<void()> onDispose_;
 };
@@ -76,4 +78,12 @@ private:
 
 }
 
+namespace std {
+    template <>
+    struct hash<keels::SemanticsHandle> {
+        std::size_t operator()(const keels::SemanticsHandle& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+} // namespace std
 #endif // FLUTTER_LIB_SEMANTICS_BINDING_H

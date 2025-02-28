@@ -1,8 +1,13 @@
 #ifndef FLUTTER_LIB_FOUNDATION_PLATFORM_H_
 #define FLUTTER_LIB_FOUNDATION_PLATFORM_H_
 
+#include "constants.h"
+
 #include <string>
 #include <unordered_map>
+#include <iostream>
+#include <cassert>
+#include <optional>
 
 namespace keels {
     enum class TargetPlatform {
@@ -34,6 +39,23 @@ namespace keels {
 
     TargetPlatform getDefaultTargetPlatform();
 
+    std::string getOperationSystem();
+
     extern std::optional<TargetPlatform> debugDefaultTargetPlatformOverride_;
+
+    void setDebugDefaultTargetPlatformOverride();
+
+    class Platform {
+    public:
+        static std::string getOperationSystem();
+
+        static bool isLinux();
+        static bool isMacOS();
+        static bool isWindows();
+        static bool isAndroid();
+        static bool isIOS();
+        static bool isFuchsia();
+        static bool isOhos();
+    };
 } // namespace keels
 #endif // FLUTTER_LIB_FOUNDATION_PLATFORM_H_

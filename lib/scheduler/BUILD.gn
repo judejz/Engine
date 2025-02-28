@@ -75,6 +75,7 @@ if (enable_unittests) {
       ":scheduler_fixtures",
       "//flutter/common",
       "//flutter/testing",
+      "//flutter/testing:dart",
     ]
   }
 }
