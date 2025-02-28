@@ -61,7 +61,7 @@ enum MaskFilterType { kNull, kBlur };
 Paint::Paint(Dart_Handle paint_objects, Dart_Handle paint_data)
     : paint_objects_(paint_objects), paint_data_(paint_data) {}
 
-Paint::Paint(const std::vector<std::shared_ptr<std::any>>& paint_objects2,
+Paint::Paint(const std::vector<std::any>& paint_objects2,
              const std::optional<std::vector<uint8_t>>& paint_data2)
     : paint_objects2_(paint_objects2), paint_data2_(paint_data2) {}
 
@@ -131,6 +131,131 @@ const DlPaint* Paint::paint(DlPaint& paint,
       } else {
         ImageFilter* decoded =
             tonic::DartConverter<ImageFilter*>::FromDart(image_filter);
+        paint.setImageFilter(decoded->filter());
+      }
+    }
+  }
+
+  if (flags.applies_anti_alias()) {
+    paint.setAntiAlias(uint_data[kIsAntiAliasIndex] == 0);
+  }
+
+  if (flags.applies_alpha_or_color()) {
+    uint32_t encoded_color = uint_data[kColorIndex];
+    paint.setColor(DlColor(encoded_color ^ kColorDefault));
+  }
+
+  if (flags.applies_blend()) {
+    uint32_t encoded_blend_mode = uint_data[kBlendModeIndex];
+    uint32_t blend_mode = encoded_blend_mode ^ kBlendModeDefault;
+    paint.setBlendMode(static_cast<DlBlendMode>(blend_mode));
+  }
+
+  if (flags.applies_style()) {
+    uint32_t style = uint_data[kStyleIndex];
+    paint.setDrawStyle(static_cast<DlDrawStyle>(style));
+  }
+
+  if (flags.is_stroked(paint.getDrawStyle())) {
+    float stroke_width = float_data[kStrokeWidthIndex];
+    paint.setStrokeWidth(stroke_width);
+
+    float stroke_miter_limit = float_data[kStrokeMiterLimitIndex];
+    paint.setStrokeMiter(stroke_miter_limit + kStrokeMiterLimitDefault);
+
+    uint32_t stroke_cap = uint_data[kStrokeCapIndex];
+    paint.setStrokeCap(static_cast<DlStrokeCap>(stroke_cap));
+
+    uint32_t stroke_join = uint_data[kStrokeJoinIndex];
+    paint.setStrokeJoin(static_cast<DlStrokeJoin>(stroke_join));
+  }
+
+  if (flags.applies_color_filter()) {
+    paint.setInvertColors(uint_data[kInvertColorIndex] != 0);
+  }
+
+  if (flags.applies_path_effect()) {
+    // The paint API exposed to Dart does not support path effects.  But other
+    // operations such as text may set a path effect, which must be cleared.
+    paint.setPathEffect(nullptr);
+  }
+
+  if (flags.applies_mask_filter()) {
+    switch (uint_data[kMaskFilterIndex]) {
+      case kNull:
+        paint.setMaskFilter(nullptr);
+        break;
+      case kBlur:
+        DlBlurStyle blur_style =
+            static_cast<DlBlurStyle>(uint_data[kMaskFilterBlurStyleIndex]);
+        double sigma = float_data[kMaskFilterSigmaIndex];
+        paint.setMaskFilter(
+            DlBlurMaskFilter::Make(blur_style, SafeNarrow(sigma)));
+        break;
+    }
+  }
+
+  return &paint;
+}
+
+
+const DlPaint* Paint::paint2(DlPaint& paint,
+                            const DisplayListAttributeFlags& flags) const {
+  if (isNull2()) {
+    return nullptr;
+  }
+
+  auto byte_data = paint_data2_.value();
+  FML_CHECK(byte_data.size() == kDataByteCount);
+
+  const uint32_t* uint_data = (const uint32_t*)(byte_data.data());
+  const float* float_data = (const float*)(byte_data.data());
+
+  auto &values = paint_objects2_;
+  if (paint_objects2_.empty()) {
+    if (flags.applies_shader()) {
+      paint.setColorSource(nullptr);
+    }
+    if (flags.applies_color_filter()) {
+      paint.setColorFilter(nullptr);
+    }
+    if (flags.applies_image_filter()) {
+      paint.setImageFilter(nullptr);
+    }
+  } else {
+    size_t length = paint_objects2_.size();
+    FML_CHECK(length == kObjectCount);
+
+    if (flags.applies_shader()) {
+      auto shader = values[kShaderIndex];
+      if (!shader.has_value()) {
+        paint.setColorSource(nullptr);
+      } else {
+        if (auto decoded = std::any_cast<std::shared_ptr<Shader>>(shader)) {
+          auto sampling = ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+          paint.setColorSource(decoded->shader(sampling));
+        } else {
+          paint.setColorSource(nullptr);
+        }
+      }
+    }
+
+    if (flags.applies_color_filter()) {
+      auto color_filter = values[kColorFilterIndex];
+      if (!color_filter.has_value()) {
+        paint.setColorFilter(nullptr);
+      } else {
+        auto decoded = std::any_cast<fml::RefPtr<ColorFilter>>(color_filter);
+        paint.setColorFilter(decoded->filter());
+      }
+    }
+
+    if (flags.applies_image_filter()) {
+      auto image_filter = values[kImageFilterIndex];
+      if (!image_filter.has_value()) {
+        paint.setImageFilter(nullptr);
+      } else {
+        auto decoded = std::any_cast<fml::RefPtr<ImageFilter>>(image_filter);
         paint.setImageFilter(decoded->filter());
       }
     }
@@ -303,32 +428,27 @@ void Paint::toDlPaint2(DlPaint& paint) const {
   const uint32_t* uint_data = (const uint32_t*)(byte_data.data());
   const float* float_data = (const float*)(byte_data.data());
 
-  std::vector<std::shared_ptr<std::any>> values(kObjectCount);
-  values = paint_objects2_;
+  auto &values = paint_objects2_; 
   if (!paint_objects2_.empty()) {
     intptr_t length = paint_objects2_.size();
     FML_CHECK(length == kObjectCount);
 
-    std::shared_ptr<std::any> shader = values[kShaderIndex];
-    if (!shader) {
-      std::shared_ptr<Shader> decoded =
-          std::any_cast<std::shared_ptr<Shader>>(shader);
-      auto sampling =
-          ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+    auto shader = values[kShaderIndex];
+    if (shader.has_value()) {
+      auto decoded = std::any_cast<std::shared_ptr<Shader>>(shader);
+      auto sampling = ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
       paint.setColorSource(decoded->shader(sampling));
     }
 
-    std::shared_ptr<std::any> color_filter = values[kColorFilterIndex];
-    if (!color_filter) {
-      std::shared_ptr<ColorFilter> decoded =
-          std::any_cast<std::shared_ptr<ColorFilter>>(color_filter);
+    auto color_filter = values[kColorFilterIndex];
+    if (color_filter.has_value()) {
+      auto decoded = std::any_cast<fml::RefPtr<ColorFilter>>(color_filter);
       paint.setColorFilter(decoded->filter());
     }
 
-    std::shared_ptr<std::any> image_filter = values[kImageFilterIndex];
-    if (!image_filter) {
-      std::shared_ptr<ImageFilter> decoded =
-          std::any_cast<std::shared_ptr<ImageFilter>>(image_filter);
+    auto image_filter = values[kImageFilterIndex];
+    if (image_filter.has_value()) {
+      auto decoded = std::any_cast<fml::RefPtr<ImageFilter>>(image_filter);
       paint.setImageFilter(decoded->filter());
     }
   }

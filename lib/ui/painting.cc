@@ -322,12 +322,14 @@ std::string Color::toString() const {
 }
 
 bool Paint::operator==(const Paint& other) const {
-  return _objects == other._objects;
+  //TODO
+  //return _objects == other._objects;
+  return false;
 }
 
-std::vector<std::shared_ptr<std::any>> Paint::_ensureObjectsInitialized() {
+std::vector<std::any> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
-    _objects = std::vector<std::shared_ptr<std::any>>(_kObjectCount, nullptr);
+    _objects = std::vector<std::any>(_kObjectCount, nullptr);
   }
   return _objects;
 }
@@ -452,11 +454,10 @@ void Paint::setFilterQuality(FilterQuality value) {
 }
 
 std::shared_ptr<Shader> Paint::getShader() const {
-  if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex]) {
+  if (_objects.size() > _kShaderIndex && _objects[_kShaderIndex].has_value()) {
     // TODO： Exception
     // try {
-    auto shader =
-        std::any_cast<std::shared_ptr<Shader>>(_objects[_kShaderIndex]);
+    auto shader = std::any_cast<std::shared_ptr<Shader>>(_objects[_kShaderIndex]);
     return shader;
     // }
     // catch (const std::bad_any_cast& e) {
@@ -485,61 +486,43 @@ void Paint::setShader(std::shared_ptr<Shader> value) {
     }
     return true;
   }());
-  _ensureObjectsInitialized()[_kShaderIndex] =
-      std::make_shared<std::any>(value);
+  _ensureObjectsInitialized()[_kShaderIndex] = value;
 }
 
-std::shared_ptr<_ColorFilter> Paint::getColorFilter() const {
-  if (_objects.size() > _kColorFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ColorFilter>>(
-            &_objects[_kColorFilterIndex])) {
+fml::RefPtr<_ColorFilter> Paint::getColorFilter() const {
+  if (_objects.size() > _kColorFilterIndex && _objects[_kColorFilterIndex].has_value()) {
+    if (auto nativeFilter = std::any_cast<fml::RefPtr<_ColorFilter>>(_objects[_kColorFilterIndex])) {
       return nativeFilter;
     }
   }
   return nullptr;
 }
 
-void Paint::setColorFilter(std::shared_ptr<_ColorFilter> value) {
+void Paint::setColorFilter(fml::RefPtr<_ColorFilter> value) {
   // Setter: Convert ColorFilter to _ColorFilter and update
   // _objects[_kColorFilterIndex]
   // std::optional<_ColorFilter> nativeFilter = value;
 
-  if (!value) {
-    if (!_objects.empty()) {
-      _objects[_kColorFilterIndex] = nullptr;
-    }
-  } else {
+  if (value) {
     _ensureObjectsInitialized();
-    _objects[_kColorFilterIndex] = std::make_shared<std::any>(value);
+    _objects[_kColorFilterIndex] = value;
   }
 }
 
-std::shared_ptr<_ImageFilter> Paint::getImageFilter() const {
-  if (_objects.size() > _kImageFilterIndex) {
-    if (auto nativeFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
-            &_objects[_kImageFilterIndex])) {
+fml::RefPtr<_ImageFilter> Paint::getImageFilter() const {
+  if (_objects.size() > _kImageFilterIndex && _objects[_kImageFilterIndex].has_value()) {
+    if (auto nativeFilter = std::any_cast<fml::RefPtr<_ImageFilter>>(_objects[_kImageFilterIndex])) {
       return nativeFilter;
     }
   }
   return nullptr;
 }
 
-void Paint::setImageFilter(std::shared_ptr<_ImageFilter> value) {
-  if (!value) {
-    if (_objects.size() > _kImageFilterIndex) {
-      _objects[_kImageFilterIndex] = nullptr;
-    }
-  } else {
+void Paint::setImageFilter(fml::RefPtr<_ImageFilter> value) {
+  if (value) {
     _ensureObjectsInitialized();
     if (_objects.size() > _kImageFilterIndex) {
-      if (auto existingFilter = std::any_cast<std::shared_ptr<_ImageFilter>>(
-              &_objects[_kImageFilterIndex])) {
-        if (existingFilter) {
-          _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
-        }
-      } else {
-        _objects[_kImageFilterIndex] = std::make_shared<std::any>(value);
-      }
+      _objects[_kImageFilterIndex] = value;
     }
   }
 }

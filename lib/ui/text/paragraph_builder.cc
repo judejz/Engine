@@ -719,13 +719,13 @@ void ParagraphBuilder::pushStyle2(
     double height,
     double decorationThickness,
     const std::string& locale,
-    std::vector<std::shared_ptr<std::any>> background_objects,
-    std::optional<std::vector<uint8_t>> background_data,
-    std::vector<std::shared_ptr<std::any>> foreground_objects,
-    std::optional<std::vector<uint8_t>> foreground_data,
-    std::vector<uint8_t> shadows_data,
-    std::optional<std::vector<uint8_t>> font_features_data,
-    std::optional<std::vector<uint8_t>> font_variations_data) {
+    const std::vector<std::any> &background_objects,
+    const std::optional<std::vector<uint8_t>> &background_data,
+    const std::vector<std::any> &foreground_objects,
+    const std::optional<std::vector<uint8_t>> &foreground_data,
+    const std::vector<uint8_t> &shadows_data,
+    const std::optional<std::vector<uint8_t>> &font_features_data,
+    const std::optional<std::vector<uint8_t>> &font_variations_data) {
   FML_DCHECK(encoded.size() == 9);
 
   int32_t mask = encoded[0];

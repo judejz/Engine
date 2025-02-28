@@ -50,6 +50,30 @@ TEST(UI_TEST,createSingleFrameCodec) {
                                          // 当前的异步操作是把任务抛到 IO 线程做事
                                          // IO 线程需要系统启动才有，但是 UT 中没有启动
                                          // 所以这个操作暂时无法做 
+}
 
+TEST(UI_TEST,createPath) {
+    // TODO
+    // Path 的构造函数依赖  ::keels::PlatformDispatcher::instance().context()->volatile_path_tracker
+    // 在 UT 阶段 ::keels::PlatformDispatcher::instance().context() 这个值是 null
+    // auto path = ::keels::Path::Create2();
+}
 
+TEST(UI_TEST, toByteDataWithoutGPU) {
+    auto pictureRecorder = ::keels::PictureRecorder::Create2();
+    auto canvas = ::keels::Canvas::Create2(pictureRecorder.get());
+    auto paint = std::make_shared<::keels::Paint>();
+    paint->setColor(std::make_shared<::keels::Color>(::keels::Color::fromRGBO(255, 255, 255, 1.0)));
+    paint->setStyle(::keels::PaintingStyle::FILL);
+    ::keels::Offset c(50.0, 50.0);
+    canvas->drawCircle2(c, 25.0, *paint);
+    // auto picture = pictureRecorder->endRecording2();
+    // ASSERT_TRUE(picture);
+
+    //TODO toImage 需要异步操作，但是 UT 没有启动 IO 线程
+    //在UT 阶段 ::keels::PlatformDispatcher::instance().context() 这个值是 null
+    //auto image = picture->toImage2(100, 100);
+
+    
+    
 }
