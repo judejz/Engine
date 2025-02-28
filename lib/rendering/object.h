@@ -1519,7 +1519,7 @@ private:
 /// This mixin is typically used to implement render objects created
 /// in a [SingleChildRenderObjectWidget].
 template<typename ChildType>
-class RenderObjectWithChild : public RenderObject {
+class RenderObjectWithChildMixin : public RenderObject {
 
 static_assert(std::is_base_of<RenderObject, ChildType>::value, "RenderObject Child must be a subclass of RenderObject");
 

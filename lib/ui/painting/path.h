@@ -235,7 +235,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// Adds a new sub-path that consists of the straight lines and
   /// curves needed to form the rounded rectangle described by the
   /// argument.
-  void addRRect(const RRect& rrect);
+  void addRRect(const flutter::RRect& rrect);
 
   /// Adds the sub-paths of `path`, offset by `offset`, to this path.
   ///
@@ -243,7 +243,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// after the matrix is translated by the given offset. The matrix is a 4x4
   /// matrix stored in column major order.
   void addPath(CanvasPath* path, double dx, double dy);
-  void addPath2(CanvasPath* path, keels::Offset& offset, std::vector<double>* matrix);
+  void addPath2(CanvasPath* path, keels::Offset& offset, std::optional<std::vector<double>> matrix);
 
   void addPathWithMatrix(CanvasPath* path,
                          double dx,
@@ -295,7 +295,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// Returns a copy of the path with all the segments of every
   /// sub-path transformed by the given matrix.
   void transform(Dart_Handle path_handle, Dart_Handle matrix4_handle);
-  fml::RefPtr<CanvasPath> transform2(const std::vector<double> matrix);
+  fml::RefPtr<CanvasPath> transform2(const std::vector<double>& matrix);
 
   /// Computes the bounding rectangle for this path.
   ///

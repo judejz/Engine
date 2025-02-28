@@ -9,21 +9,23 @@ namespace keels {
     ) {
         getCanvas().save();
         switch (clipBehavior) {
-            case Clip::none:
+            case Clip::NONE:
                 break;
-            case Clip::hardEdge:
+            case Clip::HARD_EDGE:
                 canvasClipCall(false);
                 break;
-            case Clip::antiAlias:
+            case Clip::ANTI_ALIAS:
                 canvasClipCall(true);
                 break;
-            case Clip::antiAliasWithSaveLayer:
+            case Clip::ANTI_ALIAS_WITH_SAVE_LAYER: {
                 canvasClipCall(true);
-                getCanvas().saveLayer(bounds, Paint());
+                flutter::Paint paint;
+                getCanvas().saveLayer2(bounds, paint);
                 break;
+            }
         }
         painter();
-        if (clipBehavior == Clip::antiAliasWithSaveLayer) {
+        if (clipBehavior == Clip::ANTI_ALIAS_WITH_SAVE_LAYER) {
             getCanvas().restore();
         }
         getCanvas().restore();
@@ -41,7 +43,7 @@ namespace keels {
     }
     
     void ClipContext::clipRRectAndPaint(
-        const RRect& rrect, 
+        const flutter::RRect& rrect, 
         Clip clipBehavior, 
         const Rect& bounds, 
         const VoidCallback& painter
@@ -57,8 +59,9 @@ namespace keels {
         const Rect& bounds, 
         const VoidCallback& painter
     ) {
-        clipAndPaint([&](bool doAntiAlias) {
-            getCanvas().clipRect(rect, doAntiAlias);
-        }, clipBehavior, bounds, painter);
+        // [TODO] Canvas
+        // clipAndPaint([&](bool doAntiAlias) {
+        //     getCanvas().clipRect2(rect,DlCanvas::ClipOp::k doAntiAlias);
+        // }, clipBehavior, bounds, painter);
     }
 }

@@ -3,6 +3,7 @@
 #include "object.h"
 #include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
+#include "flutter/lib/painting/clip.h"
 
 namespace keels {
 

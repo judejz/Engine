@@ -136,7 +136,7 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushClipRect2(double left,
 }
 
 void SceneBuilder::pushClipRRect(Dart_Handle layer_handle,
-                                 const RRect& rrect,
+                                 const flutter::RRect& rrect,
                                  int clipBehavior,
                                  const fml::RefPtr<EngineLayer>& oldLayer) {
   flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
@@ -150,7 +150,7 @@ void SceneBuilder::pushClipRRect(Dart_Handle layer_handle,
   }
 }
 
-fml::RefPtr<EngineLayer> SceneBuilder::pushClipRRect2(const RRect& rrect,
+fml::RefPtr<EngineLayer> SceneBuilder::pushClipRRect2(const flutter::RRect& rrect,
                                                       int clipBehavior,
                                                       const fml::RefPtr<EngineLayer>& oldLayer) {
   flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
