@@ -64,6 +64,8 @@ class SemanticsConfiguration {
 public:
     bool isSemanticBoundary() const;
     void setSemanticBoundary(bool value);
+    // [TODO]
+    bool getChildSemanticsConfigurationsDelegate() { return true; }
 
 private:
     bool is_semantic_boundary_ = false;

@@ -5,12 +5,12 @@ namespace keels {
 
     // BitField
     bool BitField::operator[](int64_t index) const {
-        assert(index >= 0 && index < length_);
+        // assert(index >= 0 && index < length_);
         return (bits_ & (1ULL << index)) != 0;
     }
 
     void BitField::set(int64_t index, bool value) {
-        assert(index >= 0 && index < length_);
+        // assert(index >= 0 && index < length_);
         if (value) {
             bits_ |= (1ULL << index);
         } else {

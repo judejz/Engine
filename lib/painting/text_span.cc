@@ -13,7 +13,7 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
                    std::function<void(const PointerEnterEvent&)> onEnter,
                    std::function<void(const PointerExitEvent&)> onExit,
                    const std::optional<std::string>& semanticsLabel,
-                   const std::optional<Locale>& locale,
+                   const std::shared_ptr<Locale> locale,
                    const std::optional<bool>& spellOut)
     : InlineSpan(style),
       text_(text),
@@ -94,27 +94,37 @@ std::vector<InlineSpanSemanticsInformation> TextSpan::getSemanticsInformation() 
     return collector;
 }
 
-void TextSpan::computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const {
+void TextSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector) const {
+    
+    std::shared_ptr<Locale> locale = nullptr;
+    computeSemanticsInformation(collector, locale);
+}
+
+void TextSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector,
+    std::shared_ptr<Locale>& inheritedLocal,
+    bool inheritedSpellOut) const {
+
     assert(debugAssertIsValid());
-    Locale effectiveLocale = locale_.value_or(Locale("en"));
-    bool effectiveSpellOut = spellOut_.value_or(false);
-    // [FIXME] catch vector<LocalStringAttribute> emplace
-    // if (text_.has_value()) {
-    //     int textLength = semanticsLabel_.has_value() ? semanticsLabel_->length() : text_->length();
-    //     std::vector<LocaleStringAttribute> attributes;
-    //     if (effectiveSpellOut && textLength > 0) {
-    //         attributes.emplace_back("SpellOut", "true");
-    //     }
-    //     if (locale_.has_value() && textLength > 0) {
-    //         attributes.emplace_back("Locale", effectiveLocale.toString());
-    //     }
-    //     collector.emplace_back(*text_, false, semanticsLabel_, attributes, recognizer_);
-    // }
-    // if (children_.has_value()) {
-    //     for (const auto& child : children_.value()) {
-    //         child->computeSemanticsInformation(collector); // Access via public method
-    //     }
-    // }
+    std::shared_ptr<Locale> effectiveLocale = locale_ ? locale_ : inheritedLocal;
+    bool effectiveSpellOut = spellOut_.has_value() ? spellOut_.value() : inheritedSpellOut;
+    if (text_.has_value()) {
+        int textLength = semanticsLabel_.has_value() ? semanticsLabel_->length() : text_->length();
+        std::vector<std::shared_ptr<StringAttribute>> attributes;
+        if (effectiveSpellOut && textLength > 0) {
+            attributes.push_back(std::make_shared<SpellOutStringAttribute>(TextRange(0, textLength)));
+        }
+        if (effectiveLocale && textLength > 0) {
+            attributes.push_back(std::make_shared<LocaleStringAttribute>(TextRange(0, textLength), *effectiveLocale));
+        }
+        collector.emplace_back(*text_, false, semanticsLabel_, attributes, recognizer_);
+    }
+    if (children_.has_value()) {
+        for (const auto& child : children_.value()) {
+            child->computeSemanticsInformation(collector, inheritedLocal, inheritedSpellOut);
+        }
+    }
 }
 
 void TextSpan::computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels, bool includePlaceholders) const {
