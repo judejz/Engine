@@ -94,11 +94,39 @@ if (enable_unittests) {
     ]
     cflags_cc = ["-Wno-unused-variable"]
 
+    include_dirs = [
+      "//flutter/lib/base",
+      "//flutter/lib/gestures",
+      "//flutter/lib/painting",
+      "//flutter/lib/ui",
+    ]
+
+    public_deps = [
+      "//flutter/flow",
+      "//flutter/shell/common:display",
+      "//flutter/shell/common:platform_message_handler",
+      "//flutter/skia/modules/skparagraph",
+      "//flutter/third_party/txt",
+      "//flutter/lib/ui:ui",
+      "//flutter/lib/base",
+      "//flutter/lib/painting",
+      "//flutter/lib/gestures",
+      "//flutter/lib/semantics",
+      "//flutter/third_party/tonic"
+    ]
+
     deps = [
       ":rendering",
       ":rendering_fixtures",
       "//flutter/common",
+      "//flutter/fml",
+      "//flutter/third_party/rapidjson",
+      "//third_party/zlib:zlib",
+      "//flutter/lib/ui:ui",
+      "//flutter/lib/base",
       "//flutter/lib/painting",
+      "//flutter/lib/gestures",
+      "//flutter/lib/semantics",
       "//flutter/testing",
       "//flutter/testing:dart",
       "//flutter/testing:fixture_test",

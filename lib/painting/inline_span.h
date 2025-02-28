@@ -92,7 +92,12 @@ public:
     std::size_t hashCode() const;
     virtual void debugFillProperties() const = 0;
     virtual SpanType getType() const = 0;
-    virtual void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const = 0;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector) const = 0;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector,
+        std::shared_ptr<Locale>& inheritedLocal,
+        bool inheritedSpellOut = false) const = 0;
     virtual void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const = 0;
 
 protected:
