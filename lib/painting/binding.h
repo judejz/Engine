@@ -19,7 +19,7 @@
 
 namespace keels {
 
-class ServicesBinding : public BindingBase {
+class ServicesBinding : public virtual BindingBase {
 public:
     // Implementation of ServicesBinding methods
     virtual void evict(const std::string& asset) {}

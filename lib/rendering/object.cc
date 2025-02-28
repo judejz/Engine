@@ -1736,7 +1736,7 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
             } 
         } 
         for (const auto& fragment : parentFragment->getMergeUpFragments())  { 
-            fragment->addAncestor(shared_from_this());  
+            fragment->addAncestor(this);  
             if (hasTags) { 
                 // [TODO] SemanticsConfiguration needs tagsForChildren
                 // fragment->addTags(*config.tagsForChildren);  
@@ -1757,8 +1757,7 @@ std::shared_ptr<_SemanticsFragment> RenderObject::_getSemanticsForParent(bool me
             for (const auto& siblingMergeGroup : containerFragment->siblingMergeGroups) {
                 std::vector<_InterestingSemanticsFragment> interestingFragments;
                 for (auto& siblingMergingFragment : siblingMergeGroup) { 
-                    siblingMergingFragment->addAncestor(shared_from_this());
-                    // siblingMergingFragment->addAncestor(shared_from_this());  
+                    siblingMergingFragment->addAncestor(this);
                     if (hasTags) { 
                         // [TODO] SemanticsConfiguration needs tagsForChildren
                         // siblingMergingFragment.addTags(*config.tagsForChildren);  
@@ -1987,16 +1986,16 @@ std::string RenderObject::toStringShort() {
 // } 
 
 // [TODO]
-// std::string RenderObject::_withDebugActiveLayoutCleared(const std::function<std::string()>& fn) { 
+std::string RenderObject::_withDebugActiveLayoutCleared(const std::function<std::string()>& fn) { 
     // Here we don't have an actual implemenataion for clearing debug active layout. 
     // In a full implementation, this would handle the required clearing operation. 
-    // return fn(); 
-// } 
+    return fn(); 
+} 
 
 // [TODO]
-// std::string RenderObject::toStringDeep(const std::string& prefixLineOne, 
-//                                        const std::string* prefixOtherLines, 
-//                                        const int minLevel) { 
+std::string RenderObject::toStringDeep(const std::string& prefixLineOne, 
+                                       const std::string* prefixOtherLines, 
+                                       const int minLevel) { 
 //   return _withDebugActiveLayoutCleared([this, &prefixLineOne, prefixOtherLines, minLevel]() { 
 //     // Normally, super.toStringDeep  would be called here in the full context. 
 //     // For simplicity, we'll just simulate the call structure. 
@@ -2008,7 +2007,8 @@ std::string RenderObject::toStringShort() {
 //     oss << toStringShort(); // Simplified call, should call actual super method 
 //     return oss.str();  
 //   }); 
-// } 
+    return "";
+} 
 
 // [TODO]
 // std::string RenderObject::toStringShallow(const std::string& joiner, const int minLevel) { 
@@ -2064,8 +2064,10 @@ const std::vector<std::shared_ptr<RenderObject>>& _InterestingSemanticsFragment:
     return ancestorChain;
 }
 
-void _InterestingSemanticsFragment::addAncestor(std::shared_ptr<RenderObject> ancestor) {
-    ancestorChain.push_back(ancestor);
+void _InterestingSemanticsFragment::addAncestor(RenderObject* ancestor) {
+    std::shared_ptr<RenderObject> sptr(ancestor);
+    ancestor = nullptr;
+    ancestorChain.push_back(sptr);
 }
 
 void _InterestingSemanticsFragment::addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end) {

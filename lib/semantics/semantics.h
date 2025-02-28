@@ -199,6 +199,11 @@ private:
 class SemanticsOwner {
     public:
     virtual ~SemanticsOwner() = default;
+    void performAction(
+        int64_t viewId,
+        int64_t nodeId,
+        std::optional<std::any> arguments=std::nullopt
+    ) {}
 };
 }
 
