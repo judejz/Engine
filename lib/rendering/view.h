@@ -88,7 +88,7 @@ private:
 /// The view represents the total output surface of the render tree and handles
 /// bootstrapping the rendering pipeline. The view has a unique child
 /// [RenderBox], which is required to fill the entire output surface.
-class RenderView : public RenderObjectWithChild<RenderBox> {
+class RenderView : public RenderObjectWithChildMixin<RenderBox> {
 public:
     /// Creates the root of the render tree.
     ///

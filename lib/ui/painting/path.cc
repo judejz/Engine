@@ -31,28 +31,33 @@ namespace {
 // which can not be rendered by Skia.
 
 bool rectIsValid(const keels::Rect& rect) {
-  assert(!rect.hasNaN() && 'Rect argument contained a NaN value.');
+  // [TODO]: debug info
+  // assert(!rect.hasNaN() && 'Rect argument contained a NaN value.');
   return true;
 }
 
 bool rrectIsValid(const flutter::RRect& rrect) {
-  assert(!rrect.hasNaN() && 'RRect argument contained a NaN value.');
+  // [TODO]: debug info
+  // assert(!rrect.hasNaN() && 'keels::RRect argument contained a NaN value.');
   return true;
 }
 
 bool offsetIsValid(const keels::Offset& offset) {
-  assert(!offset.dx().isNaN() && !offset.dy().isNaN() && 'Offset argument contained a NaN value.');
+  // [TODO]: debug info
+  // assert(!offset.dx().isNaN() && !offset.dy().isNaN() && 'Offset argument contained a NaN value.');
   return true;
 }
 
 bool matrix4IsValid(const std::vector<double>& matrix) {
-  assert(matrix.size() == 16 && 'Matrix4 must have 16 entries.');
-  assert(matrix.every((double value) => value.isFinite()) && 'Matrix4 entries must be finite.');
+  // [TODO]: debug info
+  // assert(matrix.size() == 16 && 'Matrix4 must have 16 entries.');
+  // assert(matrix.every((double value) => value.isFinite()) && 'Matrix4 entries must be finite.');
   return true;
 }
 
 bool radiusIsValid(const keels::Radius& radius) {
-  assert(!radius.x.isNaN() && !radius.y.isNaN() && 'Radius argument contained a NaN value.');
+  // [TODO]: debug info
+  // assert(!radius.x.isNaN() && !radius.y.isNaN() && 'Radius argument contained a NaN value.');
   return true;
 }
 
@@ -308,7 +313,7 @@ void CanvasPath::addPolygon2(const std::vector<keels::Offset>& points, bool clos
   // addPolygon(encodePointList(points), close);
 }
 
-void CanvasPath::addRRect(const RRect& rrect) {
+void CanvasPath::addRRect(const flutter::RRect& rrect) {
   mutable_path().addRRect(rrect.sk_rrect);
   resetVolatility();
 }
@@ -323,10 +328,10 @@ void CanvasPath::addPath(CanvasPath* path, double dx, double dy) {
   resetVolatility();
 }
   
-void CanvasPath::addPath2(CanvasPath* path, keels::Offset& offset, std::vector<double>* matrix) {
+void CanvasPath::addPath2(CanvasPath* path, keels::Offset& offset, std::optional<std::vector<double>> matrix) {
     assert(offsetIsValid(offset));
-    if (matrix) {
-      assert(matrix4IsValid(*matrix));
+    if (matrix.has_value()) {
+      assert(matrix4IsValid(matrix.value()));
       addPathWithMatrix2(path, offset.dx(), offset.dy(), *matrix);
     } else {
       addPath(path, offset.dx(), offset.dy());
@@ -380,8 +385,8 @@ void CanvasPath::extendWithPath2(
     CanvasPath* path, const keels::Offset& offset, const std::optional<std::vector<double>> matrix) {
 
     assert(offsetIsValid(offset));
-    if (matrix) {
-      assert(matrix4IsValid(matrix));
+    if (matrix.has_value()) {
+      assert(matrix4IsValid(matrix.value()));
       extendWithPathAndMatrix2(path, offset.dx(), offset.dy(), *matrix);
     } else {
       extendWithPath(path, offset.dx(), offset.dy());
@@ -465,7 +470,7 @@ void CanvasPath::transform(Dart_Handle path_handle,
   mutable_path().transform(sk_matrix, &other_mutable_path);
 }
 
-fml::RefPtr<CanvasPath> CanvasPath::transform2(const std::vector<double> matrix) {
+fml::RefPtr<CanvasPath> CanvasPath::transform2(const std::vector<double>& matrix) {
     assert(matrix4IsValid(matrix));
     auto sk_matrix = ToSkMatrix(matrix);
     auto path = Create2();

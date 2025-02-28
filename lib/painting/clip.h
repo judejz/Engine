@@ -7,6 +7,7 @@
 #include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/paint.h"
+#include "flutter/lib/ui/painting.h"
 
 
 namespace keels {
@@ -42,7 +43,7 @@ namespace keels {
         ///
         /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
         void clipRRectAndPaint(
-            const RRect& rrect,
+            const flutter::RRect& rrect,
             Clip clipBehavior,
             const Rect& bounds,
             const VoidCallback& painter

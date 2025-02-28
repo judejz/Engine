@@ -79,11 +79,11 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
                                          const fml::RefPtr<EngineLayer>& oldLayer);
 
   void pushClipRRect(Dart_Handle layer_handle,
-                     const RRect& rrect,
+                     const flutter::RRect& rrect,
                      int clipBehavior,
                      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  fml::RefPtr<EngineLayer> pushClipRRect2(const RRect& rrect,
+  fml::RefPtr<EngineLayer> pushClipRRect2(const flutter::RRect& rrect,
                                           int clipBehavior,
                                           const fml::RefPtr<EngineLayer>& oldLayer);
 
