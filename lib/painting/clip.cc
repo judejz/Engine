@@ -43,13 +43,13 @@ namespace keels {
     }
     
     void ClipContext::clipRRectAndPaint(
-        const flutter::RRect& rrect, 
+        const ::keels::RRect& rrect, 
         Clip clipBehavior, 
         const Rect& bounds, 
         const VoidCallback& painter
     ) {
         clipAndPaint([&](bool doAntiAlias) {
-            getCanvas().clipRRect(rrect, doAntiAlias);
+            getCanvas().clipRRect2(rrect, doAntiAlias);
         }, clipBehavior, bounds, painter);
     }
     

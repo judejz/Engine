@@ -85,6 +85,7 @@ std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError);
 class Color {
  public:
   Color() {}
+  Color(const Color& c) : value(c.value) {}
   /// Construct a color from the lower 32 bits of an [int].
   ///
   /// The bits are interpreted as follows:
@@ -428,7 +429,7 @@ class Paint {
   static constexpr int64_t _kBlendModeDefault =
       static_cast<int64_t>(BlendMode::SRC_OVER);
 
-  std::vector<std::shared_ptr<std::any>> _ensureObjectsInitialized();
+  std::vector<std::any> _ensureObjectsInitialized();
 
   /// Whether to apply anti-aliasing to lines and images drawn on the
   /// canvas.
@@ -521,13 +522,13 @@ class Paint {
   /// A color filter to apply when a shape is drawn or when a layer is
   /// composited.
   /// See [ColorFilter] for details.
-  std::shared_ptr<_ColorFilter> getColorFilter() const;
-  void setColorFilter(std::shared_ptr<_ColorFilter> value);
+  fml::RefPtr<_ColorFilter> getColorFilter() const;
+  void setColorFilter(fml::RefPtr<_ColorFilter> value);
 
   /// The [ImageFilter] to use when drawing raster images
   /// See [ImageFilter] for details.
-  std::shared_ptr<_ImageFilter> getImageFilter() const;
-  void setImageFilter(std::shared_ptr<_ImageFilter> value);
+  fml::RefPtr<_ImageFilter> getImageFilter() const;
+  void setImageFilter(fml::RefPtr<_ImageFilter> value);
 
   /// Whether the colors of the image are inverted when drawn.
   ///
@@ -538,14 +539,14 @@ class Paint {
   void setInvertColors(bool value);
 
   std::string toString() const;
-  ByteData getData() const { return _data; }
-  std::vector<std::shared_ptr<std::any>> getObjects() const { return _objects; }
+  const ByteData& getData() const { return _data; }
+  const std::vector<std::any>& getObjects() const { return _objects; }
 
   bool operator==(const Paint& other) const;
 
  private:
   ByteData _data = ByteData(_kDataByteCount);
-  std::vector<std::shared_ptr<std::any>> _objects;
+  std::vector<std::any> _objects;
 
   std::string getStrokeCapString(StrokeCap cap) const;
   std::string getStrokeJoinString(StrokeJoin join) const;

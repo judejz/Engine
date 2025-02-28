@@ -13,6 +13,7 @@
 #include "third_party/tonic/dart_args.h"
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
+#include "flutter/lib/ui/semantics.h"
 
 namespace flutter {
 
@@ -22,6 +23,14 @@ void pushStringAttributes(
   for (const auto& native_attribute : native_attributes) {
     destination.push_back(native_attribute->GetAttribute());
   }
+}
+
+void pushStringAttributes(
+  StringAttributes& destination,
+  const std::vector<::keels::StringAttribute*>& native_attributes) {
+for (const auto& native_attribute : native_attributes) {
+  destination.push_back(native_attribute->GetAttribute());
+}
 }
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, SemanticsUpdateBuilder);
@@ -142,15 +151,15 @@ void SemanticsUpdateBuilder::updateNode2(
     double thickness,
     std::string identifier,
     std::string label,
-    const std::vector<NativeStringAttribute*>& labelAttributes,
+    const std::vector<::keels::StringAttribute*>& labelAttributes,
     std::string value,
-    const std::vector<NativeStringAttribute*>& valueAttributes,
+    const std::vector<::keels::StringAttribute*>& valueAttributes,
     std::string increasedValue,
-    const std::vector<NativeStringAttribute*>& increasedValueAttributes,
+    const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
     std::string decreasedValue,
-    const std::vector<NativeStringAttribute*>& decreasedValueAttributes,
+    const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
     std::string hint,
-    const std::vector<NativeStringAttribute*>& hintAttributes,
+    const std::vector<::keels::StringAttribute*>& hintAttributes,
     std::string tooltip,
     int textDirection,
     const std::vector<double>& transform,
