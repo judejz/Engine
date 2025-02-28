@@ -9,8 +9,8 @@
 #include <string>
 
 #include "arena.h"
-#include "duration.h"
-#include "matrix4.h"
+#include "flutter/lib/base/duration.h"
+#include "flutter/lib/base/matrix4.h"
 #include "pointer_router.h"
 #include "team.h"
 #include "utils.h"
@@ -56,6 +56,10 @@ public:
 
     virtual void dispose();
     virtual std::string debugDescription() const;
+
+    std::string getType() override {
+        return "GestureRecognizer";
+    }
     // TODO
     // void debugFillProperties(DiagnosticPropertiesBuilder properties);
 
@@ -117,6 +121,10 @@ public:
     }
     std::optional<GestureArenaTeam> getTeam() const {
         return _team;
+    }
+
+    std::string getType() override {
+        return "OneSequenceGestureRecognizer";
     }
 
 protected:

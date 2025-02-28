@@ -332,5 +332,10 @@ private:
     [[maybe_unused]] double tension_;
 };
 
+// TODO: 有待补充
+class Curves {
+public:
+    static const Cubic ease;
+};
 }   // namespace keels
 #endif // CURVES_H

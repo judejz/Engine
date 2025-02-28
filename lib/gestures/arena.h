@@ -29,6 +29,10 @@ public:
 
     // Called when this member loses the arena for the given pointer id.
     virtual void rejectGesture(int pointer) = 0;
+
+    virtual std::string getType() {
+        return "GestureArenaMember";
+    }
 };
 
 // Represents an entry in the gesture arena

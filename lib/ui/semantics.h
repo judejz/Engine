@@ -147,35 +147,63 @@ class SemanticsFlag {
   static SemanticsFlag fromIndex(int index);
   std::string toString() const;
 
- private:
+ public:
   int index_;
   std::string name_;
 };
 
-using StringAttribute = ::flutter::NativeStringAttribute;
+using NativeStringAttribute = ::flutter::NativeStringAttribute;
 
-class SpellOutStringAttribute : public StringAttribute {
- public:
-  SpellOutStringAttribute(const TextRange& range);
+class StringAttribute : public ::flutter::NativeStringAttribute {
+public:
+  explicit StringAttribute(const TextRange& range) ;
+  virtual ~StringAttribute() = default;
 
-  std::shared_ptr<StringAttribute> copy(const TextRange& range);
-  std::string toString();
+  TextRange getRange() const ;	
 
- private:
+  virtual std::shared_ptr<StringAttribute> copy(const TextRange& newRange) {
+    return nullptr;
+  }
+  
+  virtual std::string toString() {
+    return "class StringAttribute";
+  }
+
+  bool operator==(const StringAttribute& other) const {
+    return range == other.range;
+  }
+
+  bool operator!=(const StringAttribute& other) const {
+      return !(*this == other);
+  }
+
+private:
   TextRange range;
 };
 
-class LocaleStringAttribute : public StringAttribute {
- public:
-  LocaleStringAttribute(const TextRange& range, const Locale& locale);
+class SpellOutStringAttribute : public StringAttribute {	
+public:	
+  SpellOutStringAttribute(const TextRange& range) ;	
 
-  std::shared_ptr<StringAttribute> copy(const TextRange& newRange);
-  std::string toString();
-  Locale getLocale() const { return locale; }
+  std::shared_ptr<StringAttribute> copy(const TextRange& range) override;	
+  std::string toString() override;	
 
- private:
- TextRange range;
-  Locale locale;
+
+
+};	
+
+class LocaleStringAttribute : public StringAttribute {	
+public:	
+  LocaleStringAttribute(const TextRange& range, const Locale& locale);	
+
+  // Overriding the copy method	
+  std::shared_ptr<StringAttribute> copy(const TextRange& newRange) override;	
+  std::string toString() override;
+  Locale getLocale() const { return locale; }	
+
+private:	
+
+  Locale locale;	
 };
 }  // namespace keels
 #endif

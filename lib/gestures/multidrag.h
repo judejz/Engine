@@ -138,6 +138,10 @@ public:
 
   virtual void dispose() override;
 
+  std::string getType() override {
+    return "MultiDragGestureRecognizer";
+  }
+
 private:
   static bool _defaultButtonAcceptBehavior(int64_t buttons);
   std::shared_ptr<std::unordered_map<int64_t, std::shared_ptr<MultiDragPointerState>>> _pointers;
