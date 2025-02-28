@@ -147,7 +147,7 @@ class SemanticsFlag {
   static SemanticsFlag fromIndex(int index);
   std::string toString() const;
 
- private:
+ public:
   int index_;
   std::string name_;
 };

@@ -49,7 +49,11 @@ source_set("rendering") {
     "layer.h",
     "layer.cc",
     "object.h",
-    "object.cc"
+    "object.cc",
+    "paragraph.h",
+    "paragraph.cc",
+    "layout_helper.h",
+    "layout_helper.cc",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -65,7 +69,8 @@ source_set("rendering") {
     "//flutter/lib/painting",
     "//flutter/lib/gestures",
     "//flutter/lib/semantics",
-    "//flutter/third_party/tonic"
+    "//flutter/third_party/tonic",
+    "//flutter/lib/animation"
   ]
 
   deps = [

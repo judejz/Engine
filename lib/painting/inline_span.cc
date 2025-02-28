@@ -112,4 +112,42 @@ void InlineSpan::debugFillProperties() const {
     // Placeholder; implement as needed for debugging
 }
 
+// [TODO] : 待补充
+std::vector<std::shared_ptr<InlineSpanSemanticsInformation>> combineSemanticsInfo (
+  std::vector<std::shared_ptr<InlineSpanSemanticsInformation>> infoList) {
+    // std::vector<std::shared_ptr<InlineSpanSemanticsInformation>> combined;
+    // std::string workingText;
+    // std::string workingLabel;
+    // std::vector<std::shared_ptr<StringAttribute>> workingAttributes;
+
+    // for (const auto& info : infoList) {
+    //     if (info->requiresOwnNode()) {
+    //         if (!workingText.empty() || !workingLabel.empty()) {
+    //             combined.emplace_back(workingText, false, workingLabel, workingAttributes);
+    //             workingText.clear();
+    //             workingLabel.clear();
+    //             workingAttributes.clear();
+    //         }
+    //         combined.push_back(info);
+    //     } else {
+    //         workingText += info.text;
+    //         std::string effectiveLabel = info.semanticsLabel.empty() ? info.text : info.semanticsLabel;
+    //         for (const auto& infoAttribute : info.stringAttributes) {
+    //             workingAttributes.push_back(infoAttribute.copy(
+    //                 infoAttribute.range.start + workingLabel.length(),
+    //                 infoAttribute.range.end + workingLabel.length()
+    //             ));
+    //         }
+    //         workingLabel += effectiveLabel;
+    //     }
+    // }
+
+    // if (!workingText.empty() || !workingLabel.empty()) {
+    //     combined.emplace_back(workingText, false, workingLabel, workingAttributes);
+    // }
+
+    // return combined;
+    return {};
+}
+
 } // namespace keels

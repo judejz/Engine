@@ -31,7 +31,8 @@ public:
 
     virtual TextScaler* clone() const = 0;
 
-    static const TextScaler& noScaling;
+    // static const TextScaler& noScaling;
+    static std::shared_ptr<TextScaler> noScaling;
 };
 
 class LinearTextScaler : public TextScaler {

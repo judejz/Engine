@@ -444,10 +444,12 @@ class TextBox {
   bool operator==(const TextBox& other) const;
   size_t hashCode() const;
 
-  // To string function (similar to Dart's toString)
-  std::string toString() const;
+  static TextBox fromLTRBD(double left, double top, double right, double bottom, TextDirection direction);
 
- private:
+  // To string function (similar to Dart's toString)
+  std::string toString() const ;
+
+public:
   double left;
   double top;
   double right;

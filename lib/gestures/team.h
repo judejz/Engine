@@ -37,6 +37,10 @@ public:
     std::shared_ptr<GestureArenaEntry> add(int pointer, std::shared_ptr<GestureArenaMember> member);
     void resolve(std::shared_ptr<GestureArenaMember> member, GestureDisposition disposition);
 
+    std::string getType() override {
+        return "CombiningGestureArenaMember";
+    }
+
 private:
     std::shared_ptr<GestureArenaTeam> _owner;
     std::vector<std::shared_ptr<GestureArenaMember>> _members;

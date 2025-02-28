@@ -795,15 +795,18 @@ bool TextStyle::operator==(const TextStyle& other) const {
          (package == other.package) && (overflow == other.overflow);
 }
 
+// UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
+//                                     const TextScaler& textScaler) {
 UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
-                                    const TextScaler& textScaler) {
+                                    std::shared_ptr<TextScaler> textScaler) {
   assert((std::addressof(textScaler) == std::addressof(TextScaler::noScaling) ||
           !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
   std::optional<double> fontSize = std::nullopt;
   if (this->fontSize) {
     fontSize = (textScaler == TextScaler::noScaling)
                    ? (*this->fontSize * (*textScaleFactor))
-                   : textScaler.scale(*this->fontSize);
+                  //  : textScaler.scale(*this->fontSize);
+                    : textScaler->scale(*this->fontSize);
   }
   std::optional<Paint> background = std::nullopt;
   if (this->background) {
@@ -823,7 +826,8 @@ UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
 ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<TextAlign>& textAlign,
     const std::optional<TextDirection>& textDirection,
-    const TextScaler& textScaler,
+    // const TextScaler& textScaler,
+    std::shared_ptr<TextScaler> textScaler,
     const std::optional<std::string>& ellipsis,
     const std::optional<int64_t>& maxLines,
     const std::optional<TextHeightBehavior>& textHeightBehavior,
@@ -862,7 +866,8 @@ ParagraphStyle TextStyle::getParagraphStyle(
   // }
 
   // Scale fontSize appropriately
-  double finalFontSize = textScaler.scale(
+  // double finalFontSize = textScaler.scale(
+    double finalFontSize = textScaler->scale(
       fontSize.value_or(this->fontSize.value_or(kDefaultFontSize)));
 
   return ParagraphStyle(
