@@ -14,6 +14,7 @@
 
 namespace keels {
 
+class TextStyle;
 class StrutStyle : public Diagnosticable {
   public:
     StrutStyle(std::optional<std::string> fontFamily = std::nullopt,

@@ -43,11 +43,15 @@ VoidCallback Layer::addCompositionCallback(CompositionCallback callback) {
     updateSubtreeCompositionObserverCount(1);
     int64_t callbackId = ++nextCallbackId_;  // Increment and use as ID
     callbacks_[callbackId] = [callback, this]() {
-        debugMutationsLocked_ = true;
-        // TODO assert(lambda function)
+        assert([this]() {
+            debugMutationsLocked_ = true;
+            return true;
+        }());
         callback(shared_from_this());  // Call the callback
-        debugMutationsLocked_ = false;
-        // TODO assert(lambda function)
+        assert([this]() {
+            debugMutationsLocked_ = false;
+            return true;
+        }());
     };
     
     // Return a VoidCallback that removes this specific callback when called
@@ -60,8 +64,10 @@ VoidCallback Layer::addCompositionCallback(CompositionCallback callback) {
 
 bool Layer::getDebugDisposed() {
     bool disposed = false;
-    // TODO assert(lambda function)
-    disposed = debugDisposed_;
+    assert([&]() {
+        disposed = debugDisposed_;
+        return true;
+    }());
     return disposed;
 }
 
@@ -75,18 +81,22 @@ void Layer::unref() {
 }
 
 int64_t Layer::getDebugHandleCount() {
-    int64_t count;
-    // TODO assert(lambda function)
-    count = refCount_;
+    int64_t count = 0;
+    assert([&]() {
+        count = refCount_;
+        return true;
+    }());
     return count;
 }
 
 void Layer::dispose() {
     assert(!debugMutationsLocked_);
     assert(!debugDisposed_);
-    // TODO assert(lambda function)
-    assert(refCount_ == 0);
-    debugDisposed_ = true;
+    assert([this]() {
+        assert(refCount_ == 0);
+        debugDisposed_ = true;
+        return true;
+    }());
 
     // TODO depend on kFlutterMemoryAllocationsEnabled
 
@@ -111,8 +121,11 @@ void Layer::markNeedsAddToScene() {
 }
 
 void Layer::debugMarkClean() {
-    // TODO assert(lambda function)
-    this->needsAddToScene_ = false;
+    assert(!debugMutationsLocked_);
+    assert([this]() {
+        needsAddToScene_ = false;
+        return true;
+    }());
 }
 
 bool Layer::getAlwaysNeedsAddToScene() const {
@@ -121,8 +134,10 @@ bool Layer::getAlwaysNeedsAddToScene() const {
 
 std::optional<bool> Layer::getDebugSubtreeNeedsAddToScene() const {
     std::optional<bool> result;
-    // TODO assert(lambda function)
-    result = needsAddToScene_;
+    assert([&]() {
+        result = needsAddToScene_;
+        return true;
+    }());
     return result;
 }
 
@@ -444,7 +459,14 @@ void ContainerLayer::append(std::shared_ptr<Layer> child) {
     assert(child->getNextSibling() == nullptr);
     assert(child->getPreviousSibling() == nullptr);
     assert(child->parentHandle_.getLayer() == nullptr);
-    // TODO assert(lambda function)
+    assert([&]() {
+        std::shared_ptr<Layer> node = std::static_pointer_cast<ContainerLayer>(shared_from_this());
+        while (node->getParent() != nullptr) {
+            node = node->getParent();
+        }
+        assert(node != child); // indicates we are about to create a cycle
+        return true;
+    }());
     adoptChild(child);
     child->previousSibling_ = getLastChild();
     if (getLastChild() != nullptr) {
@@ -467,7 +489,14 @@ void ContainerLayer::adoptChild(std::shared_ptr<Layer> child) {
         updateSubtreeCompositionObserverCount(child->compositionCallbackCount_);
     }
     assert(child->parent_ == nullptr);
-    // TODO assert(lambda function)
+    assert([&]() {
+        std::shared_ptr<Layer> node = std::static_pointer_cast<ContainerLayer>(shared_from_this());
+        while (node->getParent() != nullptr) {
+            node = node->getParent();
+        }
+        assert(node != child); // indicates we are about to create a cycle
+        return true;
+    }());
     child->parent_ = std::static_pointer_cast<ContainerLayer>(shared_from_this());
     if (getAttached()) {
         child->attach(owner_.value());
@@ -990,11 +1019,14 @@ std::shared_ptr<LeaderLayer> LayerLink::getLeader() const {
 
 void LayerLink::registerLeader(std::shared_ptr<LeaderLayer> leader) {
     assert(leader_ != leader);
-    // TODO assert(lambda function) simple implementation:
-    if (leader_) {
-        debugPreviousLeaders_.insert(leader_);
-        debugScheduleLeadersCleanUpCheck();
-    }
+    assert([this](){
+        if (leader_ != nullptr) {
+            debugScheduleLeadersCleanUpCheck();
+            debugPreviousLeaders_.insert(leader_);
+            return true;
+        }
+        return true;
+    }());
     leader_ = std::move(leader);
 }
 
@@ -1008,16 +1040,18 @@ void LayerLink::unregisterLeader(std::shared_ptr<LeaderLayer> leader) {
 
 void LayerLink::debugScheduleLeadersCleanUpCheck() {
     assert(!debugPreviousLeaders_.empty());
-    // TODO assert(lambda function) simple implementation:
-    if (!debugLeaderCheckScheduled_) {
+    assert([this]() {
+        if (debugLeaderCheckScheduled_) {
+            return true;
+        }
         debugLeaderCheckScheduled_ = true;
-        // TODO SchedulerBinding.instance
         SchedulerBinding instance;
         instance.addPostFrameCallback([&](Duration timeStamp) {
             debugLeaderCheckScheduled_ = false;
             assert(debugPreviousLeaders_.empty());
         }, "LayerLink.leadersCleanUpCheck");
-    }
+        return true;
+    }());
 }
 
 std::string LayerLink::toString(DiagnosticLevel minLevel) const {

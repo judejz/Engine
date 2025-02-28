@@ -83,6 +83,10 @@ public:
     bool isPointerAllowed(const PointerDownEvent& event) override;
     std::string debugDescription() const override;
 
+    std::string getType() override {
+        return "DoubleTapGestureRecognizer";
+    }
+
 private:
     void _trackTap(const std::shared_ptr<PointerDownEvent>& event);
     void _handleEvent(const std::shared_ptr<PointerEvent>& event);
@@ -150,6 +154,10 @@ public:
     void _dispatchLongTap(int64_t pointer, const OffsetPair& lastPosition);
     void _dispatchCancel(int64_t pointer);
     void _dispatchTap(int64_t pointer, const OffsetPair& position);
+    
+    std::string getType() override {
+        return "MultiTapGestureRecognizer";
+    }
 private:
     std::unordered_map<int64_t, std::shared_ptr<_TapGesture>> _gestureMap;
 };
@@ -173,6 +181,9 @@ public:
     void dispose() override;
     bool isPointerAllowed(const PointerDownEvent& event) override;
     std::string debugDescription() const override;
+    std::string getType() override {
+        return "SerialTapGestureRecognizer";
+    }
 
 private:
     bool _representsSameSeries(const std::shared_ptr<_TapTracker>& tap, const std::shared_ptr<PointerDownEvent>& event);

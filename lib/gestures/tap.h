@@ -152,6 +152,10 @@ class BaseTapGestureRecognizer : public PrimaryPointerGestureRecognizer {
   std::shared_ptr<PointerDownEvent>& getDownEvent();
   std::shared_ptr<PointerUpEvent>& getUpEvent();
 
+  std::string getType() override {
+    return "BaseTapGestureRecognizer";
+  }
+
  protected:
   /// A pointer has contacted the screen, which might be the start of a tap.
   ///
@@ -270,6 +274,10 @@ class TapGestureRecognizer : public BaseTapGestureRecognizer {
   GestureTapCancelCallback onTertiaryTapCancel{};
 
   std::string debugDescription() const override;
+
+  std::string getType() override {
+    return "TapGestureRecognizer";
+  }
 
  protected:
   void handleTapDown(const std::shared_ptr<PointerDownEvent>& down) override;

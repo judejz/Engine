@@ -22,6 +22,7 @@ namespace keels {
 constexpr double kDefaultFontSize = 14.0;
 class StrutStyle;
 class DiagnosticPropertiesBuilder;
+enum class TextOverflow;
 
 template <typename T>
 bool listEquals(const std::optional<std::vector<T>>& a,
@@ -183,14 +184,18 @@ class TextStyle : public Diagnosticable {
                                        const std::optional<TextStyle>& b,
                                        double t);
 
+//   UITextStyle getTextStyle(
+//       std::optional<double> textScaleFactor = std::nullopt,
+//       const TextScaler& textScaler = TextScaler::noScaling);
   UITextStyle getTextStyle(
       std::optional<double> textScaleFactor = std::nullopt,
-      const TextScaler& textScaler = TextScaler::noScaling);
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling);
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,
       const std::optional<TextDirection>& textDirection = std::nullopt,
-      const TextScaler& textScaler = TextScaler::noScaling,
+    //   const TextScaler& textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling,
       const std::optional<std::string>& ellipsis = std::nullopt,
       const std::optional<int64_t>& maxLines = std::nullopt,
       const std::optional<TextHeightBehavior>& textHeightBehavior =

@@ -1,7 +1,8 @@
 #include "text_scaler.h"
 namespace keels {
     
-const TextScaler& TextScaler::noScaling = *new LinearTextScaler(1.0);
+// const TextScaler& TextScaler::noScaling = *new LinearTextScaler(1.0);
+std::shared_ptr<TextScaler> TextScaler::noScaling = std::make_shared<LinearTextScaler>(1.0);
 
 LinearTextScaler::LinearTextScaler(double textScaleFactor)
     : textScaleFactor(textScaleFactor) {
