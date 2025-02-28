@@ -194,7 +194,10 @@ TEST(ObjectTest, pushClipRRectTest) {
 // PaintingContext.pushClipPath reuses the layer
 TEST(ObjectTest, pushClipPathTest) {
   auto painter = [](auto superPaint, auto& context, auto offset, auto oldLayer) {
-        Path path = Path();
+        fml::RefPtr<flutter::SceneBuilder> refPtr = fml::MakeRefCounted<flutter::SceneBuilder>();
+        SceneBuilder& sceneBuilder = *refPtr;
+        sceneBuilder.Create2();
+        fml::RefPtr<Path> path = Path::Create2();
         return context.pushClipPath(true, offset, Rect::zero, path, superPaint, Clip::HARD_EDGE ,std::static_pointer_cast<ClipPathLayer>(oldLayer));
     };
 
