@@ -77,9 +77,7 @@ namespace keels {
         std::vector<std::optional<VoidCallback>> listeners_ = emptyListeners_;
         int64_t notificationCallStackDepth_ = 0;
         int64_t reentrantlyRemovedListeners_ = 0;
-        #ifndef NDEBUG
-        int64_t debugDisposed_ = false;
-        #endif
+        [[maybe_unused]] int64_t debugDisposed_ = false;
         bool creationDispatched_ = false;
 
         static std::vector<std::optional<VoidCallback>> emptyListeners_;

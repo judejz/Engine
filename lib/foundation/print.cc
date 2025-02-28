@@ -5,7 +5,7 @@ namespace keels {
     
     int64_t _debugPrintedCharacters = 0;
     const int64_t _kDebugPrintCapacity = 12 * 1024;
-    const Duration _kDebugPrintPauseTime(1000);
+    const Duration _kDebugPrintPauseTime(std::chrono::milliseconds(1000));
     std::queue<std::string> _debugPrintBuffer = {};
     Stopwatch _debugPrintStopwatch = Stopwatch(); 
     std::shared_ptr<std::promise<void>> _debugPrintCompleter = nullptr;
@@ -83,7 +83,7 @@ namespace keels {
 
             // run after delay
             std::thread([] {
-                std::this_thread::sleep_for(std::chrono::milliseconds(_kDebugPrintPauseTime.inMicroseconds()));
+                std::this_thread::sleep_for(std::chrono::milliseconds(_kDebugPrintPauseTime.inMilliseconds()));
                 _debugPrintTask();
             }).detach();
 

@@ -1,34 +1,13 @@
 #include "print.h"
+#include "capture_output.h"
 #include <gtest/gtest.h>
 #include <sstream>
 #include <chrono>
 #include <iostream>
 #include <thread>
-
-using namespace std::chrono_literals;
-
-namespace keels {
-    class OutputCapturer {
-    public:
-        OutputCapturer() : original(std::cout.rdbuf(buffer.rdbuf())) {}
-
-        ~OutputCapturer() { std::cout.rdbuf(original); }
-
-        std::vector<std::string> getLines() {
-            std::vector<std::string> lines;
-            std::string line;
-            while (std::getline(buffer, line)) {
-                lines.push_back(line);
-            }
-            return lines;
-        }
-
-        std::stringstream buffer;
-
-        std::streambuf *original;
-    };
-} // namespace keels
-
+#include <optional>
+#include <vector>
+#include <string>
 
 using namespace keels;
 
@@ -54,14 +33,43 @@ TEST(PrintTest, DebugPrint) {
     {
         OutputCapturer oc;
         debugPrintThrottled("Hello, world");
-        debugPrintDone().wait();
         EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"Hello, world"}));
     }
 
     {
         OutputCapturer oc;
         debugPrintThrottled("Hello, world", 10);
-        debugPrintDone().wait();
         EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"Hello,", "world"}));
+    }
+}
+
+TEST(PrintTest, DebugPrintThrottling) {
+    {
+        OutputCapturer oc;
+        debugPrintThrottled(std::string(22 * 1024, 'A') + "\nB");
+        EXPECT_EQ(oc.getLines().size(), static_cast<size_t>(1));
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+        EXPECT_EQ(oc.getLines().size(), static_cast<size_t>(2));
+    }
+    {
+        OutputCapturer oc;
+        debugPrintThrottled(std::string(22 * 1024, 'C'));
+        debugPrintThrottled("D");
+        EXPECT_EQ(oc.getLines().size(), static_cast<size_t>(1));
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+        EXPECT_EQ(oc.getLines().size(), static_cast<size_t>(2));
+    }
+}
+
+TEST(PrintTest, DebugPrintCanPrintNull) {
+    {
+        OutputCapturer oc;
+        debugPrintThrottled(std::nullopt);
+        EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"null"}));
+    }
+    {
+        OutputCapturer oc;
+        debugPrintThrottled(std::nullopt, 80);
+        EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"null"}));
     }
 }
