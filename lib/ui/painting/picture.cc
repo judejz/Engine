@@ -29,6 +29,9 @@ namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, Picture);
 
+std::function<void(const Picture&)> Picture::onCreate = nullptr;
+std::function<void(const Picture&)> Picture::onDispose = nullptr;
+
 void Picture::CreateAndAssociateWithDartWrapper(
     Dart_Handle dart_handle,
     sk_sp<DisplayList> display_list) {

@@ -1,6 +1,8 @@
 #ifndef FLUTTER_LIB_FOUNDATION_DEBUG_H_
 #define FLUTTER_LIB_FOUNDATION_DEBUG_H_
 
+#include "print.h"
+
 #include <iostream>
 #include <string>
 #include <chrono>
@@ -19,8 +21,6 @@ namespace keels {
 extern std::unordered_map<Brightness, std::string> brightnessName;
 std::string brightnessToString(Brightness brightness);
 
-using DebugPrintCallback = std::function<void(const std::string&)>;
-
 // Custom wrapper for std::function with an ID
 class DebugPrintWrapper {
 public:
@@ -34,7 +34,7 @@ public:
 
     void call(const std::string& message) const {
         if (callback) {
-            callback(message);
+            callback(message, std::nullopt);
         }
     }
 
@@ -50,7 +50,7 @@ extern int nextId; // Counter for generating unique IDs
 DebugPrintWrapper registerDebugPrintCallback(DebugPrintCallback callback);
 
 // Declare global variables
-extern DebugPrintWrapper debugPrint;
+extern DebugPrintWrapper debugPrintWrapper;
 extern std::shared_ptr<Brightness> debugBrightnessOverride;
 extern int* debugDoublePrecision;
 extern bool debugInstrumentationEnabled;
@@ -70,9 +70,9 @@ std::shared_future<std::optional<T>> debugInstrumentAction(const std::string& de
         auto end = std::chrono::high_resolution_clock::now();
         std::chrono::duration<double> elapsed = end - start;
         if (result.has_value()) {
-            debugPrint.call("Action \"" + description + "\" took " + std::to_string(elapsed.count()) + " seconds");
+            debugPrintWrapper.call("Action \"" + description + "\" took " + std::to_string(elapsed.count()) + " seconds");
         } else {
-            debugPrint.call("Action \"" + description + "\" failed");
+            debugPrintWrapper.call("Action \"" + description + "\" failed");
         }
         return future;
     } else {

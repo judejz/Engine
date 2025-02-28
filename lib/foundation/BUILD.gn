@@ -28,7 +28,6 @@ source_set("foundation") {
   }
 
   sources = [
-    "persistent_hash_map.cc",
     "persistent_hash_map.h",
     "timeline.h",
     "timeline.cc",
@@ -55,6 +54,12 @@ source_set("foundation") {
     "unicode.cc",
     "utils.h",
     "utils.cc",
+    "capabilities.h",
+    "capabilities.cc",
+    "isolates.h",
+    "object.h",
+    "service_extensions.h",
+    "node.h",
     "binding.h",
     "binding.cc",
     "platform.h",
@@ -62,6 +67,12 @@ source_set("foundation") {
     "change_notifier.h",
     "change_notifier.cc",
     "memory_allocations.h",
+    "memory_allocations.cc",
+    "print.h",
+    "print.cc",
+    "synchronous_future.h",
+    "bitfield.h",
+    "bitfield.cc"
   ]
 
   public_configs = [
@@ -110,7 +121,9 @@ if (enable_unittests) {
       "observer_list_unittest.cc",
       "unicode_unittest.cc",
       "stack_frame_unittest.cc",
+      "capabilities_unittest.cc",
       "binding_unittest.cc",
+      "print_unittest.cc"
     ]
 
     if (is_debug) {
