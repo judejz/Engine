@@ -85,6 +85,7 @@ std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError);
 class Color {
  public:
   Color() {}
+  Color(const Color& c) : value(c.value) {}
   /// Construct a color from the lower 32 bits of an [int].
   ///
   /// The bits are interpreted as follows:

@@ -22,6 +22,9 @@ class Paint {
 
   const DlPaint* paint(DlPaint& paint,
                        const DisplayListAttributeFlags& flags) const;
+  
+  const DlPaint* paint2(DlPaint& paint,
+                        const DisplayListAttributeFlags& flags) const;
 
   void toDlPaint(DlPaint& paint) const;
   void toDlPaint2(DlPaint& paint) const;

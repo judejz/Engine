@@ -342,7 +342,7 @@ class RSTransform {
   double ty() const;
 
  private:
-  std::array<double, 4> _value;
+  double _value[4];
 };
 }  // namespace keels
 #endif  // GEOMETRY_H

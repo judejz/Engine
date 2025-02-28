@@ -9,11 +9,14 @@
 #include <string>
 #include <vector>
 #include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/ui/semantics/semantics_update_builder.h"
 #include "flutter/lib/ui/semantics/string_attribute.h"
 #include "flutter/lib/ui/text.h"
 #include "flutter/lib/ui/uilocale.h"
 
 namespace keels {
+
+using SemanticsUpdateBuilder = ::flutter::SemanticsUpdateBuilder;
 
 class SemanticsAction {
  public:
