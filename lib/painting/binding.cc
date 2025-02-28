@@ -127,11 +127,11 @@ std::future<void> PaintingBinding::handleSystemMessage(const std::string& system
 
 std::atomic_size_t _SystemFontsNotifier::_nextId{0};
 
-void _SystemFontsNotifier::addListener(std::function<void()> listener) {
+void _SystemFontsNotifier::addListener(const std::function<void()>& listener) {
     _systemFontsCallbacks.push_back({_nextId++, listener});
 }
 
-void _SystemFontsNotifier::removeListener(std::function<void()> listener) {
+void _SystemFontsNotifier::removeListener(const std::function<void()>& listener) {
     // _systemFontsCallbacks.erase(
     //     std::remove_if(_systemFontsCallbacks.begin(), _systemFontsCallbacks.end(),
     //         [&](const auto& item) {

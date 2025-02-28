@@ -66,12 +66,12 @@ std::string ProxyAnimation::toString() const {
 
 ReverseAnimation::ReverseAnimation(std::shared_ptr<Animation<double>> parent) : parent(parent) {}
    
-void ReverseAnimation::addListener(VoidCallback listener) {
+void ReverseAnimation::addListener(const VoidCallback& listener) {
     lazyListener.didRegisterListener();
     parent->addListener(listener);
 }
 
-void ReverseAnimation::removeListener(VoidCallback listener) {
+void ReverseAnimation::removeListener(const VoidCallback& listener) {
     parent->removeListener(listener);
     lazyListener.didUnregisterListener();
 }
@@ -185,9 +185,10 @@ TrainHoppingAnimation::TrainHoppingAnimation(
         }
     }
     currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-    currentTrain->addListener(VoidCallback([this](){valueChangeHandler();}));
+    auto listener = VoidCallback([this](){valueChangeHandler();});
+    currentTrain->addListener(listener);
     if (nextTrain) {
-        nextTrain->addListener(VoidCallback([this](){valueChangeHandler();}));
+        nextTrain->addListener(listener);
     }
     assert(mode.has_value() || !nextTrain);
 }
@@ -216,7 +217,8 @@ void TrainHoppingAnimation::valueChangeHandler() {
         }
         if (hop) {
             currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-            currentTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+            auto listener = VoidCallback([this](){valueChangeHandler();});
+            currentTrain->removeListener(listener);
             currentTrain = nextTrain;
             nextTrain = nullptr;
             currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
@@ -238,10 +240,11 @@ void TrainHoppingAnimation::dispose() {
     // TODO: if (kFlutterMemoryAllocationsEnabled) {
     assert(currentTrain);
     currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-    currentTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+    auto listener = VoidCallback([this](){valueChangeHandler();});
+    currentTrain->removeListener(listener);
     currentTrain = nullptr;
     if (nextTrain) {
-        nextTrain->removeListener(VoidCallback([this](){valueChangeHandler();}));
+        nextTrain->removeListener(listener);
         nextTrain = nullptr;
     }
     localListeners.clearListeners();

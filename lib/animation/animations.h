@@ -20,8 +20,8 @@ class AlwaysCompleteAnimation : public Animation<double> {
 public:
     AlwaysCompleteAnimation() = default;
 
-    void addListener(VoidCallback listener) override {}
-    void removeListener(VoidCallback listener) override {}
+    void addListener(const VoidCallback& listener) override {}
+    void removeListener(const VoidCallback& listener) override {}
     void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
     void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
 
@@ -39,8 +39,8 @@ class AlwaysDismissedAnimation : public Animation<double> {
 public:
     AlwaysDismissedAnimation() = default;
 
-    void addListener(VoidCallback listener) override {}
-    void removeListener(VoidCallback listener) override {}
+    void addListener(const VoidCallback& listener) override {}
+    void removeListener(const VoidCallback& listener) override {}
     void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
     void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
 
@@ -58,8 +58,8 @@ class AlwaysStoppedAnimation : public Animation<T> {
 public:
     explicit AlwaysStoppedAnimation(T value) : value(value) {}
 
-    void addListener(VoidCallback listener) override {}
-    void removeListener(VoidCallback listener) override {}
+    void addListener(const VoidCallback& listener) override {}
+    void removeListener(const VoidCallback& listener) override {}
     void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
     void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
 
@@ -114,8 +114,8 @@ public:
     AnimationLazyListener lazyListener = AnimationLazyListener();
     AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 
-    void addListener(VoidCallback listener) override;
-    void removeListener(VoidCallback listener) override;
+    void addListener(const VoidCallback& listener) override;
+    void removeListener(const VoidCallback& listener) override;
     void didStartListening();
     void didStopListening();
 

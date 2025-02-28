@@ -36,8 +36,8 @@ public:
     bool getSemanticsEnabled() const;
     void dispose();
     std::string toString() const;
-    void addListener(VoidCallback listener) {}
-    void removeListener(VoidCallback listener) {}
+    void addListener(const VoidCallback& listener) {}
+    void removeListener(const VoidCallback& listener) {}
 private:
     RendererBinding* _binding;
     std::function<void()> notifyListeners;

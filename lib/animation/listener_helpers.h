@@ -73,10 +73,10 @@ public:
     void didUnregisterListener();
 
     /// Calls the listener every time the value of the animation changes.
-    void addListener(VoidCallback listener);
+    void addListener(const VoidCallback& listener);
 
     /// Stop calling the listener every time the value of the animation changes.
-    void removeListener(VoidCallback listener);
+    void removeListener(const VoidCallback& listener);
 
     /// Removes all listeners added with [addListener].
     void clearListeners();
