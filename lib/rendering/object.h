@@ -1015,6 +1015,13 @@ public:
     // // Returns a human understandable name. 
     virtual std::string toStringShort();
 
+    /// Returns a description of the tree rooted at this node.
+    /// If the prefix argument is provided, then every line in the output
+    /// will be prefixed by that string.
+    virtual std::string toStringDeep(const std::string& prefixLineOne, const std::string* prefixOtherLines, const int minLevel);
+
+    std::string _withDebugActiveLayoutCleared(const std::function<std::string()>& fn);
+
     /// If a subclass has a "size" (the state controlled by `parentUsesSize`,
     /// whatever it is in the subclass, e.g. the actual `size` property of
     /// [RenderBox]), and the subclass verifies that in debug mode this "size"
@@ -1279,7 +1286,7 @@ public:
     std::vector<std::shared_ptr<_InterestingSemanticsFragment>> getMergeUpFragments() { return mergeUpFragments; }
 
     void addTags(const std::vector<SemanticsTag>& tags);
-    void addAncestor(std::shared_ptr<RenderObject> ancestor);
+    void addAncestor(RenderObject* ancestor);
     const std::vector<std::shared_ptr<RenderObject>>& getAncestorChain() const;
     void addAncestors(const std::vector<std::shared_ptr<RenderObject>>::iterator& begin, const std::vector<std::shared_ptr<RenderObject>>::iterator& end);
 

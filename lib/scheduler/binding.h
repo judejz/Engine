@@ -3,7 +3,7 @@
 
 namespace keels {
 
-class SchedulerBinding : public BindingBase {
+class SchedulerBinding : public virtual BindingBase {
 public:
     using FrameCallback = std::function<void(Duration)>;
     void addPersistentFrameCallback(FrameCallback callback) {

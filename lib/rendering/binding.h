@@ -15,41 +15,48 @@
 #include <optional>
 namespace keels {
 
+
+// A [PipelineOwner] that cannot have a root node.
 class _DefaultRootPipelineOwner : public PipelineOwner {
 public:
-    _DefaultRootPipelineOwner() : PipelineOwner(_onSemanticsUpdate) {}
-    void setRootNode(RenderObject* node) {
-        std::cout << "Cannot set a rootNode on the default root pipeline owner.";
-    }
+    _DefaultRootPipelineOwner();
+    void setRootNode(RenderObject* node) { assert(false); }
+
+private:
     static void _onSemanticsUpdate() {
+        // Never called because we don't have a root node.
         assert(false);
     }
 };
 
 class RendererBinding;
+
+/// A [PipelineManifold] implementation that is backed by the [RendererBinding].
 class _BindingPipelineManifold : public PipelineManifold, public ChangeNotifier {
 public:
     _BindingPipelineManifold(RendererBinding* binding);
-
     ~_BindingPipelineManifold();
-    void requestVisualUpdate();
-    bool getSemanticsEnabled() const;
+    void requestVisualUpdate() override;
+    bool getSemanticsEnabled() const override;
     void dispose();
-    std::string toString() const;
-    void addListener(const VoidCallback& listener) {}
-    void removeListener(const VoidCallback& listener) {}
+    std::string toString() const override;
+    void addListener(const VoidCallback& listener) override {}
+    void removeListener(const VoidCallback& listener) override {}
 private:
     RendererBinding* _binding;
     std::function<void()> notifyListeners;
 };
 
 // [TODO]: multi inheritance need correction
-class RendererBinding : virtual public ServicesBinding, virtual public SchedulerBinding, virtual public GestureBinding, virtual public SemanticsBinding {
+class RendererBinding : public ServicesBinding, public SchedulerBinding, public GestureBinding, public SemanticsBinding {
 public:
+    static RendererBinding* getInstance();
+    RendererBinding();
+    ~RendererBinding() = default;
     void initInstances() override;
-    static RendererBinding& getInstance();
     void initServiceExtensions() override;
     PipelineOwner createRootPipelineOwner();
+    PipelineOwner getRootPipelineOwner();
     void addRenderView(RenderView& view);
     void removeRenderView(RenderView& view);
     void handleMetricsChanged();
@@ -62,56 +69,75 @@ public:
     void allowFirstFrame();
     void resetFirstFrameSent();
     void initMouseTracker(std::optional<MouseTracker> tracker = std::nullopt);
+    MouseTracker& getMouseTracker();
+    std::vector<RenderView*> getRenderViews();
     std::future<void> performReassemble() override;
+    bool getSendFramesToEngine();
     void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     std::future<void> _forceRepaint();
     std::string _debugCollectRenderTrees();
+    bool semanticsEnabled;
+
 protected:
     void drawFrame();
-    bool sendFramesToEngine();
     void handleTextScaleFactorChanged() { }
     void handlePlatformBrightnessChanged() { }
     std::shared_ptr<ViewConfiguration> createViewConfigurationFor(RenderView& renderView);
-public:
-    bool semanticsEnabled;
+    static RendererBinding* instance_;
+
+private:
     PipelineOwner _rootPipelineOwner;
-    std::map<int64_t, RenderView*> renderViews;
+    std::map<int64_t, RenderView*> _viewIdToRenderView;
     PipelineManifold* _manifold;
     bool _debugMouseTrackerUpdateScheduled = false;
     int64_t _firstFrameDeferredCount = 0;
     bool _firstFrameSent = false;
-    MouseTracker* mouseTracker;
-    static RendererBinding* instance_;
+    bool _sendFramesToEngine;
+    MouseTracker* _mouseTracker;
 };
 
+/// A concrete binding for applications that use the Rendering framework
+/// directly. This is the glue that binds the framework to the Flutter engine.
 class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
     static RendererBinding* ensureInitialized() {
         // [TODO]: instance in binding
-        // if (instance_ == nullptr) {
+        // if (_instance == nullptr) {
         //     RenderingFlutterBinding();
         // }
         return instance_;
     }
+
+    void initInstances() override {}
 };
+
+// Prior to multi view support, the [RendererBinding] would own a long-lived
+// [RenderView], that was never disposed (see [RendererBinding.renderView]).
+// With multi view support, the [RendererBinding] no longer owns a [RenderView]
+// and instead higher level abstractions (like the [View] widget) can add/remove
+// multiple [RenderView]s to the binding as needed. When the [View] widget is no
+// longer needed, it expects to dispose its [RenderView].
+//
+// This special version of a [RenderView] now exists as a bridge between those
+// worlds to continue supporting the [RendererBinding.renderView] property
+// through its deprecation period. Per the property's contract, it is supposed
+// to be long-lived, but it is also managed by a [View] widget (introduced by
+// [WidgetsBinding.wrapWithDefaultView]), that expects to dispose its render
+// object at the end of the widget's life time. This special version now
+// implements logic to reset the [RenderView] when it is "disposed" so it can be
+// reused by another [View] widget.
+//
+// Once the deprecated [RendererBinding.renderView] property is removed, this
+// class is no longer necessary.
 class _ReusableRenderView : public RenderView{
 public:
-    void prepareInitialFrame() {
-        if (_initialFramePrepared) {
-            return;
-        }
-        RenderView::prepareInitialFrame();
-        _initialFramePrepared = true;
-    }
-    void scheduleInitialSemantics() {
-        clearSemantics();
-        RenderView::scheduleInitialSemantics();
-    }
-    void dispose() {
-        // TODO clear all children
-    }
-public:
+    void prepareInitialFrame();
+    void scheduleInitialSemantics();
+    void dispose() { _child = nullptr; }
+
+private:
     bool _initialFramePrepared = false;
 };
+
 } // namespace keels
 #endif // RENDERING_BINDING_H

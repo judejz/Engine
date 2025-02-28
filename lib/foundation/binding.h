@@ -185,7 +185,7 @@ namespace keels {
         PlatformDispatcher& getPlatformDispatcher();
         // A method that shows a useful error message if the given binding instance is not initialized.
         template <typename T>
-        static std::shared_ptr<T> checkInstance(std::shared_ptr<T>& instance);
+        static T* checkInstance(T* instance);
     
     protected:
         bool debugConstructed_ = false;
@@ -201,7 +201,7 @@ namespace keels {
     };
 
     template <typename T>
-    std::shared_ptr<T> BindingBase::checkInstance(std::shared_ptr<T>& instance) {
+    T* BindingBase::checkInstance(T* instance) {
         assert([&](){
             if (!debugInitializedType_.has_value() && !instance) {
                 // TODO replace with FlutterError
