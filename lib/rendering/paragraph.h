@@ -13,11 +13,15 @@
 #include "flutter/lib/painting/placeholder_span.h" // placeholderSpan 私有
 // #include "flutter/lib/painting/text_scaler.h" // TextScale
 #include "flutter/lib/services/text_editing.h" // TextSelection
+#include "flutter/lib/services/text_layout_metrics.h" // TextLayoutMetrics
+#include "flutter/lib/services/text_boundary.h" // TextBoundary
 // #include "flutter/lib/semantics/semantics.h" // AttributedString
 #include "flutter/lib/foundation/key.h" // Key
 // #include "flutter/lib/painting/strut_style.h"
 #include "flutter/lib/painting/inline_span.h" // InlineSpanSemanticsInformation
 #include "flutter/lib/painting/text_painter.h" // PlaceholderDimensions TextBaseline PlaceholderAlignment
+#include "flutter/lib/ui/text_glyphinfo.h" // LineMetrics
+#include "flutter/lib/ui/painting.h" // Paint
 
 namespace keels {
 using _WordBoundaryRecord = std::pair<TextPosition, TextPosition>;
@@ -171,7 +175,161 @@ protected:
     static PlaceholderDimensions _layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild);
 };
 
-class _SelectableFragment : public Selectable {};
+class RenderParagraph;
+
+/// A continuous, selectable piece of paragraph.
+///
+/// Since the selections in [PlaceholderSpan] are handled independently in its
+/// subtree, a selection in [RenderParagraph] can't continue across a
+/// [PlaceholderSpan]. The [RenderParagraph] splits itself on [PlaceholderSpan]
+/// to create multiple `_SelectableFragment`s so that they can be selected
+/// separately.
+class _SelectableFragment : public Selectable,
+                            public Diagnosticable,
+                            public ChangeNotifier,
+                            public TextLayoutMetrics {
+public:
+    _SelectableFragment(
+        std::shared_ptr<RenderParagraph> paragraphParam,
+        const std::string& fullTextParam,
+        std::shared_ptr<TextRange> rangeParam
+    );
+
+    virtual ~_SelectableFragment() = default;
+
+    SelectionGeometry getValue() const override;
+
+    std::shared_ptr<RenderParagraph> paragraph;
+
+    const std::string fullText;
+
+    std::shared_ptr<TextRange> range;
+
+    SelectionResult dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event) override;
+
+    std::shared_ptr<SelectedContent> getSelectedContent() override;
+
+    std::shared_ptr<Matrix4> getTransformTo(std::shared_ptr<RenderObject> &ancestor) override;
+
+    void pushHandleLayers(std::shared_ptr<LayerLink> &startHandle, std::shared_ptr<LayerLink> &endHandle) override;
+
+    std::shared_ptr<std::vector<Rect>> getBoundingBoxes() override;
+
+    std::shared_ptr<Rect> getRect();
+
+    void didChangeParagraphLayout();
+
+    std::shared_ptr<Size> getSize() override;
+
+    void paint(PaintingContext& context, const Offset& offset);
+
+    std::shared_ptr<TextSelection> getLineAtOffset(const TextPosition& position) override;
+
+    std::shared_ptr<TextSelection> getTextPositionAbove(const TextPosition& position) override;
+
+    std::shared_ptr<TextSelection> getTextPositionBelow(const TextPosition& position) override;
+
+    std::shared_ptr<TextRange> getWordBoundary(const TextPosition& position) override;
+    // [TODO]: debug do not support now
+    // void debugFillProperties(DiagnosticPropertiesBuilder& properties) override;
+
+
+
+private:
+
+    std::optional<TextPosition> _textSelectionStart;
+
+    std::optional<TextPosition> _textSelectionEnd;
+
+    std::shared_ptr<std::vector<Rect>> _cachedBoundingBoxes;
+
+    std::shared_ptr<Rect> _cachedRect;
+
+    bool _selectableContainsOriginWord = false;
+
+    std::shared_ptr<LayerLink> _startHandleLayerLink;
+
+    std::shared_ptr<LayerLink> _endHandleLayerLink;
+
+    SelectionGeometry _selectionGeometry;
+
+    void _updateSelectionGeometry();
+
+    SelectionGeometry _getSelectionGeometry();
+
+    void _didChangeSelection();
+
+    SelectionResult _updateSelectionEdge(const Offset& globalPosition, bool isEnd);
+
+    TextPosition _closestWordBoundary(const _WordBoundaryRecord& wordBoundary, 
+                                     const TextPosition& position) const;
+    std::shared_ptr<TextPosition> _updateSelectionStartEdgeByWord(
+        const _WordBoundaryRecord& wordBoundary,
+        std::shared_ptr<TextPosition> position,
+        std::shared_ptr<TextPosition> existingSelectionStart,
+        std::shared_ptr<TextPosition> existingSelectionEnd
+    );
+
+    std::shared_ptr<TextPosition> _updateSelectionEndEdgeByWord(
+        const _WordBoundaryRecord& wordBoundary,
+        std::shared_ptr<TextPosition> position,
+        std::shared_ptr<TextPosition> existingSelectionStart,
+        std::shared_ptr<TextPosition> existingSelectionEnd
+    );
+
+    SelectionResult _updateSelectionEdgeByWord(const Offset& globalPosition, bool isEnd);
+
+    TextPosition _clampTextPosition(const TextPosition& position);
+
+    void _setSelectionPosition(std::optional<TextPosition>& position, bool isEnd);
+
+    SelectionResult _handleClearSelection();
+
+    SelectionResult _handleSelectAll();
+
+    SelectionResult _handleSelectWord(const Offset& globalPosition);
+
+    _WordBoundaryRecord _getWordBoundaryAtPosition(const TextPosition& position);
+
+    SelectionResult _handleDirectionallyExtendSelection(
+        double horizontalBaseline,
+        bool isExtent,
+        SelectionExtendDirection movement
+    );
+
+    SelectionResult _handleGranularlyExtendSelection(
+        bool forward,
+        bool isExtent,
+        TextGranularity granularity
+    );
+
+    // Move **beyond** the local boundary of the given type (unless range.start or
+    // range.end is reached). Used for most TextGranularity types except for
+    // TextGranularity.line, to ensure the selection movement doesn't get stuck at
+    // a local fixed point.
+    std::shared_ptr<TextPosition> _moveBeyondTextBoundaryAtDirection(
+        std::shared_ptr<TextPosition> end,
+        bool forward, 
+        std::shared_ptr<TextBoundary> textBoundary);
+
+    // Move **to** the local boundary of the given type. Typically used for line
+    // boundaries, such that performing "move to line start" more than once never
+    // moves the selection to the previous line.
+    std::shared_ptr<TextPosition> _moveToTextBoundaryAtDirection(
+        std::shared_ptr<TextPosition> end,
+        bool forward, 
+        std::shared_ptr<TextBoundary> textBoundary);
+
+    std::pair<TextPosition, SelectionResult> _handleVerticalMovement(
+        TextPosition position,
+        double horizontalBaselineInParagraphCoordinates,
+        bool below
+    );
+
+    bool _positionIsWithinCurrentSelection(TextPosition position);
+
+    static int _compareTextPositions(TextPosition position, TextPosition otherPosition);
+};
 
 /// A render object that displays a paragraph of text.
 // [TODO] : 去掉了ContainerRenderObjectMixin<RenderBox, TextParentData>和RenderBox
@@ -417,6 +575,10 @@ public:
 
     void clearSemantics() override;
 
+    Offset _getOffsetForPosition(TextPosition position);
+
+    std::shared_ptr<TextPainter> _textPainter;
+
 
     // std::vector<DiagnosticsNode*> debugDescribeChildren() override; // 继承ContainerRenderObjectMixin
 
@@ -425,8 +587,6 @@ public:
 private:
 
     static const std::string _placeholderCharacter;
-
-    std::shared_ptr<TextPainter> _textPainter;
     
     // Currently, computing min/max intrinsic width/height will destroy state
     // inside the painter. Instead of calling _layout again to get back the correct
@@ -465,8 +625,6 @@ private:
     std::vector<std::shared_ptr<_SelectableFragment>> _getSelectableFragments();
 
     void _disposeSelectableFragments();
-
-    Offset _getOffsetForPosition(TextPosition position);
 
     bool _needsClipping;
 

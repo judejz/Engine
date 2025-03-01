@@ -285,11 +285,11 @@ public:
     ///
     /// If any of the [startSelectionPoint] and [endSelectionPoint] is not null,
     /// the [status] must not be [SelectionStatus.none].
-    SelectionGeometry(std::shared_ptr<SelectionPoint> startSelectionPoint,
-                      std::shared_ptr<SelectionPoint> endSelectionPoint,
-                      std::shared_ptr<std::vector<Rect>> selectionRects,
-                      SelectionStatus status,
-                      bool hasContent)
+    SelectionGeometry(SelectionStatus status,
+                      bool hasContent,
+                      std::shared_ptr<SelectionPoint> startSelectionPoint = nullptr,
+                      std::shared_ptr<SelectionPoint> endSelectionPoint = nullptr,
+                      std::shared_ptr<std::vector<Rect>> selectionRects = nullptr)
         : startSelectionPoint_(startSelectionPoint),
           endSelectionPoint_(endSelectionPoint),
           selectionRects_(selectionRects),
@@ -300,6 +300,8 @@ public:
           (startSelectionPoint_ == nullptr && endSelectionPoint_ == nullptr) ||
           status_ != SelectionStatus::NONE);
     }
+
+    SelectionGeometry() = default;
 
     /// Makes a copy of this object with the given values updated.
     std::shared_ptr<SelectionGeometry> copyWith(std::shared_ptr<SelectionPoint> &startSelectionPoint,
@@ -649,7 +651,7 @@ public:
     ///
     /// See also:
     ///  * [SelectionEventType], which contains all of the possible types.
-    virtual std::shared_ptr<SelectionResult> dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event) = 0;
+    virtual SelectionResult dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event) = 0;
 };
 
 /// A mixin that can be selected by users when under a [SelectionArea] widget.
@@ -680,11 +682,11 @@ public:
     virtual std::shared_ptr<Matrix4> getTransformTo(std::shared_ptr<RenderObject> &ancestor) = 0;
 
     /// The size of this [Selectable]
-    virtual std::shared_ptr<Size> getSize() const = 0;
+    virtual std::shared_ptr<Size> getSize() = 0;
 
     /// A list of [Rect]s that represent the bounding box of this [Selectable]
     /// in local coordinates.
-    virtual std::vector<std::shared_ptr<Rect>> getBoundingBoxes() const = 0;
+    virtual std::shared_ptr<std::vector<Rect>> getBoundingBoxes() = 0;
 
     /// Disposes resources held by the mixer
     virtual void dispose() {};
