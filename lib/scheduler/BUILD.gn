@@ -29,6 +29,7 @@ source_set("scheduler") {
   }
 
   sources = [
+    "binding.h",
     "priority.h",
     "ticker.h",
     "ticker.cc",
@@ -38,6 +39,7 @@ source_set("scheduler") {
 
   public_deps = [
     "//flutter/flow",
+    "//flutter/lib/foundation",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
@@ -73,6 +75,7 @@ if (enable_unittests) {
       ":scheduler_fixtures",
       "//flutter/common",
       "//flutter/testing",
+      "//flutter/testing:dart",
     ]
   }
 }

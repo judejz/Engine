@@ -4,7 +4,7 @@
 
 namespace keels {
 
-std::shared_ptr<GestureBinding> GestureBinding::_instance = GestureBinding::getInstance();
+std::shared_ptr<GestureBinding> GestureBinding::_instance = nullptr;
 
 void _Resampler::addOrDispatch(std::shared_ptr<PointerEvent> event) {
     if (event->getKind() == PointerDeviceKind::TOUCH) {
@@ -95,94 +95,6 @@ void _Resampler::stop() {
     _frameTime = Duration::Zero();
     if (_timer) {
         _timer->stop();
-    }
-}
-BindingBase::BindingBase() {
-    if (!kReleaseMode) {
-        // [TODO]: Add debug print
-    }
-
-    initInstances();
-    initServiceExtensions();
-
-    if (!kReleaseMode) {
-        // [TODO]: Add debug print
-    }
-}
-
-void BindingBase::initInstances() {
-    assert(!_debugInitialized);
-    _debugInitialized = true;
-}
-
-void BindingBase::initServiceExtensions() {
-    assert(!_debugServiceExtensionsRegistered);
-
-    registerSignalServiceExtension("reassemble", [this]() {
-        return reassembleApplication();
-    });
-
-    if (!kReleaseMode) {
-        registerSignalServiceExtension("exit", [this]() {
-            return _exitApplication();
-        });
-    }
-
-    _debugServiceExtensionsRegistered = true;
-}
-
-void BindingBase::registerSignalServiceExtension(const std::string& name, std::function<void()> callback) {
-    registerServiceExtension(name, [callback](const std::map<std::string, std::string>& parameters) {
-        callback();
-        return std::map<std::string, std::string>{};
-    });
-}
-
-void BindingBase::registerServiceExtension(const std::string& name, std::function<std::map<std::string, std::string>(const std::map<std::string, std::string>&)> callback) {
-    _serviceExtensions[name] = callback;
-}
-
-std::future<void> BindingBase::lockEvents(std::function<std::future<void>()> callback) {
-    _lockCount++;
-    auto future = callback();
-    future.wait();
-    _lockCount--;
-    if (!locked()) {
-        unlocked();
-    }
-    return future;
-}
-
-bool BindingBase::locked() const {
-    return _lockCount > 0;
-}
-
-void BindingBase::unlocked() {
-    assert(!locked());
-}
-
-std::future<void> BindingBase::reassembleApplication() {
-    return lockEvents([this]() {
-        return performReassemble();
-    });
-}
-
-std::future<void> BindingBase::performReassemble() {
-    return std::async(std::launch::async, []() {
-        // [TODO]: Add debug print
-    });
-}
-
-std::future<void> BindingBase::_exitApplication() {
-    return std::async(std::launch::async, []() {
-        // [TODO]: Add debug print
-        std::exit(0);
-    });
-}
-
-void BindingBase::checkInstance(bool initialized) {
-    if (!initialized) {
-        std::cerr << "Binding has not yet been initialized." << std::endl;
     }
 }
 

@@ -141,6 +141,11 @@ void _SystemFontsNotifier::removeListener(std::function<void()> listener) {
     // );
 }
 
+// [TODO]: need info
+std::string _SystemFontsNotifier::toString() const {
+    return "";
+}
+
 std::shared_ptr<ShaderWarmUp> PaintingBinding::shaderWarmUp = nullptr;
 PaintingBinding* PaintingBinding::_instance = nullptr;
 } // namespace keels

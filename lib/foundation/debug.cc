@@ -14,7 +14,13 @@ std::string brightnessToString(Brightness brightness) {
     return brightnessName[brightness];
 }
 
-DebugPrintWrapper debugPrint = registerDebugPrintCallback([](const std::string& message) { std::cout << message << std::endl; });
+DebugPrintWrapper debugPrintWrapper = registerDebugPrintCallback(
+    [](const std::optional<std::string>& message, const std::optional<int64_t>& wrapWidth = std::nullopt) {
+        if (message.has_value()) {
+            std::cout << message.value() << std::endl; 
+        }
+    }
+);
 std::shared_ptr<Brightness> debugBrightnessOverride = nullptr;
 int* debugDoublePrecision = nullptr;
 bool debugInstrumentationEnabled = false;
@@ -35,14 +41,14 @@ void debugPrintThrottled(const std::string& message) {
 
     auto now = std::chrono::steady_clock::now();
     if (now - lastPrintTime >= throttleInterval) {
-        debugPrint.callback(message);
+        debugPrintWrapper.callback(message, std::nullopt);
         lastPrintTime = now;
     }
 }
 
 // Assertion function
 bool debugAssertAllFoundationVarsUnset(const std::string& reason, DebugPrintWrapper debugPrintOverride) {
-    assert((debugPrint == debugPrintOverride &&
+    assert((debugPrintWrapper == debugPrintOverride &&
             debugBrightnessOverride == nullptr &&
             debugDoublePrecision == nullptr) && reason.c_str());
     return true;

@@ -32,6 +32,16 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                      const std::u16string& ellipsis,
                      const std::string& locale);
 
+  static fml::RefPtr<ParagraphBuilder> Create2(
+      std::vector<int32_t> encoded,
+      std::optional<std::vector<uint8_t>> strutData,
+      const std::string& fontFamily,
+      const std::vector<std::string>& strutFontFamilies,
+      double fontSize,
+      double height,
+      const std::u16string& ellipsis,
+      const std::string& locale);
+
   ~ParagraphBuilder() override;
 
   void pushStyle(const tonic::Int32List& encoded,
@@ -50,9 +60,28 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                  Dart_Handle font_features_data,
                  Dart_Handle font_variations_data);
 
+  void pushStyle2(const std::vector<int32_t>& encoded,
+                  const std::vector<std::string>& fontFamilies,
+                  double fontSize,
+                  double letterSpacing,
+                  double wordSpacing,
+                  double height,
+                  double decorationThickness,
+                  const std::string& locale,
+                  std::vector<std::shared_ptr<std::any>> background_objects,
+                  std::optional<std::vector<uint8_t>> background_data,
+                  std::vector<std::shared_ptr<std::any>> foreground_objects,
+                  std::optional<std::vector<uint8_t>> foreground_data,
+                  std::vector<uint8_t> shadows_data,
+                  std::optional<std::vector<uint8_t>> font_features_data,
+                  std::optional<std::vector<uint8_t>> font_variations_data);
+
+  void popStyle();
+
   void pop();
 
   Dart_Handle addText(const std::u16string& text);
+  std::string addText2(const std::u16string& text);
 
   // Pushes the information required to leave an open space, where Flutter may
   // draw a custom placeholder into.
@@ -67,10 +96,20 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
                       unsigned baseline);
 
   void build(Dart_Handle paragraph_handle);
+  fml::RefPtr<Paragraph> build2();
 
  private:
   explicit ParagraphBuilder(Dart_Handle encoded,
                             Dart_Handle strutData,
+                            const std::string& fontFamily,
+                            const std::vector<std::string>& strutFontFamilies,
+                            double fontSize,
+                            double height,
+                            const std::u16string& ellipsis,
+                            const std::string& locale);
+
+  explicit ParagraphBuilder(const std::vector<int32_t>& encoded,
+                            const std::vector<uint8_t> strutData,
                             const std::string& fontFamily,
                             const std::vector<std::string>& strutFontFamilies,
                             double fontSize,

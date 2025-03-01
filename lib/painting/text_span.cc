@@ -9,17 +9,17 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
                    const std::optional<std::vector<std::shared_ptr<InlineSpan>>>& children,
                    const std::optional<std::shared_ptr<TextStyle>>& style,
                    std::shared_ptr<GestureRecognizer> recognizer,
-                   const std::optional<mocked::MouseCursor>& mouseCursor,
+                   const std::optional<MouseCursor>& mouseCursor,
                    std::function<void(const PointerEnterEvent&)> onEnter,
                    std::function<void(const PointerExitEvent&)> onExit,
                    const std::optional<std::string>& semanticsLabel,
-                   const std::optional<Locale>& locale,
+                   const std::shared_ptr<Locale> locale,
                    const std::optional<bool>& spellOut)
     : InlineSpan(style),
       text_(text),
       children_(children),
       recognizer_(recognizer),
-      mouseCursor_(mouseCursor.value_or(recognizer ? mocked::MouseCursor::click() : mocked::MouseCursor::defer())),
+      mouseCursor_(mouseCursor.value_or(recognizer ? SystemMouseCursor::click() : MouseCursor::defer())),
       onEnter_(onEnter),
       onExit_(onExit),
       semanticsLabel_(semanticsLabel),
@@ -65,13 +65,13 @@ bool TextSpan::visitDirectChildren(const InlineSpanVisitor& visitor) const {
     return true;
 }
 
-std::shared_ptr<InlineSpan> TextSpan::getSpanForPosition(const mocked::TextPosition& position) const {
+std::shared_ptr<InlineSpan> TextSpan::getSpanForPosition(const TextPosition& position) const {
     return InlineSpan::getSpanForPosition(position);
 }
 
-std::shared_ptr<InlineSpan> TextSpan::getSpanForPositionVisitor(const mocked::TextPosition& position, Accumulator& offset) const {
+std::shared_ptr<InlineSpan> TextSpan::getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const {
     if (!text_.has_value() || text_->empty()) return nullptr;
-    int targetOffset = position.offset();
+    int targetOffset = position.getOffset();
     int endOffset = offset.value() + text_->length();
     if ((offset.value() == targetOffset) ||
         (offset.value() < targetOffset && targetOffset < endOffset) ||
@@ -94,24 +94,35 @@ std::vector<InlineSpanSemanticsInformation> TextSpan::getSemanticsInformation() 
     return collector;
 }
 
-void TextSpan::computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const {
+void TextSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector) const {
+    
+    std::shared_ptr<Locale> locale = nullptr;
+    computeSemanticsInformation(collector, locale);
+}
+
+void TextSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector,
+    std::shared_ptr<Locale>& inheritedLocal,
+    bool inheritedSpellOut) const {
+
     assert(debugAssertIsValid());
-    Locale effectiveLocale = locale_.value_or(Locale("en"));
-    bool effectiveSpellOut = spellOut_.value_or(false);
+    std::shared_ptr<Locale> effectiveLocale = locale_ ? locale_ : inheritedLocal;
+    bool effectiveSpellOut = spellOut_.has_value() ? spellOut_.value() : inheritedSpellOut;
     if (text_.has_value()) {
         int textLength = semanticsLabel_.has_value() ? semanticsLabel_->length() : text_->length();
-        std::vector<mocked::StringAttribute> attributes;
+        std::vector<std::shared_ptr<StringAttribute>> attributes;
         if (effectiveSpellOut && textLength > 0) {
-            attributes.emplace_back("SpellOut", "true");
+            attributes.push_back(std::make_shared<SpellOutStringAttribute>(TextRange(0, textLength)));
         }
-        if (locale_.has_value() && textLength > 0) {
-            attributes.emplace_back("Locale", effectiveLocale.toString());
+        if (effectiveLocale && textLength > 0) {
+            attributes.push_back(std::make_shared<LocaleStringAttribute>(TextRange(0, textLength), *effectiveLocale));
         }
         collector.emplace_back(*text_, false, semanticsLabel_, attributes, recognizer_);
     }
     if (children_.has_value()) {
         for (const auto& child : children_.value()) {
-            child->computeSemanticsInformation(collector); // Access via public method
+            child->computeSemanticsInformation(collector, inheritedLocal, inheritedSpellOut);
         }
     }
 }
@@ -199,7 +210,8 @@ std::size_t TextSpan::hashCode() const {
     hash ^= text_.has_value() ? std::hash<std::string>{}(*text_) : 0;
     hash ^= std::hash<std::shared_ptr<GestureRecognizer>>{}(recognizer_);
     hash ^= semanticsLabel_.has_value() ? std::hash<std::string>{}(*semanticsLabel_) : 0;
-    hash ^= mouseCursor_.hashCode();
+    // [TODO]
+    // hash ^= mouseCursor_.hashCode();
     if (children_.has_value()) {
         for (const auto& child : *children_) {
             hash ^= child->hashCode();

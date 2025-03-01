@@ -4,6 +4,7 @@
 #include "constants.h"
 #include "debug.h"
 #include "utils.h"
+#include "print.h"
 #include "flutter/lib/base/clamp.h"
 
 #include <string>
@@ -376,13 +377,6 @@ namespace keels {
     //   <propertyN>`
     extern TextTreeConfiguration shallowTextConfiguration;
 
-
-    enum class WordWrapParseMode {
-        IN_SPACE,
-        IN_WORD,
-        AT_BREAK
-    };
-
     // Returns a 5 character long hexadecimal string generated from [Object.hashCode]'s 20 least-significant bits.
     template <typename T>
     std::string shortHash(const std::optional<T>& object) {
@@ -555,6 +549,11 @@ namespace keels {
 
         // Add additional properties associated with the node.
         void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties);
+
+        bool operator==(const Diagnosticable& other) const {
+            // TODO this is a simplified implement, change to check context of Diagnosticable object
+            return this == &other;
+        }     
     };
 
     // A base class for providing string and [DiagnosticsNode] debug representations describing the properties and children of an object.
@@ -2060,5 +2059,14 @@ namespace keels {
         std::string description_;
     };
 } // namespace keels
+
+namespace std {
+    template <>
+    struct hash<keels::Diagnosticable> {
+        std::size_t operator()(const keels::Diagnosticable& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+}
 
 #endif // FLUTTER_LIB_FOUNDATION_DIAGNOSTICS_H_

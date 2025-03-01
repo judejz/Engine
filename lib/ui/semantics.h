@@ -8,13 +8,16 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-#include "semantics/string_attribute.h"
+#include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/ui/semantics/string_attribute.h"
+#include "flutter/lib/ui/text.h"
+#include "flutter/lib/ui/uilocale.h"
 
 namespace keels {
 
 class SemanticsAction {
  public:
-  SemanticsAction(int idx, std::string nm) : index(idx), name(nm) {}
+  SemanticsAction(int idx, const std::string& nm) : index(idx), name(nm) {}
 
   static constexpr int _kTapIndex = 1 << 0;
   static constexpr int _kLongPressIndex = 1 << 1;
@@ -149,94 +152,30 @@ class SemanticsFlag {
   std::string name_;
 };
 
-struct TextRange {
+using StringAttribute = ::flutter::NativeStringAttribute;
+
+class SpellOutStringAttribute : public StringAttribute {
  public:
-  int start;
-  int end;
+  SpellOutStringAttribute(const TextRange& range);
 
-  TextRange(int start = 0, int end = 0) : start(start), end(end) {}
-
-  bool operator==(const TextRange& other) const {
-    return start == other.start && end == other.end;
-  }
-
+  std::shared_ptr<StringAttribute> copy(const TextRange& range);
   std::string toString();
-};
-
-// FIXME redefinition of 'TextDirection'
-enum class TextDirection {
-  LTR,  // Left to Right
-  RTL   // Right to Left
-};
-
-class StringAttribute {
- public:
-  explicit StringAttribute(const TextRange& range) : range(range) {}
-  virtual ~StringAttribute() = default;
-
-  // Get the range of the attribute
-  TextRange getRange() const { return range; }
-
-  // Pure virtual function for copy
-  virtual std::shared_ptr<StringAttribute> copy(const TextRange& newRange) {
-    return nullptr;
-  }
-  
-  virtual std::string toString() {
-    return "class StringAttribute";
-  }
-
-  bool operator==(const StringAttribute& other) const {
-    return range == other.range;
-  }
-
-  bool operator!=(const StringAttribute& other) const {
-      return !(*this == other);
-  }
 
  private:
   TextRange range;
 };
 
-class SpellOutStringAttribute : public StringAttribute {
- public:
-  SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {
-    flutter::NativeStringAttribute::initSpellOutStringAttribute2(range.start,
-                                                                 range.end);
-  }
-
-  std::shared_ptr<StringAttribute> copy(const TextRange& range) override;
-  std::string toString() override;
-};
-
-inline std::string toLanguageTag(const std::locale& loc) {
-  std::string language = loc.name();
-
-  std::string language_tag = "";
-  if (language.size() >= 2) {
-    language_tag = language.substr(0, 2);
-  }
-
-  // 假设此代码没有处理区域信息，如果需要可以增加具体区域信息的处理。
-  return language_tag + "-US";  // 假设默认区域为 "US" (美国)
-}
-
 class LocaleStringAttribute : public StringAttribute {
  public:
-  LocaleStringAttribute(const TextRange& range, const std::locale& locale)
-      : StringAttribute(range), locale(locale) {
-    flutter::NativeStringAttribute::initLocaleStringAttribute2(
-        range.start, range.end, toLanguageTag(locale));
-  }
+  LocaleStringAttribute(const TextRange& range, const Locale& locale);
 
-  // Overriding the copy method
-  std::shared_ptr<StringAttribute> copy(const TextRange& newRange) override;
-  std::string toString() override;
-
-  std::locale getLocale() const { return locale; }
+  std::shared_ptr<StringAttribute> copy(const TextRange& newRange);
+  std::string toString();
+  Locale getLocale() const { return locale; }
 
  private:
-  std::locale locale;
+ TextRange range;
+  Locale locale;
 };
 }  // namespace keels
 #endif

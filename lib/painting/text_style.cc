@@ -1,24 +1,6 @@
 #include "text_style.h"
+#include <algorithm>
 namespace keels {
-
-// TextDecoration implementation
-TextDecoration::TextDecoration(Decoration decoration)
-    : decoration(decoration) {}
-
-ParagraphStyle::ParagraphStyle(
-    std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int64_t> maxLines,
-    std::optional<std::string> fontFamily,
-    std::optional<double> fontSize,
-    std::optional<double> height,
-    std::optional<TextHeightBehavior> textHeightBehavior,
-    std::optional<FontWeight> fontWeight,
-    std::optional<FontStyle> fontStyle,
-    // std::optional<StrutStyle> strutStyle,
-    std::optional<std::string> ellipsis,
-    std::optional<Locale> locale) {}
-
 TextStyle::TextStyle(bool inherit,
                      std::optional<Color> color,
                      std::optional<Color> backgroundColor,
@@ -33,7 +15,7 @@ TextStyle::TextStyle(bool inherit,
                      std::optional<Locale> locale,
                      std::optional<Paint> foreground,
                      std::optional<Paint> background,
-                     std::optional<std::vector<Shadow>> shadows,
+                     std::optional<std::vector<UIShadow>> shadows,
                      std::optional<std::vector<FontFeature>> fontFeatures,
                      std::optional<std::vector<FontVariation>> fontVariations,
                      std::optional<TextDecoration> decoration,
@@ -159,7 +141,7 @@ std::optional<Paint> TextStyle::getBackground() const {
   return background;
 }
 
-std::optional<std::vector<Shadow>> TextStyle::getShadows() const {
+std::optional<std::vector<UIShadow>> TextStyle::getShadows() const {
   return shadows;
 }
 
@@ -225,7 +207,7 @@ void TextStyle::setLeadingDistribution(
   this->leadingDistribution = leadingDistributionValue;
 }
 
-void TextStyle::setLocale(std::optional<std::string> localeValue) {
+void TextStyle::setLocale(std::optional<Locale> localeValue) {
   this->locale = localeValue;
 }
 
@@ -268,7 +250,7 @@ void TextStyle::setBackground(std::optional<Paint> backgroundValue) {
   this->background = backgroundValue;
 }
 
-void TextStyle::setShadows(std::optional<std::vector<Shadow>> shadowsValue) {
+void TextStyle::setShadows(std::optional<std::vector<UIShadow>> shadowsValue) {
   this->shadows = shadowsValue;
 }
 
@@ -305,7 +287,7 @@ TextStyle TextStyle::copyWith(
     std::optional<Locale> locale,
     std::optional<Paint> foreground,
     std::optional<Paint> background,
-    std::optional<std::vector<Shadow>> shadows,
+    std::optional<std::vector<UIShadow>> shadows,
     std::optional<std::vector<FontFeature>> fontFeatures,
     std::optional<std::vector<FontVariation>> fontVariations,
     std::optional<TextDecoration> decoration,
@@ -340,11 +322,11 @@ TextStyle TextStyle::copyWith(
           this->textBaseline.value_or(TextBaseline::ALPHABETIC)),
       height.value_or(this->height.value_or(1.0)),
       leadingDistribution.value_or(this->leadingDistribution.value_or(
-          TextLeadingDistribution::proportional)),
+          TextLeadingDistribution::PROPORTIONAL)),
       locale.value_or(this->locale.value_or(Locale("en", std::nullopt))),
       foreground.value_or(this->foreground.value_or(Paint())),
       background.value_or(this->background.value_or(Paint())),
-      shadows.value_or(this->shadows.value_or(std::vector<Shadow>{})),
+      shadows.value_or(this->shadows.value_or(std::vector<UIShadow>{})),
       fontFeatures.value_or(
           this->fontFeatures.value_or(std::vector<FontFeature>())),
       fontVariations.value_or(
@@ -387,7 +369,7 @@ TextStyle TextStyle::apply(
     std::optional<TextBaseline> textBaseline,
     std::optional<TextLeadingDistribution> leadingDistribution,
     std::optional<Locale> locale,
-    std::optional<std::vector<Shadow>> shadows,
+    std::optional<std::vector<UIShadow>> shadows,
     std::optional<std::vector<FontFeature>> fontFeatures,
     std::optional<std::vector<FontVariation>> fontVariations,
     std::optional<std::string> package,
@@ -419,9 +401,8 @@ TextStyle TextStyle::apply(
                : std::optional<double>(
                      fontSizeFactor * (this->fontSize ? *this->fontSize : 1.0) +
                      fontSizeDelta),
-      fontWeight ? std::nullopt
-                 : std::optional<FontWeight>(
-                       this->fontWeight->incrementWeight(fontWeightDelta)),
+      !fontWeight.has_value() ? std::nullopt
+                 : std::make_optional<FontWeight>(FontWeight::values[std::clamp<int64_t>(fontWeight.value().getIndex() + fontWeightDelta, 0, static_cast<int64_t>(FontWeight::values.size() - 1))]),
       fontStyle ? fontStyle : this->fontStyle,
       letterSpacing
           ? std::nullopt
@@ -584,7 +565,7 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
              ? Color::lerp(nullptr, &b->backgroundColor.value(), t)
              : std::nullopt),
         (t < 0.5 ? std::nullopt : b->fontSize),
-        FontWeight::lerp(std::optional<FontWeight>{}, b->fontWeight, t),
+        FontWeight::lerp(nullptr, &b->fontWeight.value(), t),
         (t < 0.5 ? std::nullopt : b->fontStyle),
         (t < 0.5 ? std::nullopt : b->letterSpacing),
         (t < 0.5 ? std::nullopt : b->wordSpacing),
@@ -619,7 +600,7 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
              ? Color::lerp(&a->backgroundColor.value(), nullptr, t)
              : std::nullopt),
         (t < 0.5) ? a->fontSize : std::nullopt,
-        FontWeight::lerp(a->fontWeight, std::optional<FontWeight>{}, t),
+        FontWeight::lerp(&a->fontWeight.value(), nullptr, t),
         (t < 0.5) ? a->fontStyle : std::nullopt,
         (t < 0.5) ? a->letterSpacing : std::nullopt,
         (t < 0.5) ? a->wordSpacing : std::nullopt,
@@ -743,7 +724,7 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
           : std::nullopt,
       lerpDouble(a->fontSize.value_or(b->fontSize.value()),
                  b->fontSize.value_or(a->fontSize.value()), t),
-      FontWeight::lerp(a->fontWeight, b->fontWeight, t),
+      FontWeight::lerp(&a->fontWeight.value(), &b->fontWeight.value(), t),
       (t < 0.5) ? a->fontStyle : b->fontStyle,
       lerpDouble(a->letterSpacing.value_or(b->letterSpacing.value()),
                  b->letterSpacing.value_or(a->letterSpacing.value()), t),
@@ -775,6 +756,18 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
       (t < 0.5) ? a->package : b->package,
       (t < 0.5) ? a->overflow : b->overflow,
   };
+}
+
+template <typename T>
+bool listEquals(const std::optional<std::vector<T>>& a,
+                const std::optional<std::vector<T>>& b) {
+  if (!a && !b)
+    return true;
+  if (!a || !b)
+    return false;
+
+  // Ensure both have same size and elements at each position are equal
+  return a->size() == b->size() && std::equal(a->begin(), a->end(), b->begin());
 }
 
 bool TextStyle::operator==(const TextStyle& other) const {
@@ -839,8 +832,8 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<double>& fontSize,
     const std::optional<FontWeight>& fontWeight,
     const std::optional<FontStyle>& fontStyle,
-    const std::optional<double>& height
-    // const std::optional<StrutStyle>& strutStyle,
+    const std::optional<double>& height,
+    const std::shared_ptr<StrutStyle> strutStyle
 ) const {
   assert(!maxLines || *maxLines > 0);
 
@@ -854,9 +847,9 @@ ParagraphStyle TextStyle::getParagraphStyle(
     effectiveTextHeightBehavior = std::nullopt;
   }
 
-  // std::optional<StrutStyle> scaledStrutStyle;
+  std::optional<UIStrutStyle> scaledStrutStyle;
   // if (strutStyle) {
-  //     scaledStrutStyle = StrutStyle{
+  //     scaledStrutStyle = UIStrutStyle{
   //         strutStyle->fontFamily,
   //         strutStyle->fontFamilyFallback,
   //         strutStyle->fontSize ?
@@ -872,15 +865,15 @@ ParagraphStyle TextStyle::getParagraphStyle(
   double finalFontSize = textScaler.scale(
       fontSize.value_or(this->fontSize.value_or(kDefaultFontSize)));
 
-  return ParagraphStyle{
+  return ParagraphStyle(
       textAlign, textDirection, maxLines,
       fontFamily.value_or(this->fontFamily.value_or("")), finalFontSize,
       height.value_or(this->height.value_or(1.0)), effectiveTextHeightBehavior,
       fontWeight.value_or(
           this->fontWeight.value_or(FontWeight(FontWeight::w100))),
       fontStyle.value_or(this->fontStyle.value_or(FontStyle{})),
-      // scaledStrutStyle,
-      ellipsis, locale};
+      scaledStrutStyle,
+      ellipsis, locale);
 }
 
 RenderComparison TextStyle::compareTo(const TextStyle& other) const {

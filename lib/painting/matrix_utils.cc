@@ -1,6 +1,8 @@
 #include <cmath>
 #include "matrix_utils.h"
 
+#include "flutter/lib/foundation/debug.h"
+
 namespace keels {
 
     std::optional<Offset> MatrixUtils::getAsTranslation(const Matrix4& transform) {
@@ -206,7 +208,7 @@ namespace keels {
         }
     }
 
-    Rect inverseTransformRect(const Matrix4& transform, const Rect& rect) {
+    Rect MatrixUtils::inverseTransformRect(const Matrix4& transform, const Rect& rect) {
         if (MatrixUtils::isIdentity(transform)) {
             return rect;
         }
@@ -217,8 +219,8 @@ namespace keels {
         return MatrixUtils::transformRect(invertedTransform, rect);
     }
 
-    Matrix4 createCylindricalProjectionTransform(
-            double radius, double angle, double perspective = 0.001, Axis orientation = Axis::VERTICAL) {
+    Matrix4 MatrixUtils::createCylindricalProjectionTransform(
+            double radius, double angle, double perspective, Axis orientation) {
         assert(perspective >= 0 && perspective <= 1.0);
 
         Matrix4 result = Matrix4::identity();
@@ -240,19 +242,11 @@ namespace keels {
         return result;
     }
 
-    Matrix4 forceToPoint(const Offset& offset) {
+    Matrix4 MatrixUtils::forceToPoint(const Offset& offset) {
         Matrix4 m = Matrix4::identity();
         m.setRow(0, {0.0, 0.0, 0.0, offset.dx()});
         m.setRow(1, {0.0, 0.0, 0.0, offset.dy()});
         return m;
-    }
-
-
-    // TODO 待替换为 foundation\debug.dart中的 debugFormatDouble
-    std::string debugFormatDouble(double value) {
-        std::ostringstream oss;
-        oss << std::fixed << std::setprecision(2) << value;
-        return oss.str();
     }
 
     /// Returns a list of strings representing the given transform in a format
@@ -295,8 +289,12 @@ namespace keels {
         return result;
     }
 
-    std::string TransformProperty::valueToString(std::optional<TextTreeConfiguration> parentConfiguration) {
-        Matrix4 value = getValue();
+    std::string TransformProperty::valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) {
+        auto valueOpt = getValue2();
+        if (!valueOpt.has_value()) {
+            return "";
+        }
+        Matrix4 value = valueOpt.value();
         if (parentConfiguration && !parentConfiguration->lineBreakProperties) {
             std::vector<std::string> values;
             for (int row = 0; row < 4; ++row) {

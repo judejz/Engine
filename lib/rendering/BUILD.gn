@@ -40,12 +40,12 @@ source_set("rendering") {
     "binding.cc",
     "box.h",
     "box.cc",
-    "external.h",
     "view.h",
     "view.cc",
     "mouse_tracker.h",
+    "selection.h",
+    "selection.cc",
     "service_extensions.h",
-    "box.h",
     "layer.h",
     "layer.cc",
     "object.h",
@@ -60,10 +60,11 @@ source_set("rendering") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/ui",
+    "//flutter/lib/ui:ui",
     "//flutter/lib/base",
     "//flutter/lib/painting",
     "//flutter/lib/gestures",
+    "//flutter/lib/semantics",
     "//flutter/third_party/tonic"
   ]
 
@@ -82,12 +83,13 @@ if (enable_unittests) {
   }
   executable("rendering_unittests") {
     testonly = true
-
+    configs += ["//flutter:coverage"]
     sources = [
       "binding_unittests.cc",
       "box_constraints_unittests.cc",
       "box_unittests.cc",
       "layers_unittests.cc",
+      "selection_unittests.cc",
       "object_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
@@ -96,6 +98,7 @@ if (enable_unittests) {
       ":rendering",
       ":rendering_fixtures",
       "//flutter/common",
+      "//flutter/lib/painting",
       "//flutter/testing",
       "//flutter/testing:dart",
       "//flutter/testing:fixture_test",

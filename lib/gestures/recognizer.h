@@ -8,18 +8,16 @@
 #include <functional>
 #include <string>
 
-#include "flutter/lib/base/geometry.h"
 #include "arena.h"
-#include "team.h"
-#include "pointer_router.h"
 #include "duration.h"
 #include "matrix4.h"
+#include "pointer_router.h"
+#include "team.h"
 #include "utils.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/foundation/constants.h"
 
 namespace keels {
-
-// MOCK
-const bool kFlutterMemoryAllocationsEnabled = false;
 
 using AllowedButtonsFilter = std::function<bool(int)>;
 
@@ -140,8 +138,8 @@ class OffsetPair {
 public:
     OffsetPair(const Offset& local, const Offset& global) : local(local), global(global) {}
 
-    static OffsetPair fromEventPosition(const PointerEvent& event);
-    static OffsetPair fromEventDelta(const PointerEvent& event);
+    static OffsetPair fromEventPosition(const std::shared_ptr<PointerEvent>& event);
+    static OffsetPair fromEventDelta(const std::shared_ptr<PointerEvent>& event);
     static const OffsetPair zero;
 
     OffsetPair operator+(const OffsetPair& other) const;

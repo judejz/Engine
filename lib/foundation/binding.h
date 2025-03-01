@@ -61,10 +61,10 @@ namespace keels {
         bool debugCheckZone(std::string entryPoint);
 
         // Whether [lockEvents] is currently locking events.
-        bool locked() const;
+        virtual bool locked() const;
 
         // Called by [lockEvents] when events get unlocked.
-        void unlocked();
+        virtual void unlocked();
 
         bool getDebugConstructed();
 
@@ -123,14 +123,14 @@ namespace keels {
         // A method that shows a useful error message if the given binding instance is not initialized.
         template <typename T>
         static std::shared_ptr<T> checkInstance(std::shared_ptr<T>& instance);
-
-    private:
+    
+    protected:
         bool debugConstructed_ = false;
         std::shared_ptr<Zone> debugBindingZone_;
         int lockCount_ = 0;
 
         // This method is called by [reassembleApplication] to actually cause the application to reassemble, e.g. after a hot reload.
-        std::future<void> performReassemble();
+        virtual std::future<void> performReassemble();
         void postExtensionStateChangedEvent(const std::string &name, const std::string &value);
 
         static std::optional<BindingType> debugInitializedType_;

@@ -9,10 +9,10 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/services/mouse_cursor.h"
 
 namespace keels {
-
-class DiagnosticPropertiesBuilder{};
 
 class StrutStyle : public Diagnosticable {
   public:

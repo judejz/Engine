@@ -8,8 +8,11 @@
 #include <utility>
 
 #include "flutter/fml/make_copyable.h"
+#include "flutter/lib/ui/natives.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/painting/display_list_deferred_image_gpu_skia.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #if IMPELLER_SUPPORTS_RENDERING
 #include "flutter/lib/ui/painting/display_list_deferred_image_gpu_impeller.h"
@@ -26,6 +29,9 @@ namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, Picture);
 
+std::function<void(const Picture&)> Picture::onCreate = nullptr;
+std::function<void(const Picture&)> Picture::onDispose = nullptr;
+
 void Picture::CreateAndAssociateWithDartWrapper(
     Dart_Handle dart_handle,
     sk_sp<DisplayList> display_list) {
@@ -38,6 +44,12 @@ fml::RefPtr<Picture> Picture::CreateAndAssociateWithDartWrapper(sk_sp<DisplayLis
   auto canvas_picture = fml::MakeRefCounted<Picture>(std::move(display_list));
   return canvas_picture;
 }
+
+fml::RefPtr<Picture> Picture::Create(sk_sp<DisplayList>&& display_list) {
+  auto canvas_picture = fml::MakeRefCounted<Picture>(std::move(display_list));
+  return canvas_picture;
+}
+
 
 Picture::Picture(sk_sp<DisplayList> display_list)
     : display_list_(std::move(display_list)) {}
@@ -108,6 +120,10 @@ void Picture::RasterizeToImageSync(sk_sp<DisplayList> display_list,
 void Picture::dispose() {
   display_list_.reset();
   ClearDartWrapper();
+}
+
+void Picture::dispose2() {
+  display_list_.reset();
 }
 
 size_t Picture::GetAllocationSize() const {
@@ -227,6 +243,93 @@ Dart_Handle Picture::DoRasterizeToImage(const sk_sp<DisplayList>& display_list,
       }));
 
   return Dart_Null();
+}
+
+std::future<std::shared_ptr<::keels::Image>> Picture::toImage2(int64_t width, int64_t height) {
+  auto result =  std::make_shared<std::promise<std::shared_ptr<::keels::Image>>>();
+  auto ret = result->get_future();
+  if (!display_list_) {
+    result->set_value(nullptr);
+    return ret;
+  }
+  const sk_sp<DisplayList>& display_list = display_list_;
+  std::unique_ptr<LayerTree> layer_tree = nullptr;
+  FML_DCHECK((display_list == nullptr) != (layer_tree == nullptr));
+  if (width == 0 || height == 0) {
+    FML_LOG(WARNING) << "Image dimensions for scene were invalid.";
+    result->set_value(nullptr);
+    return ret; 
+  }
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  auto unref_queue = context->unref_queue;
+  auto ui_task_runner = context->task_runners.GetUITaskRunner();
+  auto raster_task_runner = context->task_runners.GetRasterTaskRunner();
+  auto snapshot_delegate = context->snapshot_delegate;
+
+  auto ui_task =
+  // The static leak checker gets confused by the use of fml::MakeCopyable.
+  // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
+  fml::MakeCopyable([unref_queue, result](sk_sp<DlImage> image) mutable {
+
+    if (!image) {
+      result->set_value(nullptr);
+      return;
+    }
+
+    if (!image->isUIThreadSafe()) {
+      // All images with impeller textures should already be safe.
+      FML_DCHECK(image->impeller_texture() == nullptr);
+      image =
+        DlImageGPU::Make({image->skia_image(), std::move(unref_queue)});
+    }
+
+    auto dart_image = CanvasImage::Create();
+    dart_image->set_image(image);
+    auto img = std::make_shared<::keels::Image>(dart_image, dart_image->width(), dart_image->height());
+    result->set_value(img);
+  });
+
+  fml::TaskRunner::RunNowOrPostTask(
+    raster_task_runner,
+    fml::MakeCopyable([ui_task_runner, snapshot_delegate, display_list, width,
+                       height, ui_task,
+                       layer_tree = std::move(layer_tree)]() mutable {
+      auto picture_bounds = SkISize::Make(width, height);
+      sk_sp<DlImage> image;
+      if (layer_tree) {
+        FML_DCHECK(picture_bounds == layer_tree->frame_size());
+        auto display_list =
+            layer_tree->Flatten(SkRect::MakeWH(width, height),
+                                snapshot_delegate->GetTextureRegistry(),
+                                snapshot_delegate->GetGrContext());
+
+        image = snapshot_delegate->MakeRasterSnapshot(display_list,
+                                                      picture_bounds);
+      } else {
+        image = snapshot_delegate->MakeRasterSnapshot(display_list,
+                                                      picture_bounds);
+      }
+
+      fml::TaskRunner::RunNowOrPostTask(
+          ui_task_runner, [ui_task, image]() { ui_task(image); });
+    }));
+    return ret;
+}
+
+std::shared_ptr<::keels::Image> Picture::toImageSync2(int64_t width, int64_t height){
+  FML_DCHECK(display_list_);
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  auto unref_queue = context->unref_queue;
+  auto raster_task_runner = context->task_runners.GetRasterTaskRunner();
+  auto snapshot_delegate = context->snapshot_delegate;
+
+  auto image = CanvasImage::Create();
+  auto dl_image = CreateDeferredImage(
+      ::keels::_impellerEnabled, display_list_, width, height,
+      std::move(snapshot_delegate), std::move(raster_task_runner),
+      std::move(unref_queue));
+  image->set_image(dl_image);
+  return  std::make_shared<::keels::Image>(image, image->width(), image->height());
 }
 
 }  // namespace flutter

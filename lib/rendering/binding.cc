@@ -23,16 +23,17 @@ void RendererBinding::initInstances() {
 }
 void RendererBinding::initServiceExtensions() {
     // TODO ASSERT
-    if (!kReleaseMode) {
-        ServicesBinding::registerServiceExtension(
-            "debugDumpRenderTree",
-            [&](const std::map<std::string, std::string>& parameters) {
-                _debugCollectRenderTrees();
-                return std::map<std::string, std::string>{};
-            }
-        );
-        // TODO these service extensions work in debug or profile mode
-    }
+    // if (!kReleaseMode) {
+    //     [TODO]: match to registerServiceExtension
+    //     ServicesBinding::registerServiceExtension(
+    //         "debugDumpRenderTree",
+    //         [&](const std::map<std::string, std::string>& parameters) {
+    //             _debugCollectRenderTrees();
+    //             return std::map<std::string, std::string>{};
+    //         }
+    //     );
+    //     // TODO these service extensions work in debug or profile mode
+    // }
 }
 PipelineOwner RendererBinding::createRootPipelineOwner() {
     return _DefaultRootPipelineOwner();
@@ -63,7 +64,7 @@ void RendererBinding::handleMetricsChanged() {
         scheduleForcedFrame();
     }
 }
-void RendererBinding::dispatchEvent(PointerEvent* event, HitTestResult* hitTestResult) {
+void RendererBinding::dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) {
     // TODO: need HitTestResult PointerEvent
 }
 void RendererBinding::performSemanticsAction(SemanticsActionEvent action) {
@@ -163,7 +164,7 @@ RendererBinding* RendererBinding::instance_ = nullptr;
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;
     if (kFlutterMemoryAllocationsEnabled) {
-        maybeDispatchObjectCreation();
+        maybeDispatchObjectCreation(nullptr);
     }
     _binding->addSemanticsEnabledListener(notifyListeners);
 }
@@ -178,5 +179,10 @@ bool _BindingPipelineManifold::getSemanticsEnabled() const {
 }
 void _BindingPipelineManifold::dispose() {
     _binding->removeSemanticsEnabledListener(notifyListeners);
+}
+
+// [TODO]
+std::string _BindingPipelineManifold::toString() const {
+    return "";
 }
 } // namespace keels

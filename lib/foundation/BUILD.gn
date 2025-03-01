@@ -28,7 +28,6 @@ source_set("foundation") {
   }
 
   sources = [
-    "persistent_hash_map.cc",
     "persistent_hash_map.h",
     "timeline.h",
     "timeline.cc",
@@ -55,22 +54,42 @@ source_set("foundation") {
     "unicode.cc",
     "utils.h",
     "utils.cc",
+    "capabilities.h",
+    "capabilities.cc",
+    "isolates.h",
+    "object.h",
+    "service_extensions.h",
+    "node.h",
     "binding.h",
     "binding.cc",
     "platform.h",
-    "platform.cc"
+    "platform.cc",
+    "change_notifier.h",
+    "change_notifier.cc",
+    "memory_allocations.h",
+    "memory_allocations.cc",
+    "print.h",
+    "print.cc",
+    "synchronous_future.h",
+    "bitfield.h",
+    "bitfield.cc"
   ]
 
-  public_configs = [ "//flutter:config" ]
+  public_configs = [
+    "//flutter:config",
+    "//flutter/third_party/tonic:config",
+  ]
 
   public_deps = [
     "//flutter/flow",
+    "//flutter/lib/base",
+    "//flutter/lib/developer",
+    "//flutter/lib/ui",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
-    "//flutter/lib/developer",
-    "//flutter/lib/base",
+    "//flutter/third_party/tonic",
   ]
 
   deps = [
@@ -89,6 +108,7 @@ if (enable_unittests) {
   }
   executable("foundation_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
     sources = [
@@ -101,7 +121,9 @@ if (enable_unittests) {
       "observer_list_unittest.cc",
       "unicode_unittest.cc",
       "stack_frame_unittest.cc",
-      "binding_unittest.cc"
+      "capabilities_unittest.cc",
+      "binding_unittest.cc",
+      "print_unittest.cc"
     ]
 
     if (is_debug) {
@@ -115,6 +137,10 @@ if (enable_unittests) {
       ":foundation_fixtures",
       "//flutter/common",
       "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/lib/base",
+      "//flutter/lib/ui",
+      "//flutter/lib/developer",
     ]
   }
 }

@@ -15,12 +15,16 @@ protected:
 
     void SetUp() override {
         debugInstrumentationEnabled = true;
-        originalDebugPrintCallback = debugPrint;
+        originalDebugPrintCallback = debugPrintWrapper;
 
         // Use a lambda to wrap the non-static member function
-        debugPrint = registerDebugPrintCallback([this](const std::string& message) {
-            this->printFunc(message);
-        });
+        debugPrintWrapper = registerDebugPrintCallback(
+            [this](const std::optional<std::string>& message, const std::optional<int64_t>& wrapWidth) {
+                if (message.has_value()) {
+                    this->printFunc(message.value());
+                }
+            }
+        );
 
         // Ensure printBuffer is empty at the start of each test
         printBuffer.str("");
@@ -28,7 +32,7 @@ protected:
 
     void TearDown() override {
         debugInstrumentationEnabled = false;
-        debugPrint = originalDebugPrintCallback;
+        debugPrintWrapper = originalDebugPrintCallback;
         printBuffer.str("");
     }
 
@@ -39,7 +43,7 @@ protected:
 TEST_F(DebugInstrumentActionTest, WorksWithNonFailingActions) {
     auto action = [](){
         return std::async(std::launch::async, []() -> std::optional<int> { 
-            debugPrint.callback("action()");
+            debugPrintWrapper.callback("action()", std::nullopt);
             return std::make_optional(1);
         });
     };
@@ -56,7 +60,7 @@ TEST_F(DebugInstrumentActionTest, WorksWithNonFailingActions) {
 TEST_F(DebugInstrumentActionTest, HandlesFailingActions) {
     auto action = [](){
         return std::async(std::launch::async, []() -> std::optional<int> { 
-            debugPrint.callback("action()");
+            debugPrintWrapper.callback("action()", std::nullopt);
             return std::nullopt; // execute failed
         });
     };
@@ -74,7 +78,7 @@ TEST_F(DebugInstrumentActionTest, DisabledInstrumentation) {
 
     auto action = [](){
         return std::async(std::launch::async, []() -> std::optional<int> { 
-            debugPrint.callback("action()");
+            debugPrintWrapper.callback("action()", std::nullopt);
             return std::make_optional(1);
         });
     };
@@ -89,10 +93,10 @@ TEST_F(DebugInstrumentActionTest, DisabledInstrumentation) {
 }
 
 TEST_F(DebugInstrumentActionTest, NullDebugPrint) {
-    debugPrint = DebugPrintWrapper(nullptr, -1); // 设置 debugPrint 为 nullptr
+    debugPrintWrapper = DebugPrintWrapper(nullptr, -1); // 设置 debugPrint 为 nullptr
     auto action = [](){
         return std::async(std::launch::async, []() -> std::optional<int> { 
-            debugPrint.call("action()"); // 这里不会输出
+            debugPrintWrapper.call("action()"); // 这里不会输出
             return std::make_optional(1);
         });
     };

@@ -1,0 +1,157 @@
+#ifndef FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H_
+#define FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H_
+
+#include "memory_allocations.h"
+#include <functional>
+#include <optional>
+#include <string>
+#include <cassert>
+#include <memory>
+#include <iostream>
+#include <sstream>
+
+namespace keels {
+    using VoidCallback = std::function<void()>;
+
+    class Listenable {
+    public:
+        virtual ~Listenable() =  default;
+
+        // Register a callback function to be called when the object notifies its listeners
+        virtual void addListener(VoidCallback listener) = 0;
+
+        // Remove a previously registered callback function
+        virtual void removeListener(VoidCallback listener) = 0;
+
+        virtual std::string toString() const = 0;
+
+        virtual std::string getType() const;
+
+        bool operator==(const Listenable& other) const;
+
+        // Create a merged Listenable that notifies when any of the Listenable objects trigger
+        static std::shared_ptr<Listenable> merge(const std::vector<std::shared_ptr<Listenable>>& listenables);
+    };
+
+
+    template <typename T>
+    class ValueListenable : public Listenable {
+    public:
+        ValueListenable() = default;
+
+        virtual ~ValueListenable() = default;
+
+        virtual T getValue() const = 0;
+    };
+
+    extern const std::string flutterFoundationLibrary;
+
+    class ChangeNotifier : public Listenable {
+    public:
+        ChangeNotifier() = default;
+
+        static bool debugAssertNotDisposed(const std::shared_ptr<ChangeNotifier>& notifier);
+
+        void addListener(VoidCallback listener) override;
+
+        void removeListener(VoidCallback listener) override;
+
+        void dispose();
+
+        void notifyListeners();
+
+        virtual std::string toString() const override;
+
+        virtual std::string getType() const override;
+        
+    protected:
+        bool hasListeners();
+
+        static void maybeDispatchObjectCreation(const std::shared_ptr<ChangeNotifier>& object);
+
+    private:
+        void removeAt(int64_t index);
+
+        // member
+        int64_t count_ = 0;
+        std::vector<std::optional<VoidCallback>> listeners_ = emptyListeners_;
+        int64_t notificationCallStackDepth_ = 0;
+        int64_t reentrantlyRemovedListeners_ = 0;
+        #ifndef NDEBUG
+        int64_t debugDisposed_ = false;
+        #endif
+        bool creationDispatched_ = false;
+
+        static std::vector<std::optional<VoidCallback>> emptyListeners_;
+    };
+
+    class MergingListenable : public Listenable {
+    public:
+        MergingListenable(const std::vector<std::shared_ptr<Listenable>>& children) : children_(children) {}
+
+        void addListener(VoidCallback listener) override;
+
+        void removeListener(VoidCallback listener) override;
+
+        virtual std::string toString() const override;
+
+        virtual std::string getType() const override;
+
+    private:
+        // member
+        std::vector<std::shared_ptr<Listenable>> children_;
+    };
+
+    template <typename T>
+    class ValueNotifier : public ChangeNotifier, ValueListenable<T> {
+    public:
+        ValueNotifier(const T& value) : value_(value) {
+            if (kFlutterMemoryAllocationsEnabled) {
+                ChangeNotifier::maybeDispatchObjectCreation(std::make_shared<ValueNotifier>(*this));
+            }
+        }
+
+        T getValue() {
+            return value_;
+        }
+
+        void setValue(const T& newValue) {
+            if (&value_ == &newValue) {
+                return;
+            }
+            value_ = newValue;
+            notifyListeners();
+        }
+
+        virtual std::string toString() const override {
+            // TODO T must implement toString()
+            return getType() + "(" + getValue().toString() + ")";
+        }
+
+        virtual std::string getType() const override {
+            return "ValueNotifier";
+        }
+
+    private:
+        T value_;
+    };
+} // namespace keels
+
+namespace std {
+    template <>
+    struct hash<keels::Listenable> {
+        std::size_t operator()(const keels::Listenable& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+
+    template <>
+    struct hash<keels::ChangeNotifier> {
+        std::size_t operator()(const keels::ChangeNotifier& obj) const {
+            return std::hash<const void*>()(&obj);
+        }
+    };
+} // namespace std
+
+
+#endif // FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H_

@@ -15,8 +15,8 @@ source_set("gestures") {
     "converter.h",
     "debug.h",
     "drag.h",
-    "drag_details.h",
     "drag_details.cc",
+    "drag_details.h",
     "eager.cc",
     "eager.h",
     "events.cc",
@@ -35,14 +35,20 @@ source_set("gestures") {
     "long_press.h",
     "lsq_solver.cc",
     "lsq_solver.h",
+    "monodrag.cc",
+    "monodrag.h",
+    "multidrag.cc",
+    "multidrag.h",
+    "multitap.cc",
+    "multitap.h",
     "pointer_router.cc",
     "pointer_router.h",
     "pointer_signal_resolver.cc",
     "pointer_signal_resolver.h",
     "recognizer.cc",
     "recognizer.h",
-    "resampler.h",
     "resampler.cc",
+    "resampler.h",
     "scale.cc",
     "scale.h",
     "tap.cc",
@@ -59,21 +65,21 @@ source_set("gestures") {
   ]
 
   public_deps = [
-    "//flutter/lib/base:base",
     "//flutter/fml",
+    "//flutter/lib/base:base",
+    "//flutter/lib/foundation",
+    "//flutter/lib/foundation",
     "//flutter/lib/ui",
   ]
-  cflags_cc = ["-Wno-unused-variable"]
+  cflags_cc = [ "-Wno-unused-variable" ]
 
-  deps = [
-    "//flutter/lib/ui:ui",
-  ]
+  deps = [ "//flutter/lib/ui:ui" ]
   include_dirs = [
     "//flutter/lib/gestures/",
     "//flutter/lib/base/",
     "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
     "//flutter/lib/ui/window/",
-    "//flutter/third_party"
+    "//flutter/third_party",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -87,18 +93,20 @@ if (enable_unittests) {
   test_fixtures("gestures_fixtures") {
     fixtures = []
   }
+
   source_set("gestures_unittests_lib") {
     testonly = true
 
     sources = [
-      "ut/gesture_detector_unittests.cc",
-      "ut/lsq_solver_unittests.cc",
-      "ut/gesture_pointer_router_unittests.cc",
-      "ut/gesture_pointer_signal_resolver_unittests.cc",
+      "ut/events_unittest.cc",
+
       # "ut/velocity_tracker_unittests.cc",
       "ut/gesture_arena_unittest.cc",
+      "ut/gesture_detector_unittests.cc",
       "ut/gesture_hit_test_unittest.cc",
-      "ut/events_unittest.cc"
+      "ut/gesture_pointer_router_unittests.cc",
+      "ut/gesture_pointer_signal_resolver_unittests.cc",
+      "ut/lsq_solver_unittests.cc",
     ]
 
     deps = [
@@ -111,7 +119,7 @@ if (enable_unittests) {
       "//third_party/googletest:gtest",
     ]
 
-    include_dirs = [ 
+    include_dirs = [
       "//flutter/lib/gestures/",
       "//flutter/lib/base/",
       "//flutter/lib/ui/window/",
@@ -120,10 +128,11 @@ if (enable_unittests) {
 
   executable("gestures_unittests") {
     testonly = true
+    configs += ["//flutter:coverage"]
 
     deps = [
-      ":gestures_unittests_lib",
       ":gestures_fixtures",
+      ":gestures_unittests_lib",
       "$dart_src/runtime/bin:elf_loader",
       "//flutter/common",
       "//flutter/impeller",

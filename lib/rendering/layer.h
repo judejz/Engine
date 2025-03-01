@@ -10,7 +10,9 @@
 #include <functional>
 #include <concepts>
 #include <typeindex>
-#include "external.h"
+#include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/ui/painting.h"
+#include "flutter/lib/ui/painting/picture.h"
 #include "flutter/lib/ui/painting/image_filter.h"
 #include "flutter/lib/ui/painting/shader.h"
 #include "flutter/lib/ui/compositing.h"
@@ -132,7 +134,6 @@ private:
 };
 
 // Type alias for VoidCallback (a function that returns nothing)
-using VoidCallback = std::function<void()>;
 using CompositionCallback = std::function<void(std::shared_ptr<Layer>)>;
 
 class Layer : public std::enable_shared_from_this<Layer> {
@@ -278,16 +279,16 @@ public:
     int64_t depth_ = 0;
 };
 
-// A composited layer containing a [Picture].
+// A composited layer containing a [flutter::Picture].
 class PictureLayer : public Layer {
 public:
     // Creates a leaf layer for the layer tree.
     PictureLayer(const Rect& canvasBounds);
 
     // Setter and getter for the picture object
-    std::optional<std::shared_ptr<Picture>> getPicture() const;
+    std::optional<std::shared_ptr<flutter::Picture>> getPicture() const;
 
-    void setPicture(std::optional<std::shared_ptr<Picture>> picture);
+    void setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture);
 
     // Getter and setter for isComplexHint
     bool getIsComplexHint() const;
@@ -326,7 +327,7 @@ private:
     bool willChangeHint_ = false;
 
     // The picture recorded for this layer.
-    std::optional<std::shared_ptr<Picture>> picture_;
+    std::optional<std::shared_ptr<flutter::Picture>> picture_;
 };
 
 // A composited layer that maps a backend texture to a rectangle.
@@ -335,7 +336,7 @@ public:
     // Creates a texture layer bounded by [rect_] and with backend texture
     // identified by [textureId_], if [freeze_] is true new texture frames will not be
     // populated to the texture, and use [filterQuality_] to set layer's [FilterQuality].
-    TextureLayer(Rect rect, int64_t textureId, bool freeze = false, FilterQuality filterQuality = FilterQuality::low);
+    TextureLayer(Rect rect, int64_t textureId, bool freeze = false, FilterQuality filterQuality = FilterQuality::LOW);
     void addToScene(SceneBuilder& builder) override;
     std::string toString() override;
     ClassType identifyClass() override {return ClassType::textureLayer;}
@@ -517,7 +518,7 @@ class ClipRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rectangular clip.
     ClipRectLayer() = default;
-    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::HardEdge);
+    ClipRectLayer(std::optional<Rect> clipRect, Clip clipBehavior = Clip::HARD_EDGE);
     std::optional<Rect> getClipRect() const;
     void setClipRect(std::optional<Rect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -546,7 +547,7 @@ class ClipRRectLayer : public ContainerLayer {
 public:
     // Creates a layer with a rounded-rectangular clip.
     ClipRRectLayer() = default;
-    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::AntiAlias);
+    ClipRRectLayer(std::optional<RRect> clipRRect, Clip clipBehavior = Clip::ANTI_ALIAS);
     std::optional<RRect> getClipRRect() const;
     void setClipRRect(std::optional<RRect> value);
     std::optional<Rect> describeClipBounds() override;
@@ -573,9 +574,9 @@ class ClipPathLayer : public ContainerLayer {
 public:
     // Creates a layer with a path-based clip.
     ClipPathLayer() = default;
-    ClipPathLayer(std::optional<Path> clipPath, Clip clipBehavior = Clip::AntiAlias);
-    std::optional<Path> getClipPath() const;
-    void setClipPath(std::optional<Path> value);
+    ClipPathLayer(fml::RefPtr<Path> clipPath, Clip clipBehavior = Clip::ANTI_ALIAS);
+    fml::RefPtr<Path> getClipPath() const;
+    void setClipPath(fml::RefPtr<Path> value);
     std::optional<Rect> describeClipBounds() override;
     Clip getClipBehavior() const;
     void setClipBehavior(Clip value);
@@ -591,7 +592,7 @@ protected:
 
 private:
     // The path to clip in the parent's coordinate system.
-    std::optional<Path> clipPath_;
+    fml::RefPtr<Path> clipPath_;
     Clip clipBehavior_;
 };
 
@@ -736,7 +737,7 @@ public:
     // Creates a backdrop filter layer.
     BackdropFilterLayer(
         std::shared_ptr<flutter::ImageFilter> filter = nullptr,
-        BlendMode blendMode = BlendMode::srcOver
+        BlendMode blendMode = BlendMode::SRC_OVER
     );
 
     // The filter to apply to the existing contents of the scene.
@@ -782,7 +783,7 @@ public:
     std::optional<Size> leaderSize;
 
     // Returns a string representation of this object.
-    std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::info) const;
+    std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::INFO) const;
 
 private:
     std::shared_ptr<LeaderLayer> leader_;

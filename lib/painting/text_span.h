@@ -6,6 +6,7 @@
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/gestures/recognizer.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/services/mouse_cursor.h"
 #include <memory>
 #include <optional>
 #include <vector>
@@ -19,35 +20,40 @@ public:
              const std::optional<std::vector<std::shared_ptr<InlineSpan>>>& children = std::nullopt,
              const std::optional<std::shared_ptr<TextStyle>>& style = std::nullopt,
              std::shared_ptr<GestureRecognizer> recognizer = nullptr,
-             const std::optional<mocked::MouseCursor>& mouseCursor = std::nullopt,
+             const std::optional<MouseCursor>& mouseCursor = std::nullopt,
              std::function<void(const PointerEnterEvent&)> onEnter = nullptr,
              std::function<void(const PointerExitEvent&)> onExit = nullptr,
              const std::optional<std::string>& semanticsLabel = std::nullopt,
-             const std::optional<Locale>& locale = std::nullopt,
+             const std::shared_ptr<Locale> locale = nullptr,
              const std::optional<bool>& spellOut = std::nullopt);
 
     std::optional<std::string> text() const { return text_; }
     std::optional<std::vector<std::shared_ptr<InlineSpan>>> children() const { return children_; }
     std::shared_ptr<GestureRecognizer> recognizer() const { return recognizer_; }
-    mocked::MouseCursor cursor() const { return mouseCursor_; }
+    MouseCursor cursor() const { return mouseCursor_; }
     std::function<void(const PointerEnterEvent&)> onEnter() const { return onEnter_; }
     std::function<void(const PointerExitEvent&)> onExit() const { return onExit_; }
     bool validForMouseTracker() const { return true; }
     void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
 
     std::optional<std::string> semanticsLabel() const { return semanticsLabel_; }
-    std::optional<Locale> locale() const { return locale_; }
+    std::shared_ptr<const Locale> locale() const { return locale_; }
     std::optional<bool> spellOut() const { return spellOut_; }
 
     void build() override;
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
-    std::shared_ptr<InlineSpan> getSpanForPosition(const mocked::TextPosition& position) const;
-    std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const mocked::TextPosition& position, Accumulator& offset) const override;
+    std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) const;
+    std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const override;
     std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) const;
     std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() const;
-    void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const override;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector) const override;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector,
+        std::shared_ptr<Locale>& inheritedLocal,
+        bool inheritedSpellOut = false) const override;
     void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const override;
     int codeUnitAt(int index) const;
     int codeUnitAtVisitor(int index, Accumulator& offset) const override;
@@ -66,11 +72,11 @@ private:
     std::optional<std::string> text_;
     std::optional<std::vector<std::shared_ptr<InlineSpan>>> children_;
     std::shared_ptr<GestureRecognizer> recognizer_;
-    mocked::MouseCursor mouseCursor_;
+    MouseCursor mouseCursor_;
     std::function<void(const PointerEnterEvent&)> onEnter_;
     std::function<void(const PointerExitEvent&)> onExit_;
     std::optional<std::string> semanticsLabel_;
-    std::optional<Locale> locale_;
+    std::shared_ptr<Locale> locale_;
     std::optional<bool> spellOut_;
 };
 

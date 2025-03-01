@@ -3,5 +3,5 @@
 #include "flutter/lib/ui/natives.h"
 
 namespace keels {
-    bool _impellerEnabled = false;
+    bool _impellerEnabled = true;
 };

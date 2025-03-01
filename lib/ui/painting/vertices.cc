@@ -80,6 +80,56 @@ bool Vertices::init(Dart_Handle vertices_handle,
   return true;
 }
 
+fml::RefPtr<Vertices> Vertices::init2(
+    int vertex_mode,
+    const std::vector<float>& positions,
+    const std::optional<std::vector<float>>& texture_coordinates,
+    const std::optional<std::vector<int32_t>>& colors,
+    const std::optional<std::vector<uint16_t>>& indices) {
+  if (!positions.data()) {
+    return nullptr;
+  }
+
+  DlVertices::Builder::Flags flags;
+  if (texture_coordinates.has_value()) {
+    flags = flags | DlVertices::Builder::kHasTextureCoordinates;
+  }
+  if (colors.has_value()) {
+    flags = flags | DlVertices::Builder::kHasColors;
+  }
+  DlVertices::Builder builder(static_cast<DlVertexMode>(vertex_mode),
+                              positions.size() / 2, flags,
+                              indices.has_value() ? indices.value().size() : 0);
+
+  if (!builder.is_valid()) {
+    return nullptr;
+  }
+
+  // positions are required for SkVertices::Builder
+  builder.store_vertices(positions.data());
+
+  if (texture_coordinates.has_value()) {
+    // SkVertices::Builder assumes equal numbers of elements
+    FML_DCHECK(positions.size() == texture_coordinates.value().size());
+    builder.store_texture_coordinates(texture_coordinates.value().data());
+  }
+
+  if (colors.has_value()) {
+    // SkVertices::Builder assumes equal numbers of elements
+    FML_DCHECK(positions.size() / 2 == colors.value().size());
+    builder.store_colors(reinterpret_cast<const SkColor*>(colors.value().data()));
+  }
+
+  if (indices.has_value() && indices.value().size() > 0) {
+    builder.store_indices(indices.value().data());
+  }
+
+  auto vertices = fml::MakeRefCounted<Vertices>();
+  vertices->vertices_ = builder.build();
+
+  return vertices;
+}
+
 void Vertices::dispose() {
   vertices_.reset();
   ClearDartWrapper();

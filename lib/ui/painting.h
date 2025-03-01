@@ -19,6 +19,7 @@
 #include <unordered_set>
 #include "flutter/lib/base/bytedata.h"
 #include "flutter/lib/base/clamp.h"
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "math.h"
@@ -38,12 +39,14 @@
 #include "painting/picture_recorder.h"
 #include "painting/shader.h"
 #include "painting/vertices.h"
-#include "flutter/lib/base/duration.h"
 
 namespace keels {
+
+using Path = flutter::CanvasPath;
+
 using Uint8List = std::vector<uint8_t>;
 class Color;
-static constexpr Endianness _kFakeHostEndian = Endianness::little;
+static constexpr Endianness _kFakeHostEndian = Endianness::LITTLE;
 bool _rectIsValid(const keels::Rect& rect);
 bool _rrectIsValid(const keels::RRect& rrect);
 bool _offsetIsValid(const keels::Offset& offset);
@@ -66,83 +69,17 @@ template <typename T>
 using _Callbacker = std::function<std::string(_Callback<T>)>;
 
 // Typedef for _CallbackerWithError<T>
-// using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
+// using _CallbackerWithError =
+// std::function<std::string(_CallbackWithError<T>)>;
 template <typename T>
 using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
 
 template <typename T>
-std::future<T> _futurize(_Callbacker<T> callbacker) {
-  std::promise<T> promise;
-  auto future = promise.get_future();
-
-  // If the callback synchronously throws an error, then synchronously
-  // rethrow that error instead of adding it to the completer. This
-  // prevents the Zone from receiving an uncaught exception.
-  bool isSync = true;
-
-  auto callback = [&promise, &isSync](std::optional<T> t) {
-    if (!t.has_value()) {
-      // TODO: Exception
-      if (isSync) {
-        return future;
-        // throw std::runtime_error("operation failed");
-      } else {
-        promise.set_exception(
-            std::make_exception_ptr(std::runtime_error("operation failed")));
-      }
-    } else {
-      promise.set_value(t.value());
-    }
-  };
-
-  std::string error = callbacker(callback);
-  isSync = false;
-
-  // TODO: Exception
-  //   throw std::runtime_error(error);
-  // }
-
-  assert(!error.empty());
-  return future;
-}
+std::future<T> _futurize(_Callbacker<T> callbacker);
 
 // Function to futurize a _CallbackerWithError<T>
 template <typename T>
-std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
-  std::promise<T> promise;
-  auto future = promise.get_future();
-
-  // If the callback synchronously throws an error, then synchronously
-  // rethrow that error instead of adding it to the completer. This
-  // prevents the Zone from receiving an uncaught exception.
-  bool isSync = true;
-  auto  callbackWithError = [&promise, &isSync,&future](T* t,
-                                               const std::string* error) {
-    if (t!=nullptr) {
-      promise.set_value(*t);
-    } else {
-      // TODO: store Exception 
-      if (isSync) {
-        // TODO: Exception
-        // throw std::runtime_error(error ? *error : "operation failed");
-        assert(isSync ==true);
-      } else {
-        promise.set_exception(std::make_exception_ptr(
-            std::runtime_error(error ? *error : "operation failed")));
-      }
-    }
-    return std::move(future);
-  };
-  std::string error = callbackerWithError(callbackWithError);
-  isSync = false;
-  assert(error.empty());
-  // TODO : Exception
-  // if (!error.empty()) {
-  //   throw std::runtime_error(error);
-  // }
-
-  return std::move(future);  
-}
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError);
 
 /// An immutable 32 bit color value in ARGB format.
 class Color {
@@ -304,12 +241,12 @@ class Color {
 
   bool operator==(const Color& other) const { return value == other.value; }
   bool operator!=(const Color& other) const { return !(*this == other); }
-  bool operator < (const Color& other) const { return value < other.value; }
+  bool operator<(const Color& other) const { return value < other.value; }
   size_t hashCode() const;
   std::string toString() const;
 
  private:
- int32_t value{0};  // 32-bit ARGB value
+  int32_t value{0};  // 32-bit ARGB value
   static double hue2rgb(double p, double q, double t);
 };
 
@@ -427,10 +364,10 @@ inline std::string filterQualityToString(FilterQuality quality) {
   }
 }
 
-enum class StrokeCap { butt, round, square };
-enum class StrokeJoin { miter, round, bevel };
-enum class PaintingStyle { fill, stroke };
-enum class Clip { none, hardEdge, antiAlias, antiAliasWithSaveLayer };
+enum class StrokeCap { BUTT, ROUND, SQUARE };
+enum class StrokeJoin { MITER, ROUND, BEVEL };
+enum class PaintingStyle { FILL, STROKE };
+enum class Clip { NONE, HARD_EDGE, ANTI_ALIAS, ANTI_ALIAS_WITH_SAVE_LAYER };
 
 using _ColorFilter = ::flutter::ColorFilter;
 using _ImageFilter = ::flutter::ImageFilter;
@@ -601,6 +538,10 @@ class Paint {
   void setInvertColors(bool value);
 
   std::string toString() const;
+  ByteData getData() const { return _data; }
+  std::vector<std::shared_ptr<std::any>> getObjects() const { return _objects; }
+
+  bool operator==(const Paint& other) const;
 
  private:
   ByteData _data = ByteData(_kDataByteCount);
@@ -628,16 +569,16 @@ class Image;
 using _Image = ::flutter::CanvasImage;
 
 /// Signature for [Image] lifecycle events.
-using StackTrace = std::stack<std::string>;
+using LifeStackTrace = std::stack<std::string>;
 
-static std::shared_ptr<StackTrace> currentStackTrace =
-    std::make_shared<StackTrace>();
+static std::shared_ptr<LifeStackTrace> currentStackTrace =
+    std::make_shared<LifeStackTrace>();
 
 static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
 class Image {
  public:
-  Image(std::shared_ptr<_Image> image, int64_t width, int64_t height);
+  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
 
   static std::optional<ImageEventCallback> onCreate;
   static std::optional<ImageEventCallback> onDispose;
@@ -651,7 +592,7 @@ class Image {
 
   ColorSpace getColorSpace() const;
 
-  std::optional<std::vector<std::shared_ptr<StackTrace>>>
+  std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
   debugGetOpenHandleStackTraces() const;
 
   std::shared_ptr<Image> clone();
@@ -667,16 +608,16 @@ class Image {
   bool getDisposed() const { return _disposed; }
   void setDisposed(bool disposed) { _disposed = disposed; }
 
-  std::shared_ptr<_Image> _image;
+  fml::RefPtr<_Image> _image;
 
  private:
   int64_t width;
   int64_t height;
   bool _disposed = false;
-  std::shared_ptr<StackTrace> _debugStack;
+  std::shared_ptr<LifeStackTrace> _debugStack;
 };
 
-inline std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image);
+inline std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image);
 
 /// Callback signature for [decodeImageFromList].
 using ImageDecoderCallback = std::function<void(_Image*)>;
@@ -713,9 +654,11 @@ class TargetImageSize {
   std::optional<int64_t> height_;
 };
 
-using TargetImageSizeCallback = std::function<TargetImageSize(int64_t, int64_t)>;
+using TargetImageSizeCallback =
+    std::function<TargetImageSize(int64_t, int64_t)>;
 
-TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight);
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
+                                     int64_t intrinsicHeight);
 
 using _NativeImageDescriptor = ::flutter::ImageDescriptor;
 
@@ -876,13 +819,17 @@ enum class TileMode { CLAMP, REPEATED, MIRROR, DECAL };
 class ImageFilter {
  public:
   ImageFilter() {}
+  virtual ~ImageFilter() {}
   virtual bool operator==(const ImageFilter& other) const { return false; }
-  virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const { return nullptr; }
+  virtual fml::RefPtr<_ImageFilter> _toNativeImageFilter() const {
+    return nullptr;
+  }
   virtual size_t hashCode() const { return 0; }
   virtual std::string toString() { return "ImageFilter"; }
 };
 
 class ColorFilter : public ImageFilter {
+ public:
   ColorFilter(Color color, BlendMode blendMode);
 
   ColorFilter(std::optional<Color> color,
@@ -901,8 +848,10 @@ class ColorFilter : public ImageFilter {
 
   static constexpr int64_t _kTypeMode = 1;    // MakeModeFilter
   static constexpr int64_t _kTypeMatrix = 2;  // MakeMatrixFilterRowMajor255
-  static constexpr int64_t _kTypeLinearToSrgbGamma = 3;  // MakeLinearToSRGBGamma
-  static constexpr int64_t _kTypeSrgbToLinearGamma = 4;  // MakeSRGBToLinearGamma
+  static constexpr int64_t _kTypeLinearToSrgbGamma =
+      3;  // MakeLinearToSRGBGamma
+  static constexpr int64_t _kTypeSrgbToLinearGamma =
+      4;  // MakeSRGBToLinearGamma
 
   fml::RefPtr<_ImageFilter> _toNativeImageFilter() const override;
 
@@ -1043,11 +992,13 @@ enum ClipOp {
   INTERSECT,   // Intersect the new region from the existing region.
 };
 
-using _NativePictureRecorder = ::flutter::PictureRecorder;
-using _NativeCanvas = ::flutter::Canvas;
-using _NativePicture = ::flutter::Picture;
+// using _NativePictureRecorder = ::flutter::PictureRecorder;
+using Canvas = ::flutter::Canvas;
+// using _NativePicture = ::flutter::Picture;
 
-using PictureEventCallback = std::function<void(const _NativePicture&)>;
+using PictureRecorder = ::flutter::PictureRecorder;
+using Picture = ::flutter::Picture;
+using PictureEventCallback = std::function<void(const Picture&)>;
 
 class UIShadow {
  public:
@@ -1085,7 +1036,7 @@ class UIShadow {
   size_t hashCode();
   static ByteData _encodeShadows(std::optional<std::vector<UIShadow>> shadows);
 
-  std::string toString();
+  std::string toString() const;
 };
 
 using ImmutableBuffer = ::flutter::ImmutableBuffer;
@@ -1094,13 +1045,13 @@ class PictureRasterizationException : public std::exception {
  public:
   PictureRasterizationException(
       const std::string& message,
-      const std::optional<StackTrace>& stack = std::nullopt);
+      const std::optional<LifeStackTrace>& stack = std::nullopt);
 
   const char* what() const noexcept override;
 
  private:
   std::string message_;
-  std::optional<StackTrace> stack_;
+  std::optional<LifeStackTrace> stack_;
 
   void constructMessage();
 };

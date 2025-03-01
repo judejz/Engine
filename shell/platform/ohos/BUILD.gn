@@ -184,6 +184,20 @@ source_set("flutter_ohos_sources") {
 
     #"//flutter/vulkan",
     "//flutter/skia",
+
+    # cpp-lization
+    "//flutter/lib/animation",
+    "//flutter/lib/base",
+    "//flutter/lib/cupertino",
+    "//flutter/lib/foundation",
+    "//flutter/lib/gestures",
+    "//flutter/lib/material/animated_icons",
+    "//flutter/lib/painting",
+    "//flutter/lib/physics",
+    "//flutter/lib/rendering",
+    "//flutter/lib/scheduler",
+    "//flutter/lib/semantics",
+    "//flutter/lib/services",
   ]
 }
 

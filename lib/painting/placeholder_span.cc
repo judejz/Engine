@@ -23,12 +23,12 @@ bool PlaceholderSpan::visitDirectChildren(const InlineSpanVisitor& visitor) cons
     return true;
 }
 
-std::shared_ptr<InlineSpan> PlaceholderSpan::getSpanForPosition(const mocked::TextPosition& position) const {
+std::shared_ptr<InlineSpan> PlaceholderSpan::getSpanForPosition(const TextPosition& position) const {
     return InlineSpan::getSpanForPosition(position);
 }
 
-std::shared_ptr<InlineSpan> PlaceholderSpan::getSpanForPositionVisitor(const mocked::TextPosition& position, Accumulator& offset) const {
-    if (position.offset() >= offset.value() && position.offset() < offset.value() + 1) {
+std::shared_ptr<InlineSpan> PlaceholderSpan::getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const {
+    if (position.getOffset() >= offset.value() && position.getOffset() < offset.value() + 1) {
         return std::make_shared<PlaceholderSpan>(*this);
     }
     offset.increment(1); // Placeholder spans occupy one code unit
@@ -47,7 +47,13 @@ std::vector<InlineSpanSemanticsInformation> PlaceholderSpan::getSemanticsInforma
     return collector;
 }
 
-void PlaceholderSpan::computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const {
+void PlaceholderSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector, std::shared_ptr<Locale>&, bool) const {
+    computeSemanticsInformation(collector);
+}
+
+void PlaceholderSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector) const {
     collector.push_back(InlineSpanSemanticsInformation::placeholder);
 }
 

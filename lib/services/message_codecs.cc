@@ -18,7 +18,7 @@ std::optional<ByteData> StringCodec::encodeMessage(const std::string& message) {
     }
 
     std::vector<uint8_t> utf8Bytes(message.begin(), message.end());
-    return ByteData::sublistView(utf8Bytes);
+    return ByteData(utf8Bytes);
 }
 
 

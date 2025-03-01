@@ -1,7 +1,80 @@
 
-#include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/painting.h"
+#include "flutter/lib/ui/capsule_future.h"
 namespace keels {
+
+template <typename T>
+std::future<T> _futurize(_Callbacker<T> callbacker) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+
+  auto callback = [&promise, &isSync](std::optional<T> t) {
+    if (!t.has_value()) {
+      // TODO: Exception
+      if (isSync) {
+        return future;
+        // throw std::runtime_error("operation failed");
+      } else {
+        promise.set_exception(
+            std::make_exception_ptr(std::runtime_error("operation failed")));
+      }
+    } else {
+      promise.set_value(t.value());
+    }
+  };
+
+  std::string error = callbacker(callback);
+  isSync = false;
+
+  // TODO: Exception
+  //   throw std::runtime_error(error);
+  // }
+
+  assert(!error.empty());
+  return future;
+}
+
+template <typename T>
+std::future<T> _futurizeWithError(_CallbackerWithError<T> callbackerWithError) {
+  std::promise<T> promise;
+  auto future = promise.get_future();
+
+  // If the callback synchronously throws an error, then synchronously
+  // rethrow that error instead of adding it to the completer. This
+  // prevents the Zone from receiving an uncaught exception.
+  bool isSync = true;
+  auto callbackWithError = [&promise, &isSync, &future](
+                               T* t, const std::string* error) {
+    if (t != nullptr) {
+      promise.set_value(*t);
+    } else {
+      // TODO: store Exception
+      if (isSync) {
+        // TODO: Exception
+        // throw std::runtime_error(error ? *error : "operation failed");
+        assert(isSync == true);
+      } else {
+        promise.set_exception(std::make_exception_ptr(
+            std::runtime_error(error ? *error : "operation failed")));
+      }
+    }
+    return std::move(future);
+  };
+  std::string error = callbackerWithError(callbackWithError);
+  isSync = false;
+  assert(error.empty());
+  // TODO : Exception
+  // if (!error.empty()) {
+  //   throw std::runtime_error(error);
+  // }
+
+  return std::move(future);
+}
 
 bool _rectIsValid(const keels::Rect& rect) {
   assert(!rect.hasNaN() && "Rect argument contained a NaN value.");
@@ -248,6 +321,10 @@ std::string Color::toString() const {
   return oss.str();
 }
 
+bool Paint::operator==(const Paint& other) const {
+  return _objects == other._objects;
+}
+
 std::vector<std::shared_ptr<std::any>> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
     _objects = std::vector<std::shared_ptr<std::any>>(_kObjectCount, nullptr);
@@ -296,12 +373,12 @@ void Paint::setStyle(PaintingStyle value) {
 
 double Paint::getStrokeWidth() const {
   return static_cast<double>(
-      _data.getFloat32(_kStrokeWidthOffset, Endianness::little));
+      _data.getFloat32(_kStrokeWidthOffset, Endianness::LITTLE));
 }
 
 void Paint::setStrokeWidth(double value) {
   _data.setFloat32(_kStrokeWidthOffset, static_cast<float>(value),
-                   Endianness::little);
+                   Endianness::LITTLE);
 }
 
 StrokeCap Paint::getStrokeCap() const {
@@ -479,17 +556,17 @@ std::string Paint::toString() const {
   std::ostringstream oss;
   std::string semicolon = "";
   oss << "Paint(";
-  if (getStyle() == PaintingStyle::stroke) {
+  if (getStyle() == PaintingStyle::STROKE) {
     oss << "stroke";
     if (getStrokeWidth() != 0.0) {
       oss << " " << std::to_string(getStrokeWidth());
     } else {
       oss << " hairline";
     }
-    if (getStrokeCap() != StrokeCap::butt) {
+    if (getStrokeCap() != StrokeCap::BUTT) {
       oss << " " << getStrokeCapString(getStrokeCap());
     }
-    if (getStrokeJoin() == StrokeJoin::miter) {
+    if (getStrokeJoin() == StrokeJoin::MITER) {
       if (getStrokeMiterLimit() != _kStrokeMiterLimitDefault) {
         oss << " " << getStrokeJoinString(getStrokeJoin()) << " up to "
             << std::to_string(getStrokeMiterLimit());
@@ -544,11 +621,11 @@ std::string Paint::toString() const {
 
 std::string Paint::getStrokeCapString(StrokeCap cap) const {
   switch (cap) {
-    case StrokeCap::butt:
+    case StrokeCap::BUTT:
       return "butt";
-    case StrokeCap::round:
+    case StrokeCap::ROUND:
       return "round";
-    case StrokeCap::square:
+    case StrokeCap::SQUARE:
       return "square";
     default:
       return "";
@@ -557,11 +634,11 @@ std::string Paint::getStrokeCapString(StrokeCap cap) const {
 
 std::string Paint::getStrokeJoinString(StrokeJoin join) const {
   switch (join) {
-    case StrokeJoin::miter:
+    case StrokeJoin::MITER:
       return "miter";
-    case StrokeJoin::round:
+    case StrokeJoin::ROUND:
       return "round";
-    case StrokeJoin::bevel:
+    case StrokeJoin::BEVEL:
       return "bevel";
     default:
       return "";
@@ -685,19 +762,22 @@ bool Image::debugDisposed() const {
   return _disposed;
 }
 
-std::future<ByteData> Image::toByteData(
-  ImageByteFormat format ) const {
-assert(!_disposed && !_image->isDisposed());
-return _futurizeWithError<ByteData>([format, this](_CallbackWithError<ByteData> callback) {
-  return _image->toByteData2(static_cast<int>(format), [callback](std::optional<std::vector<uint8_t>> encoded, const std::string* error) {
-          if (error == nullptr && encoded.has_value()) {
-              ByteData byteData(encoded.value());
-              callback(&byteData, nullptr); 
-          } else {
-              callback(nullptr, error);
-          }
+std::future<ByteData> Image::toByteData(ImageByteFormat format) const {
+  assert(!_disposed && !_image->isDisposed());
+  return _futurizeWithError<ByteData>(
+      [format, this](_CallbackWithError<ByteData> callback) {
+        return _image->toByteData2(
+            static_cast<int>(format),
+            [callback](std::optional<std::vector<uint8_t>> encoded,
+                       const std::string* error) {
+              if (error == nullptr && encoded.has_value()) {
+                ByteData byteData(encoded.value());
+                callback(&byteData, nullptr);
+              } else {
+                callback(nullptr, error);
+              }
+            });
       });
-  });
 }
 
 ColorSpace Image::getColorSpace() const {
@@ -705,9 +785,9 @@ ColorSpace Image::getColorSpace() const {
   return static_cast<ColorSpace>(colorSpaceValue);
 }
 
-std::optional<std::vector<std::shared_ptr<StackTrace>>>
+std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
 Image::debugGetOpenHandleStackTraces() const {
-  std::vector<std::shared_ptr<StackTrace>> stacks;
+  std::vector<std::shared_ptr<LifeStackTrace>> stacks;
   for (const auto& handle : keels::_handles) {
     if (handle->_debugStack) {
       stacks.push_back(handle->_debugStack);
@@ -739,7 +819,7 @@ std::string Image::toString() const {
 std::optional<ImageEventCallback> Image::onCreate = std::nullopt;
 std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
 
-Image::Image(std::shared_ptr<_Image> image, int64_t width, int64_t height)
+Image::Image(fml::RefPtr<_Image> image, int64_t width, int64_t height)
     : _image(std::move(image)), width(width), height(height) {
   _debugStack = keels::currentStackTrace;
   _handles.insert(std::shared_ptr<Image>(this));
@@ -748,7 +828,7 @@ Image::Image(std::shared_ptr<_Image> image, int64_t width, int64_t height)
   }
 }
 
-std::shared_ptr<Image> _wrapImage(std::shared_ptr<_Image> image) {
+std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image) {
   return std::make_shared<Image>(image, image->width(), image->height());
 }
 
@@ -775,32 +855,33 @@ std::string TargetImageSize::toString() const {
   }
 }
 
-TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth, int64_t intrinsicHeight) {
+TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
+                                     int64_t intrinsicHeight) {
   return TargetImageSize();
 }
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<TargetImageSizeCallback> getTargetSize) {
-      std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
-        auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
-        // try {
-        TargetImageSize targetSize =
-            getTargetSize.value()(descriptor->width(), descriptor->height());
-    
-        assert(targetSize.width() == std::nullopt ||
-               targetSize.width().value() > 0);
-        assert(targetSize.height() == std::nullopt ||
-               targetSize.height().value() > 0);
-    
-        auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
-                                                   targetSize.height().value());
-        return codec;
-        // } finally {
-        // buffer->dispose();
-        // }
-      };
-    return ::keels::CapsuleFuture::PostTask(fn);
+  std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
+    auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
+    // try {
+    TargetImageSize targetSize =
+        getTargetSize.value()(descriptor->width(), descriptor->height());
+
+    assert(targetSize.width() == std::nullopt ||
+           targetSize.width().value() > 0);
+    assert(targetSize.height() == std::nullopt ||
+           targetSize.height().value() > 0);
+
+    auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
+                                               targetSize.height().value());
+    return codec;
+    // } finally {
+    // buffer->dispose();
+    // }
+  };
+  return ::keels::CapsuleFuture::PostTask(fn);
 }
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
@@ -809,8 +890,8 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
   return instantiateImageCodecWithSize(
-      buffer, [&targetWidth, &targetHeight, &allowUpscaling](int64_t intrinsicWidth,
-                                                          int64_t intrinsicHeight) {
+      buffer, [&targetWidth, &targetHeight, &allowUpscaling](
+                  int64_t intrinsicWidth, int64_t intrinsicHeight) {
         int64_t finalWidth = targetWidth.value_or(intrinsicWidth);
         int64_t finalHeight = targetHeight.value_or(intrinsicHeight);
         if (!allowUpscaling) {
@@ -831,10 +912,9 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetWidth,
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
-    
-    auto buffer = ImmutableBuffer::init2(list);
-    return instantiateImageCodecFromBuffer(buffer, targetWidth,
-                                               targetHeight, allowUpscaling);
+  auto buffer = ImmutableBuffer::init2(list);
+  return instantiateImageCodecFromBuffer(buffer, targetWidth, targetHeight,
+                                         allowUpscaling);
 };
 
 std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
@@ -856,8 +936,7 @@ std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
       promise.set_exception(
           std::make_exception_ptr(std::runtime_error(decodeError)));
     } else {
-      FrameInfo frameInfo(Duration(durationMilliseconds),
-                          image);
+      FrameInfo frameInfo(Duration(durationMilliseconds), image);
       promise.set_value(frameInfo);
     }
   });
@@ -1507,14 +1586,14 @@ ByteData UIShadow::_encodeShadows(
   return shadowsData;
 }
 
-std::string UIShadow::toString() {
+std::string UIShadow::toString() const {
   return "TextShadow( " + color->toString() + ", " + offset.toString() + ", " +
          std::to_string(blurRadius) + " )";
 }
 
 PictureRasterizationException::PictureRasterizationException(
     const std::string& message,
-    const std::optional<StackTrace>& stack)
+    const std::optional<LifeStackTrace>& stack)
     : message_(message), stack_(stack) {
   constructMessage();
 }

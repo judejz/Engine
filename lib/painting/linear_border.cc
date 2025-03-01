@@ -180,9 +180,9 @@ void LinearBorder::drawEdge(flutter::Canvas& canvas, const Rect& rect, const Col
     paint.setColor(std::make_shared<Color>(color));
     paint.setStrokeWidth(0.0);
     if (rect.width() == 0.0 || rect.height() == 0.0) {
-        paint.setStyle(PaintingStyle::stroke);
+        paint.setStyle(PaintingStyle::STROKE);
     } else {
-        paint.setStyle(PaintingStyle::fill);
+        paint.setStyle(PaintingStyle::FILL);
     }
     // dart handle call
     // canvas.drawPath(path.get(), paint);

@@ -305,5 +305,19 @@ namespace keels {
         }
     };
 
+    // TrieNode
+    template <typename K, typename V>
+    const int TrieNode<K, V>::hashBitsPerLevel = 5;
+
+    template <typename K, typename V>
+    const int TrieNode<K, V>::hashBitsPerLevelMask = (1 << hashBitsPerLevel) - 1;
+
+    // FullNode
+    template <typename K, typename V>
+    const int FullNode<K, V>::numElements = 1 << TrieNode<K, V>::hashBitsPerLevel;
+
+    template <typename K, typename V>
+    const std::vector<std::optional<std::any>>& CompressedNode<K, V>::emptyArray = {};
+
 } // namespace keels
 #endif // FLUTTER_LIB_FOUNDATION_PERSISTENT_HASH_MAP_H_

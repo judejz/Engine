@@ -525,6 +525,14 @@ public:
         data[1][3] = t8;
     }
 
+    static std::optional<Matrix4> tryInvert(const Matrix4& other){
+        Matrix4 m = zero();
+        double determinant = m.copyInverse(other);
+        if(determinant == 0.0){
+            return std::nullopt;
+        }
+        return m;
+    }
 private:
     std::array<std::array<double, 4>, 4> data;
     const double epsilon{1e-6};

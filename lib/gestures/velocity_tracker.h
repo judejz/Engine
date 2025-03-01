@@ -42,7 +42,7 @@ public:
     bool operator==(const Velocity& other) const;
     std::string toString() const;
     // assists
-    Velocity operator=(const Velocity& other);
+    Velocity& operator=(const Velocity& other);
 };
 
 class VelocityEstimate {
@@ -76,10 +76,10 @@ public:
     virtual std::shared_ptr<VelocityEstimate> getVelocityEstimate();
 
     Velocity getVelocity();
-
-protected:
-    std::shared_ptr<Stopwatch> getSinceLastSample();
     PointerDeviceKind kind;
+
+   protected:
+    std::shared_ptr<Stopwatch> getSinceLastSample();
     int _index = 0;
 
 private:

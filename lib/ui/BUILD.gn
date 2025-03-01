@@ -21,6 +21,7 @@ source_set("ui") {
     # via SafeNarrow.
     "-Wimplicit-float-conversion",
   ]
+  cflags_cc = ["-Wno-unused-function"]
 
   if (is_win) {
     # This causes build failures in third_party dependencies on Windows.
@@ -52,6 +53,8 @@ source_set("ui") {
     "isolate_name_server/isolate_name_server_natives.cc",
     "isolate_name_server/isolate_name_server_natives.h",
     "key.h",
+    "uilocale.cc",
+    "uilocale.h",
     "natives.cc",
     "natives.h",
     "painting.cc",
@@ -142,6 +145,10 @@ source_set("ui") {
     "singleton_flutter_window.h",
     "singleton_flutter_window.cc",
     "snapshot_delegate.h",
+    "text.cc",
+    "text.h",
+    "text_glyphinfo.cc",
+    "text_glyphinfo.h",
     "text/asset_manager_font_provider.cc",
     "text/asset_manager_font_provider.h",
     "text/font_collection.cc",
@@ -150,6 +157,8 @@ source_set("ui") {
     "text/paragraph.h",
     "text/paragraph_builder.cc",
     "text/paragraph_builder.h",
+    "tools.cc",
+    "tools.h",
     "ui_dart_state.cc",
     "ui_dart_state.h",
     "volatile_path_tracker.cc",
@@ -190,6 +199,7 @@ source_set("ui") {
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",
     "//flutter/third_party/txt",
+    "//flutter/third_party/tonic",
     "//flutter/lib/base:base",
   ]
 
@@ -324,6 +334,36 @@ if (enable_unittests) {
     if (shell_enable_gl) {
       sources += [ "painting/image_decoder_unittests.cc" ]
 
+      deps += [ "//flutter/testing:opengl" ]
+    }
+  }
+
+  executable("ui_test") {
+    testonly = true
+
+    public_configs = [ "//flutter:export_dynamic_symbols" ]
+
+    sources = [
+      "ui_test.cc",
+      "ui_test2.cc",
+    ]
+
+    deps = [
+      ":ui",
+      ":ui_unittests_fixtures",
+      "$dart_src/runtime/bin:elf_loader",
+      "//flutter/common",
+      "//flutter/impeller",
+      "//flutter/lib/snapshot",
+      "//flutter/shell/common:shell_test_fixture_sources",
+      "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/testing:fixture_test",
+      "//flutter/third_party/tonic",
+    ]
+
+    # TODO(https://github.com/flutter/flutter/issues/63837): This test is hard-coded to use a TestGLSurface so it cannot run on fuchsia.
+    if (shell_enable_gl) {
       deps += [ "//flutter/testing:opengl" ]
     }
   }

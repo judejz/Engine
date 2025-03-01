@@ -10,19 +10,20 @@ const InlineSpanSemanticsInformation InlineSpanSemanticsInformation::placeholder
 InlineSpanSemanticsInformation::InlineSpanSemanticsInformation(const std::string& text,
                                                                bool isPlaceholder,
                                                                const std::optional<std::string>& semanticsLabel,
-                                                               const std::vector<mocked::StringAttribute>& stringAttributes,
+                                                               const std::vector<std::shared_ptr<StringAttribute>>& stringAttributes,
                                                                std::shared_ptr<GestureRecognizer> recognizer)
     : text_(text),
       semanticsLabel_(semanticsLabel),
       recognizer_(recognizer),
       isPlaceholder_(isPlaceholder),
       requiresOwnNode_(isPlaceholder || recognizer != nullptr),
-      stringAttributes_(stringAttributes) {
+      stringAttributes_(std::move(stringAttributes)) {
     if (isPlaceholder_) {
         assert(text_ == "\uFFFC" && !semanticsLabel_.has_value() && recognizer_ == nullptr);
     }
 }
 
+// [FIXME] maybe incorrect
 bool InlineSpanSemanticsInformation::operator==(const InlineSpanSemanticsInformation& other) const {
     if (stringAttributes_.size() != other.stringAttributes_.size()) return false;
     for (size_t i = 0; i < stringAttributes_.size(); ++i) {
@@ -34,6 +35,7 @@ bool InlineSpanSemanticsInformation::operator==(const InlineSpanSemanticsInforma
            isPlaceholder_ == other.isPlaceholder_;
 }
 
+// [FIXME] maybe incorrect
 std::size_t InlineSpanSemanticsInformation::hashCode() const {
     std::size_t hash = std::hash<std::string>{}(text_) ^
                        (semanticsLabel_.has_value() ? std::hash<std::string>{}(semanticsLabel_.value()) : 0) ^
@@ -55,7 +57,7 @@ std::string InlineSpanSemanticsInformation::toString() const {
 InlineSpan::InlineSpan(const std::optional<std::shared_ptr<TextStyle>>& style)
     : style_(style) {}
 
-std::shared_ptr<InlineSpan> InlineSpan::getSpanForPosition(const mocked::TextPosition& position) const {
+std::shared_ptr<InlineSpan> InlineSpan::getSpanForPosition(const TextPosition& position) const {
     assert(debugAssertIsValid());
     Accumulator offset;
     std::shared_ptr<InlineSpan> result;

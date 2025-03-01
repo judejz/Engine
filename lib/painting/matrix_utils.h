@@ -13,6 +13,7 @@
 #include "edge_insets.h"
 #include "matrix4.h"
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
 
@@ -20,26 +21,26 @@ namespace keels {
     class MatrixUtils {
     public:
         static std::array<double, 4> minMax;
-    
+
         /// Returns the given [transform] matrix as an [Offset], if the matrix is
         /// nothing but a 2D translation.
         ///
         /// Otherwise, returns null.
         static std::optional<Offset> getAsTranslation(const Matrix4& transform);
-    
+
         /// Returns the given [transform] matrix as a [double] describing a uniform
         /// scale, if the matrix is nothing but a symmetric 2D scale transform.
         ///
         /// Otherwise, returns null.
         static std::optional<double> getAsScale(const Matrix4& transform);
-    
+
         /// Returns true if the given matrices are exactly equal, and false
         /// otherwise. Null values are assumed to be the identity matrix.
         static bool matrixEquals(const Matrix4* a, const Matrix4* b);
-    
+
         /// Whether the given matrix is the identity matrix.
         static bool isIdentity(const Matrix4& transform);
-    
+
         /// Applies the given matrix as a perspective transform to the given point.
         ///
         /// This function assumes the given point has a z-coordinate of 0.0. The
@@ -52,11 +53,11 @@ namespace keels {
         /// to convert an `Offset` to its coordinate space always results in
         /// (NaN, NaN).
         static Offset transformPoint(const Matrix4& transform, const Offset& point);
-    
+
         static void accumulate(const std::array<std::array<double, 4>, 4>& m, double x, double y, bool first, bool isAffine);
-    
+
         static Rect safeTransformRect(const Matrix4& transform, const Rect& rect);
-    
+
         /// Returns a rect that bounds the result of applying the given matrix as a
         /// perspective transform to the given rect.
         ///
@@ -64,7 +65,7 @@ namespace keels {
         /// The transformed rect is then projected back into the plane with z equals
         /// 0.0 before computing its bounding rect.
         static Rect transformRect(const Matrix4& transform, const Rect& rect);
-    
+
         /// Returns a rect that bounds the result of applying the inverse of the given
         /// matrix as a perspective transform to the given rect.
         ///
@@ -72,7 +73,7 @@ namespace keels {
         /// The transformed rect is then projected back into the plane with z equals
         /// 0.0 before computing its bounding rect.
         static Rect inverseTransformRect(const Matrix4& transform, const Rect& rect);
-    
+
         /// Create a transformation matrix which mimics the effects of tangentially
         /// wrapping the plane on which this transform is applied around a cylinder
         /// and then looking at the cylinder from a point outside the cylinder.
@@ -110,35 +111,10 @@ namespace keels {
     
         /// Returns a matrix that transforms every point to [offset].
         static Matrix4 forceToPoint(const Offset& offset);
-    
+
     protected:
         MatrixUtils() = delete;
         virtual ~MatrixUtils() = default;
-    };
-    
-    // TODO 待替换 foundation\diagnostics.dart DiagnosticLevel
-    enum DiagnosticLevel {debug, info};
-
-    // TODO 待替换为 foundation\diagnostics.dart TextTreeConfiguration
-    class TextTreeConfiguration {
-    public:
-        bool lineBreakProperties;
-    };
-
-    // TODO 待替换为 foundation\diagnostics.dart DiagnosticsProperty
-    template <typename T>
-    class DiagnosticsProperty {
-    public:
-        DiagnosticsProperty(const std::string &name, const T &value, bool b, std::any matrix4, DiagnosticLevel level)
-            : name_(name), value_(value) {}
-        virtual std::string valueToString(std::optional<TextTreeConfiguration> parentConfiguration = std::nullopt);
-        T getValue(){
-            return value_;
-        };
-
-    private:
-        std::string name_;
-        T value_;
     };
 
     /// Property which handles [Matrix4] that represent transforms.
@@ -146,13 +122,13 @@ namespace keels {
     public:
         TransformProperty(
                 const std::string &name,
-                const Matrix4 &value,
+                Matrix4 &value,
                 bool showName = true,
                 std::any defaultValue = std::any{}, // TODO foundation\diagnostics.dart 的 kNoDefaultValue
-                DiagnosticLevel level = DiagnosticLevel::info)
-                : DiagnosticsProperty(name, value, showName, defaultValue, level) {}
+                DiagnosticLevel level = DiagnosticLevel::INFO)
+                : DiagnosticsProperty<Matrix4>(name, value, std::nullopt, std::nullopt, std::nullopt, showName, true, defaultValue, std::nullopt, false, std::nullopt, false, true, true, DiagnosticsTreeStyle::SINGLE_LINE, level) {}
 
-        std::string valueToString(std::optional<TextTreeConfiguration> parentConfiguration) override;
+        std::string valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) override;
     };
 }
 

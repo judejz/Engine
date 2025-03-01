@@ -65,7 +65,7 @@ class NativeStringAttribute
   /// The init method for SpellOutStringAttribute constructor
   static void initSpellOutStringAttribute(Dart_Handle string_attribute_handle,
                                           int32_t start,
-                                          int32_t end);  
+                                          int32_t end);
   // TODO: delete 2 in future
   static void initSpellOutStringAttribute2(int32_t start, int32_t end);
 
@@ -84,8 +84,20 @@ class NativeStringAttribute
   /// Returns the c++ representataion of StringAttribute.
   const StringAttributePtr GetAttribute() const;
 
- private:
+  bool operator==(const NativeStringAttribute& other) const {
+    return attribute_.get()->start == other.attribute_.get()->start &&
+           attribute_.get()->end == other.attribute_.get()->end &&
+           attribute_.get()->type == other.attribute_.get()->type;
+  }
+
+  bool operator!=(const NativeStringAttribute& other) const {
+    return !(*this == other);
+  }
+
+ protected:
   NativeStringAttribute();
+
+ private:
   StringAttributePtr attribute_;
 };
 

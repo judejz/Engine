@@ -5,8 +5,25 @@
 #include <vector>
 #include <cassert>
 #include <iostream>
+#include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/semantics/semantics_event.h"
 
 namespace keels {
+
+/// [TODO]
+/// Signature for the [SemanticsConfiguration.childConfigurationsDelegate].
+///
+/// The input list contains all [SemanticsConfiguration]s that rendering
+/// children want to merge upward. One can tag a render child with a
+/// [SemanticsTag] and look up its [SemanticsConfiguration]s through
+/// [SemanticsConfiguration.tagsChildrenWith].
+///
+/// The return value is the arrangement of these configs, including which
+/// configs continue to merge upward and which configs form sibling merge group.
+///
+/// Use [ChildSemanticsConfigurationsResultBuilder] to generate the return
+/// value.
+using ChildSemanticsConfigurationsDelegate = std::function<void()>;
 
 class Range {
 public:
@@ -21,33 +38,16 @@ public:
     }
 };
 
-class StringAttribute {
-public:
-    Range range;
-    std::string style;
-
-    StringAttribute(const Range& range, const std::string& style)
-        : range(range), style(style) {}
-
-    const Range& getRange() const { return range; }
-    const std::string& getStyle() const { return style; }
-
-    void print() const {
-        range.print();
-        std::cout << "Style: " << style << std::endl;
-    }
-};
-
 class AttributedString {
 public:
-    AttributedString(const std::string& str, const std::vector<StringAttribute>& attrs = {});
+    AttributedString(const std::string& str, const std::vector<StringAttribute*>& attrs = {});
 
     const std::string& getString() const;
-    const std::vector<StringAttribute>& getAttributes() const;
+    const std::vector<StringAttribute*>& getAttributes() const;
 
 private:
     std::string string_;
-    std::vector<StringAttribute> attributes_;
+    std::vector<StringAttribute*> attributes_;
 };
 
 class SemanticsTag {
@@ -64,6 +64,8 @@ class SemanticsConfiguration {
 public:
     bool isSemanticBoundary() const;
     void setSemanticBoundary(bool value);
+    // [TODO]
+    bool getChildSemanticsConfigurationsDelegate() { return true; }
 
 private:
     bool is_semantic_boundary_ = false;
@@ -89,6 +91,22 @@ public:
 
 private:
     double order_;
+};
+
+class SemanticsOwner {
+    public:
+    virtual ~SemanticsOwner() = default;
+};
+
+class SemanticsNode {
+    public:
+    virtual ~SemanticsNode() = default;
+    bool isMergedIntoParent() {
+        return false;
+    }
+    void sendEvent(const SemanticsEvent& semanticsEvent) {}
+    void sendSemanticsEvent(const SemanticsEvent& semanticsEvent) {}
+    int getId() {return 0;}
 };
 }
 

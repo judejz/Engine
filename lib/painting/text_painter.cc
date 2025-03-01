@@ -37,8 +37,8 @@ std::string PlaceholderDimensions::toString() const {
     switch (alignment) {
         case PlaceholderAlignment::BASELINE:
             return "PlaceholderDimensions(" + std::to_string(size.width()) + ", " + std::to_string(size.height()) + ", " + "baseline(" + std::to_string(baselineOffset) + " from top))";
-        case PlaceholderAlignment::ABOVEBASELINE:
-        case PlaceholderAlignment::BELOWBASELINE:
+        case PlaceholderAlignment::ABOVE_BASELINE:
+        case PlaceholderAlignment::BELOW_BASELINE:
         case PlaceholderAlignment::TOP:
         case PlaceholderAlignment::BOTTOM:
         case PlaceholderAlignment::MIDDLE:
