@@ -11,11 +11,11 @@ std::shared_ptr<SelectionGeometry> SelectionGeometry::copyWith(std::shared_ptr<S
                                                                std::optional<SelectionStatus> status,
                                                                std::optional<bool> hasContent) const
 {
-    return std::make_shared<SelectionGeometry>(startSelectionPoint ? startSelectionPoint : startSelectionPoint_,
+    return std::make_shared<SelectionGeometry>(status.has_value() ? status.value() : status_,
+                                               hasContent.has_value() ? hasContent.value() : hasContent_,
+                                               startSelectionPoint ? startSelectionPoint : startSelectionPoint_,
                                                endSelectionPoint ? endSelectionPoint : endSelectionPoint_,
-                                               selectionRects ? selectionRects : selectionRects_,
-                                               status.has_value() ? status.value() : status_,
-                                               hasContent.has_value() ? hasContent.value() : hasContent_);
+                                               selectionRects ? selectionRects : selectionRects_);
 }
 
 bool SelectionGeometry::operator==(const SelectionGeometry &other) const
