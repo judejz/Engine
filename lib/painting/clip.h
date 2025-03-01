@@ -43,7 +43,7 @@ namespace keels {
         ///
         /// `bounds` is the saveLayer bounds used for [Clip.antiAliasWithSaveLayer].
         void clipRRectAndPaint(
-            const flutter::RRect& rrect,
+            const ::keels::RRect& rrect,
             Clip clipBehavior,
             const Rect& bounds,
             const VoidCallback& painter

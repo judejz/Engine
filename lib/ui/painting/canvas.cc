@@ -46,6 +46,14 @@ void Canvas::Create(Dart_Handle wrapper,
   canvas->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<Canvas> Canvas::Create2(PictureRecorder* recorder) {
+  return Canvas::Create2(recorder,
+                         ::keels::Rect::largest.left,
+                         ::keels::Rect::largest.top,
+                         ::keels::Rect::largest.right,
+                         ::keels::Rect::largest.bottom);
+}
+
 fml::RefPtr<Canvas> Canvas::Create2(PictureRecorder* recorder,
                                     double left,
                                     double top,
@@ -88,14 +96,15 @@ void Canvas::saveLayerWithoutBounds(Dart_Handle paint_objects,
   }
 }
 
-void Canvas::saveLayerWithoutBounds2(const ListObjects& paint_objects,
-                                     const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+void Canvas::saveLayerWithoutBounds2(const ::keels::Paint &kpaint) {
+    Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    const DlPaint* save_paint = paint.paint(dl_paint, kSaveLayerWithPaintFlags);
+    const DlPaint* save_paint = paint.paint2(dl_paint, kSaveLayerWithPaintFlags);
     FML_DCHECK(save_paint);
     TRACE_EVENT0("flutter", "ui.Canvas::saveLayer (Recorded)");
     builder()->SaveLayer(nullptr, save_paint);
@@ -133,7 +142,7 @@ void Canvas::saveLayer2(const ::keels::Rect &rect,
                                    SafeNarrow(rect.right), SafeNarrow(rect.bottom));
   if (display_list_builder_) {
     DlPaint dl_paint;
-    const DlPaint* save_paint = paint.paint(dl_paint, kSaveLayerWithPaintFlags);
+    const DlPaint* save_paint = paint.paint2(dl_paint, kSaveLayerWithPaintFlags);
     FML_DCHECK(save_paint);
     TRACE_EVENT0("flutter", "ui.Canvas::saveLayer (Recorded)");
     builder()->SaveLayer(&bounds, save_paint);
@@ -223,7 +232,8 @@ void Canvas::getTransform(Dart_Handle matrix4_handle) {
   }
 }
 
-void Canvas::getTransform2(std::vector<double>& matrix4) {
+std::vector<double> Canvas::getTransform2() {
+  std::vector<double> matrix4(16);
   if (display_list_builder_) {
     SkM44 sk_m44 = builder()->GetTransformFullPerspective();
     SkScalar m44_values[16];
@@ -233,6 +243,7 @@ void Canvas::getTransform2(std::vector<double>& matrix4) {
       matrix4[i] = m44_values[i];
     }
   }
+  return matrix4;
 }
 
 void Canvas::clipRect(double left,
@@ -296,14 +307,13 @@ void Canvas::getDestinationClipBounds(Dart_Handle rect_handle) {
   }
 }
 
-void Canvas::getDestinationClipBounds2(std::vector<double>& rect) {
+::keels::Rect Canvas::getDestinationClipBounds2() {
+  ::keels::Rect rect;
   if (display_list_builder_) {
     SkRect bounds = builder()->GetDestinationClipBounds();
-    rect[0] = bounds.fLeft;
-    rect[1] = bounds.fTop;
-    rect[2] = bounds.fRight;
-    rect[3] = bounds.fBottom;
+    return ::keels::Rect::fromLTRB(bounds.fLeft, bounds.fTop, bounds.fRight, bounds.fBottom);
   }
+  return ::keels::Rect();
 }
 
 void Canvas::getLocalClipBounds(Dart_Handle rect_handle) {
@@ -317,14 +327,12 @@ void Canvas::getLocalClipBounds(Dart_Handle rect_handle) {
   }
 }
 
-void Canvas::getLocalClipBounds2(std::vector<double>& rect) {
+::keels::Rect Canvas::getLocalClipBounds2() {
   if (display_list_builder_) {
     SkRect bounds = builder()->GetLocalClipBounds();
-    rect[0] = bounds.fLeft;
-    rect[1] = bounds.fTop;
-    rect[2] = bounds.fRight;
-    rect[3] = bounds.fBottom;
+    return ::keels::Rect::fromLTRB(bounds.fLeft, bounds.fTop, bounds.fRight, bounds.fBottom);
   }
+  return ::keels::Rect();
 }
 
 void Canvas::drawColor(SkColor color, DlBlendMode blend_mode) {
@@ -357,20 +365,19 @@ void Canvas::drawLine(double x1,
   }
 }
 
-void Canvas::drawLine2(double x1,
-                       double y1,
-                       double x2,
-                       double y2,
-                       const ListObjects& paint_objects,
-                       const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+void Canvas::drawLine2(const ::keels::Offset &p1,
+                       const ::keels::Offset &p2,
+                       const ::keels::Paint &kpaint) {
+ Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawLineFlags);
-    builder()->DrawLine(SkPoint::Make(SafeNarrow(x1), SafeNarrow(y1)),
-                        SkPoint::Make(SafeNarrow(x2), SafeNarrow(y2)),
+    paint.paint2(dl_paint, kDrawLineFlags);
+    builder()->DrawLine(SkPoint::Make(SafeNarrow(p1.dx()), SafeNarrow(p1.dy())),
+                        SkPoint::Make(SafeNarrow(p2.dx()), SafeNarrow(p2.dy())),
                         dl_paint);
   }
 }
@@ -392,14 +399,16 @@ void Canvas::drawPaint(Dart_Handle paint_objects, Dart_Handle paint_data) {
   }
 }
 
-void Canvas::drawPaint2(const ListObjects& paint_objects,
-                        const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
-  FML_DLOG(INFO) << "drawPaint:" << static_cast<int64_t>(paint_objects.size());
+void Canvas::drawPaint2(const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+  kpaint.getData().getBuffer().empty() ? std::nullopt :
+    std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+
+  FML_DLOG(INFO) << "drawPaint:" << static_cast<int64_t>(kpaint.getObjects().size());
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawPaintFlags);
+    paint.paint2(dl_paint, kDrawPaintFlags);
     std::shared_ptr<const DlImageFilter> filter = dl_paint.getImageFilter();
     if (filter && !filter->asColorFilter()) {
       // drawPaint does an implicit saveLayer if an SkImageFilter is
@@ -430,14 +439,12 @@ void Canvas::drawRect(double left,
 
 void Canvas::drawRect2(const ::keels::Rect &rect,
                  const ::keels::Paint &kpaint) {
-   Paint paint(kpaint.getObjects(),
-              kpaint.getData().getBuffer().empty() ? std::nullopt :
-                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+   Paint paint(kpaint.getObjects(), std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawRectFlags);
+    paint.paint2(dl_paint, kDrawRectFlags);
     builder()->DrawRect(SkRect::MakeLTRB(SafeNarrow(rect.left), SafeNarrow(rect.top),
                                          SafeNarrow(rect.right), SafeNarrow(rect.bottom)),
                         dl_paint);
@@ -459,14 +466,12 @@ void Canvas::drawRRect(const RRect& rrect,
 
 void Canvas::drawRRect2(const ::keels::RRect& rrect,
                         const ::keels::Paint& kpaint) {
- Paint paint(kpaint.getObjects(),
-              kpaint.getData().getBuffer().empty() ? std::nullopt :
-                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+ Paint paint(kpaint.getObjects(), std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawRRectFlags);
+    paint.paint2(dl_paint, kDrawRRectFlags);
     builder()->DrawRRect(::keels::convertToFlutterRRect(rrect).sk_rrect,
                          dl_paint);
   }
@@ -488,14 +493,15 @@ void Canvas::drawDRRect(const RRect& outer,
 
 void Canvas::drawDRRect2(const ::keels::RRect& outer,
                          const ::keels::RRect& inner,
-                         const ListObjects& paint_objects,
-                         const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+                         const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawDRRectFlags);
+    paint.paint2(dl_paint, kDrawDRRectFlags);
     builder()->DrawDRRect(::keels::convertToFlutterRRect(outer).sk_rrect,
                           ::keels::convertToFlutterRRect(inner).sk_rrect,
                           dl_paint);
@@ -520,20 +526,18 @@ void Canvas::drawOval(double left,
   }
 }
 
-void Canvas::drawOval2(double left,
-                       double top,
-                       double right,
-                       double bottom,
-                       const ListObjects& paint_objects,
-                       const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+void Canvas::drawOval2(const ::keels::Rect &rect,
+                       const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawOvalFlags);
-    builder()->DrawOval(SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top),
-                                         SafeNarrow(right), SafeNarrow(bottom)),
+    paint.paint2(dl_paint, kDrawOvalFlags);
+    builder()->DrawOval(SkRect::MakeLTRB(SafeNarrow(rect.left), SafeNarrow(rect.top),
+                                         SafeNarrow(rect.right), SafeNarrow(rect.bottom)),
                         dl_paint);
   }
 }
@@ -554,18 +558,17 @@ void Canvas::drawCircle(double x,
   }
 }
 
-void Canvas::drawCircle2(double x,
-                         double y,
-                         double radius,
-                         const ListObjects& paint_objects,
-                         const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+void Canvas::drawCircle2(const ::keels::Offset &c,
+                   double radius,
+                   const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(), std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+ 
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawCircleFlags);
-    builder()->DrawCircle(SkPoint::Make(SafeNarrow(x), SafeNarrow(y)),
+    paint.paint2(dl_paint, kDrawCircleFlags);
+    builder()->DrawCircle(SkPoint::Make(SafeNarrow(c.dx()), SafeNarrow(c.dy())),
                           SafeNarrow(radius), dl_paint);
   }
 }
@@ -596,25 +599,23 @@ void Canvas::drawArc(double left,
   }
 }
 
-void Canvas::drawArc2(double left,
-                      double top,
-                      double right,
-                      double bottom,
+void Canvas::drawArc2(const ::keels::Rect &rect,
                       double startAngle,
                       double sweepAngle,
                       bool useCenter,
-                      const ListObjects& paint_objects,
-                      const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+                      const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint,
+    paint.paint2(dl_paint,
                 useCenter ? kDrawArcWithCenterFlags : kDrawArcNoCenterFlags);
     builder()->DrawArc(
-        SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top), SafeNarrow(right),
-                         SafeNarrow(bottom)),
+        SkRect::MakeLTRB(SafeNarrow(rect.left), SafeNarrow(rect.top), SafeNarrow(rect.right),
+                         SafeNarrow(rect.bottom)),
         SafeNarrow(startAngle) * 180.0f / static_cast<float>(M_PI),
         SafeNarrow(sweepAngle) * 180.0f / static_cast<float>(M_PI), useCenter,
         dl_paint);
@@ -640,9 +641,10 @@ void Canvas::drawPath(const CanvasPath* path,
 }
 
 void Canvas::drawPath2(const CanvasPath* path,
-                       const ListObjects& paint_objects,
-                       const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+                       const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   FML_DCHECK(paint.isNotNull2());
   if (!path) {
@@ -650,7 +652,7 @@ void Canvas::drawPath2(const CanvasPath* path,
   }
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawPathFlags);
+    paint.paint2(dl_paint, kDrawPathFlags);
     builder()->DrawPath(path->path(), dl_paint);
   }
 }
@@ -688,12 +690,13 @@ Dart_Handle Canvas::drawImage(const CanvasImage* image,
 }
 
 std::string Canvas::drawImage2(const CanvasImage* image,
-                               double x,
-                               double y,
-                               const ListObjects& paint_objects,
-                               const OptionalByteData& paint_data,
-                               int filterQualityIndex) {
-  Paint paint(paint_objects, paint_data);
+                               ::keels::Offset offset,
+                               const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+
+  int filterQualityIndex = static_cast<int>(kpaint.getFilterQuality());
 
   FML_DCHECK(paint.isNotNull2());
   if (!image) {
@@ -712,8 +715,8 @@ std::string Canvas::drawImage2(const CanvasImage* image,
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   if (display_list_builder_) {
     DlPaint dl_paint;
-    const DlPaint* opt_paint = paint.paint(dl_paint, kDrawImageWithPaintFlags);
-    builder()->DrawImage(dl_image, SkPoint::Make(SafeNarrow(x), SafeNarrow(y)),
+    const DlPaint* opt_paint = paint.paint2(dl_paint, kDrawImageWithPaintFlags);
+    builder()->DrawImage(dl_image, SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),
                          sampling, opt_paint);
   }
   return "";
@@ -763,18 +766,14 @@ Dart_Handle Canvas::drawImageRect(const CanvasImage* image,
 }
 
 std::string Canvas::drawImageRect2(const CanvasImage* image,
-                                   double src_left,
-                                   double src_top,
-                                   double src_right,
-                                   double src_bottom,
-                                   double dst_left,
-                                   double dst_top,
-                                   double dst_right,
-                                   double dst_bottom,
-                                   const ListObjects& paint_objects,
-                                   const OptionalByteData& paint_data,
-                                   int filterQualityIndex) {
-  Paint paint(paint_objects, paint_data);
+                                   const ::keels::Rect &src_,
+                                   const ::keels::Rect &dst_,
+                                   const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+
+  int filterQualityIndex = static_cast<int>(kpaint.getFilterQuality());
 
   FML_DCHECK(paint.isNotNull2());
   if (!image) {
@@ -790,15 +789,15 @@ std::string Canvas::drawImageRect2(const CanvasImage* image,
     return error.value();
   }
 
-  SkRect src = SkRect::MakeLTRB(SafeNarrow(src_left), SafeNarrow(src_top),
-                                SafeNarrow(src_right), SafeNarrow(src_bottom));
-  SkRect dst = SkRect::MakeLTRB(SafeNarrow(dst_left), SafeNarrow(dst_top),
-                                SafeNarrow(dst_right), SafeNarrow(dst_bottom));
+  SkRect src = SkRect::MakeLTRB(SafeNarrow(src_.left), SafeNarrow(src_.top),
+                                SafeNarrow(src_.right), SafeNarrow(src_.bottom));
+  SkRect dst = SkRect::MakeLTRB(SafeNarrow(dst_.left), SafeNarrow(dst_.top),
+                                SafeNarrow(dst_.right), SafeNarrow(dst_.bottom));
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   if (display_list_builder_) {
     DlPaint dl_paint;
     const DlPaint* opt_paint =
-        paint.paint(dl_paint, kDrawImageRectWithPaintFlags);
+        paint.paint2(dl_paint, kDrawImageRectWithPaintFlags);
     builder()->DrawImageRect(dl_image, src, dst, sampling, opt_paint,
                              DlCanvas::SrcRectConstraint::kFast);
   }
@@ -850,18 +849,14 @@ Dart_Handle Canvas::drawImageNine(const CanvasImage* image,
 }
 
 std::string Canvas::drawImageNine2(const CanvasImage* image,
-                                   double center_left,
-                                   double center_top,
-                                   double center_right,
-                                   double center_bottom,
-                                   double dst_left,
-                                   double dst_top,
-                                   double dst_right,
-                                   double dst_bottom,
-                                   const ListObjects& paint_objects,
-                                   const OptionalByteData& paint_data,
-                                   int bitmapSamplingIndex) {
-  Paint paint(paint_objects, paint_data);
+                                   const ::keels::Rect &center_,
+                                   const ::keels::Rect &dst_,
+                                   const ::keels::Paint &kpaint) {
+
+ Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+  int bitmapSamplingIndex = static_cast<int>(kpaint.getFilterQuality());
 
   FML_DCHECK(paint.isNotNull2());
   if (!image) {
@@ -877,17 +872,17 @@ std::string Canvas::drawImageNine2(const CanvasImage* image,
   }
 
   SkRect center =
-      SkRect::MakeLTRB(SafeNarrow(center_left), SafeNarrow(center_top),
-                       SafeNarrow(center_right), SafeNarrow(center_bottom));
+      SkRect::MakeLTRB(SafeNarrow(center_.left), SafeNarrow(center_.top),
+                       SafeNarrow(center_.right), SafeNarrow(center_.bottom));
   SkIRect icenter;
   center.round(&icenter);
-  SkRect dst = SkRect::MakeLTRB(SafeNarrow(dst_left), SafeNarrow(dst_top),
-                                SafeNarrow(dst_right), SafeNarrow(dst_bottom));
+  SkRect dst = SkRect::MakeLTRB(SafeNarrow(dst_.left), SafeNarrow(dst_.top),
+                                SafeNarrow(dst_.right), SafeNarrow(dst_.bottom));
   auto filter = ImageFilter::FilterModeFromIndex(bitmapSamplingIndex);
   if (display_list_builder_) {
     DlPaint dl_paint;
     const DlPaint* opt_paint =
-        paint.paint(dl_paint, kDrawImageNineWithPaintFlags);
+        paint.paint2(dl_paint, kDrawImageNineWithPaintFlags);
     builder()->DrawImageNine(dl_image, icenter, dst, filter, opt_paint);
   }
   return "";
@@ -951,31 +946,38 @@ void Canvas::drawPoints(Dart_Handle paint_objects,
   }
 }
 
-void Canvas::drawPoints2(const ListObjects& paint_objects,
-                         const OptionalByteData& paint_data,
-                         int point_mode,
-                         const std::vector<double>& points) {
-  Paint paint(paint_objects, paint_data);
+void Canvas::drawPoints2(int point_mode,
+                         const ::keels::Paint &kpaint,
+                         const std::vector<::keels::Offset>& points_handle) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
-  static_assert(sizeof(SkPoint) == sizeof(float) * 2,
+  static_assert(sizeof(SkPoint) == sizeof(float)*2 ,
                 "SkPoint doesn't use floats.");
+
+  std::vector<float> points;
+  for(auto &p : points_handle) {
+    points.push_back(static_cast<float>(p.dx()));
+    points.push_back(static_cast<float>(p.dy()));
+  }
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
     switch (static_cast<DlCanvas::PointMode>(point_mode)) {
       case DlCanvas::PointMode::kPoints:
-        paint.paint(dl_paint, kDrawPointsAsPointsFlags);
+        paint.paint2(dl_paint, kDrawPointsAsPointsFlags);
         break;
       case DlCanvas::PointMode::kLines:
-        paint.paint(dl_paint, kDrawPointsAsLinesFlags);
+        paint.paint2(dl_paint, kDrawPointsAsLinesFlags);
         break;
       case DlCanvas::PointMode::kPolygon:
-        paint.paint(dl_paint, kDrawPointsAsPolygonFlags);
+        paint.paint2(dl_paint, kDrawPointsAsPolygonFlags);
         break;
     }
     builder()->DrawPoints(static_cast<DlCanvas::PointMode>(point_mode),
-                          points.size() / 2,  // SkPoints have 2 floats
+                          points.size(),  // SkPoints have 2 floats
                           reinterpret_cast<const SkPoint*>(points.data()),
                           dl_paint);
   }
@@ -1002,9 +1004,10 @@ void Canvas::drawVertices(const Vertices* vertices,
 
 void Canvas::drawVertices2(const Vertices* vertices,
                            int blend_mode,
-                           const ListObjects& paint_objects,
-                           const OptionalByteData& paint_data) {
-  Paint paint(paint_objects, paint_data);
+                           const ::keels::Paint &kpaint) {
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
 
   if (!vertices) {
     return;
@@ -1012,7 +1015,7 @@ void Canvas::drawVertices2(const Vertices* vertices,
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    paint.paint(dl_paint, kDrawVerticesFlags);
+    paint.paint2(dl_paint, kDrawVerticesFlags);
     builder()->DrawVertices(vertices->vertices(),
                             static_cast<DlBlendMode>(blend_mode), dl_paint);
   }
@@ -1069,16 +1072,19 @@ Dart_Handle Canvas::drawAtlas(Dart_Handle paint_objects,
 }
 
 std::string Canvas::drawAtlas2(
-    const ListObjects& paint_objects,
-    const OptionalByteData& paint_data,
-    int filterQualityIndex,
     CanvasImage* atlas,
-    const std::vector<float>& transforms,
-    const std::vector<float>& rects,
-    const std::vector<int32_t>& colors,
+    const std::vector<::keels::RSTransform>& transforms_handle,
+    const std::vector<::keels::Rect>& rects_handle,
+    const std::vector<::keels::Color>& colors_handle,
     int blend_mode,
-    const std::optional<std::vector<float>>& cull_rect) {
-  Paint paint(paint_objects, paint_data);
+    const std::optional<::keels::Rect>& cull_rect_handle,
+    const ::keels::Paint &kpaint) {
+
+  Paint paint(kpaint.getObjects(),
+              kpaint.getData().getBuffer().empty() ? std::nullopt :
+                std::optional<std::vector<uint8_t>>(kpaint.getData().getBuffer()));
+
+  int filterQualityIndex = static_cast<int>(kpaint.getFilterQuality());
 
   if (!atlas) {
     return "Canvas.drawAtlas or Canvas.drawRawAtlas called with "
@@ -1100,15 +1106,42 @@ std::string Canvas::drawAtlas2(
 
   FML_DCHECK(paint.isNotNull2());
   if (display_list_builder_) {
+    std::vector<float> transforms;
+    for(auto &t : transforms_handle) {
+      transforms.push_back(static_cast<float>(t.scos()));
+      transforms.push_back(static_cast<float>(t.ssin()));
+      transforms.push_back(static_cast<float>(t.tx()));
+      transforms.push_back(static_cast<float>(t.ty()));
+    }
+    std::vector<float> rects;
+    for(auto &r: rects_handle) {
+      rects.push_back(static_cast<float>(r.left));
+      rects.push_back(static_cast<float>(r.top));
+      rects.push_back(static_cast<float>(r.right));
+      rects.push_back(static_cast<float>(r.bottom));
+    }
+    std::vector<int32_t> colors;
+    for(auto &c : colors_handle) {
+      colors.push_back(c.getValue());
+    }
+    std::vector<float> cull_rect;
+    if(cull_rect_handle.has_value()) {
+      cull_rect = std::vector<float>{static_cast<float>(cull_rect_handle.value().left),
+                                     static_cast<float>(cull_rect_handle.value().top),
+                                     static_cast<float>(cull_rect_handle.value().right),
+                                     static_cast<float>(cull_rect_handle.value().bottom)};
+    }
+
+
     DlPaint dl_paint;
-    const DlPaint* opt_paint = paint.paint(dl_paint, kDrawAtlasWithPaintFlags);
+    const DlPaint* opt_paint = paint.paint2(dl_paint, kDrawAtlasWithPaintFlags);
     builder()->DrawAtlas(
         dl_image, reinterpret_cast<const SkRSXform*>(transforms.data()),
         reinterpret_cast<const SkRect*>(rects.data()),
         reinterpret_cast<const DlColor*>(colors.data()),
         rects.size() / 4,  // SkRect have four floats.
         static_cast<DlBlendMode>(blend_mode), sampling,
-        reinterpret_cast<const SkRect*>(cull_rect.value().data()), opt_paint);
+        reinterpret_cast<const SkRect*>(cull_rect.data()), opt_paint);
   }
   return "";
 }
