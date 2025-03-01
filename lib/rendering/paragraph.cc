@@ -4,6 +4,8 @@
 #include "flutter/lib/gestures/long_press.h"
 #include "flutter/lib/painting/text_span.h"
 #include "debug.h"
+#include "flutter/lib/painting/matrix_utils.h"
+#include "layout_helper.h"
 
 namespace keels {
 PlaceholderSpanIndexSemanticsTag::PlaceholderSpanIndexSemanticsTag(int64_t index)
@@ -1156,7 +1158,7 @@ void RenderParagraph::_disposeSelectableFragments() {
         return;
     }
     for (const auto& fragment : _lastSelectableFragments) {
-        fragment->dispose();
+        fragment->ChangeNotifier::dispose();
     }
     _lastSelectableFragments = {};
 }
@@ -1194,4 +1196,830 @@ std::shared_ptr<TextPainter> RenderParagraph::_getTextIntrinsics() {
     }
     return _textIntrinsicsCache;
 }
+
+_SelectableFragment::_SelectableFragment(
+    std::shared_ptr<RenderParagraph>& paragraphParam,
+    const std::string& fullTextParam,
+    std::shared_ptr<TextRange> rangeParam
+) : paragraph(paragraphParam),
+    fullText(fullTextParam),
+    range(rangeParam)
+{
+    assert(range->isValid() && !range->isCollapsed() && range->isNormalized());
+    
+    if (kFlutterMemoryAllocationsEnabled) {
+    // [TODO]
+    //   ChangeNotifier::maybeDispatchObjectCreation();
+    }
+    
+    _selectionGeometry = _getSelectionGeometry();
+}
+
+SelectionGeometry _SelectableFragment::getValue() const
+{
+    return _selectionGeometry;
+}
+
+void _SelectableFragment::_updateSelectionGeometry()
+{
+    const SelectionGeometry newValue = _getSelectionGeometry();
+    if (_selectionGeometry == newValue) {
+        return;
+    }
+    _selectionGeometry = newValue;
+    notifyListeners();
+}
+
+SelectionGeometry _SelectableFragment::_getSelectionGeometry()
+{
+    if (!_textSelectionStart.has_value() || !_textSelectionEnd.has_value()) {
+        return SelectionGeometry(
+            SelectionStatus::NONE,
+            /*hasContent=*/true
+        );
+    }
+
+    const int selectionStart = _textSelectionStart->getOffset();
+    const int selectionEnd = _textSelectionEnd->getOffset();
+    const bool isReversed = selectionStart > selectionEnd;
+
+    std::shared_ptr<Offset> startOffset = std::make_shared<Offset>(paragraph->_getOffsetForPosition(
+        TextPosition(selectionStart)
+    ));
+
+    std::shared_ptr<Offset> endOffset;
+
+    if (selectionStart == selectionEnd) {
+        endOffset = startOffset;
+    } else {
+        endOffset = std::make_shared<Offset>(paragraph->_getOffsetForPosition(
+            TextPosition(selectionEnd)
+        ));
+    }
+
+    
+    const bool flipHandles = isReversed != 
+        (TextDirection::RTL == paragraph->getTextDirection());
+    
+    const TextSelection selection(
+        selectionStart,
+        selectionEnd
+    );
+
+    std::shared_ptr<std::vector<Rect>> selectionRects = std::make_shared<std::vector<Rect>>();
+    
+
+    for (const auto& textBox : paragraph->getBoxesForSelection(selection)) {
+        selectionRects->push_back(textBox.toRect());
+    }
+    
+    return SelectionGeometry(
+        (_textSelectionStart->getOffset() == _textSelectionEnd->getOffset())
+            ? SelectionStatus::COLLAPSED
+            : SelectionStatus::UNCOLLAPSED,
+        /*hasContent=*/true,
+        std::make_shared<SelectionPoint>(startOffset,
+                                         paragraph->_textPainter->getPreferredLineHeight(),
+                                         flipHandles ? TextSelectionHandleType::RIGHT 
+                                                     : TextSelectionHandleType::LEFT),
+        std::make_shared<SelectionPoint>(endOffset,
+                                         paragraph->_textPainter->getPreferredLineHeight(),
+                                         flipHandles ? TextSelectionHandleType::LEFT 
+                                                     : TextSelectionHandleType::RIGHT),
+        selectionRects);
+}
+
+SelectionResult _SelectableFragment::dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event)
+{
+    SelectionResult result = SelectionResult::NEXT;
+    auto existingSelectionStart = _textSelectionStart;
+    auto existingSelectionEnd = _textSelectionEnd;
+
+    // [TODO]
+    // switch (event->type) {
+    //     case SelectionEventType::STARTEDGEUPDATE:
+    //     case SelectionEventType::ENDEDGEUPDATE: {
+    //         std::shared_ptr<SelectionEdgeUpdateEvent> edgeEvent = std::static_pointer_cast<SelectionEdgeUpdateEvent>(event);
+    //         switch (edgeEvent->granularity()) {
+    //             case TextGranularity::CHARACTER:
+    //                 result = _updateSelectionEdge(edgeEvent->globalPosition(0), 
+    //                     event->type == SelectionEventType::ENDEDGEUPDATE);
+    //                 break;
+    //             case TextGranularity::Word:
+    //                 // FIXME: Word boundary detection may have performance overhead
+    //                 result = _updateSelectionEdgeByWord(edgeEvent->globalPosition(),
+    //                     event->type == SelectionEventType::ENDEDGEUPDATE);
+    //                 break;
+    //             default:
+    //                 assert(false && "Unsupported granularity");
+    //         }
+    //         break;
+    //     }
+    // }
+
+    // assert(_textSelectionStart != std::nullopt && _textSelectionEnd != std::nullopt);
+
+    // if (_textSelectionStart.value() != existingSelectionStart.value() || _textSelectionEnd.value() != existingSelectionEnd.value()) {
+    //     _didChangeSelection();
+    // }
+    return result;
+}
+
+std::shared_ptr<SelectedContent> _SelectableFragment::getSelectedContent()
+{
+    if (!_textSelectionStart || !_textSelectionEnd) {
+        return nullptr;
+    }
+
+    const int64_t start = std::min(_textSelectionStart->getOffset(), _textSelectionEnd->getOffset());
+    const int64_t end = std::max(_textSelectionStart->getOffset(), _textSelectionEnd->getOffset());
+    return std::make_shared<SelectedContent>(fullText.substr(start, end - start));
+}
+
+void _SelectableFragment::_didChangeSelection()
+{
+    paragraph->markNeedsPaint();
+    _updateSelectionGeometry();
+}
+
+SelectionResult _SelectableFragment::_updateSelectionEdge(const Offset& globalPosition, bool isEnd) {
+    // [TODO]:
+    // _setSelectionPosition(nullopt, isEnd);
+
+    // auto transform = paragraph->getTransformTo(nullptr);
+    // auto invertedTransform = transform.invert();
+    // const auto localPosition = MatrixUtils::transformPoint(transform, globalPosition);
+
+    // if (_rect.isEmpty()) {
+    //     return SelectionUtils::getResultBasedOnRect(_rect, localPosition);
+    // }
+
+    // const auto adjustedOffset = SelectionUtils::adjustDragOffset(_rect, localPosition, 
+    //     paragraph->getTextDirection());
+    
+    // const auto position = _clampTextPosition(paragraph->getPositionForOffset(adjustedOffset));
+    // _setSelectionPosition(position, isEnd);
+
+    // if (position.offset == range.end) return SelectionResult::Next;
+    // if (position.offset == range.start) return SelectionResult::Previous;
+
+    // return SelectionUtils::getResultBasedOnRect(_rect, localPosition);
+    return SelectionResult::NEXT;
+}
+
+TextPosition _SelectableFragment::_closestWordBoundary(
+    const _WordBoundaryRecord& wordBoundary,
+    const TextPosition& position) const 
+{
+    const auto diffStart = std::abs(position.getOffset() - wordBoundary.first.getOffset());
+    const auto diffEnd = std::abs(position.getOffset() - wordBoundary.second.getOffset());
+    return (diffStart < diffEnd) ? wordBoundary.first : wordBoundary.second;
+}
+
+std::shared_ptr<TextPosition> _SelectableFragment::_updateSelectionStartEdgeByWord(
+    const _WordBoundaryRecord& wordBoundary,
+    std::shared_ptr<TextPosition> position,
+    std::shared_ptr<TextPosition> existingSelectionStart,
+    std::shared_ptr<TextPosition> existingSelectionEnd)
+{
+    // [TODO]:
+    // TextPosition* targetPosition = nullptr;
+    // if (wordBoundary != nullptr) {
+    //     assert(wordBoundary->wordStart.offset >= range.start && 
+    //            wordBoundary->wordEnd.offset <= range.end);
+
+    //     if (_selectableContainsOriginWord && 
+    //         existingSelectionStart != nullptr && 
+    //         existingSelectionEnd != nullptr) 
+    //     {
+    //         const bool isSamePosition = position.offset == existingSelectionEnd->offset;
+    //         const bool isSelectionInverted = existingSelectionStart->offset > existingSelectionEnd->offset;
+    //         const bool shouldSwapEdges = !isSamePosition && 
+    //             (isSelectionInverted != (position.offset > existingSelectionEnd->offset));
+
+    //         if (shouldSwapEdges) {
+    //             if (position.offset < existingSelectionEnd->offset) {
+    //                 targetPosition = &wordBoundary->wordStart;
+    //             } else {
+    //                 targetPosition = &wordBoundary->wordEnd;
+    //             }
+
+    //             // Original Dart注释保留
+    //             const _WordBoundaryRecord localWordBoundary = 
+    //                 _getWordBoundaryAtPosition(*existingSelectionEnd);
+    //             assert(localWordBoundary.wordStart.offset >= range.start && 
+    //                    localWordBoundary.wordEnd.offset <= range.end);
+    //             _setSelectionPosition(
+    //                 (existingSelectionEnd->offset == localWordBoundary.wordStart.offset) 
+    //                     ? localWordBoundary.wordEnd 
+    //                     : localWordBoundary.wordStart, 
+    //                 true
+    //             );
+    //         } else {
+    //             // 分支逻辑处理
+    //         }
+    //     }
+    // }
+    // return targetPosition ? *targetPosition : position;
+    return std::make_shared<TextPosition>(wordBoundary.first);
+}
+
+std::shared_ptr<TextPosition> _SelectableFragment::_updateSelectionEndEdgeByWord(
+    const _WordBoundaryRecord& wordBoundary,
+    std::shared_ptr<TextPosition> position,
+    std::shared_ptr<TextPosition> existingSelectionStart,
+    std::shared_ptr<TextPosition> existingSelectionEnd)
+{
+    // [TODO]:
+    // TextPosition* targetPosition = nullptr;
+    // if (wordBoundary != nullptr) {
+    //     assert(wordBoundary->wordStart.offset >= range.start && 
+    //            wordBoundary->wordEnd.offset <= range.end);
+
+    //     if (_selectableContainsOriginWord && 
+    //         existingSelectionStart != nullptr && 
+    //         existingSelectionEnd != nullptr) 
+    //     {
+    //         const bool isSamePosition = position.offset == existingSelectionEnd->offset;
+    //         const bool isSelectionInverted = existingSelectionStart->offset > existingSelectionEnd->offset;
+    //         const bool shouldSwapEdges = !isSamePosition && 
+    //             (isSelectionInverted != (position.offset > existingSelectionEnd->offset));
+
+    //         if (shouldSwapEdges) {
+    //             if (position.offset < existingSelectionEnd->offset) {
+    //                 targetPosition = &wordBoundary->wordStart;
+    //             } else {
+    //                 targetPosition = &wordBoundary->wordEnd;
+    //             }
+
+    //             // Original Dart注释保留
+    //             const _WordBoundaryRecord localWordBoundary = 
+    //                 _getWordBoundaryAtPosition(*existingSelectionEnd);
+    //             assert(localWordBoundary.wordStart.offset >= range.start && 
+    //                    localWordBoundary.wordEnd.offset <= range.end);
+    //             _setSelectionPosition(
+    //                 (existingSelectionEnd->offset == localWordBoundary.wordStart.offset) 
+    //                     ? localWordBoundary.wordEnd 
+    //                     : localWordBoundary.wordStart, 
+    //                 true
+    //             );
+    //         } else {
+    //             // 分支逻辑处理
+    //         }
+    //     }
+    // }
+    // return targetPosition ? *targetPosition : position;
+    return std::make_shared<TextPosition>(wordBoundary.first);
+}
+
+TextPosition _SelectableFragment::_clampTextPosition(const TextPosition& position)
+{
+    // Affinity of range.end is upstream.
+    if (position.getOffset() > range->getEnd() ||
+        (position.getOffset() == range->getEnd() && position.getAffinity() == TextAffinity::DOWNSTREAM)) {
+        return TextPosition{range->getEnd(), TextAffinity::UPSTREAM};
+    }
+    if (position.getOffset() < range->getStart()) {
+        return TextPosition{range->getStart()};
+    }
+    return position;
+}
+
+void _SelectableFragment::_setSelectionPosition(std::optional<TextPosition>& position, bool isEnd)
+{
+    if (isEnd) {
+      _textSelectionEnd = position;
+    } else {
+      _textSelectionStart = position;
+    }
+}
+
+SelectionResult _SelectableFragment::_handleClearSelection()
+{
+    _textSelectionStart = std::nullopt;
+    _textSelectionEnd = std::nullopt;
+    _selectableContainsOriginWord = false;
+    return SelectionResult::NONE;
+}
+
+SelectionResult _SelectableFragment::_handleSelectAll()
+{
+    _textSelectionStart.emplace(range->getStart());
+    _textSelectionEnd.emplace(range->getEnd(), TextAffinity::UPSTREAM);
+    return SelectionResult::NONE;
+}
+
+SelectionResult _SelectableFragment::_handleSelectWord(const Offset& globalPosition) {
+    // [TODO]:
+    // const auto localPos = paragraph->globalToLocal(globalPosition);
+    // const auto position = paragraph->getPositionForOffset(localPos);
+
+    // if (_positionIsWithinCurrentSelection(position) && 
+    //     _textSelectionStart != _textSelectionEnd) 
+    // {
+    //     return SelectionResult::end;
+    // }
+
+    // const auto wordBoundary = _getWordBoundaryAtPosition(position);
+
+    // if (wordBoundary.first->getOffset() < range->getStart() && 
+    //     wordBoundary.second->getOffset() <= range->getStart()) 
+    // {
+    //     return SelectionResult::previous;
+    // } else if (wordBoundary.first->getOffset() >= range->getEnd() &&
+    //            wordBoundary.second->getOffset() > range->getEnd()) 
+    // {
+    //     return SelectionResult::NEXT;
+    // }
+
+    // assert(wordBoundary.first->getOffset() >= range->getStart() &&
+    //        wordBoundary.second->getOffset() <= range->getEnd());
+
+    // _textSelectionStart = wordBoundary.first;
+    // _textSelectionEnd = wordBoundary.second;
+    // _selectableContainsOriginWord = true;
+    return SelectionResult::END;
+}
+
+// [TODO]
+// _WordBoundaryRecord _SelectableFragment::_getWordBoundaryAtPosition(
+//     const TextPosition& position) 
+// {
+//     const auto word = paragraph->getWordBoundary(position);
+//     assert(word.isNormalized());
+
+//     TextPosition start, end;
+//     if (position.offset > word.end()) {
+//         start = end = TextPosition(position.offset);
+//     } else {
+//         start = TextPosition(word.start());
+//         end = TextPosition(word.end(), TextAffinity::upstream);
+//     }
+//     return {start, end};
+// }
+
+SelectionResult _SelectableFragment::_handleDirectionallyExtendSelection(
+    double horizontalBaseline,
+    bool isExtent,
+    SelectionExtendDirection movement
+)
+{
+    Matrix4 transform = paragraph->getTransformTo(nullptr);
+    if (transform.invert() == 0.0) {
+        switch (movement) {
+            case SelectionExtendDirection::PREVIOUSLINE:
+            case SelectionExtendDirection::BACKWARD:
+                return SelectionResult::PREVIOUS;
+            case SelectionExtendDirection::NEXTLINE:
+            case SelectionExtendDirection::FORWARD:
+                return SelectionResult::NEXT;
+        }
+    }
+
+    const double baselineInParagraphCoordinates = MatrixUtils::transformPoint(
+        transform, 
+        Offset(horizontalBaseline, 0)
+    ).dx();
+    assert(!std::isnan(baselineInParagraphCoordinates));
+
+    // [TODO]:
+    // TextPosition newPosition;
+    SelectionResult result;
+
+    switch (movement) {
+        case SelectionExtendDirection::PREVIOUSLINE:
+        case SelectionExtendDirection::NEXTLINE: {
+            assert(_textSelectionEnd.has_value() && _textSelectionStart.has_value());
+            const TextPosition& targetedEdge = isExtent ? 
+                _textSelectionEnd.value() : 
+                _textSelectionStart.value();
+            // [TODO]:
+            // auto moveResult = _handleVerticalMovement(
+            //     targetedEdge,
+            //     baselineInParagraphCoordinates,
+            //     movement == SelectionExtendDirection::nextLine
+            // );
+            // newPosition = moveResult.first;
+            // result = moveResult.second;
+            break;
+        }
+        
+        case SelectionExtendDirection::FORWARD:
+        case SelectionExtendDirection::BACKWARD: {
+            if (!_textSelectionEnd.has_value()) {
+                _textSelectionEnd = (movement == SelectionExtendDirection::FORWARD) ?
+                    TextPosition{range->getStart()} :
+                    TextPosition{range->getEnd(), TextAffinity::UPSTREAM};
+            }
+            if (!_textSelectionStart.has_value()) {
+                _textSelectionStart = _textSelectionEnd;
+            }
+
+            const TextPosition& targetedEdge = isExtent ? 
+                _textSelectionEnd.value() : 
+                _textSelectionStart.value();
+            
+            const Offset edgeOffsetInParagraphCoordinates = 
+                paragraph->_getOffsetForPosition(targetedEdge);
+            
+            // [TODO]:
+            // const Offset baselineOffsetInParagraphCoordinates(
+            //     baselineInParagraphCoordinates,
+            //     edgeOffsetInParagraphCoordinates.dy - 
+            //     paragraph._textPainter.preferredLineHeight / 2.0
+            // );
+
+            // newPosition = paragraph.getPositionForOffset(
+            //     baselineOffsetInParagraphCoordinates
+            // );
+            result = SelectionResult::END;
+            break;
+        }
+    }
+
+    // [TODO]:
+    // if (isExtent) {
+    //     _textSelectionEnd = newPosition;
+    // } else {
+    //     _textSelectionStart = newPosition;
+    // }
+    // return result;
+    return SelectionResult::END;
+}
+
+SelectionResult _SelectableFragment::_handleGranularlyExtendSelection(
+    bool forward,
+    bool isExtent,
+    TextGranularity granularity
+)
+{
+    if (!_textSelectionEnd.has_value()) {
+        _textSelectionEnd = forward ?
+            TextPosition{range->getStart()} :
+            TextPosition{range->getEnd(), TextAffinity::UPSTREAM};
+    }
+    if (!_textSelectionStart.has_value()) {
+        _textSelectionStart = _textSelectionEnd;
+    }
+
+    const TextPosition& targetedEdge = isExtent ? 
+        _textSelectionEnd.value() : 
+        _textSelectionStart.value();
+
+    if (forward && (targetedEdge.getOffset() == range->getEnd())) {
+        return SelectionResult::NEXT;
+    }
+    if (!forward && (targetedEdge.getOffset() == range->getStart())) {
+        return SelectionResult::PREVIOUS;
+    }
+
+    // [TODO]:
+    // SelectionResult result;
+    // TextPosition newPosition;
+
+    // switch (granularity) {
+    //     case TextGranularity::character: {
+    //         const std::string text = range.textInside(fullText);
+    //         newPosition = _moveBeyondTextBoundaryAtDirection(
+    //             targetedEdge, 
+    //             forward, 
+    //             CharacterBoundary(text)
+    //         );
+    //         result = SelectionResult::END;
+    //         break;
+    //     }
+        
+    //     case TextGranularity::word: {
+    //         const TextBoundary& textBoundary = 
+    //             paragraph._textPainter.wordBoundaries.moveByWordBoundary;
+    //         newPosition = _moveBeyondTextBoundaryAtDirection(
+    //             targetedEdge, 
+    //             forward, 
+    //             textBoundary
+    //         );
+    //         result = SelectionResult::END;
+    //         break;
+    //     }
+        
+    //     case TextGranularity::line: {
+    //         newPosition = _moveToTextBoundaryAtDirection(
+    //             targetedEdge, 
+    //             forward, 
+    //             LineBoundary(*this)
+    //         );
+    //         result = SelectionResult::END;
+    //         break;
+    //     }
+        
+    //     case TextGranularity::document: {
+    //         const std::string text = range.textInside(fullText);
+    //         newPosition = _moveBeyondTextBoundaryAtDirection(
+    //             targetedEdge, 
+    //             forward, 
+    //             DocumentBoundary(text)
+    //         );
+            
+    //         if (forward && (newPosition.offset == range.end)) {
+    //             result = SelectionResult::NEXT;
+    //         } else if (!forward && (newPosition.offset == range.start)) {
+    //             result = SelectionResult::PREVIOUS;
+    //         } else {
+    //             result = SelectionResult::END;
+    //         }
+    //         break;
+    //     }
+    // }
+
+    // if (isExtent) {
+    //     _textSelectionEnd = newPosition;
+    // } else {
+    //     _textSelectionStart = newPosition;
+    // }
+    // return result;
+    return SelectionResult::END;
+}
+
+std::shared_ptr<TextPosition> _SelectableFragment::_moveBeyondTextBoundaryAtDirection(
+    std::shared_ptr<TextPosition> end,
+    bool forward, 
+    std::shared_ptr<TextBoundary> textBoundary)
+{
+    const int64_t newOffset = forward
+        ? textBoundary->getTrailingTextBoundaryAt(end->getOffset()).value_or(range->getEnd())
+        : textBoundary->getLeadingTextBoundaryAt(end->getOffset() - 1).value_or(range->getStart());
+    
+    return std::make_shared<TextPosition>(newOffset);
+}
+
+std::shared_ptr<TextPosition> _SelectableFragment::_moveToTextBoundaryAtDirection(
+    std::shared_ptr<TextPosition> end,
+    bool forward, 
+    std::shared_ptr<TextBoundary> textBoundary)
+{
+    assert(end->getOffset() >= 0);
+
+    int64_t caretOffset = 0;
+    switch (end->getAffinity()) {
+        case TextAffinity::UPSTREAM: {
+            if (end->getOffset() < 1 && !forward) {
+                assert(end->getOffset() == 0);
+                return std::make_shared<TextPosition>(0);
+            }
+            
+            CharacterBoundary characterBoundary(fullText);
+            
+            auto leading_boundary = characterBoundary.getLeadingTextBoundaryAt(
+                range->getStart() + end->getOffset());
+            
+            caretOffset = std::max<int64_t>(
+                0, 
+                leading_boundary.value_or(range->getStart())
+            ) - 1;
+            break;
+        }
+        case TextAffinity::DOWNSTREAM:
+            caretOffset = end->getOffset();
+            break;
+    }
+
+    const int64_t offset = forward 
+        ? textBoundary->getTrailingTextBoundaryAt(caretOffset).value_or(range->getEnd())
+        : textBoundary->getLeadingTextBoundaryAt(caretOffset).value_or(range->getStart());
+    
+    return std::make_shared<TextPosition>(offset);
+    
+}
+
+// [TODO]:
+// std::pair<TextPosition, SelectionResult> _SelectableFragment::_handleVerticalMovement(
+//     TextPosition position,
+//     double horizontalBaselineInParagraphCoordinates,
+//     bool below
+// ) {
+//     const auto lines = paragraph->_textPainter->computeLineMetrics();
+//     const auto offset = paragraph->getOffsetForCaret(position, Rect::zero);
+    
+//     int currentLine = static_cast<int>(lines.size()) - 1;
+//     for (const auto& lineMetrics : lines) {
+//         if (lineMetrics.baseline > offset.dy) {
+//             currentLine = lineMetrics.lineNumber;
+//             break;
+//         }
+//     }
+
+//     TextPosition newPosition;
+//     if (below && currentLine == static_cast<int>(lines.size()) - 1) {
+//         newPosition = TextPosition(range.end, TextAffinity::Upstream);
+//     } else if (!below && currentLine == 0) {
+//         newPosition = TextPosition(range.start);
+//     } else {
+//         const int newLine = below ? currentLine + 1 : currentLine - 1;
+//         newPosition = _clampTextPosition(
+//             paragraph->getPositionForOffset(
+//                 Offset(horizontalBaselineInParagraphCoordinates, lines[newLine].baseline)
+//             )
+//         );
+//     }
+
+//     SelectionResult result;
+//     if (newPosition.offset == range.start) {
+//         result = SelectionResult::Previous;
+//     } else if (newPosition.offset == range.end) {
+//         result = SelectionResult::Next;
+//     } else {
+//         result = SelectionResult::End;
+//     }
+
+//     assert(result != SelectionResult::Next || below);
+//     assert(result != SelectionResult::Previous || !below);
+    
+//     return {newPosition, result};
+// }
+
+bool _SelectableFragment::_positionIsWithinCurrentSelection(TextPosition position)
+{
+    if (!_textSelectionStart.has_value() || !_textSelectionEnd.has_value()) {
+        return false;
+    }
+
+    TextPosition currentStart, currentEnd;
+    if (_compareTextPositions(_textSelectionStart.value(), _textSelectionEnd.value()) > 0) {
+        currentStart = _textSelectionStart.value();
+        currentEnd = _textSelectionEnd.value();
+    } else {
+        currentStart = _textSelectionEnd.value();
+        currentEnd = _textSelectionStart.value();
+    }
+
+    return _compareTextPositions(currentStart, position) >= 0 &&
+           _compareTextPositions(currentEnd, position) <= 0;
+}
+
+int _SelectableFragment::_compareTextPositions(TextPosition position, TextPosition otherPosition)
+{
+    if (position.getOffset() < otherPosition.getOffset()) {
+        return 1;
+    }
+    if (position.getOffset() > otherPosition.getOffset()) {
+        return -1;
+    }
+    if (position.getAffinity() == otherPosition.getAffinity()) {
+        return 0;
+    }
+    return position.getAffinity() == TextAffinity::UPSTREAM ? 1 : -1;
+}
+
+std::shared_ptr<Matrix4> _SelectableFragment::getTransformTo(std::shared_ptr<RenderObject> &ancestor)
+{
+    return std::make_shared<Matrix4>(paragraph->getTransformTo(ancestor.get()));
+}
+
+void _SelectableFragment::pushHandleLayers(std::shared_ptr<LayerLink> &startHandle, std::shared_ptr<LayerLink> &endHandle)
+{
+    if (!paragraph->attached()) {
+        assert(startHandle == nullptr && endHandle == nullptr && "Only clean up can be called.");
+        return;
+    }
+    if (_startHandleLayerLink != startHandle) {
+        _startHandleLayerLink = startHandle;
+        paragraph->markNeedsPaint();
+    }
+    if (_endHandleLayerLink != endHandle) {
+        _endHandleLayerLink = endHandle;
+        paragraph->markNeedsPaint();
+    }
+}
+
+std::shared_ptr<std::vector<Rect>>& _SelectableFragment::getBoundingBoxes()
+{
+    if (!_cachedBoundingBoxes) {
+        TextSelection selection(range->getStart(), range->getEnd());
+        auto boxes = paragraph->getBoxesForSelection(selection);
+        std::shared_ptr<std::vector<Rect>> result = std::make_shared<std::vector<Rect>>();
+        if (!boxes.empty()) {
+            for (const auto& textBox : boxes) {
+                result->push_back(textBox.toRect());
+            }
+            _cachedBoundingBoxes = result;
+        } else {
+            Offset offset = paragraph->_getOffsetForPosition(TextPosition(range->getStart()));
+            double lineHeight = paragraph->_textPainter->getPreferredLineHeight();
+            Rect rect = Rect::fromPoints(offset, offset.translate(0, -lineHeight));
+            result->push_back(rect);
+            _cachedBoundingBoxes = result;
+        }
+    }
+    return _cachedBoundingBoxes;
+}
+
+std::shared_ptr<Rect>& _SelectableFragment::getRect()
+{
+    if (!_cachedRect) {
+        TextSelection selection(range->getStart(), range->getEnd());
+        auto boxes = paragraph->getBoxesForSelection(selection);
+        if (!boxes.empty()) {
+            Rect result = boxes.front().toRect();
+            for (size_t i = 1; i < boxes.size(); ++i) {
+                result = result.expandToInclude(boxes[i].toRect());
+            }
+            _cachedRect = std::make_shared<Rect>(result);
+        } else {
+            Offset offset = paragraph->_getOffsetForPosition(TextPosition(range->getStart()));
+            double lineHeight = paragraph->_textPainter->getPreferredLineHeight();
+            _cachedRect = std::make_shared<Rect>(Rect::fromPoints(offset, offset.translate(0, -lineHeight)));
+        }
+    }
+    return _cachedRect;
+}
+
+void _SelectableFragment::didChangeParagraphLayout()
+{
+    _cachedRect = nullptr;
+}
+
+std::shared_ptr<Size> _SelectableFragment::getSize()
+{
+    return std::make_shared<Size>(getRect()->size());
+}
+
+void _SelectableFragment::paint(PaintingContext& context, 
+                                const Offset& offset)
+{
+    if (!_textSelectionStart || !_textSelectionEnd) {
+        return;
+    }
+
+    if (paragraph->getSelectionColor()) {
+        TextSelection selection{
+            _textSelectionStart.value().getOffset(),
+            _textSelectionEnd.value().getOffset()
+        };
+
+        Paint selectionPaint;
+        selectionPaint.setStyle(PaintingStyle::FILL);
+        selectionPaint.setColor(paragraph->getSelectionColor());
+
+        auto textBoxes = paragraph->getBoxesForSelection(selection);
+        for (const auto& textBox : textBoxes) {
+            context.getCanvas().drawRect2(
+                textBox.toRect().shift(offset), 
+                selectionPaint
+            );
+        }
+    }
+
+    if (_startHandleLayerLink && getValue().startSelectionPoint()) {
+        context.pushLayer(
+            std::make_shared<LeaderLayer>(
+                _startHandleLayerLink,
+                offset + *(getValue().startSelectionPoint()->localPosition())
+            ),
+            [](PaintingContext&, const Offset&) {},
+            Offset::zero
+        );
+    }
+
+    if (_endHandleLayerLink && getValue().endSelectionPoint()) {
+        context.pushLayer(
+            std::make_shared<LeaderLayer>(
+                _endHandleLayerLink,
+                offset + *(getValue().endSelectionPoint()->localPosition())
+            ),
+            [](PaintingContext&, const Offset&) {},
+            Offset::zero
+        );
+    }
+}
+
+std::shared_ptr<TextSelection> _SelectableFragment::getLineAtOffset(const TextPosition& position)
+{
+    // [TODO]:
+    // auto line = paragraph->_getLineAtOffset(position);
+    // const auto start = std::clamp(line.start, range.start, range.end);
+    // const auto end = std::clamp(line.end, range.start, range.end);
+    // return TextSelection{start, end};
+    return nullptr;
+}
+
+std::shared_ptr<TextSelection> _SelectableFragment::getTextPositionAbove(const TextPosition& position)
+{
+    // [TODO]:
+    // return _clampTextPosition(paragraph->_getTextPositionAbove(position));
+    return nullptr;
+}
+
+std::shared_ptr<TextSelection> _SelectableFragment::getTextPositionBelow(const TextPosition& position)
+{
+    // [TODO]:
+    // return _clampTextPosition(paragraph->_getTextPositionAbove(position));
+    return nullptr;
+}
+
+std::shared_ptr<TextRange> _SelectableFragment::getWordBoundary(const TextPosition& position)
+{
+    // [TODO]:
+    // return paragraph->getWordBoundary(position);
+    return nullptr;
+}
+
 } // namespace keels 

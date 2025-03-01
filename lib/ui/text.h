@@ -458,6 +458,7 @@ enum class TextAffinity { UPSTREAM, DOWNSTREAM };
 class TextPosition {
  public:
   TextPosition(int offset, TextAffinity affinity = TextAffinity::DOWNSTREAM);
+  TextPosition() = default;
 
   // Equality operator
   bool operator==(const TextPosition& other) const;
