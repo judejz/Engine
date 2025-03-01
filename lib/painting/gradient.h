@@ -258,7 +258,8 @@ namespace keels {
         static std::unique_ptr<Gradient> lerp(Gradient* a, Gradient* b, double t);
     
         std::vector<double> impliedStops() const;
-    
+        
+        size_t hashCode() const {return 0;}
     private:
         std::optional<std::array<std::array<double, 4>, 4>> ResolveTransform(
             const Rect& bounds,
