@@ -149,6 +149,12 @@ public:
     /// Adds a composited leaf layer to the recording.
     void addLayer(std::shared_ptr<Layer> layer);
 
+    /// Adds a [CompositionCallback] for the current [ContainerLayer] used by this
+    /// context.
+    VoidCallback addCompositionCallback(CompositionCallback callback) {
+        return _containerLayer->addCompositionCallback(callback);
+    }
+
     /// Appends the given layer to the recording, and calls the `painter` callback
     /// with that layer, providing the `childPaintBounds` as the estimated paint
     /// bounds of the child. The `childPaintBounds` can be used for debugging but
@@ -765,21 +771,22 @@ public:
     }
 
     /// bool get isRepaintBoundary => false;
-    virtual bool isRepaintBoundary() const { return false; }
-
+    virtual bool isRepaintBoundary() const { return _isRepaintBoundary; }
+    void setRepaintBoundary(bool val) { _isRepaintBoundary = val; }
     /// void debugRegisterRepaintBoundaryPaint({ bool includedParent = true, bool includedChild = false }) { }
     virtual void debugRegisterRepaintBoundaryPaint(bool includedParent = true, bool includedChild = false) {
         // 空实现保持Dart代码行为
     }
 
-    // /// ContainerLayer? get debugLayer {
-    // ContainerLayer* debugLayer() const {
-    //     ContainerLayer* result = nullptr;
-    //     #ifndef NDEBUG
-    //         result = _layerHandle.getLayer();
-    //     #endif
-    //     return result;
-    // }
+    /// ContainerLayer? get debugLayer {
+    ContainerLayer* getDebugLayer() const {
+        ContainerLayer* result = nullptr;
+        assert([&]() {
+            result = _layerHandle.getLayer().get();
+            return true; // Always return true to allow execution
+        }());
+        return result;
+    }
 
     /// void markNeedsCompositingBitsUpdate() {
     void markNeedsCompositingBitsUpdate() {
@@ -1107,7 +1114,7 @@ protected:
     bool _needsCompositing = false;
     bool _needsCompositingBitsUpdate = true;
     bool _wasRepaintBoundary = false;
-    bool _needsPaint = false;
+    bool _needsPaint = true;
     bool _needsCompositedLayerUpdate = false;
 
     bool debugProfileLayoutsEnabled = false;
@@ -1169,6 +1176,7 @@ private:
     static void _propagateRelayoutBoundaryToChild(std::shared_ptr<RenderObject>);
     bool _debugDisposed = false;
     bool _attached = false;
+    bool _isRepaintBoundary = false;
     bool _debugSubtreeRelayoutRootAlreadyMarkedNeedsLayout();
 
     // Debug helpers
