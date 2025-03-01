@@ -463,6 +463,7 @@ class TextPosition {
  public:
   TextPosition(int64_t offset,
                TextAffinity affinity = TextAffinity::DOWNSTREAM);
+  TextPosition() = default;
 
   // Equality operator
   bool operator==(const TextPosition& other) const;
