@@ -28,7 +28,12 @@ public:
     bool debugAssertIsValid() const;
 
     std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const override;
-    void computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const override;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector) const override;
+    virtual void computeSemanticsInformation(
+        std::vector<InlineSpanSemanticsInformation>& collector,
+        std::shared_ptr<Locale>& inheritedLocal,
+        bool inheritedSpellOut = false) const override;
     void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const override;
     int codeUnitAtVisitor(int index, Accumulator& offset) const override;
     RenderComparison compareTo(const InlineSpan& other) const override;

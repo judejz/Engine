@@ -47,7 +47,13 @@ std::vector<InlineSpanSemanticsInformation> PlaceholderSpan::getSemanticsInforma
     return collector;
 }
 
-void PlaceholderSpan::computeSemanticsInformation(std::vector<InlineSpanSemanticsInformation>& collector) const {
+void PlaceholderSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector, std::shared_ptr<Locale>&, bool) const {
+    computeSemanticsInformation(collector);
+}
+
+void PlaceholderSpan::computeSemanticsInformation(
+    std::vector<InlineSpanSemanticsInformation>& collector) const {
     collector.push_back(InlineSpanSemanticsInformation::placeholder);
 }
 
