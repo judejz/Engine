@@ -25,8 +25,8 @@ enum class ImageRepeat {
 class DecorationImagePainter;
 
 // using Image = flutter::CanvasImage;
-using Canvas = flutter::Canvas;
-using Path = flutter::CanvasPath;
+// using Canvas = flutter::Canvas;
+// using Path = flutter::CanvasPath;
 // using ColorFilter = AColorFilter;
 
 class ImageInfo {
@@ -225,7 +225,7 @@ Rect scaleRect(const Rect& rect, double scale);
 std::string toString(ImageRepeat repeat);
 std::string toString(FilterQuality quality);
 std::string toString(BoxFit fit);
-std::string join(const std::vector<std::string>& strings, const std::string& delimiter);
+std::string join_image(const std::vector<std::string>& strings, const std::string& delimiter);
 
 } // namespace keels
 

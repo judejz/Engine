@@ -34,9 +34,9 @@ protected:
     virtual std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) const;
     virtual std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) const;
 
-private:
-    Decoration(const Decoration&) = delete; // Enforce immutability
-    Decoration& operator=(const Decoration&) = delete;
+// private:
+//     Decoration(const Decoration&) = delete; // Enforce immutability
+//     Decoration& operator=(const Decoration&) = delete;
 };
 
 class BoxPainter {

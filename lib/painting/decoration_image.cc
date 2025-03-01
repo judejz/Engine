@@ -93,7 +93,7 @@ std::string DecorationImage::toString() const {
     // properties.push_back(toString(filterQuality_));
     if (invertColors_) properties.push_back("invert colors");
     if (isAntiAlias_) properties.push_back("use anti-aliasing");
-    oss << join(properties, ", ") << ")";
+    oss << join_image(properties, ", ") << ")";
     return oss.str();
 }
 
@@ -233,7 +233,9 @@ void _BlendedDecorationImagePainter::paint(flutter::Canvas& canvas,
                                            BlendMode blendMode) {
     // canvas.saveLayer(rect, Paint());
     if (a_) a_->paint(canvas, rect, clipPath, configuration, blend * (1.0 - t_), blendMode);
-    if (b_) b_->paint(canvas, rect, clipPath, configuration, blend * t_, a_ ? BlendMode::plus : blendMode);
+    if (b_)
+      b_->paint(canvas, rect, clipPath, configuration, blend * t_,
+                a_ ? BlendMode::PLUS : blendMode);
     canvas.restore();
 }
 
@@ -267,7 +269,7 @@ void paintImage(flutter::Canvas& canvas,
                 BlendMode blendMode) {
     if (rect.isEmpty()) return;
     Size outputSize = rect.size();
-    Size inputSize(image.width(), image.height());
+    Size inputSize(image.getWidth(), image.getHeight());
     Offset sliceBorder;
     if (centerSlice.has_value()) {
         // sliceBorder = (inputSize / scale - centerSlice.value().size());
@@ -288,8 +290,11 @@ void paintImage(flutter::Canvas& canvas,
     }
     auto paint = std::make_shared<Paint>();
     paint->setIsAntiAlias(isAntiAlias);
-    if (colorFilter) paint->setColorFilter(*colorFilter);
-    paint->setColor(std::optional<Color>(Color::fromRGBO(0, 0, 0, clampDouble(opacity, 0.0, 1.0))));
+    if (colorFilter)
+      // TODO: implement to convert flutter::colorFilter to coloFilter
+      //   paint->setColorFilter(colorFilter);
+      paint->setColor(std::make_shared<Color>(
+          Color::fromRGBO(0, 0, 0, clampDouble(opacity, 0.0, 1.0))));
     paint->setFilterQuality(static_cast<FilterQuality>(filterQuality));
     paint->setInvertColors(invertColors);
     paint->setBlendMode(static_cast<BlendMode>(blendMode));
@@ -390,7 +395,7 @@ std::string toString(BoxFit fit) {
     return "unknown";
 }
 
-std::string join(const std::vector<std::string>& strings, const std::string& delimiter) {
+std::string join_image(const std::vector<std::string>& strings, const std::string& delimiter) {
     std::ostringstream oss;
     for (size_t i = 0; i < strings.size(); ++i) {
         oss << strings[i];

@@ -8,6 +8,7 @@
 #include "colors.h"
 #include "decoration_image.h"
 #include "gradient.h"
+#include "flutter/lib/ui/painting.h"
 #include <memory>
 #include <vector>
 #include <optional>
@@ -85,13 +86,13 @@ public:
     std::string toString() const;
 
 private:
-    BoxDecoration decoration_;
-    std::shared_ptr<flutter::Paint> cachedBackgroundPaint_;
+    const BoxDecoration& decoration_;
+    std::shared_ptr<Paint> cachedBackgroundPaint_;
     std::optional<Rect> rectForCachedBackgroundPaint_;
     std::shared_ptr<DecorationImagePainter> imagePainter_;
 
-    std::shared_ptr<flutter::Paint> getBackgroundPaint(const Rect& rect, const std::optional<TextDirection>& textDirection);
-    void paintBox(flutter::Canvas& canvas, const Rect& rect, const flutter::Paint& paint, const std::optional<TextDirection>& textDirection);
+    std::shared_ptr<Paint> getBackgroundPaint(const Rect& rect, const std::optional<TextDirection>& textDirection);
+    void paintBox(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, const std::optional<TextDirection>& textDirection);
     void paintShadows(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection);
     void paintBackgroundColor(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection);
     void paintBackgroundImage(flutter::Canvas& canvas, const Rect& rect, const ImageConfiguration& configuration);
@@ -99,4 +100,4 @@ private:
 
 } // namespace keels
 
-#endif // BOX_DECORATION_H
+#endif // BOX_DECORATION_Hß
