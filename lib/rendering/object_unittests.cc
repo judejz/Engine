@@ -37,9 +37,9 @@ class TestRenderObject : public RenderObject {
     return Rect::fromLTWH(0.0, 0.0, 10.0, 20.0);
   }
  
-  void describeSemanticsConfiguration(std::shared_ptr<SemanticsConfiguration> config) override {
+  void describeSemanticsConfiguration(SemanticsConfiguration& config) override {
         RenderObject::describeSemanticsConfiguration(config); 
-        config->setSemanticBoundary(true); 
+        config.setIsSemanticBoundary(true); 
         describeSemanticsConfigurationCallCount++; 
     } 
 

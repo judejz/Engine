@@ -387,7 +387,7 @@ public:
     bool operator<(const BoxConstraints& other) const { return this < &other; }
 };
 
-class RenderBox : public RenderObject {
+class RenderBox : virtual public RenderObject {
 public:
     RenderBox();
     virtual ~RenderBox() = default;
