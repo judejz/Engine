@@ -123,7 +123,8 @@ if (enable_unittests) {
       "stack_frame_unittest.cc",
       "capabilities_unittest.cc",
       "binding_unittest.cc",
-      "print_unittest.cc"
+      "print_unittest.cc",
+      "change_notifier_unittest.cc"
     ]
 
     if (is_debug) {

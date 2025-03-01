@@ -26,12 +26,12 @@ public:
     virtual ~Animation() = default;
 
     /// Adds a listener that is called whenever the animation's value changes.
-    void addListener(VoidCallback listener) override {
+    void addListener(const VoidCallback& listener) override {
         valueListeners_.emplace_back(listener);
     }
 
     /// Removes a listener.
-    void removeListener(VoidCallback listener) override {
+    void removeListener(const VoidCallback& listener) override {
         // [TODO]: listener comparation
         // auto it = std::find(valueListeners_.begin(), valueListeners_.end(), listener);
         // if (it != valueListeners_.end()) {

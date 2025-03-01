@@ -47,7 +47,7 @@ namespace keels {
         }
     }
 
-    void ChangeNotifier::addListener(VoidCallback listener) {
+    void ChangeNotifier::addListener(const VoidCallback& listener) {
         assert(ChangeNotifier::debugAssertNotDisposed(std::make_shared<ChangeNotifier>(*this)));
 
         if (kFlutterMemoryAllocationsEnabled) {
@@ -68,23 +68,23 @@ namespace keels {
         listeners_[count_++] = listener;
     }
 
-    void ChangeNotifier::removeListener(VoidCallback listener) {
+    void ChangeNotifier::removeListener(const VoidCallback& listener) {
         for (int64_t i = 0; i < count_; i++) {
             std::optional<VoidCallback> listenerAtIndex = listeners_[i];
             if (listenerAtIndex.has_value() && (&(listenerAtIndex.value()) == &listener)) {
-              if (notificationCallStackDepth_ > 0) {
-                // We don't resize the list during notifyListeners iterations
-                // but we set to null, the listeners we want to remove. We will
-                // effectively resize the list at the end of all notifyListeners
-                // iterations.
-                listeners_[i] = std::nullopt;
-                reentrantlyRemovedListeners_++;
-              } else {
-                // When we are outside the notifyListeners iterations we can
-                // effectively shrink the list.
-                removeAt(i);
-              }
-              break;
+                if (notificationCallStackDepth_ > 0) {
+                    // We don't resize the list during notifyListeners iterations
+                    // but we set to null, the listeners we want to remove. We will
+                    // effectively resize the list at the end of all notifyListeners
+                    // iterations.
+                    listeners_[i] = std::nullopt;
+                    reentrantlyRemovedListeners_++;
+                } else {
+                    // When we are outside the notifyListeners iterations we can
+                    // effectively shrink the list.
+                    removeAt(i);
+                }
+                break;
             }
           }
     }
@@ -226,7 +226,7 @@ namespace keels {
     }
 
     // MergingListenable
-    void MergingListenable::addListener(VoidCallback listener) {
+    void MergingListenable::addListener(const VoidCallback& listener) {
         for (const auto& child : children_) {
             if (child) {
                 child->addListener(listener);
@@ -234,7 +234,7 @@ namespace keels {
         }
     }
 
-    void MergingListenable::removeListener(VoidCallback listener) {
+    void MergingListenable::removeListener(const VoidCallback& listener) {
         for (const auto& child : children_) {
             if (child) {
                 child->removeListener(listener);

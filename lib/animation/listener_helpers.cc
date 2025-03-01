@@ -41,12 +41,12 @@ void AnimationLocalListeners::didUnregisterListener() {
     animationLazyListener.didUnregisterListener();
 }
 
-void AnimationLocalListeners::addListener(VoidCallback listener) {
+void AnimationLocalListeners::addListener(const VoidCallback& listener) {
     didRegisterListener();
     _listeners.push_back(listener);
 }
 
-void AnimationLocalListeners::removeListener(VoidCallback listener) {
+void AnimationLocalListeners::removeListener(const VoidCallback& listener) {
     // TODO: verify remove_if
     auto it = std::remove_if(_listeners.begin(), _listeners.end(), [&listener](const VoidCallback &func){
         return &func == &listener;

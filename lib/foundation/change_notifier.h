@@ -18,10 +18,10 @@ namespace keels {
         virtual ~Listenable() =  default;
 
         // Register a callback function to be called when the object notifies its listeners
-        virtual void addListener(VoidCallback listener) = 0;
+        virtual void addListener(const VoidCallback& listener) = 0;
 
         // Remove a previously registered callback function
-        virtual void removeListener(VoidCallback listener) = 0;
+        virtual void removeListener(const VoidCallback& listener) = 0;
 
         virtual std::string toString() const = 0;
 
@@ -52,9 +52,9 @@ namespace keels {
 
         static bool debugAssertNotDisposed(const std::shared_ptr<ChangeNotifier>& notifier);
 
-        void addListener(VoidCallback listener) override;
+        void addListener(const VoidCallback& listener) override;
 
-        void removeListener(VoidCallback listener) override;
+        void removeListener(const VoidCallback& listener) override;
 
         void dispose();
 
@@ -77,9 +77,7 @@ namespace keels {
         std::vector<std::optional<VoidCallback>> listeners_ = emptyListeners_;
         int64_t notificationCallStackDepth_ = 0;
         int64_t reentrantlyRemovedListeners_ = 0;
-        #ifndef NDEBUG
-        int64_t debugDisposed_ = false;
-        #endif
+        [[maybe_unused]] int64_t debugDisposed_ = false;
         bool creationDispatched_ = false;
 
         static std::vector<std::optional<VoidCallback>> emptyListeners_;
@@ -89,9 +87,9 @@ namespace keels {
     public:
         MergingListenable(const std::vector<std::shared_ptr<Listenable>>& children) : children_(children) {}
 
-        void addListener(VoidCallback listener) override;
+        void addListener(const VoidCallback& listener) override;
 
-        void removeListener(VoidCallback listener) override;
+        void removeListener(const VoidCallback& listener) override;
 
         virtual std::string toString() const override;
 
