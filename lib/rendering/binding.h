@@ -50,8 +50,8 @@ private:
 // [TODO]: multi inheritance need correction
 class RendererBinding : public ServicesBinding, public SchedulerBinding, public GestureBinding, public SemanticsBinding {
 public:
-    static RendererBinding& getInstance();
-    RendererBinding() = default;
+    static RendererBinding* getInstance();
+    RendererBinding();
     ~RendererBinding() = default;
     void initInstances() override;
     void initServiceExtensions() override;
@@ -83,6 +83,7 @@ protected:
     void handleTextScaleFactorChanged() { }
     void handlePlatformBrightnessChanged() { }
     std::shared_ptr<ViewConfiguration> createViewConfigurationFor(RenderView& renderView);
+    static RendererBinding* instance_;
 
 private:
     PipelineOwner _rootPipelineOwner;
@@ -93,19 +94,18 @@ private:
     bool _firstFrameSent = false;
     bool _sendFramesToEngine;
     MouseTracker* _mouseTracker;
-    static RendererBinding* _instance;
 };
 
 /// A concrete binding for applications that use the Rendering framework
 /// directly. This is the glue that binds the framework to the Flutter engine.
 class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
-    static RendererBinding& ensureInitialized() {
+    static RendererBinding* ensureInitialized() {
         // [TODO]: instance in binding
         // if (_instance == nullptr) {
         //     RenderingFlutterBinding();
         // }
-        return RendererBinding::getInstance();
+        return instance_;
     }
 
     void initInstances() override {}

@@ -5,13 +5,16 @@ namespace keels {
 _DefaultRootPipelineOwner::_DefaultRootPipelineOwner()
     : PipelineOwner(nullptr, nullptr, _onSemanticsUpdate, nullptr) {}
 
+// [TODO] ut error need fix
 RendererBinding::RendererBinding() {
     RendererBinding::initInstances();
 }
 
-RendererBinding& RendererBinding::getInstance() {
-    static RendererBinding instance;
-    return *BindingBase::checkInstance(&instance);
+RendererBinding* RendererBinding::getInstance() {
+    if (!instance_) {
+        instance_ = new RendererBinding();
+    }
+    return BindingBase::checkInstance(instance_);
     // return instance;
 }
 
@@ -236,6 +239,8 @@ std::string RendererBinding::_debugCollectRenderTrees() {
     }
     return res;
 }
+
+RendererBinding* RendererBinding::instance_ = nullptr;
 
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;
