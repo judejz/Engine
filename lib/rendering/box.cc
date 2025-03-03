@@ -684,6 +684,12 @@ bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry& entry) {
     return true;
 }
 
+void RenderBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+    // [TODO] debugFillProperties
+    // RenderObject::debugFillProperties(properties);
+    // properties.add(DiagnosticsProperty<Size>('size', _size, missingIfNull: true));
+  }
+
 bool BoxHitTestResult::addWithPaintTransform(
     const std::shared_ptr<Matrix4> transform,
     const Offset& position,
