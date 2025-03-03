@@ -188,25 +188,22 @@ namespace keels {
                         if (parameters.find("value") != parameters.end()) {
                             std::string value = parameters.at("value");
                             if (value == "Brightness.light") {
-                                // TODO replace with Brightness in lib/ui/window.dart
                                 debugBrightnessOverride = std::make_shared<Brightness>(Brightness::light);
                             } else if (value == "Brightness.dark") {
                                 debugBrightnessOverride = std::make_shared<Brightness>(Brightness::dark);
                             } else {
                                 debugBrightnessOverride = nullptr;
                             }
-                            // TODO replace with getPlatformBrightness() in lib/ui/platform_dispatcher.dart
                             auto brightnessString = brightnessToString(Brightness::light);
                             if (debugBrightnessOverride == nullptr) {
-                                brightnessString = brightnessToString(*debugBrightnessOverride);
+                                brightnessString = brightnessToString(getPlatformDispatcher().platformBrightness());
                             }
                             postExtensionStateChangedEvent("brightnessOverride", brightnessString);
                             std::async(std::launch::async, [this](){return reassembleApplication();});
                         }
-                        // TODO replace with getPlatformBrightness() in lib/ui/platform_dispatcher.dart
                         auto brightnessString = brightnessToString(Brightness::light);
                         if (debugBrightnessOverride == nullptr) {
-                            brightnessString = brightnessToString(*debugBrightnessOverride);
+                            brightnessString = brightnessToString(getPlatformDispatcher().platformBrightness());
                         }
                         return std::map<std::string, std::string> { {"value", brightnessString} };
                     });
@@ -350,6 +347,14 @@ namespace keels {
             std::map<std::string, std::string>{{"extension", "ext.flutter." + name}, 
             {"value", value}}
         );
+    }
+
+    std::unique_ptr<SingletonFlutterWindow> BindingBase::getWindow() {
+        return std::move(window);
+    }
+
+    PlatformDispatcher& BindingBase::getPlatformDispatcher() {
+        return PlatformDispatcher::instance();
     }
 
 } // namespace keels

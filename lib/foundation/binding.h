@@ -8,6 +8,9 @@
 #include "utils.h"
 #include "platform.h"
 #include "flutter/lib/developer/extension.h"
+#include "flutter/lib/ui/singleton_flutter_window.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/ui/window.h"
 
 #include <string>
 #include <map>
@@ -120,6 +123,66 @@ namespace keels {
             const AsyncValueSetter<std::string> &setter
         );
 
+        // Deprecated. Will be removed in a future version of Flutter.
+        //
+        // This property has been deprecated to prepare for Flutter's upcoming
+        // support for multiple views and multiple windows.
+        //
+        // It represents the main view for applications where there is only one
+        // view, such as applications designed for single-display mobile devices.
+        // If the embedder supports multiple views, it points to the first view
+        // created which is assumed to be the main view. It throws if no view has
+        // been created yet or if the first view has been removed again.
+        //
+        // The following options exists to migrate code that relies on accessing
+        // this deprecated property:
+        //
+        // If a [BuildContext] is available, consider looking up the current
+        // [FlutterView] associated with that context via [View.of]. It gives access
+        // to the same functionality as this deprecated property. However, the
+        // platform-specific functionality has moved to the [PlatformDispatcher],
+        // which may be accessed from the view returned by [View.of] via
+        // [FlutterView.platformDispatcher]. Using [View.of] with a [BuildContext] is
+        // the preferred option to migrate away from this deprecated [window]
+        // property.
+        //
+        // If no context is available to look up a [FlutterView], the
+        // [platformDispatcher] exposed by this binding can be used directly for
+        // platform-specific functionality. It also maintains a list of all available
+        // [FlutterView]s in [PlatformDispatcher.views] to access view-specific
+        // functionality without a context.
+        //
+        // See also:
+        //
+        // * [View.of] to access view-specific functionality on the [FlutterView]
+        //   associated with the provided [BuildContext].
+        // * [FlutterView.platformDispatcher] to access platform-specific
+        //   functionality from a given [FlutterView].
+        // * [platformDispatcher] on this binding to access the [PlatformDispatcher],
+        //   which provides platform-specific functionality.
+        std::unique_ptr<SingletonFlutterWindow> getWindow();
+
+        // The [ui.PlatformDispatcher] to which this binding is bound.
+        //
+        // A number of additional bindings are defined as extensions of
+        // [BindingBase], e.g., [ServicesBinding], [RendererBinding], and
+        // [WidgetsBinding]. Each of these bindings define behaviors that interact
+        // with a [ui.PlatformDispatcher], e.g., [ServicesBinding] registers
+        // listeners with the [ChannelBuffers], [RendererBinding]
+        // registers [ui.PlatformDispatcher.onMetricsChanged],
+        // [ui.PlatformDispatcher.onTextScaleFactorChanged], and [SemanticsBinding]
+        // registers [ui.PlatformDispatcher.onSemanticsEnabledChanged],
+        // [ui.PlatformDispatcher.onSemanticsActionEvent], and
+        // [ui.PlatformDispatcher.onAccessibilityFeaturesChanged] handlers.
+        //
+        // Each of these other bindings could individually access a
+        // [ui.PlatformDispatcher] statically, but that would preclude the ability to
+        // test these behaviors with a fake platform dispatcher for verification
+        // purposes. Therefore, [BindingBase] exposes this [ui.PlatformDispatcher]
+        // for use by other bindings. A subclass of [BindingBase], such as
+        // [TestWidgetsFlutterBinding], can override this accessor to return a
+        // different [ui.PlatformDispatcher] implementation.
+        PlatformDispatcher& getPlatformDispatcher();
         // A method that shows a useful error message if the given binding instance is not initialized.
         template <typename T>
         static std::shared_ptr<T> checkInstance(std::shared_ptr<T>& instance);
