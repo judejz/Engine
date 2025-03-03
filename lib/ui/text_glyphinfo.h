@@ -32,7 +32,6 @@ class TextRange {
   size_t hashCode() const;
   std::string toString() const;
 
- private:
   int start;
   int end;
 };

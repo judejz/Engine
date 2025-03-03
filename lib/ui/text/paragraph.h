@@ -70,6 +70,8 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
 
   Dart_Handle getWordBoundary(unsigned offset);
   std::vector<size_t> getWordBoundary2(unsigned offset);
+  // TODO implement this method
+  keels::TextRange getWordBoundary3(unsigned offset);
 
   Dart_Handle getLineBoundary(unsigned offset);
   std::vector<int> getLineBoundary2(unsigned offset);

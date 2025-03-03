@@ -3,12 +3,18 @@
 
 namespace keels {
 
-TextSelection::TextSelection(int baseOffset, int extentOffset, TextAffinity affinity, bool isDirectional)
-    : TextRange(std::min(baseOffset, extentOffset), std::max(baseOffset, extentOffset)), // 先初始化基类
-      baseOffset(baseOffset), extentOffset(extentOffset), affinity(affinity), isDirectional(isDirectional) {}
+TextSelection::TextSelection(int64_t baseOffset,
+                             int64_t extentOffset,
+                             TextAffinity affinity,
+                             bool isDirectional)
+    : TextRange(std::min(baseOffset, extentOffset),
+                std::max(baseOffset, extentOffset)),
+      baseOffset(baseOffset),
+      extentOffset(extentOffset),
+      affinity(affinity),
+      isDirectional(isDirectional) {}
 
-
-TextSelection TextSelection::collapsed(int offset, TextAffinity affinity) {
-    return TextSelection(offset, offset, affinity);
+TextSelection TextSelection::collapsed(int64_t offset, TextAffinity affinity) {
+  return TextSelection(offset, offset, affinity);
 }
-}
+}  // namespace keels
