@@ -338,7 +338,7 @@ public:
         return Future<std::vector<typename Future<U>::ResultOrError>>(waitState);
     }
 
-private:
+protected:
     std::shared_ptr<FutureState<T>> state_;
 };
 
@@ -500,7 +500,7 @@ public:
         return Future<std::vector<typename Future<void>::ResultOrError>>(waitState);
     }
 
-private:
+protected:
     std::shared_ptr<FutureState<void>> state_;
 };
 } // namespace keels

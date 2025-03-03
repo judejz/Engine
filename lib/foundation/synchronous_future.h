@@ -22,8 +22,8 @@ namespace keels {
             const std::function<void(const FutureError&)>& onError,
             const std::optional<std::function<bool(const FutureError& error)>>& test = std::nullopt
         ) {
-            auto newFuture = Future<T>(state_);
-            state_->addCallback([onError, test](const typename FutureState<T>::ResultOrError& result) {
+            auto newFuture = Future<T>(this->state_);
+            this->state_->addCallback([onError, test](const typename FutureState<T>::ResultOrError& result) {
                 if (std::holds_alternative<FutureError>(result)) {
                     auto error = std::get<FutureError>(result);
                     if (!test.has_value() || test.value()(error)) {
@@ -40,14 +40,14 @@ namespace keels {
             const std::optional<std::function<void(const FutureError&)>>& onError = std::nullopt
         ) {
             auto newState = std::make_shared<FutureState<U>>();
-            state_->addCallback([newState, onValue](const FutureState<void>::ResultOrError& result) {
+            this->state_->addCallback([newState, onValue, onError, this](const FutureState<void>::ResultOrError& result) {
                 if (std::holds_alternative<std::monostate>(result)) {
                     newState->setResult(onValue(value_));
                 } else if (!onError.has_value()) {      
                     newState->setError(std::get<FutureError>(result));
                 } else {
                     auto error = std::get<FutureError>(result);
-                    newState->setResult(onError(error););
+                    newState->setResult(onError.value()(error));
                 }
             });
             return Future<U>(newState);
@@ -64,7 +64,7 @@ namespace keels {
 
         Future<T> whenComplete(const std::function<void()>& onComplete) {
             auto newFuture = Future<T>(this->state_);
-            state_->addCallback([onComplete](const typename FutureState<T>::ResultOrError& result) {
+            this->state_->addCallback([onComplete](const typename FutureState<T>::ResultOrError& result) {
                 onComplete();
             });
             return newFuture;
