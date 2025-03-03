@@ -83,7 +83,7 @@ public:
     std::shared_ptr<InlineSpan> getSpanForPosition(const TextPosition& position) const;
     std::string toPlainText(bool includeSemanticsLabels = true, bool includePlaceholders = true) const;
     std::vector<InlineSpanSemanticsInformation> getSemanticsInformation() const;
-    int codeUnitAt(int index) const;
+    int64_t codeUnitAt(int index) const;
     bool debugAssertIsValid() const;
 
     virtual RenderComparison compareTo(const InlineSpan& other) const = 0;
