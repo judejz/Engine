@@ -1152,7 +1152,7 @@ std::string TextBox::toString() const {
          (direction == TextDirection::LTR ? "ltr" : "rtl") + ")";
 }
 
-TextPosition::TextPosition(int offset, TextAffinity affinity)
+TextPosition::TextPosition(int64_t offset, TextAffinity affinity)
     : offset(offset), affinity(affinity) {}
 
 bool TextPosition::operator==(const TextPosition& other) const {
