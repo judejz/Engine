@@ -124,7 +124,10 @@ if (enable_unittests) {
       "capabilities_unittest.cc",
       "binding_unittest.cc",
       "print_unittest.cc",
-      "change_notifier_unittest.cc"
+      "change_notifier_unittest.cc",
+      "node_unittest.cc",
+      "object_unittest.cc",
+      "synchronous_future_unittest.cc"
     ]
 
     if (is_debug) {
