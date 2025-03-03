@@ -59,6 +59,8 @@ source_set("services") {
     "text_editing.cc",
     "text_input.cc",
     "weak.cc",
+    "text_boundary.h",
+    "text_boundary.cc",
   ]
 
   public_configs = [ "//flutter:config" ]

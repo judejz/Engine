@@ -80,7 +80,7 @@ std::vector<InlineSpanSemanticsInformation> InlineSpan::getSemanticsInformation(
     return collector;
 }
 
-int InlineSpan::codeUnitAt(int index) const {
+int64_t InlineSpan::codeUnitAt(int index) const {
     if (index < 0) return -1; // Dart returns null; C++ uses -1 for invalid
     Accumulator offset;
     int result = -1;

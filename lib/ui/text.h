@@ -439,11 +439,15 @@ class TextBox {
   bool operator==(const TextBox& other) const;
   size_t hashCode() const;
 
-  static TextBox fromLTRBD(double left, double top, double right, double bottom, TextDirection direction);
+  static TextBox fromLTRBD(double left,
+                           double top,
+                           double right,
+                           double bottom,
+                           TextDirection direction);
 
-  std::string toString() const ;
+  std::string toString() const;
 
-public:
+ public:
   double left;
   double top;
   double right;
@@ -457,7 +461,8 @@ enum class TextAffinity { UPSTREAM, DOWNSTREAM };
 
 class TextPosition {
  public:
-  TextPosition(int offset, TextAffinity affinity = TextAffinity::DOWNSTREAM);
+  TextPosition(int64_t offset,
+               TextAffinity affinity = TextAffinity::DOWNSTREAM);
 
   // Equality operator
   bool operator==(const TextPosition& other) const;
@@ -473,7 +478,7 @@ class TextPosition {
   TextAffinity getAffinity() const;
 
  private:
-  int offset;             // The offset in the string
+  int64_t offset;         // The offset in the string
   TextAffinity affinity;  // The affinity (upstream or downstream)
 };
 

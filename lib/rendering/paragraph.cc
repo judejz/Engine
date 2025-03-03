@@ -358,12 +358,12 @@ void RenderParagraph::setTextScaler(TextScaler* value) {
     markNeedsLayout();
 }
 
-std::shared_ptr<int64_t> RenderParagraph::getMaxLines() const {
+int64_t RenderParagraph::getMaxLines() const {
     return _textPainter->getMaxLines();
 }
 
-void RenderParagraph::setMaxLines(std::shared_ptr<int64_t> value) {
-    assert(value || *value > 0);
+void RenderParagraph::setMaxLines(int64_t value) {
+    assert(value == -1 || value > 0);
     if (_textPainter->getMaxLines() == value) {
         return;
     }
