@@ -273,10 +273,10 @@ public:
     /// An optional maximum number of lines for the text to span, wrapping if
     /// necessary. If the text exceeds the given number of lines, it will be
     /// truncated according to [overflow] and [softWrap].
-    std::shared_ptr<int64_t> getMaxLines() const;
+    int64_t getMaxLines() const;
     /// The value may be null. If it is not null, then it must be greater than
     /// zero.
-    void setMaxLines(std::shared_ptr<int64_t> value);
+    void setMaxLines(int64_t value);
 
     /// Used by this paragraph's internal [TextPainter] to select a
     /// locale-specific font.
