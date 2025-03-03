@@ -55,6 +55,10 @@ source_set("rendering") {
     "paragraph.cc",
     "layout_helper.h",
     "layout_helper.cc",
+    "proxy_box.h",
+    "proxy_box.cc",
+    "shifted_box.h",
+    "shifted_box.cc"
   ]
 
   public_configs = [ "//flutter:config" ]

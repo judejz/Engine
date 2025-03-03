@@ -398,7 +398,7 @@ void PipelineOwner::requestVisualUpdate() {
     }
 }
 
-void PipelineOwner::setRootNode(RenderObject* value) {
+void PipelineOwner::setRootNode(std::shared_ptr<RenderObject> value) {
     if (_rootNode == value) {
         return;
     }
@@ -633,10 +633,14 @@ std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
 }
 
 // [TODO] DiagnosticPropertiesBuilder in foudation
-// void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
-//     std::string property = "rootNode: " + (_rootNode ? "RenderObject" : "null");
-//     properties.add(property);
-// }
+void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+    // [TODO] super.debugFillProperties(properties);
+    // properties.add(std::make_shared<DiagnosticsProperty<RenderObject>>(
+    //     "rootNode", 
+    //     _rootNode,
+    //     nullptr
+    // ));
+}
 
 void PipelineOwner::attach(PipelineManifold* manifold) {
     assert(_manifold == nullptr);
@@ -1480,7 +1484,7 @@ Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
 
     if (ancestor == nullptr) {
         if (getOwner() && getOwner()->getRootNode()) {
-            ancestor = dynamic_cast<RenderObject*>(getOwner()->getRootNode());
+            ancestor = dynamic_cast<RenderObject*>(getOwner()->getRootNode().get());
         }
     }
 

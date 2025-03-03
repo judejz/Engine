@@ -320,7 +320,6 @@ public:
     ~PipelineOwner();
 
     void requestVisualUpdate();
-    void setRootNode(RenderObject* node);
     void flushLayout();
     void flushCompositingBits();
 
@@ -345,10 +344,9 @@ public:
     bool getDebugDoingLayout() const { return _debugDoingLayout; }
     bool getDebugDoingPaint() const { return _debugDoingPaint; }
     bool getDebugDoingSemantics() const { return _debugDoingSemantics; }
-    RenderObject* getRootNode() const { return _rootNode; }
+    std::shared_ptr<RenderObject> getRootNode() const { return _rootNode; }
+    void setRootNode(std::shared_ptr<RenderObject> node);
     SemanticsOwner* getSemanticsOwner() { return _semanticsOwner; }
-    RenderObject* getRootNode() { return _rootNode; }
-    
     std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
     std::vector<RenderObject*> _nodesNeedingLayout;
     std::set<RenderObject*> _nodesNeedingSemantics;
@@ -368,7 +366,7 @@ private:
     bool _debugDoingSemantics = false;
     int _outstandingSemanticsHandles = 0;
 
-    RenderObject* _rootNode = nullptr;
+    std::shared_ptr<RenderObject> _rootNode = nullptr;
     SemanticsOwner* _semanticsOwner;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;
@@ -381,7 +379,7 @@ private:
     std::set<PipelineOwner*> _children;
     std::vector<DiagnosticsNode*> debugDescribeChildren();
     // TODO DiagnosticPropertiesBuilder
-    // void debugFillProperties(DiagnosticPropertiesBuilder properties);
+    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
     std::string _debugRootSuffixForTimelineEventNames();
 };
 
@@ -559,7 +557,7 @@ class _InterestingSemanticsFragment;
 /// [RenderObject.markNeedsLayout] so that if a parent has queried the intrinsic
 /// or baseline information, it gets marked dirty whenever the child's geometry
 /// changes.
-class RenderObject : public DiagnosticableTreeMixin, public HitTestTarget, public std::enable_shared_from_this<RenderObject> {
+class RenderObject : public virtual DiagnosticableTreeMixin, public HitTestTarget, public std::enable_shared_from_this<RenderObject> {
 public:
     RenderObject(RenderObjectKind kind = RenderObjectKind::OBJECT);
 
@@ -1777,7 +1775,7 @@ private:
 /// This mixin is typically used to implement render objects created
 /// in a [SingleChildRenderObjectWidget].
 template<typename ChildType>
-class RenderObjectWithChildMixin : public RenderObject {
+class RenderObjectWithChildMixin : public virtual RenderObject {
 
 static_assert(std::is_base_of<RenderObject, ChildType>::value, "RenderObject Child must be a subclass of RenderObject");
 
@@ -1828,11 +1826,11 @@ public:
 
     void setChild(std::shared_ptr<ChildType> value) {
         if (_child) {
-            dropChild(*_child);
+            dropChild(_child);
         }
         _child = value;
         if (_child) {
-            adoptChild(*_child);
+            adoptChild(_child);
         }
     }
 
