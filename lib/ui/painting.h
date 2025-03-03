@@ -6,6 +6,7 @@
 #include <array>
 #include <cassert>
 #include <chrono>
+#include <cmath>
 #include <cstdint>
 #include <functional>
 #include <future>
@@ -54,8 +55,11 @@ bool _matrix4IsValid(const keels::Matrix4& matrix4);
 bool _radiusIsValid(const keels::Radius& radius);
 Color _scaleAlpha(const Color& a, double factor);
 
-template <typename T>
+template <typename T, typename = std::enable_if_t<!std::is_void_v<T>>>
 using _Callback = std::function<void(T)>;
+
+template <typename T>
+using _CallbackVoid = std::function<void()>;
 
 // Typedef for _CallbackWithError<T>
 template <typename T>
@@ -639,7 +643,7 @@ class FrameInfo {
 
 using Codec = ::flutter::Codec;
 
-using ImmutableBuffer = ::flutter::ImmutableBuffer;
+class ImmutableBuffer;
 
 class TargetImageSize {
  public:
@@ -662,6 +666,7 @@ TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
                                      int64_t intrinsicHeight);
 
 using _NativeImageDescriptor = ::flutter::ImageDescriptor;
+using ImageDescriptor = ::flutter::ImageDescriptor;
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     fml::RefPtr<flutter::ImmutableBuffer> buffer,
@@ -968,11 +973,46 @@ class _ComposeImageFilter : public ImageFilter {
 };
 
 inline std::vector<int32_t> _encodeColorList(const std::vector<Color>& colors);
+
 inline Float32List _encodePointList(const std::vector<Offset>& points);
 
 inline Float32List _encodeTwoPoints(const Offset& pointA, const Offset& pointB);
 
-using UIGradient = ::flutter::CanvasGradient;
+// using UIGradient = ::flutter::CanvasGradient;
+
+class UIGradient : public Shader {  // class Gradient
+ public:
+  fml::RefPtr<::flutter::CanvasGradient> linear(
+      const Offset& from,
+      const Offset& to,
+      std::vector<Color> colors,
+      std::optional<std::vector<float>> colorStops,
+      TileMode tileMode = TileMode::CLAMP,
+      std::optional<std::vector<double>> matrix4 = std::nullopt);
+
+  fml::RefPtr<::flutter::CanvasGradient> radial(
+      const Offset& center,
+      double radius,
+      std::vector<Color> colors,
+      std::optional<std::vector<float>> colorStops,
+      TileMode tileMode = TileMode::CLAMP,
+      std::optional<std::vector<double>> matrix4 = std::nullopt,
+      std::optional<Offset> focal = std::nullopt,
+      double focalRadius = 0.0);
+
+  fml::RefPtr<::flutter::CanvasGradient> sweep(
+      const Offset& center,
+      double radius,
+      std::vector<Color> colors,
+      std::optional<std::vector<float>> colorStops,
+      TileMode tileMode = TileMode::CLAMP,
+      double startAngle = 0.0,
+      double endAngle = M_PI * 2,
+      std::optional<std::vector<double>> matrix4 = std::nullopt);
+
+  static void _validateColorStops(std::vector<Color> colors,
+                                  std::optional<std::vector<float>> colorStops);
+};
 
 using ImageShader = ::flutter::ImageShader;
 
@@ -1040,7 +1080,23 @@ class UIShadow {
   std::string toString() const;
 };
 
-using ImmutableBuffer = ::flutter::ImmutableBuffer;
+class ImmutableBuffer {
+ public:
+  static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromUint8List(
+      const std::vector<uint8_t>& list);
+
+  static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromAsset(
+      const std::string& assetKey);
+
+  static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromFilePath(
+      const std::string& path);
+
+  bool _debugDisposed = false;
+  bool getDebugDisposed() const { return _debugDisposed; }
+
+ private:
+  static std::string urlEncode(const std::string& str);
+};
 
 class PictureRasterizationException : public std::exception {
  public:

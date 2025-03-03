@@ -19,12 +19,19 @@ class CanvasGradient : public Shader {
  public:
   ~CanvasGradient() override;
   static void Create(Dart_Handle wrapper);
+  static fml::RefPtr<CanvasGradient> Create2();
 
   void initLinear(const tonic::Float32List& end_points,
                   const tonic::Int32List& colors,
                   const tonic::Float32List& color_stops,
                   DlTileMode tile_mode,
                   const tonic::Float64List& matrix4);
+
+  void initLinear2(const std::vector<float>& end_points,
+                   const std::vector<int32_t>& colors,
+                   const std::vector<float>& color_stops,
+                   int tile_mode,
+                   const std::vector<double>& matrix4);
 
   void initRadial(double center_x,
                   double center_y,
@@ -34,6 +41,14 @@ class CanvasGradient : public Shader {
                   DlTileMode tile_mode,
                   const tonic::Float64List& matrix4);
 
+  void initRadial2(double center_x,
+                   double center_y,
+                   double radius,
+                   const std::vector<int32_t>& colors,
+                   const std::vector<float>& color_stops,
+                   int tile_mode,
+                   const std::vector<double>& matrix4);
+
   void initSweep(double center_x,
                  double center_y,
                  const tonic::Int32List& colors,
@@ -42,6 +57,15 @@ class CanvasGradient : public Shader {
                  double start_angle,
                  double end_angle,
                  const tonic::Float64List& matrix4);
+
+  void initSweep2(double center_x,
+                  double center_y,
+                  const std::vector<int32_t>& colors,
+                  const std::vector<float>& color_stops,
+                  int tile_mode,
+                  double start_angle,
+                  double end_angle,
+                  const std::vector<double>& matrix4);
 
   void initTwoPointConical(double start_x,
                            double start_y,
@@ -54,10 +78,22 @@ class CanvasGradient : public Shader {
                            DlTileMode tile_mode,
                            const tonic::Float64List& matrix4);
 
+  void initTwoPointConical2(double start_x,
+                            double start_y,
+                            double start_radius,
+                            double end_x,
+                            double end_y,
+                            double end_radius,
+                            const std::vector<int32_t>& colors,
+                            const std::vector<float>& color_stops,
+                            int tile_mode,
+                            const std::vector<double>& matrix4);
+
   std::shared_ptr<DlColorSource> shader(DlImageSampling sampling) override {
     // Gradient color sources do not have image sampling variants...
     return dl_shader_;
   }
+
 
  private:
   CanvasGradient();
