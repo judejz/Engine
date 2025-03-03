@@ -256,6 +256,12 @@ std::vector<size_t> Paragraph::getWordBoundary2(unsigned utf16Offset) {
   return result;
 }
 
+keels::TextRange Paragraph::getWordBoundary3(unsigned utf16Offset) {
+  txt::Paragraph::Range<size_t> point =
+      m_paragraph_->GetWordBoundary(utf16Offset);
+  return keels::TextRange(point.start, point.end);
+}
+
 Dart_Handle Paragraph::getLineBoundary(unsigned utf16Offset) {
   std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
   int line_start = -1;

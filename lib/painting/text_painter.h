@@ -3,11 +3,13 @@
 
 #include <cmath>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/foundation/collections.h"
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/utils.h"
+#include "flutter/lib/services/text_editing.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/text.h"
 #include "flutter/lib/ui/uilocale.h"
@@ -43,6 +45,75 @@ class PlaceholderDimensions {
   // }
   size_t hash() const;
   std::string toString() const;
+};
+
+// TODO 适配services/text_buondary后删除
+using UntilPredicate = std::function<bool(int64_t, bool)>;
+// TODO 适配services/text_buondary后删除
+class TextBoundary {
+ public:
+  virtual ~TextBoundary() = default;
+  virtual TextRange getTextBoundaryAt(int position) { return TextRange(0, 0); }
+  virtual int64_t getLeadingTextBoundaryAt(int64_t position) const { return 0; }
+  virtual int64_t getTrailingTextBoundaryAt(int64_t position) const {
+    return 0;
+  }
+};
+
+class WordBoundary : public TextBoundary {
+ public:
+  /// Creates a WordBoundary with the text and layout information.
+  WordBoundary(const InlineSpan& text, Paragraph& paragraph);
+
+  TextRange getTextBoundaryAt(int position) override;
+
+  // Combines two UTF-16 code units (high surrogate + low surrogate) into a
+  // single code point that represents a supplementary character.
+  static int64_t _codePointFromSurrogates(int64_t highSurrogate,
+                                          int64_t lowSurrogate);
+
+  // The Runes class does not provide random access with a code unit offset.
+  int64_t _codePointAt(int64_t index) const;
+
+  static bool _isNewline(int64_t codePoint);
+
+  bool _skipSpacesAndPunctuations(int64_t offset, bool forward);
+
+  /// Returns a TextBoundary suitable for handling keyboard navigation
+  /// commands that change the current selection word by word.
+  ///
+  /// This TextBoundary is used by text widgets in the flutter framework to
+  /// provide default implementation for text editing shortcuts, for example,
+  /// "delete to the previous word".
+  ///
+  /// The implementation applies the same set of rules WordBoundary uses,
+  /// except that word breaks end on a space separator or a punctuation will be
+  /// skipped, to match the behavior of most platforms. Additional rules may be
+  /// added in the future to better match platform behaviors.
+  const std::shared_ptr<TextBoundary> moveByWordBoundary();
+
+ private:
+  const InlineSpan& _text;
+  Paragraph& _paragraph;
+
+  mutable std::shared_ptr<TextBoundary> _moveByWordBoundary;
+};
+
+class _UntilTextBoundary : public TextBoundary {
+ public:
+  // Constructor
+  _UntilTextBoundary(const UntilPredicate& predicate,
+                     const TextBoundary& textBoundary);
+
+  // Method to get leading text boundary at a given position
+  int64_t getLeadingTextBoundaryAt(int64_t position) const override;
+
+  // Method to get trailing text boundary at a given position
+  int64_t getTrailingTextBoundaryAt(int64_t position) const override;
+
+ private:
+  UntilPredicate _predicate;
+  const TextBoundary& _textBoundary;
 };
 
 /// How overflowing text should be handled.
@@ -163,7 +234,8 @@ class TextPainter {
               TextWidthBasis textWidthBasis = TextWidthBasis::PARENT,
               std::shared_ptr<TextHeightBehavior> textHeightBehavior = nullptr,
               std::optional<std::vector<PlaceholderDimensions>>
-                  placeholderDimensions = std::nullopt);
+                  placeholderDimensions = std::nullopt,
+              std::shared_ptr<LineCaretMetrics> caretMetrics = nullptr);
 
   bool _debugAssertTextLayoutIsValid();
   void dispose();
@@ -307,8 +379,6 @@ class TextPainter {
   /// in the [InlineSpan] tree.
   std::vector<TextBox> getInlinePlaceholderBoxes();
 
-  TextBox _shiftTextBox(const TextBox& box, const Offset& offset);
-
   /// Sets the dimensions of each placeholder in [text].
   ///
   /// The number of [PlaceholderDimensions] provided should be the same as the
@@ -433,7 +503,7 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is within the valid UTF16 range, false otherwise.
    */
-  bool _isUTF16(int64_t value);
+  static bool _isUTF16(int64_t value);
 
   /**
    * @brief Returns true iff the given value is a valid UTF-16 high (first)
@@ -449,7 +519,7 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is a high surrogate, false otherwise.
    */
-  bool isHighSurrogate(int64_t value);
+  static bool isHighSurrogate(int64_t value);
 
   /**
    * @brief Returns true iff the given value is a valid UTF-16 low (second)
@@ -465,10 +535,60 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is a low surrogate, false otherwise.
    */
-  bool isLowSurrogate(int64_t value);
+  static bool isLowSurrogate(int64_t value);
 
   std::optional<int64_t> getOffsetAfter(int64_t offset);
   std::optional<int64_t> getOffsetBefore(int64_t offset);
+
+  /// {@template flutter.painting.textPainter.getFullHeightForCaret}
+  /// Returns the strut bounded height of the glyph at the given `position`.
+  /// {@endtemplate}
+  ///
+  /// Valid only after [layout] has been called.
+  double getFullHeightForCaret(const TextPosition& position,
+                               const Rect& caretPrototype);
+
+  bool isNewlineAtOffset(int64_t offset);
+
+  Offset getOffsetForCaret(const TextPosition& position,
+                           const Rect& caretPrototype);
+
+  std::shared_ptr<LineCaretMetrics> _computeCaretMetrics(
+      const TextPosition& position);
+
+  TextBox _shiftTextBox(const TextBox& box, const Offset& offset);
+
+  /// Returns a list of rects that bound the given selection.
+  ///
+  /// The [selection] must be a valid range (with [TextSelection.isValid]
+  /// true).
+  ///
+  /// The [boxHeightStyle] and [boxWidthStyle] arguments may be used to
+  /// select the shape of the [TextBox]s. These properties default to
+  /// [BoxHeightStyle::tight] and [BoxWidthStyle::tight] respectively.
+  ///
+  /// A given selection might have more than one rect if this text painter
+  /// contains bidirectional text because logically contiguous text might
+  /// not be visually contiguous.
+  ///
+  /// Leading or trailing newline characters will be represented by
+  /// zero-width `TextBox`es.
+  ///
+  /// The method only returns `TextBox`es of glyphs that are entirely
+  /// enclosed by the given `selection`: a multi-code-unit glyph will be
+  /// excluded if only part of its code units are in `selection`.
+  std::vector<TextBox> getBoxesForSelection(
+      const TextSelection& selection,
+      BoxHeightStyle boxHeightStyle = BoxHeightStyle::TIGHT,
+      BoxWidthStyle boxWidthStyle = BoxWidthStyle::TIGHT);
+
+  /// Returns the [GlyphInfo] of the glyph closest to the given `offset` in the
+  /// paragraph coordinate system, or null if the text is empty, or is entirely
+  /// clipped or ellipsized away.
+  ///
+  /// This method first finds the line closest to `offset.dy`, and then returns
+  /// the [GlyphInfo] of the closest glyph(s) within that line.
+  std::shared_ptr<GlyphInfo> getClosestGlyphForOffset(const Offset& offset);
 
  private:
   std::shared_ptr<InlineSpan> text_;
@@ -489,6 +609,8 @@ class TextPainter {
   std::shared_ptr<StackTrace> debugMarkNeedsLayoutCallStack_;
 
   std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_;
+
+  std::shared_ptr<LineCaretMetrics> _caretMetrics;
 
   Paragraph createLayoutTemplate();
 
