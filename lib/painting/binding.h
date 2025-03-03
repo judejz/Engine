@@ -30,8 +30,8 @@ public:
 class _SystemFontsNotifier : public Listenable {
 public:
     void notifyListeners();
-    void addListener(const std::function<void()>& listener) override;
-    void removeListener(const std::function<void()>& listener) override;
+    void addListener(const std::shared_ptr<std::function<void()>>& listener) override;
+    void removeListener(const std::shared_ptr<std::function<void()>>& listener) override;
     std::string toString() const override;
 
 private:

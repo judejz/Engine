@@ -72,7 +72,9 @@ source_set("foundation") {
     "print.cc",
     "synchronous_future.h",
     "bitfield.h",
-    "bitfield.cc"
+    "bitfield.cc",
+    "capture_output.h",
+    "capture_output.cc"
   ]
 
   public_configs = [

@@ -6,7 +6,7 @@ ProxyAnimation::ProxyAnimation(std::shared_ptr<Animation<double>> animation) {
 
 void ProxyAnimation::didStartListening() {
     if (parent) {
-        VoidCallback listener = VoidCallback([this]() {localListeners.notifyListeners();});
+        auto listener = std::make_shared<VoidCallback>([this]() {localListeners.notifyListeners();});
         parent->addListener(listener);
         parent->addStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
     }
@@ -14,7 +14,7 @@ void ProxyAnimation::didStartListening() {
 
 void ProxyAnimation::didStopListening() {
     if (parent) {
-        VoidCallback listener = VoidCallback([this]() {localListeners.notifyListeners();});
+        auto listener = std::make_shared<VoidCallback>([this]() {localListeners.notifyListeners();});
         parent->removeListener(listener);
         parent->removeStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
     }
@@ -66,12 +66,12 @@ std::string ProxyAnimation::toString() const {
 
 ReverseAnimation::ReverseAnimation(std::shared_ptr<Animation<double>> parent) : parent(parent) {}
    
-void ReverseAnimation::addListener(const VoidCallback& listener) {
+void ReverseAnimation::addListener(const std::shared_ptr<VoidCallback>& listener) {
     lazyListener.didRegisterListener();
     parent->addListener(listener);
 }
 
-void ReverseAnimation::removeListener(const VoidCallback& listener) {
+void ReverseAnimation::removeListener(const std::shared_ptr<VoidCallback>& listener) {
     parent->removeListener(listener);
     lazyListener.didUnregisterListener();
 }
@@ -185,7 +185,7 @@ TrainHoppingAnimation::TrainHoppingAnimation(
         }
     }
     currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-    auto listener = VoidCallback([this](){valueChangeHandler();});
+    auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
     currentTrain->addListener(listener);
     if (nextTrain) {
         nextTrain->addListener(listener);
@@ -217,7 +217,7 @@ void TrainHoppingAnimation::valueChangeHandler() {
         }
         if (hop) {
             currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-            auto listener = VoidCallback([this](){valueChangeHandler();});
+            auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
             currentTrain->removeListener(listener);
             currentTrain = nextTrain;
             nextTrain = nullptr;
@@ -240,7 +240,7 @@ void TrainHoppingAnimation::dispose() {
     // TODO: if (kFlutterMemoryAllocationsEnabled) {
     assert(currentTrain);
     currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
-    auto listener = VoidCallback([this](){valueChangeHandler();});
+    auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
     currentTrain->removeListener(listener);
     currentTrain = nullptr;
     if (nextTrain) {

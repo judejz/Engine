@@ -257,8 +257,8 @@ public:
     virtual bool getSemanticsEnabled() const = 0;
 
     virtual void requestVisualUpdate() = 0;
-    void addListener(const VoidCallback& listener) override {}
-    void removeListener(const VoidCallback& listener) override {}
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}
 };
 
 class PipelineOwner;

@@ -1,6 +1,7 @@
 #ifndef FLUTTER_LIB_FOUNDATION_CAPTURE_OUTPUT_H_
 #define FLUTTER_LIB_FOUNDATION_CAPTURE_OUTPUT_H_
 
+#include <iostream>
 #include <sstream>
 #include <vector>
 #include <string>
@@ -12,14 +13,9 @@ namespace keels {
 
         ~OutputCapturer() { std::cout.rdbuf(original); }
 
-        std::vector<std::string> getLines() {
-            std::string line;
-            while (std::getline(buffer, line)) {
-                lines.push_back(line);
-            }
-            buffer.clear();
-            return lines;
-        }
+        std::vector<std::string> getLines();
+
+        void reset();
 
         std::stringstream buffer;
 

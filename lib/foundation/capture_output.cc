@@ -9,4 +9,9 @@ namespace keels {
         buffer.clear();
         return lines;
     }
+
+    void OutputCapturer::reset() {
+        buffer.clear();
+        lines.clear();
+    }
 } // namespace keels
