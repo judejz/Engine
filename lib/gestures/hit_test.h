@@ -93,7 +93,7 @@ class HitTestable {
 public:
     virtual ~HitTestable() = default;
     virtual void hitTest(HitTestResult& result, const Offset& position) = 0;
-    virtual void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) = 0;
+    virtual void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {}
 };
 
 class HitTestDispatcher {

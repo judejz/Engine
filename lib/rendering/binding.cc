@@ -1,13 +1,26 @@
 #include "binding.h"
+
 namespace keels {
-// [TODO]: binding instance
-// RendererBinding& RendererBinding::getInstance() {
-//     static RendererBinding rendererBinding;
-//     return rendererBinding;
-// }
+
+_DefaultRootPipelineOwner::_DefaultRootPipelineOwner()
+    : PipelineOwner(nullptr, nullptr, _onSemanticsUpdate, nullptr) {}
+
+// [TODO] ut error need fix
+RendererBinding::RendererBinding() {
+    RendererBinding::initInstances();
+}
+
+RendererBinding* RendererBinding::getInstance() {
+    if (!instance_) {
+        instance_ = new RendererBinding();
+    }
+    return BindingBase::checkInstance(instance_);
+    // return instance;
+}
+
 void RendererBinding::initInstances() {
-    // TODO: 此单例需要联合整改
-    // _instance = this;
+    // [TODO] need fix
+    BindingBase::initInstances();
     _rootPipelineOwner = createRootPipelineOwner();
     PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
     platformDispatcher.setOnMetricsChanged([&](){handleMetricsChanged();});
@@ -21,6 +34,7 @@ void RendererBinding::initInstances() {
     _manifold = new _BindingPipelineManifold(this);
     _rootPipelineOwner.attach(_manifold);
 }
+
 void RendererBinding::initServiceExtensions() {
     // TODO ASSERT
     // if (!kReleaseMode) {
@@ -35,18 +49,20 @@ void RendererBinding::initServiceExtensions() {
     //     // TODO these service extensions work in debug or profile mode
     // }
 }
+
 PipelineOwner RendererBinding::createRootPipelineOwner() {
     return _DefaultRootPipelineOwner();
 }
+
 void RendererBinding::addRenderView(RenderView& view) {
     int64_t viewId = view.getFlutterView().viewId;
-    renderViews[viewId] = &view;
+    _viewIdToRenderView[viewId] = &view;
     view.setConfiguration(createViewConfigurationFor(view));
 }
 
 void RendererBinding::removeRenderView(RenderView& view) {
     int64_t viewId = view.getFlutterView().viewId;
-    renderViews.erase(viewId);
+    _viewIdToRenderView.erase(viewId);
 }
 
 std::shared_ptr<ViewConfiguration> RendererBinding::createViewConfigurationFor(RenderView& renderView) {
@@ -55,7 +71,7 @@ std::shared_ptr<ViewConfiguration> RendererBinding::createViewConfigurationFor(R
 
 void RendererBinding::handleMetricsChanged() {
     bool forceFrame = false;
-    for (auto& it : renderViews) {
+    for (auto& it : _viewIdToRenderView) {
         RenderView* view = it.second;
         forceFrame = forceFrame || view->getChild();
         view->setConfiguration(createViewConfigurationFor(*view));
@@ -64,92 +80,100 @@ void RendererBinding::handleMetricsChanged() {
         scheduleForcedFrame();
     }
 }
+
 void RendererBinding::dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) {
-    // TODO: need HitTestResult PointerEvent
+    // [TODO] need HitTestResult PointerEvent and mousetracker
 }
+
 void RendererBinding::performSemanticsAction(SemanticsActionEvent action) {
-    RenderView* viewPtr = nullptr;
-    if (renderViews.find(action.viewId) != renderViews.end()) {
-        viewPtr = renderViews[action.viewId];
-        // TODO: viewPtr->performAction(action);
+    auto it = _viewIdToRenderView.find(action.viewId);
+    if (it != _viewIdToRenderView.end()) {
+        RenderView* view = it->second;
+        if (view && view->getOwner() && view->getOwner()->getSemanticsOwner()) {
+            view->getOwner()->getSemanticsOwner()->performAction(
+                action.viewId,
+                action.nodeId,
+                action.arguments
+            );
+        }
     }
 }
+
 void RendererBinding::_handleWebFirstFrame(Duration _) {
-    // TODO: const MethodChannel methodChannel = MethodChannel('flutter/service_worker');
-    // TODO: methodChannel.invokeMethod<void>('first-frame');
+    // [TODO] flutter/service_worker
+    // const MethodChannel methodChannel = MethodChannel('flutter/service_worker');
+    // methodChannel.invokeMethod<void>('first-frame');
 }
+
 void RendererBinding::_handlePersistentFrameCallback(Duration timeStamp) {
     drawFrame();
     _scheduleMouseTrackerUpdate();
 }
+
 void RendererBinding::_scheduleMouseTrackerUpdate() {
-    // TODO: ASSERT
+    assert(!_debugMouseTrackerUpdateScheduled);
+    auto debugSetFlag = [this]() {
+        _debugMouseTrackerUpdateScheduled = true;
+        return true;
+    };
+    assert(debugSetFlag());
     SchedulerBinding::addPostFrameCallback([&](Duration _) {
-        mouseTracker->updateAllDevices();
+        assert(_debugMouseTrackerUpdateScheduled);
+        auto debugResetFlag = [this]() {
+            _debugMouseTrackerUpdateScheduled = false;
+            return true;
+        };
+        assert(debugResetFlag());
+        if (_mouseTracker) {
+            _mouseTracker->updateAllDevices();
+        }
     }, "RendererBinding.mouseTrackerUpdate");
 }
+
+bool RendererBinding::getSendFramesToEngine() {
+    return _firstFrameSent || _firstFrameDeferredCount == 0;
+}
+
 void RendererBinding::deferFirstFrame() {
+    assert(_firstFrameDeferredCount >= 0);
     _firstFrameDeferredCount += 1;
 }
+
 void RendererBinding::allowFirstFrame() {
+    assert(_firstFrameDeferredCount > 0);
     _firstFrameDeferredCount -= 1;
     if (!_firstFrameSent) {
         SchedulerBinding::scheduleWarmUpFrame();
     }
 }
+
 void RendererBinding::resetFirstFrameSent() {
     _firstFrameSent = false;
 }
 
 void RendererBinding::initMouseTracker(std::optional<MouseTracker> tracker) {
-    // TODO: only used for test by mouse
+    // [TODO] only used for test by mouse
 }
-std::future<void> RendererBinding::performReassemble() {
-    // TODO: BindingBase::performReassemble();
-    std::future<void> future = std::async(std::launch::async, [&](){
-        if (!kReleaseMode) {
-            std::cout << "Preparing Hot Reload (layout)" << std::endl;
-        }
-        for (auto it : renderViews) {
-            RenderView* renderView = it.second;
-            renderView->reassemble();
-        }
-        scheduleWarmUpFrame();
-        return;
-    });
-    return future;
+
+MouseTracker& RendererBinding::getMouseTracker() {
+    return *_mouseTracker;
 }
-void RendererBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
-    if (renderViews.find(viewId) != renderViews.end()) {
-        renderViews[viewId]->hitTest(result, position);
+
+std::vector<RenderView*> RendererBinding::getRenderViews() {
+    std::vector<RenderView*> views;
+    views.reserve(_viewIdToRenderView.size());
+    for (const auto& [_, view] : _viewIdToRenderView) {
+        views.push_back(view);
     }
-    // TODO: super.hitTestInView(result, position, viewId);
+    return views;
 }
-std::future<void> RendererBinding::_forceRepaint() {
-    std::future<void> future = std::async(std::launch::async, [&](){
-        // TODO: RenderObject
-    });
-    return future;
-}
-std::string RendererBinding::_debugCollectRenderTrees() {
-    if (renderViews.empty()) {
-        return "No render tree root was added to the binding.";
-    }
-    std::string res = "";
-    for (auto& it : renderViews) {
-        RenderView* renderView = it.second;
-        // [TODO] RenderObject::toStringDeep
-        // res += renderView->toStringDeep();
-        res += "\n\n";
-    }
-    return res;
-}
+
 void RendererBinding::drawFrame() {
     _rootPipelineOwner.flushLayout();
     _rootPipelineOwner.flushCompositingBits();
     _rootPipelineOwner.flushPaint();
-    if (sendFramesToEngine()) {
-        for (auto& it : renderViews) {
+    if (_sendFramesToEngine) {
+        for (auto& it : _viewIdToRenderView) {
             RenderView* view = it.second;
             view->compositeFrame();
         }
@@ -157,10 +181,67 @@ void RendererBinding::drawFrame() {
         _firstFrameSent = true;
     }
 }
-bool RendererBinding::sendFramesToEngine() {
-    return _firstFrameSent || _firstFrameDeferredCount == 0;
+
+std::future<void> RendererBinding::performReassemble() {
+    std::future<void> future = std::async(std::launch::async, [this](){
+        BindingBase::performReassemble();
+        if (!kReleaseMode) {
+            std::cout << "Preparing Hot Reload (layout)" << std::endl;
+        }
+
+        // [TODO] try catch
+        for (auto it : _viewIdToRenderView) {
+            RenderView* renderView = it.second;
+            renderView->reassemble();
+        }
+
+        scheduleWarmUpFrame();
+    });
+
+    return future;
 }
+
+void RendererBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
+    auto it = _viewIdToRenderView.find(viewId);
+    if (it != _viewIdToRenderView.end()) {
+        it->second->hitTest(result, position);
+    }
+    
+    HitTestable::hitTestInView(result, position, viewId);
+}
+
+std::future<void> RendererBinding::_forceRepaint() {
+    std::future<void> future = std::async(std::launch::async, [this](){
+        std::function<void(std::shared_ptr<RenderObject>)> visitor;
+        visitor = [&visitor](std::shared_ptr<RenderObject> child) {
+            child->markNeedsPaint();
+            child->visitChildren(visitor);
+        };
+
+        for (auto renderView : getRenderViews()) {
+            renderView->visitChildren(visitor);
+        }
+    });
+
+    return future;
+}
+
+std::string RendererBinding::_debugCollectRenderTrees() {
+    if (_viewIdToRenderView.empty()) {
+        return "No render tree root was added to the binding.";
+    }
+    std::string res = "";
+    for (auto& it : _viewIdToRenderView) {
+        RenderView* renderView = it.second;
+        // [TODO] RenderObject::toStringDeep
+        // res += renderView->toStringDeep("", "", DiagnosticLevel::DEBUG);
+        res += "\n\n";
+    }
+    return res;
+}
+
 RendererBinding* RendererBinding::instance_ = nullptr;
+
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;
     if (kFlutterMemoryAllocationsEnabled) {
@@ -168,21 +249,38 @@ _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     }
     _binding->addSemanticsEnabledListener(notifyListeners);
 }
+
 _BindingPipelineManifold::~_BindingPipelineManifold() {
     dispose();
 }
+
 void _BindingPipelineManifold::requestVisualUpdate() {
     _binding->ensureVisualUpdate();
 }
+
 bool _BindingPipelineManifold::getSemanticsEnabled() const {
     return _binding->semanticsEnabled;
 }
+
 void _BindingPipelineManifold::dispose() {
     _binding->removeSemanticsEnabledListener(notifyListeners);
 }
 
-// [TODO]
 std::string _BindingPipelineManifold::toString() const {
     return "";
 }
+
+void _ReusableRenderView::prepareInitialFrame() {
+    if (_initialFramePrepared) {
+        return;
+    }
+    RenderView::prepareInitialFrame();
+    _initialFramePrepared = true;
+}
+
+void _ReusableRenderView::scheduleInitialSemantics() {
+    clearSemantics();
+    RenderObject::scheduleInitialSemantics();
+}
+
 } // namespace keels

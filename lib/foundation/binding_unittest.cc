@@ -11,15 +11,15 @@ public:
         return BindingType::FooBinding;
     }
 
-    static std::shared_ptr<FooBinding> getInstance() {
+    static FooBinding* getInstance() {
         
         return BindingBase::checkInstance(instance_);
     }
 
-    static std::shared_ptr<FooBinding> instance_;
+    static FooBinding* instance_;
 };
 
-std::shared_ptr<FooBinding> FooBinding::instance_ = nullptr;
+FooBinding* FooBinding::instance_ = nullptr;
 
 class FooLibraryBinding : public FooBinding {
 public:
@@ -27,7 +27,7 @@ public:
         return BindingType::FooLibraryBinding;
     }
 
-    static std::shared_ptr<FooBinding> ensureInitialized() {
+    static FooBinding* ensureInitialized() {
         if (!instance_) {
             new FooLibraryBinding();
         }
@@ -40,7 +40,7 @@ private:
     }
 
     void initInstances() {
-        instance_ = std::make_shared<FooLibraryBinding>(*this);
+        instance_ = this;
     }
 };
 

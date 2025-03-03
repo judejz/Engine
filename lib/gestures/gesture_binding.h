@@ -108,7 +108,7 @@ private:
     std::unordered_map<int, std::unique_ptr<PointerEventResampler>> _resamplers;
 };
 
-class GestureBinding : public BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
+class GestureBinding : public virtual BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
 public:
     GestureBinding(const GestureBinding&) = delete;
     GestureBinding& operator=(const GestureBinding&) = delete;
@@ -135,10 +135,10 @@ public:
     GestureArenaManager gestureArena = GestureArenaManager();
 
 protected:
+    GestureBinding();
     virtual SamplingClock* getDebugSamplingClock() const { return nullptr; }
  
 private:
-    GestureBinding();
     double _devicePixelRatioForView(int viewId);
     void _handlePointerDataPacket(const flutter::PointerDataPacket& packet);
     void _flushPointerEventQueue();

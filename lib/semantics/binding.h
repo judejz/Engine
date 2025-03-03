@@ -23,10 +23,12 @@ private:
     std::function<void()> onDispose_;
 };
 
-class SemanticsBinding : public BindingBase {
+class SemanticsBinding : public virtual BindingBase {
 public:
     // Singleton instance
     static SemanticsBinding& instance();
+    
+    SemanticsBinding();
 
     // Initializes instances and sets up platform dispatcher
     void initInstances() override;
@@ -56,7 +58,6 @@ public:
     int outstandingHandles() const;
 
 private:
-    SemanticsBinding();
     static SemanticsBinding* instance_;
 
     void handleSemanticsEnabledChanged();
