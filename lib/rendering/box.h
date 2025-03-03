@@ -796,7 +796,7 @@ public:
     ///    computation, call [getDistanceToActualBaseline] on the child (not
     ///    [computeDistanceToActualBaseline], the internal implementation, and not
     ///    [getDistanceToBaseline], the public entry point for this API).
-    virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) = 0;
+    virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) { return std::nullopt; }
 
     /// The box constraints most recently received from the parent.
     std::shared_ptr<const Constraints> constraints() const override;
@@ -1011,7 +1011,7 @@ public:
 
     /// Fills the diagnostic properties for this render box.
     // [TODO]: rely on DiagnosticPropertiesBuilder
-    // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
+    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
 
 protected:
     /// Called from [computeDryLayout] or [computeDryBaseline] within an assert if
@@ -1030,6 +1030,7 @@ protected:
     ///    to compute the dry layout.
     // [TODO]: debug info is not supported for now
     // bool debugCannotComputeDryLayout(const std::string& reason = "", const FlutterError& error = FlutterError());
+    std::optional<Size> _size;
 
 private:
     template <typename Input, typename Output>
@@ -1090,7 +1091,6 @@ private:
 
     std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
     static int _debugIntrinsicsDepth;
-    std::optional<Size> _size;
     int _debugActivePointers = 0;
     bool _computingThisDryLayout = false;
     bool _computingThisDryBaseline = false;
