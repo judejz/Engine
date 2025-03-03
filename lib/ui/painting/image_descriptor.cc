@@ -4,6 +4,8 @@
 
 #include "flutter/lib/ui/painting/image_descriptor.h"
 
+#include <algorithm>
+#include <cstdint>
 #include "flutter/fml/build_config.h"
 #include "flutter/fml/logging.h"
 #include "flutter/fml/trace_event.h"
@@ -135,11 +137,12 @@ void ImageDescriptor::initRaw(Dart_Handle descriptor_handle,
   descriptor->AssociateWithDartWrapper(descriptor_handle);
 }
 
-fml::RefPtr<ImageDescriptor>  ImageDescriptor::initRaw2(const fml::RefPtr<ImmutableBuffer>& data,
-                               int width,
-                               int height,
-                               int row_bytes,
-                               int pixel_format) {
+fml::RefPtr<ImageDescriptor> ImageDescriptor::initRaw2(
+    const fml::RefPtr<ImmutableBuffer>& data,
+    int width,
+    int height,
+    int row_bytes,
+    int pixel_format) {
   SkColorType color_type = kUnknown_SkColorType;
   SkAlphaType alpha_type = kPremul_SkAlphaType;
   switch (static_cast<PixelFormat>(pixel_format)) {
@@ -178,13 +181,35 @@ void ImageDescriptor::instantiateCodec(Dart_Handle codec_handle,
 }
 
 fml::RefPtr<flutter::Codec> ImageDescriptor::instantiateCodec2(
-    int target_width,
-    int target_height) {
+    std::optional<int64_t> target_width,
+    std::optional<int64_t> target_height) {
+  if (target_width.has_value() && target_width.value() <= 0) {
+    target_width = std::nullopt;
+  }
+  if (target_height.has_value() && target_height.value() <= 0) {
+    target_height = std::nullopt;
+  }
+
+  if (!target_width.has_value() && !target_height.has_value()) {
+    target_width = width();
+    target_height = height();
+  } else if (!target_width.has_value() && target_height.has_value()) {
+    target_width = static_cast<int>(std::round(
+        target_height.value() * (static_cast<double>(width()) / height())));
+  } else if (!target_height.has_value() && target_width.has_value()) {
+    target_height =
+        target_width.value() / (static_cast<double>(width()) / height());
+  }
+
+  assert(target_width.has_value());
+  assert(target_height.has_value());
+
   fml::RefPtr<Codec> ui_codec;
   if (!generator_ || generator_->GetFrameCount() == 1) {
     ui_codec = fml::MakeRefCounted<SingleFrameCodec>(
-        static_cast<fml::RefPtr<ImageDescriptor>>(this), target_width,
-        target_height);
+        static_cast<fml::RefPtr<ImageDescriptor>>(this),
+        static_cast<uint32_t>(target_width.value()),
+        static_cast<uint32_t>(target_height.value()));
   } else {
     ui_codec = fml::MakeRefCounted<MultiFrameCodec>(generator_);
   }

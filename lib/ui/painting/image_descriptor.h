@@ -61,17 +61,17 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
                       int height,
                       int row_bytes,
                       PixelFormat pixel_format);
-
   static fml::RefPtr<ImageDescriptor> initRaw2(
       const fml::RefPtr<ImmutableBuffer>& data,
       int width,
       int height,
-      int row_bytes, //default is -1
+      int row_bytes,  // default is -1
       int pixel_format);
 
   /// @brief  Associates a flutter::Codec object with the dart.ui Codec handle.
   void instantiateCodec(Dart_Handle codec, int target_width, int target_height);
-  fml::RefPtr<Codec> instantiateCodec2(int target_width, int target_height);
+  fml::RefPtr<Codec> instantiateCodec2(std::optional<int64_t> target_width,
+                                       std::optional<int64_t> target_height);
 
   /// @brief  The width of this image, EXIF oriented if applicable.
   int width() const { return image_info_.width(); }

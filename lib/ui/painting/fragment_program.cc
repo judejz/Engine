@@ -141,6 +141,10 @@ void FragmentProgram::Create(Dart_Handle wrapper) {
   res->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<FragmentProgram> FragmentProgram::Create2() {
+  return fml::MakeRefCounted<FragmentProgram>();
+}
+
 FragmentProgram::FragmentProgram() = default;
 
 FragmentProgram::~FragmentProgram() = default;

@@ -100,6 +100,14 @@ bool _matrix4IsValid(const keels::Matrix4& matrix4) {
   return true;
 }
 
+bool _matrix4IsValid(const std::vector<double>& matrix4) {
+  // assert(matrix4.size() == 16 && "Matrix4 must have 16 entries.");
+  for (double x : matrix4) {
+    assert(std::isfinite(matrix4[x]) && "Matrix4 entries must be finite.");
+  }
+  return true;
+}
+
 bool _radiusIsValid(const keels::Radius& radius) {
   assert(!radius.hasNaN() && "Radius argument contained a NaN value.");
   return true;
@@ -921,7 +929,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
 }
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
-    fml::RefPtr<ImmutableBuffer> buffer,
+    fml::RefPtr<::flutter::ImmutableBuffer> buffer,
     std::optional<int64_t> targetWidth,
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
@@ -948,15 +956,15 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetWidth,
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
-  auto buffer = ImmutableBuffer::init2(list);
-  return instantiateImageCodecFromBuffer(buffer, targetWidth, targetHeight,
-                                         allowUpscaling);
+  auto buffer = ::keels::ImmutableBuffer::fromUint8List(list);
+  return instantiateImageCodecFromBuffer(buffer.get(), targetWidth,
+                                         targetHeight, allowUpscaling);
 };
 
 std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec) {
   std::promise<FrameInfo> promise;
   std::future<FrameInfo> future = promise.get_future();
-  
+
   std::string decodeError;
   codec->getNextFrame2([&promise, &decodeError](fml::RefPtr<_Image> image,
                                                 int64_t durationMilliseconds,
@@ -1011,11 +1019,11 @@ void decodeImageFromPixels(const Uint8List& pixels,
     assert(allowUpscaling || targetHeight <= height);
   }
 
-  auto bufferFuture = ImmutableBuffer::init2(pixels);
+  auto bufferFuture = ::keels::ImmutableBuffer::fromUint8List(pixels);
 
   fml::RefPtr<flutter::ImageDescriptor> descriptor =
       flutter::ImageDescriptor::initRaw2(
-          bufferFuture, width, height,
+          bufferFuture.get(), width, height,
           rowBytes.has_value() ? rowBytes.value() : -1,
           static_cast<int64_t>(format));
 
@@ -1035,7 +1043,7 @@ void decodeImageFromPixels(const Uint8List& pixels,
 
   codec->dispose();
   descriptor->dispose();
-  bufferFuture->dispose();
+  bufferFuture.get()->dispose();
   callback(frameInfoFuture.get().getImage().get());
 }
 
@@ -1660,4 +1668,170 @@ void PictureRasterizationException::constructMessage() {
   }
   message_ = buffer.str();
 }
+
+fml::RefPtr<::flutter::CanvasGradient> UIGradient::linear(
+    const Offset& from,
+    const Offset& to,
+    std::vector<Color> colors,
+    std::optional<std::vector<float>> colorStops,
+    TileMode tileMode,
+    std::optional<std::vector<double>> matrix4) {
+  assert(_offsetIsValid(from));
+  assert(_offsetIsValid(to));
+  assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));
+  _validateColorStops(colors, colorStops);
+  std::vector<float> endPointsBuffer = _encodeTwoPoints(from, to);
+  std::vector<int32_t> colorsBuffer = _encodeColorList(colors);
+  std::vector<float> colorStopsBuffer =
+      colorStops.has_value() ? colorStops.value() : std::vector<float>{};
+  auto gradient = ::flutter::CanvasGradient::Create2();
+  gradient->initLinear2(
+      endPointsBuffer, colorsBuffer, colorStopsBuffer,
+      static_cast<int>(tileMode),
+      matrix4.has_value() ? matrix4.value() : std::vector<double>{});
+  return gradient;
+}
+
+fml::RefPtr<::flutter::CanvasGradient> UIGradient::radial(
+    const Offset& center,
+    double radius,
+    std::vector<Color> colors,
+    std::optional<std::vector<float>> colorStops,
+    TileMode tileMode,
+    std::optional<std::vector<double>> matrix4,
+    std::optional<Offset> focal,
+    double focalRadius) {
+  assert(_offsetIsValid(center));
+  assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));
+  _validateColorStops(colors, colorStops);
+  std::vector<int32_t> colorsBuffer = _encodeColorList(colors);
+  std::optional<std::vector<float>> colorStopsBuffer = colorStops;
+  if (focal == std::nullopt || (focal == center && focalRadius == 0.0)) {
+    auto gradient = ::flutter::CanvasGradient::Create2();
+    gradient->initRadial2(
+        center.dx(), center.dy(), focalRadius, colorsBuffer,
+        colorStopsBuffer.has_value() ? colorStopsBuffer.value()
+                                     : std::vector<float>{},
+        static_cast<int>(tileMode),
+        matrix4.has_value() ? matrix4.value() : std::vector<double>{});
+    return gradient;
+  } else {
+    assert(center != Offset::zero || focal.value() != Offset::zero);
+    auto gradient = ::flutter::CanvasGradient::Create2();
+    gradient->initTwoPointConical2(
+        focal.value().dx(), focal.value().dy(), focalRadius, center.dx(),
+        center.dy(), radius, colorsBuffer,
+        colorStopsBuffer.has_value() ? colorStopsBuffer.value()
+                                     : std::vector<float>{},
+        static_cast<int>(tileMode),
+        matrix4.has_value() ? matrix4.value() : std::vector<double>{});
+    return gradient;
+  }
+}
+
+fml::RefPtr<::flutter::CanvasGradient> UIGradient::sweep(
+    const Offset& center,
+    double radius,
+    std::vector<Color> colors,
+    std::optional<std::vector<float>> colorStops,
+    TileMode tileMode,
+    double startAngle,
+    double endAngle,
+    std::optional<std::vector<double>> matrix4) {
+  assert(_offsetIsValid(center));
+  assert(startAngle < endAngle);
+  assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));
+  _validateColorStops(colors, colorStops);
+  auto colorsBuffer = _encodeColorList(colors);
+  auto colorStopsBuffer =
+      colorStops == std::nullopt ? std::vector<float>{} : colorStops.value();
+  auto gradient = ::flutter::CanvasGradient::Create2();
+  gradient->initSweep2(
+      center.dx(), center.dy(), colorsBuffer, colorStopsBuffer,
+      static_cast<int>(tileMode), startAngle, endAngle,
+      matrix4.has_value() ? matrix4.value() : std::vector<double>{});
+  return gradient;
+}
+
+void UIGradient::_validateColorStops(
+    std::vector<Color> colors,
+    std::optional<std::vector<float>> colorStops) {
+  if (colorStops == std::nullopt) {
+    if (colors.size() != 2) {
+      // throw std::invalid_argument(
+      //     "'colors' must have length 2 if 'colorStops' is omitted.");
+      return;
+    }
+  } else {
+    if (colors.size() != colorStops.value().size()) {
+      // throw std::invalid_argument(
+      //     "'colors' and colorStops' arguments must have equal
+      //     length.");
+      return;
+    }
+  }
+}
+
+std::future<fml::RefPtr<::flutter::ImmutableBuffer>>
+ImmutableBuffer::fromUint8List(const std::vector<uint8_t>& list) {
+  auto instance = ::flutter::ImmutableBuffer::Create(list.size());
+  std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
+  std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
+      promise.get_future();
+  instance->init2(list,
+                  [&instance, &promise]() { promise.set_value(instance); });
+  return future;
+}
+
+std::string ImmutableBuffer::urlEncode(const std::string& str) {
+  std::ostringstream encodedStream;
+  for (char c : str) {
+    if (isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') {
+      encodedStream << c;  // Safe characters
+    } else {
+      encodedStream << "%" << std::setw(2) << std::setfill('0') << std::hex
+                    << (int)c;  // Encode others
+    }
+  }
+  return encodedStream.str();
+}
+
+std::future<fml::RefPtr<::flutter::ImmutableBuffer>> ImmutableBuffer::fromAsset(
+    const std::string& assetKey) {
+  std::string encodedKey = ImmutableBuffer::urlEncode(assetKey);
+  auto instance = ::flutter::ImmutableBuffer::Create(0);
+  std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
+  std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
+      promise.get_future();
+  instance->initFromAsset2(encodedKey, [&instance, &promise](int length) {
+    if (length == -1) {
+      promise.set_exception(
+          std::make_exception_ptr(std::runtime_error("Asset not found")));
+    } else {
+      instance->setLength(length);
+      promise.set_value(instance);
+    }
+  });
+  return future;
+}
+
+std::future<fml::RefPtr<::flutter::ImmutableBuffer>>
+ImmutableBuffer::fromFilePath(const std::string& path) {
+  auto instance = ::flutter::ImmutableBuffer::Create(0);
+  std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
+  std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
+      promise.get_future();
+
+  instance->initFromFile2(path, [&instance, &promise](int length) {
+    if (length == -1) {
+      promise.set_exception(
+          std::make_exception_ptr(std::runtime_error("Asset not found")));
+    } else {
+      instance->setLength(length);
+      promise.set_value(instance);
+    }
+  });
+  return future;
+}
+
 }  // namespace keels
