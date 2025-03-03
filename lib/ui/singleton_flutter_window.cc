@@ -193,7 +193,7 @@ void SingletonFlutterWindow::setOnPlatformMessage(const PlatformMessageCallback&
     platformDispatcher.setOnPlatformMessage(cb);
 }
 
-auto window = std::make_unique<SingletonFlutterWindow>();
+auto window = std::make_shared<SingletonFlutterWindow>();
 
 
 }

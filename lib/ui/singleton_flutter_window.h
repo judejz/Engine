@@ -432,7 +432,7 @@ public:
 };
 
 #ifndef FLUTTER_LIB_UI_SINGLETON_FLUTTER_WINDOW_CC_ 
-extern std::unique_ptr<SingletonFlutterWindow> window;
+extern std::shared_ptr<SingletonFlutterWindow> window;
 #endif
 
 }

@@ -1,6 +1,9 @@
 #ifndef FLUTTER_LIB_FOUNDATION_OBJECT_H_
 #define FLUTTER_LIB_FOUNDATION_OBJECT_H_
 
+#include <string>
+#include <memory>
+
 namespace keels {
     // TODO not support RTTI, class should implement getType() func
     template <typename T>
