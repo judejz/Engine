@@ -44,7 +44,7 @@ std::string TextParentData::toString() const {
 
 // Sets up the parent data for the given child.
 // [FIXME] : dynamic_pointer_cast可能没开rtti，暂时用虚函数getType()判断
-void RenderInlineChildrenContainerDefaults::setupParentData(std::shared_ptr<RenderObject> child) {
+void RenderInlineChildrenContainerDefaults::setupParentData(const std::shared_ptr<RenderObject>& child) {
     if (child->parentData->getType() != "TextParentData") {
         child->parentData = std::make_shared<TextParentData>();
     }

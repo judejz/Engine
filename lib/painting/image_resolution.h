@@ -9,7 +9,8 @@
 #include <cassert>
 #include <algorithm>
 #include <memory>
-#include "flutter/lib/painting/imageProvider.h"
+
+#include "imageProvider.h"
 
 namespace keels {
 class AssetBundle {

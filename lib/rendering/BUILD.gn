@@ -61,6 +61,10 @@ source_set("rendering") {
     "viewport_offset.cc",
     "layout_helper.h",
     "layout_helper.cc",
+    "proxy_box.h",
+    "proxy_box.cc",
+    "shifted_box.h",
+    "shifted_box.cc"
   ]
 
   public_configs = [ "//flutter:config" ]
