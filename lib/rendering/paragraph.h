@@ -18,6 +18,7 @@
 // #include "flutter/lib/painting/strut_style.h"
 #include "flutter/lib/painting/inline_span.h" // InlineSpanSemanticsInformation
 #include "flutter/lib/painting/text_painter.h" // PlaceholderDimensions TextBaseline PlaceholderAlignment
+#include "layout_helper.h"
 
 namespace keels {
 using _WordBoundaryRecord = std::pair<TextPosition, TextPosition>;
@@ -112,8 +113,6 @@ public:
 ///    [WidgetSpan]s from an [InlineSpan] tree.
 class RenderInlineChildrenContainerDefaults : public RenderBox, public ContainerRenderObjectMixin<RenderBox, TextParentData> {
 public:
-    using ChildLayouter = std::function<Size(std::shared_ptr<RenderBox>, const BoxConstraints&)>;
-
     // Sets up the parent data for the given child.
     // [TODO] : 原签名: void setupParentData(RenderBox child)
     void setupParentData(std::shared_ptr<RenderObject> child) override;
@@ -175,7 +174,6 @@ class _SelectableFragment : public Selectable {};
 
 /// A render object that displays a paragraph of text.
 // [TODO] : 去掉了ContainerRenderObjectMixin<RenderBox, TextParentData>和RenderBox
-class RelayoutWhenSystemFontsChangeMixin{};
 class RenderParagraph : public RenderInlineChildrenContainerDefaults, public RelayoutWhenSystemFontsChangeMixin {
 public:
     /// Creates a paragraph render object.
@@ -326,7 +324,7 @@ public:
     /// Used to test this object. Not for use in production.
     bool getDebugHasOverflowShader();
 
-    // void systemFontsDidChange() override; // 继承RelayoutWhenSystemFontsChangeMixin
+    void systemFontsDidChange() override; // 继承RelayoutWhenSystemFontsChangeMixin
 
     Size computeDryLayout(const Constraints& constraints) override;
 
@@ -396,16 +394,14 @@ public:
     /// This returns the [TextPainter.size] of the underlying [TextPainter].
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // Size getTextSize() const;
+    Size getTextSize();
     
     /// Whether the text was truncated or ellipsized as laid out.
     ///
     /// This returns the [TextPainter.didExceedMaxLines] of the underlying [TextPainter].
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // bool getDidExceedMaxLines() const;
+    bool getDidExceedMaxLines();
 
     void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
 
@@ -482,7 +478,7 @@ private:
     // 
     double _adjustMaxWidth(double maxWidth) const;
     // 
-    void _layoutTextWithConstraints(BoxConstraints& constraints);
+    void _layoutTextWithConstraints(const BoxConstraints& constraints);
 
     // Intrinsics cannot be calculated without a full layout for
     // alignments that require the baseline (baseline, aboveBaseline,
