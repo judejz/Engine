@@ -4,6 +4,8 @@
 #include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
 #include "flutter/lib/painting/clip.h"
+#include "flutter/lib/scheduler/binding.h"
+#include "flutter/lib/painting/binding.h"
 
 namespace keels {
 
@@ -2554,5 +2556,67 @@ std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> 
 DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
     : DiagnosticsProperty<bool>("debugCreator", value) {}
 
+
+void RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange() {
+    _renderObject->markNeedsLayout();
+}
+
+// [TODO] : SchedulerBinding.instance和scheduleFrameCallback暂未实现
+void RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() {
+    // [TODO] : SchedulerBinding.instance暂未实现
+    assert(
+        SchedulerBinding::getInstance().getSchedulerPhase() == SchedulerPhase::IDLE &&
+        "RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() called during an invalid phase."
+    );
+
+    if (_hasPendingSystemFontsDidChangeCallBack) {
+        return;
+    }
+
+    _hasPendingSystemFontsDidChangeCallBack = true;
+
+    SchedulerBinding::getInstance().scheduleFrameCallback([this](Duration timeStamp) {
+        assert(_hasPendingSystemFontsDidChangeCallBack);
+        _hasPendingSystemFontsDidChangeCallBack = false;
+
+        assert(
+            _renderObject->attached() || (_renderObject->getDebugDisposed() != std::nullopt ? _renderObject->getDebugDisposed() : true) &&
+            "Object is detached but not disposed."
+        );
+
+        if (_renderObject->attached()) {
+            systemFontsDidChange();
+        }
+    });
+}
+
+void RelayoutWhenSystemFontsChangeMixin::attach(PipelineOwner* owner) {
+    // Call the base class implementation.
+    _renderObject->attach(owner);
+
+    // If there's a pending callback, it implies this node was detached
+    // between the idle phase and the next transientCallbacks phase. The tree
+    // cannot be mutated between those two phases, so this should never happen.
+    assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+    // [TODO] : depend on class PaintingBinding
+    // Register the listener for system fonts changes.
+    // PaintingBinding::getInstance().systemFonts().addListener([this]() {
+    //     _scheduleSystemFontsUpdate();
+    // });
+}
+
+void RelayoutWhenSystemFontsChangeMixin::detach() {
+    assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+    // [TODO] : depend on class PaintingBinding
+    // Remove the listener for system fonts changes.
+    // PaintingBinding::getInstance().systemFonts().removeListener([this]() {
+    //     _scheduleSystemFontsUpdate();
+    // });
+
+    // Call the base class implementation.
+    _renderObject->detach();
+}
 } // namespace keels
 

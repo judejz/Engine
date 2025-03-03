@@ -46,7 +46,7 @@ public:
     /// See also:
     ///
     ///  * [dryLayoutChild], which does not perform a real layout of the child.
-    static Size layoutChild(std::shared_ptr<RenderBox> child, std::shared_ptr<BoxConstraints> constraints);
+    static Size layoutChild(std::shared_ptr<RenderBox> child, const BoxConstraints& constraints);
 };
 }  // namespace keels
 
