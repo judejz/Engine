@@ -57,7 +57,7 @@ namespace keels {
 
         void adoptChild(std::shared_ptr<AbstractNode> child) {
             assert(!child->getParent().has_value());
-            assert([](){
+            assert([&](){
                 std::shared_ptr<AbstractNode> node = std::shared_ptr<AbstractNode>(this);
                 while (node -> getParent().has_value()) {
                     node = node -> getParent().value();
