@@ -1864,6 +1864,50 @@ public:
 protected:
     std::shared_ptr<ChildType> _child;
 };
+
+/// Mixin for [RenderObject] that will call [systemFontsDidChange] whenever the
+/// system fonts change.
+///
+/// System fonts can change when the OS installs or removes a font. Use this
+/// mixin if the [RenderObject] uses [TextPainter] or [Paragraph] to correctly
+/// update the text when it happens.
+// [TODO] 组合RenderObject而不是继承
+class RelayoutWhenSystemFontsChangeMixin {
+public:
+    explicit RelayoutWhenSystemFontsChangeMixin(RenderObject* renderObject)
+        : _renderObject(renderObject) {
+        assert(_renderObject != nullptr);
+    }
+
+protected:
+    /// A callback that is called when system fonts have changed.
+    ///
+    /// The framework defers the invocation of the callback to the
+    /// [SchedulerPhase.transientCallbacks] phase to ensure that the
+    /// [RenderObject]'s text layout is still valid when user interactions are in
+    /// progress (which usually take place during the [SchedulerPhase.idle] phase).
+    ///
+    /// By default, [markNeedsLayout] is called on the [RenderObject]
+    /// implementing this mixin.
+    ///
+    /// Subclass should override this method to clear any extra cache that depend
+    /// on font-related metrics.
+    virtual void systemFontsDidChange();
+
+    /// Attaches the object to the pipeline owner.
+    void attach(PipelineOwner* owner);
+
+    /// Detaches the object from the pipeline owner.
+    void detach();
+
+private:
+    /// Schedules a system fonts update callback.
+    void _scheduleSystemFontsUpdate();
+
+    bool _hasPendingSystemFontsDidChangeCallBack = false;
+
+    RenderObject* _renderObject;
+};
 } // namespace keels
 
 namespace std {

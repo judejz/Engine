@@ -2,7 +2,8 @@
 #include "flutter/lib/gestures/tap.h"
 #include "flutter/lib/gestures/multitap.h"
 #include "flutter/lib/gestures/long_press.h"
-#include "layout_helper.h"
+#include "flutter/lib/painting/text_span.h"
+#include "debug.h"
 
 namespace keels {
 PlaceholderSpanIndexSemanticsTag::PlaceholderSpanIndexSemanticsTag(int64_t index)
@@ -127,7 +128,6 @@ void RenderInlineChildrenContainerDefaults::paintInlineChildren(PaintingContext&
 }
 
 // Performs a hit test on each inline child.
-// [TODO] : depend on BoxHitTestResult
 bool RenderInlineChildrenContainerDefaults::hitTestInlineChildren(BoxHitTestResult& result, const Offset& position) {
     for (auto child = getFirstChild(); child != nullptr; child = childAfter(child)) {
         auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
@@ -165,27 +165,26 @@ RenderParagraph::RenderParagraph(
     std::vector<std::shared_ptr<RenderBox>> children,
     std::shared_ptr<Color> selectionColor,
     std::shared_ptr<SelectionRegistrar> registrar
-) {
+) : RelayoutWhenSystemFontsChangeMixin(this) {
     assert(text->debugAssertIsValid());
     assert(maxLines > 0);
     assert(textScaler == TextScaler::noScaling || textScaleFactor == 1.0);
     _softWrap = softWrap;
     _overflow = overflow;
     _selectionColor = selectionColor;
-    // [TODO] : depend on TextPainter
-    _textPainter = std::make_shared<TextPainter>();
-    // _textPainter = std::make_shared<TextPainter>(
-    //     text,
-    //     textAlign,
-    //     textDirection,
-    //     *textScaler == TextScaler::noScaling ? std::make_shared<LinearTextScaler>(textScaleFactor) : textScaler, // [TODO] : cunyi
-    //     maxLines,
-    //     overflow == TextOverflow::ELLIPSIS ? _kEllipsis : "",
-    //     locale,
-    //     strutStyle,
-    //     textWidthBasis,
-    //     textHeightBehavior
-    // );
+    _textPainter = std::make_shared<TextPainter>(
+        text,
+        textAlign,
+        std::make_shared<TextDirection>(textDirection),
+        1.0,
+        textScaler == TextScaler::noScaling ? static_cast<TextScaler*>(new LinearTextScaler(textScaleFactor)) : textScaler,
+        std::make_shared<int64_t>(maxLines),
+        overflow == TextOverflow::ELLIPSIS ? std::make_shared<std::string>(_kEllipsis) : nullptr,
+        locale,
+        strutStyle,
+        textWidthBasis,
+        textHeightBehavior
+    );
     addAll(children);
     this->setRegistrar(registrar);
 }
@@ -266,7 +265,7 @@ void RenderParagraph::setRegistrar(std::shared_ptr<SelectionRegistrar> value) {
 }
 
 bool RenderParagraph::alwaysNeedsCompositing() const {
-    return !_lastSelectableFragments.empty();  // [TODO] : cunyi
+    return !_lastSelectableFragments.empty();
 }
 
 // [TODO] : depend on _SelectableFragment
@@ -334,8 +333,7 @@ void RenderParagraph::setOverflow(TextOverflow value) {
         return;
     }
     _overflow = value;
-    std::string els = value == TextOverflow::ELLIPSIS ? _kEllipsis : "";
-    _textPainter->setEllipsis(std::make_shared<std::string>(els)); // [TODO] : cunyi
+    _textPainter->setEllipsis(value == TextOverflow::ELLIPSIS ? std::make_shared<std::string>(_kEllipsis) : nullptr);
     markNeedsLayout();
 }
 
@@ -344,7 +342,7 @@ double RenderParagraph::getTextScaleFactor() const {
 }
 
 void RenderParagraph::setTextScaleFactor(double value) {
-    setTextScaler(new LinearTextScaler(value));  // [TODO] : cunyi
+    setTextScaler(new LinearTextScaler(value));
 }
 
 TextScaler* RenderParagraph::getTextScaler() const {
@@ -365,7 +363,7 @@ std::shared_ptr<int64_t> RenderParagraph::getMaxLines() const {
 }
 
 void RenderParagraph::setMaxLines(std::shared_ptr<int64_t> value) {
-    assert(value == 0 || value > 0);  // [TODO] : cunyi
+    assert(value || *value > 0);
     if (_textPainter->getMaxLines() == value) {
         return;
     }
@@ -437,94 +435,81 @@ void RenderParagraph::setSelectionColor(std::shared_ptr<Color> value) {
     _selectionColor = value;
     // [TODO] : depend on _SelectableFragment
     // if (!_lastSelectableFragments.empty() && std::any_of(_lastSelectableFragments.begin(), _lastSelectableFragments.end(), [](std::shared_ptr<_SelectableFragment> fragment) {
-    //     return fragment->getValue().hasSelection();  // [TODO] : cunyi
+    //     return fragment->getValue().hasSelection();
     // })) {
     //     RenderObject::markNeedsPaint();
     // }
 }
 
-// [TODO] : depend on getOffsetForCaret()
 Offset RenderParagraph::_getOffsetForPosition(TextPosition position) {
     return getOffsetForCaret(position, Rect::zero) + Offset(0, getFullHeightForCaret(position));
 }
 
-// [TODO] : depend on TextPainter minIntrinsicWidth
 double RenderParagraph::computeMinIntrinsicWidth(double height) {
-    // if (!_canComputeIntrinsics()) {
-    //     return 0.0;
-    // }
-    // auto placeholderDimensions = layoutInlineChildren(
-    //     std::numeric_limits<double>::infinity(),
-    //     // Height and baseline is irrelevant as all text will be laid
-    //     // out in a single line. Therefore, using 0.0 as a dummy for the height.
-    //     [](std::shared_ptr<RenderBox> child, BoxConstraints constraints) {
-    //         return Size(child->getMinIntrinsicWidth(std::numeric_limits<double>::infinity()), 0.0);
-    //     }
-    // );
+    if (!_canComputeIntrinsics()) {
+        return 0.0;
+    }
+    auto placeholderDimensions = layoutInlineChildren(
+        std::numeric_limits<double>::infinity(),
+        [](std::shared_ptr<RenderBox> child, BoxConstraints constraints) {
+            return Size(child->getMinIntrinsicWidth(std::numeric_limits<double>::infinity()), 0.0);
+        }
+    );
 
-    // // [TODO] : cunyi
-    // _textIntrinsicsCache->setPlaceholderDimensions(placeholderDimensions);
-    // _textIntrinsicsCache->layout();
-    // return _textIntrinsicsCache->minIntrinsicWidth;
-    return 0.0;
+    _textIntrinsicsCache->setPlaceholderDimensions(placeholderDimensions);
+    _textIntrinsicsCache->layout();
+    return _textIntrinsicsCache->minIntrinsicWidth();
 }
 
-// [TODO] : depend on TextPainter maxIntrinsicWidth
 double RenderParagraph::computeMaxIntrinsicWidth(double height) {
-    // if (!_canComputeIntrinsics()) {
-    //     return 0.0;
-    // }
-    // auto placeholderDimensions = layoutInlineChildren(
-    //     std::numeric_limits<double>::infinity(),
-    //     [](std::shared_ptr<RenderBox> child, BoxConstraints constraints) {
-    //         return Size(child->getMaxIntrinsicWidth(std::numeric_limits<double>::infinity()), 0.0);
-    //     }
-    // );
-    // // [TODO] : cunyi
-    // _textIntrinsicsCache->setPlaceholderDimensions(placeholderDimensions);
-    // return _textIntrinsicsCache->layout().maxIntrinsicWidth;
-    return 0.0;
+    if (!_canComputeIntrinsics()) {
+        return 0.0;
+    }
+    auto placeholderDimensions = layoutInlineChildren(
+        std::numeric_limits<double>::infinity(),
+        // Height and baseline is irrelevant as all text will be laid
+        // out in a single line. Therefore, using 0.0 as a dummy for the height.
+        [](std::shared_ptr<RenderBox> child, BoxConstraints constraints) {
+            return Size(child->getMaxIntrinsicWidth(std::numeric_limits<double>::infinity()), 0.0);
+        }
+    );
+
+    _textIntrinsicsCache->setPlaceholderDimensions(placeholderDimensions);
+    _textIntrinsicsCache->layout();
+    return _textIntrinsicsCache->maxIntrinsicWidth();
 }
 
-// [TODO] : depend on TextPainter and ChildLayoutHelper
 double RenderParagraph::_computeIntrinsicHeight(double width) {
-    // if (!_canComputeIntrinsics()) {
-    //     return 0.0;
-    // }
+    if (!_canComputeIntrinsics()) {
+        return 0.0;
+    }
 
-    // // [TODO] : cunyi
-    // _textIntrinsicsCache->setPlaceholderDimensions(layoutInlineChildren(width, ChildLayoutHelper::dryLayoutChild));
-    // return _textIntrinsicsCache->layout(width, _adjustMaxWidth(width)).height;
-    return 0.0;
+    _textIntrinsicsCache->setPlaceholderDimensions(layoutInlineChildren(width, ChildLayoutHelper::dryLayoutChild));
+    _textIntrinsicsCache->layout(width, _adjustMaxWidth(width));
+    return _textIntrinsicsCache->height();
 }
 
-// [TODO] : depend on _computeIntrinsicHeight()
 double RenderParagraph::computeMinIntrinsicHeight(double width) {
-    // return _computeIntrinsicHeight(width);
-    return 0.0;
+    return _computeIntrinsicHeight(width);
 }
 
-// [TODO] : depend on _computeIntrinsicHeight()
 double RenderParagraph::computeMaxIntrinsicHeight(double width) {
-    // return _computeIntrinsicHeight(width);
-    return 0.0;
+    return _computeIntrinsicHeight(width);
 }
 
-// [TODO] : depend on TextPainter
 std::optional<double> RenderParagraph::computeDistanceToActualBaseline(TextBaseline baseline) {
-    // assert(!debugNeedsLayout()); // 暂时不知道定义在哪
-    // assert(constraints.debugAssertIsValid());
-    // Constraints curConstraint = constraints();
-    // BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-    // _layoutTextWithConstraints(boxConstraint);
-    // // [TODO] :(garyq): Since our metric for ideographic baseline is currently
-    // // inaccurate and the non-alphabetic baselines are based off of the
-    // // alphabetic baseline, we use the alphabetic for now to produce correct
-    // // layouts. We should eventually change this back to pass the `baseline`
-    // // property when the ideographic baseline is properly implemented
-    // // (https://github.com/flutter/flutter/issues/22625).
-    // return _textPainter->computeDistanceToActualBaseline(TextBaseline::alphabetic);
-    return 0.0;
+    assert(!debugNeedsLayout());  // RenderObject
+    assert(constraints()->debugAssertIsValid());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    // [TODO] :(garyq): Since our metric for ideographic baseline is currently
+    // inaccurate and the non-alphabetic baselines are based off of the
+    // alphabetic baseline, we use the alphabetic for now to produce correct
+    // layouts. We should eventually change this back to pass the `baseline`
+    // property when the ideographic baseline is properly implemented
+    // (https://github.com/flutter/flutter/issues/22625).
+    return _textPainter->computeDistanceToActualBaseline(TextBaseline::ALPHABETIC);
 }
 
 bool RenderParagraph::_canComputeDryLayoutForInlineWidgets() {
@@ -545,7 +530,7 @@ bool RenderParagraph::_canComputeDryLayoutForInlineWidgets() {
             default:
                 break;
         }
-        return tmp;  // cunyi
+        return tmp;
     });
 }
 
@@ -562,22 +547,22 @@ bool RenderParagraph::hitTestSelf(const Offset& position) {
     return true;
 }
 
-// [TODO] : depend on class TextPainter
+// [TODO] : depend on class TextPainter.getClosestGlyphForOffset
 bool RenderParagraph::hitTestChildren(BoxHitTestResult& result, const Offset& position) {
-//     auto glyph = _textPainter->getClosestGlyphForOffset(position);
-//     // The hit-test can't fall through the horizontal gaps between visually
-//     // adjacent characters on the same line, even with a large letter-spacing or
-//     // text justification, as graphemeClusterLayoutBounds.width is the advance
-//     // width to the next character, so there's no gap between their
-//     // graphemeClusterLayoutBounds rects.
-//     auto spanHit = glyph && glyph->graphemeClusterLayoutBounds.contains(position)
-//         ? _textPainter->getText()->getSpanForPosition(TextPosition(glyph->graphemeClusterCodeUnitRange.start))
-//         : nullptr;
-//     if (spanHit && spanHit->isHitTestTarget()) { // [TODO] : cunyi
-//         result.add(HitTestEntry(spanHit));
-//         return true;
-//     }
-//     return hitTestInlineChildren(result, position);
+    // auto glyph = _textPainter->getClosestGlyphForOffset(position);
+    // // The hit-test can't fall through the horizontal gaps between visually
+    // // adjacent characters on the same line, even with a large letter-spacing or
+    // // text justification, as graphemeClusterLayoutBounds.width is the advance
+    // // width to the next character, so there's no gap between their
+    // // graphemeClusterLayoutBounds rects.
+    // auto spanHit = glyph && glyph->graphemeClusterLayoutBounds.contains(position)
+    //     ? _textPainter->getText()->getSpanForPosition(TextPosition(glyph->graphemeClusterCodeUnitRange.start))
+    //     : nullptr;
+    // if (spanHit && spanHit->isHitTestTarget()) {
+    //     result.add(HitTestEntry(spanHit));
+    //     return true;
+    // }
+    // return hitTestInlineChildren(result, position);
     return true;
 }
 
@@ -585,11 +570,10 @@ bool RenderParagraph::getDebugHasOverflowShader() {
     return _overflowShader != nullptr;
 }
 
-// [TODO] : RelayoutWhenSystemFontsChangeMixin and TextPainter
-// void RenderParagraph::systemFontsDidChange() {
-//     RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange();
-//     _textPainter->markNeedsLayout();
-// }
+void RenderParagraph::systemFontsDidChange() {
+    RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange();
+    _textPainter->markNeedsLayout();
+}
 
 Size RenderParagraph::computeDryLayout(const Constraints& constraints) {
     if (!_canComputeIntrinsics()) {
@@ -602,86 +586,93 @@ Size RenderParagraph::computeDryLayout(const Constraints& constraints) {
     const BoxConstraints& boxConstraints = static_cast<const BoxConstraints&>(constraints);
     _getTextIntrinsics()->setPlaceholderDimensions(layoutInlineChildren(boxConstraints.maxWidth, ChildLayoutHelper::dryLayoutChild));
     _getTextIntrinsics()->layout(boxConstraints.minWidth, _adjustMaxWidth(boxConstraints.maxWidth));
-    // Size size = _getTextIntrinsics()->getSize(); [TODO]: depend on class TextPainter
-    Size size = Size();
+    Size size = _getTextIntrinsics()->size();
     return boxConstraints.constrain(size);
 }
 
-// [TODO] : ChildLayoutHelper
+// [TODO] : depend on ui.Gradient.linear()
 void RenderParagraph::performLayout() {
-//     auto constraints = this->constraints;
-//     _placeholderDimensions = layoutInlineChildren(constraints.maxWidth, ChildLayoutHelper::layoutChild);
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
-//     positionInlineChildren(_textPainter->getInlinePlaceholderBoxes());
+    auto constraints = this->constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(constraints);
+    _placeholderDimensions = layoutInlineChildren(boxConstraint->maxWidth, ChildLayoutHelper::layoutChild);
+    _layoutTextWithConstraints(*boxConstraint);
+    positionInlineChildren(_textPainter->getInlinePlaceholderBoxes());
 
-//     // We grab _textPainter.size and _textPainter.didExceedMaxLines here because
-//     // assigning to `size` will trigger us to validate our intrinsic sizes,
-//     // which will change _textPainter's layout because the intrinsic size
-//     // calculations are destructive. Other _textPainter state will also be
-//     // affected. See also RenderEditable which has a similar issue.
-//     auto textSize = _textPainter->getSize();
-//     auto textDidExceedMaxLines = _textPainter->didExceedMaxLines();
-//     size = constraints.constrain(textSize);
+    // We grab _textPainter.size and _textPainter.didExceedMaxLines here because
+    // assigning to `size` will trigger us to validate our intrinsic sizes,
+    // which will change _textPainter's layout because the intrinsic size
+    // calculations are destructive. Other _textPainter state will also be
+    // affected. See also RenderEditable which has a similar issue.
+    auto textSize = _textPainter->size();
+    auto textDidExceedMaxLines = _textPainter->getDidExceedMaxLines();
+    setSize(boxConstraint->constrain(textSize));
 
-//     bool didOverflowHeight = size.height < textSize.height || textDidExceedMaxLines;
-//     bool didOverflowWidth = size.width < textSize.width;
-//     // TODO(abarth): We're only measuring the sizes of the line boxes here. If
-//     // the glyphs draw outside the line boxes, we might think that there isn't
-//     // visual overflow when there actually is visual overflow. This can become
-//     // a problem if we start having horizontal overflow and introduce a clip
-//     // that affects the actual (but undetected) vertical overflow.
-//     bool hasVisualOverflow = didOverflowWidth || didOverflowHeight;
-//     if (hasVisualOverflow) {
-//         switch (_overflow) {
-//             case TextOverflow::visible:
-//                 _needsClipping = false;
-//                 _overflowShader = nullptr;
-//                 break;
-//             case TextOverflow::clip:
-//             case TextOverflow::ellipsis:
-//                 _needsClipping = true;
-//                 _overflowShader = nullptr;
-//                 break;
-//             case TextOverflow::fade: {
-//                 _needsClipping = true;
-//                 auto fadeSizePainter = TextPainter(
-//                     std::make_shared<TextSpan>(_textPainter->getText()->getStyle(), "\u2026"),
-//                     _textPainter->getTextDirection(),
-//                     _textPainter->getTextScaler(),
-//                     _textPainter->getLocale()
-//                 );
-//                 fadeSizePainter->layout();
-//                 if (didOverflowWidth) {
-//                     auto fadeStart = _textPainter->getTextDirection() == TextDirection::rtl
-//                         ? fadeSizePainter->getWidth()
-//                         : size.width - fadeSizePainter->getWidth();
-//                     auto fadeEnd = _textPainter->getTextDirection() == TextDirection::rtl
-//                         ? 0.0
-//                         : size.width;
-//                     _overflowShader = ui::Gradient::linear(
-//                         Offset(fadeStart, 0.0),
-//                         Offset(fadeEnd, 0.0),
-//                         {Color(0xFFFFFFFF), Color(0x00FFFFFF)}
-//                     );
-//                 } else {
-//                     auto fadeEnd = size.height;
-//                     auto fadeStart = fadeEnd - fadeSizePainter->getHeight() / 2.0;
-//                     _overflowShader = ui::Gradient::linear(
-//                         Offset(0.0, fadeStart),
-//                         Offset(0.0, fadeEnd),
-//                         {Color(0xFFFFFFFF), Color(0x00FFFFFF)}
-//                     );
-//                 }
-//                 fadeSizePainter->dispose();
-//                 break;
-//             }
-//         }
-//     } else {
-//         _needsClipping = false;
-//         _overflowShader = nullptr;
-//     }
+    bool didOverflowHeight = getSize().height() < textSize.height() || textDidExceedMaxLines;
+    bool didOverflowWidth = getSize().width() < textSize.width();
+    // TODO(abarth): We're only measuring the sizes of the line boxes here. If
+    // the glyphs draw outside the line boxes, we might think that there isn't
+    // visual overflow when there actually is visual overflow. This can become
+    // a problem if we start having horizontal overflow and introduce a clip
+    // that affects the actual (but undetected) vertical overflow.
+    bool hasVisualOverflow = didOverflowWidth || didOverflowHeight;
+    if (hasVisualOverflow) {
+        switch (_overflow) {
+            case TextOverflow::VISIBLE:
+                _needsClipping = false;
+                _overflowShader = nullptr;
+                break;
+            case TextOverflow::CLIP:
+            case TextOverflow::ELLIPSIS:
+                _needsClipping = true;
+                _overflowShader = nullptr;
+                break;
+            case TextOverflow::FADE: {
+                _needsClipping = true;
+                auto fadeSizePainter = TextPainter(
+                    std::make_shared<TextSpan>(
+                        "\u2026",
+                        std::nullopt,
+                        _textPainter->getText()->style()),
+                    TextAlign::START,
+                    _textPainter->getTextDirection(),
+                    1.0,
+                    _textPainter->getTextScaler(),
+                    nullptr,
+                    nullptr,
+                    _textPainter->getLocale()
+                );
+                fadeSizePainter.layout();
+                if (didOverflowWidth) {
+                    auto fadeStart = *(_textPainter->getTextDirection()) == TextDirection::RTL
+                        ? fadeSizePainter.width()
+                        : getSize().width() - fadeSizePainter.width();
+                    auto fadeEnd = *(_textPainter->getTextDirection()) == TextDirection::RTL
+                        ? 0.0
+                        : getSize().width();
+                    // [TODO] : depend on ui.Gradient.linear(UIGradient没有该静态方法)
+                    // _overflowShader = Gradient::linear(
+                    //     Offset(fadeStart, 0.0),
+                    //     Offset(fadeEnd, 0.0),
+                    //     {Color(0xFFFFFFFF), Color(0x00FFFFFF)}
+                    // );
+                } else {
+                    auto fadeEnd = getSize().height();
+                    auto fadeStart = fadeEnd - fadeSizePainter.height() / 2.0;
+                    // [TODO] : depend on ui.Gradient.linear(UIGradient没有该静态方法)
+                    // _overflowShader = Gradient::linear(
+                    //     Offset(0.0, fadeStart),
+                    //     Offset(0.0, fadeEnd),
+                    //     {Color(0xFFFFFFFF), Color(0x00FFFFFF)}
+                    // );
+                }
+                fadeSizePainter.dispose();
+                break;
+            }
+        }
+    } else {
+        _needsClipping = false;
+        _overflowShader = nullptr;
+    }
 }
 
 // [TODO]: RenderBox虚继承RenderObject，无法使用static_cast，
@@ -690,115 +681,116 @@ void RenderParagraph::applyPaintTransform(RenderObject* child, Matrix4& transfor
     defaultApplyPaintTransform(child, transform);
 }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on class _SelectableFragment
 void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
-//     // Text alignment only triggers repaint so it's possible the text layout has
-//     // been invalidated but performLayout wasn't called at this point. Make sure
-//     // the TextPainter has a valid layout.
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
-//     assert([&] {
-//         if (debugRepaintTextRainbowEnabled) {
-//             auto paint = Paint();
-//             paint->setColor(debugCurrentRepaintColor.toColor());
-//             context.canvas->drawRect(offset & getSize(), paint);
-//         }
-//         return true;
-//     }());
+    // Text alignment only triggers repaint so it's possible the text layout has
+    // been invalidated but performLayout wasn't called at this point. Make sure
+    // the TextPainter has a valid layout.
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    assert([&] {
+        if (debugRepaintTextRainbowEnabled) {
+            auto paint = Paint();
+            paint.setColor(std::make_shared<Color>(debugCurrentRepaintColor.toColor()));
+            context.getCanvas().drawRect2(offset & getSize(), paint);
+        }
+        return true;
+    }());
 
-//     if (_needsClipping) {
-//         auto bounds = offset & getSize();
-//         if (_overflowShader) {
-//             // This layer limits what the shader below blends with to be just the
-//             // text (as opposed to the text and its background).
-//             context.getCanvas().saveLayer(bounds, Paint());
-//         } else {
-//             context.getCanvas().save();
-//         }
-//         context.getCanvas().clipRect(bounds); // [TODO] : 定义不同
-//     }
+    if (_needsClipping) {
+        auto bounds = offset & getSize();
+        if (_overflowShader) {
+            // This layer limits what the shader below blends with to be just the
+            // text (as opposed to the text and its background).
+            context.getCanvas().saveLayer2(bounds, Paint());
+        } else {
+            context.getCanvas().save();
+        }
+        context.getCanvas().clipRect2(bounds, 1);  // [TODO] : clipRect2函数第二个参数应该是可选
+    }
 
-//     if (!_lastSelectableFragments.empty()) {
-//         for (const auto& fragment : _lastSelectableFragments) {
-//             fragment->paint(context, offset);
-//         }
-//     }
+    // [TODO] : depend on class _SelectableFragment
+    // if (!_lastSelectableFragments.empty()) {
+    //     for (const auto& fragment : _lastSelectableFragments) {
+    //         fragment->paint(context, offset);
+    //     }
+    // }
 
-//     _textPainter->paint(context.getCanvas(), offset);
+    _textPainter->paint(context.getCanvas(), offset);
 
-//     paintInlineChildren(context, offset);
+    paintInlineChildren(context, offset);
 
-//     if (_needsClipping) {
-//         if (_overflowShader) {
-//             context.getCanvas()->translate(offset.dx(), offset.dy());
-//             auto paint = Paint();
-//             paint->setBlendMode(BlendMode::modulate);
-//             paint->setShader(_overflowShader);
-//             context.getCanvas().drawRect(Offset::zero & getSize(), paint);
-//         }
-//         context.getCanvas().restore();
-//     }
+    if (_needsClipping) {
+        if (_overflowShader) {
+            context.getCanvas().translate(offset.dx(), offset.dy());
+            auto paint = Paint();
+            paint.setBlendMode(BlendMode::MODULATE);
+            paint.setShader(_overflowShader);
+            context.getCanvas().drawRect2(Offset::zero & getSize(), paint);
+        }
+        context.getCanvas().restore();
+    }
 }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getOffsetForCaret
 Offset RenderParagraph::getOffsetForCaret(TextPosition position, Rect caretPrototype) {
-//     assert(!debugNeedsLayout());
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
-//     return _textPainter->getOffsetForCaret(position, caretPrototype);
+    // assert(!debugNeedsLayout());
+    // auto curConstraint = constraints();
+    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    // _layoutTextWithConstraints(*boxConstraint);
+    // return _textPainter->getOffsetForCaret(position, caretPrototype);
     return Offset();
 }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getFullHeightForCaret
 double RenderParagraph::getFullHeightForCaret(TextPosition position) {
 //     assert(!debugNeedsLayout());
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
+//     auto curConstraint = constraints();
+    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+//     _layoutTextWithConstraints(*boxConstraint);
 //     return _textPainter->getFullHeightForCaret(position, Rect::zero);
     return 0.0;
 }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getBoxesForSelection
 std::vector<TextBox> RenderParagraph::getBoxesForSelection(
     TextSelection selection,
     BoxHeightStyle boxHeightStyle,
     BoxWidthStyle boxWidthStyle
 ) const {
     // assert(!debugNeedsLayout());
-    // Constraints curConstraint = constraints();
-    // BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-    // _layoutTextWithConstraints(boxConstraint);
+    // auto curConstraint = constraints();
+    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    // _layoutTextWithConstraints(*boxConstraint);
     // return _textPainter->getBoxesForSelection(selection, boxHeightStyle, boxWidthStyle);
     return {};
 }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getPositionForOffset
 // TextPosition RenderParagraph::getPositionForOffset(Offset offset) {
 //     assert(!debugNeedsLayout());
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
+    // auto curConstraint = constraints();
+    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+//     _layoutTextWithConstraints(*boxConstraint);
 //     return _textPainter->getPositionForOffset(offset);
 // }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getWordBoundary
 // TextRange RenderParagraph::getWordBoundary(TextPosition position) {
 //     assert(!debugNeedsLayout());
-//     Constraints curConstraint = constraints();
-//     BoxConstraints& boxConstraint = static_cast<BoxConstraints&>(curConstraint);
-//     _layoutTextWithConstraints(boxConstraint);
+    // auto curConstraint = constraints();
+    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+//     _layoutTextWithConstraints(*boxConstraint);
 //     return _textPainter->getWordBoundary(position);
 // }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getLineBoundary
 // TextRange RenderParagraph::_getLineAtOffset(TextPosition position) {
 //     return _textPainter->getLineBoundary(position);
 // }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on _getTextPositionVertical
 // TextPosition RenderParagraph::_getTextPositionAbove(TextPosition position) {
 //     // -0.5 of preferredLineHeight points to the middle of the line above.
 //     double preferredLineHeight = _textPainter->getPreferredLineHeight();
@@ -806,32 +798,30 @@ std::vector<TextBox> RenderParagraph::getBoxesForSelection(
 //     return _getTextPositionVertical(position, verticalOffset);
 // }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on _getTextPositionVertical
 // TextPosition RenderParagraph::_getTextPositionBelow(TextPosition position) {
-//      // 1.5 of preferredLineHeight points to the middle of the line below.
+//     // 1.5 of preferredLineHeight points to the middle of the line below.
 //     double preferredLineHeight = _textPainter->getPreferredLineHeight();
 //     double verticalOffset = 1.5 * preferredLineHeight;
 //     return _getTextPositionVertical(position, verticalOffset);
 // }
 
-// [TODO] : depend on TextPainter
+// [TODO] : depend on TextPainter.getOffsetForCaret
 // TextPosition RenderParagraph::_getTextPositionVertical(TextPosition position, double verticalOffset) {
 //     Offset caretOffset = _textPainter->getOffsetForCaret(position, Rect::zero);
 //     Offset caretOffsetTranslated = caretOffset.translate(0.0, verticalOffset);
 //     return _textPainter->getPositionForOffset(caretOffsetTranslated);
 // }
 
-// [TODO] : depend on TextPainter
-// Size RenderParagraph::getTextSize() const {
-//     assert(!debugNeedsLayout());
-//     return _textPainter->getSize();
-// }
+Size RenderParagraph::getTextSize() {
+    assert(!debugNeedsLayout());
+    return _textPainter->size();
+}
 
-// [TODO] : depend on TextPainter
-// bool RenderParagraph::getDidExceedMaxLines() const {
-//     assert(!debugNeedsLayout());
-//     return _textPainter->didExceedMaxLines();
-// }
+bool RenderParagraph::getDidExceedMaxLines() {
+    assert(!debugNeedsLayout());
+    return _textPainter->getDidExceedMaxLines();
+}
 
 void RenderParagraph::describeSemanticsConfiguration(SemanticsConfiguration& config) {
     RenderBox::describeSemanticsConfiguration(config);
@@ -862,8 +852,10 @@ void RenderParagraph::describeSemanticsConfiguration(SemanticsConfiguration& con
         config.explicitChildNodes = true;
         config.setIsSemanticBoundary(true);
     } else if (needsChildConfigurationsDelegate) {
-        // [TODO] : 非静态函数不能直接给setChildConfigurationsDelegate
-        // config.setChildConfigurationsDelegate(_childSemanticsConfigurationsDelegate);
+        // [TODO] : 非静态函数不能直接给setChildConfigurationsDelegate，使用Lambda函数
+        config.setChildConfigurationsDelegate([this](std::vector<std::shared_ptr<SemanticsConfiguration>> value) {
+            return this->_childSemanticsConfigurationsDelegate(value);
+        });
     } else {
         if (_cachedAttributedLabels.empty()) {
             std::ostringstream buffer;
@@ -1016,7 +1008,12 @@ void RenderParagraph::assembleSemanticsNode(SemanticsNode& node, SemanticsConfig
             }
             auto rect = rects.front().toRect();
             currentDirection = rects.front().direction;
-            for (const auto& textBox : rects) {  // [TODO] :
+            int64_t cnt = 0;
+            for (const auto& textBox : rects) {  // rects.skip(1)
+                cnt++;
+                if (cnt == 1) {
+                    continue;
+                }
                 rect = rect.expandToInclude(textBox.toRect());
                 currentDirection = textBox.direction;
             }
@@ -1121,7 +1118,7 @@ void RenderParagraph::_updateSelectionRegistrarSubscription() {
 }
 
 void RenderParagraph::_removeSelectionRegistrarSubscription() {
-    if (!_registrar || !_lastSelectableFragments.empty()) {
+    if (!_registrar || _lastSelectableFragments.empty()) {
         return;
     }
     for (const auto& fragment : _lastSelectableFragments) {
@@ -1155,7 +1152,7 @@ void RenderParagraph::_removeSelectionRegistrarSubscription() {
 // }
 
 void RenderParagraph::_disposeSelectableFragments() {
-    if (!_lastSelectableFragments.empty()) {
+    if (_lastSelectableFragments.empty()) {
         return;
     }
     for (const auto& fragment : _lastSelectableFragments) {
@@ -1165,10 +1162,10 @@ void RenderParagraph::_disposeSelectableFragments() {
 }
 
 double RenderParagraph::_adjustMaxWidth(double maxWidth) const {
-    return _softWrap || (_overflow == TextOverflow::ELLIPSIS ? maxWidth : std::numeric_limits<double>::infinity());
+    return getSoftWrap() || (getOverflow() == TextOverflow::ELLIPSIS ? maxWidth : std::numeric_limits<double>::infinity());
 }
 
-void RenderParagraph::_layoutTextWithConstraints(BoxConstraints& constraints) {
+void RenderParagraph::_layoutTextWithConstraints(const BoxConstraints& constraints) {
     std::optional<std::vector<PlaceholderDimensions>> optVec = std::make_optional(_placeholderDimensions);
     _textPainter->setPlaceholderDimensions(optVec);
     _textPainter->layout(constraints.minWidth, _adjustMaxWidth(constraints.maxWidth));

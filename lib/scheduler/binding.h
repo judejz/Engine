@@ -3,25 +3,35 @@
 
 namespace keels {
 
+enum class SchedulerPhase {
+    IDLE,
+    TRANSIENTCALLBACKS,
+    MIDFRAMEMICROTASKS,
+    PERSISTENTCALLBACKS,
+    POSTFRAMECALLBACKS
+};
+
 class SchedulerBinding : public BindingBase {
 public:
     using FrameCallback = std::function<void(Duration)>;
-    void addPersistentFrameCallback(FrameCallback callback) {
-        _persistentCallbacks.push_back(callback);
-    }
-    void addPostFrameCallback(FrameCallback callback, std::string debugLabel = "callback") {
-        // TODO
-    }
-    void ensureVisualUpdate() {
-        // TODO
-    }
-    void scheduleForcedFrame() {
-        // TODO
-    }
-    void scheduleWarmUpFrame() {
-        // TODO
-    }
+    void initInstances() override;
+
+    static SchedulerBinding& getInstance();
+
+    int scheduleFrameCallback(FrameCallback callback, bool rescheduling = false);
+
+    SchedulerPhase getSchedulerPhase();
+
+    void addPersistentFrameCallback(FrameCallback callback);
+    void addPostFrameCallback(FrameCallback callback, std::string debugLabel = "callback");
+    void ensureVisualUpdate();
+    void scheduleForcedFrame();
+    void scheduleWarmUpFrame();
     std::vector<FrameCallback> _persistentCallbacks;
+
+private:
+    static SchedulerBinding* _instance;
+    SchedulerPhase _schedulerPhase = SchedulerPhase::IDLE;
 };
 
 }
