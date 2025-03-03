@@ -26,7 +26,12 @@ namespace flutter {
 /// argument. No Dart side calls are provided to do so.
 class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
  public:
+  ImmutableBuffer(int length) : _length(length) {};
   ~ImmutableBuffer() override;
+
+  static fml::RefPtr<ImmutableBuffer> Create(int length) {
+    return fml::MakeRefCounted<ImmutableBuffer>(length);
+  }
 
   /// Initializes a new ImmutableData from a Dart Uint8List.
   ///
@@ -40,8 +45,9 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   static Dart_Handle init(Dart_Handle buffer_handle,
                           Dart_Handle data,
                           Dart_Handle callback_handle);
-                          
-  static fml::RefPtr<flutter::ImmutableBuffer> init2(const std::vector<uint8_t>& data);
+
+  static std::string init2(const std::vector<uint8_t>& data,
+                           std::function<void(void)> callback);
 
   /// Initializes a new ImmutableData from an asset matching a provided
   /// asset string.
@@ -57,6 +63,8 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   static Dart_Handle initFromAsset(Dart_Handle buffer_handle,
                                    Dart_Handle asset_name_handle,
                                    Dart_Handle callback_handle);
+  static std::string initFromAsset2(std::string asset_name,
+                                    std::function<void(int)> callback);
 
   /// Initializes a new ImmutableData from an File path.
   ///
@@ -71,6 +79,8 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   static Dart_Handle initFromFile(Dart_Handle buffer_handle,
                                   Dart_Handle file_path_handle,
                                   Dart_Handle callback_handle);
+  static std::string initFromFile2(std::string file_path,
+                                   std::function<void(int)> callback);
 
   /// The length of the data in bytes.
   size_t length() const {
@@ -91,10 +101,14 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
     ClearDartWrapper();
   }
 
+  void setLength(int length) { _length = length; }
+  int getLength() const { return _length; }
+
  private:
   explicit ImmutableBuffer(sk_sp<SkData> data) : data_(std::move(data)) {}
 
   sk_sp<SkData> data_;
+  int _length;
 
   static sk_sp<SkData> MakeSkDataWithCopy(const void* data, size_t length);
 
