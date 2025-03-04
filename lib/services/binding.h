@@ -1,5 +1,5 @@
-#ifndef BINDING_H
-#define BINDING_H
+#ifndef FLUTTER_LIB_SERVICES_BINDING_H
+#define FLUTTER_LIB_SERVICES_BINDING_H
 
 #include <memory>
 #include <string>
@@ -63,4 +63,4 @@ public:
 };
 }
 
-#endif // BINDING_H
+#endif // FLUTTER_LIB_SERVICES_BINDING_H

@@ -25,8 +25,6 @@ source_set("gestures") {
     "force_press.h",
     "gesture_binding.cc",
     "gesture_binding.h",
-    "gesture_detector.cc",
-    "gesture_detector.h",
     "gesture_settings.cc",
     "gesture_settings.h",
     "hit_test.cc",
@@ -102,7 +100,6 @@ if (enable_unittests) {
 
       # "ut/velocity_tracker_unittests.cc",
       "ut/gesture_arena_unittest.cc",
-      "ut/gesture_detector_unittests.cc",
       "ut/gesture_hit_test_unittest.cc",
       "ut/gesture_pointer_router_unittests.cc",
       "ut/gesture_pointer_signal_resolver_unittests.cc",
