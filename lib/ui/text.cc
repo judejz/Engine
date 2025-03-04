@@ -1159,6 +1159,10 @@ bool TextPosition::operator==(const TextPosition& other) const {
   return offset == other.offset && affinity == other.affinity;
 }
 
+bool TextPosition::operator!=(const TextPosition& other) const {
+  return !(offset == other.offset && affinity == other.affinity);
+}
+
 size_t TextPosition::hashCode() const {
   size_t hash = 0;
   hash ^= std::hash<int>{}(offset);

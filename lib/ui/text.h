@@ -468,6 +468,8 @@ class TextPosition {
   // Equality operator
   bool operator==(const TextPosition& other) const;
 
+  bool operator!=(const TextPosition& other) const;
+
   // Hash code function (mimicking Dart's hashCode)
   size_t hashCode() const;
 
