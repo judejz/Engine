@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/ui/pointer.h"
 #include "velocity_tracker.h"

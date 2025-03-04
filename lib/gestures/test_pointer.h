@@ -8,7 +8,7 @@
 #include <future>
 #include "events.h"
 #include "hit_test.h"
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 
 namespace keels {

@@ -8,7 +8,7 @@
 #include "curves.h"
 #include "tween.h"
 
-#include "duration.h"
+#include "flutter/lib/base/duration.h"
 
 namespace keels {
 

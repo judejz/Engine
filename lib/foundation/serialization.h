@@ -12,6 +12,8 @@
 namespace keels {
     class WriteBuffer {
     public:
+        // [TODO] data used in StandardMessageCodec::encodeMessage
+        std::vector<uint8_t> data;
         WriteBuffer(int64_t startCapacity = 8) : buffer_(startCapacity), eightBytes_(8), eightBytesAsList_(eightBytes_) {
             assert(startCapacity > 0);
         }

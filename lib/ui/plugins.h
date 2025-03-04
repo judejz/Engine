@@ -9,13 +9,14 @@
 
 namespace keels {
 
-struct FunctionHash {
-  template <typename R, typename... Args>
-  size_t operator()(const std::function<R(Args...)>& func) const {
-    return std::hash<void*>()(
-        reinterpret_cast<void*>(func.target<void (*)()>()));
-  }
-};
+// [TODO] "func.target<void (*)()>())" error
+// struct FunctionHash {
+//   template <typename R, typename... Args>
+//   size_t operator()(const std::function<R(Args...)>& func) const {
+//     return std::hash<void*>()(
+//         reinterpret_cast<void*>(func.target<void (*)()>()));
+//   }
+// };
 
 class CallbackHandle {
  public:
