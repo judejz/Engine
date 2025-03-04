@@ -186,7 +186,8 @@ class RenderParagraph;
 class _SelectableFragment : public Selectable,
                             public Diagnosticable,
                             public ChangeNotifier,
-                            public TextLayoutMetrics {
+                            public TextLayoutMetrics,
+                            public std::enable_shared_from_this<_SelectableFragment> {
 public:
     _SelectableFragment(
         RenderParagraph* paragraphParam,
@@ -203,13 +204,6 @@ public:
     const std::string fullText;
 
     std::shared_ptr<TextRange> range;
-
-    // [FIXME]: 因为ChangeNotifier类和Selectable同时都有继承的抽象类Listenable，ChangeNotifier实现了纯虚函数，但Selectable没有
-    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
-
-    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
-
-    std::string toString() const override;
 
     SelectionResult dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event) override;
 
@@ -231,13 +225,14 @@ public:
 
     std::shared_ptr<TextSelection> getLineAtOffset(const TextPosition& position) override;
 
-    std::shared_ptr<TextSelection> getTextPositionAbove(const TextPosition& position) override;
+    std::shared_ptr<TextPosition> getTextPositionAbove(const TextPosition& position) override;
 
-    std::shared_ptr<TextSelection> getTextPositionBelow(const TextPosition& position) override;
+    std::shared_ptr<TextPosition> getTextPositionBelow(const TextPosition& position) override;
 
     std::shared_ptr<TextRange> getWordBoundary(const TextPosition& position) override;
+
     // [TODO]: debug do not support now
-    // void debugFillProperties(DiagnosticPropertiesBuilder& properties) override;
+    // void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {}
 
     std::optional<TextPosition> _textSelectionStart;
 
@@ -266,17 +261,17 @@ private:
 
     SelectionResult _updateSelectionEdge(const Offset& globalPosition, bool isEnd);
 
-    TextPosition _closestWordBoundary(const _WordBoundaryRecord& wordBoundary, 
+    std::shared_ptr<TextPosition> _closestWordBoundary(const _WordBoundaryRecord& wordBoundary, 
                                      const TextPosition& position) const;
     std::shared_ptr<TextPosition> _updateSelectionStartEdgeByWord(
-        const _WordBoundaryRecord& wordBoundary,
+        std::optional<_WordBoundaryRecord> wordBoundary,
         std::shared_ptr<TextPosition> position,
         std::shared_ptr<TextPosition> existingSelectionStart,
         std::shared_ptr<TextPosition> existingSelectionEnd
     );
 
     std::shared_ptr<TextPosition> _updateSelectionEndEdgeByWord(
-        const _WordBoundaryRecord& wordBoundary,
+        std::optional<_WordBoundaryRecord> wordBoundary,
         std::shared_ptr<TextPosition> position,
         std::shared_ptr<TextPosition> existingSelectionStart,
         std::shared_ptr<TextPosition> existingSelectionEnd
@@ -284,9 +279,9 @@ private:
 
     SelectionResult _updateSelectionEdgeByWord(const Offset& globalPosition, bool isEnd);
 
-    TextPosition _clampTextPosition(const TextPosition& position);
+    std::shared_ptr<TextPosition> _clampTextPosition(const TextPosition& position);
 
-    void _setSelectionPosition(std::optional<TextPosition>& position, bool isEnd);
+    void _setSelectionPosition(std::optional<TextPosition> position, bool isEnd);
 
     SelectionResult _handleClearSelection();
 
@@ -331,8 +326,16 @@ private:
         bool below
     );
 
+    /// Whether the given text position is contained in current selection
+    /// range.
+    ///
+    /// The parameter `start` must be smaller than `end`.
     bool _positionIsWithinCurrentSelection(TextPosition position);
 
+    /// Compares two text positions.
+    ///
+    /// Returns 1 if `position` < `otherPosition`, -1 if `position` > `otherPosition`,
+    /// or 0 if they are equal.
     static int _compareTextPositions(TextPosition position, TextPosition otherPosition);
 };
 
@@ -578,6 +581,12 @@ public:
 
     std::shared_ptr<TextPainter> _textPainter;
 
+    TextRange _getLineAtOffset(TextPosition position);
+
+    TextPosition _getTextPositionAbove(TextPosition position);
+
+    TextPosition _getTextPositionBelow(TextPosition position);
+
 
     // std::vector<DiagnosticsNode*> debugDescribeChildren() override; // 继承ContainerRenderObjectMixin
 
@@ -661,12 +670,6 @@ private:
     std::unordered_map<std::shared_ptr<Key>, std::shared_ptr<SemanticsNode>> _cachedChildNodes;
 
     VoidCallback _createShowOnScreenFor(std::shared_ptr<Key> key);
-
-    TextRange _getLineAtOffset(TextPosition position);
-
-    TextPosition _getTextPositionAbove(TextPosition position);
-
-    TextPosition _getTextPositionBelow(TextPosition position);
 
     TextPosition _getTextPositionVertical(TextPosition position, double verticalOffset);
 };

@@ -4,6 +4,7 @@
 #include <iostream>
 #include <functional>
 #include "flutter/lib/ui/text_glyphinfo.h"
+#include "flutter/lib/services/text_layout_metrics.h" 
 
 namespace keels {
 
@@ -56,6 +57,28 @@ public:
     // std::optional<int64_t> getTrailingTextBoundaryAt(int64_t position) override;
     // std::shared_ptr<TextRange> getTextBoundaryAt(int64_t position) override;
 
+private:
+    const std::string _text;
+};
+
+class LineBoundary : public TextBoundary {
+public:
+    /// Creates a [LineBoundary] with the text and layout information.
+    explicit LineBoundary(std::shared_ptr<TextLayoutMetrics> textLayout);
+
+    std::shared_ptr<TextRange> getTextBoundaryAt(int64_t position) override;
+
+private:
+    std::shared_ptr<TextLayoutMetrics> _textLayout;
+};
+
+class DocumentBoundary final : public TextBoundary {
+public:
+    /// Creates a [DocumentBoundary] with the text.
+    explicit DocumentBoundary(const std::string& text);
+
+    std::optional<int64_t> getLeadingTextBoundaryAt(int64_t position) override;
+    std::optional<int64_t> getTrailingTextBoundaryAt(int64_t position) override;
 private:
     const std::string _text;
 };

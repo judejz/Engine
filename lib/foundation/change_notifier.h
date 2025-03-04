@@ -35,7 +35,7 @@ namespace keels {
 
 
     template <typename T>
-    class ValueListenable : public Listenable {
+    class ValueListenable : virtual public Listenable {
     public:
         ValueListenable() = default;
 
@@ -46,7 +46,7 @@ namespace keels {
 
     extern const std::string flutterFoundationLibrary;
 
-    class ChangeNotifier : public Listenable {
+    class ChangeNotifier : virtual public Listenable {
     public:
         ChangeNotifier() = default;
 
