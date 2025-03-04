@@ -21,7 +21,8 @@ PaintingBinding& PaintingBinding::getInstance() {
 }
 
 void PaintingBinding::initInstances() {
-   BindingBase::initInstances();
+    // [TODO] init instance
+    // BindingBase::initInstances();
     _imageCache = createImageCache();
     auto state = flutter::UIDartState::Current();
     
@@ -103,13 +104,13 @@ std::future<flutter::Codec> PaintingBinding::instantiateImageCodecFromBuffer(
 // }
 
 void PaintingBinding::evict(const std::string& asset) {
-    BindingBase::evict(asset);
+    ServicesBinding::evict(asset);
     imageCache().clear();
     imageCache().clearLiveImages();
 }
 
 void PaintingBinding::handleMemoryPressure() {
-    BindingBase::handleMemoryPressure();
+    ServicesBinding::handleMemoryPressure();
     imageCache().clear();
 }
 
@@ -118,7 +119,7 @@ Listenable& PaintingBinding::systemFonts() {
 }
 
 std::future<void> PaintingBinding::handleSystemMessage(const std::string& systemMessage) {
-    auto future = BindingBase::handleSystemMessage(systemMessage);
+    auto future = ServicesBinding::handleSystemMessage(systemMessage);
     future.wait();
     if (systemMessage == "fontsChange") {
         _systemFonts.notifyListeners();
@@ -128,11 +129,11 @@ std::future<void> PaintingBinding::handleSystemMessage(const std::string& system
 
 std::atomic_size_t _SystemFontsNotifier::_nextId{0};
 
-void _SystemFontsNotifier::addListener(const std::shared_ptr<std::function<void()>>& listener) {
-    _systemFontsCallbacks.push_back({_nextId++, listener});
+void _SystemFontsNotifier::addListener(const std::shared_ptr<VoidCallback>& listener) {
+    _systemFontsCallbacks.emplace_back(_SystemFontsNotifier::Listener{_nextId++, *listener});
 }
 
-void _SystemFontsNotifier::removeListener(const std::shared_ptr<std::function<void()>>& listener) {
+void _SystemFontsNotifier::removeListener(const std::shared_ptr<VoidCallback>& listener) {
     // _systemFontsCallbacks.erase(
     //     std::remove_if(_systemFontsCallbacks.begin(), _systemFontsCallbacks.end(),
     //         [&](const auto& item) {

@@ -189,6 +189,7 @@ source_set("flutter_ohos_sources") {
     "//flutter/lib/animation",
     "//flutter/lib/base",
     "//flutter/lib/cupertino",
+    "//flutter/lib/frontend",
     "//flutter/lib/foundation",
     "//flutter/lib/gestures",
     "//flutter/lib/material/animated_icons",
