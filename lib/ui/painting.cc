@@ -92,7 +92,7 @@ bool _offsetIsValid(const keels::Offset& offset) {
 }
 
 bool _matrix4IsValid(const keels::Matrix4& matrix4) {
-  // assert(matrix4.size() == 16 && "Matrix4 must have 16 entries.");
+  assert(matrix4.size() == 16);
   for (double x : matrix4) {
     for (double y : matrix4[x])
       assert(std::isfinite(matrix4[x][y]) && "Matrix4 entries must be finite.");
@@ -101,7 +101,7 @@ bool _matrix4IsValid(const keels::Matrix4& matrix4) {
 }
 
 bool _matrix4IsValid(const std::vector<double>& matrix4) {
-  // assert(matrix4.size() == 16 && "Matrix4 must have 16 entries.");
+  assert(matrix4.size() == 16);
   for (double x : matrix4) {
     assert(std::isfinite(matrix4[x]) && "Matrix4 entries must be finite.");
   }
@@ -1672,10 +1672,10 @@ void PictureRasterizationException::constructMessage() {
 fml::RefPtr<::flutter::CanvasGradient> UIGradient::linear(
     const Offset& from,
     const Offset& to,
-    std::vector<Color> colors,
-    std::optional<std::vector<float>> colorStops,
-    TileMode tileMode,
-    std::optional<std::vector<double>> matrix4) {
+    const std::vector<Color>& colors,
+    const std::optional<std::vector<float>>& colorStops,
+    const TileMode& tileMode,
+    const std::optional<std::vector<double>>& matrix4) {
   assert(_offsetIsValid(from));
   assert(_offsetIsValid(to));
   assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));
@@ -1695,11 +1695,11 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::linear(
 fml::RefPtr<::flutter::CanvasGradient> UIGradient::radial(
     const Offset& center,
     double radius,
-    std::vector<Color> colors,
-    std::optional<std::vector<float>> colorStops,
-    TileMode tileMode,
-    std::optional<std::vector<double>> matrix4,
-    std::optional<Offset> focal,
+    const std::vector<Color>& colors,
+    const std::optional<std::vector<float>>& colorStops,
+    const TileMode& tileMode,
+    const std::optional<std::vector<double>>& matrix4,
+    const std::optional<Offset>& focal,
     double focalRadius) {
   assert(_offsetIsValid(center));
   assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));
@@ -1732,12 +1732,12 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::radial(
 fml::RefPtr<::flutter::CanvasGradient> UIGradient::sweep(
     const Offset& center,
     double radius,
-    std::vector<Color> colors,
-    std::optional<std::vector<float>> colorStops,
-    TileMode tileMode,
+    const std::vector<Color>& colors,
+    const std::optional<std::vector<float>>& colorStops,
+    const TileMode& tileMode,
     double startAngle,
     double endAngle,
-    std::optional<std::vector<double>> matrix4) {
+    const std::optional<std::vector<double>>& matrix4) {
   assert(_offsetIsValid(center));
   assert(startAngle < endAngle);
   assert(matrix4 == std::nullopt || _matrix4IsValid(matrix4.value()));

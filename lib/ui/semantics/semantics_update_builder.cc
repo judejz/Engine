@@ -7,13 +7,13 @@
 #include <utility>
 
 #include "flutter/lib/ui/floating_point.h"
+#include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/skia/include/core/SkScalar.h"
 #include "third_party/tonic/converter/dart_converter.h"
 #include "third_party/tonic/dart_args.h"
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
-#include "flutter/lib/ui/semantics.h"
 
 namespace flutter {
 
@@ -26,11 +26,11 @@ void pushStringAttributes(
 }
 
 void pushStringAttributes(
-  StringAttributes& destination,
-  const std::vector<::keels::StringAttribute*>& native_attributes) {
-for (const auto& native_attribute : native_attributes) {
-  destination.push_back(native_attribute->GetAttribute());
-}
+    StringAttributes& destination,
+    const std::vector<::keels::StringAttribute*>& native_attributes) {
+  for (const auto& native_attribute : native_attributes) {
+    destination.push_back(native_attribute->GetAttribute());
+  }
 }
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, SemanticsUpdateBuilder);
@@ -206,10 +206,9 @@ void SemanticsUpdateBuilder::updateNode2(
     scalarTransform[i] = SafeNarrow(transform.data()[i]);
   }
   node.transform = SkM44::ColMajor(scalarTransform);
-  node.childrenInTraversalOrder =
-      std::vector<int32_t>(childrenInTraversalOrder.data(),
-                           childrenInTraversalOrder.data() +
-                               childrenInTraversalOrder.size());
+  node.childrenInTraversalOrder = std::vector<int32_t>(
+      childrenInTraversalOrder.data(),
+      childrenInTraversalOrder.data() + childrenInTraversalOrder.size());
   node.childrenInHitTestOrder = std::vector<int32_t>(
       childrenInHitTestOrder.data(),
       childrenInHitTestOrder.data() + childrenInHitTestOrder.size());

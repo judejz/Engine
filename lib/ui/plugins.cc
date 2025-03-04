@@ -1,8 +1,23 @@
 #include "plugins.h"
 
 namespace keels {
+
+std::unordered_map<CallbackPtr,
+                   std::shared_ptr<::keels::CallbackHandle>,
+                   CallbackHasher,
+                   CallbackEqual>
+    PluginUtilities::_forwardCache = {};
+std::unordered_map<CallbackHandle,
+                   std::shared_ptr<CallbackPtr>,
+                   CallbackHandle::Hash>
+    PluginUtilities::_backwardCache = {};
+
 bool CallbackHandle::operator==(const CallbackHandle& other) const {
   return _handle == other._handle;
+}
+
+CallbackHandle CallbackHandle::fromRawHandle(int handle) {
+  return CallbackHandle(handle);
 }
 
 int CallbackHandle::hashCode() {
@@ -10,24 +25,22 @@ int CallbackHandle::hashCode() {
 }
 
 std::shared_ptr<CallbackHandle> PluginUtilities::getCallbackHandle(
-    const std::function<void()>& callback) {
+    const CallbackPtr& callback) {
   auto it = _forwardCache.find(callback);
   if (it != _forwardCache.end()) {
     return it->second;
   }
-
-  int handle = FunctionHash()(callback);
-  auto newHandle = std::make_shared<CallbackHandle>(handle);
-  _forwardCache[callback] = newHandle;
-  return newHandle;
+  _forwardCache[callback] = nullptr;
+  return nullptr;
 }
 
-std::function<void()> PluginUtilities::getCallbackFromHandle(
+std::shared_ptr<CallbackPtr> PluginUtilities::getCallbackFromHandle(
     const CallbackHandle& handle) {
   auto it = _backwardCache.find(handle);
   if (it != _backwardCache.end()) {
     return it->second;
   }
+  _backwardCache[handle] = nullptr;
   return nullptr;
 }
 }  // namespace keels

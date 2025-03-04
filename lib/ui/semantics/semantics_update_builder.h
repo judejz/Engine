@@ -13,8 +13,8 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/tonic/typed_data/typed_list.h"
 
-namespace keels{
-  class StringAttribute;
+namespace keels {
+class StringAttribute;
 }
 
 namespace flutter {
@@ -76,43 +76,43 @@ class SemanticsUpdateBuilder
       const tonic::Int32List& childrenInHitTestOrder,
       const tonic::Int32List& customAccessibilityActions);
 
-      void updateNode2(
-        int id,
-        int flags,
-        int actions,
-        int maxValueLength,
-        int currentValueLength,
-        int textSelectionBase,
-        int textSelectionExtent,
-        int platformViewId,
-        int scrollChildren,
-        int scrollIndex,
-        double scrollPosition,
-        double scrollExtentMax,
-        double scrollExtentMin,
-        double left,
-        double top,
-        double right,
-        double bottom,
-        double elevation,
-        double thickness,
-        std::string identifier,
-        std::string label,
-        const std::vector<::keels::StringAttribute*>& labelAttributes,
-        std::string value,
-        const std::vector<::keels::StringAttribute*>& valueAttributes,
-        std::string increasedValue,
-        const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
-        std::string decreasedValue,
-        const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
-        std::string hint,
-        const std::vector<::keels::StringAttribute*>& hintAttributes,
-        std::string tooltip,
-        int textDirection,
-        const std::vector<double>& transform,
-        const std::vector<int32_t>& childrenInTraversalOrder,
-        const std::vector<int32_t>& childrenInHitTestOrder,
-        const std::vector<int32_t>& customAccessibilityActions);
+  void updateNode2(
+      int id,
+      int flags,
+      int actions,
+      int maxValueLength,
+      int currentValueLength,
+      int textSelectionBase,
+      int textSelectionExtent,
+      int platformViewId,
+      int scrollChildren,
+      int scrollIndex,
+      double scrollPosition,
+      double scrollExtentMax,
+      double scrollExtentMin,
+      double left,
+      double top,
+      double right,
+      double bottom,
+      double elevation,
+      double thickness,
+      std::string identifier,
+      std::string label,
+      const std::vector<::keels::StringAttribute*>& labelAttributes,
+      std::string value,
+      const std::vector<::keels::StringAttribute*>& valueAttributes,
+      std::string increasedValue,
+      const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
+      std::string decreasedValue,
+      const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
+      std::string hint,
+      const std::vector<::keels::StringAttribute*>& hintAttributes,
+      std::string tooltip,
+      int textDirection,
+      const std::vector<double>& transform,
+      const std::vector<int32_t>& childrenInTraversalOrder,
+      const std::vector<int32_t>& childrenInHitTestOrder,
+      const std::vector<int32_t>& customAccessibilityActions);
 
   void updateCustomAction(int id,
                           std::string label,
@@ -120,7 +120,7 @@ class SemanticsUpdateBuilder
                           int overrideId);
 
   void build(Dart_Handle semantics_update_handle);
-  
+
   // TODO: delete 2 in future
   fml::RefPtr<flutter::SemanticsUpdate> build2();
 
