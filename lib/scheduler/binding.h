@@ -1,3 +1,6 @@
+#ifndef FLUTTER_LIB_SCHEDULER_BINDING_H
+#define FLUTTER_LIB_SCHEDULER_BINDING_H
+
 #include <functional>
 #include "flutter/lib/foundation/binding.h"
 
@@ -34,3 +37,5 @@ private:
 };
 
 }
+
+#endif  // FLUTTER_LIB_SCHEDULER_BINDING_H

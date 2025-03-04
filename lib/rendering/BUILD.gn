@@ -41,6 +41,7 @@ source_set("rendering") {
     "box.h",
     "box.cc",
     "debug.h",
+    # "mock_check.cc",
     "view.h",
     "view.cc",
     "mouse_tracker.h",

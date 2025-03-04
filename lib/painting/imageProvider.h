@@ -47,7 +47,9 @@ public:
 
     virtual std::shared_ptr<ImageStream> resolve(const ImageConfiguration& configuration) = 0;
 
-    virtual std::future<std::string> obtainKey(const ImageConfiguration& configuration) = 0;
+    // [TODO] obtainKey has a different return type in AssetImage class, dart2cpp canot implement the function
+    // Because the definition of ImageProvider class is '@optionalTypeArgs' in dart
+    // virtual std::future<std::string> obtainKey(const ImageConfiguration& configuration) = 0;
 
     virtual std::shared_ptr<ImageStream> createStream(const ImageConfiguration& configuration) {
         return std::make_shared<ImageStream>();
@@ -71,7 +73,9 @@ public:
 
     std::shared_ptr<ImageStream> resolve(const ImageConfiguration& configuration) override;
 
-    std::future<std::string> obtainKey(const ImageConfiguration& configuration) override;
+    // [TODO] obtainKey has a different return type in AssetImage class, see the definition of ImageProvider class for details
+    // std::future<std::string> obtainKey(const ImageConfiguration& configuration) override;
+    std::future<std::string> obtainKey(const ImageConfiguration& configuration);
 
     void resolveStreamForKey(const ImageConfiguration& configuration, std::shared_ptr<ImageStream> stream, const std::string& key, std::function<void(std::exception_ptr)> handleError) override;
 

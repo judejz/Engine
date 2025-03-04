@@ -8,8 +8,10 @@
 #include <cassert>
 #include <iostream>
 #include <variant>
-#include "third_party/json/include/nlohmann/json.hpp"
+
 #include "message_codec.h"
+#include "flutter/lib/foundation/serialization.h"
+#include "third_party/json/include/nlohmann/json.hpp"
 
 namespace keels {
 class StringCodec : public MessageCodec<std::string> {
@@ -29,26 +31,6 @@ class JSONMethodCodec : public MethodCodec {
 public:
     JSONMethodCodec() = default;
     ByteData encodeMethodCall(const MethodCall& methodCall) override;
-};
-
-class WriteBuffer {
-public:
-    std::vector<uint8_t> data;
-    explicit WriteBuffer(size_t capacity = 0) {
-        data.reserve(capacity);
-    }
-
-    void putUint8(uint8_t value) {
-        data.push_back(value);
-    }
-
-    void putUint8List(const std::vector<uint8_t>& value) {
-        data.insert(data.end(), value.begin(), value.end());
-    }
-
-    ByteData done() {
-        return data;
-    }
 };
 
 class StandardMessageCodec : public MessageCodec<std::any> {

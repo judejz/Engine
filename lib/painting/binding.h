@@ -14,19 +14,11 @@
 #include "flutter/lib/ui/painting/codec.h"
 #include "flutter/lib/ui/painting/image_decoder.h"
 #include "flutter/lib/ui/painting/image_decoder_skia.h"
+#include "flutter/lib/services/binding.h"
 #include "flutter/shell/common/platform_view.h"
 #include "flutter/shell/platform/common/geometry.h"
 
 namespace keels {
-
-class ServicesBinding : public virtual BindingBase {
-public:
-    // Implementation of ServicesBinding methods
-    virtual void evict(const std::string& asset) {}
-    virtual void handleMemoryPressure() {}
-    virtual std::future<void> handleSystemMessage(const std::string& systemMessage) { return std::async(std::launch::async, []() {}); }
-};
-
 class _SystemFontsNotifier : public Listenable {
 public:
     void notifyListeners();

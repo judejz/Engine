@@ -1,5 +1,5 @@
-#ifndef BINDING_H
-#define BINDING_H
+#ifndef FLUTTER_LIB_SERVICES_BINDING_H
+#define FLUTTER_LIB_SERVICES_BINDING_H
 
 #include <memory>
 #include <string>
@@ -39,6 +39,11 @@ protected:
     void initLicenses();
     void readInitialLifecycleStateFromNativeWindow();
 
+    // [TODO] below virtual interface are used in subclass of PaintingBinding
+    virtual void evict(const std::string& asset) {}
+    virtual void handleMemoryPressure() {}
+    virtual std::future<void> handleSystemMessage(const std::string& systemMessage) { return std::async(std::launch::async, []() {}); }
+
 private:
     static ServicesBinding* instance_;
     std::unique_ptr<HardwareKeyboard> keyboard_;
@@ -63,4 +68,4 @@ public:
 };
 }
 
-#endif // BINDING_H
+#endif // FLUTTER_LIB_SERVICES_BINDING_H
