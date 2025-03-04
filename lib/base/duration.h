@@ -48,6 +48,10 @@ public:
         return this->duration_ >= other.duration_;
     }
 
+    bool isValid() {
+        return duration_ >= 0;
+    }
+
     std::string toString() const {
         return "Duration(" + std::to_string(duration_) + " microseconds)";
     }
@@ -63,6 +67,10 @@ public:
     }
     static Duration FromMinutes(int64_t minutes) {
         return Duration(minutes * 60 * 1000000LL);
+    }
+
+    static Duration Invalid() {
+        return Duration(-1);
     }
 
 private:

@@ -273,8 +273,7 @@ void PictureLayer::dispose() {
 
 void PictureLayer::addToScene(SceneBuilder& builder) {
     assert(picture_ != std::nullopt);
-    // [TODO] use ui.picture
-    // builder.addPicture2(Offset::zero, picture_.value().get(), getIsComplexHint(), getWillChangeHint());
+    builder.addPicture(Offset::zero, picture_.value().get(), getIsComplexHint(), getWillChangeHint());
 }
 
 // TODO depend on DiagnosticPropertiesBuilder
@@ -622,7 +621,7 @@ std::string ContainerLayer::toString() {
 
 OffsetLayer::OffsetLayer(Offset offset) : offset_(offset) {}
 
-Offset OffsetLayer::getOffset() const {
+const Offset& OffsetLayer::getOffset() const {
     return offset_;
 }
 
@@ -870,8 +869,17 @@ void TransformLayer::setTransform(std::optional<Matrix4> value) {
     Layer::markNeedsAddToScene();
 }
 
-// TODO depend on SceneBuilder Matrix4.translationValues and SceneBuilder.pushTransform and ui.TransformEngineLayer
 void TransformLayer::addToScene(SceneBuilder& builder) {
+    assert(transform_.has_value());
+    lastEffectiveTransform_ = transform_;
+    if (getOffset() != Offset::zero) {
+      lastEffectiveTransform_ = Matrix4::translationValues(getOffset().dx(), getOffset().dy(), 0.0)
+        .multiply(lastEffectiveTransform_.value());
+    }
+    auto engineLayer = builder.pushTransform(lastEffectiveTransform_->getStorageToList(), getEngineLayer());
+    setEngineLayer(engineLayer);
+    addChildrenToScene(builder);
+    builder.pop();
 }
 
 void TransformLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {

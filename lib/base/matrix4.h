@@ -382,6 +382,16 @@ public:
         return data;
     }
 
+    // [TODO] useless after data's type changed to 1*16 array
+    std::vector<double> getStorageToList() const {
+        std::vector<double> dataList{16};
+        auto it = dataList.begin();
+        for (const auto& r : data) {
+            it = std::copy(r.begin(), r.end(), it);
+        }
+        return dataList;
+    }
+
     void setFrom(const Matrix4& other) {
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
@@ -534,7 +544,7 @@ public:
         return m;
     }
 private:
-    std::array<std::array<double, 4>, 4> data;
+    std::array<std::array<double, 4>, 4> data; // [TODO] optimize with an 1*16 array
     const double epsilon{1e-6};
 };
 } // namespace keels

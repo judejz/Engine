@@ -13,7 +13,10 @@
 namespace keels {
 #include "hardware_keyboard.h"
 
-ServicesBinding::ServicesBinding() {}
+ServicesBinding::ServicesBinding() {
+    // [TODO]
+    // initInstances();
+}
 
 ServicesBinding& ServicesBinding::getInstance() {
     static std::unique_ptr<ServicesBinding> instance = nullptr;
@@ -27,8 +30,9 @@ ServicesBinding& ServicesBinding::getInstance() {
 }
 
 void ServicesBinding::initInstances() {
+    // [TODO]
     // instance_ = this;
-    BindingBase::initInstances();
+    // BindingBase::initInstances();
     defaultBinaryMessenger_ = std::make_unique<CommonBinaryMessenger>();
     restorationManager_ = std::make_unique<RestorationManager>();
     initKeyboard();
