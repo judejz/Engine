@@ -39,7 +39,7 @@ public:
         PointerSignalResolvedCallback func = [&](const std::shared_ptr<PointerSignalEvent>) {
             listener.callback(event);
         };
-        resolver.registerCallback(event, std::make_shared<PointerSignalResolvedCallback>(func));
+        resolver.registerCallback(event, func);
         return listener;
     }
 
@@ -56,6 +56,37 @@ protected:
     void SetUp() override {
         tester = PointerSignalTester();
     }
+    bool expectTransformedEvent(
+        std::shared_ptr<PointerEvent> original,
+        std::shared_ptr<PointerEvent> transformed) {
+    if (transformed->getLocalDelta() != original->getLocalDelta()) return false;
+    if (transformed->getLocalPosition() != original->getLocalPosition()) return false;
+    if (transformed->getButtons() != original->getButtons()) return false;
+    if (transformed->getDelta() != original->getDelta()) return false;
+    if (transformed->getDevice() != original->getDevice()) return false;
+    if (transformed->getDistance() != original->getDistance()) return false;
+    if (transformed->getDistanceMax() != original->getDistanceMax()) return false;
+    if (transformed->getDistanceMin() != original->getDistanceMin()) return false;
+    if (transformed->isDown() != original->isDown()) return false;
+    if (transformed->getKind() != original->getKind()) return false;
+    if (transformed->isObscured() != original->isObscured()) return false;
+    if (transformed->getOrientation() != original->getOrientation()) return false;
+    if (transformed->getPlatformData() != original->getPlatformData()) return false;
+    if (transformed->getPointer() != original->getPointer()) return false;
+    if (transformed->getPosition() != original->getPosition()) return false;
+    if (transformed->getPressure() != original->getPressure()) return false;
+    if (transformed->getPressureMax() != original->getPressureMax()) return false;
+    if (transformed->getPressureMin() != original->getPressureMin()) return false;
+    if (transformed->getRadiusMajor() != original->getRadiusMajor()) return false;
+    if (transformed->getRadiusMax() != original->getRadiusMax()) return false;
+    if (transformed->getRadiusMin() != original->getRadiusMin()) return false;
+    if (transformed->getRadiusMinor() != original->getRadiusMinor()) return false;
+    if (transformed->getSize() != original->getSize()) return false;
+    if (transformed->isSynthesized() != original->isSynthesized()) return false;
+    if (transformed->getTilt() != original->getTilt()) return false;
+    if (transformed->getTimeStamp() != original->getTimeStamp()) return false;
+    return true;
+}
     PointerSignalTester tester;
 };
 
@@ -88,40 +119,36 @@ TEST_F(PointerSignalResolverTest, ReUseAfterResolveShouldWork) {
 }
 
 // TODO: events compare is not implemented yet.
-// TEST_F(PointerSignalResolverTest, WorksWithTransformedEvents) {
-//     auto transform1 = std::make_shared<Matrix4>(Matrix4::translationValues(10.0f, 20.0f, 0.0f));
-//     auto transform2 = std::make_shared<Matrix4>(Matrix4::translationValues(30.0f, 50.0f, 0.0f));
-//     std::shared_ptr<PointerScrollEvent> originalEvent = std::make_shared<PointerScrollEvent>();
-//     auto transformedEvent = originalEvent->transformed(transform1);
-//     auto anotherTransformedEvent = originalEvent->transformed(transform2);
-//     auto oriOriginalEvent = transformedEvent->getOriginal();
-//     auto anotherOriginalEvent = anotherTransformedEvent->getOriginal();
-//     std::cout << "originalEvent.pointer:" << originalEvent.get() << std::endl;
-//     std::cout << "transformedEvent.pointer:" << transformedEvent.get() << std::endl;
-//     std::cout << "anotherTransformedEvent.pointer:" << anotherTransformedEvent.get() << std::endl;
-//     std::cout << "oriOriginalEvent.pointer:" << oriOriginalEvent.get() << std::endl;
-//     std::cout << (oriOriginalEvent.get() == nullptr) << std::endl;
+TEST_F(PointerSignalResolverTest, WorksWithTransformedEvents) {
+    auto transform1 = std::make_shared<Matrix4>(Matrix4::translationValues(10.0f, 20.0f, 0.0f));
+    auto transform2 = std::make_shared<Matrix4>(Matrix4::translationValues(30.0f, 50.0f, 0.0f));
+    std::shared_ptr<PointerScrollEvent> originalEvent = std::make_shared<PointerScrollEvent>();
+    auto transformedEvent = originalEvent->transformed(transform1);
+    auto anotherTransformedEvent = originalEvent->transformed(transform2);
+    auto oriOriginalEvent = transformedEvent->getOriginal();
+    auto anotherOriginalEvent = anotherTransformedEvent->getOriginal();
 
-//     EXPECT_FALSE(originalEvent.get() == transformedEvent.get());
-//     EXPECT_TRUE(oriOriginalEvent.get() == transformedEvent.get());
+    EXPECT_FALSE(expectTransformedEvent(originalEvent, transformedEvent));
+    EXPECT_TRUE(expectTransformedEvent(oriOriginalEvent, originalEvent));
 
-//     EXPECT_FALSE(originalEvent.get() == anotherTransformedEvent.get());
-//     EXPECT_TRUE(anotherOriginalEvent.get() == anotherTransformedEvent.get());
+    EXPECT_FALSE(expectTransformedEvent(originalEvent, anotherTransformedEvent));
+    EXPECT_TRUE(expectTransformedEvent(anotherOriginalEvent, originalEvent));
 
-    // std::vector<std::shared_ptr<PointerSignalEvent>> events;
-    // resolver.registerCallback(transformedEvent, [&events](const std::shared_ptr<PointerSignalEvent> event) {
-    //     events.push_back(event);
-    // });
+    std::vector<std::shared_ptr<PointerSignalEvent>> events;
+    tester.resolver.registerCallback(std::static_pointer_cast<PointerSignalEvent>(transformedEvent), [&events](const std::shared_ptr<PointerSignalEvent> event) {
+        events.push_back(event);
+    });
 
-    // // Registering a second transformed event should not throw an assertion.
-    // EXPECT_NO_THROW(resolver.registerCallback(anotherTransformedEvent, [&events](const std::shared_ptr<PointerSignalEvent> event) {
-    //     // This shouldn't be called because only the first registered callback is
-    //     // invoked.
-    //     events.push_back(event);
-    // }));
+    // Registering a second transformed event should not throw an assertion.
+    tester.resolver.registerCallback(std::static_pointer_cast<PointerSignalEvent>(anotherTransformedEvent), 
+        [&events](const std::shared_ptr<PointerSignalEvent> event) {
+        // This shouldn't be called because only the first registered callback is
+        // invoked.
+        events.push_back(event);
+    });
 
-    // resolver.resolve(originalEvent);
+    tester.resolver.resolve(originalEvent);
 
-    // EXPECT_EQ(1, events.size());
-    // EXPECT_EQ(transformedEvent.get(), events[0].get());
-// }
+    EXPECT_EQ(static_cast<size_t>(1), events.size());
+    EXPECT_TRUE(expectTransformedEvent(transformedEvent, events[0]));
+}

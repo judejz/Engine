@@ -1,6 +1,8 @@
 #include "gesture_binding.h"
-#include "stopwatch.h"
 #include "converter.h"
+#include "stopwatch.h"
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
 
@@ -98,16 +100,19 @@ void _Resampler::stop() {
     }
 }
 
-GestureBinding::GestureBinding() 
+GestureBinding::GestureBinding()
     : _resampler([this](std::shared_ptr<PointerEvent> event) { _handlePointerEventImmediately(event); }, 
                  [this]() { _handleSampleTimeChanged(); }, Duration(16667)),
-      samplingOffset(Duration(std::chrono::milliseconds(-38))) {}
+      samplingOffset(Duration(std::chrono::milliseconds(-38))) {
+        initInstances();
+      }
 
 void GestureBinding::initInstances() {
-    BindingBase::initInstances();
-    // platformDispatcher.onPointerDataPacket = [this](const flutter::PointerDataPacket& packet) {
-    //     _handlePointerDataPacket(packet);
-    // };
+    // BindingBase::initInstances();
+    GestureBinding::getPlatformDispatcher().setOnPointerDataPacket(
+        [this](const PointerDataPacket& packet) {
+            _handlePointerDataPacket(packet);
+        });
 }
 
 void GestureBinding::unlocked() {
@@ -119,17 +124,40 @@ void GestureBinding::cancelPointer(int pointer) {
     if (_pendingPointerEvents.empty() && !locked()) {
         // [TODO]
         // scheduleMicrotask(_flushPointerEventQueue);
+        _flushPointerEventQueue();
     }
     _pendingPointerEvents.push(std::make_shared<PointerCancelEvent>(pointer));
 }
 
-double GestureBinding::_devicePixelRatioForView(int viewId) {
-    // [TODO] return platformDispatcher.view(id: viewId)?.devicePixelRatio;
-    return 0.0;
+std::optional<double> GestureBinding::_devicePixelRatioForView(int32_t viewId) {
+    auto flutterView = platformDispatcher.view(viewId);
+    if (flutterView) {
+        return flutterView->devicePixelRatio();
+    }
+    return std::nullopt;
 }
 
-void GestureBinding::_handlePointerDataPacket(const flutter::PointerDataPacket& packet) {
-    // [TODO]
+void GestureBinding::_handlePointerDataPacket(const PointerDataPacket& packet) {
+    // We convert pointer data to logical pixels so that e.g. the touch slop can be
+    // defined in a device-independent manner.
+    // TODO try catch
+    // try {
+    auto cb = [this](int32_t viewId) -> std::optional<double> {
+        return _devicePixelRatioForView(viewId);
+    };
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+
+    for (auto& event: PointerEventConverter::expand(data, cb)) {
+        _pendingPointerEvents.push(event);
+    }
+    if (!locked()) {
+        _flushPointerEventQueue();
+    }
+    // } catch (...) {
+    // }
 }
 
 void GestureBinding::_flushPointerEventQueue() {
