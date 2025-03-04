@@ -1,7 +1,53 @@
 #include "binding.h"
 
 namespace keels {
-void SchedulerBinding::initInstances() {}
+std::shared_ptr<StackTrace> _FrameCallbackEntry::debugCurrentCallbackStack_ = nullptr;
+
+_FrameCallbackEntry::_FrameCallbackEntry(const FrameCallback& callback, bool rescheduling) : callback_(callback) {
+    assert(([rescheduling, this]() {
+        if (rescheduling) {
+            assert([]() {
+                if (debugCurrentCallbackStack_ == nullptr) {
+                    // [TODO] support throw
+                    // throw FlutterError.fromParts(<DiagnosticsNode>[
+                    //     ErrorSummary('scheduleFrameCallback called with rescheduling true, but no callback is in scope.'),
+                    //     ErrorDescription(
+                    //         'The "rescheduling" argument should only be set to true if the '
+                    //         'callback is being reregistered from within the callback itself, '
+                    //         'and only then if the callback itself is entirely synchronous.',
+                    //     ),
+                    //     ErrorHint(
+                    //         'If this is the initial registration of the callback, or if the '
+                    //         'callback is asynchronous, then do not use the "rescheduling" '
+                    //         'argument.',
+                    //     ),
+                    // ]);
+                    return false; // [TODO] remove after throw supported
+                }
+                return true;
+            }());
+            debugStack_ = debugCurrentCallbackStack_;
+        } else {
+            // TODO(ianh): trim the frames from this library, so that the call to scheduleFrameCallback is the top one
+            debugStack_ = StackTrace::getCurrent();
+        }
+        return true;
+    }()));
+}
+
+const std::shared_ptr<StackTrace>& _FrameCallbackEntry::getDebugCurrentCallbackStack() {
+    return debugCurrentCallbackStack_;
+}
+
+void _FrameCallbackEntry::setDebugCurrentCallbackStack(StackTrace* stackTrace) {
+    debugCurrentCallbackStack_.reset(stackTrace);
+}
+
+void SchedulerBinding::initInstances() {
+    // [TODO]
+    // BindingBase::initInstances();
+    // _instance = this;
+}
 
 SchedulerBinding& SchedulerBinding::getInstance() {
     static std::unique_ptr<SchedulerBinding> instance;
@@ -14,37 +60,90 @@ SchedulerBinding& SchedulerBinding::getInstance() {
     return *instance;
 }
 
-void SchedulerBinding::scheduleFrame() {
-    // [TODO]
-    // if (_hasScheduledFrame || !framesEnabled) {
-    //     return;
-    // }
-    // assert(() {
-    //     if (debugPrintScheduleFrameStacks) {
-    //     debugPrintStack(label: 'scheduleFrame() called. Current phase is $schedulerPhase.');
-    //     }
-    //     return true;
-    // }());
-    // ensureFrameCallbacksRegistered();
-    PlatformDispatcher::instance().scheduleFrame();
-    // _hasScheduledFrame = true;
+bool SchedulerBinding::getFramesEnabled() {
+    return _framesEnabled;
 }
 
-int SchedulerBinding::scheduleFrameCallback(FrameCallback callback, bool rescheduling) {
+
+void SchedulerBinding::_setFramesEnabledState(bool enabled) {
+    if (_framesEnabled == enabled) {
+        return;
+    }
+    _framesEnabled = enabled;
+    if (enabled) {
+        scheduleFrame();
+    }
+}
+
+void SchedulerBinding::ensureFrameCallbacksRegistered() {
+    auto& dispatcher = PlatformDispatcher::instance();
+    if (dispatcher.onBeginFrame() == nullptr) {
+        auto bind = std::bind(&SchedulerBinding::_handleBeginFrame, this, std::placeholders::_1);
+        dispatcher.setOnBeginFrame(bind);
+    }
+    if (dispatcher.onDrawFrame() == nullptr) {
+        auto bind = std::bind(&SchedulerBinding::_handleDrawFrame, this);
+        dispatcher.setOnDrawFrame(bind);
+    }
+}
+
+void SchedulerBinding::scheduleFrame() {
+    if (_hasScheduledFrame || !_framesEnabled) {
+        return;
+    }
+    assert([]() {
+        // [TODO] support debug
+        // if (debugPrintScheduleFrameStacks) {
+        //     debugPrintStack(label: 'scheduleFrame() called. Current phase is $schedulerPhase.');
+        // }
+        return true;
+    }());
+    ensureFrameCallbacksRegistered();
+    PlatformDispatcher::instance().scheduleFrame();
+    _hasScheduledFrame = true;
+}
+
+int SchedulerBinding::scheduleFrameCallback(const FrameCallback& callback, bool rescheduling) {
     // TODO
     return 0;
+}
+
+bool SchedulerBinding::getHasScheduledFrame() {
+    return _hasScheduledFrame;
 }
 
 SchedulerPhase SchedulerBinding::getSchedulerPhase() {
     return _schedulerPhase;
 }
 
-void SchedulerBinding::addPersistentFrameCallback(FrameCallback callback) {
+const Duration& SchedulerBinding::getCurrentFrameTimeStamp() {
+    assert(_currentFrameTimeStamp.isValid());
+    return _currentFrameTimeStamp;
+}
+
+void SchedulerBinding::addPersistentFrameCallback(const FrameCallback& callback) {
     _persistentCallbacks.push_back(callback);
 }
-void SchedulerBinding::addPostFrameCallback(FrameCallback callback, std::string debugLabel) {
-    // TODO
+
+void SchedulerBinding::addPostFrameCallback(const FrameCallback& callback, const std::string& debugLabel) {
+    assert([]() {
+        // [TODO] support debug
+        // if (debugTracePostFrameCallbacks) {
+        //     final FrameCallback originalCallback = callback;
+        //     callback = (Duration timeStamp) {
+        //         Timeline.startSync(debugLabel);
+        //             try {
+        //                 originalCallback(timeStamp);
+        //             } finally {
+        //                 Timeline.finishSync();
+        //             }
+        //     };
+        // }
+        return true;
+    }());
+    _postFrameCallbacks.emplace_back(callback);
 }
+
 void SchedulerBinding::ensureVisualUpdate() {
     // TODO
 }
@@ -55,4 +154,160 @@ void SchedulerBinding::scheduleWarmUpFrame() {
     // TODO
 }
 
+void SchedulerBinding::_handleBeginFrame(const Duration& rawTimeStamp) {
+    if (_warmUpFrame) {
+        // "begin frame" and "draw frame" must strictly alternate. Therefore
+        // _rescheduleAfterWarmUpFrame cannot possibly be true here as it is
+        // reset by _handleDrawFrame.
+        assert(!_rescheduleAfterWarmUpFrame);
+        _rescheduleAfterWarmUpFrame = true;
+        return;
+    }
+    handleBeginFrame(&rawTimeStamp);
+}
+
+void SchedulerBinding::_handleDrawFrame() {
+    if (_rescheduleAfterWarmUpFrame) {
+      _rescheduleAfterWarmUpFrame = false;
+      // Reschedule in a post-frame callback to allow the draw-frame phase of
+      // the warm-up frame to finish.
+      addPostFrameCallback([this](Duration timeStamp) {
+        // Force an engine frame.
+        //
+        // We need to reset _hasScheduledFrame here because we cancelled the
+        // original engine frame, and therefore did not run handleBeginFrame
+        // who is responsible for resetting it. So if a frame callback set this
+        // to true in the "begin frame" part of the warm-up frame, it will
+        // still be true here and cause us to skip scheduling an engine frame.
+        _hasScheduledFrame = false;
+        scheduleFrame();
+      }, "SchedulerBinding.scheduleFrame");
+      return;
+    }
+    handleDrawFrame();
+}
+
+ 
+void SchedulerBinding::handleBeginFrame(const Duration* rawTimeStamp) {
+    // [TODO]
+    // _frameTimelineTask?.start('Frame');
+    // _firstRawTimeStampInEpoch ??= rawTimeStamp;
+    // _currentFrameTimeStamp = _adjustForEpoch(rawTimeStamp ?? _lastRawTimeStamp);
+    // if (rawTimeStamp != null) {
+    // _lastRawTimeStamp = rawTimeStamp;
+    // }
+
+    // assert(() {
+    // _debugFrameNumber += 1;
+
+    // if (debugPrintBeginFrameBanner || debugPrintEndFrameBanner) {
+    //     final StringBuffer frameTimeStampDescription = StringBuffer();
+    //     if (rawTimeStamp != null) {
+    //     _debugDescribeTimeStamp(_currentFrameTimeStamp!, frameTimeStampDescription);
+    //     } else {
+    //     frameTimeStampDescription.write('(warm-up frame)');
+    //     }
+    //     _debugBanner = '▄▄▄▄▄▄▄▄ Frame ${_debugFrameNumber.toString().padRight(7)}   ${frameTimeStampDescription.toString().padLeft(18)} ▄▄▄▄▄▄▄▄';
+    //     if (debugPrintBeginFrameBanner) {
+    //     debugPrint(_debugBanner);
+    //     }
+    // }
+    // return true;
+    // }());
+
+    // assert(schedulerPhase == SchedulerPhase.idle);
+    // _hasScheduledFrame = false;
+    // try {
+    // // TRANSIENT FRAME CALLBACKS
+    // _frameTimelineTask?.start('Animate');
+    // _schedulerPhase = SchedulerPhase.transientCallbacks;
+    // final Map<int, _FrameCallbackEntry> callbacks = _transientCallbacks;
+    // _transientCallbacks = <int, _FrameCallbackEntry>{};
+    // callbacks.forEach((int id, _FrameCallbackEntry callbackEntry) {
+    //     if (!_removedIds.contains(id)) {
+    //     _invokeFrameCallback(callbackEntry.callback, _currentFrameTimeStamp!, callbackEntry.debugStack);
+    //     }
+    // });
+    // _removedIds.clear();
+    // } finally {
+    // _schedulerPhase = SchedulerPhase.midFrameMicrotasks;
+    // }
+}
+  
+void SchedulerBinding::handleDrawFrame() {
+    assert(_schedulerPhase == SchedulerPhase::MIDFRAMEMICROTASKS);
+    // _frameTimelineTask?.finish(); // [TODO] end the "Animate" phase
+    // [TODO] support try catch
+    // try {
+        // PERSISTENT FRAME CALLBACKS
+        _schedulerPhase = SchedulerPhase::PERSISTENTCALLBACKS;
+        for (const auto& callback : _persistentCallbacks) {
+            _invokeFrameCallback(callback, getCurrentFrameTimeStamp());
+        }
+
+        // POST-FRAME CALLBACKS
+        _schedulerPhase = SchedulerPhase::POSTFRAMECALLBACKS;
+        auto localPostFrameCallbacks = _postFrameCallbacks;
+        _postFrameCallbacks.clear();
+        if (!kReleaseMode) {
+            FlutterTimeline::startSync("POST_FRAME");
+        }
+        // [TODO] support try catch
+        // try {
+            for (const auto& callback : localPostFrameCallbacks) {
+                _invokeFrameCallback(callback, getCurrentFrameTimeStamp());
+            }
+        // } finally {
+            if (!kReleaseMode) {
+                FlutterTimeline::finishSync();
+            }
+        // }
+    // } finally {
+        _schedulerPhase = SchedulerPhase::IDLE;
+        // _frameTimelineTask?.finish(); // [TODO] end the Frame
+        assert([]() {
+            // [TODO] suuport debug
+            // if (debugPrintEndFrameBanner) {
+            //     debugPrint('▀' * _debugBanner!.length);
+            // }
+            // _debugBanner = null;
+            return true;
+        }());
+        _currentFrameTimeStamp = Duration::Invalid();
+    // }
+}
+
+void SchedulerBinding::_invokeFrameCallback(const FrameCallback& callback, const Duration& timeStamp,
+    StackTrace* callbackStack) {
+    assert(_FrameCallbackEntry::getDebugCurrentCallbackStack() == nullptr);
+    assert([callbackStack]() {
+        _FrameCallbackEntry::setDebugCurrentCallbackStack(callbackStack);
+        return true;
+    }());
+    // [TODO] support try catch
+    // try {
+        callback(timeStamp);
+    // } catch (exception, exceptionStack) {
+    //     FlutterError.reportError(FlutterErrorDetails(
+    //         exception: exception,
+    //         stack: exceptionStack,
+    //         library: 'scheduler library',
+    //         context: ErrorDescription('during a scheduler callback'),
+    //         informationCollector: (callbackStack == null) ? null : () {
+    //             return <DiagnosticsNode>[
+    //                 DiagnosticsStackTrace(
+    //                     '\nThis exception was thrown in the context of a scheduler callback. '
+    //                     'When the scheduler callback was _registered_ (as opposed to when the '
+    //                     'exception was thrown), this was the stack',
+    //                     callbackStack,
+    //                 ),
+    //             ];
+    //         },
+    //     ));
+    // }
+    assert([]() {
+        _FrameCallbackEntry::setDebugCurrentCallbackStack(nullptr);
+        return true;
+    }());
+}
 } // namespace keels

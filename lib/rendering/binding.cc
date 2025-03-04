@@ -1,7 +1,6 @@
 #include "binding.h"
 
 namespace keels {
-
 _DefaultRootPipelineOwner::_DefaultRootPipelineOwner()
     : PipelineOwner(nullptr, nullptr, _onSemanticsUpdate, nullptr) {}
 
@@ -23,7 +22,7 @@ RendererBinding& RendererBinding::getInstance() {
 
 void RendererBinding::initInstances() {
     // [TODO] need fix
-    BindingBase::initInstances();
+    // BindingBase::initInstances();
     _rootPipelineOwner = createRootPipelineOwner();
     PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
     platformDispatcher.setOnMetricsChanged([&](){handleMetricsChanged();});
@@ -56,6 +55,10 @@ void RendererBinding::initServiceExtensions() {
 
 PipelineOwner RendererBinding::createRootPipelineOwner() {
     return _DefaultRootPipelineOwner();
+}
+
+PipelineOwner& RendererBinding::getRootPipelineOwner() {
+    return _rootPipelineOwner;
 }
 
 void RendererBinding::addRenderView(RenderView& view) {
@@ -176,7 +179,7 @@ void RendererBinding::drawFrame() {
     _rootPipelineOwner.flushLayout();
     _rootPipelineOwner.flushCompositingBits();
     _rootPipelineOwner.flushPaint();
-    if (_sendFramesToEngine) {
+    if (getSendFramesToEngine()) {
         for (auto& it : _viewIdToRenderView) {
             RenderView* view = it.second;
             view->compositeFrame();
@@ -242,6 +245,24 @@ std::string RendererBinding::_debugCollectRenderTrees() {
         res += "\n\n";
     }
     return res;
+}
+
+RenderingFlutterBinding& RenderingFlutterBinding::getInstance() {
+    static RenderingFlutterBinding instance{};
+    return instance;
+}
+
+RenderingFlutterBinding& RenderingFlutterBinding::ensureInitialized() {
+    auto& instance = getInstance();
+    // [TODO] init instances
+    // BindingBase::initInstances();
+    // GestureBinding::initInstances();
+    // SchedulerBinding::initInstances();
+    // ServicesBinding::initInstances();
+    // SemanticsBinding::initInstances();
+    // PaintingBinding::initInstances();
+    instance.RendererBinding::initInstances();
+    return instance;
 }
 
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {

@@ -106,6 +106,7 @@ GestureBinding::GestureBinding()
       }
 
 void GestureBinding::initInstances() {
+    // [TODO] init instance
     // BindingBase::initInstances();
     GestureBinding::getPlatformDispatcher().setOnPointerDataPacket(
         [this](const PointerDataPacket& packet) {

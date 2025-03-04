@@ -68,8 +68,8 @@ source_set("painting") {
     "text_span.h",
     "placeholder_span.cc",
     "placeholder_span.h",
-    # "binding.cc",
-    # "binding.h",
+    "binding.cc",
+    "binding.h",
     "image_cache.cc",
     "image_cache.h",
     "shader_warm_up.cc",
@@ -105,10 +105,12 @@ source_set("painting") {
   ]
 
   deps = [
-    "//flutter/lib/ui:ui",
-    "//flutter/third_party/tonic",
-    "//flutter/impeller",
     "//flutter/lib/animation:animation",
+    "//flutter/lib/ui:ui",
+    "//flutter/impeller",
+    "//flutter/third_party/tonic",
+    "//flutter/shell/common",
+    "//flutter/shell/platform/common:common_cpp_core",
   ]
 
   include_dirs = [

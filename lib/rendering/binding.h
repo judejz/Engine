@@ -56,7 +56,7 @@ public:
     void initInstances() override;
     virtual void initServiceExtensions() override;
     PipelineOwner createRootPipelineOwner();
-    PipelineOwner getRootPipelineOwner();
+    PipelineOwner& getRootPipelineOwner();
     void addRenderView(RenderView& view);
     void removeRenderView(RenderView& view);
     void handleMetricsChanged();
@@ -91,7 +91,6 @@ private:
     bool _debugMouseTrackerUpdateScheduled = false;
     int64_t _firstFrameDeferredCount = 0;
     bool _firstFrameSent = false;
-    bool _sendFramesToEngine;
     MouseTracker* _mouseTracker;
 };
 
@@ -99,13 +98,20 @@ private:
 /// directly. This is the glue that binds the framework to the Flutter engine.
 class RenderingFlutterBinding : public RendererBinding, public PaintingBinding {
 public:
-    static RendererBinding& ensureInitialized() {
-        return RendererBinding::getInstance();
-    }
+    RenderingFlutterBinding(const RenderingFlutterBinding&) = delete;
+    RenderingFlutterBinding& operator=(const RenderingFlutterBinding&) = delete;
+    RenderingFlutterBinding(RenderingFlutterBinding&&) = delete;
+    RenderingFlutterBinding& operator=(RenderingFlutterBinding&&) = delete;
+
+    static RenderingFlutterBinding& ensureInitialized();
 
     void initInstances() override {}
-    virtual void initializationComplete() override {}
-    virtual void initServiceExtensions() override {}
+    void initServiceExtensions() override {}
+
+private:
+    RenderingFlutterBinding() {}
+
+    static RenderingFlutterBinding& getInstance();
 };
 
 // Prior to multi view support, the [RendererBinding] would own a long-lived
