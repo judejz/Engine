@@ -25,7 +25,7 @@
 #include "flutter/shell/common/platform_message_handler.h"
 #include "flutter/shell/common/pointer_data_dispatcher.h"
 #include "flutter/shell/common/vsync_waiter.h"
-#include "flutter/lib/gestures/gesture_detector.h"
+#include "flutter/lib/widgets/gesture_detector.h"
 #include "third_party/skia/include/gpu/GrDirectContext.h"
 
 namespace impeller {

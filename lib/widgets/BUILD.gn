@@ -1,0 +1,66 @@
+# Copyright (c) 2025 Huawei Device Co., Ltd.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//flutter/common/config.gni")
+import("//flutter/testing/testing.gni")
+
+source_set("widgets") {
+  sources = [
+    "gesture_detector.cc",
+    "gesture_detector.h"
+  ]
+
+  public_deps = [
+    "//flutter/fml",
+  ]
+
+  cflags_cc = [ "-Wno-unused-variable" ]
+
+  deps = [ "//flutter/lib/ui:ui" ]
+}
+
+if (enable_unittests) {
+  test_fixtures("widgets_fixtures") {
+    fixtures = []
+  }
+
+  source_set("widgets_unittests_lib") {
+    testonly = true
+    sources = [
+      "gesture_detector_unittests.cc"
+    ]
+    public_deps = [
+      "//flutter/fml",
+      "//flutter/lib/widgets:widgets",
+      "//flutter/testing:testing_lib",
+    ]
+    cflags_cc = [ "-Wno-unused-variable" ]
+    deps = [ "//flutter/lib/ui:ui" ]
+    include_dirs = [
+      "//flutter/lib/widgets/",
+      "//flutter/lib/base/",
+      "//flutter/shell/platform/windows/client_wrapper/include/flutter/",
+      "//flutter/lib/ui/window/",
+      "//flutter/third_party",
+    ]
+
+    public_configs = [ "//flutter:config" ] 
+  }
+
+  executable("widgets_unittests") {
+    testonly = true
+    configs += ["//flutter:coverage"]
+    deps = [
+      ":widgets",
+      ":widgets_fixtures",
+      "//flutter/common",
+      "//flutter/testing",
+      "//flutter/testing:dart",
+      "//flutter/lib/base",
+      "//flutter/lib/ui",
+      "//flutter/lib/developer",
+      "//flutter/testing:testing_lib",
+    ]
+  }
+}

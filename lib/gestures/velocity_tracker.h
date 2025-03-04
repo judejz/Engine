@@ -9,9 +9,9 @@
 #include <chrono>
 #include <cassert>
 
+#include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/stopwatch.h"
-#include "duration.h"
 #include "gesture_binding.h"
 #include "events.h"
 
