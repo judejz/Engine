@@ -102,18 +102,18 @@ class LayerHandle {
 public:
     // Create a new layer handle, optionally referencing a [Layer].
     LayerHandle() = default;
-    LayerHandle(std::shared_ptr<T> layer) : layer_(layer) {
+    LayerHandle(const std::shared_ptr<T>& layer) : layer_(layer) {
         if (layer_) {
             layer_->refCount_ += 1;
         }
     }
 
     // The [Layer] whose resources this object keeps alive.
-    std::shared_ptr<T>  getLayer() const {
+    const std::shared_ptr<T>& getLayer() const {
         return layer_;
     }
 
-    void setLayer(std::shared_ptr<T>  layer) {
+    void setLayer(const std::shared_ptr<T>& layer) {
         assert(layer == nullptr || layer->getDebugDisposed() != true);
         if (layer_ == layer) return;
         if (layer_) {
@@ -130,7 +130,7 @@ public:
     }
 
 private:
-    std::shared_ptr<T>  layer_;
+    std::shared_ptr<T> layer_;
 };
 
 // Type alias for VoidCallback (a function that returns nothing)
@@ -490,7 +490,7 @@ class OffsetLayer : public ContainerLayer {
 public:
     // Creates an offset layer.
     OffsetLayer(Offset offset = Offset::zero);
-    Offset getOffset() const;
+    const Offset& getOffset() const;
     void setOffset(Offset value);
     void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
     void addToScene(SceneBuilder& builder) override;

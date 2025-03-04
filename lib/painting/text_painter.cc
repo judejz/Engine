@@ -668,8 +668,14 @@ ParagraphStyle TextPainter::_createParagraphStyle(
   TextAlign textAlign = textAlignOverride ? *textAlignOverride : textAlign_;
 
   return baseStyle.getParagraphStyle(
-      textAlign, textDirection_, textScaler_, *ellipsis_, maxLines_,
-      *textHeightBehavior_, *locale_, std::nullopt, std::nullopt, std::nullopt,
+      textAlign,
+      textDirection_,
+      textScaler_,
+      ellipsis_ == nullptr ? std::nullopt : std::optional<std::string>{*ellipsis_}, // [TODO] do NOT use optional or shared_ptr
+      maxLines_,
+      textHeightBehavior_ == nullptr ? std::nullopt : std::optional<TextHeightBehavior>{*textHeightBehavior_}, // [TODO] do NOT use optional or shared_ptr
+      locale_ == nullptr ? std::nullopt : std::optional<Locale>{*locale_}, // [TODO] do NOT use optional or shared_ptr
+      std::nullopt, std::nullopt, std::nullopt,
       std::nullopt, std::nullopt, strutStyle_);
 }
 
@@ -755,11 +761,12 @@ fml::RefPtr<ParagraphBuilder> getBuilderByParagraphStyle(
   const std::u16string& ellipsisU16Str = utf8ToUtf16(paraStylePara._ellipsis);
 
   return flutter::ParagraphBuilder::Create2(
-      paraStylePara.encoded(), encodedStrutStyle->getBuffer(),
+      paraStylePara.encoded(),
+      encodedStrutStyle.has_value() ? encodedStrutStyle->getBuffer() : std::vector<uint8_t>{}, // [TODO] optimize, remove optional
       paraStylePara._fontFamily.value_or(""), strutFontFamilies,
       paraStylePara._fontSize.value_or(0.0),
       paraStylePara._height.value_or(0.0), ellipsisU16Str,
-      paraStylePara._locale->toString());
+      paraStylePara._locale.has_value() ? paraStylePara._locale->toString() : ""); // [TODO] optimize, try to remove optional
 }
 
 fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
@@ -771,7 +778,7 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
 
   std::optional<UITextStyle> textStyle;
   if (text_ && text_->style()) {
-    textStyle = text_->style().value()->getTextStyle(std::nullopt, *textScaler_);
+    textStyle = text_->style().value()->getTextStyle(*textScaler_);
   }
 
   if (textStyle) {
@@ -848,13 +855,12 @@ bool TextPainter::getDidExceedMaxLines() {
   return layoutCache_->getParagraph()->didExceedMaxLines();
 }
 
-fml::RefPtr<Paragraph> TextPainter::_createParagraph(const InlineSpan& text) {
+fml::RefPtr<Paragraph> TextPainter::_createParagraph(InlineSpan& text) {
   fml::RefPtr<ParagraphBuilder> builder =
       getBuilderByParagraphStyle(_createParagraphStyle(nullptr));
 
-  // TODO 待InlineSpan的build完善后适配
-  // text.build(builder, textScaler, placeholderDimensions_);
-  text.build();
+  assert(getTextScaler() != nullptr);
+  text.build(*builder, *getTextScaler(), placeholderDimensions_.value_or(std::vector<PlaceholderDimensions>{}));
 
   assert([this]() {
     debugMarkNeedsLayoutCallStack_ = nullptr;
@@ -978,7 +984,7 @@ void TextPainter::layout(double minWidth, double maxWidth) {
   layoutCache_.reset(newLayoutCache);
 }
 
-void TextPainter::paint(const flutter::Canvas& canvas, const Offset& offset) {
+void TextPainter::paint(flutter::Canvas& canvas, const Offset& offset) {
   const auto& layoutCache = layoutCache_;
   if (layoutCache == nullptr) {
     // TODO error处理
@@ -1021,10 +1027,8 @@ void TextPainter::paint(const flutter::Canvas& canvas, const Offset& offset) {
     assert(*debugSize == size());
   }
   assert(!rebuildParagraphForPaint_);
-  // TODO 暂无drawParagraph实现
-  // canvas.drawParagraph(layoutCache->paragraph,
-  //                      offset + layoutCache->paintOffset);
-  // }
+  canvas.drawParagraph(*(layoutCache->getParagraph()),
+                       offset + layoutCache->getPaintOffset());
 }
 
 bool TextPainter::_isUTF16(int64_t value) {

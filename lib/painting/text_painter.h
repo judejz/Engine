@@ -453,7 +453,7 @@ class TextPainter {
   // classes are already implemented
   // Creates a ui.Paragraph using the current configurations in this class and
   // assigns it to _paragraph.
-  fml::RefPtr<Paragraph> _createParagraph(const InlineSpan& text);
+  fml::RefPtr<Paragraph> _createParagraph(InlineSpan& text);
 
   /// Computes the visual position of the glyphs for painting the text.
   ///
@@ -482,7 +482,7 @@ class TextPainter {
   ///
   /// To set the text style, specify a [TextStyle] when creating the [TextSpan]
   /// that you pass to the [TextPainter] constructor or to the [text] property.
-  void paint(const flutter::Canvas& canvas, const Offset& offset);
+  void paint(flutter::Canvas& canvas, const Offset& offset);
 
   /**
    * @brief Returns true if value falls in the valid range of the UTF16
@@ -693,7 +693,7 @@ class TextPainter {
   std::shared_ptr<TextPainterLayoutCacheWithOffset> layoutCache_;
   std::shared_ptr<StackTrace> debugMarkNeedsLayoutCallStack_;
 
-  std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_;
+  std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_; // [TODO] remove optional
 
   std::shared_ptr<LineCaretMetrics> _caretMetrics;
 

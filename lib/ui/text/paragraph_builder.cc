@@ -714,7 +714,7 @@ void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
 void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
   std::vector<std::string> fullFontFamilies;
   fullFontFamilies.push_back(style._fontFamily);
-  if (!style._fontFamilyFallback->empty()) {
+  if (style._fontFamilyFallback.has_value() && !style._fontFamilyFallback->empty()) {
     fullFontFamilies.insert(fullFontFamilies.end(),
                             style._fontFamilyFallback->begin(),
                             style._fontFamilyFallback->end());
@@ -766,15 +766,39 @@ void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
     }
   }
 
+  std::vector<std::any> backgroundObjects{};
+  std::optional<std::vector<uint8_t>> backgroundData{};
+  if (style._background.has_value()) {
+    backgroundObjects = style._background->_objects;
+    backgroundData = style._background->_data.getBuffer();
+  }
+
+  std::vector<std::any> foregroundObjects{};
+  std::optional<std::vector<uint8_t>> foregroundData{};
+  if (style._foreground.has_value()) {
+    foregroundObjects = style._foreground->_objects;
+    foregroundData = style._foreground->_data.getBuffer();
+  }
+
+  std::optional<std::vector<uint8_t>> fontFeaturesData{};
+  if (encodedFontFeatures != nullptr) {
+      fontFeaturesData = encodedFontFeatures->getBuffer();
+  }
+
+  std::optional<std::vector<uint8_t>> fontVariationsData{};
+  if (encodedFontVariations != nullptr) {
+      fontVariationsData = encodedFontVariations->getBuffer();
+  }
+
   this->pushStyle2(
       style._encoded, fullFontFamilies, style._fontSize.value_or(0.0),
       style._letterSpacing.value_or(0.0), style._wordSpacing.value_or(0.0),
       style._height.value_or(0.0), style._decorationThickness.value_or(0.0),
-      style._locale->toString(), style._background->_objects,
-      style._background->_data.getBuffer(), style._foreground->_objects,
-      style._foreground->_data.getBuffer(),
+      style._locale->toString(),
+      backgroundObjects, backgroundData,
+      foregroundObjects, foregroundData,
       keels::UIShadow::_encodeShadows(style._shadows).getBuffer(),
-      encodedFontFeatures->getBuffer(), encodedFontVariations->getBuffer());
+      fontFeaturesData, fontVariationsData);
 }
 
 void ParagraphBuilder::pushStyle2(
@@ -787,12 +811,12 @@ void ParagraphBuilder::pushStyle2(
     double decorationThickness,
     const std::string& locale,
     const std::vector<std::any> &background_objects,
-    const std::optional<std::vector<uint8_t>> &background_data,
+    const std::optional<std::vector<uint8_t>> &background_data, // [TODO] remove optional
     const std::vector<std::any> &foreground_objects,
-    const std::optional<std::vector<uint8_t>> &foreground_data,
+    const std::optional<std::vector<uint8_t>> &foreground_data, // [TODO] remove optional
     const std::vector<uint8_t> &shadows_data,
-    const std::optional<std::vector<uint8_t>> &font_features_data,
-    const std::optional<std::vector<uint8_t>> &font_variations_data) {
+    const std::optional<std::vector<uint8_t>> &font_features_data,  // [TODO] remove optional
+    const std::optional<std::vector<uint8_t>> &font_variations_data) {  // [TODO] remove optional
   FML_DCHECK(encoded.size() == 9);
 
   int32_t mask = encoded[0];

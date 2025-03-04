@@ -15,7 +15,7 @@ namespace keels {
 void RenderTreeGenerator::CreateRoot() {
     FML_LOG(WARNING) << "RenderTreeGenerator::CreateRoot";
     if (root_ == nullptr) {
-        root_.reset(RenderingFlutterBinding::ensureInitialized());
+        root_.reset(&RenderingFlutterBinding::ensureInitialized());
     }
 
     // [TODO] If necessary: 
@@ -37,13 +37,13 @@ void RenderTreeGenerator::CreateRoot() {
     root_->addRenderView(*firstView);
 
     // Get the default RenderView (the first view in the list)
-    auto defaultRenderView = root_->renderViews.begin()->second;
+    auto defaultRenderView = root_->getRenderViews().front();
     if (defaultRenderView == nullptr) {
         FML_LOG(FATAL) << "default render view is not created";
     }
 
     // Attach the default RenderView to the root PipelineOwner
-    defaultRenderView->attach(&root_->_rootPipelineOwner);
+    defaultRenderView->attach(&root_->getRootPipelineOwner());
 
     // Prepare the initial frame for rendering
     defaultRenderView->prepareInitialFrame();

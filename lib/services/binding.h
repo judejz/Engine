@@ -20,8 +20,8 @@ public:
 
     static ServicesBinding& getInstance();
     void initInstances() override;
-    virtual void initServiceExtensions() override;
-    virtual void initializationComplete();
+    void initServiceExtensions() override;
+    void initializationComplete();
 
     HardwareKeyboard* getKeyboard() const;
     KeyEventManager* getKeyEventManager() const;

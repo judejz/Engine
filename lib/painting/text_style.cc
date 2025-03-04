@@ -784,14 +784,13 @@ bool TextStyle::operator==(const TextStyle& other) const {
          (package == other.package) && (overflow == other.overflow);
 }
 
-UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
-                                    const TextScaler& textScaler) {
+UITextStyle TextStyle::getTextStyle(const TextScaler& textScaler, double textScaleFactor) {
   assert((std::addressof(textScaler) == std::addressof(*TextScaler::noScaling()) ||
-          !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
+          textScaleFactor == 1.0));
   std::optional<double> fontSize = std::nullopt;
   if (this->fontSize) {
     fontSize = (textScaler == *TextScaler::noScaling())
-                   ? (*this->fontSize * (*textScaleFactor))
+                    ? (*this->fontSize * textScaleFactor)
                     : textScaler.scale(*this->fontSize);
   }
   std::optional<Paint> background = std::nullopt;

@@ -12,6 +12,7 @@
 #include "flutter/lib/ui/painting/image_filter.h"
 #include "flutter/lib/ui/painting/paint.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/ui/text/paragraph.h"
 #include "flutter/lib/ui/tools.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
@@ -914,6 +915,13 @@ void Canvas::drawPicture2(Picture* picture) {
   } else {
     FML_DCHECK(false);
   }
+}
+
+void Canvas::drawParagraph(Paragraph& paragraph, const keels::Offset& offset) {
+  assert(!paragraph.debugDisposed);
+  assert(_offsetIsValid(offset));
+  // [TODO] assert(!paragraph._needsLayout);
+  paragraph.paint(this, offset.dx(), offset.dy());
 }
 
 void Canvas::drawPoints(Dart_Handle paint_objects,

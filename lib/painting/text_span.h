@@ -27,8 +27,8 @@ public:
              const std::shared_ptr<Locale> locale = nullptr,
              const std::optional<bool>& spellOut = std::nullopt);
 
-    std::optional<std::string> text() const { return text_; }
-    std::optional<std::vector<std::shared_ptr<InlineSpan>>> children() const { return children_; }
+    const std::optional<std::string>& text() const { return text_; }
+    const std::optional<std::vector<std::shared_ptr<InlineSpan>>>& children() const { return children_; }
     std::shared_ptr<GestureRecognizer> recognizer() const { return recognizer_; }
     MouseCursor cursor() const { return mouseCursor_; }
     std::function<void(const PointerEnterEvent&)> onEnter() const { return onEnter_; }
@@ -44,7 +44,16 @@ public:
     void setText(const std::optional<std::string>& text) { text_ = text; }
     void setStyle(const std::optional<std::shared_ptr<TextStyle>>& style) { InlineSpan::setStyle(style); }
 
-    void build() const override;
+    /// Apply the [style], [text], and [children] of this object to the
+    /// given [ParagraphBuilder], from which a [Paragraph] can be obtained.
+    /// [Paragraph] objects can be drawn on [Canvas] objects.
+    ///
+    /// Rather than using this directly, it's simpler to use the
+    /// [TextPainter] class to paint [TextSpan] objects onto [Canvas]
+    /// objects.
+    void build(ParagraphBuilder& builder, const TextScaler& textScaler,
+               const std::vector<PlaceholderDimensions>& dimensions) override;
+
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
@@ -76,8 +85,8 @@ public:
     bool isHitTestTarget() override;
 
 private:
-    std::optional<std::string> text_;
-    std::optional<std::vector<std::shared_ptr<InlineSpan>>> children_;
+    std::optional<std::string> text_; // [TODO] remove optional
+    std::optional<std::vector<std::shared_ptr<InlineSpan>>> children_; // [TODO] remove optional
     std::shared_ptr<GestureRecognizer> recognizer_;
     MouseCursor mouseCursor_;
     std::function<void(const PointerEnterEvent&)> onEnter_;
