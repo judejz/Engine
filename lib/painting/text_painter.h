@@ -212,7 +212,7 @@ class TextPainter {
  public:
   TextPainter(std::shared_ptr<InlineSpan> text = nullptr,
               TextAlign textAlign = TextAlign::START,
-              std::shared_ptr<TextDirection> textDirection = nullptr,
+              TextDirection textDirection = TextDirection::UNSET,
               double textScaleFactor = 1.0,
               TextScaler* textScaler = TextScaler::noScaling,
               int64_t maxLines = -1,
@@ -268,8 +268,8 @@ class TextPainter {
   /// After this is set, you must call [layout] before the next call to [paint].
   ///
   /// This and [text] must be non-null before you call [layout].
-  std::shared_ptr<TextDirection> getTextDirection() const;
-  void setTextDirection(const std::shared_ptr<TextDirection>& value);
+  TextDirection getTextDirection() const;
+  void setTextDirection(TextDirection value);
 
   /// Marks this text painter's layout information as dirty and removes cached
   /// information.
@@ -679,7 +679,7 @@ class TextPainter {
  private:
   std::shared_ptr<InlineSpan> text_;
   TextAlign textAlign_;
-  std::shared_ptr<TextDirection> textDirection_;
+  TextDirection textDirection_;
   TextScaler* textScaler_;
   TextScaler* textScaler;  // Deprecated
   int64_t maxLines_;

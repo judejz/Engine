@@ -134,6 +134,8 @@ LineCaretMetrics _TextLayout::computeEndOfTextCaretAnchorOffset() const {
     Rect glyphBounds = lastGlyphOpt->graphemeClusterLayoutBounds;
     assert(!glyphBounds.isEmpty());
     switch (writingDirection) {
+      case TextDirection::UNSET:
+        // [TODO] unreachable
       case TextDirection::LTR:
         dx = glyphBounds.right;
         break;
@@ -143,6 +145,8 @@ LineCaretMetrics _TextLayout::computeEndOfTextCaretAnchorOffset() const {
     }
   } else {
     switch (writingDirection) {
+      case TextDirection::UNSET:
+        // [TODO] unreachable
       case TextDirection::LTR:
         dx = lineMetrics.left + lineMetrics.width;
         break;
@@ -251,7 +255,7 @@ std::vector<LineMetrics> TextPainterLayoutCacheWithOffset::getLineMetrics() {
 
 TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
                          TextAlign textAlign,
-                         std::shared_ptr<TextDirection> textDirection,
+                         TextDirection textDirection,
                          double textScaleFactor,
                          TextScaler* textScaler,
                          int64_t maxLines,
@@ -353,12 +357,12 @@ void TextPainter::setTextAlign(TextAlign value) {
   markNeedsLayout();
 }
 
-std::shared_ptr<TextDirection> TextPainter::getTextDirection() const {
+TextDirection TextPainter::getTextDirection() const {
   return textDirection_;
 }
 
 void TextPainter::setTextDirection(
-    const std::shared_ptr<TextDirection>& value) {
+    TextDirection value) {
   if (textDirection_ == value) {
     return;
   }
@@ -648,16 +652,14 @@ int64_t _UntilTextBoundary::getTrailingTextBoundaryAt(int64_t position) const {
 }
 
 void TextPainter::disposeLayoutTemplate() {
-  layoutTemplate_->dispose();
-  layoutTemplate_ = nullptr;
+  if (layoutTemplate_) {
+    layoutTemplate_->dispose();
+    layoutTemplate_ = nullptr;
+  }
 }
 
 ParagraphStyle TextPainter::_createParagraphStyle(
     std::shared_ptr<TextAlign> textAlignOverride) {
-  assert(textDirection_ &&
-         "TextPainter.textDirection must be set to a non-null value before "
-         "using the TextPainter.");
-
   TextStyle baseStyle{};
   if (text_ && text_->style()) {
     baseStyle = *(text_->style().value());
@@ -666,7 +668,7 @@ ParagraphStyle TextPainter::_createParagraphStyle(
   TextAlign textAlign = textAlignOverride ? *textAlignOverride : textAlign_;
 
   return baseStyle.getParagraphStyle(
-      textAlign, *textDirection_, textScaler_, *ellipsis_, maxLines_,
+      textAlign, textDirection_, textScaler_, *ellipsis_, maxLines_,
       *textHeightBehavior_, *locale_, std::nullopt, std::nullopt, std::nullopt,
       std::nullopt, std::nullopt, strutStyle_);
 }
@@ -915,7 +917,7 @@ void TextPainter::layout(double minWidth, double maxWidth) {
     //     "TextPainter.");
   }
 
-  if (!textDirection_) {
+  if (textDirection_ == TextDirection::UNSET) {
     // TODO 待解决error
     // throw std::runtime_error(
     //     "TextPainter.textDirection must be set to a non-null value before "
@@ -923,7 +925,7 @@ void TextPainter::layout(double minWidth, double maxWidth) {
   }
 
   double paintOffsetAlignment =
-      _computePaintOffsetFraction(textAlign_, *textDirection_);
+      _computePaintOffsetFraction(textAlign_, textDirection_);
   // Try to avoid laying out the paragraph with maxWidth=double.infinity
   // when the text is not left-aligned, so we don't have to deal with an
   // infinite paint offset.
@@ -950,7 +952,7 @@ void TextPainter::layout(double minWidth, double maxWidth) {
       cachedLayout ? (cachedLayout->getParagraph()) : _createParagraph(*text_);
   paragraph->layout(layoutMaxWidth);
 
-  _TextLayout layout(paragraph, *textDirection_, getPlainText());
+  _TextLayout layout(paragraph, textDirection_, getPlainText());
   double contentWidth =
       layout.contentWidthFor(minWidth, maxWidth, textWidthBasis_);
 
@@ -1086,7 +1088,7 @@ Offset TextPainter::getOffsetForCaret(const TextPosition& position,
       _computeCaretMetrics(position);
   if (caretMetrics == nullptr) {
     double paintOffsetAlignment =
-        _computePaintOffsetFraction(textAlign_, *textDirection_);
+        _computePaintOffsetFraction(textAlign_, textDirection_);
     // The full width is not (width - caretPrototype.width), because
     // RenderEditable reserves cursor width on the right. Ideally this
     // should be handled by RenderEditable instead.
@@ -1098,6 +1100,8 @@ Offset TextPainter::getOffsetForCaret(const TextPosition& position,
 
   Offset rawOffset;
   switch (caretMetrics->writingDirection) {
+    case TextDirection::UNSET:
+      // [TODO] unreachable
     case TextDirection::LTR:
       rawOffset = caretMetrics->offset;
       break;
@@ -1418,7 +1422,7 @@ double TextPainter::computeWidth(
   assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
 
   TextPainter painter(text, textAlign,
-                      std::make_shared<TextDirection>(textDirection), 1.0,
+                      textDirection, 1.0,
                       (textScaler == TextScaler::noScaling
                            ? LinearTextScaler::linear(textScaleFactor).get()
                            : textScaler),
@@ -1458,7 +1462,7 @@ double TextPainter::computeMaxIntrinsicWidth(
   assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
 
   TextPainter painter(text, textAlign,
-                      std::make_shared<TextDirection>(textDirection), 1.0,
+                      textDirection, 1.0,
                       (textScaler == TextScaler::noScaling
                            ? LinearTextScaler::linear(textScaleFactor).get()
                            : textScaler),
