@@ -2,8 +2,12 @@
 #include <functional>
 #include <iostream>
 #include <limits>
+#include "flutter/lib/base/clamp.h"
+#include "flutter/lib/foundation/capabilities.h"
+#include "flutter/lib/foundation/constants.h"
+#include "flutter/lib/foundation/memory_allocations.h"
+#include "flutter/lib/ui/text_glyphinfo.h"
 #include "text_style.h"
-// #include "flutter/lib/ui/text/paragraph.h"
 
 namespace keels {
 const PlaceholderDimensions PlaceholderDimensions::empty =
@@ -28,7 +32,6 @@ bool PlaceholderDimensions::operator!=(
     const PlaceholderDimensions& other) const {
   return !(*this == other);
 }
-
 
 size_t PlaceholderDimensions::hash() const {
   size_t result = 17;
@@ -56,10 +59,6 @@ std::string PlaceholderDimensions::toString() const {
     default:
       return "PlaceholderDimensions(unknown)";
   }
-}
-
-void TextPainter::dispose() {
-    // [TODO]
 }
 
 LineCaretMetrics::LineCaretMetrics(Offset off, TextDirection dir)
@@ -94,7 +93,7 @@ double _TextLayout::getDistanceToBaseline(TextBaseline baseline) const {
   return 0.0;
 }
 
-LineCaretMetrics _TextLayout::getEndOfTextCaretMetrics() const {
+const LineCaretMetrics& _TextLayout::getEndOfTextCaretMetrics() const {
   if (originalEndOfTextCaretMetrics) {
     return *originalEndOfTextCaretMetrics;
   }
@@ -157,7 +156,7 @@ LineCaretMetrics _TextLayout::computeEndOfTextCaretAnchorOffset() const {
 
 double _TextLayout::contentWidthFor(double minWidth,
                                     double maxWidth,
-                                    TextWidthBasis widthBasis) const {
+                                    const TextWidthBasis& widthBasis) const {
   return clampDouble(widthBasis == TextWidthBasis::LONGEST_LINE
                          ? getLongestLine()
                          : getMaxIntrinsicLineExtent(),
@@ -196,7 +195,7 @@ fml::RefPtr<Paragraph> TextPainterLayoutCacheWithOffset::getParagraph() const {
 
 bool TextPainterLayoutCacheWithOffset::resizeToFit(double minWidth,
                                                    double maxWidth,
-                                                   TextWidthBasis widthBasis) {
+                                                   const TextWidthBasis& widthBasis) {
   assert(std::isfinite(layout->getMaxIntrinsicLineExtent()));
   assert(minWidth <= maxWidth);
 
@@ -220,11 +219,11 @@ bool TextPainterLayoutCacheWithOffset::resizeToFit(double minWidth,
   // Skip line breaking if the input width remains the same, of there will be
   // no soft breaks.
   bool skipLineBreaking =
-      maxWidth ==
-          layoutMaxWidth  // Same input max width so relayout is unnecessary.
-      || ((getParagraph()->width() - maxIntrinsicWidth) >
-              -precisionErrorTolerance &&
-          (maxWidth - maxIntrinsicWidth) > -precisionErrorTolerance);
+      // Same input max width so relayout is unnecessary.
+      (maxWidth == layoutMaxWidth) ||
+      ((getParagraph()->width() - maxIntrinsicWidth) >
+           -precisionErrorTolerance &&
+       (maxWidth - maxIntrinsicWidth) > -precisionErrorTolerance);
   if (skipLineBreaking) {
     // Adjust the content width in case the TextWidthBasis changed.
     contentWidth = layout->contentWidthFor(minWidth, maxWidth, widthBasis);
@@ -250,20 +249,20 @@ std::vector<LineMetrics> TextPainterLayoutCacheWithOffset::getLineMetrics() {
   return *cachedLineMetrics;
 }
 
-TextPainter::TextPainter(
-    std::shared_ptr<InlineSpan> text,
-    TextAlign textAlign,
-    std::shared_ptr<TextDirection> textDirection,
-    double textScaleFactor,
-    TextScaler* textScaler,
-    std::shared_ptr<int64_t> maxLines,
-    std::shared_ptr<std::string> ellipsis,
-    std::shared_ptr<Locale> locale,
-    std::shared_ptr<StrutStyle> strutStyle,
-    TextWidthBasis textWidthBasis,
-    std::shared_ptr<TextHeightBehavior> textHeightBehavior,
-    const std::optional<std::vector<PlaceholderDimensions>>
-        placeholderDimensions)
+TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
+                         TextAlign textAlign,
+                         std::shared_ptr<TextDirection> textDirection,
+                         double textScaleFactor,
+                         TextScaler* textScaler,
+                         int64_t maxLines,
+                         std::shared_ptr<std::string> ellipsis,
+                         std::shared_ptr<Locale> locale,
+                         std::shared_ptr<StrutStyle> strutStyle,
+                         const TextWidthBasis& textWidthBasis,
+                         std::shared_ptr<TextHeightBehavior> textHeightBehavior,
+                         const std::optional<std::vector<PlaceholderDimensions>>
+                             placeholderDimensions,
+                         std::shared_ptr<LineCaretMetrics> caretMetrics)
     : text_(text),
       textAlign_(textAlign),
       textDirection_(textDirection),
@@ -276,9 +275,10 @@ TextPainter::TextPainter(
       strutStyle_(strutStyle),
       textWidthBasis_(textWidthBasis),
       textHeightBehavior_(textHeightBehavior),
-      placeholderDimensions_(placeholderDimensions) {
+      placeholderDimensions_(placeholderDimensions),
+      _caretMetrics(caretMetrics) {
   assert((text_ == nullptr) || text_->debugAssertIsValid());
-  assert((maxLines_ == nullptr) || (*maxLines_ > 0));
+  assert((maxLines_ == -1) || (maxLines_ > 0));
   assert((textScaleFactor == 1.0) || !textScaler_->isNoScaling());
 
   if (kFlutterMemoryAllocationsEnabled) {
@@ -291,7 +291,7 @@ TextPainter::TextPainter(
 bool TextPainter::_debugAssertTextLayoutIsValid() {
   assert(!debugDisposed());
   if (layoutCache_ == nullptr) {
-    // TODO 待实现
+    // TODO error 待实现
     // throw FlutterError.fromParts(<DiagnosticsNode>[
     //     ErrorSummary('Text layout not available'),
     //     if (_debugMarkNeedsLayoutCallStack != null)
@@ -299,6 +299,7 @@ bool TextPainter::_debugAssertTextLayoutIsValid() {
     //     layout were', _debugMarkNeedsLayoutCallStack) else
     //     ErrorDescription('The TextPainter has never been laid out.')
     // ]);
+    return false;
   }
   return true;
 }
@@ -333,7 +334,7 @@ void TextPainter::setText(const std::shared_ptr<InlineSpan>& value) {
   // Neither relayout or repaint is needed.
 }
 
-std::string TextPainter::getPlainText() {
+const std::string& TextPainter::getPlainText() {
   if ((!cachedPlainText_) && text_) {
     cachedPlainText_ = std::make_shared<std::string>(text_->toPlainText(false));
   }
@@ -425,11 +426,11 @@ void TextPainter::setLocale(std::shared_ptr<Locale> value) {
   markNeedsLayout();
 }
 
-std::shared_ptr<int64_t> TextPainter::getMaxLines() const {
+int64_t TextPainter::getMaxLines() const {
   return maxLines_;
 }
 
-void TextPainter::setMaxLines(std::shared_ptr<int64_t> value) {
+void TextPainter::setMaxLines(int64_t value) {
   if (value == maxLines_) {
     return;
   }
@@ -449,11 +450,11 @@ void TextPainter::setStrutStyle(std::shared_ptr<StrutStyle> value) {
   markNeedsLayout();
 }
 
-TextWidthBasis TextPainter::getTextWidthBasis() const {
+const TextWidthBasis& TextPainter::getTextWidthBasis() const {
   return textWidthBasis_;
 }
 
-void TextPainter::setTextWidthBasis(TextWidthBasis value) {
+void TextPainter::setTextWidthBasis(const TextWidthBasis& value) {
   if (textWidthBasis_ == value) {
     return;
   }
@@ -513,8 +514,8 @@ TextBox TextPainter::_shiftTextBox(const TextBox& box, const Offset& offset) {
 
 void TextPainter::setPlaceholderDimensions(
     const std::optional<std::vector<PlaceholderDimensions>>& value) {
-  const std::optional<std::vector<PlaceholderDimensions>>&
-      constValueRef = value;
+  const std::optional<std::vector<PlaceholderDimensions>>& constValueRef =
+      value;
   const std::optional<std::vector<PlaceholderDimensions>>&
       placeholderDimensionsRef = placeholderDimensions_;
 
@@ -542,6 +543,110 @@ void TextPainter::setPlaceholderDimensions(
   markNeedsLayout();
 }
 
+WordBoundary::WordBoundary(const InlineSpan& text, Paragraph& paragraph)
+    : _text(text), _paragraph(paragraph) {}
+
+TextRange WordBoundary::getTextBoundaryAt(int position) {
+  return _paragraph.getWordBoundary3(std::max(position, 0));
+}
+
+int64_t WordBoundary::_codePointFromSurrogates(int64_t highSurrogate,
+                                               int64_t lowSurrogate) {
+  // Combine two UTF-16 code units (high surrogate + low surrogate) into a
+  // single code point that represents a supplementary character.
+  assert(TextPainter::isHighSurrogate(highSurrogate));
+  assert(TextPainter::isLowSurrogate(lowSurrogate));
+  const int64_t base = 0x010000 - (0xD800 << 10) - 0xDC00;
+  return (highSurrogate << 10) + lowSurrogate + base;
+}
+
+int64_t WordBoundary::_codePointAt(int64_t index) const {
+  int64_t codeUnitAtIndex = _text.codeUnitAt(index);
+  if (codeUnitAtIndex == -1) {
+    return -1;  // Dart returns null; C++ uses -1 for invalid
+  }
+  switch (codeUnitAtIndex & 0xFC00) {
+    case 0xD800:
+      return _codePointFromSurrogates(codeUnitAtIndex,
+                                      _text.codeUnitAt(index + 1));
+    case 0xDC00:
+      return _codePointFromSurrogates(_text.codeUnitAt(index - 1),
+                                      codeUnitAtIndex);
+    default:
+      return codeUnitAtIndex;
+  }
+}
+
+bool WordBoundary::_isNewline(int64_t codePoint) {
+  // Carriage Return is not treated as a hard line break.
+  switch (codePoint) {
+    case 0x000A:  // Line Feed
+    case 0x0085:  // New Line
+    case 0x000B:  // Form Feed
+    case 0x000C:  // Vertical Feed
+    case 0x2028:  // Line Separator
+    case 0x2029:  // Paragraph Separator
+      return true;
+    default:
+      return false;
+  }
+}
+
+bool WordBoundary::_skipSpacesAndPunctuations(int64_t offset, bool forward) {
+  // Use code point since some punctuations are supplementary characters.
+  // "inner" here refers to the code unit that's before the break in the
+  // search direction (`forward`).
+  int64_t innerCodePoint = _codePointAt(forward ? offset - 1 : offset);
+  int64_t outerCodeUnit = _text.codeUnitAt(forward ? offset : offset - 1);
+  // Make sure the hard break rules in UAX#29 take precedence over the ones we
+  // add below. Luckily there're only 4 hard break rules for word breaks, and
+  // dictionary based breaking does not introduce new hard breaks:
+  // https://unicode-org.github.io/icu/userguide/boundaryanalysis/break-rules.html#word-dictionaries
+  //
+  // WB1 & WB2: always break at the start or the end of the text.
+  bool hardBreakRulesApply =
+      innerCodePoint == -1 ||
+      outerCodeUnit == -1
+      // WB3a & WB3b: always break before and after newlines.
+      || _isNewline(innerCodePoint) || _isNewline(outerCodeUnit);
+  return hardBreakRulesApply ||
+         !std::regex_search(
+             std::string(1, innerCodePoint),
+             std::regex(R"([\p{Space_Separator}\p{Punctuation}])"));
+}
+
+const std::shared_ptr<TextBoundary> WordBoundary::moveByWordBoundary() {
+  if (!_moveByWordBoundary) {
+    UntilPredicate foo = [this](int64_t a1, bool a2) {
+      return this->_skipSpacesAndPunctuations(a1, a2);
+    };
+    _moveByWordBoundary = std::make_shared<_UntilTextBoundary>(foo, *this);
+  }
+  return _moveByWordBoundary;
+}
+
+_UntilTextBoundary::_UntilTextBoundary(const UntilPredicate& predicate,
+                                       const TextBoundary& textBoundary)
+    : _predicate(predicate), _textBoundary(textBoundary) {}
+
+int64_t _UntilTextBoundary::getLeadingTextBoundaryAt(int64_t position) const {
+  if (position < 0) {
+    return -1;  // Indicates null in C++
+  }
+  int64_t offset = _textBoundary.getLeadingTextBoundaryAt(position);
+  return (offset == -1 || _predicate(offset, false))
+             ? offset
+             : getLeadingTextBoundaryAt(offset - 1);
+}
+
+int64_t _UntilTextBoundary::getTrailingTextBoundaryAt(int64_t position) const {
+  int64_t offset =
+      _textBoundary.getTrailingTextBoundaryAt(std::max<int64_t>(position, 0));
+  return (offset == -1 || _predicate(offset, true))
+             ? offset
+             : getTrailingTextBoundaryAt(offset);
+}
+
 void TextPainter::disposeLayoutTemplate() {
   layoutTemplate_->dispose();
   layoutTemplate_ = nullptr;
@@ -561,7 +666,7 @@ ParagraphStyle TextPainter::_createParagraphStyle(
   TextAlign textAlign = textAlignOverride ? *textAlignOverride : textAlign_;
 
   return baseStyle.getParagraphStyle(
-      textAlign, *textDirection_, textScaler_, *ellipsis_, *maxLines_,
+      textAlign, *textDirection_, textScaler_, *ellipsis_, maxLines_,
       *textHeightBehavior_, *locale_, std::nullopt, std::nullopt, std::nullopt,
       std::nullopt, std::nullopt, strutStyle_);
 }
@@ -664,8 +769,7 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
 
   std::optional<UITextStyle> textStyle;
   if (text_ && text_->style()) {
-    textStyle =
-        text_->style().value()->getTextStyle(std::nullopt, textScaler_);
+    textStyle = text_->style().value()->getTextStyle(std::nullopt, textScaler_);
   }
 
   if (textStyle) {
@@ -954,4 +1058,427 @@ std::optional<int64_t> TextPainter::getOffsetBefore(int64_t offset) {
 
   return isLowSurrogate(prevCodeUnit) ? offset - 2 : offset - 1;
 }
+
+double TextPainter::getFullHeightForCaret(const TextPosition& position,
+                                          const Rect& caretPrototype) {
+  unsigned int heightStyle = static_cast<unsigned int>(BoxWidthStyle::TIGHT);
+  std::vector<TextBox> boxes =
+      _decodeTextBoxes(_getOrCreateLayoutTemplate()->getRectsForRange2(
+          0, 1, static_cast<unsigned int>(BoxHeightStyle::STRUT),
+          static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+  assert(boxes.size() == 1);
+  TextBox textBox = boxes[0];
+  return (textBox.toRect().bottom - textBox.toRect().top);
+}
+
+bool TextPainter::isNewlineAtOffset(int64_t offset) {
+  return 0 <= offset &&
+         offset < static_cast<int64_t>(getPlainText().length()) &&
+         WordBoundary::_isNewline(
+             static_cast<uint16_t>(getPlainText().at(offset)));
+}
+
+Offset TextPainter::getOffsetForCaret(const TextPosition& position,
+                                      const Rect& caretPrototype) {
+  assert(layoutCache_ != nullptr);
+  TextPainterLayoutCacheWithOffset& layoutCache = *layoutCache_;
+  std::shared_ptr<LineCaretMetrics> caretMetrics =
+      _computeCaretMetrics(position);
+  if (caretMetrics == nullptr) {
+    double paintOffsetAlignment =
+        _computePaintOffsetFraction(textAlign_, *textDirection_);
+    // The full width is not (width - caretPrototype.width), because
+    // RenderEditable reserves cursor width on the right. Ideally this
+    // should be handled by RenderEditable instead.
+    double dx = paintOffsetAlignment == 0
+                    ? 0
+                    : paintOffsetAlignment * layoutCache.contentWidth;
+    return Offset{dx, 0.0};
+  }
+
+  Offset rawOffset;
+  switch (caretMetrics->writingDirection) {
+    case TextDirection::LTR:
+      rawOffset = caretMetrics->offset;
+      break;
+    case TextDirection::RTL:
+      rawOffset = Offset{caretMetrics->offset.dx() - caretPrototype.width(),
+                         caretMetrics->offset.dy()};
+      break;
+  }
+
+  // If offset.dx is outside of the advertised content area, then the associated
+  // glyph belongs to a trailing whitespace character. Ideally the behavior
+  // should be handled by higher-level implementations (for instance,
+  // RenderEditable reserves width for showing the caret, it's best to handle
+  // the clamping there).
+  double adjustedDx =
+      clampDouble(rawOffset.dx() + layoutCache.getPaintOffset().dx(), 0,
+                  layoutCache.contentWidth);
+  return Offset{adjustedDx, rawOffset.dy() + layoutCache.getPaintOffset().dy()};
+}
+
+std::shared_ptr<LineCaretMetrics> TextPainter::_computeCaretMetrics(
+    const TextPosition& position) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(!debugNeedsRelayout_);
+  assert(!layoutCache_);
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+
+  // If nothing is laid out, top start is the only reasonable place to place
+  // the cursor.
+  // The HTML renderer reports numberOfLines == 1 when the text is empty:
+  // https://github.com/flutter/flutter/issues/143331
+  if (cachedLayout.getParagraph()->getNumberOfLines() < 1 ||
+      getPlainText().empty()) {
+    // TODO(LongCatIsLooong): assert when an invalid position is given.
+    return nullptr;
+  }
+
+  int64_t offset = 0;
+  bool anchorToLeadingEdge = true;
+
+  // Special case handling similar to Dart's switch statement
+  if (position.getOffset() == 0) {
+    anchorToLeadingEdge =
+        true;  // As a special case, always anchor to the leading edge of the
+               // first grapheme regardless of the affinity.
+  } else if (position.getAffinity() == TextAffinity::DOWNSTREAM) {
+    anchorToLeadingEdge = true;
+  } else if (position.getAffinity() == TextAffinity::UPSTREAM) {
+    if (isNewlineAtOffset(position.getOffset() - 1)) {
+      anchorToLeadingEdge = true;
+    } else {
+      offset = position.getOffset() - 1;
+      anchorToLeadingEdge = false;
+    }
+  } else {
+    offset = position.getOffset();
+  }
+
+  int64_t caretPositionCacheKey = anchorToLeadingEdge ? offset : -offset - 1;
+  if (caretPositionCacheKey == cachedLayout.previousCaretPositionKey) {
+    return _caretMetrics;
+  }
+
+  std::shared_ptr<keels::GlyphInfo> glyphInfo =
+      cachedLayout.getParagraph()->getGlyphInfoAt2(offset);
+
+  if (glyphInfo == nullptr) {
+    // If the glyph isn't laid out, then the position points to a character
+    // that is not laid out. Use the EOT caret.
+    // TODO(LongCatIsLooong): assert when an invalid position is given.
+    fml::RefPtr<Paragraph> templateParagraph = _getOrCreateLayoutTemplate();
+    assert(templateParagraph->getNumberOfLines() == 1);
+    std::shared_ptr<keels::LineMetrics> lineMs =
+        templateParagraph->getLineMetricsAt2(0);
+    assert(lineMs != nullptr);
+    double baselineOffset = lineMs->baseline;
+
+    return std::make_shared<LineCaretMetrics>(
+        cachedLayout.layout->getEndOfTextCaretMetrics().shift(
+            Offset(0.0, -baselineOffset)));
+  }
+
+  TextRange graphemeRange = glyphInfo->graphemeClusterCodeUnitRange;
+  // Works around a SkParagraph bug
+  //  (https://github.com/flutter/flutter/issues/120836#issuecomment-1937343854):
+  // placeholders with a size of (0, 0) always have a rect of Rect.zero and a
+  // range of (0, 0).
+  if (graphemeRange.isCollapsed()) {
+    assert(graphemeRange.getStart() == 0);
+    return _computeCaretMetrics(
+        TextPosition({(offset + 1), TextAffinity::DOWNSTREAM}));
+  }
+
+  if (anchorToLeadingEdge && graphemeRange.getStart() != offset) {
+    assert(graphemeRange.getEnd() > graphemeRange.getStart() + 1);
+    // Addresses the case where `offset` points to a multi-code-unit grapheme
+    // that doesn't start at `offset`.
+    return _computeCaretMetrics(
+        TextPosition({static_cast<int64_t>(graphemeRange.getEnd()),
+                      TextAffinity::DOWNSTREAM}));
+  }
+
+  LineCaretMetrics metrics(Offset(0.0, 0.0), TextDirection::LTR);
+
+  _decodeTextBoxes(_getOrCreateLayoutTemplate()->getRectsForRange2(
+      0, 1, static_cast<unsigned int>(BoxHeightStyle::STRUT),
+      static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+
+  std::vector<TextBox> boxes =
+      _decodeTextBoxes(cachedLayout.getParagraph()->getRectsForRange2(
+          graphemeRange.getStart(), graphemeRange.getEnd(),
+          static_cast<unsigned int>(BoxHeightStyle::STRUT),
+          static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+  if (!boxes.empty()) {
+    bool anchorToLeft = (glyphInfo->writingDirection == TextDirection::LTR)
+                            ? anchorToLeadingEdge
+                            : !anchorToLeadingEdge;
+    const TextBox& box = anchorToLeft ? boxes.front() : boxes.back();
+    metrics = LineCaretMetrics{
+        Offset(anchorToLeft ? box.left : box.right, box.top), box.direction};
+  } else {
+    // Fall back to glyphInfo. This should only happen when using the HTML
+    // renderer.
+    assert(kIsWeb && !isCanvasKit());
+    Rect graphemeBounds = glyphInfo->graphemeClusterLayoutBounds;
+    double dx =
+        (glyphInfo->writingDirection == TextDirection::LTR)
+            ? (anchorToLeadingEdge ? graphemeBounds.left : graphemeBounds.right)
+            : (anchorToLeadingEdge ? graphemeBounds.right
+                                   : graphemeBounds.left);
+    metrics = LineCaretMetrics{Offset(dx, graphemeBounds.top),
+                               glyphInfo->writingDirection};
+  }
+
+  cachedLayout.previousCaretPositionKey = caretPositionCacheKey;
+  return std::make_shared<LineCaretMetrics>(metrics);
+}
+
+std::vector<TextBox> TextPainter::getBoxesForSelection(
+    const TextSelection& selection,
+    BoxHeightStyle boxHeightStyle,
+    BoxWidthStyle boxWidthStyle) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert((selection.start >= 0 && selection.end >= 0));
+  assert(!debugNeedsRelayout_);
+  assert(layoutCache_ != nullptr);
+
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+  Offset offset = cachedLayout.getPaintOffset();
+
+  if (!std::isfinite(offset.dx()) || !std::isfinite(offset.dy())) {
+    return {};
+  }
+
+  std::vector<TextBox> boxes =
+      _decodeTextBoxes(cachedLayout.getParagraph()->getRectsForRange2(
+          selection.start, selection.end,
+          static_cast<unsigned int>(boxHeightStyle),
+          static_cast<unsigned int>(boxWidthStyle)));
+
+  // If the offset is zero, return the boxes directly.
+  if (offset == Offset::zero) {
+    return boxes;
+  }
+
+  // Shift the TextBoxes by the offset.
+  std::vector<TextBox> shiftedBoxes;
+  shiftedBoxes.reserve(boxes.size());
+  for (const auto& box : boxes) {
+    shiftedBoxes.push_back(_shiftTextBox(box, offset));
+  }
+  return shiftedBoxes;
+}
+
+std::shared_ptr<GlyphInfo> TextPainter::getClosestGlyphForOffset(
+    const Offset& offset) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(!debugNeedsRelayout_);
+  assert(layoutCache_ != nullptr);
+
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+  Offset adjustedOffset = offset - cachedLayout.getPaintOffset();
+  std::shared_ptr<GlyphInfo> rawGlyphInfo =
+      cachedLayout.getParagraph()->getClosestGlyphInfo2(adjustedOffset.dx(),
+                                                        adjustedOffset.dy());
+  if (!rawGlyphInfo || cachedLayout.getPaintOffset() == Offset::zero) {
+    return rawGlyphInfo;
+  }
+
+  Rect shiftedBounds = rawGlyphInfo->graphemeClusterLayoutBounds.shift(
+      cachedLayout.getPaintOffset());
+  return std::make_shared<GlyphInfo>(shiftedBounds,
+                                     rawGlyphInfo->graphemeClusterCodeUnitRange,
+                                     rawGlyphInfo->writingDirection);
+}
+
+TextPosition TextPainter::getPositionForOffset(const Offset& offset) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(!debugNeedsRelayout_);
+  assert(layoutCache_ != nullptr);
+
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+
+  Offset relativeOffset = offset - cachedLayout.getPaintOffset();
+
+  std::vector<size_t> encoded =
+      cachedLayout.getParagraph()->getPositionForOffset2(relativeOffset.dx(),
+                                                         relativeOffset.dy());
+  return TextPosition(encoded[0], static_cast<TextAffinity>(encoded[1]));
+}
+
+TextRange TextPainter::getWordBoundary(const TextPosition& position) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(layoutCache_ != nullptr);
+
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+
+  std::vector<size_t> wordBoundary =
+      cachedLayout.getParagraph()->getWordBoundary2(
+          static_cast<unsigned int>(position.getOffset()));
+
+  return TextRange(wordBoundary[0], wordBoundary[1]);
+}
+
+WordBoundary TextPainter::getWordBoundaries() const {
+  assert(layoutCache_ && text_);
+  return WordBoundary(*text_, *(layoutCache_->getParagraph()));
+}
+
+TextRange TextPainter::getLineBoundary(const TextPosition& position) {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(layoutCache_ != nullptr);
+
+  std::vector<int> lineBoundary =
+      layoutCache_->getParagraph()->getLineBoundary2(position.getOffset());
+  return TextRange(lineBoundary[0], lineBoundary[1]);
+}
+
+LineMetrics TextPainter::_shiftLineMetrics(const LineMetrics& metrics,
+                                           const Offset& offset) {
+  assert(isfinite(offset.dx()));
+  assert(isfinite(offset.dy()));
+  return LineMetrics(metrics.hardBreak, metrics.ascent, metrics.descent,
+                     metrics.unscaledAscent, metrics.height, metrics.width,
+                     metrics.left + offset.dx(), metrics.baseline + offset.dy(),
+                     metrics.lineNumber);
+}
+
+std::vector<LineMetrics> TextPainter::computeLineMetrics() {
+  assert(_debugAssertTextLayoutIsValid());
+  assert(!debugNeedsRelayout_);
+  assert(layoutCache_ != nullptr);
+
+  TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
+
+  Offset offset = cachedLayout.getPaintOffset();
+
+  if (!offset.isFinite()) {
+    return std::vector<LineMetrics>();
+  }
+
+  const std::vector<LineMetrics>& rawMetrics = cachedLayout.getLineMetrics();
+
+  if (offset == Offset::zero) {
+    return rawMetrics;
+  } else {
+    std::vector<LineMetrics> shiftedMetrics;
+    shiftedMetrics.reserve(rawMetrics.size());
+
+    for (const auto& metrics : rawMetrics) {
+      shiftedMetrics.push_back(_shiftLineMetrics(metrics, offset));
+    }
+
+    return shiftedMetrics;
+  }
+}
+
+void TextPainter::dispose() {
+  assert(!debugDisposed());
+
+  assert([&]() {
+    _disposed = true;
+    return true;
+  }());
+
+  if (kFlutterMemoryAllocationsEnabled) {
+    // TODO 待实现
+    // FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(this);
+  }
+
+  if (layoutTemplate_) {
+    layoutTemplate_->dispose();
+    layoutTemplate_ = nullptr;
+  }
+
+  if (layoutCache_ && layoutCache_->getParagraph()) {
+    layoutCache_->getParagraph()->dispose();
+    layoutCache_ = nullptr;
+  }
+
+  text_ = nullptr;
+}
+
+double TextPainter::computeWidth(
+    const std::shared_ptr<InlineSpan> text,
+    const TextDirection& textDirection,
+    const TextAlign& textAlign,
+    double textScaleFactor,
+    TextScaler* textScaler,
+    int64_t maxLines,
+    std::shared_ptr<std::string> ellipsis,
+    std::shared_ptr<Locale> locale,
+    std::shared_ptr<StrutStyle> strutStyle,
+    const TextWidthBasis& textWidthBasis,
+    std::shared_ptr<TextHeightBehavior> textHeightBehavior,
+    double minWidth,
+    double maxWidth) {
+  assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
+
+  TextPainter painter(text, textAlign,
+                      std::make_shared<TextDirection>(textDirection), 1.0,
+                      (textScaler == TextScaler::noScaling
+                           ? LinearTextScaler::linear(textScaleFactor).get()
+                           : textScaler),
+                      maxLines, ellipsis, locale, strutStyle, textWidthBasis,
+                      textHeightBehavior);
+
+  // Layout the painter
+  painter.layout(minWidth, maxWidth);
+
+  auto res = painter.width();
+  painter.dispose();
+  return res;
+  // TODO 暂时不能用try catch finally in C++
+  // try {
+  // return painter.width();
+  // } catch (...) {
+  // throw;
+  // } finally {
+  // painter.dispose();
+  // }
+}
+
+double TextPainter::computeMaxIntrinsicWidth(
+    const std::shared_ptr<InlineSpan> text,
+    const TextDirection& textDirection,
+    const TextAlign& textAlign,
+    double textScaleFactor,
+    TextScaler* textScaler,
+    int64_t maxLines,
+    std::shared_ptr<std::string> ellipsis,
+    std::shared_ptr<Locale> locale,
+    std::shared_ptr<StrutStyle> strutStyle,
+    const TextWidthBasis& textWidthBasis,
+    std::shared_ptr<TextHeightBehavior> textHeightBehavior,
+    double minWidth,
+    double maxWidth) {
+  assert(textScaleFactor == 1.0 || textScaler == TextScaler::noScaling);
+
+  TextPainter painter(text, textAlign,
+                      std::make_shared<TextDirection>(textDirection), 1.0,
+                      (textScaler == TextScaler::noScaling
+                           ? LinearTextScaler::linear(textScaleFactor).get()
+                           : textScaler),
+                      maxLines, ellipsis, locale, strutStyle, textWidthBasis,
+                      textHeightBehavior);
+
+  // Layout the painter
+  painter.layout(minWidth, maxWidth);
+
+  auto res = painter.maxIntrinsicWidth();
+  painter.dispose();
+  return res;
+  // TODO 暂时不能用try catch finally in C++
+  // try {
+  // return painter.maxIntrinsicWidth();
+  // } catch (...) {
+  // throw;
+  // } finally {
+  // painter.dispose();
+  // }
+}
+
 }  // namespace keels

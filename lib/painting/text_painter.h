@@ -3,11 +3,14 @@
 
 #include <cmath>
 #include <cstdint>
+#include <functional>
 #include <string>
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/foundation/collections.h"
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/utils.h"
+#include "flutter/lib/services/text_editing.h"
+#include "flutter/lib/services/text_boundary.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/ui/text.h"
 #include "flutter/lib/ui/uilocale.h"
@@ -43,6 +46,62 @@ class PlaceholderDimensions {
   // }
   size_t hash() const;
   std::string toString() const;
+};
+
+class WordBoundary : public TextBoundary {
+ public:
+  /// Creates a WordBoundary with the text and layout information.
+  WordBoundary(const InlineSpan& text, Paragraph& paragraph);
+
+  TextRange getTextBoundaryAt(int position) override;
+
+  // Combines two UTF-16 code units (high surrogate + low surrogate) into a
+  // single code point that represents a supplementary character.
+  static int64_t _codePointFromSurrogates(int64_t highSurrogate,
+                                          int64_t lowSurrogate);
+
+  // The Runes class does not provide random access with a code unit offset.
+  int64_t _codePointAt(int64_t index) const;
+
+  static bool _isNewline(int64_t codePoint);
+
+  bool _skipSpacesAndPunctuations(int64_t offset, bool forward);
+
+  /// Returns a TextBoundary suitable for handling keyboard navigation
+  /// commands that change the current selection word by word.
+  ///
+  /// This TextBoundary is used by text widgets in the flutter framework to
+  /// provide default implementation for text editing shortcuts, for example,
+  /// "delete to the previous word".
+  ///
+  /// The implementation applies the same set of rules WordBoundary uses,
+  /// except that word breaks end on a space separator or a punctuation will be
+  /// skipped, to match the behavior of most platforms. Additional rules may be
+  /// added in the future to better match platform behaviors.
+  const std::shared_ptr<TextBoundary> moveByWordBoundary();
+
+ private:
+  const InlineSpan& _text;
+  Paragraph& _paragraph;
+
+  mutable std::shared_ptr<TextBoundary> _moveByWordBoundary;
+};
+
+class _UntilTextBoundary : public TextBoundary {
+ public:
+  // Constructor
+  _UntilTextBoundary(const UntilPredicate& predicate,
+                     const TextBoundary& textBoundary);
+
+  // Method to get leading text boundary at a given position
+  int64_t getLeadingTextBoundaryAt(int64_t position) const override;
+
+  // Method to get trailing text boundary at a given position
+  int64_t getTrailingTextBoundaryAt(int64_t position) const override;
+
+ private:
+  UntilPredicate _predicate;
+  const TextBoundary& _textBoundary;
 };
 
 /// How overflowing text should be handled.
@@ -104,7 +163,7 @@ class _TextLayout {
 
   double getDistanceToBaseline(TextBaseline baseline) const;
 
-  LineCaretMetrics getEndOfTextCaretMetrics() const;
+  const LineCaretMetrics& getEndOfTextCaretMetrics() const;
 
   void setParagraph(fml::RefPtr<Paragraph> paragraph);
 
@@ -112,7 +171,7 @@ class _TextLayout {
   LineCaretMetrics computeEndOfTextCaretAnchorOffset() const;
   double contentWidthFor(double minWidth,
                          double maxWidth,
-                         TextWidthBasis widthBasis) const;
+                         const TextWidthBasis& widthBasis) const;
 
  private:
   TextDirection writingDirection;
@@ -138,7 +197,7 @@ class TextPainterLayoutCacheWithOffset {
 
   fml::RefPtr<Paragraph> getParagraph() const;
 
-  bool resizeToFit(double minWidth, double maxWidth, TextWidthBasis widthBasis);
+  bool resizeToFit(double minWidth, double maxWidth, const TextWidthBasis& widthBasis);
 
   // ---- Cached Values ----
   std::vector<TextBox> getInlinePlaceholderBoxes();
@@ -156,17 +215,18 @@ class TextPainter {
               std::shared_ptr<TextDirection> textDirection = nullptr,
               double textScaleFactor = 1.0,
               TextScaler* textScaler = TextScaler::noScaling,
-              std::shared_ptr<int64_t> maxLines = nullptr,
+              int64_t maxLines = -1,
               std::shared_ptr<std::string> ellipsis = nullptr,
               std::shared_ptr<Locale> locale = nullptr,
               std::shared_ptr<StrutStyle> strutStyle = nullptr,
-              TextWidthBasis textWidthBasis = TextWidthBasis::PARENT,
+              const TextWidthBasis& textWidthBasis = TextWidthBasis::PARENT,
               std::shared_ptr<TextHeightBehavior> textHeightBehavior = nullptr,
               std::optional<std::vector<PlaceholderDimensions>>
-                  placeholderDimensions = std::nullopt);
+                  placeholderDimensions = std::nullopt,
+              std::shared_ptr<LineCaretMetrics> caretMetrics = nullptr);
 
   bool _debugAssertTextLayoutIsValid();
-  void dispose();
+
   /// The (potentially styled) text to paint.
   ///
   /// After this is set, you must call [layout] before the next call to [paint].
@@ -183,7 +243,7 @@ class TextPainter {
   ///
   /// This uses [InlineSpan.toPlainText] to get the full contents of all nodes
   /// in the tree.
-  std::string getPlainText();
+  const std::string& getPlainText();
 
   /// How the text should be aligned horizontally.
   ///
@@ -275,8 +335,8 @@ class TextPainter {
   /// subsequent lines are dropped.
   ///
   /// After this is set, you must call [layout] before the next call to [paint].
-  std::shared_ptr<int64_t> getMaxLines() const;
-  void setMaxLines(std::shared_ptr<int64_t> value);
+  int64_t getMaxLines() const;
+  void setMaxLines(int64_t value);
 
   /// {@template flutter.painting.textPainter.strutStyle}
   /// The strut style to use. Strut style defines the strut, which sets minimum
@@ -293,8 +353,8 @@ class TextPainter {
   std::shared_ptr<StrutStyle> getStrutStyle() const;
   void setStrutStyle(std::shared_ptr<StrutStyle> value);
 
-  TextWidthBasis getTextWidthBasis() const;
-  void setTextWidthBasis(TextWidthBasis value);
+  const TextWidthBasis& getTextWidthBasis() const;
+  void setTextWidthBasis(const TextWidthBasis& value);
 
   std::shared_ptr<TextHeightBehavior> getTextHeightBehavior() const;
   void setTextHeightBehavior(std::shared_ptr<TextHeightBehavior> value);
@@ -306,8 +366,6 @@ class TextPainter {
   /// Each box corresponds to a [PlaceholderSpan] in the order they were defined
   /// in the [InlineSpan] tree.
   std::vector<TextBox> getInlinePlaceholderBoxes();
-
-  TextBox _shiftTextBox(const TextBox& box, const Offset& offset);
 
   /// Sets the dimensions of each placeholder in [text].
   ///
@@ -433,7 +491,7 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is within the valid UTF16 range, false otherwise.
    */
-  bool _isUTF16(int64_t value);
+  static bool _isUTF16(int64_t value);
 
   /**
    * @brief Returns true iff the given value is a valid UTF-16 high (first)
@@ -449,7 +507,7 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is a high surrogate, false otherwise.
    */
-  bool isHighSurrogate(int64_t value);
+  static bool isHighSurrogate(int64_t value);
 
   /**
    * @brief Returns true iff the given value is a valid UTF-16 low (second)
@@ -465,10 +523,158 @@ class TextPainter {
    * @param value The value to check.
    * @return true if value is a low surrogate, false otherwise.
    */
-  bool isLowSurrogate(int64_t value);
+  static bool isLowSurrogate(int64_t value);
 
   std::optional<int64_t> getOffsetAfter(int64_t offset);
   std::optional<int64_t> getOffsetBefore(int64_t offset);
+
+  /// {@template flutter.painting.textPainter.getFullHeightForCaret}
+  /// Returns the strut bounded height of the glyph at the given `position`.
+  /// {@endtemplate}
+  ///
+  /// Valid only after [layout] has been called.
+  double getFullHeightForCaret(const TextPosition& position,
+                               const Rect& caretPrototype);
+
+  bool isNewlineAtOffset(int64_t offset);
+
+  Offset getOffsetForCaret(const TextPosition& position,
+                           const Rect& caretPrototype);
+
+  std::shared_ptr<LineCaretMetrics> _computeCaretMetrics(
+      const TextPosition& position);
+
+  TextBox _shiftTextBox(const TextBox& box, const Offset& offset);
+
+  /// Returns a list of rects that bound the given selection.
+  ///
+  /// The [selection] must be a valid range (with [TextSelection.isValid]
+  /// true).
+  ///
+  /// The [boxHeightStyle] and [boxWidthStyle] arguments may be used to
+  /// select the shape of the [TextBox]s. These properties default to
+  /// [BoxHeightStyle::tight] and [BoxWidthStyle::tight] respectively.
+  ///
+  /// A given selection might have more than one rect if this text painter
+  /// contains bidirectional text because logically contiguous text might
+  /// not be visually contiguous.
+  ///
+  /// Leading or trailing newline characters will be represented by
+  /// zero-width `TextBox`es.
+  ///
+  /// The method only returns `TextBox`es of glyphs that are entirely
+  /// enclosed by the given `selection`: a multi-code-unit glyph will be
+  /// excluded if only part of its code units are in `selection`.
+  std::vector<TextBox> getBoxesForSelection(
+      const TextSelection& selection,
+      BoxHeightStyle boxHeightStyle = BoxHeightStyle::TIGHT,
+      BoxWidthStyle boxWidthStyle = BoxWidthStyle::TIGHT);
+
+  /// Returns the [GlyphInfo] of the glyph closest to the given `offset` in the
+  /// paragraph coordinate system, or null if the text is empty, or is entirely
+  /// clipped or ellipsized away.
+  ///
+  /// This method first finds the line closest to `offset.dy`, and then returns
+  /// the [GlyphInfo] of the closest glyph(s) within that line.
+  std::shared_ptr<GlyphInfo> getClosestGlyphForOffset(const Offset& offset);
+
+  /// Returns the closest position within the text for the given pixel offset.
+  TextPosition getPositionForOffset(const Offset& offset);
+
+  /// {@template flutter.painting.TextPainter.getWordBoundary}
+  /// Returns the text range of the word at the given offset. Characters not
+  /// part of a word, such as spaces, symbols, and punctuation, have word breaks
+  /// on both sides. In such cases, this method will return a text range that
+  /// contains the given text position.
+  ///
+  /// Word boundaries are defined more precisely in Unicode Standard Annex #29
+  /// <http://www.unicode.org/reports/tr29/#Word_Boundaries>.
+  /// {@endtemplate}
+  TextRange getWordBoundary(const TextPosition& position);
+
+  /// {@template flutter.painting.TextPainter.wordBoundaries}
+  /// Returns a [TextBoundary] that can be used to perform word boundary
+  /// analysis on the current [text].
+  ///
+  /// This [TextBoundary] uses word boundary rules defined in [Unicode Standard
+  /// Annex #29](http://www.unicode.org/reports/tr29/#Word_Boundaries).
+  /// {@endtemplate}
+  ///
+  /// Currently word boundary analysis can only be performed after [layout]
+  /// has been called.
+  WordBoundary getWordBoundaries() const;
+
+  /// Returns the text range of the line at the given offset.
+  ///
+  /// The newline (if any) is not returned as part of the range.
+  TextRange getLineBoundary(const TextPosition& position);
+
+  LineMetrics _shiftLineMetrics(const LineMetrics& metrics,
+                                const Offset& offset);
+
+  /// Returns the full list of [LineMetrics] that describe in detail the various
+  /// metrics of each laid out line.
+  ///
+  /// The [LineMetrics] list is presented in the order of the lines they
+  /// represent. For example, the first line is in the zeroth index.
+  ///
+  /// [LineMetrics] contains measurements such as ascent, descent, baseline, and
+  /// width for the line as a whole, and may be useful for aligning additional
+  /// widgets to a particular line.
+  ///
+  /// Valid only after [layout] has been called.
+  std::vector<LineMetrics> computeLineMetrics();
+
+  /// Releases the resources associated with this painter.
+  ///
+  /// After disposal this painter is unusable.
+  void dispose();
+
+  /// Computes the width of a configured [TextPainter].
+  ///
+  /// This is a convenience method that creates a text painter with the supplied
+  /// parameters, lays it out with the supplied [minWidth] and [maxWidth], and
+  /// returns its [TextPainter.width] making sure to dispose the underlying
+  /// resources. Doing this operation is expensive and should be avoided
+  /// whenever it is possible to preserve the [TextPainter] to paint the
+  /// text or get other information about it.
+  static double computeWidth(
+      const std::shared_ptr<InlineSpan> text,
+      const TextDirection& textDirection,
+      const TextAlign& textAlign = TextAlign::START,
+      double textScaleFactor = 1.0,
+      TextScaler* textScaler = TextScaler::noScaling,
+      int64_t maxLines = -1,
+      std::shared_ptr<std::string> ellipsis = nullptr,
+      std::shared_ptr<Locale> locale = nullptr,
+      std::shared_ptr<StrutStyle> strutStyle = nullptr,
+      const TextWidthBasis& textWidthBasis = TextWidthBasis::PARENT,
+      std::shared_ptr<TextHeightBehavior> textHeightBehavior = nullptr,
+      double minWidth = 0.0,
+      double maxWidth = std::numeric_limits<double>::infinity());
+
+  /// Computes the max intrinsic width of a configured [TextPainter].
+  ///
+  /// This is a convenience method that creates a text painter with the supplied
+  /// parameters, lays it out with the supplied [minWidth] and [maxWidth], and
+  /// returns its [TextPainter.maxIntrinsicWidth] making sure to dispose the
+  /// underlying resources. Doing this operation is expensive and should be
+  /// avoided whenever it is possible to preserve the [TextPainter] to paint the
+  /// text or get other information about it.
+  static double computeMaxIntrinsicWidth(
+      const std::shared_ptr<InlineSpan> text,
+      const TextDirection& textDirection,
+      const TextAlign& textAlign = TextAlign::START,
+      double textScaleFactor = 1.0,
+      TextScaler* textScaler = TextScaler::noScaling,
+      int64_t maxLines = -1,
+      std::shared_ptr<std::string> ellipsis = nullptr,
+      std::shared_ptr<Locale> locale = nullptr,
+      std::shared_ptr<StrutStyle> strutStyle = nullptr,
+      const TextWidthBasis& textWidthBasis = TextWidthBasis::PARENT,
+      std::shared_ptr<TextHeightBehavior> textHeightBehavior = nullptr,
+      double minWidth = 0.0,
+      double maxWidth = std::numeric_limits<double>::infinity());
 
  private:
   std::shared_ptr<InlineSpan> text_;
@@ -476,7 +682,7 @@ class TextPainter {
   std::shared_ptr<TextDirection> textDirection_;
   TextScaler* textScaler_;
   TextScaler* textScaler;  // Deprecated
-  std::shared_ptr<int64_t> maxLines_;
+  int64_t maxLines_;
   std::shared_ptr<std::string> ellipsis_;
   std::shared_ptr<Locale> locale_;
   std::shared_ptr<StrutStyle> strutStyle_;
@@ -489,6 +695,8 @@ class TextPainter {
   std::shared_ptr<StackTrace> debugMarkNeedsLayoutCallStack_;
 
   std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_;
+
+  std::shared_ptr<LineCaretMetrics> _caretMetrics;
 
   Paragraph createLayoutTemplate();
 
