@@ -60,13 +60,14 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
 
   Dart_Handle getGlyphInfoAt(unsigned utf16Offset,
                              Dart_Handle constructor) const;
-  std::shared_ptr<::keels::GlyphInfo> getGlyphInfoAt2(unsigned utf16Offset) const;
+  std::shared_ptr<::keels::GlyphInfo> getGlyphInfoAt2(
+      unsigned utf16Offset) const;
 
   Dart_Handle getClosestGlyphInfo(double dx,
                                   double dy,
                                   Dart_Handle constructor) const;
   std::shared_ptr<::keels::GlyphInfo> getClosestGlyphInfo2(double dx,
-                                                       double dy) const;
+                                                           double dy) const;
 
   Dart_Handle getWordBoundary(unsigned offset);
   std::vector<size_t> getWordBoundary2(unsigned offset);
@@ -86,8 +87,6 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
   bool debugDisposed;
 
   void dispose();
-
-  
 
  private:
   std::unique_ptr<txt::Paragraph> m_paragraph_;

@@ -6,7 +6,6 @@
 #include <memory>
 #include <stdexcept>
 #include <vector>
-
 namespace keels {
 enum class Endianness { BIG, LITTLE };
 class ByteData {

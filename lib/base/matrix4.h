@@ -362,9 +362,9 @@ public:
       return data[index];
     }
 
-    int getDimension() const {
-        return 4;
-    }
+    int getDimension() const { return 4; }
+    
+    int size() const { return 16; }
 
     double entry(int row, int col) const {
         assert(row >= 0 && row < getDimension());

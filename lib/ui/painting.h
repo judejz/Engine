@@ -983,30 +983,30 @@ class UIGradient : public Shader {  // class Gradient
   fml::RefPtr<::flutter::CanvasGradient> linear(
       const Offset& from,
       const Offset& to,
-      std::vector<Color> colors,
-      std::optional<std::vector<float>> colorStops,
-      TileMode tileMode = TileMode::CLAMP,
-      std::optional<std::vector<double>> matrix4 = std::nullopt);
+      const std::vector<Color>& colors,
+      const std::optional<std::vector<float>>& colorStops,
+      const TileMode& tileMode = TileMode::CLAMP,
+      const std::optional<std::vector<double>>& matrix4 = std::nullopt);
 
   fml::RefPtr<::flutter::CanvasGradient> radial(
       const Offset& center,
       double radius,
-      std::vector<Color> colors,
-      std::optional<std::vector<float>> colorStops,
-      TileMode tileMode = TileMode::CLAMP,
-      std::optional<std::vector<double>> matrix4 = std::nullopt,
-      std::optional<Offset> focal = std::nullopt,
+      const std::vector<Color>& colors,
+      const std::optional<std::vector<float>>& colorStops,
+      const TileMode& tileMode = TileMode::CLAMP,
+      const std::optional<std::vector<double>>& matrix4 = std::nullopt,
+      const std::optional<Offset>& focal = std::nullopt,
       double focalRadius = 0.0);
 
   fml::RefPtr<::flutter::CanvasGradient> sweep(
       const Offset& center,
       double radius,
-      std::vector<Color> colors,
-      std::optional<std::vector<float>> colorStops,
-      TileMode tileMode = TileMode::CLAMP,
+      const std::vector<Color>& colors,
+      const std::optional<std::vector<float>>& colorStops,
+      const TileMode& tileMode = TileMode::CLAMP,
       double startAngle = 0.0,
       double endAngle = M_PI * 2,
-      std::optional<std::vector<double>> matrix4 = std::nullopt);
+      const std::optional<std::vector<double>>& matrix4 = std::nullopt);
 
   static void _validateColorStops(std::vector<Color> colors,
                                   std::optional<std::vector<float>> colorStops);
