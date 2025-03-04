@@ -30,6 +30,7 @@ source_set("scheduler") {
 
   sources = [
     "binding.h",
+    "binding.cc",
     "priority.h",
     "ticker.h",
     "ticker.cc",
