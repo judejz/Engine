@@ -109,4 +109,27 @@ CharacterBoundary::CharacterBoundary(std::string text)
 //   return TextRange(start_pos, end_pos);
 // }
 
+LineBoundary::LineBoundary(std::shared_ptr<TextLayoutMetrics> textLayout)
+: _textLayout(textLayout) {}
+
+std::shared_ptr<TextRange> LineBoundary::getTextBoundaryAt(int64_t position)
+{
+    return _textLayout->getLineAtOffset(TextPosition{std::max(position, int64_t{0})});
+}
+
+DocumentBoundary::DocumentBoundary(const std::string& text)
+: _text(text) {}
+
+std::optional<int64_t> DocumentBoundary::getLeadingTextBoundaryAt(int64_t position)
+{
+    return position < 0 ? std::nullopt : std::make_optional(int64_t{0});
+}
+
+std::optional<int64_t> DocumentBoundary::getTrailingTextBoundaryAt(int64_t position)
+{
+    return position >= static_cast<int64_t>(_text.length())
+        ? std::nullopt
+        : std::make_optional(static_cast<int64_t>(_text.length()));
+}
+
 } // namespace keels

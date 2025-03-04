@@ -35,13 +35,13 @@ public:
     ///
     /// If the offset is already on the first line, the given offset will be
     /// returned.
-    virtual std::shared_ptr<TextSelection> getTextPositionAbove(const TextPosition& position) = 0;
+    virtual std::shared_ptr<TextPosition> getTextPositionAbove(const TextPosition& position) = 0;
 
     /// Returns the TextPosition below the given offset into the text.
     ///
     /// If the offset is already on the last line, the given offset will be
     /// returned.
-    virtual std::shared_ptr<TextSelection> getTextPositionBelow(const TextPosition& position) = 0;
+    virtual std::shared_ptr<TextPosition> getTextPositionBelow(const TextPosition& position) = 0;
 
     virtual ~TextLayoutMetrics() = default;
 };
