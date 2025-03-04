@@ -17,7 +17,7 @@ namespace keels {
     }
 
     // ChangeNotifier
-    std::vector<std::optional<VoidCallback>> ChangeNotifier::emptyListeners_ = {};
+    std::vector<std::shared_ptr<VoidCallback>> ChangeNotifier::emptyListeners_ = {};
 
     bool ChangeNotifier::debugAssertNotDisposed(const std::shared_ptr<ChangeNotifier>& notifier) {
         assert([&notifier](){
@@ -47,7 +47,7 @@ namespace keels {
         }
     }
 
-    void ChangeNotifier::addListener(const VoidCallback& listener) {
+    void ChangeNotifier::addListener(const std::shared_ptr<VoidCallback>& listener) {
         assert(ChangeNotifier::debugAssertNotDisposed(std::make_shared<ChangeNotifier>(*this)));
 
         if (kFlutterMemoryAllocationsEnabled) {
@@ -56,28 +56,27 @@ namespace keels {
 
         if (count_ == static_cast<int64_t>(listeners_.size())) {
             if (count_ == 0) {
-                listeners_ = std::vector<std::optional<VoidCallback>>(1, std::nullopt);
+                listeners_ = std::vector<std::shared_ptr<VoidCallback>>(1, nullptr);
             } else {
-                std::vector<std::optional<VoidCallback>> newListeners = std::vector<std::optional<VoidCallback>>(listeners_.size() * 2, std::nullopt);
-                for (int64_t i = 0; i < count_; i++) {
-                    newListeners[i] = listeners_[i];
+                if (listeners_.capacity() < listeners_.size() * 2) {
+                    listeners_.reserve(listeners_.size() * 2);
                 }
-                listeners_ = newListeners;
+                listeners_.resize(listeners_.size() * 2, nullptr);
             }
         }
         listeners_[count_++] = listener;
     }
 
-    void ChangeNotifier::removeListener(const VoidCallback& listener) {
+    void ChangeNotifier::removeListener(const std::shared_ptr<VoidCallback>& listener) {
         for (int64_t i = 0; i < count_; i++) {
-            std::optional<VoidCallback> listenerAtIndex = listeners_[i];
-            if (listenerAtIndex.has_value() && (&(listenerAtIndex.value()) == &listener)) {
+            std::shared_ptr<VoidCallback> listenerAtIndex = listeners_[i];
+            if (listenerAtIndex && listenerAtIndex == listener) {
                 if (notificationCallStackDepth_ > 0) {
                     // We don't resize the list during notifyListeners iterations
                     // but we set to null, the listeners we want to remove. We will
                     // effectively resize the list at the end of all notifyListeners
                     // iterations.
-                    listeners_[i] = std::nullopt;
+                    listeners_[i] = nullptr;
                     reentrantlyRemovedListeners_++;
                 } else {
                     // When we are outside the notifyListeners iterations we can
@@ -92,7 +91,7 @@ namespace keels {
     void ChangeNotifier::removeAt(int64_t index) {
         count_ -= 1;
         if (count_ * 2 <= static_cast<int64_t>(listeners_.size())) {
-            std::vector<std::optional<VoidCallback>> newListeners = std::vector<std::optional<VoidCallback>>(count_, std::nullopt);
+            std::vector<std::shared_ptr<VoidCallback>> newListeners = std::vector<std::shared_ptr<VoidCallback>>(count_, nullptr);
             for (int64_t i = 0; i < index; i++) {
                 newListeners[i] = listeners_[i];
             }
@@ -104,7 +103,7 @@ namespace keels {
             for (int64_t i = index; i < count_; i++) {
                 listeners_[i] = listeners_[i + 1];
             }
-            listeners_[count_] = std::nullopt;
+            listeners_[count_] = nullptr;
         }
     }
 
@@ -143,11 +142,11 @@ namespace keels {
         notificationCallStackDepth_++;
         int64_t end = count_;
         for (int64_t i = 0; i < end; i++) {
-            if (listeners_[i].has_value()) {
-                listeners_[i].value()();
+            if (listeners_[i]) {
+                (*listeners_[i])();
                 // TODO replace with try catch
                 // try {
-                //     listeners_[i].value()();
+                //     listeners_[i]();
                 // } catch(const std::exception& e) {
                 //     std::string context = "while dispatching notifications for" + getType();
                 //     FlutterError::reportError(std::make_shared<FlutterErrorDetails<std::exception>>(
@@ -179,41 +178,40 @@ namespace keels {
                 //     ))
                 // }
             }
-
-            notificationCallStackDepth_--;
-            if (notificationCallStackDepth_ == 0 && reentrantlyRemovedListeners_ > 0) {
-                // We really remove the listeners when all notifications are done.
-                int64_t newLength = count_ - reentrantlyRemovedListeners_;
-                // As in _removeAt, we only shrink the list when the real number of
-                // listeners is half the length of our list.
-                if (newLength * 2 <= static_cast<int64_t>(listeners_.size())) {
-                    std::vector<std::optional<VoidCallback>> newListeners = std::vector<std::optional<VoidCallback>>(newLength, std::nullopt);
-                    int64_t newIndex = 0;
-                    for (int64_t i = 0; i < count_; i++) {
-                        std::optional<VoidCallback> listener = listeners_[i];
-                        if (listener.has_value()) {
-                            newListeners[newIndex++] = listener;
-                        }
-                    }
-                    listeners_ = newListeners;
-                } else {
-                    // Otherwise we put all the null references at the end.
-                    for (int64_t i = 0; i < newLength; i += 1) {
-                        if (!listeners_[i].has_value()) {
-                            // We swap this item with the next not null item.
-                            int64_t swapIndex = i + 1;
-                            while (swapIndex < static_cast<int64_t>(listeners_.size()) && !listeners_[swapIndex].has_value()) {
-                                swapIndex += 1;
-                            }
-                            listeners_[i] = listeners_[swapIndex];
-                            listeners_[swapIndex] = std::nullopt;
-                        }
+        }
+        notificationCallStackDepth_--;
+        if (notificationCallStackDepth_ == 0 && reentrantlyRemovedListeners_ > 0) {
+            // We really remove the listeners when all notifications are done.
+            int64_t newLength = count_ - reentrantlyRemovedListeners_;
+            // As in _removeAt, we only shrink the list when the real number of
+            // listeners is half the length of our list.
+            if (newLength * 2 <= static_cast<int64_t>(listeners_.size())) {
+                std::vector<std::shared_ptr<VoidCallback>> newListeners = std::vector<std::shared_ptr<VoidCallback>>(newLength, nullptr);
+                int64_t newIndex = 0;
+                for (int64_t i = 0; i < count_; i++) {
+                    std::shared_ptr<VoidCallback> listener = listeners_[i];
+                    if (listener) {
+                        newListeners[newIndex++] = listener;
                     }
                 }
-
-                reentrantlyRemovedListeners_ = 0;
-                count_ = newLength;
+                listeners_ = newListeners;
+            } else {
+                // Otherwise we put all the null references at the end.
+                for (int64_t i = 0; i < newLength; i += 1) {
+                    if (!listeners_[i]) {
+                        // We swap this item with the next not null item.
+                        int64_t swapIndex = i + 1;
+                        while (swapIndex < static_cast<int64_t>(listeners_.size()) && !listeners_[swapIndex]) {
+                            swapIndex += 1;
+                        }
+                        listeners_[i] = listeners_[swapIndex];
+                        listeners_[swapIndex] = nullptr;
+                    }
+                }
             }
+
+            reentrantlyRemovedListeners_ = 0;
+            count_ = newLength;
         }
     }
 
@@ -226,7 +224,7 @@ namespace keels {
     }
 
     // MergingListenable
-    void MergingListenable::addListener(const VoidCallback& listener) {
+    void MergingListenable::addListener(const std::shared_ptr<VoidCallback>& listener) {
         for (const auto& child : children_) {
             if (child) {
                 child->addListener(listener);
@@ -234,7 +232,7 @@ namespace keels {
         }
     }
 
-    void MergingListenable::removeListener(const VoidCallback& listener) {
+    void MergingListenable::removeListener(const std::shared_ptr<VoidCallback>& listener) {
         for (const auto& child : children_) {
             if (child) {
                 child->removeListener(listener);
@@ -248,9 +246,12 @@ namespace keels {
         for (size_t i = 0; i < children_.size(); i++) {
             if (children_[i]) {
                 oss << children_[i]->toString();
-                if (i < children_.size() - 1) {
-                    oss << ", ";
-                }
+            } else {
+                oss << "null";
+            }
+
+            if (i < children_.size() - 1) {
+                oss << ", ";
             }
         }
         oss << "])";

@@ -45,10 +45,10 @@ void SelectionRegistrant::setRegistrar(std::shared_ptr<SelectionRegistrar> &valu
     }
     if (value == nullptr) {
         // When registrar goes from non-null to null;
-        removeListener(_updateSelectionRegistrarSubscriptionCallback);
+        removeListener(std::make_shared<std::function<void()>>(_updateSelectionRegistrarSubscriptionCallback));
     } else if (_registrar == nullptr) {
         // When registrar goes from null to non-null;
-        addListener(_updateSelectionRegistrarSubscriptionCallback);
+        addListener(std::make_shared<std::function<void()>>(_updateSelectionRegistrarSubscriptionCallback));
     }
     _removeSelectionRegistrarSubscription();
     _registrar = value;

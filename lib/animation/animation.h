@@ -26,12 +26,12 @@ public:
     virtual ~Animation() = default;
 
     /// Adds a listener that is called whenever the animation's value changes.
-    void addListener(const VoidCallback& listener) override {
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override {
         valueListeners_.emplace_back(listener);
     }
 
     /// Removes a listener.
-    void removeListener(const VoidCallback& listener) override {
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override {
         // [TODO]: listener comparation
         // auto it = std::find(valueListeners_.begin(), valueListeners_.end(), listener);
         // if (it != valueListeners_.end()) {
@@ -80,7 +80,7 @@ public:
     }
 
 private:
-    std::vector<VoidCallback> valueListeners_;
+    std::vector<std::shared_ptr<VoidCallback>> valueListeners_;
     uint64_t nextListenerId_ = 0;  // Used to generate unique identifiers
 };
 

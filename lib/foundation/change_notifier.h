@@ -18,10 +18,10 @@ namespace keels {
         virtual ~Listenable() =  default;
 
         // Register a callback function to be called when the object notifies its listeners
-        virtual void addListener(const VoidCallback& listener) = 0;
+        virtual void addListener(const std::shared_ptr<VoidCallback>& listener) = 0;
 
         // Remove a previously registered callback function
-        virtual void removeListener(const VoidCallback& listener) = 0;
+        virtual void removeListener(const std::shared_ptr<VoidCallback>& listener) = 0;
 
         virtual std::string toString() const = 0;
 
@@ -52,9 +52,9 @@ namespace keels {
 
         static bool debugAssertNotDisposed(const std::shared_ptr<ChangeNotifier>& notifier);
 
-        void addListener(const VoidCallback& listener) override;
+        void addListener(const std::shared_ptr<VoidCallback>& listener) override;
 
-        void removeListener(const VoidCallback& listener) override;
+        void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
 
         void dispose();
 
@@ -74,22 +74,22 @@ namespace keels {
 
         // member
         int64_t count_ = 0;
-        std::vector<std::optional<VoidCallback>> listeners_ = emptyListeners_;
+        std::vector<std::shared_ptr<VoidCallback>> listeners_ = emptyListeners_;
         int64_t notificationCallStackDepth_ = 0;
         int64_t reentrantlyRemovedListeners_ = 0;
         [[maybe_unused]] int64_t debugDisposed_ = false;
         bool creationDispatched_ = false;
 
-        static std::vector<std::optional<VoidCallback>> emptyListeners_;
+        static std::vector<std::shared_ptr<VoidCallback>> emptyListeners_;
     };
 
     class MergingListenable : public Listenable {
     public:
         MergingListenable(const std::vector<std::shared_ptr<Listenable>>& children) : children_(children) {}
 
-        void addListener(const VoidCallback& listener) override;
+        void addListener(const std::shared_ptr<VoidCallback>& listener) override;
 
-        void removeListener(const VoidCallback& listener) override;
+        void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
 
         virtual std::string toString() const override;
 
@@ -101,7 +101,7 @@ namespace keels {
     };
 
     template <typename T>
-    class ValueNotifier : public ChangeNotifier, ValueListenable<T> {
+    class ValueNotifier : public ChangeNotifier, public ValueListenable<T> {
     public:
         ValueNotifier(const T& value) : value_(value) {
             if (kFlutterMemoryAllocationsEnabled) {
@@ -109,21 +109,30 @@ namespace keels {
             }
         }
 
-        T getValue() {
+        T getValue() const override {
             return value_;
         }
 
         void setValue(const T& newValue) {
-            if (&value_ == &newValue) {
+            // TODO T must implement operator== function
+            if (value_ == newValue) {
                 return;
             }
             value_ = newValue;
             notifyListeners();
         }
 
+        void addListener(const std::shared_ptr<VoidCallback>& listener) override {
+            ChangeNotifier::addListener(listener);
+        }
+
+        void removeListener(const std::shared_ptr<VoidCallback>& listener) override {
+            ChangeNotifier::removeListener(listener);
+        }
+
         virtual std::string toString() const override {
             // TODO T must implement toString()
-            return getType() + "(" + getValue().toString() + ")";
+            return getType() + "(" + std::to_string(getValue()) + ")";
         }
 
         virtual std::string getType() const override {
