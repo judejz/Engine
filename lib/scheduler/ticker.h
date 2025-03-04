@@ -1,3 +1,6 @@
+#ifndef FLUTTER_LIB_SCHEDULER_TICKER_H
+#define FLUTTER_LIB_SCHEDULER_TICKER_H
+
 #include <iostream>
 #include <memory>
 #include <stdexcept>
@@ -127,3 +130,5 @@ public:
     std::optional<std::chrono::steady_clock::time_point> start_time_;
 };
 }   // namespace keels
+
+#endif  // FLUTTER_LIB_SCHEDULER_TICKER_H
