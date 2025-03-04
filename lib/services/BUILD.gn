@@ -40,8 +40,10 @@ source_set("services") {
     "raw_keyboard.h",
     "restoration.h",
     "system_chrome.h",
+    "text_boundary.h",
     "text_editing.h",
     "text_input.h",
+    "text_layout_metrics.h",
     "tmpclass.h",
     "weak.h",
     "autofill.cc",
@@ -56,11 +58,11 @@ source_set("services") {
     "system_channels.h",
     "system_channels.cc",
     "system_chrome.cc",
+    "text_boundary.cc",
     "text_editing.cc",
     "text_input.cc",
+    "text_layout_metrics.cc",
     "weak.cc",
-    "text_boundary.h",
-    "text_boundary.cc",
   ]
 
   public_configs = [ "//flutter:config" ]

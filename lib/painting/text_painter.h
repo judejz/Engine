@@ -53,7 +53,7 @@ class WordBoundary : public TextBoundary {
   /// Creates a WordBoundary with the text and layout information.
   WordBoundary(const InlineSpan& text, Paragraph& paragraph);
 
-  TextRange getTextBoundaryAt(int position) override;
+  std::shared_ptr<TextRange> getTextBoundaryAt(int64_t position) override;
 
   // Combines two UTF-16 code units (high surrogate + low surrogate) into a
   // single code point that represents a supplementary character.
@@ -94,14 +94,14 @@ class _UntilTextBoundary : public TextBoundary {
                      const TextBoundary& textBoundary);
 
   // Method to get leading text boundary at a given position
-  int64_t getLeadingTextBoundaryAt(int64_t position) const override;
+  std::optional<int64_t> getLeadingTextBoundaryAt(int64_t position) override;
 
   // Method to get trailing text boundary at a given position
-  int64_t getTrailingTextBoundaryAt(int64_t position) const override;
+  std::optional<int64_t> getTrailingTextBoundaryAt(int64_t position) override;
 
  private:
   UntilPredicate _predicate;
-  const TextBoundary& _textBoundary;
+  TextBoundary _textBoundary;
 };
 
 /// How overflowing text should be handled.

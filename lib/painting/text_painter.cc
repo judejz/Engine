@@ -550,8 +550,8 @@ void TextPainter::setPlaceholderDimensions(
 WordBoundary::WordBoundary(const InlineSpan& text, Paragraph& paragraph)
     : _text(text), _paragraph(paragraph) {}
 
-TextRange WordBoundary::getTextBoundaryAt(int position) {
-  return _paragraph.getWordBoundary3(std::max(position, 0));
+std::shared_ptr<TextRange> WordBoundary::getTextBoundaryAt(int64_t position) {
+  return std::make_shared<TextRange>(_paragraph.getWordBoundary3(std::max(static_cast<int>(position), 0)));
 }
 
 int64_t WordBoundary::_codePointFromSurrogates(int64_t highSurrogate,
@@ -633,22 +633,22 @@ _UntilTextBoundary::_UntilTextBoundary(const UntilPredicate& predicate,
                                        const TextBoundary& textBoundary)
     : _predicate(predicate), _textBoundary(textBoundary) {}
 
-int64_t _UntilTextBoundary::getLeadingTextBoundaryAt(int64_t position) const {
+std::optional<int64_t> _UntilTextBoundary::getLeadingTextBoundaryAt(int64_t position) {
   if (position < 0) {
     return -1;  // Indicates null in C++
   }
-  int64_t offset = _textBoundary.getLeadingTextBoundaryAt(position);
-  return (offset == -1 || _predicate(offset, false))
+  auto offset = _textBoundary.getLeadingTextBoundaryAt(position);
+  return (!offset.has_value() || _predicate(offset.value(), false))
              ? offset
-             : getLeadingTextBoundaryAt(offset - 1);
+             : getLeadingTextBoundaryAt(offset.value() - 1);
 }
 
-int64_t _UntilTextBoundary::getTrailingTextBoundaryAt(int64_t position) const {
-  int64_t offset =
+std::optional<int64_t> _UntilTextBoundary::getTrailingTextBoundaryAt(int64_t position) {
+  auto offset =
       _textBoundary.getTrailingTextBoundaryAt(std::max<int64_t>(position, 0));
-  return (offset == -1 || _predicate(offset, true))
+  return (!offset.has_value() || _predicate(offset.value(), true))
              ? offset
-             : getTrailingTextBoundaryAt(offset);
+             : getTrailingTextBoundaryAt(offset.value());
 }
 
 void TextPainter::disposeLayoutTemplate() {
