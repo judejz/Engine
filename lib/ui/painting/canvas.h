@@ -25,6 +25,7 @@ class Color;
 namespace flutter {
 class CanvasImage;
 class Paint;
+class Paragraph;
 
 using ListObjects = std::vector<std::shared_ptr<std::any>>;
 using OptionalByteData = std::optional<std::vector<uint8_t>>;
@@ -111,6 +112,8 @@ class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
                             const ::keels::Paint& kapint);
 
   void drawPicture(Picture* picture);
+
+  void drawParagraph(Paragraph& paragraph, const keels::Offset& offset);
 
   // The paint argument is first for the following functions because Paint
   // unwraps a number of C++ objects. Once we create a view unto a

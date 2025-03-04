@@ -24,7 +24,7 @@ public:
 private:
     std::unique_ptr<RendererBinding> root_ = nullptr;
 
-    std::vector<std::vector<RenderBox*>> objLists_ = {};
+    std::vector<std::vector<RenderBox*>> objLists_{};
     int curDepth_ = 0;
     int lastDepth_ = 0;
 };

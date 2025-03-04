@@ -8,9 +8,9 @@ namespace keels {
 // }
 
 TEST(RendererBindingTest, RenderingFlutterBinding_SingletonInstance) {
-    RendererBinding& bindingInst1 = RenderingFlutterBinding::ensureInitialized();
-    // RendererBinding& bindingInst2 = RenderingFlutterBinding::ensureInitialized();
-    // ASSERT_EQ(&bindingInst1, &bindingInst2);
+    RendererBinding* bindingInst1 = &RenderingFlutterBinding::ensureInitialized();
+    RendererBinding* bindingInst2 = &RenderingFlutterBinding::ensureInitialized();
+    ASSERT_EQ(bindingInst1, bindingInst2);
 }
 } // namespace keels
 

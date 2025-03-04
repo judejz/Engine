@@ -143,7 +143,7 @@ void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
         _compositeChild(child, offset);
     } else if (child.getWasRepaintBoundary()) {
         assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
-        child._layerHandle.getLayer() = nullptr;
+        child._layerHandle.setLayer(nullptr);
         child._paintWithContext(*this, offset);
     } else {
         child._paintWithContext(*this, offset);
@@ -188,11 +188,9 @@ bool PaintingContext::isRecording() {
 void PaintingContext::_startRecording() {
     assert(!_isRecording);
     _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
-    // [TODO] ui.PictureRecorder();
-    // _recorder = std::make_shared<flutter::PictureRecorder>();
-    // _canvas = std::make_shared<flutter::Canvas>(_recorder.get());
+    _recorder = PictureRecorder::Create2();
+    _canvas = Canvas::Create2(_recorder.get());
     _containerLayer->append(_currentLayer);
-    _isRecording = true;
 }
 
 void PaintingContext::stopRecordingIfNeeded() {
@@ -1340,7 +1338,7 @@ void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLaye
     assert(isRepaintBoundary());
     assert(!_layerHandle.getLayer());
     
-    _layerHandle.getLayer() = rootLayer;
+    _layerHandle.setLayer(rootLayer);
     assert(_needsPaint);
     getOwner()->_nodesNeedingPaint.push_back(this);
 }
