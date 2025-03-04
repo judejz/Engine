@@ -331,7 +331,11 @@ class PlatformDispatcher {
 public:
     // std::function<void(const flutter::PointerDataPacket&)> onPointerDataPacket;
     // void dispatchPointerDataPacket(const flutter::PointerDataPacket& packet);
-
+    PlatformDispatcher(const PlatformDispatcher& other) = delete;
+    PlatformDispatcher& operator=(const PlatformDispatcher& other) = delete;
+    PlatformDispatcher(PlatformDispatcher&& other) = delete;
+    PlatformDispatcher& operator=(PlatformDispatcher&& other) = delete;
+    
     const VoidCallback& onPlatformConfigurationChanged() const {return _onPlatformConfigurationChanged;}
     void setOnPlatformConfigurationChanged(const VoidCallback& cb){_onPlatformConfigurationChanged = cb;}
     std::unordered_map<int64_t, Display>& displays() {return _displays;}
