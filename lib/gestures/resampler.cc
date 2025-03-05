@@ -193,8 +193,8 @@ void PointerEventResampler::dequeueAndSampleNonHoverOrMovePointerEventsUntil(
     }
 
     // Stop if event is not move or hover.
-    if (event->getType() != PointerEventType::kPointerRemoved &&
-        event->getType() != PointerEventType::kTransPointerRemoved &&
+    if (event->getType() != PointerEventType::kPointerMove &&
+        event->getType() != PointerEventType::kTransPointerMove &&
         event->getType() != PointerEventType::kPointerHover &&
         event->getType() != PointerEventType::kTransPointerHover) {
       break;
@@ -237,8 +237,8 @@ void PointerEventResampler::dequeueAndSampleNonHoverOrMovePointerEventsUntil(
 
     // Skip `move` and `hover` events as they are automatically
     // generated when the position has changed.
-    if (event->getType() != PointerEventType::kPointerRemoved &&
-        event->getType() != PointerEventType::kTransPointerRemoved &&
+    if (event->getType() != PointerEventType::kPointerMove &&
+        event->getType() != PointerEventType::kTransPointerMove &&
         event->getType() != PointerEventType::kPointerHover &&
         event->getType() != PointerEventType::kTransPointerHover) {
       // Add synthetics `move` or `hover` event if position has changed.
