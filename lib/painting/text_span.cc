@@ -229,4 +229,9 @@ void TextSpan::debugFillProperties() const {
     // Placeholder; add debug properties when integrating diagnostics
 }
 
+// 该类是否继承HitTestTarget
+bool TextSpan::isHitTestTarget() {
+    return true;
+}
+
 } // namespace keels

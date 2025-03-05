@@ -72,6 +72,9 @@ public:
     std::size_t hashCode() const;
     std::string toStringShort() const;
 
+    // 该类是否继承HitTestTarget
+    bool isHitTestTarget() override;
+
 private:
     std::optional<std::string> text_;
     std::optional<std::vector<std::shared_ptr<InlineSpan>>> children_;

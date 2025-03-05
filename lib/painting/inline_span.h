@@ -103,6 +103,9 @@ public:
         std::shared_ptr<Locale>& inheritedLocal,
         bool inheritedSpellOut = false) const = 0;
     virtual void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const = 0;
+    
+    // 该类是否继承HitTestTarget
+    virtual bool isHitTestTarget() = 0;
 
 protected:
     virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const = 0;

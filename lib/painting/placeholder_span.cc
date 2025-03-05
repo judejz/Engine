@@ -101,4 +101,9 @@ void PlaceholderSpan::debugFillProperties() const {
     // Placeholder; add debug properties for alignment and baseline when needed
 }
 
+// 该类是否继承HitTestTarget
+bool PlaceholderSpan::isHitTestTarget() {
+    return false;
+}
+
 } // namespace keels
