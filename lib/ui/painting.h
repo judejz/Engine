@@ -643,6 +643,26 @@ class FrameInfo {
 
 using Codec = ::flutter::Codec;
 
+class _NativeCodec : public Codec {
+ public:
+  _NativeCodec() {}
+
+  std::optional<int> _cachedFrameCount;
+
+  int getFrameCount() const;
+
+  std::optional<int> _cachedRepetitionCount;
+
+  int getRepetitionCount() const;
+
+  using ::flutter::Codec::getNextFrame;
+  std::future<FrameInfo> getNextFrame();
+
+  void dispose();
+
+  std::string toString() const;
+};
+
 class ImmutableBuffer;
 
 class TargetImageSize {
