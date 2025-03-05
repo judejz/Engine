@@ -94,9 +94,9 @@ class PointerEventResampler {
       const Duration& nextSampleTime,
       HandleEventCallback callback);
 
-  std::deque<std::shared_ptr<PointerEvent>> queuedEvents_;
-  std::shared_ptr<PointerEvent> last_;
-  std::shared_ptr<PointerEvent> next_;
+  std::deque<std::shared_ptr<PointerEvent>> queuedEvents_{};
+  std::shared_ptr<PointerEvent> last_{};
+  std::shared_ptr<PointerEvent> next_{};
   Offset position_ = Offset::zero;
   bool isTracked_ = false;
   bool isDown_ = false;
