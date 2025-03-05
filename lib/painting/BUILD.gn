@@ -86,6 +86,8 @@ source_set("painting") {
     "basic_types.cc",
     "geometry.h",
     "geometry.cc",
+    "image_stream.h",
+    "image_stream.cc",
   ]
   
 
@@ -116,7 +118,15 @@ source_set("painting") {
     "//flutter/lib/base/",
   ]
 
-  public_configs = [ "//flutter:config" ]
+  public_configs = [ 
+    "//flutter:config",
+  ]
+  
+  # configs -= [ "//build/config/gcc:no_exceptions" ]
+
+  # configs += [
+  #   "//build/config/compiler:enable_exceptions",
+  # ]
 
   if (is_ios || is_mac) {
     frameworks = [ "CoreGraphics.framework" ]
@@ -139,6 +149,8 @@ if (enable_unittests) {
       "fractional_offset_unittests.cc",
       "colors_unittests.cc",
       "border_side_unittests.cc",
+      "text_scalar_unittests.cc",
+      "image_stream_unittestes.cc",
     ]
 
     deps = [

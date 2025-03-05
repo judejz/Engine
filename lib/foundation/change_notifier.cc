@@ -1,4 +1,4 @@
-#include "change_notifier.h"
+#include "flutter/lib/foundation/change_notifier.h"
 
 namespace keels {
     const std::string flutterFoundationLibrary = "package:flutter/foundation.dart";

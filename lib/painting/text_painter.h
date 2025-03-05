@@ -16,7 +16,7 @@
 #include "flutter/lib/ui/uilocale.h"
 #include "inline_span.h"
 #include "placeholder_span.h"
-#include "text_scaler.h"
+#include "flutter/lib/painting/text_scaler.h"
 
 namespace keels {
 class StrutStyle;
@@ -214,7 +214,7 @@ class TextPainter {
               TextAlign textAlign = TextAlign::START,
               TextDirection textDirection = TextDirection::UNSET,
               double textScaleFactor = 1.0,
-              TextScaler* textScaler = TextScaler::noScaling,
+              std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
               int64_t maxLines = -1,
               std::shared_ptr<std::string> ellipsis = nullptr,
               std::shared_ptr<Locale> locale = nullptr,
@@ -302,8 +302,8 @@ class TextPainter {
   ///
   /// The [layout] method must be called after [textScaler] changes as it
   /// affects the text layout.
-  TextScaler* getTextScaler() const;
-  void setTextScaler(TextScaler* value);
+  const std::shared_ptr<TextScaler> getTextScaler() const;
+  void setTextScaler(std::shared_ptr<TextScaler> value);
 
   /// The string used to ellipsize overflowing text. Setting this to a non-empty
   /// string will cause this string to be substituted for the remaining text
@@ -643,7 +643,7 @@ class TextPainter {
       const TextDirection& textDirection,
       const TextAlign& textAlign = TextAlign::START,
       double textScaleFactor = 1.0,
-      TextScaler* textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       int64_t maxLines = -1,
       std::shared_ptr<std::string> ellipsis = nullptr,
       std::shared_ptr<Locale> locale = nullptr,
@@ -666,7 +666,7 @@ class TextPainter {
       const TextDirection& textDirection,
       const TextAlign& textAlign = TextAlign::START,
       double textScaleFactor = 1.0,
-      TextScaler* textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       int64_t maxLines = -1,
       std::shared_ptr<std::string> ellipsis = nullptr,
       std::shared_ptr<Locale> locale = nullptr,
@@ -680,8 +680,7 @@ class TextPainter {
   std::shared_ptr<InlineSpan> text_;
   TextAlign textAlign_;
   TextDirection textDirection_;
-  TextScaler* textScaler_;
-  TextScaler* textScaler;  // Deprecated
+  std::shared_ptr<TextScaler> textScaler_;
   int64_t maxLines_;
   std::shared_ptr<std::string> ellipsis_;
   std::shared_ptr<Locale> locale_;
