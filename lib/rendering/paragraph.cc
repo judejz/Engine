@@ -43,7 +43,7 @@ std::string TextParentData::toString() const {
 }
 
 // Sets up the parent data for the given child.
-// [TODO] : dynamic_pointer_cast可能没开rtti，暂时用虚函数getType()判断
+// [FIXME] : dynamic_pointer_cast可能没开rtti，暂时用虚函数getType()判断
 void RenderInlineChildrenContainerDefaults::setupParentData(std::shared_ptr<RenderObject> child) {
     if (child->parentData->getType() != "TextParentData") {
         child->parentData = std::make_shared<TextParentData>();
@@ -51,7 +51,7 @@ void RenderInlineChildrenContainerDefaults::setupParentData(std::shared_ptr<Rend
 }
 
 // Helper function to layout a single child.
-// [TODO] : dynamic_pointer_cast可能没开rtti
+// [FIXME] : dynamic_pointer_cast可能没开rtti
 PlaceholderDimensions RenderInlineChildrenContainerDefaults::_layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild) {
     auto parentData = std::static_pointer_cast<TextParentData>(child->parentData);
     auto span = parentData->span;
@@ -83,7 +83,7 @@ std::vector<PlaceholderDimensions> RenderInlineChildrenContainerDefaults::layout
 
 // Positions each inline child according to the coordinates provided in the
 // `boxes` list.
-// [TODO] : dynamic_pointer_cast rtti
+// [FIXME] : dynamic_pointer_cast rtti
 void RenderInlineChildrenContainerDefaults::positionInlineChildren(const std::vector<TextBox>& boxes) {
     auto child = getFirstChild();
     for (const auto& box : boxes) {
@@ -105,7 +105,7 @@ void RenderInlineChildrenContainerDefaults::positionInlineChildren(const std::ve
 
 // Applies the transform that would be applied when painting the given child
 // to the given matrix.
-// [TODO] : dynamic_pointer_cast rtti
+// [FIXME] : dynamic_pointer_cast rtti
 void RenderInlineChildrenContainerDefaults::defaultApplyPaintTransform(RenderObject* child, Matrix4& transform) {
     auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
     auto offset = childParentData->getOffset();
@@ -117,7 +117,7 @@ void RenderInlineChildrenContainerDefaults::defaultApplyPaintTransform(RenderObj
 }
 
 // Paints each inline child.
-// [TODO] : dynamic_pointer_cast rtti
+// [FIXME] : dynamic_pointer_cast rtti
 void RenderInlineChildrenContainerDefaults::paintInlineChildren(PaintingContext& context, const Offset& offset) {
     for (auto child = getFirstChild(); child != nullptr; child = childAfter(child)) {
         auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
@@ -235,22 +235,21 @@ void RenderParagraph::setText(std::shared_ptr<InlineSpan> value) {
     }
 }
 
-// [TODO] : depend on _SelectableFragment
-// std::vector<TextSelection> RenderParagraph::getSelections() const {
-//     if (_lastSelectableFragments.empty()) {
-//         return {};
-//     }
-//     std::vector<TextSelection> results;
-//     for (const auto& fragment : _lastSelectableFragments) {
-//         if (fragment->_textSelectionStart && fragment->_textSelectionEnd) {
-//             results.emplace_back(
-//                 {fragment->_textSelectionStart->offset,
-//                 fragment->_textSelectionEnd->offset}
-//             );
-//         }
-//     }
-//     return results;
-// }
+std::vector<TextSelection> RenderParagraph::getSelections() const {
+    if (_lastSelectableFragments.empty()) {
+        return {};
+    }
+    std::vector<TextSelection> results;
+    for (const auto& fragment : _lastSelectableFragments) {
+        if (fragment->_textSelectionStart != std::nullopt && fragment->_textSelectionEnd != std::nullopt) {
+            results.emplace_back(
+                TextSelection(fragment->_textSelectionStart.value().getOffset(),
+                fragment->_textSelectionEnd.value().getOffset())
+            );
+        }
+    }
+    return results;
+}
 
 std::shared_ptr<SelectionRegistrar> RenderParagraph::getRegistrar() const {
     return _registrar;
@@ -270,14 +269,13 @@ bool RenderParagraph::alwaysNeedsCompositing() const {
     return !_lastSelectableFragments.empty();
 }
 
-// [TODO] : depend on _SelectableFragment
 void RenderParagraph::markNeedsLayout() {
-//     if (!_lastSelectableFragments.empty()) {
-//         for (const auto& fragment : _lastSelectableFragments) {
-//             fragment->didChangeParagraphLayout();
-//         }
-//     }
-//     RenderBox::markNeedsLayout();
+    if (!_lastSelectableFragments.empty()) {
+        for (const auto& fragment : _lastSelectableFragments) {
+            fragment->didChangeParagraphLayout();
+        }
+    }
+    RenderBox::markNeedsLayout();
 }
 
 void RenderParagraph::dispose() {
@@ -435,12 +433,11 @@ void RenderParagraph::setSelectionColor(std::shared_ptr<Color> value) {
         return;
     }
     _selectionColor = value;
-    // [TODO] : depend on _SelectableFragment
-    // if (!_lastSelectableFragments.empty() && std::any_of(_lastSelectableFragments.begin(), _lastSelectableFragments.end(), [](std::shared_ptr<_SelectableFragment> fragment) {
-    //     return fragment->getValue().hasSelection();
-    // })) {
-    //     RenderObject::markNeedsPaint();
-    // }
+    if (!_lastSelectableFragments.empty() && std::any_of(_lastSelectableFragments.begin(), _lastSelectableFragments.end(), [](std::shared_ptr<_SelectableFragment> fragment) {
+        return fragment->getValue().hasSelection();
+    })) {
+        RenderObject::markNeedsPaint();
+    }
 }
 
 Offset RenderParagraph::_getOffsetForPosition(TextPosition position) {
@@ -549,23 +546,27 @@ bool RenderParagraph::hitTestSelf(const Offset& position) {
     return true;
 }
 
-// [TODO] : depend on class TextPainter.getClosestGlyphForOffset
 bool RenderParagraph::hitTestChildren(BoxHitTestResult& result, const Offset& position) {
-    // auto glyph = _textPainter->getClosestGlyphForOffset(position);
-    // // The hit-test can't fall through the horizontal gaps between visually
-    // // adjacent characters on the same line, even with a large letter-spacing or
-    // // text justification, as graphemeClusterLayoutBounds.width is the advance
-    // // width to the next character, so there's no gap between their
-    // // graphemeClusterLayoutBounds rects.
-    // auto spanHit = glyph && glyph->graphemeClusterLayoutBounds.contains(position)
-    //     ? _textPainter->getText()->getSpanForPosition(TextPosition(glyph->graphemeClusterCodeUnitRange.start))
-    //     : nullptr;
-    // if (spanHit && spanHit->isHitTestTarget()) {
-    //     result.add(HitTestEntry(spanHit));
-    //     return true;
-    // }
-    // return hitTestInlineChildren(result, position);
-    return true;
+    auto glyph = _textPainter->getClosestGlyphForOffset(position);
+    // The hit-test can't fall through the horizontal gaps between visually
+    // adjacent characters on the same line, even with a large letter-spacing or
+    // text justification, as graphemeClusterLayoutBounds.width is the advance
+    // width to the next character, so there's no gap between their
+    // graphemeClusterLayoutBounds rects.
+    auto spanHit = glyph && glyph->graphemeClusterLayoutBounds.contains(position)
+        ? _textPainter->getText()->getSpanForPosition(TextPosition(glyph->graphemeClusterCodeUnitRange.start))
+        : nullptr;
+    if (spanHit && spanHit->isHitTestTarget()) { // [FIXME] 暂时给InlineSpan及其子类添加了虚函数isHitTestTarget进行判断
+        std::shared_ptr<HitTestTarget> span = nullptr;
+        if (spanHit->getType() == SpanType::Text) {
+            auto tmp = std::static_pointer_cast<TextSpan>(spanHit);
+            span = std::static_pointer_cast<HitTestTarget>(tmp);
+        }
+        auto hitTestEntry = HitTestEntry(span);
+        result.add(hitTestEntry);
+        return true;
+    }
+    return hitTestInlineChildren(result, position);
 }
 
 bool RenderParagraph::getDebugHasOverflowShader() {
@@ -677,13 +678,12 @@ void RenderParagraph::performLayout() {
     }
 }
 
-// [TODO]: RenderBox虚继承RenderObject，无法使用static_cast，
+// [FIXME]: RenderBox虚继承RenderObject，无法使用static_cast，
 // 所以把defaultApplyPaintTransform的签名也改为RenderObject*
 void RenderParagraph::applyPaintTransform(RenderObject* child, Matrix4& transform) {
     defaultApplyPaintTransform(child, transform);
 }
 
-// [TODO] : depend on class _SelectableFragment
 void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
     // Text alignment only triggers repaint so it's possible the text layout has
     // been invalidated but performLayout wasn't called at this point. Make sure
@@ -712,12 +712,11 @@ void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
         context.getCanvas().clipRect2(bounds, 1);  // [TODO] : clipRect2函数第二个参数应该是可选
     }
 
-    // [TODO] : depend on class _SelectableFragment
-    // if (!_lastSelectableFragments.empty()) {
-    //     for (const auto& fragment : _lastSelectableFragments) {
-    //         fragment->paint(context, offset);
-    //     }
-    // }
+    if (!_lastSelectableFragments.empty()) {
+        for (const auto& fragment : _lastSelectableFragments) {
+            fragment->paint(context, offset);
+        }
+    }
 
     _textPainter->paint(context.getCanvas(), offset);
 
@@ -735,85 +734,73 @@ void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
     }
 }
 
-// [TODO] : depend on TextPainter.getOffsetForCaret
 Offset RenderParagraph::getOffsetForCaret(TextPosition position, Rect caretPrototype) {
-    // assert(!debugNeedsLayout());
-    // auto curConstraint = constraints();
-    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-    // _layoutTextWithConstraints(*boxConstraint);
-    // return _textPainter->getOffsetForCaret(position, caretPrototype);
-    return Offset();
+    assert(!debugNeedsLayout());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    return _textPainter->getOffsetForCaret(position, caretPrototype);
 }
 
-// [TODO] : depend on TextPainter.getFullHeightForCaret
 double RenderParagraph::getFullHeightForCaret(TextPosition position) {
-//     assert(!debugNeedsLayout());
-//     auto curConstraint = constraints();
-    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-//     _layoutTextWithConstraints(*boxConstraint);
-//     return _textPainter->getFullHeightForCaret(position, Rect::zero);
-    return 0.0;
+    assert(!debugNeedsLayout());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    return _textPainter->getFullHeightForCaret(position, Rect::zero);
 }
 
-// [TODO] : depend on TextPainter.getBoxesForSelection
 std::vector<TextBox> RenderParagraph::getBoxesForSelection(
     TextSelection selection,
     BoxHeightStyle boxHeightStyle,
     BoxWidthStyle boxWidthStyle
-) const {
-    // assert(!debugNeedsLayout());
-    // auto curConstraint = constraints();
-    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-    // _layoutTextWithConstraints(*boxConstraint);
-    // return _textPainter->getBoxesForSelection(selection, boxHeightStyle, boxWidthStyle);
-    return {};
+) {
+    assert(!debugNeedsLayout());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    return _textPainter->getBoxesForSelection(selection, boxHeightStyle, boxWidthStyle);
 }
 
-// [TODO] : depend on TextPainter.getPositionForOffset
-// TextPosition RenderParagraph::getPositionForOffset(Offset offset) {
-//     assert(!debugNeedsLayout());
-    // auto curConstraint = constraints();
-    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-//     _layoutTextWithConstraints(*boxConstraint);
-//     return _textPainter->getPositionForOffset(offset);
-// }
+TextPosition RenderParagraph::getPositionForOffset(Offset offset) {
+    assert(!debugNeedsLayout());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    return _textPainter->getPositionForOffset(offset);
+}
 
-// [TODO] : depend on TextPainter.getWordBoundary
-// TextRange RenderParagraph::getWordBoundary(TextPosition position) {
-//     assert(!debugNeedsLayout());
-    // auto curConstraint = constraints();
-    // auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-//     _layoutTextWithConstraints(*boxConstraint);
-//     return _textPainter->getWordBoundary(position);
-// }
+TextRange RenderParagraph::getWordBoundary(TextPosition position) {
+    assert(!debugNeedsLayout());
+    auto curConstraint = constraints();
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    _layoutTextWithConstraints(*boxConstraint);
+    return _textPainter->getWordBoundary(position);
+}
 
-// [TODO] : depend on TextPainter.getLineBoundary
-// TextRange RenderParagraph::_getLineAtOffset(TextPosition position) {
-//     return _textPainter->getLineBoundary(position);
-// }
+TextRange RenderParagraph::_getLineAtOffset(TextPosition position) {
+    return _textPainter->getLineBoundary(position);
+}
 
-// [TODO] : depend on _getTextPositionVertical
-// TextPosition RenderParagraph::_getTextPositionAbove(TextPosition position) {
-//     // -0.5 of preferredLineHeight points to the middle of the line above.
-//     double preferredLineHeight = _textPainter->getPreferredLineHeight();
-//     double verticalOffset = -0.5 * preferredLineHeight;
-//     return _getTextPositionVertical(position, verticalOffset);
-// }
+TextPosition RenderParagraph::_getTextPositionAbove(TextPosition position) {
+    // -0.5 of preferredLineHeight points to the middle of the line above.
+    double preferredLineHeight = _textPainter->getPreferredLineHeight();
+    double verticalOffset = -0.5 * preferredLineHeight;
+    return _getTextPositionVertical(position, verticalOffset);
+}
 
-// [TODO] : depend on _getTextPositionVertical
-// TextPosition RenderParagraph::_getTextPositionBelow(TextPosition position) {
-//     // 1.5 of preferredLineHeight points to the middle of the line below.
-//     double preferredLineHeight = _textPainter->getPreferredLineHeight();
-//     double verticalOffset = 1.5 * preferredLineHeight;
-//     return _getTextPositionVertical(position, verticalOffset);
-// }
+TextPosition RenderParagraph::_getTextPositionBelow(TextPosition position) {
+    // 1.5 of preferredLineHeight points to the middle of the line below.
+    double preferredLineHeight = _textPainter->getPreferredLineHeight();
+    double verticalOffset = 1.5 * preferredLineHeight;
+    return _getTextPositionVertical(position, verticalOffset);
+}
 
-// [TODO] : depend on TextPainter.getOffsetForCaret
-// TextPosition RenderParagraph::_getTextPositionVertical(TextPosition position, double verticalOffset) {
-//     Offset caretOffset = _textPainter->getOffsetForCaret(position, Rect::zero);
-//     Offset caretOffsetTranslated = caretOffset.translate(0.0, verticalOffset);
-//     return _textPainter->getPositionForOffset(caretOffsetTranslated);
-// }
+TextPosition RenderParagraph::_getTextPositionVertical(TextPosition position, double verticalOffset) {
+    Offset caretOffset = _textPainter->getOffsetForCaret(position, Rect::zero);
+    Offset caretOffsetTranslated = caretOffset.translate(0.0, verticalOffset);
+    return _textPainter->getPositionForOffset(caretOffsetTranslated);
+}
 
 Size RenderParagraph::getTextSize() {
     assert(!debugNeedsLayout());
@@ -854,7 +841,7 @@ void RenderParagraph::describeSemanticsConfiguration(SemanticsConfiguration& con
         config.explicitChildNodes = true;
         config.setIsSemanticBoundary(true);
     } else if (needsChildConfigurationsDelegate) {
-        // [TODO] : 非静态函数不能直接给setChildConfigurationsDelegate，使用Lambda函数
+        // [FIXME] : 非静态函数不能直接给setChildConfigurationsDelegate，使用Lambda函数
         config.setChildConfigurationsDelegate([this](std::vector<std::shared_ptr<SemanticsConfiguration>> value) {
             return this->_childSemanticsConfigurationsDelegate(value);
         });
@@ -1041,7 +1028,7 @@ void RenderParagraph::assembleSemanticsNode(SemanticsNode& node, SemanticsConfig
             configuration.setAttributedLabel( AttributedString(
                 info->semanticsLabel() ? info->semanticsLabel().value() : info->text(), info->stringAttributes()));
             auto recognizer = info->recognizer();
-            // [TODO] : 没有打开-frtti，所以给加了一个虚函数getType()来区分
+            // [FIXME] : 没有打开-frtti，所以给加了一个虚函数getType()来区分
             if (recognizer) {
                 if (recognizer->getType() == "TapGestureRecognizer") {
                     auto tmp = std::static_pointer_cast<TapGestureRecognizer>(recognizer);
@@ -1095,7 +1082,7 @@ void RenderParagraph::clearSemantics() {
     _cachedChildNodes = {};
 }
 
-// [TODO] : depend on InlineSpan->toDiagnosticsNode
+// [TODO] : depend on InlineSpan->toDiagnosticsNode(继承DiagnosticableTree)
 // std::vector<DiagnosticsNode*> RenderParagraph::debugDescribeChildren() const {
 //     return {getText()->toDiagnosticsNode("text", DiagnosticsTreeStyle::transition)};
 // }
@@ -1109,7 +1096,7 @@ void RenderParagraph::_updateSelectionRegistrarSubscription() {
         return;
     }
     if (_lastSelectableFragments.empty()) {
-        // _lastSelectableFragments = _getSelectableFragments(); [TODO] : depend on _getSelectableFragments()
+        _lastSelectableFragments = _getSelectableFragments();
     }
     for (const auto& fragment : _lastSelectableFragments) {
         _registrar->add(fragment.get());
@@ -1128,30 +1115,28 @@ void RenderParagraph::_removeSelectionRegistrarSubscription() {
     }
 }
 
-// [TODO] : depend on _SelectableFragment
-// std::vector<std::shared_ptr<_SelectableFragment>> RenderParagraph::_getSelectableFragments() {
-//     std::string plainText = getText()->toPlainText(false);
-//     std::vector<std::shared_ptr<_SelectableFragment>> result;
-//     size_t start = 0;
-//     while (start < plainText.length()) {
-//         size_t end = plainText.find(_placeholderCharacter, start);
-//         if (start != end) {
-//             if (end == std::string::npos) {
-//                 end = plainText.length();
-//             }
-//             result.push_back(
-//                 std::make_shared<_SelectableFragment>(
-//                     this,
-//                     TextRange(start, end),
-//                     plainText
-//                 )
-//             );
-//             start = end;
-//         }
-//         start++;
-//     }
-//     return result;
-// }
+std::vector<std::shared_ptr<_SelectableFragment>> RenderParagraph::_getSelectableFragments() {
+    std::string plainText = getText()->toPlainText(false);
+    std::vector<std::shared_ptr<_SelectableFragment>> result;
+    size_t start = 0;
+    while (start < plainText.length()) {
+        size_t end = plainText.find(_placeholderCharacter, start);
+        if (start != end) {
+            if (end == std::string::npos) {
+                end = plainText.length();
+            }
+            auto selectableFragment = std::make_shared<_SelectableFragment>(
+                this,
+                plainText,
+                std::make_shared<TextRange>(start, end)
+            );
+            result.push_back(selectableFragment);
+            start = end;
+        }
+        start++;
+    }
+    return result;
+}
 
 void RenderParagraph::_disposeSelectableFragments() {
     if (_lastSelectableFragments.empty()) {
@@ -1173,7 +1158,7 @@ void RenderParagraph::_layoutTextWithConstraints(const BoxConstraints& constrain
     _textPainter->layout(constraints.minWidth, _adjustMaxWidth(constraints.maxWidth));
 }
 
-std::function<void()> RenderParagraph::_createShowOnScreenFor(std::shared_ptr<Key> key) {
+VoidCallback RenderParagraph::_createShowOnScreenFor(std::shared_ptr<Key> key) {
     return [this, key]() {
         auto node = _cachedChildNodes.at(key);
         showOnScreen(shared_from_this(), node->getRect());
@@ -1198,7 +1183,7 @@ std::shared_ptr<TextPainter> RenderParagraph::_getTextIntrinsics() {
 }
 
 _SelectableFragment::_SelectableFragment(
-    std::shared_ptr<RenderParagraph>& paragraphParam,
+    RenderParagraph* paragraphParam,
     const std::string& fullTextParam,
     std::shared_ptr<TextRange> rangeParam
 ) : paragraph(paragraphParam),
@@ -2020,6 +2005,18 @@ std::shared_ptr<TextRange> _SelectableFragment::getWordBoundary(const TextPositi
     // [TODO]:
     // return paragraph->getWordBoundary(position);
     return nullptr;
+}
+
+void _SelectableFragment::addListener(const std::shared_ptr<VoidCallback>& listener) {
+    ChangeNotifier::addListener(listener);
+}
+
+void _SelectableFragment::removeListener(const std::shared_ptr<VoidCallback>& listener) {
+    ChangeNotifier::removeListener(listener);
+}
+
+std::string _SelectableFragment::toString() const {
+    return "_SelectableFragment";
 }
 
 } // namespace keels 

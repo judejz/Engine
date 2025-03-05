@@ -43,6 +43,9 @@ public:
     std::optional<TextBaseline> baseline() const { return baseline_; }
     SpanType getType() const override { return SpanType::Placeholder; }
 
+    // Whether or not this class inherits from HitTestTarget
+    bool isHitTestTarget() override;
+
 private:
     std::optional<PlaceholderAlignment> alignment_;
     std::optional<TextBaseline> baseline_;

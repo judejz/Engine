@@ -229,4 +229,9 @@ void TextSpan::debugFillProperties() const {
     // Placeholder; add debug properties when integrating diagnostics
 }
 
+// Whether or not this class inherits from HitTestTarget
+bool TextSpan::isHitTestTarget() {
+    return true;
+}
+
 } // namespace keels
