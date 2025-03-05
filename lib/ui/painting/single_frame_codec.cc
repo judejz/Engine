@@ -115,15 +115,15 @@ Dart_Handle SingleFrameCodec::getNextFrame(Dart_Handle callback_handle) {
   return Dart_Null();
 }
 
-void SingleFrameCodec::getNextFrame2(
+std::string SingleFrameCodec::getNextFrame2(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback) {
   if (status_ == Status::kComplete) {
     if (!cached_image_->image()) {
-      return;
+      return "Decoded image has been disposed";
     }
     callback(cached_image_, 0, "");
-    return;
+    return "";
   }
 
   // This has to be valid because this method is called from Dart.
@@ -134,10 +134,15 @@ void SingleFrameCodec::getNextFrame2(
   if (status_ == Status::kInProgress) {
     // Another call to getNextFrame is in progress and will invoke the
     // pending callbacks when decoding completes.
-    return;
+    return "";
   }
 
   auto decoder = context->image_decoder;
+
+  if (!decoder) {
+    return "Failed to access the internal image decoder registry on this "
+           "isolate.";
+  }
 
   // The SingleFrameCodec must be deleted on the UI thread.  Allocate a RefPtr
   // on the heap to ensure that the SingleFrameCodec remains alive until the
@@ -171,7 +176,7 @@ void SingleFrameCodec::getNextFrame2(
 
   descriptor_ = nullptr;
   status_ = Status::kInProgress;
-  return;
+  return "";
 }
 
 }  // namespace flutter

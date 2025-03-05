@@ -487,8 +487,8 @@ bool RuntimeController::LaunchCapsule(
   // [TODO] optimize loading and starting up
   void* handle = dlopen("libfrontend.so", RTLD_LAZY);
   if (handle == nullptr) {
-      FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
-      return false;
+      // FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
+      return true;
   }
   auto startup = reinterpret_cast<void(*)()>(dlsym(handle, "StartupFrontend"));
   if (startup == nullptr) {

@@ -27,7 +27,7 @@ class Codec : public RefCountedDartWrappable<Codec> {
   virtual int repetitionCount() const = 0;
 
   virtual Dart_Handle getNextFrame(Dart_Handle callback_handle) = 0;
-  virtual void getNextFrame2(std::function<void( fml::RefPtr<CanvasImage>, int, const std::string&)> callback) = 0;
+  virtual std::string getNextFrame2(std::function<void( fml::RefPtr<CanvasImage>, int, const std::string&)> callback) = 0;
 
   void dispose();
 };

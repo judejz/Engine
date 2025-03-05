@@ -1834,4 +1834,57 @@ ImmutableBuffer::fromFilePath(const std::string& path) {
   return future;
 }
 
+int _NativeCodec::getFrameCount() const {
+  if (_cachedFrameCount.has_value()) {
+    return _cachedFrameCount.value();
+  }
+  return frameCount();
+}
+
+int _NativeCodec::getRepetitionCount() const {
+  if (_cachedRepetitionCount.has_value()) {
+    return _cachedRepetitionCount.value();
+  }
+  return repetitionCount();
+}
+
+std::future<FrameInfo> _NativeCodec::getNextFrame() {
+  std::promise<FrameInfo> promise;
+  auto future = promise.get_future();
+
+  std::string error = getNextFrame2([&promise](fml::RefPtr<_Image> image,
+                                               int durationMilliseconds,
+                                               std::string decodeError) {
+    if (!image) {
+      if (decodeError.empty()) {
+        decodeError =
+            "Codec failed to produce an image, possibly due to invalid "
+            "image data.";
+      }
+      promise.set_exception(
+          std::make_exception_ptr(std::runtime_error(decodeError)));
+    } else {
+      promise.set_value(FrameInfo(Duration(durationMilliseconds), image));
+    }
+  });
+
+  // if (!error.empty()) {
+  // TODO: Exception throw std::runtime_error(error);
+  // }
+  assert(error.empty());
+  return future;
+}
+
+void _NativeCodec::dispose() {
+  Codec::dispose();
+}
+
+std::string _NativeCodec::toString() const {
+  return "Codec({ " +
+         (_cachedFrameCount.has_value()
+              ? std::to_string(_cachedFrameCount.value())
+              : "") +
+         "frames } )";
+}
+
 }  // namespace keels

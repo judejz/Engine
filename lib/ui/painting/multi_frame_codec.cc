@@ -311,17 +311,14 @@ Dart_Handle MultiFrameCodec::getNextFrame(Dart_Handle callback_handle) {
   // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
 }
 
-void MultiFrameCodec::getNextFrame2(
+std::string MultiFrameCodec::getNextFrame2(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback) {
   static size_t trace_counter = 1;
   const size_t trace_id = trace_counter++;
 
-  auto* dart_state = UIDartState::Current();
-
-  // const auto& task_runners = dart_state->GetTaskRunners();
-  const auto& task_runners =
-      ::keels::PlatformDispatcher::instance().context()->task_runners;
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  const auto& task_runners = context->task_runners;
 
   if (state_->frameCount_ == 0) {
     std::string decode_error("Could not provide any frame.");
@@ -331,23 +328,26 @@ void MultiFrameCodec::getNextFrame2(
           InvokeNextFrameCallback2(nullptr, 0, decode_error,
                                    std::move(callback), trace_id);
         }));
-    return;
+    return "";
   }
 
   task_runners.GetIOTaskRunner()->PostTask(fml::MakeCopyable(
       [callback, weak_state = std::weak_ptr<MultiFrameCodec::State>(state_),
        trace_id, ui_task_runner = task_runners.GetUITaskRunner(),
-       io_manager = dart_state->GetIOManager()]() mutable {
+       io_manager = context->io_manager]() mutable {
         auto state = weak_state.lock();
         if (!state) {
-          return;
+          return "";
         }
         state->GetNextFrameAndInvokeCallback2(
             std::move(callback), ui_task_runner,
             io_manager->GetResourceContext(), io_manager->GetSkiaUnrefQueue(),
             io_manager->GetIsGpuDisabledSyncSwitch(), trace_id,
             io_manager->GetImpellerContext());
+        return "";
       }));
+
+  return "";
 }
 
 int MultiFrameCodec::frameCount() const {

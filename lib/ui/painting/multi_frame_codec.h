@@ -27,7 +27,7 @@ class MultiFrameCodec : public Codec {
 
   // |Codec|
   Dart_Handle getNextFrame(Dart_Handle args) override;
-  void getNextFrame2(
+  std::string getNextFrame2(
       std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
           callback) override;
 
