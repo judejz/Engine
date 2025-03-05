@@ -189,7 +189,7 @@ class _SelectableFragment : public Selectable,
                             public TextLayoutMetrics {
 public:
     _SelectableFragment(
-        std::shared_ptr<RenderParagraph>& paragraphParam,
+        RenderParagraph* paragraphParam,
         const std::string& fullTextParam,
         std::shared_ptr<TextRange> rangeParam
     );
@@ -198,11 +198,18 @@ public:
 
     SelectionGeometry getValue() const override;
 
-    std::shared_ptr<RenderParagraph> paragraph;
+    RenderParagraph* paragraph;
 
     const std::string fullText;
 
     std::shared_ptr<TextRange> range;
+
+    // [FIXME]: 因为ChangeNotifier类和Selectable同时都有继承的抽象类Listenable，ChangeNotifier实现了纯虚函数，但Selectable没有
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
+
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
+
+    std::string toString() const override;
 
     SelectionResult dispatchSelectionEvent(std::shared_ptr<SelectionEvent> &event) override;
 
@@ -232,13 +239,12 @@ public:
     // [TODO]: debug do not support now
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties) override;
 
-
-
-private:
-
     std::optional<TextPosition> _textSelectionStart;
 
     std::optional<TextPosition> _textSelectionEnd;
+
+
+private:
 
     std::shared_ptr<std::vector<Rect>> _cachedBoundingBoxes;
 
@@ -518,18 +524,16 @@ public:
     ///
     ///  * [TextPainter.getBoxesForSelection], the method in TextPainter to get
     ///    the equivalent boxes.
-    // [TODO] : depend on TextPainter
     std::vector<TextBox> getBoxesForSelection(
         TextSelection selection,
         BoxHeightStyle boxHeightStyle = BoxHeightStyle::TIGHT,
         BoxWidthStyle boxWidthStyle = BoxWidthStyle::TIGHT
-    ) const;
+    );
 
     /// Returns the position within the text for the given pixel offset.
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // TextPosition getPositionForOffset(Offset offset);
+    TextPosition getPositionForOffset(Offset offset);
     
     /// Returns the text range of the word at the given offset. Characters not
     /// part of a word, such as spaces, symbols, and punctuation, have word breaks
@@ -540,8 +544,7 @@ public:
     /// <http://www.unicode.org/reports/tr29/#Word_Boundaries>.
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // TextRange getWordBoundary(TextPosition position);
+    TextRange getWordBoundary(TextPosition position);
 
     /// Returns the size of the text as laid out.
     ///
@@ -657,19 +660,15 @@ private:
     // [assembleSemanticsNode] invocations.
     std::unordered_map<std::shared_ptr<Key>, std::shared_ptr<SemanticsNode>> _cachedChildNodes;
 
-    std::function<void()> _createShowOnScreenFor(std::shared_ptr<Key> key);
+    VoidCallback _createShowOnScreenFor(std::shared_ptr<Key> key);
 
-    // [TODO] : depend on TextPainter
-    // TextRange _getLineAtOffset(TextPosition position);
+    TextRange _getLineAtOffset(TextPosition position);
 
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionAbove(TextPosition position);
+    TextPosition _getTextPositionAbove(TextPosition position);
 
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionBelow(TextPosition position);
+    TextPosition _getTextPositionBelow(TextPosition position);
 
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionVertical(TextPosition position, double verticalOffset);
+    TextPosition _getTextPositionVertical(TextPosition position, double verticalOffset);
 };
 
 } // namespace keels
