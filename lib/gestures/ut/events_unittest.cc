@@ -11,7 +11,7 @@ class EventsTest : public ::testing::Test {
   }
 
   void expectTransformedEvent(
-    const PointerEvent& original,
+    PointerEvent& original,
     const Matrix4& transform,
     const Offset* localDelta,
     const Offset* localPosition) {
