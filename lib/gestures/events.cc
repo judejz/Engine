@@ -393,7 +393,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerAdded ||
                original_->getType() == PointerEventType::kTransPointerAdded);
@@ -454,9 +454,9 @@ std::shared_ptr<PointerEvent> PointerAddedEvent::copyWith(
 }
 
 std::shared_ptr<PointerEvent> PointerAddedEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if(transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerAddedEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerAddedEvent>(
         viewId_, timeStamp_, pointer_, kind_, device_, position_, obscured_,
@@ -465,7 +465,7 @@ std::shared_ptr<PointerEvent> PointerAddedEvent::transformed(
         (original_ == nullptr ||
          (original_->getType() != PointerEventType::kPointerAdded &&
           original_->getType() != PointerEventType::kTransPointerAdded))
-            ? std::make_shared<PointerAddedEvent>(*this)
+            ? shared_from_this()
             : original_,
         transform, true);
 }
@@ -515,7 +515,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerRemoved ||
                original_->getType() == PointerEventType::kTransPointerRemoved);
@@ -528,9 +528,9 @@ PointerEventType PointerRemovedEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerRemovedEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerRemovedEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerRemovedEvent>(
         viewId_, timeStamp_, pointer_, kind_, device_, position_, obscured_,
@@ -538,7 +538,7 @@ std::shared_ptr<PointerEvent> PointerRemovedEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerRemoved &&
           original_->getType()!= PointerEventType::kTransPointerRemoved)) ?
-            std::make_shared<PointerRemovedEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -649,7 +649,7 @@ public:
     virtual ~TransformedPointerHoverEvent() = default;
     
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerHover ||
                original_->getType() == PointerEventType::kTransPointerHover);
@@ -662,9 +662,9 @@ PointerEventType PointerHoverEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerHoverEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerHoverEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerHoverEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_, delta_,
@@ -674,7 +674,7 @@ std::shared_ptr<PointerEvent> PointerHoverEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerHover &&
           original_->getType()!= PointerEventType::kTransPointerHover))?
-            std::make_shared<PointerHoverEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -793,7 +793,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerDown ||
                original_->getType() == PointerEventType::kTransPointerDown);
@@ -806,9 +806,9 @@ PointerEventType PointerDownEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerDownEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerDownEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerDownEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_, buttons_,
@@ -817,7 +817,7 @@ std::shared_ptr<PointerEvent> PointerDownEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerDown &&
           original_->getType()!= PointerEventType::kTransPointerDown))?
-            std::make_shared<PointerDownEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -938,7 +938,7 @@ public:
     }
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerMove ||
                original_->getType() == PointerEventType::kTransPointerMove);
@@ -951,9 +951,9 @@ PointerEventType PointerMoveEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerMoveEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerMoveEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerMoveEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_, delta_,
@@ -963,7 +963,7 @@ std::shared_ptr<PointerEvent> PointerMoveEvent::transformed(
         (original_ == nullptr ||
          (original_->getType() != PointerEventType::kPointerMove &&
           original_->getType() != PointerEventType::kTransPointerMove))
-            ? std::make_shared<PointerMoveEvent>(*this)
+            ? shared_from_this()
             : original_,
         transform, true);
 }
@@ -1088,7 +1088,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerUp ||
                 original_->getType() == PointerEventType::kTransPointerUp);
@@ -1101,9 +1101,9 @@ PointerEventType PointerUpEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerUpEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerUpEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerUpEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_, buttons_,
@@ -1112,7 +1112,7 @@ std::shared_ptr<PointerEvent> PointerUpEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerUp &&
           original_->getType()!= PointerEventType::kTransPointerUp))?
-            std::make_shared<PointerUpEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1206,7 +1206,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerPanZoomStart ||
                 original_->getType() == PointerEventType::kTransPointerPanZoomStart);
@@ -1219,16 +1219,16 @@ PointerEventType PointerPanZoomStartEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerPanZoomStartEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerPanZoomStartEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerPanZoomStartEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, device_, position_, synthesized_,
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerPanZoomStart &&
           original_->getType()!= PointerEventType::kTransPointerPanZoomStart))?
-            std::make_shared<PointerPanZoomStartEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true); 
 }
 
@@ -1312,7 +1312,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerPanZoomUpdate ||
                 original_->getType() == PointerEventType::kTransPointerPanZoomUpdate);
@@ -1325,9 +1325,9 @@ PointerEventType PointerPanZoomUpdateEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerPanZoomUpdateEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_) {
-        return std::make_shared<PointerPanZoomUpdateEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerPanZoomUpdateEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, device_, position_, pan_,
@@ -1335,7 +1335,7 @@ std::shared_ptr<PointerEvent> PointerPanZoomUpdateEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerPanZoomUpdate &&
           original_->getType()!= PointerEventType::kTransPointerPanZoomUpdate))?
-            std::make_shared<PointerPanZoomUpdateEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1469,7 +1469,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerPanZoomEnd ||
                 original_->getType() == PointerEventType::kTransPointerPanZoomEnd);
@@ -1482,16 +1482,16 @@ PointerEventType PointerPanZoomEndEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerPanZoomEndEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerPanZoomEndEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerPanZoomEndEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, device_, position_, synthesized_,
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerPanZoomEnd &&
           original_->getType()!= PointerEventType::kTransPointerPanZoomEnd))?
-            std::make_shared<PointerPanZoomEndEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1593,7 +1593,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerCancel ||
                 original_->getType() == PointerEventType::kTransPointerCancel);
@@ -1606,9 +1606,9 @@ PointerEventType PointerCancelEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerCancelEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerCancelEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerCancelEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_, buttons_,
@@ -1617,7 +1617,7 @@ std::shared_ptr<PointerEvent> PointerCancelEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerCancel &&
           original_->getType()!= PointerEventType::kTransPointerCancel))?
-            std::make_shared<PointerCancelEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1712,7 +1712,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerScroll ||
                 original_->getType() == PointerEventType::kTransPointerScroll);
@@ -1725,9 +1725,9 @@ PointerEventType PointerScrollEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerScrollEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerScrollEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerScrollEvent>(
         viewId_, embedderId_, timeStamp_, pointer_, kind_, device_, position_,
@@ -1735,7 +1735,7 @@ std::shared_ptr<PointerEvent> PointerScrollEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerScroll &&
           original_->getType()!= PointerEventType::kTransPointerScroll))?
-            std::make_shared<PointerScrollEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1819,7 +1819,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerScrollInertiaCancel ||
                 original_->getType() == PointerEventType::kTransPointerScrollInertiaCancel);
@@ -1832,16 +1832,16 @@ PointerEventType PointerScrollInertiaCancelEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerScrollInertiaCancelEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerScrollInertiaCancelEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerScrollInertiaCancelEvent>(
         viewId_, embedderId_, timeStamp_, kind_, device_, position_,
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerScrollInertiaCancel &&
           original_->getType()!= PointerEventType::kTransPointerScrollInertiaCancel))?
-            std::make_shared<PointerScrollInertiaCancelEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -1914,7 +1914,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerScale ||
                 original_->getType() == PointerEventType::kTransPointerScale);
@@ -1936,16 +1936,16 @@ PointerEventType PointerScaleEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerScaleEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerScaleEvent>(*this);
+        return shared_from_this();
     }
     return std::make_shared<TransformedPointerScaleEvent>(
         viewId_, embedderId_, timeStamp_, kind_, device_, position_, scale_,
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerScale &&
           original_->getType()!= PointerEventType::kTransPointerScale))?
-            std::make_shared<PointerScaleEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, true);
 }
 
@@ -2051,7 +2051,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerEnter ||
                 original_->getType() == PointerEventType::kTransPointerEnter);
@@ -2064,9 +2064,9 @@ PointerEventType PointerEnterEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerEnterEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerEnterEvent>(*this);
+        return shared_from_this();
     }
     bool flag = isFromMouseEvent_ ? false : true;
     return std::make_shared<TransformedPointerEnterEvent>(
@@ -2077,7 +2077,7 @@ std::shared_ptr<PointerEvent> PointerEnterEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerEnter &&
           original_->getType()!= PointerEventType::kTransPointerEnter))?
-            std::make_shared<PointerEnterEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, flag);
 }
 
@@ -2225,7 +2225,7 @@ public:
     }
 
     std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override {
+        std::shared_ptr<Matrix4> transform) override {
         assert(original_ != nullptr);
         assert(original_->getType() == PointerEventType::kPointerExit ||
                 original_->getType() == PointerEventType::kTransPointerExit);
@@ -2238,9 +2238,9 @@ PointerEventType PointerExitEvent::getType() const {
 }
 
 std::shared_ptr<PointerEvent> PointerExitEvent::transformed(
-    std::shared_ptr<Matrix4> transform) const {
+    std::shared_ptr<Matrix4> transform) {
     if (transform == nullptr || transform == this->transform_){
-        return std::make_shared<PointerExitEvent>(*this);
+        return shared_from_this();
     }
     bool flag = isFromMouseEvent_ ? false : true;
     return std::make_shared<TransformedPointerExitEvent>(
@@ -2251,7 +2251,7 @@ std::shared_ptr<PointerEvent> PointerExitEvent::transformed(
         (original_ == nullptr ||
          (original_->getType()!= PointerEventType::kPointerEnter &&
           original_->getType()!= PointerEventType::kTransPointerEnter))?
-            std::make_shared<PointerExitEvent>(*this) : original_,
+            shared_from_this() : original_,
         transform, flag);
 }
 
