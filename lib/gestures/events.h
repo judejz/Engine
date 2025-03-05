@@ -183,13 +183,13 @@ enum class PointerEventType {
  * pointer event.
  */
 
-class PointerEvent {
+class PointerEvent : public std::enable_shared_from_this<PointerEvent> {
 public:
     virtual ~PointerEvent() = default;
 
     // Pure virtual function, needs to be implemented in derived classes
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const = 0;
+        std::shared_ptr<Matrix4> transform) = 0;
 
     static Offset transformPosition(const Matrix4* transform, const Offset& position);
 
@@ -435,7 +435,7 @@ public:
         std::optional<bool> synthesized = std::nullopt) const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 };
 
 /// The device is no longer tracking the pointer.
@@ -497,7 +497,7 @@ public:
     virtual PointerEventType getType() const override;
     
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
     
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -598,7 +598,7 @@ public:
     virtual PointerEventType getType() const override;
     
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
     
     static std::shared_ptr<PointerEvent> fromMouseEvent(const PointerEvent& event);
 
@@ -705,7 +705,7 @@ public:
     virtual PointerEventType getType() const override;
     
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
     
     static std::shared_ptr<PointerEvent> fromMouseEvent(const PointerEvent& event);
 
@@ -809,7 +809,7 @@ public:
  virtual PointerEventType getType() const override;
 
  virtual std::shared_ptr<PointerEvent> transformed(
-     std::shared_ptr<Matrix4> transform) const override;
+     std::shared_ptr<Matrix4> transform) override;
 
  std::shared_ptr<PointerEvent> copyWith(
      std::optional<int64_t> viewId = std::nullopt,
@@ -876,7 +876,7 @@ public:
                         buttons,
                         true,  // down
                         obscured,
-                        0.0,  // pressure
+                        pressure,  // pressure
                         pressureMin,
                         pressureMax,
                         0.0,  // distance,
@@ -901,7 +901,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -999,7 +999,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1092,7 +1092,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1170,7 +1170,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1251,7 +1251,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     Offset getPan() const;
     Offset getLocalPan() const;
@@ -1344,7 +1344,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1436,7 +1436,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1481,7 +1481,7 @@ public:
     virtual ~PointerSignalEvent() = default;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const = 0;
+        std::shared_ptr<Matrix4> transform) = 0;
 
     virtual PointerEventType getType() const { return PointerEventType::kPointerSignal;}
 
@@ -1583,7 +1583,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     Offset getScrollDelta();
 
@@ -1649,7 +1649,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1711,7 +1711,7 @@ public:
     virtual PointerEventType getType() const override;
 
     virtual std::shared_ptr<PointerEvent> transformed(
-        std::shared_ptr<Matrix4> transform) const override;
+        std::shared_ptr<Matrix4> transform) override;
 
     double getScale();
 
