@@ -97,15 +97,14 @@ if (enable_unittests) {
 
     sources = [
       "ut/events_unittest.cc",
-      # "ut/velocity_tracker_unittests.cc",
       "ut/gesture_velocity_tracker_data.h",
       "ut/gesture_velocity_tracker_unittests.cc",
       "ut/gesture_arena_unittest.cc",
       "ut/gesture_binding_unittest.cc",
-      "ut/gesture_detector_unittests.cc",
       "ut/gesture_hit_test_unittest.cc",
       "ut/gesture_pointer_router_unittests.cc",
       "ut/gesture_pointer_signal_resolver_unittests.cc",
+      "ut/gesture_resampler_unittests.cc",
       "ut/lsq_solver_unittests.cc",
     ]
 
