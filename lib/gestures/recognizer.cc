@@ -110,7 +110,7 @@ void OneSequenceGestureRecognizer::dispose() {
         handleEvent(event);
     }};
     for (int pointer : _trackedPointers) {
-        GestureBinding::getInstance()->pointerRouter.removeRoute(pointer, route);
+        GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
     }
     _trackedPointers.clear();
     assert(_entries.empty());
@@ -128,7 +128,7 @@ std::shared_ptr<GestureArenaEntry> OneSequenceGestureRecognizer::_addPointerToAr
     if (_team.has_value()) {
         return _team.value().add(pointer, std::make_shared<OneSequenceGestureRecognizer>(*this));
     } else {
-        return GestureBinding::getInstance()->gestureArena.add(pointer, this);
+        return GestureBinding::getInstance().gestureArena.add(pointer, this);
     }
 }
 
@@ -144,7 +144,7 @@ void OneSequenceGestureRecognizer::startTrackingPointer(int pointer, std::shared
     PointerRoute route = {0, [this](std::shared_ptr<PointerEvent> event) {
         handleEvent(event);
     }};
-    GestureBinding::getInstance()->pointerRouter.addRoute(pointer, route, transform);
+    GestureBinding::getInstance().pointerRouter.addRoute(pointer, route, transform);
     _trackedPointers.insert(pointer);
     _entries[pointer] = *_addPointerToArena(pointer);
 }
@@ -156,7 +156,7 @@ void OneSequenceGestureRecognizer::stopTrackingPointer(int pointer) {
     PointerRoute route = {0, [this](std::shared_ptr<PointerEvent> event) {
         handleEvent(event);
     }};
-    GestureBinding::getInstance()->pointerRouter.removeRoute(pointer, route);
+    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
     _trackedPointers.erase(pointer);
     if ( _trackedPointers.empty()) {
         didStopTrackingLastPointer(pointer);

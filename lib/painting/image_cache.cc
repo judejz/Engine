@@ -281,7 +281,7 @@ void ImageCache::_checkCacheSize(std::shared_ptr<TimelineTask> timelineTask) {
         // timelineTask->finish(finishArgs);
     }
     assert(_currentSizeBytes >= 0);
-    assert(_cache.size() <= _maximumSize);
+    assert(_cache.size() <= static_cast<size_t>(_maximumSize));
     assert(_currentSizeBytes <= _maximumSizeBytes);
 }
 

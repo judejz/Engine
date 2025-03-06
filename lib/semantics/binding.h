@@ -26,7 +26,7 @@ private:
 class SemanticsBinding : public virtual BindingBase {
 public:
     // Singleton instance
-    static SemanticsBinding& instance();
+    static SemanticsBinding& getInstance();
     
     SemanticsBinding();
 
@@ -57,9 +57,7 @@ public:
     // Get outstanding handles count
     int outstandingHandles() const;
 
-private:
-    static SemanticsBinding* instance_;
-
+protected:
     void handleSemanticsEnabledChanged();
 
     void handleSemanticsActionEvent(const SemanticsActionEvent& action);

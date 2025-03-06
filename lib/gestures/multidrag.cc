@@ -152,8 +152,8 @@ void MultiDragGestureRecognizer::addAllowedPointer(const PointerDownEvent& event
     PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent>& pEvent) {
         this->_handleEvent(pEvent);
     }};
-    GestureBinding::getInstance()->pointerRouter.addRoute(event.getPointer(), route);
-    state->_setArenaEntry(GestureBinding::getInstance()->gestureArena.add(event.getPointer(), this));
+    GestureBinding::getInstance().pointerRouter.addRoute(event.getPointer(), route);
+    state->_setArenaEntry(GestureBinding::getInstance().gestureArena.add(event.getPointer(), this));
 }
 
 void MultiDragGestureRecognizer::_handleEvent(const std::shared_ptr<PointerEvent>& event) {
@@ -236,7 +236,7 @@ void MultiDragGestureRecognizer::_removeState(int64_t pointer) {
     PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent>& pEvent) {
         this->_handleEvent(pEvent);
     }};
-    GestureBinding::getInstance()->pointerRouter.removeRoute(pointer, route);
+    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
     auto state = it->second;
     _pointers->erase(it);
     state->dispose();
