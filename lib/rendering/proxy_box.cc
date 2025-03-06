@@ -2,10 +2,10 @@
 
 namespace keels {
 template <typename T>
-void RenderProxyBoxMixin<T>::setupParentData(std::shared_ptr<RenderObject> _child) {
+void RenderProxyBoxMixin<T>::setupParentData(std::shared_ptr<RenderObject> child) {
     // We don't actually use the offset argument in BoxParentData, so let's avoid allocating it at all.
-    if (_child->parentData == nullptr) {
-        _child->parentData = std::make_shared<ParentData>();
+    if (child->parentData == nullptr) {
+        child->parentData = std::make_shared<ParentData>();
     }
 }
 
@@ -211,6 +211,7 @@ void RenderDecoratedBox::debugFillProperties(DiagnosticPropertiesBuilder& proper
 }
 
 void RenderDecoratedBox::markNeedsPaint() {
+    // [TODO]
     // Implementation of markNeedsPaint
 }
 
@@ -222,7 +223,7 @@ RenderConstrainedBox::RenderConstrainedBox(
     assert(additionalConstraints.debugAssertIsValid());
 }
 
-BoxConstraints RenderConstrainedBox::additionalConstraints() const {
+BoxConstraints RenderConstrainedBox::getAdditionalConstraints() const {
     return _additionalConstraints;
 }
 
@@ -330,5 +331,4 @@ void RenderConstrainedBox::debugFillProperties(DiagnosticPropertiesBuilder& prop
         _additionalConstraints
     ));
 }
-
 }

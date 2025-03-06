@@ -130,7 +130,7 @@ public:
         BoxConstraints additionalConstraints = BoxConstraints()
     );
 
-    BoxConstraints additionalConstraints() const;
+    BoxConstraints getAdditionalConstraints() const;
     void setAdditionalConstraints(BoxConstraints value);
 
     double computeMinIntrinsicWidth(double height) override;
