@@ -7,15 +7,18 @@ _DefaultRootPipelineOwner::_DefaultRootPipelineOwner()
 
 // [TODO] ut error need fix
 RendererBinding::RendererBinding() {
-    RendererBinding::initInstances();
+    // RendererBinding::initInstances();
 }
 
-RendererBinding* RendererBinding::getInstance() {
-    if (!instance_) {
-        instance_ = new RendererBinding();
+RendererBinding& RendererBinding::getInstance() {
+    static std::unique_ptr<RendererBinding> instance = nullptr;
+    if (!instance) {
+        instance = std::make_unique<RendererBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        *BindingBase::checkInstance(instance);
     }
-    return BindingBase::checkInstance(instance_);
-    // return instance;
+    return *instance;
 }
 
 void RendererBinding::initInstances() {
@@ -36,6 +39,7 @@ void RendererBinding::initInstances() {
 }
 
 void RendererBinding::initServiceExtensions() {
+    BindingBase::initServiceExtensions();
     // TODO ASSERT
     // if (!kReleaseMode) {
     //     [TODO]: match to registerServiceExtension
@@ -239,8 +243,6 @@ std::string RendererBinding::_debugCollectRenderTrees() {
     }
     return res;
 }
-
-RendererBinding* RendererBinding::instance_ = nullptr;
 
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;

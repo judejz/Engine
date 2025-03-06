@@ -38,8 +38,8 @@ std::shared_ptr<BinaryMessenger> findBinaryMessenger() {
     if (!kIsWeb && ServicesBinding::getRootIsolateToken()){
 
     } else {
-        ServicesBinding* servicesBinding = ServicesBinding::getInstance();
-        BinaryMessenger* messenger = servicesBinding->getDefaultBinaryMessenger();
+        ServicesBinding& servicesBinding = ServicesBinding::getInstance();
+        BinaryMessenger* messenger = servicesBinding.getDefaultBinaryMessenger();
         if (messenger) {
             return std::shared_ptr<BinaryMessenger>(messenger);
         }

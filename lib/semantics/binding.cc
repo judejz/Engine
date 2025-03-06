@@ -1,9 +1,6 @@
 #include "binding.h"
 
 namespace keels {
-    // Static member initialization
-    SemanticsBinding*   SemanticsBinding::instance_ = nullptr;
-
     // Constructor
     SemanticsBinding::SemanticsBinding()
         : accessibilityFeatures_(0), // TODO not correct，默认构造 AccessibilityFeatures 对象, from BindingBase
@@ -11,17 +8,21 @@ namespace keels {
           semanticsEnabledFlag_(false) {}
 
     // Singleton instance getter
-    SemanticsBinding& SemanticsBinding::instance() {
-        // TODO 待适配源码： BindingBase.checkInstance(_instance)，foundation\binding.dart
-        if (instance_ == nullptr) {
-            instance_ = new SemanticsBinding();
+    SemanticsBinding& SemanticsBinding::getInstance() {
+        static std::unique_ptr<SemanticsBinding> instance = nullptr;
+        if (instance == nullptr) {
+            instance = std::make_unique<SemanticsBinding>();
+            instance->initInstances();
+            instance->initServiceExtensions();
+            *BindingBase::checkInstance(instance);
         }
-        return *instance_;
+        return *instance;
     }
 
     // Initialize instances and set up platform dispatcher
     void SemanticsBinding::initInstances() {
         // TODO platformDispatcher相关的配置怎么适配
+        BindingBase::initInstances();
         semanticsEnabledFlag_ = false;
         handleSemanticsEnabledChanged();
     }
