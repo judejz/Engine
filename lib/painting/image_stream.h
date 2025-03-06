@@ -6,6 +6,7 @@
 #include <vector>
 #include <memory>
 #include <functional>
+#include <future>
 #include <system_error> // For std::error_code
 #include <optional>
 #include <atomic>
@@ -18,6 +19,7 @@
 #include <any>
 #include "flutter/lib/base/function_wrapper.h"
 #include "flutter/lib/base/duration.h"
+#include "fml/memory/ref_ptr.h"
 
 
 namespace flutter{
@@ -394,7 +396,7 @@ public:
     //   InformationCollector? informationCollector,
     // })
     MultiFrameImageStreamCompleter(
-        std::function<Error(std::function<Error(std::unique_ptr<Codec>)>)> getCodec,
+        std::future<fml::RefPtr<keels::Codec>>& codec,
         double scale,
         const std::string& debugLabel = "",
         std::function<Error(std::function<Error(const ImageChunkEvent&)>)> chunkEvents = nullptr,
@@ -416,7 +418,7 @@ private:
     std::optional<std::function<void()>> _chunkSubscription;
 
     // ui.Codec? _codec;
-    std::unique_ptr<Codec> _codec;
+    fml::RefPtr<Codec> _codec;
 
     // final double _scale;
     double _scale;
@@ -447,7 +449,7 @@ private:
     bool _frameCallbackScheduled = false;
 
     // void _handleCodecReady(ui.Codec codec)
-    Error _handleCodecReady(std::unique_ptr<Codec> codec);
+    Error _handleCodecReady(fml::RefPtr<Codec> codec);
 
     // void _handleAppFrame(Duration timestamp)
     Error _handleAppFrame(::keels::Duration timestamp);

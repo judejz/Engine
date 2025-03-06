@@ -10,18 +10,28 @@
 
 namespace keels{
 class CapsuleFuture{
-enum class TaskType{
-    IO,
-    UI,
-    PLATFORM
-};
 public:
+    enum class TaskType{
+        CONCURRENT,
+        IO,
+        UI,
+        PLATFORM
+    };
+
     template<typename T>
-    static std::future<T> PostTask(const std::function<T()> &task, TaskType type=TaskType::IO) {
+    static std::future<T> PostTask(std::function<T()> task, TaskType type=TaskType::CONCURRENT) {
+        auto ctx = ::keels::PlatformDispatcher::instance().context();
+        if(ctx==nullptr) {
+            std::future<T> result = std::async(std::launch::async, task);
+            return result;
+        }
         std::promise<T> result;
         std::future<T> ret = result.get_future();
-        auto ctx = ::keels::PlatformDispatcher::instance().context();
         switch(type) {
+            case TaskType::CONCURRENT : {
+                ctx->concurrent_task_runner->PostTask([&task, &result]() {result.set_value(task());});
+                break;
+            };
             case TaskType::IO : {
                 ctx->task_runners.GetIOTaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
                 break;
@@ -38,15 +48,19 @@ public:
         return ret;
     }
 
-    static std::future<void> PostTask(const std::function<void()> &task, TaskType type=TaskType::IO) {
+    static std::future<void> PostTask(std::function<void()> task, TaskType type=TaskType::CONCURRENT) {
+        auto ctx = ::keels::PlatformDispatcher::instance().context();
+        if(ctx==nullptr) {
+            std::future<void> result = std::async(std::launch::async, task);
+            return result;
+        }
         std::promise<void> result;
         std::future<void> ret = result.get_future();
-        std::function<void()> t=[&task, &result]() {
-            task();
-            result.set_value();
-        };
-        auto ctx = ::keels::PlatformDispatcher::instance().context();
         switch(type) {
+            case TaskType::CONCURRENT : {
+                ctx->concurrent_task_runner->PostTask([&task, &result]() {task();result.set_value();});
+                break;
+            };
             case TaskType::IO : {
                 ctx->task_runners.GetIOTaskRunner()->PostTask([&task, &result]() {task();result.set_value();});
                 break;
@@ -61,6 +75,32 @@ public:
             };
         };
         return ret;
+    }
+
+    static void RunTask(std::function<void()> task, TaskType type=TaskType::CONCURRENT) {
+        auto ctx = ::keels::PlatformDispatcher::instance().context();
+        if(ctx==nullptr) {
+            std::thread(task).detach();
+            return;
+        }
+        switch(type) {
+            case TaskType::CONCURRENT : {
+                ctx->concurrent_task_runner->PostTask(task);
+                break;
+            };
+            case TaskType::IO : {
+                ctx->task_runners.GetIOTaskRunner()->PostTask(task);
+                break;
+            };
+            case TaskType::UI : {
+                ctx->task_runners.GetUITaskRunner()->PostTask(task);
+                break;
+            };
+            case TaskType::PLATFORM : {
+                ctx->task_runners.GetPlatformTaskRunner()->PostTask(task);
+                break;
+            };
+        };
     }
 
 };

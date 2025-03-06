@@ -4,6 +4,7 @@
 #include "flutter/lib/ui/compositing/scene_builder.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/immutable_buffer.h"
+#include "flutter/lib/ui/capsule_future.h"
 
 TEST(UI_TEST, validateSceneBuilderAndScene) {
   auto builder = ::flutter::SceneBuilder::Create();
@@ -76,4 +77,15 @@ TEST(UI_TEST, toByteDataWithoutGPU_toByteDataRetries) {
   // TODO toImage 需要异步操作，但是 UT 没有启动 IO 线程
   // 在UT 阶段 ::keels::PlatformDispatcher::instance().context() 这个值是 null
   // auto image = picture->toImage2(100, 100);
+}
+
+TEST(UI_TEST, AysnTast1) {
+  std::function<int()> f1 = [](){return 10;};
+  auto r1 = ::keels::CapsuleFuture::PostTask(f1);
+  int val = 0;
+  std::function<void()> f2 = [&val](){val=100;};
+  auto r2 = ::keels::CapsuleFuture::PostTask(f2);
+  ASSERT_TRUE(r1.get()==10);
+  r2.get();
+  ASSERT_TRUE(val==100);
 }

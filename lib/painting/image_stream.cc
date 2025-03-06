@@ -2,6 +2,7 @@
 #include "flutter/lib/painting/image_stream.h"
 #include "flutter/lib/painting/decoration_image.h"
 #include "flutter/lib/ui/painting.h"
+#include "flutter/lib/ui/capsule_future.h"
 namespace keels {
 
 // ImageStream
@@ -379,7 +380,7 @@ OneFrameImageStreamCompleter::OneFrameImageStreamCompleter(
 
 // MultiFrameImageStreamCompleter
 MultiFrameImageStreamCompleter::MultiFrameImageStreamCompleter(
-  std::function<Error(std::function<Error(std::unique_ptr<Codec>)>)> getCodec,
+  std::future<fml::RefPtr<::keels::Codec>>& codec,
   double scale,
   const std::string& debugLabel,
   std::function<Error(std::function<Error(const ImageChunkEvent&)>)> chunkEvents,
@@ -387,18 +388,11 @@ MultiFrameImageStreamCompleter::MultiFrameImageStreamCompleter(
 ) : _scale(scale), _informationCollector(informationCollector) {
   this->debugLabel = debugLabel;
 
-  // codec.then<void>(_handleCodecReady, onError: (Object error, StackTrace stack) {
-  //   reportError(
-  //     context: ErrorDescription('resolving an image codec'),
-  //     exception: error,
-  //     stack: stack,
-  //     informationCollector: informationCollector,
-  //     silent: true,
-  //   );
-  // });
-    getCodec([this](std::unique_ptr<Codec> codec)->Error {
-        return _handleCodecReady(std::move(codec));
-    });
+  std::function<void()> fn=[&](){
+    auto c = codec.get();
+    _handleCodecReady(c);
+  };
+  CapsuleFuture::RunTask(fn);
 
   //if (chunkEvents != null) {
   //  _chunkSubscription = chunkEvents.listen(reportImageChunkEvent,
@@ -432,10 +426,10 @@ MultiFrameImageStreamCompleter::~MultiFrameImageStreamCompleter() {
 }
 
 //void _handleCodecReady(ui.Codec codec)
-Error MultiFrameImageStreamCompleter::_handleCodecReady(std::unique_ptr<Codec> codec) {
-  _codec = std::move(codec);
+Error MultiFrameImageStreamCompleter::_handleCodecReady(fml::RefPtr<Codec> codec) {
+  _codec = codec;
   // assert(_codec != null);
-    if (!(_codec != nullptr)) {
+    if (!_codec) {
         return Error(Error::Code::STATE_ERROR, "_codec is null");
     }
   if (hasListeners()) {
@@ -462,7 +456,7 @@ Error MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestam
     //  debugLabel: debugLabel,
     //));
       auto err = _emitFrame(ImageInfo(
-          ::keels::Image(_nextFrame->getImage()).clone(),
+          _nextFrame->getImage(),
           _scale,
           debugLabel
       ));
@@ -498,7 +492,7 @@ bool MultiFrameImageStreamCompleter::_isFirstFrame() const {
 }
 
 void MultiFrameImageStreamCompleter::addListener(const ImageStreamListener& listener) {
-  if (!hasListeners() && _codec != nullptr && (_currentImage==nullptr || _codec->frameCount() > 1)) {
+  if (!hasListeners() && (bool)_codec && (_currentImage==nullptr || _codec->frameCount() > 1)) {
     _decodeNextFrameAndSchedule();
   }
   ImageStreamCompleter::addListener(listener);
@@ -529,7 +523,7 @@ Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
     _nextFrame->getImage()->dispose();
   }
 
-  if(_codec==nullptr) {
+  if(!_codec) {
     return Error::Code::OK;
   }
 
@@ -541,7 +535,7 @@ Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
       return Error::Code::OK;
     }
      auto err = _emitFrame(ImageInfo(
-      std::make_shared<::keels::Image>(_nextFrame->getImage())->clone(),
+      _nextFrame->getImage()->clone(),
       _scale,
       debugLabel
     ));
