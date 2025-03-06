@@ -42,112 +42,6 @@ std::string TextParentData::toString() const {
     return result;
 }
 
-// Sets up the parent data for the given child.
-// [FIXME] : dynamic_pointer_cast可能没开rtti，暂时用虚函数getType()判断
-void RenderInlineChildrenContainerDefaults::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    if (child->parentData->getType() != "TextParentData") {
-        child->parentData = std::make_shared<TextParentData>();
-    }
-}
-
-// Helper function to layout a single child.
-// [FIXME] : dynamic_pointer_cast可能没开rtti
-PlaceholderDimensions RenderInlineChildrenContainerDefaults::_layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild) {
-    auto parentData = std::static_pointer_cast<TextParentData>(child->parentData);
-    auto span = parentData->span;
-    assert(span != nullptr);
-
-    if (span == nullptr) {
-        return PlaceholderDimensions::empty;
-    }
-
-    Size size = layoutChild(child, BoxConstraints(0.0, maxWidth));
-    return PlaceholderDimensions(
-        size, span->alignment(),
-        span->alignment() == PlaceholderAlignment::BASELINE
-            ? child->getDistanceToBaseline(span->baseline().value()).value_or(0.0) : 0.0,
-        span->baseline().value()
-    );
-}
-
-// Computes the layout for every inline child using the given `layoutChild`
-// function and the `maxWidth` constraint.
-// firstChild在ContainerRenderObjectMixin
-std::vector<PlaceholderDimensions> RenderInlineChildrenContainerDefaults::layoutInlineChildren(double maxWidth, ChildLayouter layoutChild) {
-    std::vector<PlaceholderDimensions> dimensions;
-    for (auto child = getFirstChild(); child != nullptr; child = childAfter(child)) {
-        dimensions.push_back(_layoutChild(child, maxWidth, layoutChild));
-    }
-    return dimensions;
-}
-
-// Positions each inline child according to the coordinates provided in the
-// `boxes` list.
-// [FIXME] : dynamic_pointer_cast rtti
-void RenderInlineChildrenContainerDefaults::positionInlineChildren(const std::vector<TextBox>& boxes) {
-    auto child = getFirstChild();
-    for (const auto& box : boxes) {
-        if (child == nullptr) {
-            assert(false && "The length of boxes should be less than or equal to childCount");
-            return;
-        }
-        auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
-        // parentData->setOffset(Offset(box.left, box.top));
-        textParentData->_offset = std::make_shared<Offset>(box.left, box.top);
-        child = childAfter(child);
-    }
-    while (child != nullptr) {
-        auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
-        textParentData->_offset = nullptr;
-        child = childAfter(child);
-    }
-}
-
-// Applies the transform that would be applied when painting the given child
-// to the given matrix.
-// [FIXME] : dynamic_pointer_cast rtti
-void RenderInlineChildrenContainerDefaults::defaultApplyPaintTransform(RenderObject* child, Matrix4& transform) {
-    auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
-    auto offset = childParentData->getOffset();
-    if (offset == nullptr) {
-        transform.zero();  // 原为transform.setZero();
-    } else {
-        transform.translate(offset->dx(), offset->dy());
-    }
-}
-
-// Paints each inline child.
-// [FIXME] : dynamic_pointer_cast rtti
-void RenderInlineChildrenContainerDefaults::paintInlineChildren(PaintingContext& context, const Offset& offset) {
-    for (auto child = getFirstChild(); child != nullptr; child = childAfter(child)) {
-        auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
-        auto childOffset = childParentData->getOffset();
-        if (childOffset == nullptr) {
-            return;
-        }
-        context.paintChild(*child, *childOffset + offset);
-    }
-}
-
-// Performs a hit test on each inline child.
-bool RenderInlineChildrenContainerDefaults::hitTestInlineChildren(BoxHitTestResult& result, const Offset& position) {
-    for (auto child = getFirstChild(); child != nullptr; child = childAfter(child)) {
-        auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
-        auto childOffset = childParentData->getOffset();
-        if (childOffset == nullptr) {
-            return false;
-        }
-        bool isHit = result.addWithPaintOffset(childOffset, position,
-            [child](BoxHitTestResult& result, const Offset& transformed) {
-                return child->hitTest(result, transformed);
-            });
-        if (isHit) {
-            return true;
-        }
-    }
-    return false;
-}
-
 const std::string RenderParagraph::_placeholderCharacter = std::string(
     1, static_cast<char>(PlaceholderSpan::kPlaceholderCodeUnit));
 
@@ -167,7 +61,7 @@ RenderParagraph::RenderParagraph(
     std::vector<std::shared_ptr<RenderBox>> children,
     std::shared_ptr<Color> selectionColor,
     std::shared_ptr<SelectionRegistrar> registrar
-) : RelayoutWhenSystemFontsChangeMixin(this) {
+) : RelayoutWhenSystemFontsChangeMixin() {
     assert(text->debugAssertIsValid());
     assert(maxLines > 0);
     assert(*textScaler == *TextScaler::noScaling() || textScaleFactor == 1.0);
@@ -573,7 +467,7 @@ bool RenderParagraph::getDebugHasOverflowShader() {
 }
 
 void RenderParagraph::systemFontsDidChange() {
-    RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange();
+    RelayoutWhenSystemFontsChangeMixin<RenderInlineChildrenContainerDefaults<RenderBox>>::systemFontsDidChange();
     _textPainter->markNeedsLayout();
 }
 
@@ -679,8 +573,8 @@ void RenderParagraph::performLayout() {
 
 // [FIXME]: RenderBox虚继承RenderObject，无法使用static_cast，
 // 所以把defaultApplyPaintTransform的签名也改为RenderObject*
-void RenderParagraph::applyPaintTransform(RenderObject* child, Matrix4& transform) {
-    defaultApplyPaintTransform(child, transform);
+void RenderParagraph::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+    defaultApplyPaintTransform(static_cast<const RenderBox&>(child), transform);
 }
 
 void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {

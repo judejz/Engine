@@ -25,6 +25,7 @@
 #include "flutter/lib/semantics/semantics.h"
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/animation/curves.h"
+#include "flutter/lib/scheduler/binding.h"
 
 namespace keels {
 
@@ -35,6 +36,8 @@ enum class RenderObjectKind {
     BOX,
     VIEW
 };
+
+bool isRenderBox(RenderObjectKind kind);
 
 enum class ParentDataKind : uint8_t {
     OBJECT,
@@ -559,7 +562,7 @@ class _InterestingSemanticsFragment;
 /// changes.
 class RenderObject : public virtual DiagnosticableTreeMixin, public HitTestTarget, public std::enable_shared_from_this<RenderObject> {
 public:
-    RenderObject(RenderObjectKind kind = RenderObjectKind::OBJECT);
+    RenderObject();
 
     virtual ~RenderObject() = default;
 
@@ -580,7 +583,7 @@ public:
     ///  * [BindingBase.reassembleApplication]
     virtual void reassemble();
 
-    RenderObjectKind getRenderObjectKind() { return renderObjectKind; }
+    virtual RenderObjectKind getRenderObjectKind() const { return RenderObjectKind::OBJECT; }
 
     /// Whether this has been disposed.
     ///
@@ -877,8 +880,8 @@ public:
     /// does not paint its child currently, for example if the parent is a
     /// [RenderOffstage] with `offstage` set to true. In both of these cases,
     /// the parent must return `false` from [paintsChild].
-    virtual void applyPaintTransform(RenderObject* child, Matrix4& transform) {
-        assert(child->getParent() == this);
+    virtual void applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+        assert(child.getParent() == this);
     }
 
     /// Whether the given child would be painted if [paint] were called.
@@ -1205,8 +1208,6 @@ protected:
         // Nothing to do by default.
     }
 
-    RenderObjectKind renderObjectKind;
-
 private:
     static void _cleanChildRelayoutBoundary(std::shared_ptr<RenderObject>);
     static void _propagateRelayoutBoundaryToChild(std::shared_ptr<RenderObject>);
@@ -1465,10 +1466,11 @@ public:
 /// which can be called on the parent data of the render objects
 /// obtained via [ContainerRenderObjectMixin.firstChild] or
 /// [ContainerRenderObjectMixin.lastChild].
-template<typename ChildType>
-class ContainerParentDataMixin : public ParentData {
+template<typename SuperClass, typename ChildType>
+class ContainerParentDataMixin : public SuperClass {
     static_assert(std::is_base_of<RenderObject, ChildType>::value,
         "ChildType must be derived from RenderObject");
+    static_assert(std::is_base_of_v<ParentData, SuperClass>);
 
 public:
     /// The previous sibling in the parent's child list.
@@ -1489,11 +1491,11 @@ public:
     }
 };
 
-template <typename ChildType, typename ParentDataType>
-class ContainerRenderObjectMixin : virtual public RenderObject {
-    static_assert(std::is_base_of<ContainerParentDataMixin<ChildType>, ParentDataType>::value, 
-                  "ParentDataType must extend ContainerParentDataMixin<ChildType>");
-    static_assert(std::is_base_of<RenderObject, ChildType>::value,
+template <typename SuperClass, typename ChildType, typename ParentDataType>
+class ContainerRenderObjectMixin : public SuperClass {
+    // static_assert(std::is_base_of_v<ContainerParentDataMixin<SuperClass, ChildType>, ParentDataType>, 
+    //               "ParentDataType must extend ContainerParentDataMixin<ChildType>");
+    static_assert(std::is_base_of_v<RenderObject, ChildType>,
         "ChildType must be derived from RenderObject");
 public:
     /// The number of children.
@@ -1527,8 +1529,7 @@ public:
         assert(child != _firstChild);
         assert(child != _lastChild);
     
-        // adoptChild(child.get());
-        adoptChild(child);
+        this->adoptChild(child);
         _insertIntoChildList(child, after);
     }
 
@@ -1595,7 +1596,7 @@ public:
         _removeFromChildList(child);
         _insertIntoChildList(child, after);
         
-        markNeedsLayout();
+        this->markNeedsLayout();
     }
 
     void attach(PipelineOwner* owner) override {
@@ -1623,7 +1624,7 @@ public:
     void redepthChildren() override {
         std::shared_ptr<ChildType> child = _firstChild;
         while (child != nullptr) {
-          redepthChild(child);
+          this->redepthChild(child);
           std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
           assert(childParentData != nullptr);
           child = childParentData->nextSibling;
@@ -1774,10 +1775,11 @@ private:
 ///
 /// This mixin is typically used to implement render objects created
 /// in a [SingleChildRenderObjectWidget].
-template<typename ChildType>
-class RenderObjectWithChildMixin : public virtual RenderObject {
+template<typename SuperClass, typename ChildType>
+class RenderObjectWithChildMixin : public SuperClass {
 
-static_assert(std::is_base_of<RenderObject, ChildType>::value, "RenderObject Child must be a subclass of RenderObject");
+static_assert(std::is_base_of_v<RenderObject, ChildType>, "RenderObject Child must be a subclass of RenderObject");
+static_assert(std::is_base_of_v<RenderObject, SuperClass>);
 
 public:
     /// Checks whether the given render object has the correct [runtimeType] to be
@@ -1826,11 +1828,11 @@ public:
 
     void setChild(std::shared_ptr<ChildType> value) {
         if (_child) {
-            dropChild(_child);
+            this->dropChild(_child);
         }
         _child = value;
         if (_child) {
-            adoptChild(_child);
+            this->adoptChild(_child);
         }
     }
 
@@ -1850,7 +1852,7 @@ public:
 
     void redepthChildren() override {
         if (_child) {
-          redepthChild(_child);
+          this->redepthChild(_child);
         }
     }
 
@@ -1877,12 +1879,11 @@ protected:
 /// mixin if the [RenderObject] uses [TextPainter] or [Paragraph] to correctly
 /// update the text when it happens.
 // [TODO] 组合RenderObject而不是继承
-class RelayoutWhenSystemFontsChangeMixin {
+template<typename SuperClass>
+class RelayoutWhenSystemFontsChangeMixin : public SuperClass {
+static_assert(std::is_base_of_v<RenderObject, SuperClass>);
 public:
-    explicit RelayoutWhenSystemFontsChangeMixin(RenderObject* renderObject)
-        : _renderObject(renderObject) {
-        assert(_renderObject != nullptr);
-    }
+    explicit RelayoutWhenSystemFontsChangeMixin() {}
 
 protected:
     /// A callback that is called when system fonts have changed.
@@ -1897,21 +1898,75 @@ protected:
     ///
     /// Subclass should override this method to clear any extra cache that depend
     /// on font-related metrics.
-    virtual void systemFontsDidChange();
+    virtual void systemFontsDidChange() {
+        this->markNeedsLayout();
+    }
+
 
     /// Attaches the object to the pipeline owner.
-    void attach(PipelineOwner* owner);
+    void attach(PipelineOwner* owner) override {
+        // Call the base class implementation.
+        SuperClass::attach(owner);
+
+        // If there's a pending callback, it implies this node was detached
+        // between the idle phase and the next transientCallbacks phase. The tree
+        // cannot be mutated between those two phases, so this should never happen.
+        assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+        // [TODO] : depend on class PaintingBinding
+        // Register the listener for system fonts changes.
+        // PaintingBinding::getInstance().systemFonts().addListener([this]() {
+        //     _scheduleSystemFontsUpdate();
+        // });
+    }
 
     /// Detaches the object from the pipeline owner.
-    void detach();
+    void detach() override {
+        assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+        // [TODO] : depend on class PaintingBinding
+        // Remove the listener for system fonts changes.
+        // PaintingBinding::getInstance().systemFonts().removeListener([this]() {
+        //     _scheduleSystemFontsUpdate();
+        // });
+
+        // Call the base class implementation.
+        SuperClass::detach();
+    }
 
 private:
     /// Schedules a system fonts update callback.
-    void _scheduleSystemFontsUpdate();
+    // [TODO] : SchedulerBinding.instance和scheduleFrameCallback暂未实现
+    void _scheduleSystemFontsUpdate() {
+        // [TODO] : SchedulerBinding.instance暂未实现
+        assert(
+            SchedulerBinding::getInstance().getSchedulerPhase() == SchedulerPhase::IDLE &&
+            "RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() called during an invalid phase."
+        );
+
+        if (_hasPendingSystemFontsDidChangeCallBack) {
+            return;
+        }
+
+        _hasPendingSystemFontsDidChangeCallBack = true;
+
+        SchedulerBinding::getInstance().scheduleFrameCallback([this](Duration timeStamp) {
+            assert(_hasPendingSystemFontsDidChangeCallBack);
+            _hasPendingSystemFontsDidChangeCallBack = false;
+
+            assert(
+                this->attached() || (this->getDebugDisposed() != std::nullopt ? this->getDebugDisposed() : true) &&
+                "Object is detached but not disposed."
+            );
+
+            if (this->attached()) {
+                systemFontsDidChange();
+            }
+        });
+    }
+
 
     bool _hasPendingSystemFontsDidChangeCallBack = false;
-
-    RenderObject* _renderObject;
 };
 } // namespace keels
 

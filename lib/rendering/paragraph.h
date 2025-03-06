@@ -8,6 +8,7 @@
 #include <string>
 #include <cassert>
 #include <functional>
+#include "object.h"
 #include "box.h"
 #include "selection.h"
 #include "flutter/lib/painting/placeholder_span.h" // placeholderSpan 私有
@@ -53,8 +54,7 @@ public:
 
 /// Parent data used by [RenderParagraph] and [RenderEditable] to annotate
 /// inline contents (such as [WidgetSpan]s) with.
-// [TODO] : 去掉了ParentData
-class TextParentData : public ContainerParentDataMixin<RenderBox> {
+class TextParentData : public ContainerParentDataMixin<ParentData, RenderBox> {
 public:
     /// The offset at which to paint the child in the parent's coordinate system.
     ///
@@ -115,11 +115,17 @@ public:
 ///
 ///  * [WidgetSpan.extractFromInlineSpan], a helper function for extracting
 ///    [WidgetSpan]s from an [InlineSpan] tree.
-class RenderInlineChildrenContainerDefaults : public RenderBox, public ContainerRenderObjectMixin<RenderBox, TextParentData> {
+template<typename SuperClass>
+class RenderInlineChildrenContainerDefaults : public ContainerRenderObjectMixin<SuperClass, RenderBox, TextParentData> {
+static_assert(std::is_base_of_v<RenderBox, SuperClass>);
 public:
     // Sets up the parent data for the given child.
     // [TODO] : 原签名: void setupParentData(RenderBox child)
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    void setupParentData(const std::shared_ptr<RenderObject>& child) {
+        if (child->parentData && child->parentData->getType() == "TextParentData") {
+            child->parentData = std::make_shared<TextParentData>();
+        }
+    }
 
     /// Computes the layout for every inline child using the given `layoutChild`
     /// function and the `maxWidth` constraint.
@@ -134,7 +140,14 @@ public:
     ///
     ///  * [TextPainter.setPlaceholderDimensions], the method that usually takes
     ///    the layout results from this method as the input.
-    std::vector<PlaceholderDimensions> layoutInlineChildren(double maxWidth, ChildLayouter layoutChild);
+    std::vector<PlaceholderDimensions> layoutInlineChildren(double maxWidth, ChildLayouter layoutChild) {
+        std::vector<PlaceholderDimensions> dimensions;
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            dimensions.push_back(_layoutChild(child, maxWidth, layoutChild));
+        }
+        return dimensions;
+    }
+
 
     /// Positions each inline child according to the coordinates provided in the
     /// `boxes` list.
@@ -148,30 +161,99 @@ public:
     ///
     ///  * [TextPainter.inlinePlaceholderBoxes], the method that can be used to
     ///    get the input `boxes`.
-    void positionInlineChildren(const std::vector<TextBox>& boxes);
+    void positionInlineChildren(const std::vector<TextBox>& boxes) {
+        auto child = this->getFirstChild();
+        for (const auto& box : boxes) {
+            if (child == nullptr) {
+                assert(false && "The length of boxes should be less than or equal to childCount");
+                return;
+            }
+            auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            // parentData->setOffset(Offset(box.left, box.top));
+            textParentData->_offset = std::make_shared<Offset>(box.left, box.top);
+            child = this->childAfter(child);
+        }
+        while (child != nullptr) {
+            auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            textParentData->_offset = nullptr;
+            child = this->childAfter(child);
+        }
+    }
+
 
     /// Applies the transform that would be applied when painting the given child
     /// to the given matrix.
     ///
     /// Render children whose [TextParentData.offset] is null zeros out the
     /// `transform` to indicate they're invisible thus should not be painted.
-    void defaultApplyPaintTransform(RenderObject* child, Matrix4& transform);
+    void defaultApplyPaintTransform(const RenderBox& child, Matrix4& transform) {
+        auto childParentData = std::static_pointer_cast<TextParentData>(child.parentData);
+        auto offset = childParentData->getOffset();
+        if (offset == nullptr) {
+            transform.zero();  // 原为transform.setZero();
+        } else {
+            transform.translate(offset->dx(), offset->dy());
+        }
+    }
+
 
     /// Paints each inline child.
     ///
     /// Render children whose [TextParentData.offset] is null will be skipped by
     /// this method.
-    void paintInlineChildren(PaintingContext& context, const Offset& offset);
+    void paintInlineChildren(PaintingContext& context, const Offset& offset) {
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            auto childOffset = childParentData->getOffset();
+            if (childOffset == nullptr) {
+                return;
+            }
+            context.paintChild(*child, *childOffset + offset);
+        }
+    }
+
 
     /// Performs a hit test on each inline child.
     ///
     /// Render children whose [TextParentData.offset] is null will be skipped by
     /// this method.
-    bool hitTestInlineChildren(BoxHitTestResult& result, const Offset& position);
+    bool hitTestInlineChildren(BoxHitTestResult& result, const Offset& position) {
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            auto childOffset = childParentData->getOffset();
+            if (childOffset == nullptr) {
+                return false;
+            }
+            bool isHit = result.addWithPaintOffset(childOffset, position,
+                [child](BoxHitTestResult& result, const Offset& transformed) {
+                    return child->hitTest(result, transformed);
+                });
+            if (isHit) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 protected:
     // Helper function to layout a single child.
-    static PlaceholderDimensions _layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild);
+    static PlaceholderDimensions _layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild) {
+        auto parentData = std::static_pointer_cast<TextParentData>(child->parentData);
+        auto span = parentData->span;
+        assert(span != nullptr);
+
+        if (span == nullptr) {
+            return PlaceholderDimensions::empty;
+        }
+
+        Size size = layoutChild(child, BoxConstraints(0.0, maxWidth));
+        return PlaceholderDimensions(
+            size, span->alignment(),
+            span->alignment() == PlaceholderAlignment::BASELINE
+                ? child->getDistanceToBaseline(span->baseline().value()).value_or(0.0) : 0.0,
+            span->baseline().value()
+        );
+    }
 };
 
 class RenderParagraph;
@@ -340,8 +422,7 @@ private:
 };
 
 /// A render object that displays a paragraph of text.
-// [TODO] : 去掉了ContainerRenderObjectMixin<RenderBox, TextParentData>和RenderBox
-class RenderParagraph : public RenderInlineChildrenContainerDefaults, public RelayoutWhenSystemFontsChangeMixin {
+class RenderParagraph : public RelayoutWhenSystemFontsChangeMixin<RenderInlineChildrenContainerDefaults<RenderBox>> {
 public:
     /// Creates a paragraph render object.
     ///
@@ -366,6 +447,8 @@ public:
     );
 
     ~RenderParagraph() override;
+
+    virtual RenderObjectKind getRenderObjectKind() const override { return RenderObjectKind::VIEW; }
 
     /// The text to display.
     std::shared_ptr<InlineSpan> getText() const;
@@ -497,7 +580,7 @@ public:
 
     void performLayout() override;
 
-    void applyPaintTransform(RenderObject* child, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
 
     void paint(PaintingContext& context, const Offset& offset) override;
 

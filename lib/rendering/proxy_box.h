@@ -20,31 +20,93 @@ namespace keels {
 ///
 /// If a class already inherits from [RenderProxyBox] and also uses this mixin,
 /// you can safely delete the use of the mixin.
-template<typename T>
-class RenderProxyBoxMixin : public virtual RenderBox, public virtual RenderObjectWithChildMixin<T> {
+template<typename SuperClass, typename T>
+class RenderProxyBoxMixin : public SuperClass {
+// TODO: on RenderObjectWithChildMixin
+static_assert(std::is_base_of_v<RenderBox, SuperClass>);
 public:
     // using RenderBox::RenderBox;
     // using RenderObjectWithChildMixin<T>::_child;
 
     ~RenderProxyBoxMixin() override = default;
 
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
-    double computeMinIntrinsicWidth(double height) override;
-    double computeMaxIntrinsicWidth(double height) override;
-    double computeMinIntrinsicHeight(double width) override;
-    double computeMaxIntrinsicHeight(double width) override;
-    std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) override;
-    void paint(PaintingContext& context, const Offset& offset) override;
+    void setupParentData(const std::shared_ptr<RenderObject>& child) override {
+        // We don't actually use the offset argument in BoxParentData, so let's avoid allocating it at all.
+        if (child->parentData == nullptr) {
+            child->parentData = std::make_shared<ParentData>();
+        }
+    }
+
+    double computeMinIntrinsicWidth(double height) override {
+        return this->_child ? this->_child->getMinIntrinsicWidth(height) : 0.0;
+    }
+
+    double computeMaxIntrinsicWidth(double height) override {
+        return this->_child ? this->_child->getMaxIntrinsicWidth(height) : 0.0;
+    }
+
+    double computeMinIntrinsicHeight(double width) override {
+        return this->_child ? this->_child->getMinIntrinsicHeight(width) : 0.0;
+    }
+
+    double computeMaxIntrinsicHeight(double width) override {
+        return this->_child ? this->_child->getMaxIntrinsicHeight(width) : 0.0;
+    }
+
+    std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) override {
+        if (this->_child) {
+            return this->_child->getDistanceToActualBaseline(baseline);
+        }
+
+        return RenderBox::computeDistanceToActualBaseline(baseline);
+    }
+
+    void paint(PaintingContext& context, const Offset& offset) override {
+        if (this->_child) {
+            RenderBox& ref = *(this->_child);
+            context.paintChild(ref, offset);
+        }
+    }
+
 
 protected:
-    Size computeDryLayout(const Constraints& constraints) override;
-    Size _computeDryLayout(const BoxConstraints& constraints);
-    void performLayout() override;
-    virtual Size computeSizeForNoChild(const BoxConstraints& constraints);
-    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override;
-    void applyPaintTransform(RenderObject* _child, Matrix4& transform) override;
-    // from RenderObjectWithChildMixin
-    using RenderObjectWithChildMixin<T>::_child;
+    Size computeDryLayout(const Constraints& constraints) override {
+        // make sure your constraints is type of BoxConstraints
+        const BoxConstraints& boxRef = static_cast<const BoxConstraints&>(constraints);
+        if (this->_child) {
+            return this->_child->getDryLayout(boxRef);
+        }
+        return computeSizeForNoChild(boxRef);
+    }
+
+    Size _computeDryLayout(const BoxConstraints& constraints) {
+        return computeDryLayout(constraints);
+    }
+
+    void performLayout() override {
+        // [TODO] constraints ?
+        // if (_child) {
+        //     _child->layout(this->constraints, true); // parentUsesSize: true
+        //     this->size = _child->size;
+        // } else {
+        //     this->size = computeSizeForNoChild(this->constraints);
+        // }
+    }
+
+    virtual Size computeSizeForNoChild(const BoxConstraints& constraints) {
+        return constraints.smallest();
+    }
+
+    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override {
+        if (this->_child) {
+            return this->_child->hitTest(result, position);
+        }
+        return false;
+    }
+
+    void applyPaintTransform(const RenderObject& _child, Matrix4& transform) override {
+        // No-op by default
+    }
 };
 
 /// A base class for render boxes that resemble their children.
@@ -63,9 +125,7 @@ protected:
 ///
 ///  * [RenderProxySliver], a base class for render slivers that resemble their
 ///    children.
-class RenderProxyBox : public virtual RenderBox,
-                       public virtual RenderObjectWithChildMixin<RenderBox>,
-                       public virtual RenderProxyBoxMixin<RenderBox> {
+class RenderProxyBox : public RenderProxyBoxMixin<RenderObjectWithChildMixin<RenderBox, RenderBox>, RenderBox> {
 public:
     /// Proxy render boxes are rarely created directly because they proxy
     /// the render box protocol to [child]. Instead, consider using one of the

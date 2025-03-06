@@ -9,7 +9,7 @@
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/painting/edge_insets.h"
 // #include "flutter/lib/painting/text_painter.h"
-#include "object.h"
+#include "flutter/lib/rendering/object.h"
 
 namespace keels {
 class BoxHitTestResult;
@@ -387,10 +387,12 @@ public:
     bool operator<(const BoxConstraints& other) const { return this < &other; }
 };
 
-class RenderBox : virtual public RenderObject {
+class RenderBox : public RenderObject {
 public:
     RenderBox();
     virtual ~RenderBox() = default;
+
+    virtual RenderObjectKind getRenderObjectKind() const override { return RenderObjectKind::BOX; }
 
     /// Sets up the parent data for the given child.
     /// If the child's parent data is not of type [BoxParentData], it is replaced with a new [BoxParentData].
@@ -889,7 +891,7 @@ public:
     /// The [RenderBox] implementation takes care of adjusting the matrix for the
     /// position of the given child as determined during layout and stored on the
     /// child's [parentData] in the [BoxParentData.offset] field.
-    void applyPaintTransform(RenderObject* child, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
 
     /// Convert the given point from the global coordinate system in logical pixels
     /// to the local coordinate system for this box.
