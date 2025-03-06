@@ -4,21 +4,21 @@
 namespace keels {
 
 TEST(SemanticsBindingTest, SingletonInstance) {
-    SemanticsBinding& instance1 = SemanticsBinding::instance();
-    SemanticsBinding& instance2 = SemanticsBinding::instance();
+    SemanticsBinding& instance1 = SemanticsBinding::getInstance();
+    SemanticsBinding& instance2 = SemanticsBinding::getInstance();
 
     ASSERT_EQ(&instance1, &instance2);
 }
 
 TEST(SemanticsBindingTest, InitInstances) {
-    SemanticsBinding& binding = SemanticsBinding::instance();
+    SemanticsBinding& binding = SemanticsBinding::getInstance();
     binding.initInstances();
 
     ASSERT_FALSE(binding.semanticsEnabled());
 }
 
 TEST(SemanticsBindingTest, SetSemanticsEnabled) {
-    SemanticsBinding& binding = SemanticsBinding::instance();
+    SemanticsBinding& binding = SemanticsBinding::getInstance();
 
     bool listenerCalled = false;
     binding.addSemanticsEnabledListener([&]() { listenerCalled = true; });
@@ -35,7 +35,7 @@ TEST(SemanticsBindingTest, SetSemanticsEnabled) {
 }
 
 TEST(SemanticsBindingTest, AccessibilityFeatures) {
-    SemanticsBinding& binding = SemanticsBinding::instance();
+    SemanticsBinding& binding = SemanticsBinding::getInstance();
 
     const AccessibilityFeatures& features = binding.getAccessibilityFeatures();
 

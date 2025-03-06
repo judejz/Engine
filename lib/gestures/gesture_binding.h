@@ -115,12 +115,7 @@ public:
     GestureBinding(GestureBinding&&) = delete;
     GestureBinding& operator=(GestureBinding&&) = delete;
 
-    static std::shared_ptr<GestureBinding> getInstance() {
-        if (!_instance) {
-            _instance = std::shared_ptr<GestureBinding>(new GestureBinding());
-        }
-        return _instance;
-    }
+    static GestureBinding& getInstance();
 
     void initInstances() override;
     void unlocked() override;
@@ -136,10 +131,10 @@ public:
     PointerRouter pointerRouter = PointerRouter();
     GestureArenaManager gestureArena = GestureArenaManager();
 
-protected:
     GestureBinding();
+protected:
     virtual SamplingClock* getDebugSamplingClock() const { return nullptr; }
- 
+
 private:
     std::optional<double> _devicePixelRatioForView(int32_t viewId);
     void _handlePointerDataPacket(const PointerDataPacket& packet);

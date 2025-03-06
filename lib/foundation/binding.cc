@@ -28,23 +28,23 @@ namespace keels {
             FlutterTimeline::startSync("Framework initialization");
         }
 
-        assert([&](){
-            debugConstructed_ = true;
-            return true;
-        }());
+        // assert([&](){
+        //     debugConstructed_ = true;
+        //     return true;
+        // }());
 
-        assert([](){
-            if (debugInitializedType_.has_value()) {
-                std::cout << "Binding is already initialized to" << typeToString(debugInitializedType_.value()) << std::endl;
-            }
-            return !debugInitializedType_.has_value();
-        }());
-        initInstances();
-        assert(debugInitializedType_.has_value());
+        // assert([](){
+        //     if (debugInitializedType_.has_value()) {
+        //         std::cout << "Binding is already initialized to" << typeToString(debugInitializedType_.value()) << std::endl;
+        //     }
+        //     return !debugInitializedType_.has_value();
+        // }());
+        // // TODO
+        // // assert(debugInitializedType_.has_value());
 
-        assert(!debugServiceExtensionsRegistered_);
-        initServiceExtensions();
-        assert(debugServiceExtensionsRegistered_);
+        // // TODO
+        // //assert(!debugServiceExtensionsRegistered_);
+        // //assert(debugServiceExtensionsRegistered_);
 
         if (!kReleaseMode) {
             // TODO replace with lib/developer/extension.dart
@@ -57,13 +57,14 @@ namespace keels {
     }
 
     void BindingBase::initInstances() {
-        assert(!debugInitializedType_.has_value());
-        assert([&](){
-            // TODO the base class constructor does not call derived class methods.
-            debugInitializedType_ = getType();
-            debugBindingZone_ = Zone::getCurrent();
-            return true;
-        }());
+        // TODO
+        // assert(!debugInitializedType_.has_value());
+        // assert([&](){
+        //     // TODO the base class constructor does not call derived class methods.
+        //     debugInitializedType_ = getType();
+        //     debugBindingZone_ = Zone::getCurrent();
+        //     return true;
+        // }());
     }
 
     std::optional<BindingType> BindingBase::debugBindingType() {

@@ -19,20 +19,18 @@ public:
     // Provides access to the features exposed by this class. The binding must
     // be initialized before using this getter; this is typically done by calling
     // TestGestureFlutterBinding::EnsureInitialized().
-    static TestGestureFlutterBinding* GetInstance() {
+    static TestGestureFlutterBinding& GetInstance() {
+        static std::unique_ptr<TestGestureFlutterBinding> _instance;
         if (!_instance) {
-            _instance = new TestGestureFlutterBinding();
+            _instance = std::make_unique<TestGestureFlutterBinding>();
         }
-        return BindingBase::checkInstance<TestGestureFlutterBinding>(_instance);
+        return *BindingBase::checkInstance(_instance);
     }
 
     // Returns an instance of the [TestGestureFlutterBinding], creating and
     // initializing it if necessary.
-    static TestGestureFlutterBinding* EnsureInitialized() {
-        if (!_instance) {
-            _instance = GetInstance();
-        }
-        return _instance;
+    static TestGestureFlutterBinding& EnsureInitialized() {
+        return GetInstance();
     }
 
     std::function<void(std::shared_ptr<PointerEvent>)> onHandlePointerEvent;
@@ -52,17 +50,12 @@ public:
             onHandleEvent(event);
         }
     }
-
-private:
-    static TestGestureFlutterBinding* _instance;
 };
-
-TestGestureFlutterBinding* TestGestureFlutterBinding::_instance = nullptr;
 
 class GestureBindingTest : public ::testing::Test {
 protected:
     void SetUp() override {
-        binding = TestGestureFlutterBinding::EnsureInitialized();
+        binding = &TestGestureFlutterBinding::EnsureInitialized();
     }
 
     void TearDown() override {}

@@ -146,7 +146,7 @@ Velocity VelocityTracker::getVelocity() {
 
 std::shared_ptr<Stopwatch> VelocityTracker::getSinceLastSample() {
     if (!_stopwatch) {
-        _stopwatch = GestureBinding::getInstance()->getSamplingClock().stopwatch();
+        _stopwatch = GestureBinding::getInstance().getSamplingClock().stopwatch();
     }
     return _stopwatch;
 }
