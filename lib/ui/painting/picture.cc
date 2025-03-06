@@ -154,8 +154,7 @@ std::string Picture::DoRasterizeToImage(
 
         auto flutter_image = CanvasImage::Create();
         flutter_image->set_image(image);
-        auto img = std::make_shared<::keels::Image>(
-            flutter_image, flutter_image->width(), flutter_image->height());
+        auto img = ::keels::Image::Create(flutter_image, flutter_image->width(), flutter_image->height());
         raw_image_callback(img);
       });
 
@@ -234,8 +233,7 @@ std::future<std::shared_ptr<::keels::Image>> Picture::toImage(int64_t width,
 
         auto dart_image = CanvasImage::Create();
         dart_image->set_image(image);
-        auto img = std::make_shared<::keels::Image>(
-            dart_image, dart_image->width(), dart_image->height());
+        auto img = ::keels::Image::Create(dart_image, dart_image->width(), dart_image->height());
         promise.set_value(img);
       });
 
@@ -280,8 +278,7 @@ std::shared_ptr<::keels::Image> Picture::toImageSync(int64_t width,
       std::move(snapshot_delegate), std::move(raster_task_runner),
       std::move(unref_queue));
   image->set_image(dl_image);
-  return std::make_shared<::keels::Image>(image, image->width(),
-                                          image->height());
+  return  ::keels::Image::Create(image, image->width(), image->height());
 }
 
 }  // namespace flutter

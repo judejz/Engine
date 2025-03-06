@@ -784,7 +784,7 @@ std::string MaskFilter::blurStyleToString(BlurStyle style) const {
 }
 
 void Image::dispose() {
-  if (_disposed) {
+  if (_disposed || !_image) {
     return;
   }
   if (onDispose.has_value()) {
@@ -792,11 +792,11 @@ void Image::dispose() {
   }
   _disposed = true;
   auto it =
-      std::find(_handles.begin(), _handles.end(), std::shared_ptr<Image>(this));
-  assert(it != _handles.end());
-  _handles.erase(*it);
+      std::find(_image->_handles.begin(), _image->_handles.end(), std::shared_ptr<Image>(this));
+  assert(it != _image->_handles.end());
+  _image->_handles.erase(*it);
 
-  if (_handles.empty()) {
+  if (_image->_handles.empty()) {
     _image->dispose();
   }
 }
@@ -832,7 +832,7 @@ ColorSpace Image::getColorSpace() const {
 std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
 Image::debugGetOpenHandleStackTraces() const {
   std::vector<std::shared_ptr<LifeStackTrace>> stacks;
-  for (const auto& handle : keels::_handles) {
+  for (const auto& handle : _image->_handles) {
     if (handle->_debugStack) {
       stacks.push_back(handle->_debugStack);
     }
@@ -845,8 +845,8 @@ std::shared_ptr<Image> Image::clone() {
     // TODO: throw std::runtime_error("Cannot clone a disposed image.");
     return nullptr;
   }
-  assert(!_image->isDisposed());
-  return std::make_shared<Image>(_image, width, height);
+  assert(_image ? !_image->isDisposed() : true);
+  return Image::Create(_image, width, height);
 }
 
 bool Image::isCloneOf(const std::shared_ptr<Image>& other) const {
@@ -863,30 +863,45 @@ std::string Image::toString() const {
 std::optional<ImageEventCallback> Image::onCreate = std::nullopt;
 std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
 
+std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image, int64_t width, int64_t height) {
+  auto ptr = std::shared_ptr<Image>(new Image(image,width, height));
+  if(image) {
+    image->_handles.insert(ptr);
+  }
+  if (Image::onCreate.has_value()) {
+    Image::onCreate.value()(*ptr);
+  }
+  return ptr;
+}
+
+std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image) {
+  auto ptr = std::shared_ptr<Image>(new Image(image,
+                                              image ? image->width() : 0,
+                                              image ? image->height() : 0));
+  if(image) {
+    image->_handles.insert(ptr);
+  }
+  if (Image::onCreate.has_value()) {
+    Image::onCreate.value()(*ptr);
+  }
+  return ptr;
+}
+
 Image::Image(fml::RefPtr<_Image> image, int64_t width, int64_t height)
     : _image(std::move(image)), width(width), height(height) {
   _debugStack = keels::currentStackTrace;
-  _handles.insert(shared_from_this());
-  if (onCreate.has_value()) {
-    onCreate.value()(*this);
-  }
 }
 
-Image::Image(fml::RefPtr<_Image> image)
-    : _image(std::move(image)), width(image->width()), height(image->height()) {
-  _debugStack = keels::currentStackTrace;
-  _handles.insert(shared_from_this());
-  if (onCreate.has_value()) {
-    onCreate.value()(*this);
-  }
-}
 
 std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image) {
-  return std::make_shared<Image>(image, image->width(), image->height());
+  return Image::Create(image, image->width(), image->height());
 }
 
-FrameInfo::FrameInfo(Duration duration, fml::RefPtr<_Image> image)
-    : duration(duration), image(image) {}
+FrameInfo::FrameInfo(Duration duration, fml::RefPtr<_Image> img)
+    : duration(duration), image(Image::Create(img)) {}
+
+FrameInfo::FrameInfo(Duration duration, std::shared_ptr<Image> img)
+    : duration(duration), image(img) {}
 
 TargetImageSize::TargetImageSize(std::optional<int64_t> width,
                                  std::optional<int64_t> height)
@@ -971,41 +986,29 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
 };
 
 std::future<FrameInfo> getNextFrame(Codec* codec) {
-  std::promise<FrameInfo> promise;
-  std::future<FrameInfo> future = promise.get_future();
-
-  std::string decodeError;
-  codec->getNextFrame([&promise, &decodeError](fml::RefPtr<_Image> image,
-                                                int64_t durationMilliseconds,
-                                                std::string error) {
-    if (image.get() == nullptr) {
-      if (error.empty()) {
-        decodeError =
-            "Codec failed to produce an image, possibly due to "
-            "invalid image "
-            "data.";
-      } else {
-        decodeError = error;
-      }
-      promise.set_exception(
-          std::make_exception_ptr(std::runtime_error(decodeError)));
-    } else {
-      FrameInfo frameInfo(Duration(durationMilliseconds), image);
-      promise.set_value(frameInfo);
-    }
-  });
-  assert(!decodeError.empty());
-  // if (!decodeError.empty()) {
-  //     throw std::runtime_error(decodeError);
-  // }
-  return future;
+  std::function<FrameInfo()> fn = [codec](){
+    fml::RefPtr<_Image> img;
+    int64_t dur;
+      auto fc = [&img, &dur](fml::RefPtr<_Image> image,
+                   int64_t durationMilliseconds,
+                   std::string error) {
+        if(error.empty()) {
+          img = image;
+          dur = durationMilliseconds;
+        }
+      };
+    codec->getNextFrame(fc);
+    return FrameInfo (Duration(dur), img);
+  };
+  return CapsuleFuture::PostTask(fn, CapsuleFuture::TaskType::IO);
 }
 
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback) {
   auto codec = instantiateImageCodec(list).get();
   auto frameInfo = getNextFrame(codec.get());
-  callback(frameInfo.get().getImage().get());
+  auto img = frameInfo.get().getImage();
+  callback(img);
 }
 
 void decodeImageFromList(Uint8List list, keels::ImageDecoderCallback callback) {
@@ -1029,12 +1032,13 @@ void decodeImageFromPixels(const Uint8List& pixels,
   }
 
   auto bufferFuture = ::keels::ImmutableBuffer::fromUint8List(pixels);
+  auto buffer = bufferFuture.get();
 
   fml::RefPtr<flutter::ImageDescriptor> descriptor =
       flutter::ImageDescriptor::initRaw(
           bufferFuture.get(), width, height,
           rowBytes.has_value() ? rowBytes.value() : -1,
-          static_cast<int64_t>(format));
+          static_cast<int>(format));
 
   if (!allowUpscaling) {
     if (targetWidth != std::nullopt && targetWidth > descriptor->width()) {
@@ -1049,11 +1053,12 @@ void decodeImageFromPixels(const Uint8List& pixels,
       descriptor->instantiateCodec(targetWidth.value(), targetHeight.value());
 
   auto frameInfoFuture = getNextFrame(codec.get());
+  auto img = frameInfoFuture.get().getImage();
 
-  codec->dispose();
-  descriptor->dispose();
-  bufferFuture.get()->dispose();
-  callback(frameInfoFuture.get().getImage().get());
+  codec->dispose2();
+  descriptor->dispose2();
+  buffer->dispose2();
+  callback(img);
 }
 
 Tangent::Tangent(const Offset& position, const Offset& vector)
@@ -1784,12 +1789,11 @@ void UIGradient::_validateColorStops(
 std::future<fml::RefPtr<::flutter::ImmutableBuffer>>
 ImmutableBuffer::fromUint8List(const std::vector<uint8_t>& list) {
   auto instance = ::flutter::ImmutableBuffer::Create(list.size());
-  std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
-  std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
-      promise.get_future();
-  instance->init(list,
-                  [&instance, &promise]() { promise.set_value(instance); });
-  return future;
+  std::function<fml::RefPtr<::flutter::ImmutableBuffer>()> fn = [instance,&list](){
+    instance->init(list, nullptr);
+    return instance;
+  };
+  return CapsuleFuture::PostTask(fn);
 }
 
 std::string ImmutableBuffer::urlEncode(const std::string& str) {
