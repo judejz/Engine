@@ -11,46 +11,46 @@ class EventsTest : public ::testing::Test {
   }
 
   void expectTransformedEvent(
-    const PointerEvent& original,
+    std::shared_ptr<PointerEvent> original,
     const Matrix4& transform,
     const Offset* localDelta,
     const Offset* localPosition) {
-  EXPECT_EQ(original.getPosition(), original.getLocalPosition());
-  EXPECT_EQ(original.getDelta(), original.getLocalDelta());
-  EXPECT_EQ(original.getOriginal().get(), nullptr);
-  EXPECT_EQ(original.getTransform(), nullptr);
+  EXPECT_EQ(original->getPosition(), original->getLocalPosition());
+  EXPECT_EQ(original->getDelta(), original->getLocalDelta());
+  EXPECT_EQ(original->getOriginal().get(), nullptr);
+  EXPECT_EQ(original->getTransform(), nullptr);
 
   std::shared_ptr<keels::Matrix4> m4 = std::make_shared<Matrix4>(transform);
   // std::shared_ptr<PointerEvent> p = std::make_shared<PointerEvent>(original);
-  std::shared_ptr<PointerEvent> transformed = original.transformed(m4);
+  std::shared_ptr<PointerEvent> transformed = original->transformed(m4);
   EXPECT_TRUE(transformed->getTransform() == m4);
-  EXPECT_EQ(transformed->getLocalDelta(), localDelta ? *localDelta : original.getLocalDelta());
-  EXPECT_EQ(transformed->getLocalPosition(), localPosition ? *localPosition : original.getLocalPosition());
+  EXPECT_EQ(transformed->getLocalDelta(), localDelta ? *localDelta : original->getLocalDelta());
+  EXPECT_EQ(transformed->getLocalPosition(), localPosition ? *localPosition : original->getLocalPosition());
 
-  EXPECT_EQ(transformed->getButtons(), original.getButtons());
-  EXPECT_EQ(transformed->getDelta(), original.getDelta());
-  EXPECT_EQ(transformed->getDevice(), original.getDevice());
-  EXPECT_EQ(transformed->getDistance(), original.getDistance());
-  EXPECT_EQ(transformed->getDistanceMax(), original.getDistanceMax());
-  EXPECT_EQ(transformed->getDistanceMin(), original.getDistanceMin());
-  EXPECT_EQ(transformed->isDown(), original.isDown());
-  EXPECT_EQ(transformed->getKind(), original.getKind());
-  EXPECT_EQ(transformed->isObscured(), original.isObscured());
-  EXPECT_EQ(transformed->getOrientation(), original.getOrientation());
-  EXPECT_EQ(transformed->getPlatformData(), original.getPlatformData());
-  EXPECT_EQ(transformed->getPointer(), original.getPointer());
-  EXPECT_EQ(transformed->getPosition(), original.getPosition());
-  EXPECT_EQ(transformed->getPressure(), original.getPressure());
-  EXPECT_EQ(transformed->getPressureMax(), original.getPressureMax());
-  EXPECT_EQ(transformed->getPressureMin(), original.getPressureMin());
-  EXPECT_EQ(transformed->getRadiusMajor(), original.getRadiusMajor());
-  EXPECT_EQ(transformed->getRadiusMax(), original.getRadiusMax());
-  EXPECT_EQ(transformed->getRadiusMin(), original.getRadiusMin());
-  EXPECT_EQ(transformed->getRadiusMinor(), original.getRadiusMinor());
-  EXPECT_EQ(transformed->getSize(), original.getSize());
-  EXPECT_EQ(transformed->isSynthesized(), original.isSynthesized());
-  EXPECT_EQ(transformed->getTilt(), original.getTilt());
-  EXPECT_EQ(transformed->getTimeStamp(), original.getTimeStamp());
+  EXPECT_EQ(transformed->getButtons(), original->getButtons());
+  EXPECT_EQ(transformed->getDelta(), original->getDelta());
+  EXPECT_EQ(transformed->getDevice(), original->getDevice());
+  EXPECT_EQ(transformed->getDistance(), original->getDistance());
+  EXPECT_EQ(transformed->getDistanceMax(), original->getDistanceMax());
+  EXPECT_EQ(transformed->getDistanceMin(), original->getDistanceMin());
+  EXPECT_EQ(transformed->isDown(), original->isDown());
+  EXPECT_EQ(transformed->getKind(), original->getKind());
+  EXPECT_EQ(transformed->isObscured(), original->isObscured());
+  EXPECT_EQ(transformed->getOrientation(), original->getOrientation());
+  EXPECT_EQ(transformed->getPlatformData(), original->getPlatformData());
+  EXPECT_EQ(transformed->getPointer(), original->getPointer());
+  EXPECT_EQ(transformed->getPosition(), original->getPosition());
+  EXPECT_EQ(transformed->getPressure(), original->getPressure());
+  EXPECT_EQ(transformed->getPressureMax(), original->getPressureMax());
+  EXPECT_EQ(transformed->getPressureMin(), original->getPressureMin());
+  EXPECT_EQ(transformed->getRadiusMajor(), original->getRadiusMajor());
+  EXPECT_EQ(transformed->getRadiusMax(), original->getRadiusMax());
+  EXPECT_EQ(transformed->getRadiusMin(), original->getRadiusMin());
+  EXPECT_EQ(transformed->getRadiusMinor(), original->getRadiusMinor());
+  EXPECT_EQ(transformed->getSize(), original->getSize());
+  EXPECT_EQ(transformed->isSynthesized(), original->isSynthesized());
+  EXPECT_EQ(transformed->getTilt(), original->getTilt());
+  EXPECT_EQ(transformed->getTimeStamp(), original->getTimeStamp());
 }
 };
 
@@ -650,116 +650,43 @@ TEST_F(EventsTest, CopyWith) {
   EXPECT_EQ(removed_event->isSynthesized(), empty_removed.isSynthesized());
 }
 
-TEST_F(EventsTest, TransformingEvents){
+TEST_F(EventsTest, TransformingEvents) {
   Matrix4 origin = Matrix4::identity();
   origin.scale(2.0, 2.0, 1.0);
-  Matrix4 transform = origin.multiply(Matrix4::translationValues(10.0, 20.0, 0.0));
+  Matrix4 transform =
+      origin.multiply(Matrix4::translationValues(10.0, 20.0, 0.0));
   Offset localPosition = {60, 100};
   Offset localDelta = {10, 10};
 
-  PointerAddedEvent added = PointerAddedEvent(1,               // viewId
-                                              Duration(2000),  // timeStamp
-                                              1,               // pointer
-                                              PointerDeviceKind::MOUSE,  // kind
-                                              1,               // device
-                                              Offset(20, 30),  // position
-                                              true,            // obscured
-                                              10,              // pressureMin
-                                              60,              // pressureMax
-                                              12,              // distance
-                                              24,              // distanceMax
-                                              10,              // radiusMin
-                                              22,              // radiusMax
-                                              2,               // orientation
-                                              4,               // tilt
-                                              0                // embedderId
-  );
+  std::shared_ptr<PointerEvent> added =
+      std::make_shared<PointerAddedEvent>(1,               // viewId
+                                          Duration(2000),  // timeStamp
+                                          1,               // pointer
+                                          PointerDeviceKind::MOUSE,  // kind
+                                          1,                         // device
+                                          Offset(20, 30),            // position
+                                          true,                      // obscured
+                                          10,  // pressureMin
+                                          60,  // pressureMax
+                                          12,  // distance
+                                          24,  // distanceMax
+                                          10,  // radiusMin
+                                          22,  // radiusMax
+                                          2,   // orientation
+                                          4,   // tilt
+                                          0    // embedderId
+      );
   expectTransformedEvent(added, transform, nullptr, &localPosition);
 
-  PointerCancelEvent cancel =
-      PointerCancelEvent(0,                         // viewId
-                         0,                         // embedderId
-                         Duration(2000),     // timeStamp
-                         45,                        // pointer
-                         PointerDeviceKind::MOUSE,  // kind
-                         1,                         // device
-                         Offset(20, 30),            // position
-                         4,                         // buttons
-                         true,                      // obscured
-                         10,                        // pressureMin
-                         60,                        // pressureMax
-                         12,                        // distance
-                         24,                        // distanceMax
-                         10,                        // size
-                         33,                        // radiusMajor
-                         44,                        // radiusMinor
-                         10,                        // radiusMin
-                         50,                        // radiusMax
-                         2,                         // orientation
-                         4                          // tilt
-      );
-  expectTransformedEvent(cancel, transform, nullptr, &localPosition);
-
-  PointerDownEvent down = PointerDownEvent(0,                      // viewId
-                                           0,                      // embedderId
+  std::shared_ptr<PointerEvent> cancel =
+      std::make_shared<PointerCancelEvent>(0,               // viewId
+                                           0,               // embedderId
                                            Duration(2000),  // timeStamp
-                                           45,                     // pointer
+                                           45,              // pointer
                                            PointerDeviceKind::MOUSE,  // kind
                                            1,                         // device
                                            Offset(20, 30),  // position
                                            4,               // buttons
-                                           true,            // obscured
-                                           34,              // pressure
-                                           10,              // pressureMin
-                                           60,              // pressureMax
-                                           24,              // distanceMax
-                                           10,              // size
-                                           33,              // radiusMajor
-                                           44,              // radiusMinor
-                                           10,              // radiusMin
-                                           50,              // radiusMax
-                                           2,               // orientation
-                                           4                // tilt
-  );
-  expectTransformedEvent(down, transform, nullptr, &localPosition);
-
-  PointerEnterEvent enter =
-      PointerEnterEvent(0,                         // viewId
-                        0,                         // embedderId
-                        Duration(2000),     // timeStamp
-                        0,                         // pointer
-                        PointerDeviceKind::MOUSE,  // kind
-                        1,                         // device
-                        Offset(20, 30),            // position
-                        Offset(5, 5),              // delta
-                        4,                         // buttons
-                        false,                     // down
-                        true,                      // obscured
-                        10,                        // pressureMin
-                        60,                        // pressureMax
-                        12,                        // distance
-                        24,                        // distanceMax
-                        10,                        // size
-                        33,                        // radiusMajor
-                        44,                        // radiusMinor
-                        10,                        // radiusMin
-                        50,                        // radiusMax
-                        2,                         // orientation
-                        4,                         // tilt
-                        true                       // synthesized
-      );
-  expectTransformedEvent(enter, transform, &localDelta, &localPosition);
-
-  PointerExitEvent exit = PointerExitEvent(0,                      // viewId
-                                           0,                      // embedderId
-                                           Duration(2000),  // timeStamp
-                                           0,                      // pointer
-                                           PointerDeviceKind::MOUSE,  // kind
-                                           1,                         // device
-                                           Offset(20, 30),  // position
-                                           Offset(5, 5),    // delta
-                                           4,               // buttons
-                                           false,           // down
                                            true,            // obscured
                                            10,              // pressureMin
                                            60,              // pressureMax
@@ -771,152 +698,231 @@ TEST_F(EventsTest, TransformingEvents){
                                            10,              // radiusMin
                                            50,              // radiusMax
                                            2,               // orientation
-                                           4,               // tilt
-                                           true             // synthesized
-  );
+                                           4                // tilt
+      );
+  expectTransformedEvent(cancel, transform, nullptr, &localPosition);
+
+  std::shared_ptr<PointerEvent> down =
+      std::make_shared<PointerDownEvent>(0,               // viewId
+                                         0,               // embedderId
+                                         Duration(2000),  // timeStamp
+                                         45,              // pointer
+                                         PointerDeviceKind::MOUSE,  // kind
+                                         1,                         // device
+                                         Offset(20, 30),            // position
+                                         4,                         // buttons
+                                         true,                      // obscured
+                                         34,                        // pressure
+                                         10,  // pressureMin
+                                         60,  // pressureMax
+                                         24,  // distanceMax
+                                         10,  // size
+                                         33,  // radiusMajor
+                                         44,  // radiusMinor
+                                         10,  // radiusMin
+                                         50,  // radiusMax
+                                         2,   // orientation
+                                         4    // tilt
+      );
+  expectTransformedEvent(down, transform, nullptr, &localPosition);
+
+  std::shared_ptr<PointerEvent> enter =
+      std::make_shared<PointerEnterEvent>(0,               // viewId
+                                          0,               // embedderId
+                                          Duration(2000),  // timeStamp
+                                          0,               // pointer
+                                          PointerDeviceKind::MOUSE,  // kind
+                                          1,                         // device
+                                          Offset(20, 30),            // position
+                                          Offset(5, 5),              // delta
+                                          4,                         // buttons
+                                          false,                     // down
+                                          true,                      // obscured
+                                          10,   // pressureMin
+                                          60,   // pressureMax
+                                          12,   // distance
+                                          24,   // distanceMax
+                                          10,   // size
+                                          33,   // radiusMajor
+                                          44,   // radiusMinor
+                                          10,   // radiusMin
+                                          50,   // radiusMax
+                                          2,    // orientation
+                                          4,    // tilt
+                                          true  // synthesized
+      );
+  expectTransformedEvent(enter, transform, &localDelta, &localPosition);
+
+  std::shared_ptr<PointerEvent> exit =
+      std::make_shared<PointerExitEvent>(0,               // viewId
+                                         0,               // embedderId
+                                         Duration(2000),  // timeStamp
+                                         0,               // pointer
+                                         PointerDeviceKind::MOUSE,  // kind
+                                         1,                         // device
+                                         Offset(20, 30),            // position
+                                         Offset(5, 5),              // delta
+                                         4,                         // buttons
+                                         false,                     // down
+                                         true,                      // obscured
+                                         10,   // pressureMin
+                                         60,   // pressureMax
+                                         12,   // distance
+                                         24,   // distanceMax
+                                         10,   // size
+                                         33,   // radiusMajor
+                                         44,   // radiusMinor
+                                         10,   // radiusMin
+                                         50,   // radiusMax
+                                         2,    // orientation
+                                         4,    // tilt
+                                         true  // synthesized
+      );
   expectTransformedEvent(exit, transform, &localDelta, &localPosition);
 
-  PointerHoverEvent hover =
-      PointerHoverEvent(0,                         // viewId
-                        0,                         // embedderId
-                        Duration(2000),     // timeStamp
-                        0,                         // pointer
-                        PointerDeviceKind::MOUSE,  // kind
-                        1,                         // device
-                        Offset(20, 30),            // position
-                        Offset(5, 5),              // delta
-                        4,                         // buttons
-                        true,                      // obscured
-                        10,                        // pressureMin
-                        60,                        // pressureMax
-                        12,                        // distance
-                        24,                        // distanceMax
-                        10,                        // size
-                        33,                        // radiusMajor
-                        44,                        // radiusMinor
-                        10,                        // radiusMin
-                        50,                        // radiusMax
-                        2,                         // orientation
-                        4,                         // tilt
-                        true                       // synthesized
+  std::shared_ptr<PointerEvent> hover =
+      std::make_shared<PointerHoverEvent>(0,               // viewId
+                                          0,               // embedderId
+                                          Duration(2000),  // timeStamp
+                                          0,               // pointer
+                                          PointerDeviceKind::MOUSE,  // kind
+                                          1,                         // device
+                                          Offset(20, 30),            // position
+                                          Offset(5, 5),              // delta
+                                          4,                         // buttons
+                                          true,                      // obscured
+                                          10,   // pressureMin
+                                          60,   // pressureMax
+                                          12,   // distance
+                                          24,   // distanceMax
+                                          10,   // size
+                                          33,   // radiusMajor
+                                          44,   // radiusMinor
+                                          10,   // radiusMin
+                                          50,   // radiusMax
+                                          2,    // orientation
+                                          4,    // tilt
+                                          true  // synthesized
       );
   expectTransformedEvent(hover, transform, &localDelta, &localPosition);
 
-  PointerMoveEvent move = PointerMoveEvent(0,                      // viewId
-                                           0,                      // embedderId
-                                           Duration(2000),  // timeStamp
-                                           45,                     // pointer
-                                           PointerDeviceKind::MOUSE,  // kind
-                                           1,                         // device
-                                           Offset(20, 30),  // position
-                                           Offset(5, 5),    // delta
-                                           4,               // buttons
-                                           true,            // obscured
-                                           34,              // pressure
-                                           10,              // pressureMin
-                                           60,              // pressureMax
-                                           24,              // distanceMax
-                                           10,              // size
-                                           33,              // radiusMajor
-                                           44,              // radiusMinor
-                                           10,              // radiusMin
-                                           50,              // radiusMax
-                                           2,               // orientation
-                                           4,               // tilt
-                                           10,              // platformData
-                                           true             // synthesized
-  );
+  std::shared_ptr<PointerEvent> move =
+      std::make_shared<PointerMoveEvent>(0,               // viewId
+                                         0,               // embedderId
+                                         Duration(2000),  // timeStamp
+                                         45,              // pointer
+                                         PointerDeviceKind::MOUSE,  // kind
+                                         1,                         // device
+                                         Offset(20, 30),            // position
+                                         Offset(5, 5),              // delta
+                                         4,                         // buttons
+                                         true,                      // obscured
+                                         34,                        // pressure
+                                         10,   // pressureMin
+                                         60,   // pressureMax
+                                         24,   // distanceMax
+                                         10,   // size
+                                         33,   // radiusMajor
+                                         44,   // radiusMinor
+                                         10,   // radiusMin
+                                         50,   // radiusMax
+                                         2,    // orientation
+                                         4,    // tilt
+                                         10,   // platformData
+                                         true  // synthesized
+      );
   expectTransformedEvent(move, transform, &localDelta, &localPosition);
 
-  PointerRemovedEvent remove =
-      PointerRemovedEvent(0,                         // viewId
-                          Duration(2000),     // timeStamp
-                          0,                         // pointer
-                          PointerDeviceKind::MOUSE,  // kind
-                          1,                         // device
-                          Offset(20, 30),            // position
-                          true,                      // obscured
-                          10,                        // pressureMin
-                          60,                        // pressureMax
-                          24,                        // distanceMax
-                          10,                        // radiusMin
-                          50,                        // radiusMax
-                          0,                         // embedderId
-                          nullptr                    // original
+  std::shared_ptr<PointerEvent> remove =
+      std::make_shared<PointerRemovedEvent>(0,               // viewId
+                                            Duration(2000),  // timeStamp
+                                            0,               // pointer
+                                            PointerDeviceKind::MOUSE,  // kind
+                                            1,                         // device
+                                            Offset(20, 30),  // position
+                                            true,            // obscured
+                                            10,              // pressureMin
+                                            60,              // pressureMax
+                                            24,              // distanceMax
+                                            10,              // radiusMin
+                                            50,              // radiusMax
+                                            0,               // embedderId
+                                            nullptr          // original
       );
   expectTransformedEvent(remove, transform, nullptr, &localPosition);
 
-  PointerScrollEvent scroll =
-      PointerScrollEvent(0,                         // viewId
-                         0,                         // embedderId
-                         Duration(2000),     // timeStamp
-                         0,                         // pointer
-                         PointerDeviceKind::MOUSE,  // kind
-                         1,                         // device
-                         Offset(20, 30),            // position
-                         Offset::zero               // scrollDelta
+  std::shared_ptr<PointerEvent> scroll =
+      std::make_shared<PointerScrollEvent>(0,               // viewId
+                                           0,               // embedderId
+                                           Duration(2000),  // timeStamp
+                                           0,               // pointer
+                                           PointerDeviceKind::MOUSE,  // kind
+                                           1,                         // device
+                                           Offset(20, 30),  // position
+                                           Offset::zero     // scrollDelta
       );
   expectTransformedEvent(scroll, transform, nullptr, &localPosition);
 
-  PointerPanZoomStartEvent zoomstart =
-      PointerPanZoomStartEvent(0,                      // viewId
-                               0,                      // embedderId
-                               Duration(2000),  // timeStamp
-                               0,                      // pointer
-                               1,                      // device
-                               Offset(20, 30),         // position
-                               false                   // synthesized
+  std::shared_ptr<PointerEvent> zoomstart =
+      std::make_shared<PointerPanZoomStartEvent>(0,               // viewId
+                                                 0,               // embedderId
+                                                 Duration(2000),  // timeStamp
+                                                 0,               // pointer
+                                                 1,               // device
+                                                 Offset(20, 30),  // position
+                                                 false            // synthesized
       );
   expectTransformedEvent(zoomstart, transform, nullptr, &localPosition);
 
-  PointerPanZoomUpdateEvent zoomupdate =
-      PointerPanZoomUpdateEvent(0,                      // viewId
-                                0,                      // embedderId
-                                Duration(2000),  // timeStamp
-                                0,                      // pointer
-                                1,                      // device
-                                Offset(20, 30),         // position
-                                Offset::zero,           // pan
-                                Offset::zero,           // panDelta
-                                1.0,                    // scale
-                                0.0,                    // rotation
-                                false                   // synthesized
+  std::shared_ptr<PointerEvent> zoomupdate =
+      std::make_shared<PointerPanZoomUpdateEvent>(0,               // viewId
+                                                  0,               // embedderId
+                                                  Duration(2000),  // timeStamp
+                                                  0,               // pointer
+                                                  1,               // device
+                                                  Offset(20, 30),  // position
+                                                  Offset::zero,    // pan
+                                                  Offset::zero,    // panDelta
+                                                  1.0,             // scale
+                                                  0.0,             // rotation
+                                                  false  // synthesized
       );
   expectTransformedEvent(zoomupdate, transform, nullptr, &localPosition);
 
-  PointerPanZoomEndEvent zoomend =
-      PointerPanZoomEndEvent(0,                      // viewId
-                             0,                      // embedderId
-                             Duration(2000),  // timeStamp
-                             0,                      // pointer
-                             1,                      // device
-                             Offset(20, 30),         // position
-                             false                   // synthesized
+  std::shared_ptr<PointerEvent> zoomend =
+      std::make_shared<PointerPanZoomEndEvent>(0,               // viewId
+                                               0,               // embedderId
+                                               Duration(2000),  // timeStamp
+                                               0,               // pointer
+                                               1,               // device
+                                               Offset(20, 30),  // position
+                                               false            // synthesized
       );
   expectTransformedEvent(zoomend, transform, nullptr, &localPosition);
 
-  PointerUpEvent up = PointerUpEvent(0,                         // viewId
-                                     0,                         // embedderId
-                                     Duration(2000),     // timeStamp
-                                     45,                        // pointer
-                                     PointerDeviceKind::MOUSE,  // kind
-                                     1,                         // device
-                                     Offset(20, 30),            // position
-                                     4,                         // buttons
-                                     true,                      // obscured
-                                     34,                        // pressure
-                                     10,                        // pressureMin
-                                     60,                        // pressureMax
-                                     12,                        // distance
-                                     24,                        // distanceMax
-                                     10,                        // size
-                                     33,                        // radiusMajor
-                                     44,                        // radiusMinor
-                                     10,                        // radiusMin
-                                     50,                        // radiusMax
-                                     2,                         // orientation
-                                     4                          // tilt
-  );
+  std::shared_ptr<PointerEvent> up =
+      std::make_shared<PointerUpEvent>(0,                         // viewId
+                                       0,                         // embedderId
+                                       Duration(2000),            // timeStamp
+                                       45,                        // pointer
+                                       PointerDeviceKind::MOUSE,  // kind
+                                       1,                         // device
+                                       Offset(20, 30),            // position
+                                       4,                         // buttons
+                                       true,                      // obscured
+                                       34,                        // pressure
+                                       10,                        // pressureMin
+                                       60,                        // pressureMax
+                                       12,                        // distance
+                                       24,                        // distanceMax
+                                       10,                        // size
+                                       33,                        // radiusMajor
+                                       44,                        // radiusMinor
+                                       10,                        // radiusMin
+                                       50,                        // radiusMax
+                                       2,                         // orientation
+                                       4                          // tilt
+      );
   expectTransformedEvent(up, transform, nullptr, &localPosition);
 }
 }  // namespace testing
