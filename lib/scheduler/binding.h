@@ -33,7 +33,6 @@ public:
     std::vector<FrameCallback> _persistentCallbacks;
 
 private:
-    static SchedulerBinding* _instance;
     SchedulerPhase _schedulerPhase = SchedulerPhase::IDLE;
 };
 

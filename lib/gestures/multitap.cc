@@ -32,14 +32,14 @@ _TapTracker::_TapTracker(const std::shared_ptr<PointerDownEvent>& event,
 void _TapTracker::startTrackingPointer(const PointerRoute& route, std::shared_ptr<Matrix4> transform) {
     if (!_isTrackingPointer) {
         _isTrackingPointer = true;
-        GestureBinding::getInstance()->pointerRouter.addRoute(pointer, route, transform);
+        GestureBinding::getInstance().pointerRouter.addRoute(pointer, route, transform);
     }
 }
 
 void _TapTracker::stopTrackingPointer(const PointerRoute& route) {
     if (_isTrackingPointer) {
         _isTrackingPointer = false;
-        GestureBinding::getInstance()->pointerRouter.removeRoute(pointer, route);
+        GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
     }
 }
 
@@ -140,7 +140,7 @@ void DoubleTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
     }
     auto tracker = std::make_shared<_TapTracker>(
         event,
-        GestureBinding::getInstance()->gestureArena.add(event->getPointer(), this),
+        GestureBinding::getInstance().gestureArena.add(event->getPointer(), this),
         kDoubleTapMinTime,
         setting);
     _trackers[event->getPointer()] = tracker;
@@ -193,14 +193,14 @@ void DoubleTapGestureRecognizer::_reset() {
         auto tracker = _firstTap;
         _firstTap = nullptr;
         _reject(tracker);
-        GestureBinding::getInstance()->gestureArena.release(tracker->pointer);
+        GestureBinding::getInstance().gestureArena.release(tracker->pointer);
     }
     _clearTrackers();
 }
 
 void DoubleTapGestureRecognizer::_registerFirstTap(const std::shared_ptr<_TapTracker>& tracker) {
     _startDoubleTapTimer();
-    GestureBinding::getInstance()->gestureArena.hold(tracker->pointer);
+    GestureBinding::getInstance().gestureArena.hold(tracker->pointer);
     // Note, order is important below in order for the clear -> reject logic to
     // work properly.
     _freezeTracker(tracker);
@@ -268,7 +268,7 @@ _TapGesture::_TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecog
                          Duration longTapDelay,
                          const std::shared_ptr<DeviceGestureSettings> gestureSettings)
     : _TapTracker(std::static_pointer_cast<PointerDownEvent>(event),
-                  GestureBinding::getInstance()->gestureArena.add(event->getPointer(), std::static_pointer_cast<GestureArenaMember>(gestureRecognizer).get()),
+                  GestureBinding::getInstance().gestureArena.add(event->getPointer(), std::static_pointer_cast<GestureArenaMember>(gestureRecognizer).get()),
                   kDoubleTapMinTime,
                   gestureSettings),
       gestureRecognizer(gestureRecognizer),
@@ -493,7 +493,7 @@ void SerialTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
     }
     auto tracker = std::make_shared<_TapTracker>(
         event,
-        GestureBinding::getInstance()->gestureArena.add(event->getPointer(), this),
+        GestureBinding::getInstance().gestureArena.add(event->getPointer(), this),
         kDoubleTapMinTime,
         setting);
     assert(_pendingTap == nullptr);

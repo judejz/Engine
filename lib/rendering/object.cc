@@ -386,7 +386,8 @@ PipelineOwner::PipelineOwner(
 }
 
 PipelineOwner::~PipelineOwner() {
-    dispose();
+    // TODO
+    // dispose();
 }
 
 void PipelineOwner::requestVisualUpdate() {

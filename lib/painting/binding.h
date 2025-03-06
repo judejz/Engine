@@ -11,6 +11,7 @@
 #include "shader_warm_up.h"
 #include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/foundation/change_notifier.h"
+#include "flutter/lib/services/binding.h"
 #include "flutter/lib/ui/painting/codec.h"
 #include "flutter/lib/ui/painting/image_decoder.h"
 #include "flutter/lib/ui/painting/image_decoder_skia.h"
@@ -18,14 +19,6 @@
 #include "flutter/shell/platform/common/geometry.h"
 
 namespace keels {
-
-class ServicesBinding : public virtual BindingBase {
-public:
-    // Implementation of ServicesBinding methods
-    virtual void evict(const std::string& asset) {}
-    virtual void handleMemoryPressure() {}
-    virtual std::future<void> handleSystemMessage(const std::string& systemMessage) { return std::async(std::launch::async, []() {}); }
-};
 
 class _SystemFontsNotifier : public Listenable {
 public:
@@ -47,7 +40,6 @@ class PaintingBinding : public ServicesBinding {
 public:
     static PaintingBinding& getInstance();
     void initInstances() override;
-    static PaintingBinding& instance();
     static std::shared_ptr<ShaderWarmUp> shaderWarmUp;
     ImageCache& imageCache();
     ImageCache createImageCache();
@@ -61,7 +53,6 @@ public:
     std::future<void> handleSystemMessage(const std::string& systemMessage) override;
 
 private:
-    static PaintingBinding* _instance;
     ImageCache _imageCache;
     _SystemFontsNotifier _systemFonts;
     std::unique_ptr<flutter::ImageDecoder> image_decoder_;
