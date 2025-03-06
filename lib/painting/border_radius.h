@@ -53,6 +53,7 @@ public:
 
 class BorderRadius : public BorderRadiusGeometry {
 public:
+    BorderRadius(){};
     BorderRadius(const Radius& radius);
     BorderRadius(const Radius& topLeft, const Radius& topRight, const Radius& bottomLeft, const Radius& bottomRight);
     static BorderRadius zero;

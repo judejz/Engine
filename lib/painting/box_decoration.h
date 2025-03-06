@@ -17,7 +17,6 @@ namespace keels {
 
 class BoxDecoration : public Decoration {
 public:
-    // 构造函数
     BoxDecoration(
         std::shared_ptr<Color> color = nullptr,
         std::shared_ptr<DecorationImage> image = nullptr,
@@ -28,7 +27,6 @@ public:
         std::optional<BlendMode> backgroundBlendMode = std::nullopt,
         BoxShape shape = BoxShape::rectangle);
 
-    // copyWith 方法
     std::shared_ptr<BoxDecoration> copyWith(
         std::shared_ptr<Color> color = nullptr,
         std::shared_ptr<DecorationImage> image = nullptr,
@@ -55,7 +53,6 @@ public:
     bool hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
     std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) override;
 
-    // 访问器方法
     std::shared_ptr<Color> color() const { return color_; }
     std::shared_ptr<DecorationImage> image() const { return image_; }
     std::shared_ptr<BoxBorder> border() const { return border_; }
@@ -66,7 +63,6 @@ public:
     BoxShape shape() const { return shape_; }
 
 private:
-    // 成员变量
     std::shared_ptr<Color> color_;
     std::shared_ptr<DecorationImage> image_;
     std::shared_ptr<BoxBorder> border_;

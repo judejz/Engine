@@ -11,7 +11,6 @@
 #include <functional>
 
 namespace keels {
-using Path = flutter::CanvasPath;
 class BoxPainter;
 
 class Decoration {
