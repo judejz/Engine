@@ -45,6 +45,7 @@ public:
     bool operator==(const BoxShadow& other) const;
     bool operator!=(const BoxShadow& other) const;
     std::size_t hashCode() const { return 0;}
+    Paint toPaint() const;
 
     // friend std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow);
 };

@@ -7,8 +7,8 @@ ImageConfiguration::ImageConfiguration(
     std::optional<std::string> bundle,
     std::optional<double> devicePixelRatio,
     std::optional<std::string> locale,
-    std::optional<std::string> textDirection,
-    std::optional<std::pair<int, int>> size,
+    TextDirection textDirection,
+    std::optional<Size> size,
     std::optional<std::string> platform
 ) : bundle(bundle), devicePixelRatio(devicePixelRatio), locale(locale), textDirection(textDirection), size(size), platform(platform) {}
 
@@ -27,6 +27,14 @@ bool ImageConfiguration::operator!=(const ImageConfiguration& other) const {
     return !(*this == other);
 }
 
+std::string textDirectionToString(TextDirection direction) {
+    switch (direction) {
+        case TextDirection::UNSET: return "UNSET";
+        case TextDirection::RTL: return "RTL";
+        case TextDirection::LTR: return "LTR";
+    }
+}
+
 std::string ImageConfiguration::toString() const {
     std::string result = "ImageConfiguration(";
     if (bundle) {
@@ -38,11 +46,9 @@ std::string ImageConfiguration::toString() const {
     if (locale) {
         result += "locale: " + *locale + ", ";
     }
-    if (textDirection) {
-        result += "textDirection: " + *textDirection + ", ";
-    }
-    if (size) {
-        result += "size: " + std::to_string(size->first) + "x" + std::to_string(size->second) + ", ";
+    result += "textDirection: " + textDirectionToString(textDirection) + ", ";
+    if (size.has_value()) {
+        result += "size: " + size.value().toString() + ", ";
     }
     if (platform) {
         result += "platform: " + *platform + ", ";
