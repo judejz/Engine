@@ -87,9 +87,12 @@ void TaskRunner::PostFlutterTask(FlutterTask flutter_task,
 
 void TaskRunner::PostTask(TaskClosure closure) {
   Task task;
+  FML_DLOG(WARNING) << "11111";
   task.fire_time = GetCurrentTimeForTask();
   task.variant = std::move(closure);
+  FML_DLOG(WARNING) << "11111";
   EnqueueTask(std::move(task));
+  FML_DLOG(WARNING) << "22222";
 }
 
 void TaskRunner::EnqueueTask(Task task) {

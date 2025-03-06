@@ -668,31 +668,33 @@ void Shell::RunEngine(
     if (!result_callback) {
       return;
     }
-    platform_runner->PostTask(
-        [result_callback, run_result]() { result_callback(run_result); });
+    FML_DLOG(WARNING) << "22222";
+    platform_runner->PostTask([result_callback, run_result]() {
+      FML_DLOG(WARNING) << "PostTask";
+      result_callback(run_result);
+    });
   };
   FML_DCHECK(is_set_up_);
   FML_DCHECK(task_runners_.GetPlatformTaskRunner()->RunsTasksOnCurrentThread());
 
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetUITaskRunner(),
-      fml::MakeCopyable(
-          [run_configuration = std::move(run_configuration),
-           weak_engine = weak_engine_, result]() mutable {
-            if (!weak_engine) {
-              FML_LOG(ERROR)
-                  << "Could not launch engine with configuration - no engine.";
-              result(Engine::RunStatus::Failure);
-              return;
-            }
-            //auto run_result = weak_engine->Run(std::move(run_configuration));
-            auto run_result = weak_engine->RunCapsule(std::move(run_configuration));
-            if (run_result == flutter::Engine::RunStatus::Failure) {
-              FML_LOG(ERROR) << "Could not launch engine with configuration.";
-            }
-
-            result(run_result);
-          }));
+      fml::MakeCopyable([run_configuration = std::move(run_configuration),
+                         weak_engine = weak_engine_, result]() mutable {
+        if (!weak_engine) {
+          FML_LOG(ERROR)
+              << "Could not launch engine with configuration - no engine.";
+          result(Engine::RunStatus::Failure);
+          return;
+        }
+        // auto run_result = weak_engine->Run(std::move(run_configuration));
+        auto run_result = weak_engine->RunCapsule(std::move(run_configuration));
+        if (run_result == flutter::Engine::RunStatus::Failure) {
+          FML_LOG(ERROR) << "Could not launch engine with configuration.";
+        }
+        FML_DLOG(WARNING) << "11111";
+        result(run_result);
+      }));
 }
 
 std::optional<DartErrorCode> Shell::GetUIIsolateLastError() const {

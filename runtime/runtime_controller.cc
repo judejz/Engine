@@ -465,8 +465,9 @@ bool RuntimeController::LaunchCapsule(
     const fml::closure& create_callback) {
   
   auto ptr = keels::Capsule::CreateRunningCapsule(settings, std::make_unique<PlatformConfiguration>(this),create_callback);
-
+  FML_DLOG(WARNING) << "11111";
   if(ptr.lock()) {
+    FML_DLOG(WARNING) << "22222";
     root_capsule_ = ptr;
   }
 
@@ -479,28 +480,33 @@ bool RuntimeController::LaunchCapsule(
   } else {
         FML_DCHECK(false) << "RuntimeController created without window binding.";
   }
-
+  FML_DLOG(WARNING) << "333333";
   FML_DLOG(INFO) << "run capsule main";
-
+  FML_DLOG(WARNING) << "444444";
   auto _ = ::keels::PlatformDispatcher::instance().implicitView();
-
+  FML_DLOG(WARNING) << "555555";
   // [TODO] optimize loading and starting up
-  void* handle = dlopen("libfrontend.so", RTLD_LAZY);
-  if (handle == nullptr) {
-      FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
-      return false;
-  }
-  auto startup = reinterpret_cast<void(*)()>(dlsym(handle, "StartupFrontend"));
-  if (startup == nullptr) {
-      FML_DLOG(FATAL) << "Error finding symbol 'StartupFrontend': " << dlerror() << std::endl;
-      dlclose(handle);
-      return false;
-  }
+  // void* handle = dlopen("libfrontend.so", RTLD_LAZY);
+  // void* handle = RTLD_DEFAULT; 
+  // if (handle == nullptr) {
+      // FML_DLOG(FATAL) << "Error loading library: " << dlerror() << std::endl;
+      // return true;
+  // }
+  // auto startup = reinterpret_cast<void(*)()>(dlsym(handle, "StartupFrontend"));
+  // if (startup == nullptr) {
+  //     FML_DLOG(FATAL) << "Error finding symbol 'StartupFrontend': " << dlerror() << std::endl;
+  //     dlclose(handle);
+  //     return false;
+  // }
 
-  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([startup]()mutable{
-    startup();
+  // context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([startup]()mutable{
+  //   // startup();
+  // }));
+
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
+    // startup();
   }));
-
+  FML_DLOG(WARNING) << "666666";
   return true;
 }
 

@@ -20,18 +20,22 @@ TEST_F(ShellTest, PathVolatilityOldPathsBecomeNonVolatile) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
   auto native_validate_path = [message_latch](Dart_NativeArguments args) {
+    FML_DLOG(WARNING) << "11111";
     auto handle = Dart_GetNativeArgument(args, 0);
     intptr_t peer = 0;
+    FML_DLOG(WARNING) << "11111";
     Dart_Handle result = Dart_GetNativeInstanceField(
         handle, tonic::DartWrappable::kPeerIndex, &peer);
     EXPECT_FALSE(Dart_IsError(result));
     CanvasPath* path = reinterpret_cast<CanvasPath*>(peer);
+    FML_DLOG(WARNING) << "11111";
     EXPECT_TRUE(path);
     EXPECT_TRUE(path->path().isVolatile());
+    FML_DLOG(WARNING) << "11111";
     std::shared_ptr<VolatilePathTracker> tracker =
         UIDartState::Current()->GetVolatilePathTracker();
     EXPECT_TRUE(tracker);
-
+    FML_DLOG(WARNING) << "11111";
     for (int i = 0; i < VolatilePathTracker::kFramesOfVolatility; i++) {
       EXPECT_TRUE(path->path().isVolatile());
       tracker->OnFrame();
@@ -57,11 +61,12 @@ TEST_F(ShellTest, PathVolatilityOldPathsBecomeNonVolatile) {
   configuration.SetEntrypoint("createPath");
 
   shell->RunEngine(std::move(configuration), [](auto result) {
+    FML_DLOG(WARNING) << "RunEngine";
     ASSERT_EQ(result, Engine::RunStatus::Success);
   });
-
+  FML_DLOG(WARNING) << "11111";
   message_latch->Wait();
-
+  FML_DLOG(WARNING) << "22222";
   DestroyShell(std::move(shell), task_runners);
 }
 

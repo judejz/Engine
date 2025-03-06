@@ -224,6 +224,7 @@ Engine::RunStatus Engine::RunCapsule(RunConfiguration configuration) {
   if(!runtime_controller_->LaunchCapsule(settings_, capsule_create_callback)) {
     return RunStatus::Failure;
   }
+  FML_DLOG(WARNING) << "11111";
   return RunStatus::Success;
 }
 
