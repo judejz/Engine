@@ -28,7 +28,7 @@ public:
 
     ~RenderProxyBoxMixin() override = default;
 
-    void setupParentData(std::shared_ptr<RenderObject> _child) override;
+    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
     double computeMinIntrinsicWidth(double height) override;
     double computeMaxIntrinsicWidth(double height) override;
     double computeMinIntrinsicHeight(double width) override;

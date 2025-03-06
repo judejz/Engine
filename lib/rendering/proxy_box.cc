@@ -2,7 +2,7 @@
 
 namespace keels {
 template <typename T>
-void RenderProxyBoxMixin<T>::setupParentData(std::shared_ptr<RenderObject> child) {
+void RenderProxyBoxMixin<T>::setupParentData(const std::shared_ptr<RenderObject>& child) {
     // We don't actually use the offset argument in BoxParentData, so let's avoid allocating it at all.
     if (child->parentData == nullptr) {
         child->parentData = std::make_shared<ParentData>();

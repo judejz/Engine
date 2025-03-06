@@ -799,7 +799,7 @@ void RenderObject::dispose()
     }());
 }
 
-void RenderObject::setupParentData(std::shared_ptr<RenderObject> child)
+void RenderObject::setupParentData(const std::shared_ptr<RenderObject>& child)
 {
     // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);

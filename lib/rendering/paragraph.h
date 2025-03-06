@@ -119,7 +119,7 @@ class RenderInlineChildrenContainerDefaults : public RenderBox, public Container
 public:
     // Sets up the parent data for the given child.
     // [TODO] : 原签名: void setupParentData(RenderBox child)
-    void setupParentData(std::shared_ptr<RenderObject> child) override;
+    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
 
     /// Computes the layout for every inline child using the given `layoutChild`
     /// function and the `maxWidth` constraint.

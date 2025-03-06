@@ -607,7 +607,7 @@ public:
     ///
     /// You can call this function to set up the parent data for child before the
     /// child is added to the parent's child list.
-    virtual void setupParentData(std::shared_ptr<RenderObject> child);
+    virtual void setupParentData(const std::shared_ptr<RenderObject>& child);
 
     /// Adjust the [depth] of the given [child] to be greater than this node's own
     /// [depth].
