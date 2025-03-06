@@ -40,6 +40,7 @@ class StrutStyle : public Diagnosticable {
     std::optional<FontStyle> fontStyle;
     std::optional<bool> forceStrutHeight;
     std::optional<std::string> debugLabel;
+    std::optional<std::vector<std::string>> fontFamilyFallback_;
 
     StrutStyle(const TextStyle& textStyle,
       std::optional<std::string> fontFamily = std::nullopt,
@@ -77,7 +78,6 @@ class StrutStyle : public Diagnosticable {
     void debugFillProperties(DiagnosticPropertiesBuilder &properties, const std::string &prefix);
 
   private : 
-    std::optional<std::vector<std::string>> fontFamilyFallback_;
     std::optional<std::string> package_;
 };
 } // namespace keels

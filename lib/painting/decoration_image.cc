@@ -116,7 +116,6 @@ void _DecorationImagePainter::paint(flutter::Canvas& canvas,
                                     BlendMode blendMode) {
     bool flipHorizontally = false;
     if (details_.matchTextDirection()) {
-        assert(configuration.textDirection.has_value() && "DecorationImage.matchTextDirection requires TextDirection");
         // if (configuration.textDirection.value() == TextDirection::rtl) {
         //     flipHorizontally = true;
         // }

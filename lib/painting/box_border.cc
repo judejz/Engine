@@ -1,4 +1,5 @@
 #include "box_border.h"
+#include "gradient.h"
 
 
 namespace keels {
@@ -86,8 +87,7 @@ fml::RefPtr<Path> BoxBorder::getOuterPath(const Rect& rect, const std::optional<
 }
 
 void BoxBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, const std::optional<TextDirection>& textDirection) const {
-    // when canvas remove dart handle, we can use this method to draw the interior of the border
-    // canvas.drawRect(rect, paint);
+    canvas.drawRect2(rect, paint);
 }
 
 bool BoxBorder::preferPaintInterior() const {
@@ -118,14 +118,12 @@ void BoxBorder::_paintUniformBorderWithRadius(flutter::Canvas& canvas, const Rec
     if (width == 0.0) {
         paint.setStyle(PaintingStyle::STROKE);
         paint.setStrokeWidth(0.0);
-        // dart handle
-        // canvas.drawRRect(borderRadius.toRRect(rect), paint);
+        canvas.drawRRect2(borderRadius.toRRect(rect), paint);
     } else {
         RRect borderRect = borderRadius.toRRect(rect);
         RRect inner = borderRect.deflate(side.getStrokeInset());
         RRect outer = borderRect.inflate(side.getStrokeOutset());
-        //dart handle
-        // canvas.drawDRRect(outer, inner, paint);
+        canvas.drawDRRect2(outer, inner, paint);
     }
 }
 
@@ -162,8 +160,7 @@ void BoxBorder::paintNonUniformBorder(
     paint.setColor(std::make_shared<Color>(color));
     RRect inner = _deflateRRect(borderRect, EdgeInsets::fromLTRB(left.getStrokeInset(), top.getStrokeInset(), right.getStrokeInset(), bottom.getStrokeInset()));
     RRect outer = _inflateRRect(borderRect, EdgeInsets::fromLTRB(left.getStrokeOutset(), top.getStrokeOutset(), right.getStrokeOutset(), bottom.getStrokeOutset()));
-    // dart handle func call
-    // canvas.drawDRRect(outer, inner, paint);
+    canvas.drawDRRect2(outer, inner, paint);
 }
 
 RRect BoxBorder::_inflateRRect(const RRect& rect, const EdgeInsets& insets) {
@@ -197,16 +194,14 @@ void BoxBorder::_paintUniformBorderWithCircle(flutter::Canvas& canvas, const Rec
         return;
     }
     double radius = (rect.shortestSide() + side.getStrokeOffset()) / 2.0;
-    // dart handle call
-    // canvas.drawCircle(rect.center(), radius, side.toPaint());
+    canvas.drawCircle2(rect.center(), radius, side.toPaint());
 }
 
 void BoxBorder::_paintUniformBorderWithRectangle(flutter::Canvas& canvas, const Rect& rect, const BorderSide& side) {
     if (side.style_ == BorderStyle::none) {
         return;
     }
-    // dart handle call
-    // canvas.drawRect(rect.inflate(side.getStrokeOffset() / 2.0), side.toPaint());
+    canvas.drawRect2(rect.inflate(side.getStrokeOffset() / 2.0), side.toPaint());
 }
 
 // Implementation of paintBorder
@@ -232,7 +227,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
                 path->lineTo(rect.left + right.width_, rect.top + top.width_);
                 path->close();  // Ensure the path forms a closed shape
             }
-            // canvas.drawPath(path, paint);
+            canvas.drawPath2(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -253,7 +248,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
                 path->lineTo(rect.right - right.width_, rect.top + top.width_);
                 path->close();
             }
-            // canvas.drawPath(path, paint);
+            canvas.drawPath2(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -274,7 +269,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
                 path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
                 path->close();
             }
-            // canvas.drawPath(path, paint);
+            canvas.drawPath2(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -295,7 +290,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
                 path->lineTo(rect.left + right.width_, rect.bottom - bottom.width_);
                 path->close();
             }
-            // canvas.drawPath(path, paint);
+            canvas.drawPath2(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -562,9 +557,13 @@ bool Border::operator!=(const ShapeBorder& other) const {
     return !(*this == other);
 }
 
-int Border::getHashCode() const {
-    // fix me, we should find a better way to do this
-    return 0;
+size_t Border::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, top_.getHashCode());
+    hash_combine(seed, right_.getHashCode());
+    hash_combine(seed, bottom_.getHashCode());
+    hash_combine(seed, left_.getHashCode());
+    return seed;
 }
 
 Border Border::all(const Color& color, double width, BorderStyle style, double strokeAlign) {
@@ -854,9 +853,13 @@ bool BorderDirectional::operator!=(const ShapeBorder& other) const {
     return !(*this == other);
 }
 
-int BorderDirectional::getHashCode() const {
-    // fix me
-    return 0;
+size_t BorderDirectional::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, top_.getHashCode());
+    hash_combine(seed, start_.getHashCode());
+    hash_combine(seed, end_.getHashCode());
+    hash_combine(seed, bottom_.getHashCode());
+    return seed;
 }
 
 std::string BorderDirectional::toString() const {
