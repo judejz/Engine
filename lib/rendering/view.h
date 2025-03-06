@@ -88,7 +88,7 @@ private:
 /// The view represents the total output surface of the render tree and handles
 /// bootstrapping the rendering pipeline. The view has a unique child
 /// [RenderBox], which is required to fill the entire output surface.
-class RenderView : public RenderObjectWithChildMixin<RenderBox> {
+class RenderView : public RenderObjectWithChildMixin<RenderView, RenderObject, RenderBox> {
 public:
     /// Creates the root of the render tree.
     ///
@@ -194,7 +194,7 @@ public:
 
     void paint(PaintingContext& context, const Offset& offset) override;
 
-      void applyPaintTransform(RenderObject* patintChild, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) override;
 
     /// Uploads the composited layer tree to the engine.
     ///

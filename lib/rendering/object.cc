@@ -4,10 +4,13 @@
 #include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
 #include "flutter/lib/painting/clip.h"
-#include "flutter/lib/scheduler/binding.h"
 #include "flutter/lib/painting/binding.h"
 
 namespace keels {
+
+bool isRenderBox(RenderObjectKind kind) {
+    return kind == RenderObjectKind::BOX;
+}
 
 _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback listener) 
     : SemanticsHandle(nullptr), listener(listener), _owner(owner) { 
@@ -757,7 +760,7 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 }
 // pipelineowner
 
-RenderObject::RenderObject(RenderObjectKind kind)  : renderObjectKind(kind) {
+RenderObject::RenderObject() {
   if (kFlutterMemoryAllocationsEnabled) { 
     FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectCreated(
         _flutterRenderingLibrary,
@@ -1499,7 +1502,7 @@ Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
 
     Matrix4 transform = Matrix4::identity();
     for (int64_t index = static_cast<int64_t>(renderers.size()) - 1; index > 0; --index) {
-        renderers[index]->applyPaintTransform(renderers[index - 1], transform);
+        renderers[index]->applyPaintTransform(*renderers[index - 1], transform);
     }
 
     return transform;
@@ -2495,7 +2498,7 @@ void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr
         if (fromDepth >= toDepth) {
             assert(from->getParent() != nullptr);
             auto fromParent = from->getParent();
-            fromParent->applyPaintTransform(from.get(), transform);
+            fromParent->applyPaintTransform(*from, transform);
             std::shared_ptr<keels::RenderObject> sharedPtr;
             sharedPtr.reset(fromParent);
             from = sharedPtr;
@@ -2505,7 +2508,7 @@ void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr
             auto toParent = to->getParent();
             // [TODO] parentToCommonAncestorTransform
             // toParent->applyPaintTransform(to.get(), parentToCommonAncestorTransform? *parentToCommonAncestorTransform : (parentToCommonAncestorTransform = std::make_shared<Matrix4>(Matrix4::identity())));
-            toParent->applyPaintTransform(to.get(), transform);
+            toParent->applyPaintTransform(*to, transform);
             std::shared_ptr<keels::RenderObject> sharedPtr;
             sharedPtr.reset(toParent);
             to = sharedPtr;
@@ -2558,66 +2561,5 @@ DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
     : DiagnosticsProperty<bool>("debugCreator", value) {}
 
 
-void RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange() {
-    _renderObject->markNeedsLayout();
-}
-
-// [TODO] : SchedulerBinding.instance和scheduleFrameCallback暂未实现
-void RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() {
-    // [TODO] : SchedulerBinding.instance暂未实现
-    assert(
-        SchedulerBinding::getInstance().getSchedulerPhase() == SchedulerPhase::IDLE &&
-        "RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() called during an invalid phase."
-    );
-
-    if (_hasPendingSystemFontsDidChangeCallBack) {
-        return;
-    }
-
-    _hasPendingSystemFontsDidChangeCallBack = true;
-
-    SchedulerBinding::getInstance().scheduleFrameCallback([this](Duration timeStamp) {
-        assert(_hasPendingSystemFontsDidChangeCallBack);
-        _hasPendingSystemFontsDidChangeCallBack = false;
-
-        assert(
-            _renderObject->attached() || (_renderObject->getDebugDisposed() != std::nullopt ? _renderObject->getDebugDisposed() : true) &&
-            "Object is detached but not disposed."
-        );
-
-        if (_renderObject->attached()) {
-            systemFontsDidChange();
-        }
-    });
-}
-
-void RelayoutWhenSystemFontsChangeMixin::attach(PipelineOwner* owner) {
-    // Call the base class implementation.
-    _renderObject->attach(owner);
-
-    // If there's a pending callback, it implies this node was detached
-    // between the idle phase and the next transientCallbacks phase. The tree
-    // cannot be mutated between those two phases, so this should never happen.
-    assert(!_hasPendingSystemFontsDidChangeCallBack);
-
-    // [TODO] : depend on class PaintingBinding
-    // Register the listener for system fonts changes.
-    // PaintingBinding::getInstance().systemFonts().addListener([this]() {
-    //     _scheduleSystemFontsUpdate();
-    // });
-}
-
-void RelayoutWhenSystemFontsChangeMixin::detach() {
-    assert(!_hasPendingSystemFontsDidChangeCallBack);
-
-    // [TODO] : depend on class PaintingBinding
-    // Remove the listener for system fonts changes.
-    // PaintingBinding::getInstance().systemFonts().removeListener([this]() {
-    //     _scheduleSystemFontsUpdate();
-    // });
-
-    // Call the base class implementation.
-    _renderObject->detach();
-}
 } // namespace keels
 

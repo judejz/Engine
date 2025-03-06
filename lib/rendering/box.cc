@@ -369,7 +369,7 @@ bool RenderBox::_debugDryLayoutCalculationValid = true;
 bool RenderBox::_debugDoingBaseline = false;
 
 RenderBox::RenderBox() :
-    RenderObject(RenderObjectKind::BOX),
+    RenderObject(),
     _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
@@ -620,12 +620,11 @@ bool RenderBox::hitTestChildren(BoxHitTestResult& result, const Offset& position
     return false;
 }
 
-void RenderBox::applyPaintTransform(RenderObject* child, Matrix4& transform) {
-    assert(child);
-    assert(child->getParent() == this);
-    assert(child->parentData);
-    assert(child->parentData->getParengDataKind() == ParentDataKind::BOX);
-    BoxParentData* childParentData = static_cast<BoxParentData*>(child->parentData.get());
+void RenderBox::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+    assert(child.getParent() == this);
+    assert(child.parentData);
+    assert(child.parentData->getParengDataKind() == ParentDataKind::BOX);
+    BoxParentData* childParentData = static_cast<BoxParentData*>(child.parentData.get());
     assert(childParentData);
     transform.translate(childParentData->offset.dx(), childParentData->offset.dy());
 }
