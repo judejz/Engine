@@ -272,7 +272,7 @@ TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
       textDirection_(textDirection),
       textScaler_(textScaleFactor == 1.0
                       ? textScaler
-                      : LinearTextScaler::linear(textScaleFactor)),
+                      : TextScaler::linear(textScaleFactor)),
       maxLines_(maxLines),
       ellipsis_(ellipsis),
       locale_(locale),
@@ -283,7 +283,7 @@ TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
       _caretMetrics(caretMetrics) {
   assert((text_ == nullptr) || text_->debugAssertIsValid());
   assert((maxLines_ == -1) || (maxLines_ > 0));
-  assert((textScaleFactor == 1.0) || !textScaler_->isNoScaling());
+  assert((textScaleFactor == 1.0) || !textScaler_->noScaling());
 
   if (kFlutterMemoryAllocationsEnabled) {
     // TODO 待适配 foundation/memoty_allocations.h 的 class
@@ -390,7 +390,7 @@ double TextPainter::getTextScaleFactor() {
 }
 
 void TextPainter::setTextScaleFactor(double value) {
-  textScaler_ = LinearTextScaler::linear(value);
+  textScaler_ = TextScaler::linear(value);
 }
 
 const std::shared_ptr<TextScaler> TextPainter::getTextScaler() const {
@@ -1424,7 +1424,7 @@ double TextPainter::computeWidth(
   TextPainter painter(text, textAlign,
                       textDirection, 1.0,
                       (*textScaler == *TextScaler::noScaling()
-                           ? LinearTextScaler::linear(textScaleFactor)
+                           ? TextScaler::linear(textScaleFactor)
                            : textScaler),
                       maxLines, ellipsis, locale, strutStyle, textWidthBasis,
                       textHeightBehavior);
@@ -1464,7 +1464,7 @@ double TextPainter::computeMaxIntrinsicWidth(
   TextPainter painter(text, textAlign,
                       textDirection, 1.0,
                       (*textScaler == *TextScaler::noScaling()
-                           ? LinearTextScaler::linear(textScaleFactor)
+                           ? TextScaler::linear(textScaleFactor)
                            : textScaler),
                       maxLines, ellipsis, locale, strutStyle, textWidthBasis,
                       textHeightBehavior);
