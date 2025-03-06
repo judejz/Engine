@@ -3,12 +3,17 @@
 namespace keels {
 void SchedulerBinding::initInstances() {
     BindingBase::initInstances();
-    _instance = this;
 }
 
 SchedulerBinding& SchedulerBinding::getInstance() {
-    static SchedulerBinding instance;
-    return instance;
+    static std::unique_ptr<SchedulerBinding> instance;
+    if (!instance) {
+        instance = std::make_unique<SchedulerBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        BindingBase::checkInstance(instance);
+    }
+    return *instance;
 }
 
 void SchedulerBinding::scheduleFrame() {
@@ -52,5 +57,4 @@ void SchedulerBinding::scheduleWarmUpFrame() {
     // TODO
 }
 
-SchedulerBinding* SchedulerBinding::_instance = nullptr;
 } // namespace keels

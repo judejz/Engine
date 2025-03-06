@@ -4,8 +4,6 @@
 
 namespace keels {
 
-std::shared_ptr<GestureBinding> GestureBinding::_instance = nullptr;
-
 void _Resampler::addOrDispatch(std::shared_ptr<PointerEvent> event) {
     if (event->getKind() == PointerDeviceKind::TOUCH) {
         _lastEventTime = event->getTimeStamp();
@@ -114,6 +112,18 @@ void GestureBinding::unlocked() {
     BindingBase::unlocked();
     _flushPointerEventQueue();
 }
+
+GestureBinding& GestureBinding::getInstance() {
+    static std::unique_ptr<GestureBinding> instance = nullptr;
+    if (!instance) {
+        instance = std::make_unique<GestureBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        BindingBase::checkInstance(instance);
+    }
+    return *instance;
+}
+
 
 void GestureBinding::cancelPointer(int pointer) {
     if (_pendingPointerEvents.empty() && !locked()) {

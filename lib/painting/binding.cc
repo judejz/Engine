@@ -10,13 +10,18 @@ void _SystemFontsNotifier::notifyListeners() {
 }
 
 PaintingBinding& PaintingBinding::getInstance() {
-    static PaintingBinding instance;
-    return instance;
+    static std::unique_ptr<PaintingBinding> instance;
+    if (!instance) {
+        instance = std::make_unique<PaintingBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        BindingBase::checkInstance(instance);
+    }
+    return *instance;
 }
 
 void PaintingBinding::initInstances() {
    BindingBase::initInstances();
-    _instance = this;
     _imageCache = createImageCache();
     auto state = flutter::UIDartState::Current();
     
@@ -147,5 +152,4 @@ std::string _SystemFontsNotifier::toString() const {
 }
 
 std::shared_ptr<ShaderWarmUp> PaintingBinding::shaderWarmUp = nullptr;
-PaintingBinding* PaintingBinding::_instance = nullptr;
 } // namespace keels

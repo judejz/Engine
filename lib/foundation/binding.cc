@@ -39,11 +39,13 @@ namespace keels {
             }
             return !debugInitializedType_.has_value();
         }());
-        initInstances();
+        // should call overrided method, change calling to getInstance
+        // initInstances();
         assert(debugInitializedType_.has_value());
 
         assert(!debugServiceExtensionsRegistered_);
-        initServiceExtensions();
+        // should call overrided method, change calling to getInstance
+        // initServiceExtensions();
         assert(debugServiceExtensionsRegistered_);
 
         if (!kReleaseMode) {
