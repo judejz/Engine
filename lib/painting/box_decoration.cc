@@ -1,4 +1,5 @@
 #include "box_decoration.h"
+#include "lib/ui/tools.h"
 #include <cmath>
 #include <cassert>
 
@@ -215,10 +216,8 @@ _BoxDecorationPainter::_BoxDecorationPainter(const BoxDecoration& decoration, st
 
 void _BoxDecorationPainter::paint(flutter::Canvas& canvas, const Offset& offset, const ImageConfiguration& configuration) {
     assert(configuration.size.has_value());
-    // Rect rect = Rect(offset, offset + configuration.size.value());
-    Rect rect;
-    // const std::optional<std::string> textDirection = configuration.textDirection;
-    const std::optional<TextDirection> textDirection;
+    Rect rect = offset & configuration.size.value();
+    const std::optional<TextDirection> textDirection = configuration.textDirection;
     paintShadows(canvas, rect, textDirection);
     paintBackgroundColor(canvas, rect, textDirection);
     paintBackgroundImage(canvas, rect, configuration);
@@ -266,15 +265,15 @@ void _BoxDecorationPainter::paintBox(flutter::Canvas& canvas, const Rect& rect, 
             assert(!decoration_.borderRadius());
             Offset center = rect.center();
             double radius = rect.shortestSide() / 2.0;
-            // canvas.drawCircle(center, radius, paint);
+            canvas.drawCircle2(center, radius, paint);
             break;
         }
         case BoxShape::rectangle: {
             if (!decoration_.borderRadius()) {
-            // canvas.drawRect(rect, paint);
+            canvas.drawRect2(rect, paint);
             } else {
-            // canvas.drawRRect(decoration_.borderRadius()->resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect),
-            // paint);
+            canvas.drawRRect2(decoration_.borderRadius()->resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect),
+            paint);
             }
             break;
         }
@@ -282,15 +281,15 @@ void _BoxDecorationPainter::paintBox(flutter::Canvas& canvas, const Rect& rect, 
 }
 
 void _BoxDecorationPainter::paintShadows(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) {
-    auto boxShadowOptional = decoration_.boxShadow();
+    std::optional<std::vector<BoxShadow>> boxShadowOptional = decoration_.boxShadow();
     if (!boxShadowOptional.has_value()) {
         return;
     }
     const auto& boxShadows = boxShadowOptional.value();
-    for (const auto& boxShadow : boxShadows) {
-        // auto paint = boxShadow.toPaint();
-        // Rect bounds = rect.shift(boxShadow.offset()).inflate(boxShadow.spreadRadius());
-        // paintBox(canvas, bounds, *paint, textDirection);
+    for (const BoxShadow& boxShadow : boxShadows) {
+        auto paint = boxShadow.toPaint();
+        Rect bounds = rect.shift(boxShadow.offset).inflate(boxShadow.spreadRadius);
+        paintBox(canvas, bounds, paint, textDirection);
     }
 }
 
@@ -320,7 +319,8 @@ void _BoxDecorationPainter::paintBackgroundImage(flutter::Canvas& canvas, const 
         case BoxShape::rectangle: {
             if (decoration_.borderRadius()) {
             clipPath = fml::MakeRefCounted<Path>();
-            // clipPath->addRRect(decoration_.borderRadius()->resolve(configuration.textDirection.value_or(TextDirection::LTR))->toRRect(rect));
+            auto flutterRrect = convertToFlutterRRect(decoration_.borderRadius()->resolve(configuration.textDirection.value_or(TextDirection::LTR))->toRRect(rect));
+            clipPath->addRRect(flutterRrect);
             }
             break;
       }
