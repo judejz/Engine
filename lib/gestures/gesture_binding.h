@@ -125,12 +125,14 @@ public:
     void initInstances() override;
     void unlocked() override;
     void cancelPointer(int pointer);
-    void handlePointerEvent(std::shared_ptr<PointerEvent> event);
+    virtual void handlePointerEvent(std::shared_ptr<PointerEvent> event);
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
     void resetGestureBinding();
     SamplingClock getSamplingClock() const;
     void setResamplingEnabled(bool enabled);
     void setSamplingOffset(const Duration& offset);
     void hitTest(HitTestResult& result, const Offset& position) override {}
+    PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
     PointerRouter pointerRouter = PointerRouter();
     GestureArenaManager gestureArena = GestureArenaManager();
 
@@ -139,23 +141,20 @@ protected:
     virtual SamplingClock* getDebugSamplingClock() const { return nullptr; }
  
 private:
-    double _devicePixelRatioForView(int viewId);
-    void _handlePointerDataPacket(const flutter::PointerDataPacket& packet);
+    std::optional<double> _devicePixelRatioForView(int32_t viewId);
+    void _handlePointerDataPacket(const PointerDataPacket& packet);
     void _flushPointerEventQueue();
     void _handlePointerEventImmediately(std::shared_ptr<PointerEvent> event);
     void _handleSampleTimeChanged();
     void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) override;
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
     std::queue<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
-
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;
     _Resampler _resampler;
     bool resamplingEnabled = false;
     Duration samplingOffset;
     SamplingClock _samplingClock;
-    PlatformDispatcher platformDispatcher = PlatformDispatcher::instance();
     static std::shared_ptr<GestureBinding> _instance;
 };
 

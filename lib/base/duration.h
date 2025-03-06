@@ -55,6 +55,15 @@ public:
     static Duration Zero() {
         return Duration(0);
     }
+    static Duration FromMilliseconds(int64_t milliseconds) {
+        return Duration(milliseconds * 1000LL);
+    }
+    static Duration FromSeconds(int64_t seconds) {
+        return Duration(seconds * 1000000LL);
+    }
+    static Duration FromMinutes(int64_t minutes) {
+        return Duration(minutes * 60 * 1000000LL);
+    }
 
 private:
     int64_t duration_; // in microseconds

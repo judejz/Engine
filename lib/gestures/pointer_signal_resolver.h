@@ -23,13 +23,13 @@ public:
 
     /// Register interest in handling [event].
     /// If a callback is already registered, ignore subsequent registrations.
-    void registerCallback(std::shared_ptr<PointerSignalEvent> event, std::shared_ptr<PointerSignalResolvedCallback> callback);
+    void registerCallback(std::shared_ptr<PointerSignalEvent> event, PointerSignalResolvedCallback callback);
 
     /// Resolve the event by calling the first registered callback (if any).
     void resolve(std::shared_ptr<PointerSignalEvent> event);
 
 private:
-    std::shared_ptr<PointerSignalResolvedCallback> _firstRegisteredCallback;
+    PointerSignalResolvedCallback _firstRegisteredCallback;
     std::shared_ptr<PointerSignalEvent> _currentEvent;
 };
 

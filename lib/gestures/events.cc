@@ -2331,4 +2331,31 @@ std::shared_ptr<PointerEvent> PointerExitEvent::fromMouseEvent(const PointerEven
     pe.setIsFromMouseEvent(true);
     return pe.transformed(event.getTransform());
 }
+
+bool PointerEvent::operator==(const PointerEvent& other) const {
+    return viewId_ == other.viewId_ &&
+           embedderId_ == other.embedderId_ &&
+           timeStamp_ == other.timeStamp_ &&
+           pointer_ == other.pointer_ &&
+           kind_ == other.kind_ &&
+           device_ == other.device_ &&
+           position_ == other.position_ &&
+           delta_ == other.delta_ &&
+           buttons_ == other.buttons_ &&
+           down_ == other.down_ &&
+           obscured_ == other.obscured_ &&
+           pressure_ == other.pressure_ &&
+           pressureMin_ == other.pressureMin_ &&
+           pressureMax_ == other.pressureMax_ &&
+           distance_ == other.distance_ &&
+           distanceMax_ == other.distanceMax_ &&
+           size_ == other.size_ &&
+           radiusMajor_ == other.radiusMajor_ &&
+           radiusMinor_ == other.radiusMinor_ &&
+           radiusMin_ == other.radiusMin_ &&
+           radiusMax_ == other.radiusMax_ &&
+           orientation_ == other.orientation_ &&
+           tilt_ == other.tilt_ &&
+           synthesized_ == other.synthesized_;
+}
 }  // namespace keels

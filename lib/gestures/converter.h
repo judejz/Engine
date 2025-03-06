@@ -29,7 +29,7 @@ public:
     /// the view a particular event occurred in to convert its data from physical
     /// coordinates to logical pixels. See the discussion at [PointerEvent] for
     /// more details on the [PointerEvent] coordinate space.
-    static std::vector<std::unique_ptr<PointerEvent>> expand(
+    static std::vector<std::shared_ptr<PointerEvent>> expand(
         const std::vector<std::shared_ptr<PointerData>>& data,
         const DevicePixelRatioGetter& devicePixelRatioForView);
 

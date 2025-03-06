@@ -205,6 +205,8 @@ public:
 
     virtual double getDistanceMin() const;
 
+    bool operator==(const PointerEvent& other) const;
+
     virtual std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
         std::optional<int64_t> embedderId = std::nullopt,

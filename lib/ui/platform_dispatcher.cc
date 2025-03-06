@@ -366,6 +366,10 @@ PlatformDispatcher::PlatformDispatcher() {
 // }
 
 std::shared_ptr<FlutterView> PlatformDispatcher::view(int64_t id) {
+    if (_views.empty()) {
+        return nullptr;
+    }
+    std::cout << "_views size:  " << _views.size() << std::endl;
     auto it = _views.find(id);
     if(it==_views.end()) return nullptr;
     return it->second;
@@ -431,7 +435,8 @@ void PlatformDispatcher::_drawFrame() const {
 PlatformDispatcher& PlatformDispatcher::instance() {
     static std::unique_ptr<PlatformDispatcher> instance;
     if(!instance) {
-        instance = std::unique_ptr<PlatformDispatcher>(new PlatformDispatcher);
+        auto ptr = new PlatformDispatcher;
+        instance = std::unique_ptr<PlatformDispatcher>(ptr);
     }
     return *instance;
 }
