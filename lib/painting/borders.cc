@@ -455,4 +455,97 @@ std::string _CompoundBorder::toString() const {
      return result.substr(0, result.size() - 3);
 }
 
+void paintBorder(
+    Canvas& canvas,
+    const Rect& rect,
+    BorderSide top,
+    BorderSide right,
+    BorderSide bottom,
+    BorderSide left
+) {
+    Paint paint = Paint();
+    paint.setStrokeWidth(0.0);
+    fml::RefPtr<Path> path = Path::Create2();
+
+    // Draw top border
+    switch (top.style_) {
+        case BorderStyle::solid:
+            paint.setColor(std::make_shared<Color>(top.color_));
+            path->reset();
+            path->moveTo(rect.left, rect.top);
+            path->lineTo(rect.right, rect.top);
+            if (top.width_ == 0.0) {
+                paint.setStyle(PaintingStyle::STROKE);
+            } else {
+                paint.setStyle(PaintingStyle::FILL);
+                path->lineTo(rect.right - right.width_, rect.top + top.width_);
+                path->lineTo(rect.left + left.width_, rect.top + top.width_);
+            }
+            canvas.drawPath2(path.get(), paint);
+            break;
+        case BorderStyle::none:
+            break;
+    }
+
+    // Draw right border
+    switch (right.style_) {
+        case BorderStyle::solid:
+            paint.setColor(std::make_shared<Color>(right.color_));
+            path->reset();
+            path->moveTo(rect.right, rect.top);
+            path->lineTo(rect.right, rect.bottom);
+            if (right.width_ == 0.0) {
+                paint.setStyle(PaintingStyle::STROKE);
+            } else {
+                paint.setStyle(PaintingStyle::FILL);
+                path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
+                path->lineTo(rect.right - right.width_, rect.top + top.width_);
+            }
+            canvas.drawPath2(path.get(), paint);
+            break;
+        case BorderStyle::none:
+            break;
+    }
+
+    // Draw bottom border
+    switch (bottom.style_) {
+        case BorderStyle::solid:
+            paint.setColor(std::make_shared<Color>(bottom.color_));
+            path->reset();
+            path->moveTo(rect.right, rect.bottom);
+            path->lineTo(rect.left, rect.bottom);
+            if (bottom.width_ == 0.0) {
+                paint.setStyle(PaintingStyle::STROKE);
+            } else {
+                paint.setStyle(PaintingStyle::FILL);
+                path->lineTo(rect.left + left.width_, rect.bottom - bottom.width_);
+                path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
+            }
+            canvas.drawPath2(path.get(), paint);
+            break;
+        case BorderStyle::none:
+            break;
+    }
+
+    // Draw left border
+    switch (left.style_) {
+        case BorderStyle::solid:
+            paint.setColor(std::make_shared<Color>(left.color_));
+            path->reset();
+            path->moveTo(rect.left, rect.bottom);
+            path->lineTo(rect.left, rect.top);
+            if (left.width_ == 0.0) {
+                paint.setStyle(PaintingStyle::STROKE);
+            } else {
+                paint.setStyle(PaintingStyle::FILL);
+                path->lineTo(rect.left + left.width_, rect.top + top.width_);
+                path->lineTo(rect.left + left.width_, rect.bottom - bottom.width_);
+            }
+            canvas.drawPath2(path.get(), paint);
+            break;
+        case BorderStyle::none:
+            break;
+    }
+}
+
 } // namespace keels
