@@ -7,14 +7,18 @@ TESTS=("painting_unittests" "rendering_unittests" "gestures_unittests" "foundati
 TOTAL_PASS=0
 TOTAL_TESTS=0
 
+# Custom exit codes
+EX_USAGE=64
+EX_SEGFAULT=4
+
 # Parse command-line arguments
 while [[ "$#" -gt 0 ]]; do
     case $1 in
-        --target-dir)  # New directory selection parameter
+        --target-dir)
             TARGET_DIR="$2"
             if [ ! -d "$TARGET_DIR" ]; then
                 echo "❌ Directory not found: $TARGET_DIR"
-                exit 64  # EX_USAGE
+                exit $EX_USAGE
             fi
             shift ;;
         *) 
@@ -26,14 +30,14 @@ done
 echo "🔍 Locating Flutter engine test suites in $TARGET_DIR..."
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
-# Find executable files (with max search depth limit)
+# Find executable files with max depth 1
 mapfile -t TEST_BINS < <(find "$TARGET_DIR" -maxdepth 1 -type f \( \
     -name "${TESTS[0]}" -o \
     -name "${TESTS[1]}" -o \
     -name "${TESTS[2]}" -o \
     -name "${TESTS[3]}" \) -perm -u=x 2>/dev/null | sort)
 
-# Execute tests
+# Execute tests with enhanced error detection
 for test_bin in "${TEST_BINS[@]}"; do
     ((TOTAL_TESTS++))
     SHORT_NAME=$(basename "$test_bin")
@@ -50,9 +54,13 @@ for test_bin in "${TEST_BINS[@]}"; do
             echo "⌛ TIMEOUT"
             EXIT_CODE=2
             ;;
+        139)  # 128 + SIGSEGV(11)
+            echo "💥 SEGFAULT"
+            EXIT_CODE=$EX_SEGFAULT
+            ;;
         *) 
             echo "❌ FAILED"
-            EXIT_CODE=1
+            [[ $EXIT_CODE -eq 0 ]] && EXIT_CODE=1
             ;;
     esac
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
