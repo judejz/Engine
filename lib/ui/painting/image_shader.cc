@@ -23,6 +23,10 @@ void ImageShader::Create(Dart_Handle wrapper) {
   res->AssociateWithDartWrapper(wrapper);
 }
 
+fml::RefPtr<ImageShader> ImageShader::Create2() {
+  return fml::MakeRefCounted<ImageShader>();
+}
+
 Dart_Handle ImageShader::initWithImage(CanvasImage* image,
                                        DlTileMode tmx,
                                        DlTileMode tmy,
@@ -45,6 +49,28 @@ Dart_Handle ImageShader::initWithImage(CanvasImage* image,
       image_, tmx, tmy, sampling, &local_matrix);
   FML_DCHECK(cached_shader_->isUIThreadSafe());
   return Dart_Null();
+}
+
+std::string ImageShader::initWithImage2(CanvasImage* image,
+                                        int tmx,
+                                        int tmy,
+                                        int filter_quality_index,
+                                        const std::vector<double>& matrix4) {
+  if (!image || !image->image()->isUIThreadSafe()) {
+    return "ImageShader constructor called with non-genuine Image.";
+  }
+
+  image_ = image->image();
+  SkMatrix local_matrix = ToSkMatrix(matrix4);
+  sampling_is_locked_ = filter_quality_index >= 0;
+  DlImageSampling sampling =
+      sampling_is_locked_ ? ImageFilter::SamplingFromIndex(filter_quality_index)
+                          : DlImageSampling::kLinear;
+  cached_shader_ = std::make_shared<DlImageColorSource>(
+      image_, static_cast<DlTileMode>(tmx), static_cast<DlTileMode>(tmy),
+      sampling, &local_matrix);
+  FML_DCHECK(cached_shader_->isUIThreadSafe());
+  return "";
 }
 
 std::shared_ptr<DlColorSource> ImageShader::shader(DlImageSampling sampling) {
