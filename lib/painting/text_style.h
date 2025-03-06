@@ -15,6 +15,7 @@
 #include "gradient.h"
 #include "text_painter.h"
 #include "text_scaler.h"
+#include "strut_style.h"
 #include "flutter/lib/services/mouse_cursor.h"
 #include "flutter/lib/foundation/diagnostics.h"
 

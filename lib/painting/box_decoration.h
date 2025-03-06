@@ -17,7 +17,6 @@ namespace keels {
 
 class BoxDecoration : public Decoration {
 public:
-    // 构造函数
     BoxDecoration(
         std::shared_ptr<Color> color = nullptr,
         std::shared_ptr<DecorationImage> image = nullptr,
@@ -28,7 +27,6 @@ public:
         std::optional<BlendMode> backgroundBlendMode = std::nullopt,
         BoxShape shape = BoxShape::rectangle);
 
-    // copyWith 方法
     std::shared_ptr<BoxDecoration> copyWith(
         std::shared_ptr<Color> color = nullptr,
         std::shared_ptr<DecorationImage> image = nullptr,
@@ -52,10 +50,9 @@ public:
     bool operator==(const BoxDecoration& other) const;
     std::size_t hashCode() const;
     void debugFillProperties() const;
-    bool hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection = std::nullopt) const override;
+    bool hitTest(const Size& size, const Offset& position, TextDirection textDirection = TextDirection::UNSET) const override;
     std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) override;
 
-    // 访问器方法
     std::shared_ptr<Color> color() const { return color_; }
     std::shared_ptr<DecorationImage> image() const { return image_; }
     std::shared_ptr<BoxBorder> border() const { return border_; }
@@ -66,7 +63,6 @@ public:
     BoxShape shape() const { return shape_; }
 
 private:
-    // 成员变量
     std::shared_ptr<Color> color_;
     std::shared_ptr<DecorationImage> image_;
     std::shared_ptr<BoxBorder> border_;
@@ -91,10 +87,10 @@ private:
     std::optional<Rect> rectForCachedBackgroundPaint_;
     std::shared_ptr<DecorationImagePainter> imagePainter_;
 
-    std::shared_ptr<Paint> getBackgroundPaint(const Rect& rect, const std::optional<TextDirection>& textDirection);
-    void paintBox(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, const std::optional<TextDirection>& textDirection);
-    void paintShadows(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection);
-    void paintBackgroundColor(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection);
+    std::shared_ptr<Paint> getBackgroundPaint(const Rect& rect, TextDirection textDirection);
+    void paintBox(flutter::Canvas& canvas, const Rect& rect, const Paint& paint, TextDirection textDirection);
+    void paintShadows(flutter::Canvas& canvas, const Rect& rect, TextDirection textDirection);
+    void paintBackgroundColor(flutter::Canvas& canvas, const Rect& rect, TextDirection textDirection);
     void paintBackgroundImage(flutter::Canvas& canvas, const Rect& rect, const ImageConfiguration& configuration);
 };
 

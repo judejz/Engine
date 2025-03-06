@@ -1,4 +1,5 @@
 #include "continuous_rectangle_border.h"
+#include "gradient.h"
 #include <algorithm>
 #include <sstream>
 #include <cmath>
@@ -104,8 +105,7 @@ void ContinuousRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect,
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            // dart handle call
-            // canvas.drawPath(getOuterPath(rect, textDirection).get(), nullptr, side_.toPaint().dartHandle());
+            canvas.drawPath2(getOuterPath(rect, textDirection).get(), side_.toPaint());
             break;
     }
 }
@@ -119,8 +119,10 @@ bool ContinuousRectangleBorder::operator==(const ShapeBorder& other) const {
 }
 
 int ContinuousRectangleBorder::getHashCode() const {
-    // fix me.
-    return 0;
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, borderRadius_.hashCode());
+    return seed;
 }
 
 std::string ContinuousRectangleBorder::toString() const {

@@ -61,6 +61,11 @@ bool BoxShadow::operator!=(const BoxShadow& other) const {
     return !(*this == other);
 }
 
+Paint BoxShadow::toPaint() const{
+    // TODO 待实现
+    return Paint();
+};
+
 // std::ostream& operator<<(std::ostream& os, const BoxShadow& shadow) {
 //     os << "BoxShadow(" << shadow.color << ", " << shadow.offset << ", " << shadow.blurRadius << ", " << shadow.spreadRadius << ", " << static_cast<int>(shadow.blurStyle) << ")";
 //     return os;
