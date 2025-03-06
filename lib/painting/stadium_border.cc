@@ -2,6 +2,8 @@
 #include "circle_border.h"
 #include "rounded_rectangle_border.h"
 #include <flutter/lib/base/lerp.h> // For lerpDouble
+#include "lib/ui/tools.h"
+#include "gradient.h"
 #include <sstream>
 #include <cmath>
 
@@ -71,24 +73,21 @@ fml::RefPtr<Path> StadiumBorder::getInnerPath(const Rect& rect, const std::optio
     RRect borderRect = RRect::fromRectAndRadius(rect, radius);
     RRect adjustedRect = borderRect.deflate(side_.getStrokeInset());
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    // fix me
-    // path->addRRect(adjustedRect);
+    path->addRRect(convertToFlutterRRect(adjustedRect));
     return path;
 }
 
 fml::RefPtr<Path> StadiumBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     Radius radius = Radius(rect.shortestSide() / 2.0);
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    // fix me
-    // path->addRRect(RRect::fromRectAndRadius(rect, radius));
+    path->addRRect(convertToFlutterRRect(RRect::fromRectAndRadius(rect, radius)));
     return path;
 }
 
 void StadiumBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
                                   const std::optional<TextDirection>& textDirection) const {
     Radius radius = Radius(rect.shortestSide() / 2.0);
-    // fix me dart handle call
-    // canvas.drawRRect(RRect::fromRectAndRadius(rect, radius), paint);
+    canvas.drawRRect2(RRect::fromRectAndRadius(rect, radius), paint);
 }
 
 void StadiumBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -98,8 +97,7 @@ void StadiumBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::
         case BorderStyle::solid:
             Radius radius = Radius(rect.shortestSide() / 2.0);
             RRect borderRect = RRect::fromRectAndRadius(rect, radius);
-            // fix me dart handle call
-            // canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            canvas.drawRRect2(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
             break;
     }
 }
@@ -113,8 +111,9 @@ bool StadiumBorder::operator==(const ShapeBorder& other) const {
 }
 
 int StadiumBorder::getHashCode() const {
-    // fix me
-    return 0;
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    return seed;
 }
 
 std::string StadiumBorder::toString() const {
@@ -244,7 +243,8 @@ fml::RefPtr<Path> StadiumToCircleBorder::getOuterPath(const Rect& rect, const st
 
 void StadiumToCircleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
                                           const std::optional<TextDirection>& textDirection) const {
-    // canvas.drawRRect(adjustBorderRadius(rect).toRRect(adjustRect(rect)), paint);
+    BorderRadius* borderRadius = static_cast<BorderRadius*>(adjustBorderRadius(rect).get());
+    canvas.drawRRect2(borderRadius->toRRect(adjustRect(rect)), paint);
 }
 
 void StadiumToCircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -254,7 +254,7 @@ void StadiumToCircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, con
         case BorderStyle::solid:
             Radius radius = Radius(rect.shortestSide() / 2.0);
             RRect borderRect = RRect::fromRectAndRadius(rect, radius);
-            // canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), nullptr, side_.toPaint().dartHandle());
+            canvas.drawRRect2(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
             break;
     }
 }
@@ -268,8 +268,10 @@ bool StadiumToCircleBorder::operator==(const ShapeBorder& other) const {
 }
 
 int StadiumToCircleBorder::getHashCode() const {
-   // fix me
-   return 0;
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, circularity_);
+    return seed;
 }
 
 std::string StadiumToCircleBorder::toString() const {
@@ -384,19 +386,21 @@ fml::RefPtr<Path> StadiumToRoundedRectangleBorder::getInnerPath(const Rect& rect
 
 fml::RefPtr<Path> StadiumToRoundedRectangleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    // path->addRRect(adjustBorderRadius(rect).toRRect(rect));
+    std::shared_ptr<BorderRadiusGeometry> adjustedBorderRadius = adjustBorderRadius(rect);
+    BorderRadius* borderRadius = static_cast<BorderRadius*>(adjustedBorderRadius.get());
+    path->addRRect(convertToFlutterRRect(borderRadius->toRRect(rect)));
     return path;
 }
 
 void StadiumToRoundedRectangleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
                                                     const std::optional<TextDirection>& textDirection) const {
-    // fix me
-    // BorderRadius adjustedBorderRadius = adjustBorderRadius(rect);
-    // if (adjustedBorderRadius == BorderRadius::zero) {
-    //     canvas.drawRect(rect, paint);
-    // } else {
-    //     canvas.drawRRect(adjustedBorderRadius.toRRect(rect), paint);
-    // }
+    std::shared_ptr<BorderRadiusGeometry> adjustedBorderRadius = adjustBorderRadius(rect);
+    BorderRadius* borderRadius = static_cast<BorderRadius*>(adjustedBorderRadius.get());
+    if (*borderRadius == BorderRadius::zero) {
+        canvas.drawRect2(rect, paint);
+    } else {
+        canvas.drawRRect2(borderRadius->toRRect(rect), paint);
+    }
 }
 
 void StadiumToRoundedRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -404,8 +408,10 @@ void StadiumToRoundedRectangleBorder::paint(flutter::Canvas& canvas, const Rect&
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            // RRect borderRect = adjustBorderRadius(rect).toRRect(rect);
-            // canvas.drawRRect(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            std::shared_ptr<BorderRadiusGeometry> adjustedBorderRadius = adjustBorderRadius(rect);
+            BorderRadius* borderRadius = static_cast<BorderRadius*>(adjustedBorderRadius.get());
+            RRect borderRect = borderRadius->toRRect(rect);
+            canvas.drawRRect2(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
             break;
     }
 }
@@ -421,8 +427,11 @@ bool StadiumToRoundedRectangleBorder::operator==(const ShapeBorder& other) const
 }
 
 int StadiumToRoundedRectangleBorder::getHashCode() const {
-    // fix me
-    return 0;
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, borderRadius_.hashCode());
+    hash_combine(seed, rectilinearity_);
+    return seed;
 }
 
 std::string StadiumToRoundedRectangleBorder::toString() const {
