@@ -917,7 +917,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<TargetImageSizeCallback> getTargetSize) {
   std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
-    auto descriptor = _NativeImageDescriptor::initEncoded2(buffer.get());
+    auto descriptor = ImageDescriptor::initEncoded2(buffer.get());
     // try {
     TargetImageSize targetSize =
         getTargetSize.value()(descriptor->width(), descriptor->height());
@@ -1068,7 +1068,7 @@ double Tangent::getAngle() const {
   return -std::atan2(vector.dy(), vector.dx());
 }
 
-PathMetrics::PathMetrics(std::shared_ptr<_NativePath> path, bool forceClosed) {
+PathMetrics::PathMetrics(std::shared_ptr<Path> path, bool forceClosed) {
   auto tempPathMeasure = _PathMeasure::Create2(path.get(), forceClosed);
   _iterator = std::make_shared<PathMetricIterator>(tempPathMeasure);
 }
@@ -1087,7 +1087,7 @@ std::optional<Tangent> PathMetric::getTangentForOffset(double distance) {
   }
 }
 
-fml::RefPtr<_NativePath> PathMetric::extractPath(double start,
+fml::RefPtr<Path> PathMetric::extractPath(double start,
                                                  double end,
                                                  bool startWithMoveTo) {
   return _measure->getSegment2(contourIndex, start, end, startWithMoveTo);
@@ -1841,6 +1841,56 @@ ImmutableBuffer::fromFilePath(const std::string& path) {
     }
   });
   return future;
+}
+
+fml::RefPtr<::flutter::FragmentProgram> FragmentProgram::_fromAsset(
+    const std::string& assetKey) {
+  auto fragmentProgram = ::flutter::FragmentProgram::Create2();
+  std::string result = fragmentProgram->initFromAsset(assetKey);
+  if (!result.empty()) {
+    // TODO: Exception result;
+    return nullptr;
+  }
+  return fragmentProgram;
+}
+
+std::string debugName;
+
+std::future<fml::RefPtr<::flutter::FragmentProgram>> FragmentProgram::fromAsset(
+    const std::string& assetKey) {
+  std::string encodedKey = ImmutableBuffer::urlEncode(assetKey);
+  auto it = _shaderRegistry.find(encodedKey);
+  if (it != _shaderRegistry.end()) {
+    return std::async(std::launch::deferred,
+                      [program = it->second]() { return program; });
+  }
+
+  return std::async(std::launch::async, [encodedKey]() {
+    auto program = FragmentProgram::_fromAsset(encodedKey);
+    _shaderRegistry[encodedKey] = program;
+    return program;
+  });
+}
+
+std::unordered_map<std::string, fml::RefPtr<::flutter::FragmentProgram>>
+    FragmentProgram::_shaderRegistry = {};
+
+void FragmentProgram::_reinitializeShader(const std::string& assetKey) {
+  auto program = _shaderRegistry[assetKey];
+  if (!program) {
+    return;
+  }
+
+  std::string result = program->initFromAsset(assetKey);
+  if (!result.empty()) {
+    // TODO: Exception result;
+    return;
+  }
+}
+
+fml::RefPtr<FragmentShader> FragmentProgram::fragmentShader() {
+  return FragmentShader::Create2(fml::Ref(this), _uniformFloatCount,
+                                 _samplerCount);
 }
 
 }  // namespace keels

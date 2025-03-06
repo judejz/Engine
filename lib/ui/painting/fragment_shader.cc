@@ -54,6 +54,24 @@ Dart_Handle ReusableFragmentShader::Create(Dart_Handle wrapper,
                                    float_count);
 }
 
+fml::RefPtr<ReusableFragmentShader> ReusableFragmentShader::Create2(
+    fml::RefPtr<FragmentProgram> fragment_program,
+    int float_count_handle,
+    int sampler_count_handle) {
+  uint64_t float_count = static_cast<uint64_t>(float_count_handle);
+  uint64_t sampler_count = static_cast<uint64_t>(sampler_count_handle);
+
+  auto res = fml::MakeRefCounted<ReusableFragmentShader>(
+      fragment_program, float_count, sampler_count);
+
+  void* raw_uniform_data =
+      reinterpret_cast<void*>(res->uniform_data_->writable_data());
+
+  res->_floats = std::vector<float>(float_count);
+  std::memcpy(res->_floats.data(), raw_uniform_data, float_count * sizeof(float));
+  return res;
+}
+
 bool ReusableFragmentShader::ValidateSamplers() {
   for (auto i = 0u; i < samplers_.size(); i += 1) {
     if (samplers_[i] == nullptr) {
@@ -76,6 +94,35 @@ void ReusableFragmentShader::SetImageSampler(Dart_Handle index_handle,
   }
   if (!image->image()->isUIThreadSafe()) {
     Dart_ThrowException(tonic::ToDart("Image is not thread-safe"));
+  }
+
+  // TODO(115794): Once the DlImageSampling enum is replaced, expose the
+  //               sampling options as a new default parameter for users.
+  samplers_[index] = std::make_shared<DlImageColorSource>(
+      image->image(), DlTileMode::kClamp, DlTileMode::kClamp,
+      DlImageSampling::kNearestNeighbor, nullptr);
+  // This should be true since we already checked the image above, but
+  // we check again for sanity.
+  FML_DCHECK(samplers_[index]->isUIThreadSafe());
+
+  auto* uniform_floats =
+      reinterpret_cast<float*>(uniform_data_->writable_data());
+  uniform_floats[float_count_ + 2 * index] = image->width();
+  uniform_floats[float_count_ + 2 * index + 1] = image->height();
+}
+
+void ReusableFragmentShader::SetImageSampler2(int index_handle,
+                                              CanvasImage* image) {
+  uint64_t index = static_cast<uint64_t>(index_handle);
+  if (index >= samplers_.size()) {
+    // TODO: Exception Dart_ThrowException(tonic::ToDart("Sampler index out of
+    // bounds"));
+    return;
+  }
+  if (!image->image()->isUIThreadSafe()) {
+    // TODO: Exception Dart_ThrowException(tonic::ToDart("Image is not
+    // thread-safe"));
+    return;
   }
 
   // TODO(115794): Once the DlImageSampling enum is replaced, expose the
@@ -117,6 +164,13 @@ void ReusableFragmentShader::Dispose() {
   samplers_.clear();
   ClearDartWrapper();
 }
+
+void ReusableFragmentShader::setFloat(int index, float value) {
+  _floats[index] = value;
+}
+
+std::vector<float> ReusableFragmentShader::_kEmptyFloat32List =
+    std::vector<float>(0);
 
 ReusableFragmentShader::~ReusableFragmentShader() = default;
 

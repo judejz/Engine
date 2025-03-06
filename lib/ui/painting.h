@@ -67,14 +67,10 @@ using _CallbackWithError =
     std::function<void(T* result, const std::string* error)>;
 
 // Typedef for _Callbacker<T>
-
-// using _Callbacker = std::function<std::string(_Callback<T>)>;
 template <typename T>
 using _Callbacker = std::function<std::string(_Callback<T>)>;
 
 // Typedef for _CallbackerWithError<T>
-// using _CallbackerWithError =
-// std::function<std::string(_CallbackWithError<T>)>;
 template <typename T>
 using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
 
@@ -581,7 +577,7 @@ static std::shared_ptr<LifeStackTrace> currentStackTrace =
 
 static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
-class Image : std::enable_shared_from_this<Image>{
+class Image : std::enable_shared_from_this<Image> {
  public:
   Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
   Image(fml::RefPtr<_Image> image);
@@ -666,7 +662,6 @@ using TargetImageSizeCallback =
 TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
                                      int64_t intrinsicHeight);
 
-using _NativeImageDescriptor = ::flutter::ImageDescriptor;
 using ImageDescriptor = ::flutter::ImageDescriptor;
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
@@ -715,8 +710,6 @@ enum class PathOperation {
 
 using EngineLayer = ::flutter::EngineLayer;
 
-using _NativePath = ::flutter::CanvasPath;
-
 class Tangent {
  public:
   Tangent(const Offset& position, const Offset& vector);
@@ -734,7 +727,7 @@ using _PathMeasure = ::flutter::CanvasPathMeasure;
 
 class PathMetrics {
  public:
-  PathMetrics(std::shared_ptr<_NativePath> path, bool forceClosed);
+  PathMetrics(std::shared_ptr<Path> path, bool forceClosed);
   std::shared_ptr<PathMetricIterator> _iterator;
 };
 
@@ -748,9 +741,9 @@ class PathMetric {
   std::shared_ptr<_PathMeasure> _measure;
 
   std::optional<Tangent> getTangentForOffset(double distance);
-  fml::RefPtr<_NativePath> extractPath(double start,
-                                       double end,
-                                       bool startWithMoveTo = true);
+  fml::RefPtr<Path> extractPath(double start,
+                                double end,
+                                bool startWithMoveTo = true);
   std::string toString();
 };
 
@@ -1013,9 +1006,31 @@ class UIGradient : public Shader {  // class Gradient
                                   std::optional<std::vector<float>> colorStops);
 };
 
+// need to call the 'initWithImage2' function when creating 'ImageShader'
 using ImageShader = ::flutter::ImageShader;
 
-using FragmentProgram = ::flutter::FragmentProgram;
+class FragmentProgram : public ::flutter::FragmentProgram {
+ public:
+  std::string debugName;
+
+  static std::future<fml::RefPtr<::flutter::FragmentProgram>> fromAsset(
+      const std::string& assetKey);
+
+  static std::unordered_map<std::string,
+                            fml::RefPtr<::flutter::FragmentProgram>>
+      _shaderRegistry;
+
+  static void _reinitializeShader(const std::string& assetKey);
+
+  int _uniformFloatCount;
+  int _samplerCount;
+
+  fml::RefPtr<FragmentShader> fragmentShader();
+
+ private:
+  static fml::RefPtr<::flutter::FragmentProgram> _fromAsset(
+      const std::string& assetKey);
+};
 
 enum VertexMode { TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN };
 
@@ -1032,11 +1047,9 @@ enum ClipOp {
   INTERSECT,   // Intersect the new region from the existing region.
 };
 
-// using _NativePictureRecorder = ::flutter::PictureRecorder;
 using Canvas = ::flutter::Canvas;
-// using _NativePicture = ::flutter::Picture;
-
 using PictureRecorder = ::flutter::PictureRecorder;
+
 using Picture = ::flutter::Picture;
 using PictureEventCallback = std::function<void(const Picture&)>;
 
@@ -1093,7 +1106,6 @@ class ImmutableBuffer {
   bool _debugDisposed = false;
   bool getDebugDisposed() const { return _debugDisposed; }
 
- private:
   static std::string urlEncode(const std::string& str);
 };
 
