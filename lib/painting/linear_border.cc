@@ -184,8 +184,7 @@ void LinearBorder::drawEdge(flutter::Canvas& canvas, const Rect& rect, const Col
     } else {
         paint.setStyle(PaintingStyle::FILL);
     }
-    // dart handle call
-    // canvas.drawPath(path.get(), paint);
+    canvas.drawPath2(path.get(), paint);
 }
 
 void LinearBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {

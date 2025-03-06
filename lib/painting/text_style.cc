@@ -401,8 +401,12 @@ TextStyle TextStyle::apply(
                : std::optional<double>(
                      fontSizeFactor * (this->fontSize ? *this->fontSize : 1.0) +
                      fontSizeDelta),
-      !fontWeight.has_value() ? std::nullopt
-                 : std::make_optional<FontWeight>(FontWeight::values[std::clamp<int64_t>(fontWeight.value().getIndex() + fontWeightDelta, 0, static_cast<int64_t>(FontWeight::values.size() - 1))]),
+      !fontWeight.has_value()
+          ? std::nullopt
+          : std::make_optional<FontWeight>(
+                FontWeight::values[std::clamp<int64_t>(
+                    fontWeight.value().getIndex() + fontWeightDelta, 0,
+                    static_cast<int64_t>(FontWeight::values.size() - 1))]),
       fontStyle ? fontStyle : this->fontStyle,
       letterSpacing
           ? std::nullopt
@@ -758,7 +762,6 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
   };
 }
 
-
 bool TextStyle::operator==(const TextStyle& other) const {
   return (inherit == other.inherit) && (color == other.color) &&
          (backgroundColor == other.backgroundColor) &&
@@ -786,13 +789,14 @@ bool TextStyle::operator==(const TextStyle& other) const {
 
 UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
                                     const TextScaler& textScaler) {
-  assert((std::addressof(textScaler) == std::addressof(*TextScaler::noScaling()) ||
-          !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
+  assert(
+      (std::addressof(textScaler) == std::addressof(*TextScaler::noScaling()) ||
+       !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
   std::optional<double> fontSize = std::nullopt;
   if (this->fontSize) {
     fontSize = (textScaler == *TextScaler::noScaling())
                    ? (*this->fontSize * (*textScaleFactor))
-                    : textScaler.scale(*this->fontSize);
+                   : textScaler.scale(*this->fontSize);
   }
   std::optional<Paint> background = std::nullopt;
   if (this->background) {
@@ -822,8 +826,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<FontWeight>& fontWeight,
     const std::optional<FontStyle>& fontStyle,
     const std::optional<double>& height,
-    const std::shared_ptr<StrutStyle> strutStyle
-) const {
+    const std::shared_ptr<StrutStyle> strutStyle) const {
   assert(!maxLines || *maxLines > 0);
 
   std::optional<TextHeightBehavior> effectiveTextHeightBehavior;
@@ -837,21 +840,23 @@ ParagraphStyle TextStyle::getParagraphStyle(
   }
 
   std::optional<UIStrutStyle> scaledStrutStyle;
-  // if (strutStyle) {
-  //     scaledStrutStyle = UIStrutStyle{
-  //         strutStyle->fontFamily,
-  //         strutStyle->fontFamilyFallback,
-  //         strutStyle->fontSize ?
-  //         std::optional<double>{textScaler.scale(*strutStyle->fontSize)} :
-  //         std::nullopt, strutStyle->height, strutStyle->leading,
-  //         strutStyle->leadingDistribution,
-  //         strutStyle->fontWeight,
-  //         strutStyle->fontStyle,
-  //         strutStyle->forceStrutHeight};
-  // }
+  if (strutStyle) {
+    scaledStrutStyle = UIStrutStyle{
+        strutStyle->fontFamily,
+        strutStyle->fontFamilyFallback_,
+        strutStyle->fontSize
+            ? std::optional<double>{textScaler->scale((strutStyle->fontSize.value_or(0.0)))}
+            : std::nullopt,
+        strutStyle->height,
+        strutStyle->leadingDistribution,
+        strutStyle->leading,
+        strutStyle->fontWeight,
+        strutStyle->fontStyle,
+        strutStyle->forceStrutHeight};
+  }
 
   // Scale fontSize appropriately
-    double finalFontSize = textScaler->scale(
+  double finalFontSize = textScaler->scale(
       fontSize.value_or(this->fontSize.value_or(kDefaultFontSize)));
 
   return ParagraphStyle(
@@ -861,8 +866,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
       fontWeight.value_or(
           this->fontWeight.value_or(FontWeight(FontWeight::w100))),
       fontStyle.value_or(this->fontStyle.value_or(FontStyle{})),
-      scaledStrutStyle,
-      ellipsis, locale);
+      scaledStrutStyle, ellipsis, locale);
 }
 
 RenderComparison TextStyle::compareTo(const TextStyle& other) const {
@@ -962,6 +966,6 @@ std::string TextStyle::toStringShort() const {
 
 // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
 void TextStyle::debugFillProperties(DiagnosticPropertiesBuilder& properties,
-                                    const std::string &prefix) {}
+                                    const std::string& prefix) {}
 
 }  // namespace keels
