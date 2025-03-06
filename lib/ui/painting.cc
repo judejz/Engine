@@ -1843,4 +1843,54 @@ ImmutableBuffer::fromFilePath(const std::string& path) {
   return future;
 }
 
+fml::RefPtr<::flutter::FragmentProgram> FragmentProgram::_fromAsset(
+    const std::string& assetKey) {
+  auto fragmentProgram = ::flutter::FragmentProgram::Create2();
+  std::string result = fragmentProgram->initFromAsset(assetKey);
+  if (!result.empty()) {
+    // TODO: Exception result;
+    return nullptr;
+  }
+  return fragmentProgram;
+}
+
+std::string debugName;
+
+std::future<fml::RefPtr<::flutter::FragmentProgram>> FragmentProgram::fromAsset(
+    const std::string& assetKey) {
+  std::string encodedKey = ImmutableBuffer::urlEncode(assetKey);
+  auto it = _shaderRegistry.find(encodedKey);
+  if (it != _shaderRegistry.end()) {
+    return std::async(std::launch::deferred,
+                      [program = it->second]() { return program; });
+  }
+
+  return std::async(std::launch::async, [encodedKey]() {
+    auto program = FragmentProgram::_fromAsset(encodedKey);
+    _shaderRegistry[encodedKey] = program;
+    return program;
+  });
+}
+
+std::unordered_map<std::string, fml::RefPtr<::flutter::FragmentProgram>>
+    FragmentProgram::_shaderRegistry = {};
+
+void FragmentProgram::_reinitializeShader(const std::string& assetKey) {
+  auto program = _shaderRegistry[assetKey];
+  if (!program) {
+    return;
+  }
+
+  std::string result = program->initFromAsset(assetKey);
+  if (!result.empty()) {
+    // TODO: Exception result;
+    return;
+  }
+}
+
+fml::RefPtr<FragmentShader> FragmentProgram::fragmentShader() {
+  return FragmentShader::Create2(fml::Ref(this), _uniformFloatCount,
+                                 _samplerCount);
+}
+
 }  // namespace keels
