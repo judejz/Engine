@@ -8,6 +8,7 @@
 #include <functional>
 #include <iostream>
 #include <stdexcept>
+#include "flutter/lib/ui/text_glyphinfo.h"
 namespace keels {
 class ImageConfiguration {
 public:
@@ -15,16 +16,16 @@ public:
         std::optional<std::string> bundle = std::nullopt,
         std::optional<double> devicePixelRatio = std::nullopt,
         std::optional<std::string> locale = std::nullopt,
-        std::optional<std::string> textDirection = std::nullopt,
-        std::optional<std::pair<int, int>> size = std::nullopt,
+        std::optional<TextDirection> textDirection = std::nullopt,
+        std::optional<Size> size = std::nullopt,
         std::optional<std::string> platform = std::nullopt
     );
 
     std::optional<std::string> bundle;
     std::optional<double> devicePixelRatio;
     std::optional<std::string> locale;
-    std::optional<std::string> textDirection;
-    std::optional<std::pair<int, int>> size;
+    std::optional<TextDirection> textDirection;
+    std::optional<Size> size;
     std::optional<std::string> platform;
 
     static const ImageConfiguration empty;

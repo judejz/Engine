@@ -837,6 +837,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
   }
 
   std::optional<UIStrutStyle> scaledStrutStyle;
+  // TODO gx 待完善
   // if (strutStyle) {
   //     scaledStrutStyle = UIStrutStyle{
   //         strutStyle->fontFamily,
