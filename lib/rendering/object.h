@@ -50,10 +50,10 @@ public:
     virtual ~Constraints() = default;
 
     // Whether there is exactly one size possible given these constraints
-    bool isTight() const { return tight_; };
+    virtual bool isTight() const { return tight_; };
 
     // Whether the constraint is expressed in a consistent manner
-    bool isNormalized() const { return normalized_; };
+    virtual bool isNormalized() const { return normalized_; };
 
     // Asserts that the constraints are valid
     virtual bool debugAssertIsValid(
