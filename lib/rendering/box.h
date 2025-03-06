@@ -280,7 +280,7 @@ public:
     bool hasTightHeight() const;
 
     /// Whether there is exactly one size that satisfies the constraints.
-    bool isTight() const;
+    bool isTight() const override;
 
     /// Whether there is an upper bound on the maximum width.
     ///
@@ -364,7 +364,7 @@ public:
     /// normalized and have undefined behavior when they are not. In
     /// debug mode, many of these APIs will assert if the constraints
     /// are not normalized.
-    bool isNormalized() const;
+    bool isNormalized() const override;
 
     // [TODO]: debug is not supported for now
     // override bool debugAssertIsValid
