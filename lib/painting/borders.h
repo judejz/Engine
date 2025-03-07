@@ -112,6 +112,9 @@ public:
 
 
     virtual std::string toString() const;
+    virtual size_t getHashCode() const{
+        return  0;
+    };
 
     // These *should* be virtual, even if the base class doesn't define them.
     // Derived classes will want to override them.

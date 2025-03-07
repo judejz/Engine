@@ -84,6 +84,9 @@ EdgeInsets EdgeInsets::symmetric(double vertical, double horizontal) {
 EdgeInsets EdgeInsets::all(double value) {
     return EdgeInsets(value);
 }
+
+const EdgeInsets EdgeInsets::zero = EdgeInsets(0.0, 0.0, 0.0, 0.0);
+
 // EdgeInsets EdgeInsets::fromWindowPadding(WindowPadding padding, double devicePixelRatio) {
 //     return EdgeInsets::fromViewPadding(padding, devicePixelRatio);
 // }
@@ -237,6 +240,12 @@ Rect EdgeInsets::deflateRect(const Rect& rect) const {
 EdgeInsets EdgeInsets::copyWith(double left, double top, double right, double bottom) const {
     return EdgeInsets(left, top, right, bottom);
 }
+
+std::shared_ptr<EdgeInsets> EdgeInsets::lerp(std::shared_ptr<EdgeInsets> a, std::shared_ptr<EdgeInsets> b, double t){
+    // TODO FIXME: Implement lerp
+    return nullptr; // Placeholder
+}
+
 
 EdgeInsetsDirectional::EdgeInsetsDirectional(double start, double top, double end, double bottom)
     : start_(start), top_(top), end_(end), bottom_(bottom) {}

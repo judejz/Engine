@@ -118,7 +118,7 @@ bool ContinuousRectangleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherContinuous.side_ && borderRadius_ == otherContinuous.borderRadius_;
 }
 
-int ContinuousRectangleBorder::getHashCode() const {
+size_t ContinuousRectangleBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     hash_combine(seed, borderRadius_.hashCode());

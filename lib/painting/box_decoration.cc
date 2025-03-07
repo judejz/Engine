@@ -1,5 +1,5 @@
 #include "box_decoration.h"
-#include "lib/ui/tools.h"
+#include "flutter/lib/ui/tools.h"
 #include <cmath>
 #include <cassert>
 
@@ -94,7 +94,7 @@ bool BoxDecoration::isComplex() const {
     return boxShadow_.has_value();
 }
 
-std::shared_ptr<Decoration> BoxDecoration::lerpFrom(const std::shared_ptr<Decoration>& a, double t) const {
+std::shared_ptr<Decoration> BoxDecoration::lerpFrom(const std::shared_ptr<Decoration>& a, double t) {
     if (!a) {
         return scale(t);
     }
@@ -104,7 +104,7 @@ std::shared_ptr<Decoration> BoxDecoration::lerpFrom(const std::shared_ptr<Decora
     return Decoration::lerpFrom(a, t);
 }
 
-std::shared_ptr<Decoration> BoxDecoration::lerpTo(const std::shared_ptr<Decoration>& b, double t) const {
+std::shared_ptr<Decoration> BoxDecoration::lerpTo(const std::shared_ptr<Decoration>& b, double t) {
     if (!b) {
         return scale(1.0 - t);
     }
@@ -326,6 +326,10 @@ void _BoxDecorationPainter::paintBackgroundImage(flutter::Canvas& canvas, const 
       }
     }
     imagePainter_->paint(canvas, rect, clipPath, configuration);
+}
+
+DecorationType BoxDecoration::getType() const {
+  return DecorationType::BOX_DECORATION;
 }
 
 } // namespace keels
