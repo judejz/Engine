@@ -26,24 +26,11 @@ IMPLEMENT_WRAPPERTYPEINFO(ui, ImmutableBuffer);
 
 ImmutableBuffer::~ImmutableBuffer() {}
 
-Dart_Handle ImmutableBuffer::init(Dart_Handle buffer_handle,
-                                  Dart_Handle data,
-                                  Dart_Handle callback_handle) {
-  if (!Dart_IsClosure(callback_handle)) {
-    return tonic::ToDart("Callback must be a function");
-  }
-
-  tonic::Uint8List dataList = tonic::Uint8List(data);
-  auto sk_data = MakeSkDataWithCopy(dataList.data(), dataList.num_elements());
-  dataList.Release();
-  auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-  buffer->AssociateWithDartWrapper(buffer_handle);
-  tonic::DartInvoke(callback_handle, {Dart_TypeVoid()});
-
-  return Dart_Null();
+fml::RefPtr<ImmutableBuffer> ImmutableBuffer::Create(int length) {
+  return fml::MakeRefCounted<ImmutableBuffer>(length);
 }
 
-std::string ImmutableBuffer::init2(const std::vector<uint8_t>& data,
+std::string ImmutableBuffer::init(const std::vector<uint8_t>& data,
                                    std::function<void(void)> callback) {
   auto sk_data = MakeSkDataWithCopy((void*)(data.data()), data.size());
   auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
@@ -51,83 +38,7 @@ std::string ImmutableBuffer::init2(const std::vector<uint8_t>& data,
   return "";
 }
 
-Dart_Handle ImmutableBuffer::initFromAsset(Dart_Handle raw_buffer_handle,
-                                           Dart_Handle asset_name_handle,
-                                           Dart_Handle callback_handle) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  if (!Dart_IsClosure(callback_handle)) {
-    return tonic::ToDart("Callback must be a function");
-  }
-
-  uint8_t* chars = nullptr;
-  intptr_t asset_length = 0;
-  Dart_Handle result =
-      Dart_StringToUTF8(asset_name_handle, &chars, &asset_length);
-  if (Dart_IsError(result)) {
-    return tonic::ToDart("Asset name must be valid UTF8");
-  }
-
-  std::string asset_name = std::string{reinterpret_cast<const char*>(chars),
-                                       static_cast<size_t>(asset_length)};
-
-  auto* dart_state = UIDartState::Current();
-  auto ui_task_runner = dart_state->GetTaskRunners().GetUITaskRunner();
-  auto* buffer_callback_ptr =
-      new tonic::DartPersistentValue(dart_state, callback_handle);
-  auto* buffer_handle_ptr =
-      new tonic::DartPersistentValue(dart_state, raw_buffer_handle);
-  auto asset_manager = UIDartState::Current()
-                           ->platform_configuration()
-                           ->client()
-                           ->GetAssetManager();
-
-  auto ui_task = fml::MakeCopyable(
-      [buffer_callback_ptr, buffer_handle_ptr](const sk_sp<SkData>& sk_data,
-                                               size_t buffer_size) mutable {
-        std::unique_ptr<tonic::DartPersistentValue> buffer_handle(
-            buffer_handle_ptr);
-        std::unique_ptr<tonic::DartPersistentValue> buffer_callback(
-            buffer_callback_ptr);
-
-        auto dart_state = buffer_callback->dart_state().lock();
-        if (!dart_state) {
-          return;
-        }
-        tonic::DartState::Scope scope(dart_state);
-
-        if (!sk_data) {
-          // -1 is used as a sentinel that the file could not be opened.
-          tonic::DartInvoke(buffer_callback->Get(), {tonic::ToDart(-1)});
-          return;
-        }
-        auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-        buffer->AssociateWithDartWrapper(buffer_handle->Get());
-        tonic::DartInvoke(buffer_callback->Get(), {tonic::ToDart(buffer_size)});
-      });
-
-  dart_state->GetConcurrentTaskRunner()->PostTask(
-      [asset_name = std::move(asset_name),
-       asset_manager = std::move(asset_manager),
-       ui_task_runner = std::move(ui_task_runner), ui_task] {
-        std::unique_ptr<fml::Mapping> mapping =
-            asset_manager->GetAsMapping(asset_name);
-
-        sk_sp<SkData> sk_data;
-        size_t buffer_size = 0;
-        if (mapping != nullptr) {
-          buffer_size = mapping->GetSize();
-          const void* bytes = static_cast<const void*>(mapping->GetMapping());
-          sk_data = MakeSkDataWithCopy(bytes, buffer_size);
-        }
-        ui_task_runner->PostTask(
-            [sk_data = std::move(sk_data), ui_task = ui_task, buffer_size]() {
-              ui_task(sk_data, buffer_size);
-            });
-      });
-  return Dart_Null();
-}
-
-std::string ImmutableBuffer::initFromAsset2(std::string asset_name,
+std::string ImmutableBuffer::initFromAsset(std::string asset_name,
                                             std::function<void(int)> callback) {
   auto context = ::keels::PlatformDispatcher::instance().context();
   auto ui_task_runner = context->task_runners.GetUITaskRunner();
@@ -170,77 +81,7 @@ std::string ImmutableBuffer::initFromAsset2(std::string asset_name,
   return "";
 }
 
-Dart_Handle ImmutableBuffer::initFromFile(Dart_Handle raw_buffer_handle,
-                                          Dart_Handle file_path_handle,
-                                          Dart_Handle callback_handle) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  if (!Dart_IsClosure(callback_handle)) {
-    return tonic::ToDart("Callback must be a function");
-  }
-
-  uint8_t* chars = nullptr;
-  intptr_t file_path_length = 0;
-  Dart_Handle result =
-      Dart_StringToUTF8(file_path_handle, &chars, &file_path_length);
-  if (Dart_IsError(result)) {
-    return tonic::ToDart("File path must be valid UTF8");
-  }
-
-  std::string file_path = std::string{reinterpret_cast<const char*>(chars),
-                                      static_cast<size_t>(file_path_length)};
-
-  auto* dart_state = UIDartState::Current();
-  auto ui_task_runner = dart_state->GetTaskRunners().GetUITaskRunner();
-  auto* buffer_callback_ptr =
-      new tonic::DartPersistentValue(dart_state, callback_handle);
-  auto* buffer_handle_ptr =
-      new tonic::DartPersistentValue(dart_state, raw_buffer_handle);
-
-  auto ui_task = fml::MakeCopyable(
-      [buffer_callback_ptr, buffer_handle_ptr](const sk_sp<SkData>& sk_data,
-                                               size_t buffer_size) mutable {
-        std::unique_ptr<tonic::DartPersistentValue> buffer_handle(
-            buffer_handle_ptr);
-        std::unique_ptr<tonic::DartPersistentValue> buffer_callback(
-            buffer_callback_ptr);
-        auto dart_state = buffer_callback->dart_state().lock();
-        if (!dart_state) {
-          return;
-        }
-        tonic::DartState::Scope scope(dart_state);
-
-        if (!sk_data) {
-          // -1 is used as a sentinel that the file could not be opened.
-          tonic::DartInvoke(buffer_callback->Get(), {tonic::ToDart(-1)});
-          return;
-        }
-        auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-        buffer->AssociateWithDartWrapper(buffer_handle->Get());
-        tonic::DartInvoke(buffer_callback->Get(), {tonic::ToDart(buffer_size)});
-      });
-
-  dart_state->GetConcurrentTaskRunner()->PostTask(
-      [file_path = std::move(file_path),
-       ui_task_runner = std::move(ui_task_runner), ui_task] {
-        auto mapping = std::make_unique<fml::FileMapping>(fml::OpenFile(
-            file_path.c_str(), false, fml::FilePermission::kRead));
-
-        sk_sp<SkData> sk_data;
-        size_t buffer_size = 0;
-        if (mapping->IsValid()) {
-          buffer_size = mapping->GetSize();
-          const void* bytes = static_cast<const void*>(mapping->GetMapping());
-          sk_data = MakeSkDataWithCopy(bytes, buffer_size);
-        }
-        ui_task_runner->PostTask(
-            [sk_data = std::move(sk_data), ui_task = ui_task, buffer_size]() {
-              ui_task(sk_data, buffer_size);
-            });
-      });
-  return Dart_Null();
-}
-
-std::string ImmutableBuffer::initFromFile2(std::string file_path,
+std::string ImmutableBuffer::initFromFile(std::string file_path,
                                            std::function<void(int)> callback) {
   auto context = ::keels::PlatformDispatcher::instance().context();
   auto ui_task_runner = context->task_runners.GetUITaskRunner();

@@ -29,9 +29,7 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   ImmutableBuffer(int length) : _length(length) {};
   ~ImmutableBuffer() override;
 
-  static fml::RefPtr<ImmutableBuffer> Create(int length) {
-    return fml::MakeRefCounted<ImmutableBuffer>(length);
-  }
+  static fml::RefPtr<ImmutableBuffer> Create(int length);
 
   /// Initializes a new ImmutableData from a Dart Uint8List.
   ///
@@ -42,11 +40,7 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   ///
   /// `callback_handle` is expected to be a void callback to signal when the
   /// copy has completed.
-  static Dart_Handle init(Dart_Handle buffer_handle,
-                          Dart_Handle data,
-                          Dart_Handle callback_handle);
-
-  static std::string init2(const std::vector<uint8_t>& data,
+  static std::string init(const std::vector<uint8_t>& data,
                            std::function<void(void)> callback);
 
   /// Initializes a new ImmutableData from an asset matching a provided
@@ -60,10 +54,7 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   ///
   /// The second indexed argument is expected to be a void callback to signal
   /// when the copy has completed.
-  static Dart_Handle initFromAsset(Dart_Handle buffer_handle,
-                                   Dart_Handle asset_name_handle,
-                                   Dart_Handle callback_handle);
-  static std::string initFromAsset2(std::string asset_name,
+  static std::string initFromAsset(std::string asset_name,
                                     std::function<void(int)> callback);
 
   /// Initializes a new ImmutableData from an File path.
@@ -76,10 +67,7 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
   ///
   /// The second indexed argument is expected to be a void callback to signal
   /// when the copy has completed.
-  static Dart_Handle initFromFile(Dart_Handle buffer_handle,
-                                  Dart_Handle file_path_handle,
-                                  Dart_Handle callback_handle);
-  static std::string initFromFile2(std::string file_path,
+  static std::string initFromFile(std::string file_path,
                                    std::function<void(int)> callback);
 
   /// The length of the data in bytes.

@@ -24,24 +24,14 @@ class CanvasPathMeasure : public RefCountedDartWrappable<CanvasPathMeasure> {
 
  public:
   ~CanvasPathMeasure() override;
-  static void Create(Dart_Handle wrapper,
-                     const CanvasPath* path,
-                     bool forceClosed);
-  static fml::RefPtr<CanvasPathMeasure> Create2(const CanvasPath* path,
+  static fml::RefPtr<CanvasPathMeasure> Create(const CanvasPath* path,
                                                 bool forceClosed);
 
   void setPath(const CanvasPath* path, bool isClosed);
   double getLength(int contour_index);
-  tonic::Float32List getPosTan(int contour_index, double distance);
-  std::vector<float> getPosTan2(int contour_index, double distance);
+  std::vector<float> getPosTan(int contour_index, double distance);
 
-  void getSegment(Dart_Handle path_handle,
-                  int contour_index,
-                  double start_d,
-                  double stop_d,
-                  bool start_with_move_to);
-
-  fml::RefPtr<CanvasPath> getSegment2(int contour_index,
+  fml::RefPtr<CanvasPath> getSegment(int contour_index,
                                       double start_d,
                                       double stop_d,
                                       bool start_with_move_to);

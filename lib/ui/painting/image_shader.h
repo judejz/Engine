@@ -22,15 +22,9 @@ class ImageShader : public Shader {
 
  public:
   ~ImageShader() override;
-  static void Create(Dart_Handle wrapper);
-  static fml::RefPtr<ImageShader> Create2();
+  static fml::RefPtr<ImageShader> Create();
 
-  Dart_Handle initWithImage(CanvasImage* image,
-                            DlTileMode tmx,
-                            DlTileMode tmy,
-                            int filter_quality_index,
-                            Dart_Handle matrix_handle);
-  std::string initWithImage2(CanvasImage* image,
+  std::string initWithImage(CanvasImage* image,
                              int tmx,
                              int tmy,
                              int filter_quality_index,

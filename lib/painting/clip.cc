@@ -20,7 +20,7 @@ namespace keels {
             case Clip::ANTI_ALIAS_WITH_SAVE_LAYER: {
                 canvasClipCall(true);
                 ::keels::Paint paint;
-                getCanvas().saveLayer2(bounds, paint);
+                getCanvas().saveLayer(bounds, paint);
                 break;
             }
         }
@@ -49,7 +49,7 @@ namespace keels {
         const VoidCallback& painter
     ) {
         clipAndPaint([&](bool doAntiAlias) {
-            getCanvas().clipRRect2(rrect, doAntiAlias);
+            getCanvas().clipRRect(rrect, doAntiAlias);
         }, clipBehavior, bounds, painter);
     }
     
