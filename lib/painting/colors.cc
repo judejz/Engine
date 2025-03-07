@@ -169,4 +169,43 @@ bool HSLColor::operator==(const HSLColor& other) const {
            lightness == other.lightness;
 }
 
+ColorProperty::ColorProperty(std::string name,
+                             Color value,
+                             bool showName,
+                             std::optional<Color> defaultValue,
+                             DiagnosticsTreeStyle style,
+                             DiagnosticLevel level)
+    : DiagnosticsProperty<Color>(name,
+                                 std::move(value),
+                                 std::nullopt,
+                                 std::nullopt,
+                                 std::nullopt,
+                                 showName,
+                                 true,
+                                 std::move(defaultValue),
+                                 std::nullopt,
+                                 false,
+                                 std::nullopt,
+                                 false,
+                                 true,
+                                 true,
+                                 style,
+                                 level) {}
+
+std::map<std::string, std::optional<std::any>> ColorProperty::toJsonMap(
+    const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate) {
+  auto json = DiagnosticsProperty<Color>::toJsonMap(delegate);
+  if (getValue().has_value()){
+    std::map<std::string, int64_t> valueProperties = {
+        {"red", static_cast<int64_t>(value.getRed())},
+        {"green", static_cast<int64_t>(value.getGreen())},
+        {"blue", static_cast<int64_t>(value.getBlue())},
+        {"alpha", static_cast<int64_t>(value.getAlpha())}};
+    json["valueProperties"] = valueProperties;
+  } else {
+    json["valueProperties"] = std::nullopt;
+  }
+  return json;
+}
+
 } // namespace keels

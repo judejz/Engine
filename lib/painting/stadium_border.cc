@@ -2,7 +2,7 @@
 #include "circle_border.h"
 #include "rounded_rectangle_border.h"
 #include <flutter/lib/base/lerp.h> // For lerpDouble
-#include "lib/ui/tools.h"
+#include "flutter/lib/ui/tools.h"
 #include "gradient.h"
 #include <sstream>
 #include <cmath>
@@ -110,7 +110,7 @@ bool StadiumBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherStadium.side_;
 }
 
-int StadiumBorder::getHashCode() const {
+size_t StadiumBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     return seed;
@@ -267,7 +267,7 @@ bool StadiumToCircleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherStadiumToCircle.side_ && circularity_ == otherStadiumToCircle.circularity_;
 }
 
-int StadiumToCircleBorder::getHashCode() const {
+size_t StadiumToCircleBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     hash_combine(seed, circularity_);
@@ -426,7 +426,7 @@ bool StadiumToRoundedRectangleBorder::operator==(const ShapeBorder& other) const
            rectilinearity_ == otherStadiumToRounded.rectilinearity_;
 }
 
-int StadiumToRoundedRectangleBorder::getHashCode() const {
+size_t StadiumToRoundedRectangleBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     hash_combine(seed, borderRadius_.hashCode());
