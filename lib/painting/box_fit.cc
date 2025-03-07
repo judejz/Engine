@@ -8,11 +8,11 @@ FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSiz
 
     Size sourceSize, destinationSize;
     switch (fit) {
-        case BoxFit::fill:
+        case BoxFit::FILL:
             sourceSize = inputSize;
             destinationSize = outputSize;
             break;
-        case BoxFit::contain:
+        case BoxFit::CONTAIN:
             sourceSize = inputSize;
             if (outputSize.width() / outputSize.height() > sourceSize.width() / sourceSize.height()) {
                 destinationSize = Size(sourceSize.width() * outputSize.height() / sourceSize.height(), outputSize.height());
@@ -20,7 +20,7 @@ FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSiz
                 destinationSize = Size(outputSize.width(), sourceSize.height() * outputSize.width() / sourceSize.width());
             }
             break;
-        case BoxFit::cover:
+        case BoxFit::COVER:
             if (outputSize.width() / outputSize.height() > inputSize.width() / inputSize.height()) {
                 sourceSize = Size(inputSize.width(), inputSize.width() * outputSize.height() / outputSize.width());
             } else {
@@ -28,7 +28,7 @@ FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSiz
             }
             destinationSize = outputSize;
             break;
-        case BoxFit::fitWidth:
+        case BoxFit::FIT_WIDTH:
             if (outputSize.width() / outputSize.height() > inputSize.width() / inputSize.height()) {
                 // Like "cover"
                 sourceSize = Size(inputSize.width(), inputSize.width() * outputSize.height() / outputSize.width());
@@ -39,7 +39,7 @@ FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSiz
                 destinationSize = Size(outputSize.width(), sourceSize.height() * outputSize.width() / sourceSize.width());
             }
             break;
-        case BoxFit::fitHeight:
+        case BoxFit::FIT_HEIGHT:
             if (outputSize.width() / outputSize.height() > inputSize.width() / inputSize.height()) {
                 // Like "contain"
                 sourceSize = inputSize;
@@ -50,11 +50,11 @@ FittedSizes applyBoxFit(BoxFit fit, const Size& inputSize, const Size& outputSiz
                 destinationSize = outputSize;
             }
             break;
-        case BoxFit::none:
+        case BoxFit::NONE:
             sourceSize = Size(std::min(inputSize.width(), outputSize.width()), std::min(inputSize.height(), outputSize.height()));
             destinationSize = sourceSize;
             break;
-        case BoxFit::scaleDown:
+        case BoxFit::SCALE_DOWN:
             sourceSize = inputSize;
             destinationSize = inputSize;
             double aspectRatio = inputSize.width() / inputSize.height();

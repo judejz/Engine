@@ -17,7 +17,7 @@ bool LinearBorderEdge::operator==(const LinearBorderEdge& other) const {
     return size_ == other.size_ && alignment_ == other.alignment_;
 }
 
-int LinearBorderEdge::getHashCode() const {
+size_t LinearBorderEdge::getHashCode() const {
     std::hash<double> doubleHasher;
     return doubleHasher(size_) ^ doubleHasher(alignment_);
 }
@@ -240,7 +240,7 @@ bool LinearBorder::operator==(const ShapeBorder& other) const {
            ((!bottom_ && !otherLinear.bottom_) || (bottom_ && otherLinear.bottom_ && *bottom_ == *otherLinear.bottom_));
 }
 
-int LinearBorder::getHashCode() const {
+size_t LinearBorder::getHashCode() const {
     // fie me, it will be modified
     std::hash<int> intHasher;
     return intHasher(static_cast<int>(side_.width_)) ^

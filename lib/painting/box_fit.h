@@ -9,13 +9,13 @@
 
 namespace keels {
 enum class BoxFit {
-    fill,
-    contain,
-    cover,
-    fitWidth,
-    fitHeight,
-    none,
-    scaleDown
+  FILL,
+  CONTAIN,
+  COVER,
+  FIT_WIDTH,
+  FIT_HEIGHT,
+  NONE,
+  SCALE_DOWN
 };
 
 class FittedSizes {

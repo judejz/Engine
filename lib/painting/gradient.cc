@@ -87,7 +87,7 @@ namespace keels {
 
     std::optional<Matrix4> GradientRotation::transform(
         const Rect& bounds,
-        std::optional<TextDirection> textDirection
+        TextDirection textDirection
     ) const {
         const double sinRadians = std::sin(radians_);
         const double oneMinusCosRadians = 1 - std::cos(radians_);
@@ -173,7 +173,7 @@ namespace keels {
         return result;
     }
 
-    std::optional<std::array<std::array<double, 4>, 4>> Gradient::ResolveTransform(const Rect& bounds, std::optional<TextDirection> textDirection) const {
+    std::optional<std::array<std::array<double, 4>, 4>> Gradient::ResolveTransform(const Rect& bounds, TextDirection textDirection) const {
         if (transform) {
             std::optional<Matrix4> result = transform->transform(bounds, textDirection);
             if (result) {
@@ -189,6 +189,18 @@ namespace keels {
         return std::nullopt;
     }
 
+    std::shared_ptr<Gradient> Gradient::linear(
+        Offset from,
+        Offset to,
+        const std::vector<Color>& colors,
+        const std::vector<double>& colorStops,
+        TileMode tileMode,
+        const std::array<double, 16>& matrix4) {
+      // TODO FIXME 临时定义，待完善
+      //   Gradient gradient(colors, colorStops);
+      return std::make_shared<LinearGradient>();
+    }
+
     LinearGradient::LinearGradient(
         std::shared_ptr<AlignmentGeometry> begin,
         std::shared_ptr<AlignmentGeometry> end,
@@ -201,10 +213,10 @@ namespace keels {
 
 
     std::unique_ptr<flutter::Shader> LinearGradient::createShader(const Rect& rect,
-        std::optional<TextDirection> textDirection) {
-        if (textDirection) { 
-            const auto startPoint = begin->resolve(*textDirection).withinRect(rect);
-            const auto endPoint = end->resolve(*textDirection).withinRect(rect);
+        TextDirection textDirection) {
+            if (textDirection!=TextDirection::UNSET) { 
+            const auto startPoint = begin->resolve(textDirection).withinRect(rect);
+            const auto endPoint = end->resolve(textDirection).withinRect(rect);
                 // TOOD 待适配 lib/ui/painting/gradient类的linear方法的实现，dart源码如下
             // return ui.Gradient.linear(
             //     begin.resolve(textDirection).withinRect(rect),
@@ -267,10 +279,12 @@ namespace keels {
         if (!otherLinearA && !otherLinearB) return nullptr;
 
         if (!otherLinearA) {
-            return std::make_unique<LinearGradient>(*static_cast<LinearGradient*>(otherLinearB->scale(t).release()));
+            auto scaledShader = otherLinearB->scale(t);
+            return std::unique_ptr<LinearGradient>(static_cast<LinearGradient*>(scaledShader.release()));
         }
         if (!otherLinearB) {
-            return std::make_unique<LinearGradient>(*static_cast<LinearGradient*>(otherLinearA->scale(t).release()));
+            auto scaledShader = otherLinearA->scale(t);
+            return std::unique_ptr<LinearGradient>(static_cast<LinearGradient*>(scaledShader.release()));
         }
     
         const auto interpolated = interpolateColorsAndStops(
@@ -288,22 +302,26 @@ namespace keels {
         );
     }
     
-    bool LinearGradient::operator==(const LinearGradient& other) const {
+    bool LinearGradient::operator==(const Gradient& other) const {
         if (this == &other) {
             return true;
         }
         if (other.getType() != GradientType::LinearGradientType) {
             return false;
         }
+        const LinearGradient* otherLine = static_cast<const LinearGradient*>(&other);
+        if (!otherLine) {
+            return false;
+        }
         return 
-            begin == other.begin &&
-            end == other.end &&
-            tileMode == other.tileMode &&
-            (transform == other.transform) && 
-            (colors.size() == other.colors.size()) &&
-            std::equal(colors.begin(), colors.end(), other.colors.begin(),
+            begin == otherLine->begin &&
+            end == otherLine->end &&
+            tileMode == otherLine->tileMode &&
+            (transform == otherLine->transform) && 
+            (colors.size() == otherLine->colors.size()) &&
+            std::equal(colors.begin(), colors.end(), otherLine->colors.begin(),
                 [](const Color& a, const Color& b) { return a == b; }) &&
-            (stops == other.stops);
+            (stops == otherLine->stops);
     }
 
     size_t LinearGradient::hashCode() const {
@@ -365,9 +383,9 @@ namespace keels {
         focalRadius(focalRadius) {}
 
     std::unique_ptr<flutter::Shader> RadialGradient::createShader(const Rect& rect,
-        std::optional<TextDirection> textDirection) {
-        if (textDirection) { 
-            const auto centerPoint = center->resolve(*textDirection).withinRect(rect);
+        TextDirection textDirection) {
+        if (textDirection!=TextDirection::UNSET) { 
+            const auto centerPoint = center->resolve(textDirection).withinRect(rect);
             // TOOD 待适配 lib/ui/painting/gradient类的radial方法的实现，dart源码如下
             // return ui.Gradient.radial(
             //     center.resolve(textDirection).withinRect(rect),
@@ -434,10 +452,12 @@ namespace keels {
         if (!otherLinearA && !otherLinearB) return nullptr;
 
         if (!otherLinearA) {
-            return std::make_unique<RadialGradient>(*static_cast<RadialGradient*>(otherLinearB->scale(t).release()));
+            auto scaledShader = otherLinearB->scale(t);
+            return std::unique_ptr<RadialGradient>(static_cast<RadialGradient*>(scaledShader.release()));
         }
         if (!otherLinearB) {
-            return std::make_unique<RadialGradient>(*static_cast<RadialGradient*>(otherLinearA->scale(t).release()));
+            auto scaledShader = otherLinearA->scale(t);
+            return std::unique_ptr<RadialGradient>(static_cast<RadialGradient*>(scaledShader.release()));
         }
     
         const auto interpolated = interpolateColorsAndStops(
@@ -456,26 +476,29 @@ namespace keels {
             std::max(0.0, lerpDouble(otherLinearA->focalRadius, otherLinearB->focalRadius, t))
         );
     }
-    
-    bool RadialGradient::operator==(const RadialGradient& other) const {
+
+    bool RadialGradient::operator==(const Gradient& other) const {
         if (this == &other) {
             return true;
         }
         if (other.getType() != GradientType::RadialGradientType) {
             return false;
         }
+        const RadialGradient* otherLine = static_cast<const RadialGradient*>(&other);
+        if (!otherLine) {
+            return false;
+        }
         return 
-            center == other.center &&
-            radius == other.radius &&
-            tileMode == other.tileMode &&
-            (transform == other.transform) && 
-            (colors.size() == other.colors.size()) &&
-            std::equal(colors.begin(), colors.end(), other.colors.begin(),
+            center ==otherLine->center &&
+            radius ==otherLine->radius &&
+            tileMode ==otherLine->tileMode &&
+            (transform ==otherLine->transform) && 
+            (colors.size() ==otherLine->colors.size()) &&
+            std::equal(colors.begin(), colors.end(),otherLine->colors.begin(),
                 [](const Color& a, const Color& b) { return a == b; }) &&
-            (stops == other.stops) &&
-            focal == other.focal &&
-            focalRadius == other.focalRadius;
-
+            (stops ==otherLine->stops) &&
+            focal ==otherLine->focal &&
+            focalRadius ==otherLine->focalRadius;
     }
 
     size_t RadialGradient::hashCode() const {
@@ -581,9 +604,9 @@ namespace keels {
         tileMode(tileMode){}
 
     std::unique_ptr<flutter::Shader> SweepGradient::createShader(const Rect& rect,
-        std::optional<TextDirection> textDirection) {
-        if (textDirection) { 
-            const auto centerPoint = center->resolve(*textDirection).withinRect(rect);
+        TextDirection textDirection) {
+            if (textDirection!=TextDirection::UNSET) { 
+            const auto centerPoint = center->resolve(textDirection).withinRect(rect);
             // TOOD 待适配 lib/ui/painting/gradient类的sweep方法的实现，dart源码如下
             // return ui.Gradient.sweep(
             //     center.resolve(textDirection).withinRect(rect),
@@ -647,10 +670,12 @@ namespace keels {
         if (!otherLinearA && !otherLinearB) return nullptr;
 
         if (!otherLinearA) {
-            return std::make_unique<SweepGradient>(*static_cast<SweepGradient*>(otherLinearB->scale(t).release()));
+            auto scaledShader = otherLinearB->scale(t);
+            return std::unique_ptr<SweepGradient>(static_cast<SweepGradient*>(scaledShader.release()));
         }
         if (!otherLinearB) {
-            return std::make_unique<SweepGradient>(*static_cast<SweepGradient*>(otherLinearA->scale(t).release()));
+            auto scaledShader = otherLinearA->scale(t);
+            return std::unique_ptr<SweepGradient>(static_cast<SweepGradient*>(scaledShader.release()));
         }
     
         const auto interpolated = interpolateColorsAndStops(
@@ -668,24 +693,28 @@ namespace keels {
             t < 0.5 ? otherLinearA->tileMode : otherLinearB->tileMode
         );
     }
-    
-    bool SweepGradient::operator==(const SweepGradient& other) const {
+
+    bool SweepGradient::operator==(const Gradient& other) const {
         if (this == &other) {
             return true;
         }
         if (other.getType() != GradientType::SweepGradientType) {
             return false;
         }
+        const SweepGradient* otherLine = static_cast<const SweepGradient*>(&other);
+        if (!otherLine) {
+            return false;
+        }
         return 
-            center == other.center &&
-            startAngle == other.startAngle &&
-            endAngle == other.endAngle &&
-            tileMode == other.tileMode &&
-            (transform == other.transform) && 
-            (colors.size() == other.colors.size()) &&
-            std::equal(colors.begin(), colors.end(), other.colors.begin(),
+            center ==otherLine->center &&
+            startAngle ==otherLine->startAngle &&
+            endAngle ==otherLine->endAngle &&
+            tileMode ==otherLine->tileMode &&
+            (transform ==otherLine->transform) && 
+            (colors.size() ==otherLine->colors.size()) &&
+            std::equal(colors.begin(), colors.end(),otherLine->colors.begin(),
                 [](const Color& a, const Color& b) { return a == b; }) &&
-            (stops == other.stops);
+            (stops ==otherLine->stops);
     }
 
     size_t SweepGradient::hashCode() const {
