@@ -41,6 +41,10 @@ source_set("rendering") {
     "box.h",
     "box.cc",
     "debug.h",
+    "debug_overflow_indicator.h",
+    "debug_overflow_indicator.cc",
+    "flex.h",
+    "flex.cc",
     "view.h",
     "view.cc",
     "mouse_tracker.h",
@@ -64,7 +68,8 @@ source_set("rendering") {
     "proxy_box.h",
     "proxy_box.cc",
     "shifted_box.h",
-    "shifted_box.cc"
+    "shifted_box.cc",
+    "stack.h",
   ]
 
   public_configs = [ "//flutter:config" ]
