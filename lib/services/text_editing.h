@@ -12,7 +12,8 @@ class TextSelection : public TextRange {
                 int64_t extentOffset,
                 TextAffinity affinity = TextAffinity::DOWNSTREAM,
                 bool isDirectional = false);
-
+  
+  TextPosition getBase();
   static TextSelection collapsed(
       int64_t offset,
       TextAffinity affinity = TextAffinity::DOWNSTREAM);
