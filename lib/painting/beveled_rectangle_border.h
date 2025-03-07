@@ -33,7 +33,7 @@ public:
 
     bool operator==(const ShapeBorder& other) const override;
     bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
-    size_t getHashCode() const;
+    size_t getHashCode() const override;
     std::string toString() const override;
 
 private:

@@ -774,7 +774,7 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
       _createParagraphStyle(std::make_shared<TextAlign>(TextAlign::LEFT));
 
   fml::RefPtr<ParagraphBuilder> builder =
-      getBuilderByParagraphStyle(paraStylePara);
+      flutter::ParagraphBuilder::Create(paraStylePara);
 
   std::optional<UITextStyle> textStyle;
   if (text_ && text_->style()) {
@@ -857,7 +857,8 @@ bool TextPainter::getDidExceedMaxLines() {
 
 fml::RefPtr<Paragraph> TextPainter::_createParagraph(InlineSpan& text) {
   fml::RefPtr<ParagraphBuilder> builder =
-      getBuilderByParagraphStyle(_createParagraphStyle(nullptr));
+      flutter::ParagraphBuilder::Create(_createParagraphStyle(nullptr));
+
 
   assert(getTextScaler() != nullptr);
   text.build(*builder, *getTextScaler(), placeholderDimensions_.value_or(std::vector<PlaceholderDimensions>{}));
