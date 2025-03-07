@@ -72,7 +72,7 @@ source_set("rendering") {
     "shifted_box.cc",
     "image.h",
     "image.cc",
-    "stack.h",
+    "stack.h"
   ]
 
   public_configs = [ "//flutter:config" ]

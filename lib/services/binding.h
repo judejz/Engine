@@ -26,7 +26,11 @@ public:
 
     HardwareKeyboard* getKeyboard() const;
     KeyEventManager* getKeyEventManager() const;
-    BinaryMessenger* getDefaultBinaryMessenger() const;
+    virtual BinaryMessenger* getDefaultBinaryMessenger() const;
+    // [TODO] createBinaryMessenger
+    virtual std::shared_ptr<BinaryMessenger> createBinaryMessenger() {
+        return std::make_shared<BinaryMessenger>();
+    }
     RestorationManager* getRestorationManager() const;
 
     static bool getRootIsolateToken() {

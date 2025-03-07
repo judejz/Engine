@@ -19,7 +19,7 @@ ServicesBinding::ServicesBinding() {
 }
 
 ServicesBinding& ServicesBinding::getInstance() {
-    static std::unique_ptr<ServicesBinding> instance = nullptr;
+    static std::unique_ptr<ServicesBinding> instance;
     if (!instance) {
         instance = std::make_unique<ServicesBinding>();
         instance->initInstances();

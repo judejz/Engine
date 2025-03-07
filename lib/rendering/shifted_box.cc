@@ -58,8 +58,8 @@ bool RenderShiftedBox::hitTestChildren(BoxHitTestResult& result, const Offset& p
 
 RenderPadding::RenderPadding(
     EdgeInsets padding,
-    TextDirection textDirection,
-    std::shared_ptr<RenderBox> child
+    std::shared_ptr<RenderBox> child,
+    TextDirection textDirection
 ) : RenderShiftedBox(child),
     _padding(padding),
     _textDirection(textDirection),
@@ -170,7 +170,7 @@ Size RenderPadding::_computeDryLayout(const BoxConstraints& constraints) {
 }
 
 void RenderPadding::performLayout() {
-    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());
+    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());	
     auto constraints = std::static_pointer_cast<BoxConstraints>(non_cast);
     _resolve();
     assert(_resolvedPadding != nullptr);
@@ -287,10 +287,10 @@ void RenderAligningShiftedBox::debugFillProperties(const std::shared_ptr<Diagnos
 
 RenderPositionedBox::RenderPositionedBox(
     std::shared_ptr<RenderBox> child,
-    double widthFactor,
-    double heightFactor,
     Alignment alignment,
-    TextDirection textDirection
+    TextDirection textDirection,
+    double widthFactor,
+    double heightFactor
 ) : RenderAligningShiftedBox(alignment, textDirection, child),
     _widthFactor(widthFactor),
     _heightFactor(heightFactor) {
@@ -364,7 +364,7 @@ Size RenderPositionedBox::_computeDryLayout(const BoxConstraints& constraints) {
 }
 
 void RenderPositionedBox::performLayout() {
-    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());
+    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());	
     auto constraints = std::static_pointer_cast<BoxConstraints>(non_cast);
     bool shrinkWrapWidth = !std::isnan(_widthFactor) || constraints->maxWidth == std::numeric_limits<double>::infinity();
     bool shrinkWrapHeight = !std::isnan(_heightFactor) || constraints->maxHeight == std::numeric_limits<double>::infinity();
