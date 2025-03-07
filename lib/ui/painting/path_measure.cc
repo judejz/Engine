@@ -20,24 +20,7 @@ typedef CanvasPathMeasure PathMeasure;
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, PathMeasure);
 
-void CanvasPathMeasure::Create(Dart_Handle wrapper,
-                               const CanvasPath* path,
-                               bool forceClosed) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  fml::RefPtr<CanvasPathMeasure> pathMeasure =
-      fml::MakeRefCounted<CanvasPathMeasure>();
-  if (path) {
-    const SkPath& skPath = path->path();
-    SkScalar resScale = 1;
-    pathMeasure->path_measure_ =
-        std::make_unique<SkContourMeasureIter>(skPath, forceClosed, resScale);
-  } else {
-    pathMeasure->path_measure_ = std::make_unique<SkContourMeasureIter>();
-  }
-  pathMeasure->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<CanvasPathMeasure> CanvasPathMeasure::Create2(
+fml::RefPtr<CanvasPathMeasure> CanvasPathMeasure::Create(
     const CanvasPath* path,
     bool forceClosed) {
   fml::RefPtr<CanvasPathMeasure> pathMeasure =
@@ -70,32 +53,7 @@ double CanvasPathMeasure::getLength(int contour_index) {
   return -1;
 }
 
-tonic::Float32List CanvasPathMeasure::getPosTan(int contour_index,
-                                                double distance) {
-  tonic::Float32List posTan(Dart_NewTypedData(Dart_TypedData_kFloat32, 5));
-  posTan[0] = 0;  // dart code will check for this for failure
-  if (static_cast<std::vector<sk_sp<SkContourMeasure>>::size_type>(
-          contour_index) >= measures_.size()) {
-    return posTan;
-  }
-
-  SkPoint pos;
-  SkVector tan;
-  float fdistance = SafeNarrow(distance);
-  bool success = measures_[contour_index]->getPosTan(fdistance, &pos, &tan);
-
-  if (success) {
-    posTan[0] = 1;  // dart code will check for this for success
-    posTan[1] = pos.x();
-    posTan[2] = pos.y();
-    posTan[3] = tan.x();
-    posTan[4] = tan.y();
-  }
-
-  return posTan;
-}
-
-std::vector<float> CanvasPathMeasure::getPosTan2(int contour_index,
+std::vector<float> CanvasPathMeasure::getPosTan(int contour_index,
                                                  double distance) {
   std::vector<float> posTan(5);
   posTan[0] = 0;
@@ -120,41 +78,22 @@ std::vector<float> CanvasPathMeasure::getPosTan2(int contour_index,
   return posTan;
 }
 
-void CanvasPathMeasure::getSegment(Dart_Handle path_handle,
-                                   int contour_index,
-                                   double start_d,
-                                   double stop_d,
-                                   bool start_with_move_to) {
-  if (static_cast<std::vector<sk_sp<SkContourMeasure>>::size_type>(
-          contour_index) >= measures_.size()) {
-    CanvasPath::Create(path_handle);
-  }
-  SkPath dst;
-  bool success = measures_[contour_index]->getSegment(
-      SafeNarrow(start_d), SafeNarrow(stop_d), &dst, start_with_move_to);
-  if (!success) {
-    CanvasPath::Create(path_handle);
-  } else {
-    CanvasPath::CreateFrom(path_handle, dst);
-  }
-}
-
-fml::RefPtr<CanvasPath> CanvasPathMeasure::getSegment2(
+fml::RefPtr<CanvasPath> CanvasPathMeasure::getSegment(
     int contour_index,
     double start_d,
     double stop_d,
     bool start_with_move_to) {
   if (static_cast<std::vector<sk_sp<SkContourMeasure>>::size_type>(
           contour_index) >= measures_.size()) {
-    return CanvasPath::Create2();
+    return CanvasPath::Create();
   }
   SkPath dst;
   bool success = measures_[contour_index]->getSegment(
       SafeNarrow(start_d), SafeNarrow(stop_d), &dst, start_with_move_to);
   if (!success) {
-    return CanvasPath::Create2();
+    return CanvasPath::Create();
   } else {
-    return CanvasPath::CreateFrom2(dst);
+    return CanvasPath::CreateFrom(dst);
   }
 }
 

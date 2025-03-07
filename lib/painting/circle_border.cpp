@@ -63,23 +63,23 @@ Rect CircleBorder::adjustRect(const Rect& rect) const {
 fml::RefPtr<Path> CircleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect).deflate(side_.getStrokeInset());
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 
 fml::RefPtr<Path> CircleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect);
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 
 void CircleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
                                  const std::optional<TextDirection>& textDirection) const {
     if (eccentricity_ == 0.0) {
-        canvas.drawCircle2(rect.center(), rect.shortestSide() / 2.0, paint);
+        canvas.drawCircle(rect.center(), rect.shortestSide() / 2.0, paint);
     } else {
-        canvas.drawOval2(adjustRect(rect), paint);
+        canvas.drawOval(adjustRect(rect), paint);
     }
 }
 
@@ -92,10 +92,10 @@ void CircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::o
             break;
         case BorderStyle::solid:
             if (eccentricity_ == 0.0) {
-                canvas.drawCircle2(rect.center(), (rect.shortestSide() + side_.getStrokeOffset()) / 2.0, side_.toPaint());
+                canvas.drawCircle(rect.center(), (rect.shortestSide() + side_.getStrokeOffset()) / 2.0, side_.toPaint());
             } else {
                 Rect borderRect = adjustRect(rect);
-                canvas.drawOval2(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+                canvas.drawOval(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
             }
             break;
     }

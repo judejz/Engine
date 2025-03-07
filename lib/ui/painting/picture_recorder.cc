@@ -15,13 +15,7 @@ namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, PictureRecorder);
 
-void PictureRecorder::Create(Dart_Handle wrapper) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto res = fml::MakeRefCounted<PictureRecorder>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<PictureRecorder> PictureRecorder::Create2() {
+fml::RefPtr<PictureRecorder> PictureRecorder::Create() {
   return fml::MakeRefCounted<PictureRecorder>();
 }
 
@@ -35,23 +29,7 @@ sk_sp<DisplayListBuilder> PictureRecorder::BeginRecording(SkRect bounds) {
   return display_list_builder_;
 }
 
-void PictureRecorder::endRecording(Dart_Handle dart_picture) {
-  if (!canvas_) {
-    return;
-  }
-
-  auto display_list = display_list_builder_->Build();
-  display_list_builder_ = nullptr;
-
-  FML_DCHECK(display_list->has_rtree());
-  Picture::CreateAndAssociateWithDartWrapper(dart_picture, display_list);
-
-  canvas_->Invalidate();
-  canvas_ = nullptr;
-  ClearDartWrapper();
-}
-
-fml::RefPtr<Picture> PictureRecorder::endRecording2() {
+fml::RefPtr<Picture> PictureRecorder::endRecording() {
   if (!canvas_) {
     return nullptr;
   }

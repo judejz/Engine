@@ -40,24 +40,6 @@ static void InvokeNextFrameCallback(
     const fml::RefPtr<CanvasImage>& image,
     int duration,
     const std::string& decode_error,
-    std::unique_ptr<tonic::DartPersistentValue> callback,
-    size_t trace_id) {
-  std::shared_ptr<tonic::DartState> dart_state = callback->dart_state().lock();
-  if (!dart_state) {
-    FML_DLOG(ERROR) << "Could not acquire Dart state while attempting to fire "
-                       "next frame callback.";
-    return;
-  }
-  tonic::DartState::Scope scope(dart_state);
-  tonic::DartInvoke(callback->value(),
-                    {tonic::ToDart(image), tonic::ToDart(duration),
-                     tonic::ToDart(decode_error)});
-}
-
-static void InvokeNextFrameCallback2(
-    const fml::RefPtr<CanvasImage>& image,
-    int duration,
-    const std::string& decode_error,
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback,
     size_t trace_id) {
@@ -193,40 +175,6 @@ MultiFrameCodec::State::GetNextFrameImage(
 }
 
 void MultiFrameCodec::State::GetNextFrameAndInvokeCallback(
-    std::unique_ptr<tonic::DartPersistentValue> callback,
-    const fml::RefPtr<fml::TaskRunner>& ui_task_runner,
-    fml::WeakPtr<GrDirectContext> resourceContext,
-    fml::RefPtr<flutter::SkiaUnrefQueue> unref_queue,
-    const std::shared_ptr<const fml::SyncSwitch>& gpu_disable_sync_switch,
-    size_t trace_id,
-    const std::shared_ptr<impeller::Context>& impeller_context) {
-  fml::RefPtr<CanvasImage> image = nullptr;
-  int duration = 0;
-  sk_sp<DlImage> dlImage;
-  std::string decode_error;
-  std::tie(dlImage, decode_error) =
-      GetNextFrameImage(std::move(resourceContext), gpu_disable_sync_switch,
-                        impeller_context, std::move(unref_queue));
-  if (dlImage) {
-    image = CanvasImage::Create();
-    image->set_image(dlImage);
-    ImageGenerator::FrameInfo frameInfo =
-        generator_->GetFrameInfo(nextFrameIndex_);
-    duration = frameInfo.duration;
-  }
-  nextFrameIndex_ = (nextFrameIndex_ + 1) % frameCount_;
-
-  // The static leak checker gets confused by the use of fml::MakeCopyable.
-  // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
-  ui_task_runner->PostTask(fml::MakeCopyable(
-      [callback = std::move(callback), image = std::move(image),
-       decode_error = std::move(decode_error), duration, trace_id]() mutable {
-        InvokeNextFrameCallback(image, duration, decode_error,
-                                std::move(callback), trace_id);
-      }));
-}
-
-void MultiFrameCodec::State::GetNextFrameAndInvokeCallback2(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback,
     const fml::RefPtr<fml::TaskRunner>& ui_task_runner,
@@ -256,62 +204,12 @@ void MultiFrameCodec::State::GetNextFrameAndInvokeCallback2(
   ui_task_runner->PostTask(fml::MakeCopyable(
       [callback = std::move(callback), image = std::move(image),
        decode_error = std::move(decode_error), duration, trace_id]() mutable {
-        InvokeNextFrameCallback2(image, duration, decode_error,
+        InvokeNextFrameCallback(image, duration, decode_error,
                                  std::move(callback), trace_id);
       }));
 }
 
-Dart_Handle MultiFrameCodec::getNextFrame(Dart_Handle callback_handle) {
-  static size_t trace_counter = 1;
-  const size_t trace_id = trace_counter++;
-
-  if (!Dart_IsClosure(callback_handle)) {
-    return tonic::ToDart("Callback must be a function");
-  }
-
-  auto* dart_state = UIDartState::Current();
-
-  const auto& task_runners = dart_state->GetTaskRunners();
-
-  if (state_->frameCount_ == 0) {
-    std::string decode_error("Could not provide any frame.");
-    FML_LOG(ERROR) << decode_error;
-    task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable(
-        [trace_id, decode_error = std::move(decode_error),
-         callback = std::make_unique<tonic::DartPersistentValue>(
-             tonic::DartState::Current(), callback_handle)]() mutable {
-          InvokeNextFrameCallback(nullptr, 0, decode_error, std::move(callback),
-                                  trace_id);
-        }));
-    return Dart_Null();
-  }
-
-  task_runners.GetIOTaskRunner()->PostTask(fml::MakeCopyable(
-      [callback = std::make_unique<tonic::DartPersistentValue>(
-           tonic::DartState::Current(), callback_handle),
-       weak_state = std::weak_ptr<MultiFrameCodec::State>(state_), trace_id,
-       ui_task_runner = task_runners.GetUITaskRunner(),
-       io_manager = dart_state->GetIOManager()]() mutable {
-        auto state = weak_state.lock();
-        if (!state) {
-          ui_task_runner->PostTask(fml::MakeCopyable(
-              [callback = std::move(callback)]() { callback->Clear(); }));
-          return;
-        }
-        state->GetNextFrameAndInvokeCallback(
-            std::move(callback), ui_task_runner,
-            io_manager->GetResourceContext(), io_manager->GetSkiaUnrefQueue(),
-            io_manager->GetIsGpuDisabledSyncSwitch(), trace_id,
-            io_manager->GetImpellerContext());
-      }));
-
-  return Dart_Null();
-  // The static leak checker gets confused by the control flow, unique
-  // pointers and closures in this function.
-  // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
-}
-
-void MultiFrameCodec::getNextFrame2(
+void MultiFrameCodec::getNextFrame(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback) {
   static size_t trace_counter = 1;
@@ -328,7 +226,7 @@ void MultiFrameCodec::getNextFrame2(
     FML_LOG(ERROR) << decode_error;
     task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable(
         [trace_id, decode_error = std::move(decode_error), callback]() mutable {
-          InvokeNextFrameCallback2(nullptr, 0, decode_error,
+          InvokeNextFrameCallback(nullptr, 0, decode_error,
                                    std::move(callback), trace_id);
         }));
     return;
@@ -342,7 +240,7 @@ void MultiFrameCodec::getNextFrame2(
         if (!state) {
           return;
         }
-        state->GetNextFrameAndInvokeCallback2(
+        state->GetNextFrameAndInvokeCallback(
             std::move(callback), ui_task_runner,
             io_manager->GetResourceContext(), io_manager->GetSkiaUnrefQueue(),
             io_manager->GetIsGpuDisabledSyncSwitch(), trace_id,

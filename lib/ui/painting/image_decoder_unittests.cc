@@ -204,7 +204,7 @@ TEST_F(ImageDecoderFixtureTest, CanCreateImageDecoder) {
 /// An Image generator that pretends it can't recognize the data it was given.
 class UnknownImageGenerator : public ImageGenerator {
  public:
-  UnknownImageGenerator() : info_(SkImageInfo::MakeUnknown()){};
+  UnknownImageGenerator() : info_(SkImageInfo::MakeUnknown()) {};
   ~UnknownImageGenerator() = default;
   const SkImageInfo& GetInfo() { return info_; }
 
@@ -860,18 +860,20 @@ TEST_F(ImageDecoderFixtureTest,
     fml::AutoResetWaitableEvent isolate_latch;
     fml::RefPtr<MultiFrameCodec> codec;
     EXPECT_TRUE(isolate->RunInIsolateScope([&]() -> bool {
-      Dart_Handle library = Dart_RootLibrary();
-      if (Dart_IsError(library)) {
-        isolate_latch.Signal();
-        return false;
-      }
-      Dart_Handle closure =
-          Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
-      if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
-        isolate_latch.Signal();
-        return false;
-      }
+      // Dart_Handle library = Dart_RootLibrary();
+      // if (Dart_IsError(library)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
+      // Dart_Handle closure =
+      // Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
+      // if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
 
+      auto closure = [](fml::RefPtr<CanvasImage> image,
+                        int64_t durationMilliseconds, std::string error) {};
       codec = fml::MakeRefCounted<MultiFrameCodec>(std::move(gif_generator));
       codec->getNextFrame(closure);
       codec = nullptr;
@@ -934,19 +936,21 @@ TEST_F(ImageDecoderFixtureTest, MultiFrameCodecDidAccessGpuDisabledSyncSwitch) {
     fml::AutoResetWaitableEvent isolate_latch;
 
     EXPECT_TRUE(isolate->RunInIsolateScope([&]() -> bool {
-      Dart_Handle library = Dart_RootLibrary();
-      if (Dart_IsError(library)) {
-        isolate_latch.Signal();
-        return false;
-      }
-      Dart_Handle closure =
-          Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
-      if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
-        isolate_latch.Signal();
-        return false;
-      }
+      // Dart_Handle library = Dart_RootLibrary();
+      // if (Dart_IsError(library)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
+      // Dart_Handle closure =
+      //     Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
+      // if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
 
       EXPECT_FALSE(io_manager->did_access_is_gpu_disabled_sync_switch_);
+      auto closure = [](fml::RefPtr<CanvasImage> image,
+                        int64_t durationMilliseconds, std::string error) {};
       codec = fml::MakeRefCounted<MultiFrameCodec>(std::move(gif_generator));
       codec->getNextFrame(closure);
       isolate_latch.Signal();
@@ -1021,19 +1025,21 @@ TEST_F(ImageDecoderFixtureTest,
     fml::AutoResetWaitableEvent isolate_latch;
 
     EXPECT_TRUE(isolate->RunInIsolateScope([&]() -> bool {
-      Dart_Handle library = Dart_RootLibrary();
-      if (Dart_IsError(library)) {
-        isolate_latch.Signal();
-        return false;
-      }
-      Dart_Handle closure =
-          Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
-      if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
-        isolate_latch.Signal();
-        return false;
-      }
+      // Dart_Handle library = Dart_RootLibrary();
+      // if (Dart_IsError(library)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
+      // Dart_Handle closure =
+      //     Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
+      // if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
 
       EXPECT_FALSE(io_manager->did_access_is_gpu_disabled_sync_switch_);
+      auto closure = [](fml::RefPtr<CanvasImage> image,
+                        int64_t durationMilliseconds, std::string error) {};
       codec = fml::MakeRefCounted<MultiFrameCodec>(std::move(gif_generator));
       codec->getNextFrame(closure);
       isolate_latch.Signal();

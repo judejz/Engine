@@ -234,7 +234,7 @@ void StarBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::opt
             Rect adjustedRect = rect.inflate(side_.getStrokeOffset() / 2.0);
             fml::RefPtr<Path> path = StarGenerator(points_, innerRadiusRatio(), pointRounding_, valleyRounding_, rotationRadians_, squash_)
                 .generate(adjustedRect);
-            canvas.drawPath2(path.get(), side_.toPaint());
+            canvas.drawPath(path.get(), side_.toPaint());
             break;
     }
 }

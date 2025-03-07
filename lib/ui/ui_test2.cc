@@ -24,7 +24,7 @@ TEST(UI_TEST, createVertices) {
   indices[4] = 2;
   positions[2] = positions[4] = positions[5] = positions[7] = 250.0;
   auto vertices =
-      ::keels::Vertices::init2(static_cast<int>(::keels::VertexMode::TRIANGLES),
+      ::keels::Vertices::init(static_cast<int>(::keels::VertexMode::TRIANGLES),
                                positions, coords, colors, indices);
   ASSERT_TRUE(vertices.get() != nullptr);
 }
@@ -96,14 +96,14 @@ TEST(UI_TEST, platformMessageResponseTest) {
 }  // TODO: platformMessageResponseTest
 
 TEST(UI_TEST, encodeImageProducesExternalUint8List) {
-  auto recorder = ::keels::PictureRecorder::Create2();
-  auto canvas = ::keels::Canvas::Create2(recorder.get());
+  auto recorder = ::keels::PictureRecorder::Create();
+  auto canvas = ::keels::Canvas::Create(recorder.get());
   auto paint = std::make_shared<::keels::Paint>();
   paint->setColor(std::make_shared<::keels::Color>(255, 255, 255, 255));
   paint->setStyle(::keels::PaintingStyle::FILL);
   ::keels::Offset c(50.0, 50.0);
-  canvas->drawCircle2(c, 25.0, *paint);
-  auto picture = recorder->endRecording2();
+  canvas->drawCircle(c, 25.0, *paint);
+  auto picture = recorder->endRecording();
   // auto image = picture->toImage2(100, 100);
   // EncodeImage(image, static_cast<int>(ImageByteFormat::PNG),
   // [](std::vector<uint8_t> result,  const std::string* error) {
@@ -145,11 +145,11 @@ TEST(UI_TEST, pumpImage) {
   //       picture->dispose();
   //     if (layer)
   //       layer->dispose();
-  //     auto recorder = ::keels::PictureRecorder::Create2();
-  //     auto canvas = ::keels::Canvas::Create2(recorder.get());
+  //     auto recorder = ::keels::PictureRecorder::Create();
+  //     auto canvas = ::keels::Canvas::Create(recorder.get());
   //     canvas->drawPaint2(::keels::Paint());
   //     picture = recorder->endRecording2();
-  //     auto builder = ::keels::SceneBuilder::Create2();
+  //     auto builder = ::keels::SceneBuilder::Create();
   //     layer = builder->pushOffset2(0, 0, nullptr);
   //     builder->addPicture2(::keels::Offset::zero, picture.get());
 
@@ -159,12 +159,12 @@ TEST(UI_TEST, pumpImage) {
   //   };
 
   //   auto renderImage = [&](const ::keels::Duration& duration) {
-  //     auto recorder = ::keels::PictureRecorder::Create2();
-  //     auto canvas = ::keels::Canvas::Create2(recorder.get());
+  //     auto recorder = ::keels::PictureRecorder::Create();
+  //     auto canvas = ::keels::Canvas::Create(recorder.get());
   //     canvas->drawImage2(image, ::keels::Offset::zero, ::keels::Paint());
   //     picture = recorder->endRecording2();
 
-  //     auto builder = ::keels::SceneBuilder::Create2();
+  //     auto builder = ::keels::SceneBuilder::Create();
   //     layer = builder->pushOffset2(0, 0, nullptr);
   //     builder->addPicture2(::keels::Offset::zero, picture.get());
 
@@ -201,7 +201,7 @@ TEST(UI_TEST, convertPaintToDlPaint) {
           ? std::nullopt
           : std::optional<std::vector<uint8_t>>(paint.getData().getBuffer()));
   ::flutter::DlPaint dl_paint;
-  fPaint.toDlPaint2(dl_paint);
+  fPaint.toDlPaint(dl_paint);
 }
 
 TEST(UI_TEST, deprecatedRegionEquals) {
