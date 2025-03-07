@@ -50,7 +50,7 @@ std::shared_ptr<Decoration> Decoration::lerp(const std::shared_ptr<Decoration>& 
     }
 }
 
-bool Decoration::hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection) const {
+bool Decoration::hitTest(const Size& size, const Offset& position, TextDirection textDirection) const {
     return true;
 }
 

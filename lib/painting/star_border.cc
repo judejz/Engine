@@ -2,6 +2,7 @@
 #include "flutter/lib/base/lerp.h" // For lerpDouble
 #include "flutter/lib/base/clamp.h" // For clampDouble
 #include "flutter/lib/base/matrix4.h" // For Matrix4
+#include "gradient.h"
 #include <cmath>
 #include <sstream>
 
@@ -233,8 +234,7 @@ void StarBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::opt
             Rect adjustedRect = rect.inflate(side_.getStrokeOffset() / 2.0);
             fml::RefPtr<Path> path = StarGenerator(points_, innerRadiusRatio(), pointRounding_, valleyRounding_, rotationRadians_, squash_)
                 .generate(adjustedRect);
-            // fix me
-            // canvas.drawPath(path, side_.toPaint());
+            canvas.drawPath2(path.get(), side_.toPaint());
             break;
     }
 }
@@ -254,8 +254,9 @@ bool StarBorder::operator==(const ShapeBorder& other) const {
 }
 
 int StarBorder::getHashCode() const {
-    // fix me
-    return 0;
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    return seed;
 }
 
 std::string StarBorder::toString() const {

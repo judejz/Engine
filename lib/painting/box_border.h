@@ -59,7 +59,7 @@ public:
     virtual bool operator==(const ShapeBorder& other) const override;
     virtual bool operator!=(const ShapeBorder& other) const override;
 
-    virtual int getHashCode() const = 0;
+    virtual size_t getHashCode() const = 0;
     std::string toString() const override = 0;
 
 protected:
@@ -128,7 +128,7 @@ public:
     bool operator==(const ShapeBorder& other) const override;
     bool operator!=(const ShapeBorder& other) const override;
 
-    int getHashCode() const override;
+    size_t getHashCode() const override;
     std::string toString() const override;
 
 
@@ -188,7 +188,7 @@ public:
     bool operator==(const ShapeBorder& other) const override;
     bool operator!=(const ShapeBorder& other) const override;
 
-    int getHashCode() const override;
+    size_t getHashCode() const override;
     std::string toString() const override;
 
     BorderSide top_;

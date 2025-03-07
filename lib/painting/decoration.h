@@ -11,7 +11,6 @@
 #include <functional>
 
 namespace keels {
-using Path = flutter::CanvasPath;
 class BoxPainter;
 
 class Decoration {
@@ -26,7 +25,7 @@ public:
 
     static std::shared_ptr<Decoration> lerp(const std::shared_ptr<Decoration>& a, const std::shared_ptr<Decoration>& b, double t);
 
-    virtual bool hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection = std::nullopt) const;
+    virtual bool hitTest(const Size& size, const Offset& position, TextDirection textDirection = TextDirection::UNSET) const;
     virtual std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) = 0;
     virtual fml::RefPtr<Path> getClipPath(const Rect& rect, TextDirection textDirection) const;
 
