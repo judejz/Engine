@@ -96,7 +96,6 @@ protected:
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
     AllowedButtonsFilter _allowedButtonsFilter;
 
-private:
     std::unordered_map<int, PointerDeviceKind> _pointerToKind;
 };
 
