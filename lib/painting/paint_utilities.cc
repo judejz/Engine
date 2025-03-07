@@ -31,7 +31,7 @@ namespace keels {
         const double length = direction.distance();
         const double spacing = length / (zigs * 2.0);
 
-        auto path = flutter::CanvasPath::Create2();
+        auto path = flutter::CanvasPath::Create();
         path->moveTo(0.0, 0.0);
 
         for (int index = 0; index < zigs; index++) {

@@ -754,7 +754,7 @@ fml::RefPtr<ParagraphBuilder> getBuilderByParagraphStyle(
 
   const std::u16string& ellipsisU16Str = utf8ToUtf16(paraStylePara._ellipsis);
 
-  return flutter::ParagraphBuilder::Create2(
+  return flutter::ParagraphBuilder::Create(
       paraStylePara.encoded(), encodedStrutStyle->getBuffer(),
       paraStylePara._fontFamily.value_or(""), strutFontFamilies,
       paraStylePara._fontSize.value_or(0.0),
@@ -776,12 +776,12 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
 
   if (textStyle) {
     // TODO 只有前向声明
-    builder->pushStyle3(*textStyle);
+    builder->pushStyle(*textStyle);
   }
   std::u16string space = u" ";
   builder->addText(space);
 
-  fml::RefPtr<Paragraph> paragraph = builder->build2();
+  fml::RefPtr<Paragraph> paragraph = builder->build();
   paragraph->layout(std::numeric_limits<double>::infinity());
   return paragraph;
 }
@@ -862,7 +862,7 @@ fml::RefPtr<Paragraph> TextPainter::_createParagraph(const InlineSpan& text) {
   }());
 
   rebuildParagraphForPaint_ = false;
-  return builder->build2();
+  return builder->build();
 }
 
 double TextPainter::_computePaintOffsetFraction(TextAlign textAlign,

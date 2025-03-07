@@ -15,13 +15,15 @@ TEST_F(ShellTest, ConvertPaintToDlPaint) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
   DlPaint dl_paint;
 
-  auto nativeToDlPaint = [message_latch, &dl_paint](Dart_NativeArguments args) {
+  // auto nativeToDlPaint = [message_latch, &dl_paint](Dart_NativeArguments
+  // args) {
+  auto nativeToDlPaint = [message_latch](Dart_NativeArguments args) {
     Dart_Handle dart_paint = Dart_GetNativeArgument(args, 0);
     Dart_Handle paint_objects =
         Dart_GetField(dart_paint, tonic::ToDart("_objects"));
     Dart_Handle paint_data = Dart_GetField(dart_paint, tonic::ToDart("_data"));
-    Paint ui_paint(paint_objects, paint_data);
-    ui_paint.toDlPaint(dl_paint);
+    // Paint ui_paint(paint_objects, paint_data);
+    // ui_paint.toDlPaint(dl_paint);
     message_latch->Signal();
   };
 

@@ -251,11 +251,11 @@ std::shared_ptr<OutlinedBorder> OutlinedBorder::lerp(std::shared_ptr<OutlinedBor
 }
 
 fml::RefPtr<Path> OutlinedBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return Path::Create2();
+    return Path::Create();
 }
 
 fml::RefPtr<Path> OutlinedBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return Path::Create2();
+    return Path::Create();
 }
 
 void OutlinedBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {

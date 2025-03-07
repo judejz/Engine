@@ -29,7 +29,6 @@
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
 #include "third_party/tonic/typed_data/dart_byte_data.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 namespace {
@@ -147,23 +146,95 @@ const int kSForceStrutHeightMask = 1 << kSForceStrutHeightIndex;
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, ParagraphBuilder);
 
-void ParagraphBuilder::Create(Dart_Handle wrapper,
-                              Dart_Handle encoded_handle,
-                              Dart_Handle strutData,
-                              const std::string& fontFamily,
-                              const std::vector<std::string>& strutFontFamilies,
-                              double fontSize,
-                              double height,
-                              const std::u16string& ellipsis,
-                              const std::string& locale) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto res = fml::MakeRefCounted<ParagraphBuilder>(
-      encoded_handle, strutData, fontFamily, strutFontFamilies, fontSize,
-      height, ellipsis, locale);
-  res->AssociateWithDartWrapper(wrapper);
+const std::u16string& utf8ToUtf16(
+    const std::optional<std::string>& utf8StrOpt) {
+  static std::u16string utf16Str;
+  utf16Str.clear();
+  if (!utf8StrOpt.has_value()) {
+    return utf16Str;
+  }
+  const std::string& utf8Str = utf8StrOpt.value();
+  for (size_t i = 0; i < utf8Str.size();) {
+    uint32_t codePoint = 0;
+    if ((utf8Str[i] & 0x80) == 0) {  // 1-byte sequence
+      codePoint = utf8Str[i++];
+    } else if ((utf8Str[i] & 0xE0) == 0xC0) {  // 2-byte sequence
+      codePoint = (utf8Str[i++] & 0x1F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else if ((utf8Str[i] & 0xF0) == 0xE0) {  // 3-byte sequence
+      codePoint = (utf8Str[i++] & 0x0F) << 12;
+      codePoint |= (utf8Str[i++] & 0x3F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else if ((utf8Str[i] & 0xF8) == 0xF0) {  // 4-byte sequence
+      codePoint = (utf8Str[i++] & 0x07) << 18;
+      codePoint |= (utf8Str[i++] & 0x3F) << 12;
+      codePoint |= (utf8Str[i++] & 0x3F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else {
+      // throw std::runtime_error("Invalid UTF-8 sequence");
+    }
+    if (codePoint <= 0xFFFF) {
+      utf16Str.push_back(static_cast<char16_t>(codePoint));
+    } else {
+      codePoint -= 0x10000;
+      utf16Str.push_back(static_cast<char16_t>(0xD800 + (codePoint >> 10)));
+      utf16Str.push_back(static_cast<char16_t>(0xDC00 + (codePoint & 0x3FF)));
+    }
+  }
+  return utf16Str;
 }
 
-fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
+fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create(
+    const ::keels::ParagraphStyle& paraStylePara) {
+  std::optional<keels::ByteData> encodedStrutStyle;
+  const std::optional<keels::UIStrutStyle>& strutStyle =
+      paraStylePara._strutStyle;
+
+  std::optional<std::vector<std::string>> tempStrutFontFamilies;
+  std::vector<uint8_t> strutData;
+
+  if (strutStyle.has_value() && strutStyle->enabled()) {
+    std::optional<std::string> fontFamily = strutStyle->_fontFamily;
+    tempStrutFontFamilies = std::vector<std::string>();
+    if (fontFamily.has_value()) {
+      tempStrutFontFamilies->push_back(fontFamily.value());
+    }
+    if (strutStyle->_fontFamilyFallback.has_value()) {
+      tempStrutFontFamilies->insert(tempStrutFontFamilies->end(),
+                                    strutStyle->_fontFamilyFallback->begin(),
+                                    strutStyle->_fontFamilyFallback->end());
+    }
+
+    keels::TextLeadingDistribution leadingDistribution =
+        strutStyle->_leadingDistribution.value_or(
+            paraStylePara._leadingDistribution);
+    encodedStrutStyle = strutStyle->_encoded;
+
+    if (encodedStrutStyle.has_value()) {
+      uint8_t bitmask = encodedStrutStyle->getInt8(0);
+      bitmask |= (static_cast<int>(leadingDistribution)) << 3;
+      encodedStrutStyle->setInt8(0, bitmask);
+      strutData = encodedStrutStyle->getBuffer();
+    }
+  } else {
+    encodedStrutStyle = std::nullopt;
+    tempStrutFontFamilies = std::nullopt;
+  }
+
+  const std::vector<std::string>& strutFontFamilies =
+      tempStrutFontFamilies.value_or(std::vector<std::string>{});
+
+  const std::u16string& ellipsisU16Str = utf8ToUtf16(paraStylePara._ellipsis);
+
+  return fml::MakeRefCounted<ParagraphBuilder>(
+      paraStylePara.encoded(), strutData,
+      paraStylePara._fontFamily.value_or(""), strutFontFamilies,
+      paraStylePara._fontSize.value_or(0.0),
+      paraStylePara._height.value_or(0.0), ellipsisU16Str,
+      paraStylePara._locale->toString());
+}
+
+fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create(
     const std::vector<int32_t>& encoded,
     const std::vector<uint8_t>& strutData,
     const std::string& fontFamily,
@@ -172,10 +243,9 @@ fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
     double height,
     const std::u16string& ellipsis,
     const std::string& locale) {
-  auto res = fml::MakeRefCounted<ParagraphBuilder>(
-      encoded, strutData, fontFamily, strutFontFamilies, fontSize, height,
-      ellipsis, locale);
-  return res;
+  return fml::MakeRefCounted<ParagraphBuilder>(encoded, strutData, fontFamily,
+                                               strutFontFamilies, fontSize,
+                                               height, ellipsis, locale);
 }
 
 // returns true if there is a font family defined. Font family is the only
@@ -295,86 +365,6 @@ void decodeStrut(const std::vector<uint8_t>& strut_data,
     // used.
     paragraph_style.strut_font_families.push_back("");
   }
-}
-
-ParagraphBuilder::ParagraphBuilder(
-    Dart_Handle encoded_data,
-    Dart_Handle strutData,
-    const std::string& fontFamily,
-    const std::vector<std::string>& strutFontFamilies,
-    double fontSize,
-    double height,
-    const std::u16string& ellipsis,
-    const std::string& locale) {
-  int32_t mask = 0;
-  txt::ParagraphStyle style;
-  {
-    tonic::Int32List encoded(encoded_data);
-
-    mask = encoded[0];
-
-    if (mask & kPSTextAlignMask) {
-      style.text_align =
-          static_cast<txt::TextAlign>(encoded[kPSTextAlignIndex]);
-    }
-
-    if (mask & kPSTextDirectionMask) {
-      style.text_direction =
-          static_cast<txt::TextDirection>(encoded[kPSTextDirectionIndex]);
-    }
-
-    if (mask & kPSFontWeightMask) {
-      style.font_weight =
-          static_cast<txt::FontWeight>(encoded[kPSFontWeightIndex]);
-    }
-
-    if (mask & kPSFontStyleMask) {
-      style.font_style =
-          static_cast<txt::FontStyle>(encoded[kPSFontStyleIndex]);
-    }
-
-    if (mask & kPSFontFamilyMask) {
-      style.font_family = fontFamily;
-    }
-
-    if (mask & kPSFontSizeMask) {
-      style.font_size = fontSize;
-    }
-
-    if (mask & kPSHeightMask) {
-      style.height = height;
-      style.has_height_override = true;
-    }
-
-    if (mask & kPSTextHeightBehaviorMask) {
-      style.text_height_behavior = encoded[kPSTextHeightBehaviorIndex];
-    }
-
-    if (mask & kPSMaxLinesMask) {
-      style.max_lines = encoded[kPSMaxLinesIndex];
-    }
-  }
-
-  if (mask & kPSStrutStyleMask) {
-    decodeStrut(strutData, strutFontFamilies, style);
-  }
-
-  if (mask & kPSEllipsisMask) {
-    style.ellipsis = ellipsis;
-  }
-
-  if (mask & kPSLocaleMask) {
-    style.locale = locale;
-  }
-
-  FontCollection& font_collection = UIDartState::Current()
-                                        ->platform_configuration()
-                                        ->client()
-                                        ->GetFontCollection();
-
-  auto impeller_enabled = UIDartState::Current()->IsImpellerEnabled();
-  m_paragraph_builder_ = txt::ParagraphBuilder::CreateSkiaBuilder(
-      style, font_collection.GetFontCollection(), impeller_enabled);
 }
 
 ParagraphBuilder::ParagraphBuilder(
@@ -584,134 +574,7 @@ void decodeFontVariations(
   }
 }
 
-void ParagraphBuilder::pushStyle(const tonic::Int32List& encoded,
-                                 const std::vector<std::string>& fontFamilies,
-                                 double fontSize,
-                                 double letterSpacing,
-                                 double wordSpacing,
-                                 double height,
-                                 double decorationThickness,
-                                 const std::string& locale,
-                                 Dart_Handle background_objects,
-                                 Dart_Handle background_data,
-                                 Dart_Handle foreground_objects,
-                                 Dart_Handle foreground_data,
-                                 Dart_Handle shadows_data,
-                                 Dart_Handle font_features_data,
-                                 Dart_Handle font_variations_data) {
-  FML_DCHECK(encoded.num_elements() == 9);
-
-  int32_t mask = encoded[0];
-
-  // Set to use the properties of the previous style if the property is not
-  // explicitly given.
-  txt::TextStyle style = m_paragraph_builder_->PeekStyle();
-
-  style.half_leading = mask & kTSLeadingDistributionMask;
-  // Only change the style property from the previous value if a new explicitly
-  // set value is available
-  if (mask & kTSColorMask) {
-    style.color = encoded[kTSColorIndex];
-  }
-
-  if (mask & kTSTextDecorationMask) {
-    style.decoration =
-        static_cast<txt::TextDecoration>(encoded[kTSTextDecorationIndex]);
-  }
-
-  if (mask & kTSTextDecorationColorMask) {
-    style.decoration_color = encoded[kTSTextDecorationColorIndex];
-  }
-
-  if (mask & kTSTextDecorationStyleMask) {
-    style.decoration_style = static_cast<txt::TextDecorationStyle>(
-        encoded[kTSTextDecorationStyleIndex]);
-  }
-
-  if (mask & kTSTextDecorationThicknessMask) {
-    style.decoration_thickness_multiplier = decorationThickness;
-  }
-
-  if (mask & kTSTextBaselineMask) {
-    // TODO(abarth): Implement TextBaseline. The CSS version of this
-    // property wasn't wired up either.
-  }
-
-  if (mask & (kTSFontWeightMask | kTSFontStyleMask | kTSFontSizeMask |
-              kTSLetterSpacingMask | kTSWordSpacingMask)) {
-    if (mask & kTSFontWeightMask) {
-      style.font_weight =
-          static_cast<txt::FontWeight>(encoded[kTSFontWeightIndex]);
-    }
-
-    if (mask & kTSFontStyleMask) {
-      style.font_style =
-          static_cast<txt::FontStyle>(encoded[kTSFontStyleIndex]);
-    }
-
-    if (mask & kTSFontSizeMask) {
-      style.font_size = fontSize;
-    }
-
-    if (mask & kTSLetterSpacingMask) {
-      style.letter_spacing = letterSpacing;
-    }
-
-    if (mask & kTSWordSpacingMask) {
-      style.word_spacing = wordSpacing;
-    }
-  }
-
-  if (mask & kTSHeightMask) {
-    style.height = height;
-    style.has_height_override = true;
-  }
-
-  if (mask & kTSLocaleMask) {
-    style.locale = locale;
-  }
-
-  if (mask & kTSBackgroundMask) {
-    Paint background(background_objects, background_data);
-    if (background.isNotNull()) {
-      DlPaint dl_paint;
-      background.toDlPaint(dl_paint);
-      style.background = dl_paint;
-    }
-  }
-
-  if (mask & kTSForegroundMask) {
-    Paint foreground(foreground_objects, foreground_data);
-    if (foreground.isNotNull()) {
-      DlPaint dl_paint;
-      foreground.toDlPaint(dl_paint);
-      style.foreground = dl_paint;
-    }
-  }
-
-  if (mask & kTSTextShadowsMask) {
-    decodeTextShadows(shadows_data, style.text_shadows);
-  }
-
-  if (mask & kTSFontFamilyMask) {
-    // The child style's font families override the parent's font families.
-    // If the child's fonts are not available, then the font collection will
-    // use the system fallback fonts (not the parent's fonts).
-    style.font_families = fontFamilies;
-  }
-
-  if (mask & kTSFontFeaturesMask) {
-    decodeFontFeatures(font_features_data, style.font_features);
-  }
-
-  if (mask & kTSFontVariationsMask) {
-    decodeFontVariations(font_variations_data, style.font_variations);
-  }
-
-  m_paragraph_builder_->PushStyle(style);
-}
-
-void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
+void ParagraphBuilder::pushStyle(const keels::UITextStyle& style) {
   std::vector<std::string> fullFontFamilies;
   fullFontFamilies.push_back(style._fontFamily);
   if (!style._fontFamilyFallback->empty()) {
@@ -766,7 +629,7 @@ void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
     }
   }
 
-  this->pushStyle2(
+  this->pushStyle(
       style._encoded, fullFontFamilies, style._fontSize.value_or(0.0),
       style._letterSpacing.value_or(0.0), style._wordSpacing.value_or(0.0),
       style._height.value_or(0.0), style._decorationThickness.value_or(0.0),
@@ -777,7 +640,7 @@ void ParagraphBuilder::pushStyle3(const keels::UITextStyle& style) {
       encodedFontFeatures->getBuffer(), encodedFontVariations->getBuffer());
 }
 
-void ParagraphBuilder::pushStyle2(
+void ParagraphBuilder::pushStyle(
     const std::vector<int32_t>& encoded,
     const std::vector<std::string>& fontFamilies,
     double fontSize,
@@ -786,13 +649,13 @@ void ParagraphBuilder::pushStyle2(
     double height,
     double decorationThickness,
     const std::string& locale,
-    const std::vector<std::any> &background_objects,
-    const std::optional<std::vector<uint8_t>> &background_data,
-    const std::vector<std::any> &foreground_objects,
-    const std::optional<std::vector<uint8_t>> &foreground_data,
-    const std::vector<uint8_t> &shadows_data,
-    const std::optional<std::vector<uint8_t>> &font_features_data,
-    const std::optional<std::vector<uint8_t>> &font_variations_data) {
+    const std::vector<std::any>& background_objects,
+    const std::optional<std::vector<uint8_t>>& background_data,
+    const std::vector<std::any>& foreground_objects,
+    const std::optional<std::vector<uint8_t>>& foreground_data,
+    const std::vector<uint8_t>& shadows_data,
+    const std::optional<std::vector<uint8_t>>& font_features_data,
+    const std::optional<std::vector<uint8_t>>& font_variations_data) {
   FML_DCHECK(encoded.size() == 9);
 
   int32_t mask = encoded[0];
@@ -909,27 +772,7 @@ void ParagraphBuilder::pop() {
   m_paragraph_builder_->Pop();
 }
 
-Dart_Handle ParagraphBuilder::addText(const std::u16string& text) {
-  if (text.empty()) {
-    return Dart_Null();
-  }
-
-  // Use ICU to validate the UTF-16 input.  Calling u_strToUTF8 with a null
-  // output buffer will return U_BUFFER_OVERFLOW_ERROR if the input is well
-  // formed.
-  const UChar* text_ptr = reinterpret_cast<const UChar*>(text.data());
-  UErrorCode error_code = U_ZERO_ERROR;
-  u_strToUTF8(nullptr, 0, nullptr, text_ptr, text.size(), &error_code);
-  if (error_code != U_BUFFER_OVERFLOW_ERROR) {
-    return tonic::ToDart("string is not well-formed UTF-16");
-  }
-
-  m_paragraph_builder_->AddText(text);
-
-  return Dart_Null();
-}
-
-std::string ParagraphBuilder::addText2(const std::u16string& text) {
+std::string ParagraphBuilder::addText(const std::u16string& text) {
   if (text.empty()) {
     return "";
   }
@@ -961,13 +804,7 @@ void ParagraphBuilder::addPlaceholder(double width,
   m_paragraph_builder_->AddPlaceholder(placeholder_run);
 }
 
-void ParagraphBuilder::build(Dart_Handle paragraph_handle) {
-  Paragraph::Create(paragraph_handle, m_paragraph_builder_->Build());
-  m_paragraph_builder_.reset();
-  ClearDartWrapper();
-}
-
-fml::RefPtr<Paragraph> ParagraphBuilder::build2() {
+fml::RefPtr<Paragraph> ParagraphBuilder::build() {
   auto ret = fml::MakeRefCounted<Paragraph>(m_paragraph_builder_->Build());
   m_paragraph_builder_.reset();
   return ret;

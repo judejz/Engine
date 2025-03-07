@@ -154,13 +154,13 @@ std::shared_ptr<OutlinedBorder> LinearBorder::copyWith(const BorderSide& side) {
 fml::RefPtr<Path> LinearBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     auto adjustedRect = getDimensions()->resolve(textDirection.value_or(TextDirection::LTR)).deflateRect(rect);
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    path->addRect(adjustedRect.left, adjustedRect.top, adjustedRect.right, adjustedRect.bottom);
+    path->addRect(adjustedRect);
     return path;
 }
 
 fml::RefPtr<Path> LinearBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    path->addRect(rect.left, rect.top, rect.right, rect.bottom);
+    path->addRect(rect);
     return path;
 }
 
