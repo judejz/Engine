@@ -101,7 +101,7 @@ class Color {
   /// For example, to get a fully opaque orange, you would use `const
   /// Color(0xFFFF9000)` (`FF` for the alpha, `FF` for the red, `90` for the
   /// green, and `00` for the blue).
-  Color(int32_t value) : value(value & 0xFFFFFFFF) {}
+  constexpr Color(int32_t value) : value(value & 0xFFFFFFFF) {}
   Color(int32_t a, int32_t r, int32_t g, int32_t b)
       : value((((a & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) |
                ((b & 0xff) << 0)) &
