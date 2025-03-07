@@ -323,9 +323,7 @@ Size RenderImage::computeDryLayout(const Constraints& constraints) {
 }
 
 void RenderImage::performLayout() {
-    auto curConstraint = constraints();
-    auto boxConstraintConst = std::static_pointer_cast<const BoxConstraints>(curConstraint);
-    auto boxConstraint = std::const_pointer_cast<BoxConstraints>(boxConstraintConst);
+    auto boxConstraint = std::const_pointer_cast<BoxConstraints>(constraints());
     setSize(_sizeForConstraints(*boxConstraint));
 }
 

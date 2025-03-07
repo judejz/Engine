@@ -120,7 +120,7 @@ void GestureBinding::unlocked() {
 }
 
 GestureBinding& GestureBinding::getInstance() {
-    static std::unique_ptr<GestureBinding> instance = nullptr;
+    static std::unique_ptr<GestureBinding> instance;
     if (!instance) {
         instance = std::make_unique<GestureBinding>();
         instance->initInstances();

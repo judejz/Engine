@@ -127,7 +127,7 @@ public:
     /// Whether a [configuration] has been set.
     bool hasConfiguration();
 
-    std::shared_ptr<const Constraints> constraints() const override;
+    std::shared_ptr<const Constraints> constraints() const;
 
     /// The [FlutterView] into which this [RenderView] will render.
     const FlutterView& getFlutterView() { return *_view; }
