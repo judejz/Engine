@@ -15,8 +15,7 @@ namespace keels {
 
 /// Abstract class for one-child-layout render boxes that provide control over
 /// the child's position.
-class RenderShiftedBox : public RenderBox, 
-                         public RenderObjectWithChildMixin<RenderBox> {
+class RenderShiftedBox : public RenderObjectWithChildMixin<RenderBox, RenderBox> {
 public:
     explicit RenderShiftedBox(std::shared_ptr<RenderBox> child = nullptr) {
         setChild(std::move(child));
@@ -37,7 +36,7 @@ public:
 
 protected:
     // from RenderObjectWithChildMixin
-    using RenderObjectWithChildMixin<RenderBox>::_child;
+    using RenderObjectWithChildMixin<RenderBox, RenderBox>::_child;
 };
 
 /// Insets its child by the given padding.

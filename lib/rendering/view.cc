@@ -47,7 +47,6 @@ namespace keels {
       std::shared_ptr<RenderBox> childArg,
       std::shared_ptr<ViewConfiguration> configurationArg,
       std::shared_ptr<FlutterView> view) : _view(view) {
-        renderObjectKind = RenderObjectKind::VIEW;
         if (configurationArg) {
             _configuration = configurationArg;
         }
@@ -141,9 +140,9 @@ namespace keels {
         // }());
     }
 
-    void RenderView::applyPaintTransform(RenderObject* patintChild, Matrix4& transform) {
+    void RenderView::applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) {
         assert(_rootTransform != nullptr);
-        assert(patintChild->getRenderObjectKind() == RenderObjectKind::BOX);
+        assert(isRenderBox(patintChild.getRenderObjectKind()));
         transform.multiply(*_rootTransform);
         RenderObject::applyPaintTransform(patintChild, transform);
     }
