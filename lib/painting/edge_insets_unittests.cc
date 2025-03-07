@@ -88,7 +88,7 @@ TEST(EdgeInsetsTest, ControlTest) {
     EXPECT_EQ(insets->bottomLeft(), Offset(5.0, -13.0));
     EXPECT_EQ(insets->bottomRight(), Offset(-11.0, -13.0));
 
-    EXPECT_EQ(insets->collapsedSize(), SkSize::Make(16.0, 20.0));
+    EXPECT_EQ(insets->collapsedSize(), Size(16.0, 20.0));
     EXPECT_EQ(insets->flipped()->left(), 11.0);
     EXPECT_EQ(insets->flipped()->top(), 13.0);
     EXPECT_EQ(insets->flipped()->right(), 5.0);
@@ -100,8 +100,8 @@ TEST(EdgeInsetsTest, ControlTest) {
     EXPECT_EQ(insets->inflateRect(Rect::fromLTRB(23.0, 32.0, 124.0, 143.0)), Rect::fromLTRB(18.0, 25.0, 135.0, 156.0));
     EXPECT_EQ(insets->deflateRect(Rect::fromLTRB(23.0, 32.0, 124.0, 143.0)), Rect::fromLTRB(28.0, 39.0, 113.0, 130.0));
 
-    EXPECT_EQ(insets->inflateSize(SkSize::Make(100.0, 125.0)), SkSize::Make(116.0, 145.0));
-    EXPECT_EQ(insets->deflateSize(SkSize::Make(100.0, 125.0)), SkSize::Make(84.0, 105.0));
+    EXPECT_EQ(insets->inflateSize(Size(100.0, 125.0)), Size(116.0, 145.0));
+    EXPECT_EQ(insets->deflateSize(Size(100.0, 125.0)), Size(84.0, 105.0));
 
     EXPECT_EQ(*insets->operator/(2.0), EdgeInsets(2.5, 3.5, 5.5, 6.5));
     EXPECT_EQ(*insets->operator/(2), EdgeInsets(2.0, 3.0, 5.0, 6.0));

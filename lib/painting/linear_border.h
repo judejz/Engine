@@ -16,7 +16,7 @@ public:
 
     bool operator==(const LinearBorderEdge& other) const;
     bool operator!=(const LinearBorderEdge& other) const { return !(*this == other); }
-    int getHashCode() const;
+    size_t getHashCode() const;
     std::string toString() const;
 
 private:
@@ -71,7 +71,7 @@ public:
 
     bool operator==(const ShapeBorder& other) const override;
     bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
-    int getHashCode() const; // Remove override
+    size_t getHashCode() const override; // Remove override
 
     std::string toString() const override;
 

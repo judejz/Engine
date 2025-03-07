@@ -42,8 +42,8 @@ public:
     fml::RefPtr<Path> getClipPath(const Rect& rect, TextDirection textDirection) const override;
     std::shared_ptr<BoxDecoration> scale(double factor) const;
     bool isComplex() const override;
-    std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) const override;
-    std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) const override;
+    std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) override;
+    std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) override;
     static std::shared_ptr<BoxDecoration> lerp(const std::shared_ptr<BoxDecoration>& a,
                                               const std::shared_ptr<BoxDecoration>& b,
                                               double t);
@@ -61,6 +61,7 @@ public:
     std::shared_ptr<Gradient> gradient() const { return gradient_; }
     std::optional<BlendMode> backgroundBlendMode() const { return backgroundBlendMode_; }
     BoxShape shape() const { return shape_; }
+    DecorationType getType() const override;
 
 private:
     std::shared_ptr<Color> color_;
