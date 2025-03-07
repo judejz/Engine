@@ -281,9 +281,9 @@ public:
     // Constructor
     RenderDecoratedBox(
         std::shared_ptr<Decoration> decoration,
+        std::shared_ptr<RenderBox> child = nullptr,
         DecorationPosition position = DecorationPosition::background,
-        ImageConfiguration configuration = ImageConfiguration(),
-        std::shared_ptr<RenderBox> child = nullptr
+        ImageConfiguration configuration = ImageConfiguration()
     );
 
     // Destructor

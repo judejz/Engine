@@ -429,9 +429,9 @@ void PipelineOwner::requestVisualUpdate() {
 }
 
 void PipelineOwner::setRootNode(std::shared_ptr<RenderObject> value) {
-    if (_rootNode == value) {
-        return;
-    }
+    // if (value == _rootNode) {
+    //     return;
+    // }
 
     if (_rootNode != nullptr) {
         _rootNode->detach();

@@ -371,7 +371,7 @@ private:
     bool _debugDoingSemantics = false;
     int _outstandingSemanticsHandles = 0;
 
-    std::shared_ptr<RenderObject> _rootNode = nullptr;
+    std::shared_ptr<RenderObject> _rootNode;
     SemanticsOwner* _semanticsOwner;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;
@@ -726,7 +726,7 @@ public:
     /// work to update its layout information.
     virtual void layout(std::shared_ptr<const Constraints> constraints, bool parentUsesSize = false);
 
-    virtual std::shared_ptr<const Constraints> constraints() const {
+    std::shared_ptr<const Constraints> constraints() const {
         assert(_constraints != nullptr && "A RenderObject does not have any constraints before it has been laid out.");
         return _constraints;
     }

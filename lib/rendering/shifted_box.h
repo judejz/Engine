@@ -49,8 +49,8 @@ class RenderPadding : public RenderShiftedBox {
 public:
     RenderPadding(
         EdgeInsets padding,
-        TextDirection textDirection = TextDirection::UNSET,
-        std::shared_ptr<RenderBox> child = nullptr
+        std::shared_ptr<RenderBox> child = nullptr,
+        TextDirection textDirection = TextDirection::UNSET
     );
 
     ~RenderPadding() noexcept override;
@@ -127,10 +127,10 @@ class RenderPositionedBox : public RenderAligningShiftedBox {
 public:
     RenderPositionedBox(
         std::shared_ptr<RenderBox> child = nullptr,
-        double widthFactor = std::numeric_limits<double>::quiet_NaN(),
-        double heightFactor = std::numeric_limits<double>::quiet_NaN(),
         Alignment alignment = Alignment::center,
-        TextDirection textDirection = TextDirection::UNSET
+        TextDirection textDirection = TextDirection::UNSET,
+        double widthFactor = std::numeric_limits<double>::quiet_NaN(),
+        double heightFactor = std::numeric_limits<double>::quiet_NaN()
     );
 
     double getWidthFactor() const;

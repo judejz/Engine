@@ -9,7 +9,7 @@ namespace keels {
 
     // Singleton instance getter
     SemanticsBinding& SemanticsBinding::getInstance() {
-        static std::unique_ptr<SemanticsBinding> instance = nullptr;
+        static std::unique_ptr<SemanticsBinding> instance;
         if (instance == nullptr) {
             instance = std::make_unique<SemanticsBinding>();
             instance->initInstances();
