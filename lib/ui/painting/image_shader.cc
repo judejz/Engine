@@ -18,40 +18,11 @@ namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, ImageShader);
 
-void ImageShader::Create(Dart_Handle wrapper) {
-  auto res = fml::MakeRefCounted<ImageShader>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<ImageShader> ImageShader::Create2() {
+fml::RefPtr<ImageShader> ImageShader::Create() {
   return fml::MakeRefCounted<ImageShader>();
 }
 
-Dart_Handle ImageShader::initWithImage(CanvasImage* image,
-                                       DlTileMode tmx,
-                                       DlTileMode tmy,
-                                       int filter_quality_index,
-                                       Dart_Handle matrix_handle) {
-  // CanvasImage should have already checked for a UI thread safe image.
-  if (!image || !image->image()->isUIThreadSafe()) {
-    return ToDart("ImageShader constructor called with non-genuine Image.");
-  }
-
-  image_ = image->image();
-  tonic::Float64List matrix4(matrix_handle);
-  SkMatrix local_matrix = ToSkMatrix(matrix4);
-  matrix4.Release();
-  sampling_is_locked_ = filter_quality_index >= 0;
-  DlImageSampling sampling =
-      sampling_is_locked_ ? ImageFilter::SamplingFromIndex(filter_quality_index)
-                          : DlImageSampling::kLinear;
-  cached_shader_ = std::make_shared<DlImageColorSource>(
-      image_, tmx, tmy, sampling, &local_matrix);
-  FML_DCHECK(cached_shader_->isUIThreadSafe());
-  return Dart_Null();
-}
-
-std::string ImageShader::initWithImage2(CanvasImage* image,
+std::string ImageShader::initWithImage(CanvasImage* image,
                                         int tmx,
                                         int tmy,
                                         int filter_quality_index,
@@ -91,7 +62,6 @@ int ImageShader::height() {
 void ImageShader::dispose() {
   cached_shader_.reset();
   image_.reset();
-  ClearDartWrapper();
 }
 
 ImageShader::ImageShader() = default;

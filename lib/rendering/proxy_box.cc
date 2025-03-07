@@ -225,7 +225,7 @@ bool RenderConstrainedBox::debugPaintSizeHelper(PaintingContext& context, const 
     if (_child == nullptr || _child->getSize().isEmpty()) {
             Paint paint;
             paint.setColor(std::make_shared<Color>(0x90909090));
-            context.getCanvas().drawRect2(Rect::fromLTWH(offset.dx(), offset.dy(), getSize().width(), getSize().height()), paint);
+            context.getCanvas().drawRect(Rect::fromLTWH(offset.dx(), offset.dy(), getSize().width(), getSize().height()), paint);
         }
         return true;
 }

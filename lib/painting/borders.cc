@@ -261,11 +261,11 @@ std::shared_ptr<OutlinedBorder> OutlinedBorder::lerp(std::shared_ptr<OutlinedBor
 }
 
 fml::RefPtr<Path> OutlinedBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return Path::Create2();
+    return Path::Create();
 }
 
 fml::RefPtr<Path> OutlinedBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
-    return Path::Create2();
+    return Path::Create();
 }
 
 void OutlinedBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -475,7 +475,7 @@ void paintBorder(
 ) {
     Paint paint = Paint();
     paint.setStrokeWidth(0.0);
-    fml::RefPtr<Path> path = Path::Create2();
+    fml::RefPtr<Path> path = Path::Create();
 
     // Draw top border
     switch (top.style_) {
@@ -491,7 +491,7 @@ void paintBorder(
                 path->lineTo(rect.right - right.width_, rect.top + top.width_);
                 path->lineTo(rect.left + left.width_, rect.top + top.width_);
             }
-            canvas.drawPath2(path.get(), paint);
+            canvas.drawPath(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -511,7 +511,7 @@ void paintBorder(
                 path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
                 path->lineTo(rect.right - right.width_, rect.top + top.width_);
             }
-            canvas.drawPath2(path.get(), paint);
+            canvas.drawPath(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -531,7 +531,7 @@ void paintBorder(
                 path->lineTo(rect.left + left.width_, rect.bottom - bottom.width_);
                 path->lineTo(rect.right - right.width_, rect.bottom - bottom.width_);
             }
-            canvas.drawPath2(path.get(), paint);
+            canvas.drawPath(path.get(), paint);
             break;
         case BorderStyle::none:
             break;
@@ -551,7 +551,7 @@ void paintBorder(
                 path->lineTo(rect.left + left.width_, rect.top + top.width_);
                 path->lineTo(rect.left + left.width_, rect.bottom - bottom.width_);
             }
-            canvas.drawPath2(path.get(), paint);
+            canvas.drawPath(path.get(), paint);
             break;
         case BorderStyle::none:
             break;

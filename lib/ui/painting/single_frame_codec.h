@@ -29,8 +29,7 @@ class SingleFrameCodec : public Codec {
   int repetitionCount() const override;
 
   // |Codec|
-  Dart_Handle getNextFrame(Dart_Handle args) override;
-  void getNextFrame2(
+  void getNextFrame(
       std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
           callback) override;
 
@@ -41,10 +40,9 @@ class SingleFrameCodec : public Codec {
   uint32_t target_width_;
   uint32_t target_height_;
   fml::RefPtr<CanvasImage> cached_image_;
-  std::vector<tonic::DartPersistentValue> pending_callbacks_;
   std::vector<
       std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>>
-      pending_callbacks2_;
+      pending_callbacks_;
 
   FML_FRIEND_MAKE_REF_COUNTED(SingleFrameCodec);
   FML_FRIEND_REF_COUNTED_THREAD_SAFE(SingleFrameCodec);

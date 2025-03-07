@@ -232,46 +232,6 @@ void EncodeImageAndInvokeDataCallback(
 
 }  // namespace
 
-Dart_Handle EncodeImage(CanvasImage* canvas_image,
-                        int format,
-                        Dart_Handle callback_handle) {
-  if (!canvas_image) {
-    return ToDart("encode called with non-genuine Image.");
-  }
-
-  if (!Dart_IsClosure(callback_handle)) {
-    return ToDart("Callback must be a function.");
-  }
-
-  ImageByteFormat image_format = static_cast<ImageByteFormat>(format);
-
-  auto callback = std::make_unique<DartPersistentValue>(
-      tonic::DartState::Current(), callback_handle);
-
-  const auto& task_runners = UIDartState::Current()->GetTaskRunners();
-
-  // The static leak checker gets confused by the use of fml::MakeCopyable.
-  // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
-  task_runners.GetIOTaskRunner()->PostTask(fml::MakeCopyable(
-      [callback = std::move(callback), image = canvas_image->image(),
-       image_format, ui_task_runner = task_runners.GetUITaskRunner(),
-       raster_task_runner = task_runners.GetRasterTaskRunner(),
-       io_task_runner = task_runners.GetIOTaskRunner(),
-       io_manager = UIDartState::Current()->GetIOManager(),
-       snapshot_delegate = UIDartState::Current()->GetSnapshotDelegate(),
-       is_impeller_enabled =
-           UIDartState::Current()->IsImpellerEnabled()]() mutable {
-        EncodeImageAndInvokeDataCallback(
-            image, std::move(callback), image_format, ui_task_runner,
-            raster_task_runner, io_task_runner,
-            io_manager->GetResourceContext(), snapshot_delegate,
-            io_manager->GetIsGpuDisabledSyncSwitch(),
-            io_manager->GetImpellerContext(), is_impeller_enabled);
-      }));
-
-  return Dart_Null();
-}
-
 std::string EncodeImage(CanvasImage* canvas_image,
                  int format,
                  std::function<void(std::optional<std::vector<uint8_t>>,

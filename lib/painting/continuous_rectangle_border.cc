@@ -105,7 +105,7 @@ void ContinuousRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect,
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            canvas.drawPath2(getOuterPath(rect, textDirection).get(), side_.toPaint());
+            canvas.drawPath(getOuterPath(rect, textDirection).get(), side_.toPaint());
             break;
     }
 }

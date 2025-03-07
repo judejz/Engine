@@ -21,12 +21,12 @@ EngineLayer::EngineLayer(std::shared_ptr<flutter::ContainerLayer> layer)
 
 EngineLayer::~EngineLayer() = default;
 
-void EngineLayer::dispose() {
-  layer_.reset();
-  ClearDartWrapper();
+fml::RefPtr<EngineLayer> EngineLayer::MakeRetained(
+    const std::shared_ptr<flutter::ContainerLayer>& layer) {
+  return fml::MakeRefCounted<EngineLayer>(layer);
 }
 
-void EngineLayer::dispose2() {
+void EngineLayer::dispose() {
   layer_.reset();
 }
 

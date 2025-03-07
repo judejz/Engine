@@ -155,7 +155,7 @@ namespace keels {
       // }
       // [TODO] exception
       // try {
-      fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create2();
+      fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create();
       fml::RefPtr<Scene> scene = getLayer()->buildScene(*builder);
       // [TODO]: _updateSystemChrome()
       // if (automaticSystemUiAdjustment) {
