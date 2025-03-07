@@ -125,23 +125,28 @@ void GestureArenaManager::_resolve(int pointer, GestureArenaMember* member, Gest
     assert(std::find(state->members.begin(), state->members.end(), member) != state->members.end());
     switch (disposition) {
         case GestureDisposition::accepted:
-            _debugLogDiagnostic(pointer, "Accepting: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
+            // _debugLogDiagnostic(pointer, "Accepting: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
             if (state->isOpen) {
                 if (!state->eagerWinner) {
                     state->eagerWinner = member;
                 }
             } else {
-                _debugLogDiagnostic(pointer, "Self-declared winner: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
+                // _debugLogDiagnostic(pointer, "Self-declared winner: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
                 _resolveInFavorOf(pointer, state.get(), member);
             }
             break;
         case GestureDisposition::rejected:
-            _debugLogDiagnostic(pointer, "Rejecting: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
+            // _debugLogDiagnostic(pointer, "Rejecting: " + std::to_string(reinterpret_cast<uintptr_t>(member)));
+            for (auto it = state->members.begin(); it != state->members.end(); ++it) {
+                if (*it == member) {
+                    state->members.erase(it);
+                    break;
+                }
+            }
             member->rejectGesture(pointer);
             if (!state->isOpen) {
                 _tryToResolveArena(pointer, state.get());
             }
-            state->members.erase(std::remove(state->members.begin(), state->members.end(), member), state->members.end());
             break;
     }
 }

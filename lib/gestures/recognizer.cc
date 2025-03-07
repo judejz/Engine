@@ -134,9 +134,11 @@ std::shared_ptr<GestureArenaEntry> OneSequenceGestureRecognizer::_addPointerToAr
 
 void OneSequenceGestureRecognizer::resolvePointer(int pointer, GestureDisposition disposition) {
     auto it = _entries.find(pointer);
+    std::cout << "_entries.size(): " << _entries.size() << std::endl;
     if (it != _entries.end()) {
-        it->second.resolve(disposition);
+        auto entry = it->second;
         _entries.erase(it->first);
+        entry.resolve(disposition);
     }
 }
 

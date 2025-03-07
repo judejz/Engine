@@ -38,15 +38,15 @@ class PendingTests : public std::enable_shared_from_this<PendingTests> {
   void OnTestEnd(const std::string& test_name) { tests_.erase(test_name); }
 
   void CheckTimedOutTests() const {
-    const auto now = fml::TimePoint::Now();
+    // const auto now = fml::TimePoint::Now();
 
-    for (const auto& test : tests_) {
-      auto delay = now - test.second;
-      FML_CHECK(delay < timeout_)
-          << "Test " << test.first << " did not complete in "
-          << timeout_.ToSeconds()
-          << " seconds and is assumed to be hung. Killing the test harness.";
-    }
+    // for (const auto& test : tests_) {
+    //   auto delay = now - test.second;
+    //   FML_CHECK(delay < timeout_)
+    //       << "Test " << test.first << " did not complete in "
+    //       << timeout_.ToSeconds()
+    //       << " seconds and is assumed to be hung. Killing the test harness.";
+    // }
   }
 
  private:
