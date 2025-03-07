@@ -45,7 +45,7 @@ namespace keels {
         /// final effect as returning [Matrix4.identity].
         virtual std::optional<Matrix4> transform(
             const Rect& bounds,
-            std::optional<TextDirection> textDirection
+            TextDirection textDirection
         ) const = 0;
     
         virtual std::string toString() const {
@@ -82,7 +82,7 @@ namespace keels {
     
         std::optional<Matrix4> transform (
             const Rect& bounds,
-            std::optional<TextDirection> textDirection
+            TextDirection textDirection
         ) const override;
     
         bool operator==(const GradientRotation& other) const;
@@ -180,7 +180,7 @@ namespace keels {
         /// gradient.
         virtual std::unique_ptr<flutter::Shader> createShader(
             const Rect& rect,
-            std::optional<TextDirection> textDirection
+            TextDirection textDirection
         ) = 0;
     
         /// Returns a new gradient with its properties scaled by the given factor.
@@ -195,6 +195,8 @@ namespace keels {
         virtual std::unique_ptr<Gradient> scale(double factor) = 0;
     
         virtual GradientType getType() const = 0;
+
+        virtual bool operator==(const Gradient& other) const = 0;
     
         /// Linearly interpolates from another [Gradient] to `this`.
         ///
@@ -263,7 +265,7 @@ namespace keels {
     private:
         std::optional<std::array<std::array<double, 4>, 4>> ResolveTransform(
             const Rect& bounds,
-            std::optional<TextDirection> textDirection
+            TextDirection textDirection
         ) const;
     };
     
@@ -364,7 +366,7 @@ namespace keels {
             std::shared_ptr<GradientTransform> transform = nullptr
         );
     
-        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, std::optional<TextDirection> textDirection) override;
+        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, TextDirection textDirection) override;
         
         /// Returns a new [LinearGradient] with its colors scaled by the given factor.
         ///
@@ -401,7 +403,7 @@ namespace keels {
             double t
         );
     
-        bool operator==(const LinearGradient& other) const;
+        bool operator==(const Gradient& other) const override;
         size_t hashCode() const;
         std::string toString() const;
     };
@@ -543,7 +545,7 @@ namespace keels {
             std::shared_ptr<GradientTransform> transform = nullptr
         );
     
-        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, std::optional<TextDirection> textDirection) override;
+        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, TextDirection textDirection) override;
     
         /// Returns a new [RadialGradient] with its colors scaled by the given factor.
         ///
@@ -578,7 +580,7 @@ namespace keels {
         /// an [AnimationController].
         static std::unique_ptr<RadialGradient> lerp(Gradient* a, Gradient* b, double t);
     
-        bool operator==(const RadialGradient& other) const;
+        bool operator==(const Gradient& other) const override;
     
         size_t hashCode() const;
     
@@ -710,7 +712,7 @@ namespace keels {
             std::shared_ptr<GradientTransform> transform = nullptr
         );
     
-        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, std::optional<TextDirection> textDirection) override;
+        std::unique_ptr<flutter::Shader> createShader(const Rect& rect, TextDirection textDirection) override;
     
         /// Returns a new [SweepGradient] with its colors scaled by the given factor.
         ///
@@ -744,7 +746,7 @@ namespace keels {
         /// an [AnimationController].
         static std::unique_ptr<SweepGradient> lerp(Gradient* a, Gradient* b, double t);
     
-        bool operator==(const SweepGradient& other) const;
+        bool operator==(const Gradient& other) const override;
     
         size_t hashCode() const;
     

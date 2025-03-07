@@ -10,12 +10,12 @@
 #include "flutter/lib/ui/dart_wrapper.h"
 #include "flutter/lib/ui/painting/paint.h"
 #include "flutter/lib/ui/text/paragraph.h"
-// #include "flutter/lib/ui/text.h"
 #include "flutter/third_party/txt/src/txt/paragraph_builder.h"
 #include "third_party/tonic/typed_data/typed_list.h"
 
 namespace keels {
 class UITextStyle;
+class ParagraphStyle;
 }
 
 namespace flutter {
@@ -46,6 +46,9 @@ class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
       double height,
       const std::u16string& ellipsis,
       const std::string& locale);
+
+  static fml::RefPtr<ParagraphBuilder> Create2(
+        const ::keels::ParagraphStyle& paragraphStyle);
 
   ~ParagraphBuilder() override;
 

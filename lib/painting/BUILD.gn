@@ -88,6 +88,14 @@ source_set("painting") {
     "geometry.cc",
     "image_stream.h",
     "image_stream.cc",
+    "_network_image_io.h",
+    "_network_image_io.cc",
+    "debug.h",
+    "debug.cc",
+    "shape_decoration.h",
+    "shape_decoration.cc",
+    "flutter_logo.h",
+    "flutter_logo.cc",
   ]
   
 

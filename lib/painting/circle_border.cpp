@@ -109,7 +109,7 @@ bool CircleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherCircle.side_ && eccentricity_ == otherCircle.eccentricity_;
 }
 
-int CircleBorder::getHashCode() const {
+size_t CircleBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     hash_combine(seed, eccentricity());

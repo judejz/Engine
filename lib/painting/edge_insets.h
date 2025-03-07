@@ -67,6 +67,7 @@ public:
     static EdgeInsets fromLTRB(double left, double top, double right, double bottom);
     static EdgeInsets symmetric(double vertical, double horizontal);
     static EdgeInsets all(double value);
+    static const EdgeInsets zero;
     // static EdgeInsets fromWindowPadding(WindowPadding padding, double devicePixelRatio);
     // static EdgeInsets fromViewPadding(ViewPadding padding, double devicePixelRatio);
     double left() const override;
@@ -103,6 +104,7 @@ public:
     bool operator!=(const EdgeInsetsGeometry& other) const override;
     EdgeType getType() const override;
     int hashCode() const override;
+    static std::shared_ptr<EdgeInsets> lerp(std::shared_ptr<EdgeInsets> a, std::shared_ptr<EdgeInsets> b, double t);
 
     EdgeInsets resolve(TextDirection direction) const override;
     std::shared_ptr<EdgeInsetsGeometry> clone() const override;
