@@ -373,7 +373,7 @@ RenderBox::RenderBox() :
     _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
-void RenderBox::setupParentData(std::shared_ptr<RenderObject> child) {
+void RenderBox::setupParentData(const std::shared_ptr<RenderObject>& child) {
     assert(child);
     if (child->parentData && (child->parentData->getParengDataKind() == ParentDataKind::BOX)) {
         child->parentData = std::make_unique<BoxParentData>();
@@ -683,6 +683,12 @@ bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry& entry) {
     // }());
     return true;
 }
+
+void RenderBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+    // [TODO] debugFillProperties
+    // RenderObject::debugFillProperties(properties);
+    // properties.add(DiagnosticsProperty<Size>('size', _size, missingIfNull: true));
+  }
 
 bool BoxHitTestResult::addWithPaintTransform(
     const std::shared_ptr<Matrix4> transform,
