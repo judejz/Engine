@@ -17,48 +17,11 @@ typedef CanvasGradient
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, Gradient);
 
-void CanvasGradient::Create(Dart_Handle wrapper) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto res = fml::MakeRefCounted<CanvasGradient>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<CanvasGradient> CanvasGradient::Create2() {
+fml::RefPtr<CanvasGradient> CanvasGradient::Create() {
   return fml::MakeRefCounted<CanvasGradient>();
 }
 
-void CanvasGradient::initLinear(const tonic::Float32List& end_points,
-                                const tonic::Int32List& colors,
-                                const tonic::Float32List& color_stops,
-                                DlTileMode tile_mode,
-                                const tonic::Float64List& matrix4) {
-  FML_DCHECK(end_points.num_elements() == 4);
-  FML_DCHECK(colors.num_elements() == color_stops.num_elements() ||
-             color_stops.data() == nullptr);
-
-  static_assert(sizeof(SkPoint) == sizeof(float) * 2,
-                "SkPoint doesn't use floats.");
-  static_assert(sizeof(SkColor) == sizeof(int32_t),
-                "SkColor doesn't use int32_t.");
-
-  SkMatrix sk_matrix;
-  bool has_matrix = matrix4.data() != nullptr;
-  if (has_matrix) {
-    sk_matrix = ToSkMatrix(matrix4);
-  }
-
-  SkPoint p0 = SkPoint::Make(end_points[0], end_points[1]);
-  SkPoint p1 = SkPoint::Make(end_points[2], end_points[3]);
-  const DlColor* colors_array = reinterpret_cast<const DlColor*>(colors.data());
-
-  dl_shader_ = DlColorSource::MakeLinear(
-      p0, p1, colors.num_elements(), colors_array, color_stops.data(),
-      tile_mode, has_matrix ? &sk_matrix : nullptr);
-  // Just a sanity check, all gradient shaders should be thread-safe
-  FML_DCHECK(dl_shader_->isUIThreadSafe());
-}
-
-void CanvasGradient::initLinear2(const std::vector<float>& end_points,
+void CanvasGradient::initLinear(const std::vector<float>& end_points,
                                  const std::vector<int32_t>& colors,
                                  const std::vector<float>& color_stops,
                                  int tile_mode,
@@ -90,35 +53,6 @@ void CanvasGradient::initLinear2(const std::vector<float>& end_points,
 }
 
 void CanvasGradient::initRadial(double center_x,
-                                double center_y,
-                                double radius,
-                                const tonic::Int32List& colors,
-                                const tonic::Float32List& color_stops,
-                                DlTileMode tile_mode,
-                                const tonic::Float64List& matrix4) {
-  FML_DCHECK(colors.num_elements() == color_stops.num_elements() ||
-             color_stops.data() == nullptr);
-
-  static_assert(sizeof(SkColor) == sizeof(int32_t),
-                "SkColor doesn't use int32_t.");
-
-  SkMatrix sk_matrix;
-  bool has_matrix = matrix4.data() != nullptr;
-  if (has_matrix) {
-    sk_matrix = ToSkMatrix(matrix4);
-  }
-
-  const DlColor* colors_array = reinterpret_cast<const DlColor*>(colors.data());
-
-  dl_shader_ = DlColorSource::MakeRadial(
-      SkPoint::Make(SafeNarrow(center_x), SafeNarrow(center_y)),
-      SafeNarrow(radius), colors.num_elements(), colors_array,
-      color_stops.data(), tile_mode, has_matrix ? &sk_matrix : nullptr);
-  // Just a sanity check, all gradient shaders should be thread-safe
-  FML_DCHECK(dl_shader_->isUIThreadSafe());
-}
-
-void CanvasGradient::initRadial2(double center_x,
                                  double center_y,
                                  double radius,
                                  const std::vector<int32_t>& colors,
@@ -148,38 +82,6 @@ void CanvasGradient::initRadial2(double center_x,
 }
 
 void CanvasGradient::initSweep(double center_x,
-                               double center_y,
-                               const tonic::Int32List& colors,
-                               const tonic::Float32List& color_stops,
-                               DlTileMode tile_mode,
-                               double start_angle,
-                               double end_angle,
-                               const tonic::Float64List& matrix4) {
-  FML_DCHECK(colors.num_elements() == color_stops.num_elements() ||
-             color_stops.data() == nullptr);
-
-  static_assert(sizeof(SkColor) == sizeof(int32_t),
-                "SkColor doesn't use int32_t.");
-
-  SkMatrix sk_matrix;
-  bool has_matrix = matrix4.data() != nullptr;
-  if (has_matrix) {
-    sk_matrix = ToSkMatrix(matrix4);
-  }
-
-  const DlColor* colors_array = reinterpret_cast<const DlColor*>(colors.data());
-
-  dl_shader_ = DlColorSource::MakeSweep(
-      SkPoint::Make(SafeNarrow(center_x), SafeNarrow(center_y)),
-      SafeNarrow(start_angle) * 180.0f / static_cast<float>(M_PI),
-      SafeNarrow(end_angle) * 180.0f / static_cast<float>(M_PI),
-      colors.num_elements(), colors_array, color_stops.data(), tile_mode,
-      has_matrix ? &sk_matrix : nullptr);
-  // Just a sanity check, all gradient shaders should be thread-safe
-  FML_DCHECK(dl_shader_->isUIThreadSafe());
-}
-
-void CanvasGradient::initSweep2(double center_x,
                                 double center_y,
                                 const std::vector<int32_t>& colors,
                                 const std::vector<float>& color_stops,
@@ -212,40 +114,6 @@ void CanvasGradient::initSweep2(double center_x,
 }
 
 void CanvasGradient::initTwoPointConical(double start_x,
-                                         double start_y,
-                                         double start_radius,
-                                         double end_x,
-                                         double end_y,
-                                         double end_radius,
-                                         const tonic::Int32List& colors,
-                                         const tonic::Float32List& color_stops,
-                                         DlTileMode tile_mode,
-                                         const tonic::Float64List& matrix4) {
-  FML_DCHECK(colors.num_elements() == color_stops.num_elements() ||
-             color_stops.data() == nullptr);
-
-  static_assert(sizeof(SkColor) == sizeof(int32_t),
-                "SkColor doesn't use int32_t.");
-
-  SkMatrix sk_matrix;
-  bool has_matrix = matrix4.data() != nullptr;
-  if (has_matrix) {
-    sk_matrix = ToSkMatrix(matrix4);
-  }
-
-  const DlColor* colors_array = reinterpret_cast<const DlColor*>(colors.data());
-
-  dl_shader_ = DlColorSource::MakeConical(
-      SkPoint::Make(SafeNarrow(start_x), SafeNarrow(start_y)),
-      SafeNarrow(start_radius),
-      SkPoint::Make(SafeNarrow(end_x), SafeNarrow(end_y)),
-      SafeNarrow(end_radius), colors.num_elements(), colors_array,
-      color_stops.data(), tile_mode, has_matrix ? &sk_matrix : nullptr);
-  // Just a sanity check, all gradient shaders should be thread-safe
-  FML_DCHECK(dl_shader_->isUIThreadSafe());
-}
-
-void CanvasGradient::initTwoPointConical2(double start_x,
                                           double start_y,
                                           double start_radius,
                                           double end_x,

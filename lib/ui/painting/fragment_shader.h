@@ -29,18 +29,12 @@ class ReusableFragmentShader : public Shader {
  public:
   ~ReusableFragmentShader() override;
 
-  static Dart_Handle Create(Dart_Handle wrapper,
-                            Dart_Handle program,
-                            Dart_Handle float_count,
-                            Dart_Handle sampler_count);
-
-  static fml::RefPtr<ReusableFragmentShader> Create2(
+  static fml::RefPtr<ReusableFragmentShader> Create(
       fml::RefPtr<FragmentProgram> program,
       int float_count,
       int sampler_count);
 
-  void SetImageSampler(Dart_Handle index, Dart_Handle image);
-  void SetImageSampler2(int index, CanvasImage* image);
+  void SetImageSampler(int index, CanvasImage* image);
 
   bool ValidateSamplers();
 

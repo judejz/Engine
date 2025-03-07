@@ -383,7 +383,7 @@ fml::RefPtr<Scene> ContainerLayer::buildScene(SceneBuilder& builder) {
         fireCompositionCallbacks(true);
     }
     needsAddToScene_ = false;
-    return builder.build2();
+    return builder.build();
 }
 
 bool ContainerLayer::debugUltimatePreviousSiblingOf(std::shared_ptr<Layer> child, std::optional<std::shared_ptr<Layer>> equals) {
@@ -648,7 +648,7 @@ void OffsetLayer::debugFillProperties() const {
 }
 
 fml::RefPtr<Scene> OffsetLayer::createSceneForImage(Rect bounds, double pixelRatio) {
-    auto builder = SceneBuilder::Create2();
+    auto builder = SceneBuilder::Create();
     Matrix4 transform = Matrix4::diagonal3Values(pixelRatio, pixelRatio, 1);
     transform.translate(-(bounds.left + getOffset().dx()), -(bounds.top + getOffset().dy()));
     // [TODO]: argument not match
@@ -768,7 +768,7 @@ void ClipPathLayer::setClipPath(fml::RefPtr<Path> value) {
 
 std::optional<Rect> ClipPathLayer::describeClipBounds() {
     if (getClipPath()) {
-        return getClipPath()->getBounds2();
+        return getClipPath()->getBounds();
     } else {
         return std::nullopt;
     }

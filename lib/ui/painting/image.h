@@ -25,21 +25,16 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
  public:
   ~CanvasImage() override;
 
-  static fml::RefPtr<CanvasImage> Create() {
-    return fml::MakeRefCounted<CanvasImage>();
-  }
-
+  static fml::RefPtr<CanvasImage> Create() ;
   Dart_Handle CreateOuterWrapping();
 
   int width() { return image_ ? image_->width() : 0; }
 
   int height() { return image_ ? image_->height() : 0; }
 
-  Dart_Handle toByteData(int format, Dart_Handle callback);
-  std::string toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
+  std::string toByteData(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
 
   void dispose();
-  void dispose2();
   
   bool isDisposed() { return disposed_; }
 

@@ -694,7 +694,7 @@ void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
         if (debugRepaintTextRainbowEnabled) {
             auto paint = Paint();
             paint.setColor(std::make_shared<Color>(debugCurrentRepaintColor.toColor()));
-            context.getCanvas().drawRect2(offset & getSize(), paint);
+            context.getCanvas().drawRect(offset & getSize(), paint);
         }
         return true;
     }());
@@ -704,11 +704,11 @@ void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
         if (_overflowShader) {
             // This layer limits what the shader below blends with to be just the
             // text (as opposed to the text and its background).
-            context.getCanvas().saveLayer2(bounds, Paint());
+            context.getCanvas().saveLayer(bounds, Paint());
         } else {
             context.getCanvas().save();
         }
-        context.getCanvas().clipRect2(bounds, 1);  // [TODO] : clipRect2函数第二个参数应该是可选
+        context.getCanvas().clipRect(bounds, 1);  // [TODO] : clipRect2函数第二个参数应该是可选
     }
 
     if (!_lastSelectableFragments.empty()) {
@@ -727,7 +727,7 @@ void RenderParagraph::paint(PaintingContext& context, const Offset& offset) {
             auto paint = Paint();
             paint.setBlendMode(BlendMode::MODULATE);
             paint.setShader(_overflowShader);
-            context.getCanvas().drawRect2(Offset::zero & getSize(), paint);
+            context.getCanvas().drawRect(Offset::zero & getSize(), paint);
         }
         context.getCanvas().restore();
     }
@@ -2050,7 +2050,7 @@ void _SelectableFragment::paint(PaintingContext& context,
 
         auto textBoxes = paragraph->getBoxesForSelection(selection);
         for (const auto& textBox : textBoxes) {
-            context.getCanvas().drawRect2(
+            context.getCanvas().drawRect(
                 textBox.toRect().shift(offset), 
                 selectionPaint
             );

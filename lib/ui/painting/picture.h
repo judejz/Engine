@@ -29,30 +29,15 @@ class Picture : public RefCountedDartWrappable<Picture> {
   static std::function<void(const Picture&)> onCreate;
   static std::function<void(const Picture&)> onDispose;
 
-  static void CreateAndAssociateWithDartWrapper(
-      Dart_Handle dart_handle,
-      sk_sp<DisplayList> display_list);
-
-  static fml::RefPtr<Picture> CreateAndAssociateWithDartWrapper(sk_sp<DisplayList>&& display_list);
   static fml::RefPtr<Picture> Create(sk_sp<DisplayList>&& display_list);
 
   sk_sp<DisplayList> display_list() const { return display_list_; }
 
-  Dart_Handle toImage(uint32_t width,
-                      uint32_t height,
-                      Dart_Handle raw_image_callback);
+  std::future<std::shared_ptr<::keels::Image>> toImage(int64_t width, int64_t height);
 
-  std::future<std::shared_ptr<::keels::Image>> toImage2(int64_t width, int64_t height);
-
-  void toImageSync(uint32_t width,
-                   uint32_t height,
-                   Dart_Handle raw_image_handle);
-
-  std::shared_ptr<::keels::Image> toImageSync2(int64_t width, int64_t height);
+  std::shared_ptr<::keels::Image> toImageSync(int64_t width, int64_t height);
 
   void dispose();
-
-  void dispose2();
 
   size_t GetAllocationSize() const;
 

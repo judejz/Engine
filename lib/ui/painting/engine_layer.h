@@ -18,21 +18,10 @@ class EngineLayer : public RefCountedDartWrappable<EngineLayer> {
  public:
   ~EngineLayer() override;
 
-  static void MakeRetained(
-      Dart_Handle dart_handle,
-      const std::shared_ptr<flutter::ContainerLayer>& layer) {
-    auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-    engine_layer->AssociateWithDartWrapper(dart_handle);
-  }
-
-  static fml::RefPtr<EngineLayer> MakeRetained2(
-    const std::shared_ptr<flutter::ContainerLayer>& layer) {
-  auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-  return engine_layer;
-}
+  static fml::RefPtr<EngineLayer> MakeRetained(
+      const std::shared_ptr<flutter::ContainerLayer>& layer);
 
   void dispose();
-  void dispose2();
 
   std::shared_ptr<flutter::ContainerLayer> Layer() const { return layer_; }
 

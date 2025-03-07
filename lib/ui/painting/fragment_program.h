@@ -26,8 +26,7 @@ class FragmentProgram : public RefCountedDartWrappable<FragmentProgram> {
 
  public:
   ~FragmentProgram() override;
-  static void Create(Dart_Handle wrapper);
-  static fml::RefPtr<FragmentProgram> Create2();
+  static fml::RefPtr<FragmentProgram> Create();
 
   std::string initFromAsset(const std::string& asset_name);
 
