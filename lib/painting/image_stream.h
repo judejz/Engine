@@ -84,12 +84,12 @@ public:
     std::string type() override {return "IntProperty";}
 };
 
-class DiagnosticsProperty : public Diagnosticable
-{
-public:
-    DiagnosticsProperty(const std::string& name, const std::any& value, const std::string& ifNull = "", bool showName = true) {}
-    std::string type() override {return "DiagnosticsProperty";}
-};
+// class DiagnosticsProperty : public Diagnosticable
+// {
+// public:
+//     DiagnosticsProperty(const std::string& name, const std::any& value, const std::string& ifNull = "", bool showName = true) {}
+//     std::string type() override {return "DiagnosticsProperty";}
+// };
 enum class DiagnosticLevel {
     hidden,
     info

@@ -59,7 +59,7 @@ public:
     virtual bool operator==(const ShapeBorder& other) const override;
     virtual bool operator!=(const ShapeBorder& other) const override;
 
-    virtual size_t getHashCode() const = 0;
+    virtual size_t getHashCode() const override = 0;
     std::string toString() const override = 0;
 
 protected:

@@ -253,7 +253,7 @@ bool StarBorder::operator==(const ShapeBorder& other) const {
            squash_ == otherStar.squash_;
 }
 
-int StarBorder::getHashCode() const {
+size_t StarBorder::getHashCode() const {
     size_t seed = 0;
     hash_combine(seed, side_.getHashCode());
     return seed;
