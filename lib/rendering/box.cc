@@ -917,4 +917,104 @@ bool _LayoutCacheStorage::clear() {
 
     return hasCache;
 }
+
+// Returns the baseline of the first child with a baseline.
+//
+// Useful when the children are displayed vertically in the same order they
+// appear in the child list.
+template <typename ChildType, typename ParentDataType>
+std::optional<double> RenderBoxContainerDefaultsMixin<ChildType, ParentDataType>::defaultComputeDistanceToFirstActualBaseline(TextBaseline baseline) {
+    assert(!this->debugNeedsLayout());
+    auto child = this->firstChild();
+    while (child) {
+        auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData());
+        auto result = child->getDistanceToActualBaseline(baseline);
+        if (result.has_value()) {
+            return result.value() + childParentData->offset.dy;
+        }
+        child = childParentData->nextSibling();
+    }
+    return std::nullopt;
+}
+
+// Returns the minimum baseline value among every child.
+//
+// Useful when the vertical position of the children isn't determined by the
+// order in the child list.
+template <typename ChildType, typename ParentDataType>
+std::optional<double> RenderBoxContainerDefaultsMixin<ChildType, ParentDataType>::defaultComputeDistanceToHighestActualBaseline(TextBaseline baseline) {
+    assert(!this->debugNeedsLayout());
+    BaselineOffset minBaseline = BaselineOffset::noBaseline;
+    auto child = this->firstChild();
+    while (child) {
+        auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData());
+        BaselineOffset candidate = BaselineOffset(child->getDistanceToActualBaseline(baseline)) + childParentData->offset.dy;
+        minBaseline = minBaseline.minOf(candidate);
+        child = childParentData->nextSibling();
+    }
+    return minBaseline.offset_;
+}
+
+// Performs a hit test on each child by walking the child list backwards.
+//
+// Stops walking once after the first child reports that it contains the
+// given point. Returns whether any children contain the given point.
+//
+// See also:
+//
+//  * [defaultPaint], which paints the children appropriate for this
+//    hit-testing strategy.
+template <typename ChildType, typename ParentDataType>
+bool RenderBoxContainerDefaultsMixin<ChildType, ParentDataType>::defaultHitTestChildren(BoxHitTestResult& result, const Offset& position) {
+    auto child = this->lastChild();
+    while (child) {
+        auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData());
+        bool isHit = result.addWithPaintOffset(
+            childParentData->offset,
+            position,
+            [&child](BoxHitTestResult& result, const Offset& transformed) {
+                assert(transformed == position - childParentData->offset);
+                return child->hitTest(result, transformed);
+            }
+        );
+        if (isHit) {
+            return true;
+        }
+        child = childParentData->previousSibling();
+    }
+    return false;
+}
+
+// Paints each child by walking the child list forwards.
+//
+// See also:
+//
+//  * [defaultHitTestChildren], which implements hit-testing of the children
+//    in a manner appropriate for this painting strategy.
+template <typename ChildType, typename ParentDataType>
+void RenderBoxContainerDefaultsMixin<ChildType, ParentDataType>::defaultPaint(PaintingContext& context, const Offset& offset) {
+    auto child = this->firstChild();
+    while (child) {
+        auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData());
+        context.paintChild(child, childParentData->offset + offset);
+        child = childParentData->nextSibling();
+    }
+}
+
+// Returns a list containing the children of this render object.
+//
+// This function is useful when you need random-access to the children of
+// this render object. If you're accessing the children in order, consider
+// walking the child list directly.
+template <typename ChildType, typename ParentDataType>
+std::vector<std::shared_ptr<ChildType>> RenderBoxContainerDefaultsMixin<ChildType, ParentDataType>::getChildrenAsList() {
+    std::vector<std::shared_ptr<ChildType>> result;
+    auto child = this->firstChild();
+    while (child) {
+        auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData());
+        result.push_back(child);
+        child = childParentData->nextSibling();
+    }
+    return result;
+}
 }

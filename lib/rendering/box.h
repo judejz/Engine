@@ -1032,6 +1032,9 @@ protected:
     // bool debugCannotComputeDryLayout(const std::string& reason = "", const FlutterError& error = FlutterError());
     std::optional<Size> _size;
 
+protected:
+std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
+
 private:
     template <typename Input, typename Output>
     Output _computeIntrinsics(
@@ -1089,7 +1092,6 @@ private:
     Size _computeDryLayoutInternal(const BoxConstraints& constraints);
     BaselineOffset _computeDryBaselineInternal(const std::pair<BoxConstraints, TextBaseline>& pair);
 
-    std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
     static int _debugIntrinsicsDepth;
     int _debugActivePointers = 0;
     bool _computingThisDryLayout = false;
@@ -1266,6 +1268,33 @@ public:
     std::string toString() const override { return "offset=" + offset.toString(); }
 };
 
+/// Abstract [ParentData] subclass for [RenderBox] subclasses that want the
+/// [ContainerRenderObjectMixin].
+///
+/// This is a convenience class that mixes in the relevant classes with
+/// the relevant type arguments.
+template <typename ChildType>
+class ContainerBoxParentData : public ContainerParentDataMixin<ChildType> {
+public:
+
+    // [TODO] also extends from BoxParentData
+    Offset offset = Offset::zero;
+    std::string toString() const override { 
+        return "offset=" + offset.toString() + ";" + ContainerParentDataMixin<ChildType>::toString();
+    }
+
+    ContainerBoxParentData() { 
+        this->parentDataKind = ParentDataKind::BOX;  // [TODO] also extends from BoxParentData
+    }
+    virtual ~ContainerBoxParentData() = default;
+
+    // Ensure no copying or moving to avoid slicing and ensure proper ownership
+    ContainerBoxParentData(const ContainerBoxParentData&) = delete;
+    ContainerBoxParentData& operator=(const ContainerBoxParentData&) = delete;
+    ContainerBoxParentData(ContainerBoxParentData&&) = delete;
+    ContainerBoxParentData& operator=(ContainerBoxParentData&&) = delete;
+};
+
 /// [FIXME]: BaselineOffset in dart is a "extension type"
 /// which can only be compeletly represented by extending std::optional<double>
 /// A wrapper that represents the baseline location of a `RenderBox`.
@@ -1371,5 +1400,54 @@ public:
     std::unique_ptr<std::map<BoxConstraints, BaselineOffset>> _cachedAlphabeticBaseline;
     std::unique_ptr<std::map<BoxConstraints, BaselineOffset>> _cachedIdeoBaseline;
 };
+
+// A mixin that provides useful default behaviors for boxes with children
+// managed by the [ContainerRenderObjectMixin] mixin.
+//
+// By convention, this class doesn't override any members of the superclass.
+// Instead, it provides helpful functions that subclasses can call as
+// appropriate.
+template <typename ChildType, typename ParentDataType>
+class RenderBoxContainerDefaultsMixin : public virtual ContainerRenderObjectMixin<ChildType, ParentDataType> {
+public:
+    /// Returns the baseline of the first child with a baseline.
+    ///
+    /// Useful when the children are displayed vertically in the same order they
+    /// appear in the child list.
+    std::optional<double> defaultComputeDistanceToFirstActualBaseline(TextBaseline baseline);
+
+    /// Returns the minimum baseline value among every child.
+    ///
+    /// Useful when the vertical position of the children isn't determined by the
+    /// order in the child list.
+    std::optional<double> defaultComputeDistanceToHighestActualBaseline(TextBaseline baseline);
+
+    /// Performs a hit test on each child by walking the child list backwards.
+    ///
+    /// Stops walking once after the first child reports that it contains the
+    /// given point. Returns whether any children contain the given point.
+    ///
+    /// See also:
+    ///
+    ///  * [defaultPaint], which paints the children appropriate for this
+    ///    hit-testing strategy.
+    bool defaultHitTestChildren(BoxHitTestResult& result, const Offset& position);
+
+    /// Paints each child by walking the child list forwards.
+    ///
+    /// See also:
+    ///
+    ///  * [defaultHitTestChildren], which implements hit-testing of the children
+    ///    in a manner appropriate for this painting strategy.
+    void defaultPaint(PaintingContext& context, const Offset& offset);
+
+    /// Returns a list containing the children of this render object.
+    ///
+    /// This function is useful when you need random-access to the children of
+    /// this render object. If you're accessing the children in order, consider
+    /// walking the child list directly.
+    std::vector<std::shared_ptr<ChildType>> getChildrenAsList();
+};
+
 } // namespace keels
 #endif // RENDERING_BOX_H

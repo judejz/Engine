@@ -915,8 +915,8 @@ public:
     /// that same behavior when describing this value. For example, if passing
     /// [Clip.none] to [PaintingContext.pushClipRect] as the `clipBehavior`, then
     /// the implementation of this method must return null.
-    virtual std::shared_ptr<Rect> describeApproximatePaintClip(RenderObject* child) {
-        return nullptr;
+    virtual std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const {
+        return std::nullopt;
     }
 
     /// Returns a rect in this object's coordinate system that describes
@@ -1539,7 +1539,7 @@ public:
 
 
     /// Add all the children to the end of this render object's child list.
-    void addAll(std::vector<std::shared_ptr<ChildType>>& children) {
+    void addAll(const std::vector<std::shared_ptr<ChildType>>& children) {
         if (!children.empty()) {
             for (auto& child : children) {
                 add(child);
