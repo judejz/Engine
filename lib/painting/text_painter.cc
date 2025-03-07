@@ -896,8 +896,8 @@ double TextPainter::_computePaintOffsetFraction(TextAlign textAlign,
 }
 
 void TextPainter::layout(double minWidth, double maxWidth) {
-  assert(std::isfinite(maxWidth) || std::isnan(maxWidth));
-  assert(std::isfinite(minWidth) || std::isnan(minWidth));
+  assert(!std::isnan(maxWidth));
+  assert(!std::isnan(minWidth));
 
   assert([&]() {
     debugNeedsRelayout_ = false;

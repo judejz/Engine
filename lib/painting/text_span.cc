@@ -25,7 +25,7 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
       semanticsLabel_(semanticsLabel),
       locale_(locale),
       spellOut_(spellOut) {
-    assert(!(text_.has_value() && !semanticsLabel_.has_value()));
+    assert(!(!text_.has_value() && semanticsLabel_.has_value()));
 }
 
 void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
