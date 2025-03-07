@@ -636,7 +636,7 @@ public:
 
     virtual void detach();
 
-    bool debugNeedsLayout();
+    bool debugNeedsLayout() const;
 
     /// Mark this render object's layout information as dirty, and either register
     /// this object with its [PipelineOwner], or defer to the parent, depending on

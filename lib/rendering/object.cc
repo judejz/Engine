@@ -884,7 +884,7 @@ void RenderObject::detach() {
     assert(getParent() == nullptr || attached() == getParent()->attached());
 }
 
-bool RenderObject::debugNeedsLayout() {
+bool RenderObject::debugNeedsLayout() const {
     bool result = false;
     assert([&]() {
     result = _needsLayout;
