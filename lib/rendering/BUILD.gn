@@ -64,7 +64,9 @@ source_set("rendering") {
     "proxy_box.h",
     "proxy_box.cc",
     "shifted_box.h",
-    "shifted_box.cc"
+    "shifted_box.cc",
+    "image.h",
+    "image.cc",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -107,6 +109,7 @@ if (enable_unittests) {
       "layers_unittests.cc",
       "selection_unittests.cc",
       "object_unittests.cc",
+      "paragraph_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
 

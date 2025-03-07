@@ -355,7 +355,7 @@ public:
         TextOverflow overflow = TextOverflow::CLIP,
         double textScaleFactor = 1.0,
         const std::shared_ptr<TextScaler>& textScaler = TextScaler::noScaling(),
-        int64_t maxLines = 0,
+        int64_t maxLines = -1,
         std::shared_ptr<Locale> locale = nullptr,
         std::shared_ptr<StrutStyle> strutStyle = nullptr,
         TextWidthBasis textWidthBasis = TextWidthBasis::PARENT,

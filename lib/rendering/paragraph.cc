@@ -169,7 +169,7 @@ RenderParagraph::RenderParagraph(
     std::shared_ptr<SelectionRegistrar> registrar
 ) : RelayoutWhenSystemFontsChangeMixin(this) {
     assert(text->debugAssertIsValid());
-    assert(maxLines > 0);
+    assert(maxLines == -1 || maxLines > 0);
     assert(*textScaler == *TextScaler::noScaling() || textScaleFactor == 1.0);
     _softWrap = softWrap;
     _overflow = overflow;
