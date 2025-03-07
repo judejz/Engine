@@ -20,6 +20,15 @@ bool DragGestureRecognizer::defaultButtonAcceptBehavior(int buttons) {
   return buttons == kPrimaryButton;
 }
 
+std::optional<Duration>
+DragGestureRecognizer::debugLastPendingEventTimestamp() {
+    std::optional<Duration> lastPendingEventTimestamp = std::nullopt;
+#ifndef NDEBUG
+    lastPendingEventTimestamp = lastPendingEventTimestamp_;
+#endif
+    return lastPendingEventTimestamp;
+}
+
 VelocityTracker DragGestureRecognizer::defaultBuilder(
     const std::shared_ptr<PointerEvent>& event) {
   return VelocityTracker(event->getKind());
