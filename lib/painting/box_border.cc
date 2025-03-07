@@ -75,14 +75,14 @@ fml::RefPtr<Path> BoxBorder::getInnerPath(const Rect& rect, const std::optional<
     assert(textDirection.has_value());
     Rect deflatedRect = getDimensions()->resolve(textDirection.value()).deflateRect(rect);
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    path->addRect(deflatedRect.left, deflatedRect.top, deflatedRect.right, deflatedRect.bottom);
+    path->addRect(deflatedRect);
     return path;
 }
 
 fml::RefPtr<Path> BoxBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     assert(textDirection.has_value());
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    path->addRect(rect.left, rect.top, rect.right, rect.bottom);
+    path->addRect(rect);
     return path;
 }
 
@@ -210,7 +210,7 @@ void BoxBorder::paintBorder(flutter::Canvas& canvas, const Rect& rect,
                             const BorderSide& bottom, const BorderSide& left) {
     Paint paint;
     paint.setStrokeWidth(0.0);
-    fml::RefPtr<Path> path = Path::Create2();
+    fml::RefPtr<Path> path = Path::Create();
 
     // Top border
     switch (top.style_) {

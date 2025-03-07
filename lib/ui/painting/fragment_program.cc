@@ -136,12 +136,7 @@ std::shared_ptr<DlColorSource> FragmentProgram::MakeDlColorSource(
                                           std::move(float_uniforms));
 }
 
-void FragmentProgram::Create(Dart_Handle wrapper) {
-  auto res = fml::MakeRefCounted<FragmentProgram>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<FragmentProgram> FragmentProgram::Create2() {
+fml::RefPtr<FragmentProgram> FragmentProgram::Create() {
   return fml::MakeRefCounted<FragmentProgram>();
 }
 

@@ -810,7 +810,7 @@ std::future<ByteData> Image::toByteData(ImageByteFormat format) const {
   assert(!_disposed && !_image->isDisposed());
   return _futurizeWithError<ByteData>(
       [format, this](_CallbackWithError<ByteData> callback) {
-        return _image->toByteData2(
+        return _image->toByteData(
             static_cast<int>(format),
             [callback](std::optional<std::vector<uint8_t>> encoded,
                        const std::string* error) {
@@ -917,7 +917,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<TargetImageSizeCallback> getTargetSize) {
   std::function<fml::RefPtr<Codec>()> fn = [&buffer, &getTargetSize]() {
-    auto descriptor = ImageDescriptor::initEncoded2(buffer.get());
+    auto descriptor = ImageDescriptor::initEncoded(buffer.get());
     // try {
     TargetImageSize targetSize =
         getTargetSize.value()(descriptor->width(), descriptor->height());
@@ -927,7 +927,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     assert(targetSize.height() == std::nullopt ||
            targetSize.height().value() > 0);
 
-    auto codec = descriptor->instantiateCodec2(targetSize.width().value(),
+    auto codec = descriptor->instantiateCodec(targetSize.width().value(),
                                                targetSize.height().value());
     return codec;
     // } finally {
@@ -975,7 +975,7 @@ std::future<FrameInfo> getNextFrame(Codec* codec) {
   std::future<FrameInfo> future = promise.get_future();
 
   std::string decodeError;
-  codec->getNextFrame2([&promise, &decodeError](fml::RefPtr<_Image> image,
+  codec->getNextFrame([&promise, &decodeError](fml::RefPtr<_Image> image,
                                                 int64_t durationMilliseconds,
                                                 std::string error) {
     if (image.get() == nullptr) {
@@ -1031,7 +1031,7 @@ void decodeImageFromPixels(const Uint8List& pixels,
   auto bufferFuture = ::keels::ImmutableBuffer::fromUint8List(pixels);
 
   fml::RefPtr<flutter::ImageDescriptor> descriptor =
-      flutter::ImageDescriptor::initRaw2(
+      flutter::ImageDescriptor::initRaw(
           bufferFuture.get(), width, height,
           rowBytes.has_value() ? rowBytes.value() : -1,
           static_cast<int64_t>(format));
@@ -1046,7 +1046,7 @@ void decodeImageFromPixels(const Uint8List& pixels,
   }
 
   auto codec =
-      descriptor->instantiateCodec2(targetWidth.value(), targetHeight.value());
+      descriptor->instantiateCodec(targetWidth.value(), targetHeight.value());
 
   auto frameInfoFuture = getNextFrame(codec.get());
 
@@ -1069,7 +1069,7 @@ double Tangent::getAngle() const {
 }
 
 PathMetrics::PathMetrics(std::shared_ptr<Path> path, bool forceClosed) {
-  auto tempPathMeasure = _PathMeasure::Create2(path.get(), forceClosed);
+  auto tempPathMeasure = _PathMeasure::Create(path.get(), forceClosed);
   _iterator = std::make_shared<PathMetricIterator>(tempPathMeasure);
 }
 
@@ -1079,7 +1079,7 @@ PathMetric::PathMetric(fml::RefPtr<_PathMeasure> _measure)
       contourIndex(_measure->currentContourIndex) {}
 
 std::optional<Tangent> PathMetric::getTangentForOffset(double distance) {
-  auto posTan = _measure->getPosTan2(contourIndex, distance);
+  auto posTan = _measure->getPosTan(contourIndex, distance);
   if (posTan[0] == 0.0) {
     return std::nullopt;
   } else {
@@ -1090,7 +1090,7 @@ std::optional<Tangent> PathMetric::getTangentForOffset(double distance) {
 fml::RefPtr<Path> PathMetric::extractPath(double start,
                                                  double end,
                                                  bool startWithMoveTo) {
-  return _measure->getSegment2(contourIndex, start, end, startWithMoveTo);
+  return _measure->getSegment(contourIndex, start, end, startWithMoveTo);
 }
 
 std::string PathMetric::toString() {
@@ -1173,7 +1173,7 @@ ColorFilter ColorFilter::srgbToLinearGamma() {
 }
 
 fml::RefPtr<_ImageFilter> ColorFilter::_toNativeImageFilter() const {
-  auto imageFilter = _ImageFilter::Create2();
+  auto imageFilter = _ImageFilter::Create();
   fml::RefPtr<_ColorFilter> nativeFilter = _toNativeColorFilter();
   imageFilter->initColorFilter(nativeFilter.get());
   // _ImageFilter.fromColorFilter(this);
@@ -1186,7 +1186,7 @@ fml::RefPtr<_ColorFilter> ColorFilter::_toNativeColorFilter() const {
       if (!_color || !_blendMode) {
         return nullptr;
       }
-      auto tempfilter = _ColorFilter::Create2();
+      auto tempfilter = _ColorFilter::Create();
       tempfilter->initMode(_color.value().getValue(),
                            static_cast<int64_t>(_blendMode.value()));
       return tempfilter;
@@ -1197,17 +1197,17 @@ fml::RefPtr<_ColorFilter> ColorFilter::_toNativeColorFilter() const {
       }
       assert(_matrix.value().size() == 20 &&
              "Color Matrix must have 20 entries.");
-      auto tempfilter = _ColorFilter::Create2();
-      tempfilter->initMatrix2(_matrix.value());
+      auto tempfilter = _ColorFilter::Create();
+      tempfilter->initMatrix(_matrix.value());
       return tempfilter;
     }
     case _kTypeLinearToSrgbGamma: {
-      auto tempfilter = _ColorFilter::Create2();
+      auto tempfilter = _ColorFilter::Create();
       tempfilter->initLinearToSrgbGamma();
       return tempfilter;
     }
     case _kTypeSrgbToLinearGamma: {
-      auto tempfilter = _ColorFilter::Create2();
+      auto tempfilter = _ColorFilter::Create();
       tempfilter->initSrgbToLinearGamma();
       return tempfilter;
     }
@@ -1298,8 +1298,8 @@ std::string ColorFilter::doubleListToString(
 _MatrixImageFilter::_MatrixImageFilter(Float64List data,
                                        FilterQuality filterQuality)
     : data(data), filterQuality(filterQuality) {
-  auto imageFilter = flutter::ImageFilter::Create2();
-  imageFilter->initMatrix2(data, static_cast<int64_t>(filterQuality));
+  auto imageFilter = flutter::ImageFilter::Create();
+  imageFilter->initMatrix(data, static_cast<int64_t>(filterQuality));
   nativeFilter = imageFilter;
 }
 
@@ -1333,8 +1333,8 @@ _GaussianBlurImageFilter::_GaussianBlurImageFilter(double sigmaX,
                                                    double sigmaY,
                                                    TileMode tileMode)
     : sigmaX(sigmaX), sigmaY(sigmaY), tileMode(tileMode) {
-  auto imageFilter = flutter::ImageFilter::Create2();
-  imageFilter->initBlur2(sigmaX, sigmaY, static_cast<int>(tileMode));
+  auto imageFilter = flutter::ImageFilter::Create();
+  imageFilter->initBlur(sigmaX, sigmaY, static_cast<int>(tileMode));
   nativeFilter = imageFilter;
 }
 
@@ -1380,7 +1380,7 @@ size_t _GaussianBlurImageFilter::hashCode() const {
 
 _DilateImageFilter::_DilateImageFilter(double radiusX, double radiusY)
     : radiusX(radiusX), radiusY(radiusY) {
-  auto imageFilter = flutter::ImageFilter::Create2();
+  auto imageFilter = flutter::ImageFilter::Create();
   imageFilter->initDilate(radiusX, radiusY);
   nativeFilter = imageFilter;
 }
@@ -1409,7 +1409,7 @@ size_t _DilateImageFilter::hashCode() const {
 
 _ErodeImageFilter::_ErodeImageFilter(double radiusX, double radiusY)
     : radiusX(radiusX), radiusY(radiusY) {
-  auto imageFilter = flutter::ImageFilter::Create2();
+  auto imageFilter = flutter::ImageFilter::Create();
   imageFilter->initErode(radiusX, radiusY);
   nativeFilter = imageFilter;
 }
@@ -1439,7 +1439,7 @@ size_t _ErodeImageFilter::hashCode() const {
 _ComposeImageFilter::_ComposeImageFilter(const ImageFilter& innerFilter,
                                          const ImageFilter& outerFilter)
     : innerFilter(innerFilter), outerFilter(outerFilter) {
-  auto imageFilter = flutter::ImageFilter::Create2();
+  auto imageFilter = flutter::ImageFilter::Create();
   auto innerFilterNative = innerFilter._toNativeImageFilter().get();
   auto outerFilterNative = outerFilter._toNativeImageFilter().get();
   imageFilter->initComposeFilter(innerFilterNative, outerFilterNative);
@@ -1693,8 +1693,8 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::linear(
   std::vector<int32_t> colorsBuffer = _encodeColorList(colors);
   std::vector<float> colorStopsBuffer =
       colorStops.has_value() ? colorStops.value() : std::vector<float>{};
-  auto gradient = ::flutter::CanvasGradient::Create2();
-  gradient->initLinear2(
+  auto gradient = ::flutter::CanvasGradient::Create();
+  gradient->initLinear(
       endPointsBuffer, colorsBuffer, colorStopsBuffer,
       static_cast<int>(tileMode),
       matrix4.has_value() ? matrix4.value() : std::vector<double>{});
@@ -1716,8 +1716,8 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::radial(
   std::vector<int32_t> colorsBuffer = _encodeColorList(colors);
   std::optional<std::vector<float>> colorStopsBuffer = colorStops;
   if (focal == std::nullopt || (focal == center && focalRadius == 0.0)) {
-    auto gradient = ::flutter::CanvasGradient::Create2();
-    gradient->initRadial2(
+    auto gradient = ::flutter::CanvasGradient::Create();
+    gradient->initRadial(
         center.dx(), center.dy(), focalRadius, colorsBuffer,
         colorStopsBuffer.has_value() ? colorStopsBuffer.value()
                                      : std::vector<float>{},
@@ -1726,8 +1726,8 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::radial(
     return gradient;
   } else {
     assert(center != Offset::zero || focal.value() != Offset::zero);
-    auto gradient = ::flutter::CanvasGradient::Create2();
-    gradient->initTwoPointConical2(
+    auto gradient = ::flutter::CanvasGradient::Create();
+    gradient->initTwoPointConical(
         focal.value().dx(), focal.value().dy(), focalRadius, center.dx(),
         center.dy(), radius, colorsBuffer,
         colorStopsBuffer.has_value() ? colorStopsBuffer.value()
@@ -1754,8 +1754,8 @@ fml::RefPtr<::flutter::CanvasGradient> UIGradient::sweep(
   auto colorsBuffer = _encodeColorList(colors);
   auto colorStopsBuffer =
       colorStops == std::nullopt ? std::vector<float>{} : colorStops.value();
-  auto gradient = ::flutter::CanvasGradient::Create2();
-  gradient->initSweep2(
+  auto gradient = ::flutter::CanvasGradient::Create();
+  gradient->initSweep(
       center.dx(), center.dy(), colorsBuffer, colorStopsBuffer,
       static_cast<int>(tileMode), startAngle, endAngle,
       matrix4.has_value() ? matrix4.value() : std::vector<double>{});
@@ -1787,7 +1787,7 @@ ImmutableBuffer::fromUint8List(const std::vector<uint8_t>& list) {
   std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
   std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
       promise.get_future();
-  instance->init2(list,
+  instance->init(list,
                   [&instance, &promise]() { promise.set_value(instance); });
   return future;
 }
@@ -1812,7 +1812,7 @@ std::future<fml::RefPtr<::flutter::ImmutableBuffer>> ImmutableBuffer::fromAsset(
   std::promise<fml::RefPtr<::flutter::ImmutableBuffer>> promise;
   std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
       promise.get_future();
-  instance->initFromAsset2(encodedKey, [&instance, &promise](int length) {
+  instance->initFromAsset(encodedKey, [&instance, &promise](int length) {
     if (length == -1) {
       promise.set_exception(
           std::make_exception_ptr(std::runtime_error("Asset not found")));
@@ -1831,7 +1831,7 @@ ImmutableBuffer::fromFilePath(const std::string& path) {
   std::future<fml::RefPtr<::flutter::ImmutableBuffer>> future =
       promise.get_future();
 
-  instance->initFromFile2(path, [&instance, &promise](int length) {
+  instance->initFromFile(path, [&instance, &promise](int length) {
     if (length == -1) {
       promise.set_exception(
           std::make_exception_ptr(std::runtime_error("Asset not found")));
@@ -1845,7 +1845,7 @@ ImmutableBuffer::fromFilePath(const std::string& path) {
 
 fml::RefPtr<::flutter::FragmentProgram> FragmentProgram::_fromAsset(
     const std::string& assetKey) {
-  auto fragmentProgram = ::flutter::FragmentProgram::Create2();
+  auto fragmentProgram = ::flutter::FragmentProgram::Create();
   std::string result = fragmentProgram->initFromAsset(assetKey);
   if (!result.empty()) {
     // TODO: Exception result;
@@ -1889,7 +1889,7 @@ void FragmentProgram::_reinitializeShader(const std::string& assetKey) {
 }
 
 fml::RefPtr<FragmentShader> FragmentProgram::fragmentShader() {
-  return FragmentShader::Create2(fml::Ref(this), _uniformFloatCount,
+  return FragmentShader::Create(fml::Ref(this), _uniformFloatCount,
                                  _samplerCount);
 }
 

@@ -63,14 +63,14 @@ Rect CircleBorder::adjustRect(const Rect& rect) const {
 fml::RefPtr<Path> CircleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect).deflate(side_.getStrokeInset());
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 
 fml::RefPtr<Path> CircleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect);
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 

@@ -62,14 +62,14 @@ fml::RefPtr<Path> BoxDecoration::getClipPath(const Rect& rect, TextDirection tex
             Offset center = rect.center();
             double radius = rect.shortestSide() / 2.0;
             Rect square = Rect::fromCircle(center, radius);
-            path->addOval(square.left, square.top, square.right, square.bottom);
+            path->addOval(square);
             break;
         }
         case BoxShape::rectangle:
           if (borderRadius_) {
             // path->addRRect(borderRadius_.value()->resolve(textDirection)->toRRect(rect));
           } else {
-            path->addRect(rect.left, rect.top, rect.right, rect.bottom);
+            path->addRect(rect);
           }
             break;
     }
@@ -313,7 +313,7 @@ void _BoxDecorationPainter::paintBackgroundImage(flutter::Canvas& canvas, const 
             double radius = rect.shortestSide() / 2.0;
             Rect square = Rect::fromCircle(center, radius);
             clipPath = fml::MakeRefCounted<Path>();
-            clipPath->addOval(square.left, square.top, square.right, square.bottom);
+            clipPath->addOval(square);
             break;
         }
         case BoxShape::rectangle: {

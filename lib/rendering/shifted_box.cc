@@ -392,7 +392,7 @@ bool RenderPositionedBox::debugPaintSizeHelper(PaintingContext& context, const O
         paint.setStrokeWidth(1.0);
         paint.setColor(std::make_shared<Color>(0xFFFFFF00));
 
-        fml::RefPtr<Path> path = Path::Create2();
+        fml::RefPtr<Path> path = Path::Create();
         auto childParentData = std::static_pointer_cast<BoxParentData>(_child->parentData);
         if (childParentData->offset.dy() > 0.0) {
             double headSize = std::min(childParentData->offset.dy() * 0.2, 10.0);
@@ -424,11 +424,11 @@ bool RenderPositionedBox::debugPaintSizeHelper(PaintingContext& context, const O
             path->lineTo(offset.dx() + getSize().width() - childParentData->offset.dx() + headSize, offset.dy() + getSize().height() / 2.0 - headSize);
             path->lineTo(offset.dx() + getSize().width() - childParentData->offset.dx() + headSize, offset.dy() + getSize().height() / 2.0);
         }
-        context.getCanvas().drawPath2(path.get(), paint);
+        context.getCanvas().drawPath(path.get(), paint);
     } else {
         Paint paint;
         paint.setColor(std::make_shared<Color>(0x90909090));
-        context.getCanvas().drawRect2(Rect::fromLTWH(offset.dx(), offset.dy(), getSize().width(), getSize().height()), paint);
+        context.getCanvas().drawRect(Rect::fromLTWH(offset.dx(), offset.dy(), getSize().width(), getSize().height()), paint);
     }
     return true;
 }

@@ -30,26 +30,23 @@ CanvasImage::CanvasImage() = default;
 
 CanvasImage::~CanvasImage() = default;
 
+fml::RefPtr<CanvasImage> CanvasImage::Create() {
+  return fml::MakeRefCounted<CanvasImage>();
+}
+
 Dart_Handle CanvasImage::CreateOuterWrapping() {
   Dart_Handle ui_lib = Dart_LookupLibrary(tonic::ToDart("dart:ui"));
   return tonic::DartInvokeField(ui_lib, "_wrapImage", {ToDart(this)});
 }
 
-Dart_Handle CanvasImage::toByteData(int format, Dart_Handle callback) {
-  return EncodeImage(this, format, callback);
-}
-
-std::string CanvasImage::toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback){
+std::string CanvasImage::toByteData(
+    int format,
+    std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)>
+        callback) {
   return EncodeImage(this, format, callback);
 }
 
 void CanvasImage::dispose() {
-  image_.reset();
-  disposed_ = true;
-  ClearDartWrapper();
-}
-
-void CanvasImage::dispose2() {
   image_.reset();
   disposed_ = true;
 }

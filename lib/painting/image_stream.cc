@@ -526,7 +526,7 @@ void MultiFrameImageStreamCompleter::_maybeDispose() {
 
 Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
   if(_nextFrame != nullptr) {
-    _nextFrame->getImage()->dispose2();
+    _nextFrame->getImage()->dispose();
   }
 
   if(_codec==nullptr) {
@@ -548,7 +548,7 @@ Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
     if (err != Error::Code::OK) {
         return err;
     }
-    _nextFrame->getImage()->dispose2();
+    _nextFrame->getImage()->dispose();
     _nextFrame = nullptr;
     return Error::Code::OK;
   }

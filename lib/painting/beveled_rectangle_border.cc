@@ -101,7 +101,8 @@ void BeveledRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, co
             RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect);
             RRect adjustedRect = borderRect.inflate(side_.getStrokeOutset());
             fml::RefPtr<Path> path = getPath(adjustedRect);
-            path->addPath(getInnerPath(rect, textDirection).get(), 0.0, 0.0);
+            auto tempOffset = ::keels::Offset(0.0, 0.0);
+            path->addPath(getInnerPath(rect, textDirection).get(),tempOffset);
             // dart handle call
             canvas.drawPath2(path.get(), side_.toPaint());
             break;
