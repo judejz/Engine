@@ -29,9 +29,9 @@ bool ImageConfiguration::operator!=(const ImageConfiguration& other) const {
 
 std::string textDirectionToString(TextDirection direction) {
     switch (direction) {
-        case TextDirection::UNSET: return "UNSET";
         case TextDirection::RTL: return "RTL";
         case TextDirection::LTR: return "LTR";
+        default: return "UNSET"; 
     }
 }
 

@@ -673,101 +673,12 @@ ParagraphStyle TextPainter::_createParagraphStyle(
       std::nullopt, std::nullopt, strutStyle_);
 }
 
-const std::u16string& utf8ToUtf16(
-    const std::optional<std::string>& utf8StrOpt) {
-  static std::u16string utf16Str;
-  utf16Str.clear();
-
-  if (!utf8StrOpt.has_value()) {
-    return utf16Str;
-  }
-
-  const std::string& utf8Str = utf8StrOpt.value();
-
-  for (size_t i = 0; i < utf8Str.size();) {
-    uint32_t codePoint = 0;
-    if ((utf8Str[i] & 0x80) == 0) {  // 1-byte sequence
-      codePoint = utf8Str[i++];
-    } else if ((utf8Str[i] & 0xE0) == 0xC0) {  // 2-byte sequence
-      codePoint = (utf8Str[i++] & 0x1F) << 6;
-      codePoint |= (utf8Str[i++] & 0x3F);
-    } else if ((utf8Str[i] & 0xF0) == 0xE0) {  // 3-byte sequence
-      codePoint = (utf8Str[i++] & 0x0F) << 12;
-      codePoint |= (utf8Str[i++] & 0x3F) << 6;
-      codePoint |= (utf8Str[i++] & 0x3F);
-    } else if ((utf8Str[i] & 0xF8) == 0xF0) {  // 4-byte sequence
-      codePoint = (utf8Str[i++] & 0x07) << 18;
-      codePoint |= (utf8Str[i++] & 0x3F) << 12;
-      codePoint |= (utf8Str[i++] & 0x3F) << 6;
-      codePoint |= (utf8Str[i++] & 0x3F);
-    } else {
-      // throw std::runtime_error("Invalid UTF-8 sequence");
-    }
-
-    if (codePoint <= 0xFFFF) {
-      utf16Str.push_back(static_cast<char16_t>(codePoint));
-    } else {
-      codePoint -= 0x10000;
-      utf16Str.push_back(static_cast<char16_t>(0xD800 + (codePoint >> 10)));
-      utf16Str.push_back(static_cast<char16_t>(0xDC00 + (codePoint & 0x3FF)));
-    }
-  }
-  return utf16Str;
-}
-
-fml::RefPtr<ParagraphBuilder> getBuilderByParagraphStyle(
-    const ParagraphStyle& paraStylePara) {
-  std::optional<ByteData> encodedStrutStyle;
-  const std::optional<UIStrutStyle>& strutStyle = paraStylePara._strutStyle;
-
-  std::optional<std::vector<std::string>> tempStrutFontFamilies;
-
-  if (strutStyle.has_value() && strutStyle->enabled()) {
-    std::optional<std::string> fontFamily = strutStyle->_fontFamily;
-    tempStrutFontFamilies = std::vector<std::string>();
-    if (fontFamily.has_value()) {
-      tempStrutFontFamilies->push_back(fontFamily.value());
-    }
-    if (strutStyle->_fontFamilyFallback.has_value()) {
-      tempStrutFontFamilies->insert(tempStrutFontFamilies->end(),
-                                    strutStyle->_fontFamilyFallback->begin(),
-                                    strutStyle->_fontFamilyFallback->end());
-    }
-
-    TextLeadingDistribution leadingDistribution =
-        strutStyle->_leadingDistribution.value_or(
-            paraStylePara._leadingDistribution);
-    encodedStrutStyle = strutStyle->_encoded;
-
-    if (encodedStrutStyle.has_value()) {
-      uint8_t bitmask = encodedStrutStyle->getInt8(0);
-      bitmask |= (static_cast<int>(leadingDistribution)) << 3;
-      encodedStrutStyle->setInt8(0, bitmask);
-    }
-  } else {
-    encodedStrutStyle = std::nullopt;
-    tempStrutFontFamilies = std::nullopt;
-  }
-
-  const std::vector<std::string>& strutFontFamilies =
-      tempStrutFontFamilies.value_or(std::vector<std::string>{});
-
-  const std::u16string& ellipsisU16Str = utf8ToUtf16(paraStylePara._ellipsis);
-
-  return flutter::ParagraphBuilder::Create2(
-      paraStylePara.encoded(), encodedStrutStyle->getBuffer(),
-      paraStylePara._fontFamily.value_or(""), strutFontFamilies,
-      paraStylePara._fontSize.value_or(0.0),
-      paraStylePara._height.value_or(0.0), ellipsisU16Str,
-      paraStylePara._locale->toString());
-}
-
 fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
   ParagraphStyle paraStylePara =
       _createParagraphStyle(std::make_shared<TextAlign>(TextAlign::LEFT));
 
   fml::RefPtr<ParagraphBuilder> builder =
-      getBuilderByParagraphStyle(paraStylePara);
+      flutter::ParagraphBuilder::Create2(paraStylePara);
 
   std::optional<UITextStyle> textStyle;
   if (text_ && text_->style()) {
@@ -775,7 +686,6 @@ fml::RefPtr<Paragraph> TextPainter::_createLayoutTemplate() {
   }
 
   if (textStyle) {
-    // TODO 只有前向声明
     builder->pushStyle3(*textStyle);
   }
   std::u16string space = u" ";
@@ -850,7 +760,8 @@ bool TextPainter::getDidExceedMaxLines() {
 
 fml::RefPtr<Paragraph> TextPainter::_createParagraph(const InlineSpan& text) {
   fml::RefPtr<ParagraphBuilder> builder =
-      getBuilderByParagraphStyle(_createParagraphStyle(nullptr));
+      flutter::ParagraphBuilder::Create2(_createParagraphStyle(nullptr));
+
 
   // TODO 待InlineSpan的build完善后适配
   // text.build(builder, textScaler, placeholderDimensions_);

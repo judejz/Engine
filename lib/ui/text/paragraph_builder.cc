@@ -29,7 +29,6 @@
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
 #include "third_party/tonic/typed_data/dart_byte_data.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace flutter {
 namespace {
@@ -176,6 +175,94 @@ fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
       encoded, strutData, fontFamily, strutFontFamilies, fontSize, height,
       ellipsis, locale);
   return res;
+}
+
+const std::u16string& utf8ToUtf16(
+    const std::optional<std::string>& utf8StrOpt) {
+  static std::u16string utf16Str;
+  utf16Str.clear();
+  if (!utf8StrOpt.has_value()) {
+    return utf16Str;
+  }
+  const std::string& utf8Str = utf8StrOpt.value();
+  for (size_t i = 0; i < utf8Str.size();) {
+    uint32_t codePoint = 0;
+    if ((utf8Str[i] & 0x80) == 0) {  // 1-byte sequence
+      codePoint = utf8Str[i++];
+    } else if ((utf8Str[i] & 0xE0) == 0xC0) {  // 2-byte sequence
+      codePoint = (utf8Str[i++] & 0x1F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else if ((utf8Str[i] & 0xF0) == 0xE0) {  // 3-byte sequence
+      codePoint = (utf8Str[i++] & 0x0F) << 12;
+      codePoint |= (utf8Str[i++] & 0x3F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else if ((utf8Str[i] & 0xF8) == 0xF0) {  // 4-byte sequence
+      codePoint = (utf8Str[i++] & 0x07) << 18;
+      codePoint |= (utf8Str[i++] & 0x3F) << 12;
+      codePoint |= (utf8Str[i++] & 0x3F) << 6;
+      codePoint |= (utf8Str[i++] & 0x3F);
+    } else {
+      // throw std::runtime_error("Invalid UTF-8 sequence");
+    }
+    if (codePoint <= 0xFFFF) {
+      utf16Str.push_back(static_cast<char16_t>(codePoint));
+    } else {
+      codePoint -= 0x10000;
+      utf16Str.push_back(static_cast<char16_t>(0xD800 + (codePoint >> 10)));
+      utf16Str.push_back(static_cast<char16_t>(0xDC00 + (codePoint & 0x3FF)));
+    }
+  }
+  return utf16Str;
+}
+
+fml::RefPtr<ParagraphBuilder> ParagraphBuilder::Create2(
+    const ::keels::ParagraphStyle& paraStylePara) {
+  std::optional<keels::ByteData> encodedStrutStyle;
+  const std::optional<keels::UIStrutStyle>& strutStyle =
+      paraStylePara._strutStyle;
+
+  std::optional<std::vector<std::string>> tempStrutFontFamilies;
+  std::vector<uint8_t> strutData;
+
+  if (strutStyle.has_value() && strutStyle->enabled()) {
+    std::optional<std::string> fontFamily = strutStyle->_fontFamily;
+    tempStrutFontFamilies = std::vector<std::string>();
+    if (fontFamily.has_value()) {
+      tempStrutFontFamilies->push_back(fontFamily.value());
+    }
+    if (strutStyle->_fontFamilyFallback.has_value()) {
+      tempStrutFontFamilies->insert(tempStrutFontFamilies->end(),
+                                    strutStyle->_fontFamilyFallback->begin(),
+                                    strutStyle->_fontFamilyFallback->end());
+    }
+
+    keels::TextLeadingDistribution leadingDistribution =
+        strutStyle->_leadingDistribution.value_or(
+            paraStylePara._leadingDistribution);
+    encodedStrutStyle = strutStyle->_encoded;
+
+    if (encodedStrutStyle.has_value()) {
+      uint8_t bitmask = encodedStrutStyle->getInt8(0);
+      bitmask |= (static_cast<int>(leadingDistribution)) << 3;
+      encodedStrutStyle->setInt8(0, bitmask);
+      strutData = encodedStrutStyle->getBuffer();
+    }
+  } else {
+    encodedStrutStyle = std::nullopt;
+    tempStrutFontFamilies = std::nullopt;
+  }
+
+  const std::vector<std::string>& strutFontFamilies =
+      tempStrutFontFamilies.value_or(std::vector<std::string>{});
+
+  const std::u16string& ellipsisU16Str = utf8ToUtf16(paraStylePara._ellipsis);
+
+  return fml::MakeRefCounted<ParagraphBuilder>(
+      paraStylePara.encoded(), strutData,
+      paraStylePara._fontFamily.value_or(""), strutFontFamilies,
+      paraStylePara._fontSize.value_or(0.0),
+      paraStylePara._height.value_or(0.0), ellipsisU16Str,
+      paraStylePara._locale->toString());
 }
 
 // returns true if there is a font family defined. Font family is the only
@@ -786,13 +873,13 @@ void ParagraphBuilder::pushStyle2(
     double height,
     double decorationThickness,
     const std::string& locale,
-    const std::vector<std::any> &background_objects,
-    const std::optional<std::vector<uint8_t>> &background_data,
-    const std::vector<std::any> &foreground_objects,
-    const std::optional<std::vector<uint8_t>> &foreground_data,
-    const std::vector<uint8_t> &shadows_data,
-    const std::optional<std::vector<uint8_t>> &font_features_data,
-    const std::optional<std::vector<uint8_t>> &font_variations_data) {
+    const std::vector<std::any>& background_objects,
+    const std::optional<std::vector<uint8_t>>& background_data,
+    const std::vector<std::any>& foreground_objects,
+    const std::optional<std::vector<uint8_t>>& foreground_data,
+    const std::vector<uint8_t>& shadows_data,
+    const std::optional<std::vector<uint8_t>>& font_features_data,
+    const std::optional<std::vector<uint8_t>>& font_variations_data) {
   FML_DCHECK(encoded.size() == 9);
 
   int32_t mask = encoded[0];
