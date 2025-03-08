@@ -1,64 +1,88 @@
-#ifndef FLUTTER_LIB_PAINTING_BINDING_H
-#define FLUTTER_LIB_PAINTING_BINDING_H
+#ifndef PAINTING_BINDING_H
+#define PAINTING_BINDING_H
 
-#include <string>
-#include <vector>
-#include <iostream>
-#include <memory>
-#include <functional>
-#include <future>
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/services/binding.h"
 #include "image_cache.h"
 #include "shader_warm_up.h"
-#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/base/future.h"
 #include "flutter/lib/foundation/change_notifier.h"
-#include "flutter/lib/services/binding.h"
-#include "flutter/lib/ui/painting/codec.h"
-#include "flutter/lib/ui/painting/image_decoder.h"
-#include "flutter/lib/ui/painting/image_decoder_skia.h"
-#include "flutter/shell/common/platform_view.h"
-#include "flutter/shell/platform/common/geometry.h"
+#include "flutter/lib/ui/painting.h"
+#include <memory>
+#include <set>
+#include <map>
+#include <string>
+#include <cassert>
+#include <functional>
 
 namespace keels {
 
+// 系统字体通知类
 class _SystemFontsNotifier : public Listenable {
 public:
     void notifyListeners();
-    void addListener(const std::shared_ptr<std::function<void()>>& listener) override;
-    void removeListener(const std::shared_ptr<std::function<void()>>& listener) override;
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
     std::string toString() const override;
 
 private:
-    struct Listener {
-        size_t id;
-        std::function<void()> callback;
-    };
-    std::vector<Listener> _systemFontsCallbacks;
-    static std::atomic_size_t _nextId;
+    std::set<std::shared_ptr<VoidCallback>> _systemFontsCallbacks;
 };
 
+// PaintingBinding 类
 class PaintingBinding : public ServicesBinding {
 public:
-    static PaintingBinding& getInstance();
+    // 获取静态实例
+    static PaintingBinding& instance();
+
+    // 初始化实例
     void initInstances() override;
-    static std::shared_ptr<ShaderWarmUp> shaderWarmUp;
-    ImageCache& imageCache();
-    ImageCache createImageCache();
-    std::future<flutter::Codec> instantiateImageCodecFromBuffer(
-        flutter::ImmutableBuffer buffer, int cacheWidth = 0, int cacheHeight = 0, bool allowUpscaling = false);
-    std::future<flutter::Codec> instantiateImageCodecWithSize(
-        flutter::ImmutableBuffer buffer, std::function<TargetImageSize(const Size&)> getTargetSize);
+
+    // 静态成员：着色器预热
+    static std::unique_ptr<ShaderWarmUp> shaderWarmUp;
+
+    // 获取图像缓存
+    ImageCache& imageCache() { return *_imageCache; }
+
+protected:
+    // 创建图像缓存的虚函数
+    virtual std::unique_ptr<ImageCache> createImageCache();
+
+    // 已废弃的图像解码方法
+    [[deprecated("Use instantiateImageCodecWithSize instead.")]]
+    std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBufferBind(
+        fml::RefPtr<flutter::ImmutableBuffer> buffer,
+        std::optional<int64_t> targetWidth = std::nullopt,
+        std::optional<int64_t> targetHeight = std::nullopt,
+        bool allowUpscaling = true);
+
+    // 新的图像解码方法
+    std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSizeBind(
+        fml::RefPtr<flutter::ImmutableBuffer> buffer,
+        std::optional<TargetImageSizeCallback> getTargetSize =
+            _getDefaultImageSize);
+
+    // 移除资源
     void evict(const std::string& asset) override;
+
+    // 处理内存压力
     void handleMemoryPressure() override;
-    Listenable& systemFonts();
-    std::future<void> handleSystemMessage(const std::string& systemMessage) override;
+
+    // 获取系统字体通知器
+    Listenable& systemFonts() { return _systemFonts; }
+
+    // 处理系统消息
+    Future<void> handleSystemMessage(const std::map<std::string, std::string>& systemMessage) override;
 
 private:
-    ImageCache _imageCache;
-    _SystemFontsNotifier _systemFonts;
-    std::unique_ptr<flutter::ImageDecoder> image_decoder_;
-    fml::WeakPtr<flutter::PlatformView> platform_view_;
+    static PaintingBinding* _instance;           // 静态实例
+    std::unique_ptr<ImageCache> _imageCache;     // 图像缓存
+    _SystemFontsNotifier _systemFonts;           // 系统字体通知器
 };
 
-} // namespace keels
+// 全局函数：获取图像缓存
+ImageCache& imageCache();
 
-#endif // BINDING_H
+}  // namespace keels
+
+#endif  // PAINTING_BINDING_H

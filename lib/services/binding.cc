@@ -108,6 +108,15 @@ std::future<void> ServicesBinding::handleSystemMessage(const std::string& system
     return std::async(std::launch::async, []() {});
 }
 
+Future<void> ServicesBinding::handleSystemMessage(const std::map<std::string, std::string>& systemMessage) {
+    return Future<void>::value().then<void>([&]() {
+        auto it = systemMessage.find("type");
+        if (it != systemMessage.end() && it->second == "memoryPressure") {
+            handleMemoryPressure();
+        }
+    });
+}
+
 void handleAccessibilityMsg(const std::any& accessibilityMessage) {
     auto message = std::any_cast<std::string>(accessibilityMessage);
     std::cout << "Received message: " << message << std::endl;
