@@ -11,6 +11,7 @@
 #include "restoration.h"
 #include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/scheduler/binding.h"
+#include "flutter/lib/base/future.h"
 
 namespace keels {
 class ServicesBinding : public virtual SchedulerBinding{
@@ -38,6 +39,7 @@ public:
 
 protected:
     virtual std::future<void> handleSystemMessage(const std::string& systemMessage);
+    virtual Future<void> handleSystemMessage(const std::map<std::string, std::string>& systemMessage);
 
     void initLicenses();
     void readInitialLifecycleStateFromNativeWindow();
