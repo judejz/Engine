@@ -7,30 +7,30 @@
 
 namespace keels {
 
-class TestGestureFlutterBinding : public virtual BindingBase, public GestureBinding, public SchedulerBinding {
+class TestGestureFlutterBinding : public GestureBinding {
 public:
     // The singleton instance of this object.
     //
-    void initInstances() {
-        // GestureBinding::initInstances();
-        // SchedulerBinding::initInstances();
+    void initInstances() {}
+    ~TestGestureFlutterBinding() {
+        std::cout << "TestGestureFlutterBinding destructor" << std::endl;
     }
 
     // Provides access to the features exposed by this class. The binding must
     // be initialized before using this getter; this is typically done by calling
     // TestGestureFlutterBinding::EnsureInitialized().
-    static TestGestureFlutterBinding& GetInstance() {
-        static std::unique_ptr<TestGestureFlutterBinding> _instance;
+    static std::shared_ptr<TestGestureFlutterBinding> GetInstance() {
+        static std::shared_ptr<TestGestureFlutterBinding> _instance = nullptr;
         if (!_instance) {
-            _instance = std::make_unique<TestGestureFlutterBinding>();
-            BindingBase::checkInstance(_instance);
+            _instance = std::make_shared<TestGestureFlutterBinding>();
+            // BindingBase::checkInstance(_instance);
         }
-        return *_instance;
+        return _instance;
     }
 
     // Returns an instance of the [TestGestureFlutterBinding], creating and
     // initializing it if necessary.
-    static TestGestureFlutterBinding& EnsureInitialized() {
+    static std::shared_ptr<TestGestureFlutterBinding> EnsureInitialized() {
         return GetInstance();
     }
 
@@ -45,8 +45,8 @@ public:
 
     std::function<void(std::shared_ptr<PointerEvent>)> onHandleEvent;
 
-    void HandleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
-        handleEvent(event, entry);
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
+        GestureBinding::handleEvent(event, entry);
         if (onHandleEvent) {
             onHandleEvent(event);
         }
@@ -55,409 +55,603 @@ public:
 
 class GestureBindingTest : public ::testing::Test {
 protected:
-    void SetUp() override {
-        binding = &TestGestureFlutterBinding::EnsureInitialized();
+    static void SetUpTestCase() {
+        binding = TestGestureFlutterBinding::EnsureInitialized();
+        viewConfiguration = std::make_shared<_ViewConfiguration>();
+        // MOCK
+        binding->getPlatformDispatcher()._addView(0, viewConfiguration);
     }
-
+    void SetUp() override {}
     void TearDown() override {}
-
-    TestGestureFlutterBinding* binding;
+    static std::shared_ptr<TestGestureFlutterBinding> binding;
+    static std::shared_ptr<_ViewConfiguration> viewConfiguration;
+    const double devicePixelRatio = 2.5;
+    PointerData CreateScrollPointerData(PointerSignalKind sigKind, int64_t device, double scrollDeltaX, double scrollDeltaY) {
+        return PointerData(
+            /* viewId */ 0,
+            /* embedderId */ 0,
+            /* timeStamp */ Duration::Zero(),
+            /* change */ PointerChange::CANCEL,
+            /* kind */ PointerDeviceKind::TOUCH,
+            /* signalKind */ sigKind,
+            /* device */ device,
+            /* pointerIdentifier */ 0,
+            /* physicalX */ 0.0,
+            /* physicalY */ 0.0,
+            /* physicalDeltaX */ 0.0,
+            /* physicalDeltaY */ 0.0,
+            /* buttons */ 0,
+            /* obscured */ false,
+            /* synthesized */ false,
+            /* pressure */ 0.0,
+            /* pressureMin */ 0.0,
+            /* pressureMax */ 0.0,
+            /* distance */ 0.0,
+            /* distanceMax */ 0.0,
+            /* size */ 0.0,
+            /* radiusMajor */ 0.0,
+            /* radiusMinor */ 0.0,
+            /* radiusMin */ 0.0,
+            /* radiusMax */ 0.0,
+            /* orientation */ 0.0,
+            /* tilt */ 0.0,
+            /* platformData */ 0,
+            /* scrollDeltaX */ scrollDeltaX,
+            /* scrollDeltaY */ scrollDeltaY,
+            /* panX */ 0.0,
+            /* panY */ 0.0,
+            /* panDeltaX */ 0.0,
+            /* panDeltaY */ 0.0,
+            /* scale */ 0.0,
+            /* rotation */ 0.0
+        );
+    }
+    PointerData CreatePointerDataWithPosition(PointerChange change, double physicalX, double physicalY,
+        int64_t buttons = 0, PointerDeviceKind kind = PointerDeviceKind::TOUCH) {
+        return PointerData(
+            /* viewId */ 0,
+            /* embedderId */ 0,
+            /* timeStamp */ Duration::Zero(),
+            /* change */ change,
+            /* kind */ kind,
+            /* signalKind */ PointerSignalKind::NONE,
+            /* device */ 0,
+            /* pointerIdentifier */ 0,
+            /* physicalX */ physicalX,
+            /* physicalY */ physicalY,
+            /* physicalDeltaX */ 0.0,
+            /* physicalDeltaY */ 0.0,
+            /* buttons */ buttons
+        );
+    }
 };
 
+std::shared_ptr<TestGestureFlutterBinding> GestureBindingTest::binding;
+std::shared_ptr<_ViewConfiguration> GestureBindingTest::viewConfiguration;
+
 // TODO depend on platform._views values.
-// TEST_F(GestureBindingTest, PointerTapEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::UP),
-//     });
+TEST_F(GestureBindingTest, PointerTapEvents) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
+        PointerData(0, 0, Duration::Zero(), PointerChange::UP),
+    });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
-//         events.push_back(event);
-//     };
-//     auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
-//     if (cb) {
-//         cb(packet);
-//     }
-//     EXPECT_EQ(events.size(), static_cast<size_t>(2));
-//     EXPECT_EQ(events[0]->getType(), PointerEventType::kPointerDown);
-//     EXPECT_EQ(events[1]->getType(), PointerEventType::kPointerUp);
-// }
+    std::vector<std::shared_ptr<PointerEvent>> events;
+    binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+    };
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+    ASSERT_EQ(events.size(), static_cast<size_t>(2));
+    // equals to expect(events[0], isA<PointerDownEvent>());
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerDown ||
+    events[0]->getType() == PointerEventType::kTransPointerDown);
 
-// TEST_F(GestureBindingTest, PointerMoveEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::MOVE),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::UP),
-//     });
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerUp ||
+    events[1]->getType() == PointerEventType::kTransPointerUp);
+}
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
-//         events.push_back(event);
-//     };
+TEST_F(GestureBindingTest, PointerMoveEvents) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
+        PointerData(0, 0, Duration::Zero(), PointerChange::MOVE),
+        PointerData(0, 0, Duration::Zero(), PointerChange::UP),
+    });
 
-//     binding->platformDispatcher().OnPointerDataPacket(&packet);
-//     EXPECT_EQ(events.size(), 3);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[1].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[2].get()) != nullptr);
-// }
+    std::vector<std::shared_ptr<PointerEvent>> events;
+    binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+    };
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+    
+    ASSERT_EQ(events.size(), static_cast<size_t>(3));
+    // equals to expect(events[0], isA<PointerDownEvent>());
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerDown ||
+    events[0]->getType() == PointerEventType::kTransPointerDown);
 
-// TEST_F(GestureBindingTest, PointerHoverEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::ADD),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerMove ||
+    events[1]->getType() == PointerEventType::kTransPointerMove);
 
-//         PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::REMOVE),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::ADD),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
-//     });
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerUp ||
+    events[2]->getType() == PointerEventType::kTransPointerUp);
+}
 
-//     std::vector<std::shared_ptr<PointerEvent>> pointerRouterEvents;
-//     binding->pointerRouter().AddGlobalRoute([&pointerRouterEvents](std::shared_ptr<PointerEvent> event) {
-//         pointerRouterEvents.push_back(event);
-//     });
+TEST_F(GestureBindingTest, PointerHoverEvents) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
+        PointerData(0, 0, Duration::Zero(), PointerChange::REMOVE),
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER),
+    });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
-//         events.push_back(event);
-//     };
+    std::vector<std::shared_ptr<PointerEvent>> pointerRouterEvents;
+    PointerRoute route = {0, [&pointerRouterEvents](const std::shared_ptr<PointerEvent> event) {
+        pointerRouterEvents.push_back(event);
+    }};
+    binding->pointerRouter.addGlobalRoute(route);
 
-//     binding->platformDispatcher().OnPointerDataPacket(&packet);
-//     EXPECT_EQ(events.size(), 3);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[2].get()) != nullptr);
-//     EXPECT_EQ(pointerRouterEvents.size(), 6);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(pointerRouterEvents[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(pointerRouterEvents[1].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(pointerRouterEvents[2].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerRemovedEvent*>(pointerRouterEvents[3].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(pointerRouterEvents[4].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(pointerRouterEvents[5].get()) != nullptr);
-// }
+    std::vector<std::shared_ptr<PointerEvent>> events;
+    binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+    };
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+    ASSERT_EQ(events.size(), static_cast<size_t>(3));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerHover || events[0]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerHover || events[2]->getType() == PointerEventType::kTransPointerHover);
+    ASSERT_EQ(pointerRouterEvents.size(), static_cast<size_t>(6));
+    EXPECT_TRUE(pointerRouterEvents[0]->getType() == PointerEventType::kPointerAdded || pointerRouterEvents[0]->getType() == PointerEventType::kTransPointerAdded);
+    EXPECT_TRUE(pointerRouterEvents[1]->getType() == PointerEventType::kPointerHover || pointerRouterEvents[1]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_TRUE(pointerRouterEvents[2]->getType() == PointerEventType::kPointerHover || pointerRouterEvents[2]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_TRUE(pointerRouterEvents[3]->getType() == PointerEventType::kPointerRemoved || pointerRouterEvents[3]->getType() == PointerEventType::kTransPointerRemoved);
+    EXPECT_TRUE(pointerRouterEvents[4]->getType() == PointerEventType::kPointerAdded || pointerRouterEvents[4]->getType() == PointerEventType::kTransPointerAdded);
+    EXPECT_TRUE(pointerRouterEvents[5]->getType() == PointerEventType::kPointerHover || pointerRouterEvents[5]->getType() == PointerEventType::kTransPointerHover);
+    binding->pointerRouter.removeGlobalRoute(route);    // avoid affecting other tests.
+}
 
-// TEST_F(GestureBindingTest, PointerCancelEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::CANCEL),
-//     });
+TEST_F(GestureBindingTest, PointerCancelEvents) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
+        PointerData(0, 0, Duration::Zero(), PointerChange::CANCEL),
+    });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
-//         events.push_back(event);
-//     };
+    std::vector<std::shared_ptr<PointerEvent>> events;
+    binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+    };
 
-//     binding->platformDispatcher().OnPointerDataPacket(&packet);
-//     EXPECT_EQ(events.size(), 2);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerCancelEvent*>(events[1].get()) != nullptr);
-// }
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+    EXPECT_EQ(events.size(), static_cast<size_t>(2));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerDown || events[0]->getType() == PointerEventType::kTransPointerDown);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerCancel || events[1]->getType() == PointerEventType::kTransPointerCancel);
+}
 
-// TEST_F(GestureBindingTest, CanCancelPointers) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::UP),
-//     });
+TEST_F(GestureBindingTest, CanCancelPointers) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
+        PointerData(0, 0, Duration::Zero(), PointerChange::UP),
+    });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandlePointerEvent = [&events, this](std::shared_ptr<PointerEvent> event) {
-//         events.push_back(event);
-//         if (dynamic_cast<PointerDownEvent*>(event.get())) {
-//             binding->CancelPointer(event->GetPointer());
-//         }
-//     };
+    std::vector<std::shared_ptr<PointerEvent>> events;
+    binding->onHandleEvent = [&events, this](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+        if (event->getType() == PointerEventType::kPointerDown || event->getType() == PointerEventType::kTransPointerDown) {
+            this->binding->cancelPointer(event->getPointer());
+        }
+    };
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+    EXPECT_EQ(events.size(), static_cast<size_t>(2));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerDown || events[0]->getType() == PointerEventType::kTransPointerDown);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerCancel || events[1]->getType() == PointerEventType::kTransPointerCancel);
+}
 
-//     binding->platformDispatcher().OnPointerDataPacket(&packet);
-//     EXPECT_EQ(events.size(), 2);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerCancelEvent*>(events[1].get()) != nullptr);
-// }
+TEST_F(GestureBindingTest, CanExpandAddAndHoverPointers) {
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+        PointerData(0, 0, Duration::Zero(), PointerChange::REMOVE,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+    });
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
 
-// TEST_F(GestureBindingTest, CanExpandAddAndHoverPointers) {
-//     const int startID = 987654;
-//     const std::vector<PointerData> data = {
-//         PointerData(startID + 0, PointerChange::CANCEL),
-//         PointerData(startID + 1, PointerChange::ADD),
-//         PointerData(startID + 2, PointerChange::REMOVE),
-//         PointerData(startID + 3, PointerChange::HOVER),
-//         PointerData(startID + 4, PointerChange::DOWN),
-//         PointerData(startID + 5, PointerChange::MOVE),
-//         PointerData(startID + 6, PointerChange::UP),
-//         PointerData(startID + 7, PointerChange::PANZOOMSTART),
-//         PointerData(startID + 8, PointerChange::PANZOOMUPDATE),
-//         PointerData(startID + 9, PointerChange::PANZOOMEND),
-//     };
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
 
-//     const std::vector<PointerData> packet_data = data;
-//     const PointerDataPacket packet(packet_data);
+    ASSERT_EQ(events.size(), static_cast<size_t>(5));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded || events[0]->getType() == PointerEventType::kTransPointerAdded);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerRemoved || events[2]->getType() == PointerEventType::kTransPointerRemoved);
+    EXPECT_TRUE(events[3]->getType() == PointerEventType::kPointerAdded);
+    EXPECT_TRUE(events[4]->getType() == PointerEventType::kPointerHover || events[4]->getType() == PointerEventType::kTransPointerHover);
+}
 
-//     std::vector<int> viewIds;
-//     auto devicePixelRatioGetter = [&viewIds](int viewId) {
-//         viewIds.push_back(viewId);
-//         return static_cast<double>(viewId) / 10.0;
-//     };
+TEST_F(GestureBindingTest, CanHandleMalformedScrollingEvent) {
+    // Test initial packet with a valid PointerAddedEvent.
+    PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD,
+            PointerDeviceKind::TOUCH,PointerSignalKind::NONE,24),
+    });
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
+    ASSERT_EQ(events.size(), static_cast<size_t>(1));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet_data, devicePixelRatioGetter, &events);
+    // Test packet with malformed scroll events.
+    data.clear();
+    packet = PointerDataPacket({
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, INFINITY, 10),
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, NAN, 10),
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, -INFINITY, 10),
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, INFINITY, 10),
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, NAN, 10),
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, -INFINITY, 10),
+    });
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+    events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
+    EXPECT_EQ(events.size(), static_cast<size_t>(0));
 
-//     std::vector<int> expectedViewIds(10);
-//     for (int i = 0; i < 10; ++i) {
-//         expectedViewIds[i] = startID + i;
-//     }
+    // Test packet with a valid scroll event.
+    data.clear();
+    packet = PointerDataPacket({
+        CreateScrollPointerData(PointerSignalKind::SCROLL, 24, 10, 10),
+    });
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+    events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
+    ASSERT_EQ(events.size(), static_cast<size_t>(1));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerScroll || events[0]->getType() == PointerEventType::kTransPointerScroll);
 
-//     EXPECT_EQ(viewIds, expectedViewIds);
-//     EXPECT_EQ(events.size(), 10);
-//     for (int i = 0; i < 10; ++i) {
-//         EXPECT_EQ(events[i]->GetViewId(), expectedViewIds[i]);
-//     }
-// }
+    // Make sure PointerEventConverter returns none when device pixel ratio is invalid.
+    events = PointerEventConverter::expand(
+        data, [](int viewId) { return 0; }
+    );
+    EXPECT_EQ(events.size(), static_cast<size_t>(0));
+}
 
-// TEST_F(GestureBindingTest, CanHandleMalformedScrollingEvent) {
-//     PointerDataPacket packet = PointerDataPacket({
-//         PointerData(24, PointerChange::ADD),
-//     });
+TEST_F(GestureBindingTest, CanExpandPointerScrollEvents) {
+    // Create a PointerDataPacket with a PointerAddedEvent and a PointerScrollEvent.
+    PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::ADD,
+            PointerDeviceKind::TOUCH, PointerSignalKind::NONE),
+        PointerData(0, 0, Duration::Zero(), PointerChange::HOVER,
+            PointerDeviceKind::TOUCH, PointerSignalKind::SCROLL),
+    });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+    // Convert PointerData to shared_ptr for PointerEventConverter.
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d : packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
 
-//     EXPECT_EQ(events.size(), 1);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
+    // Expand the PointerData into PointerEvents.
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
 
-//     // Send packet contains malformed scroll events.
-//     packet = PointerDataPacket({
-//         PointerData(PointerSignalKind::kScroll, 24, std::numeric_limits<double>::infinity(), 10),
-//         PointerData(PointerSignalKind::kScroll, 24, std::numeric_limits<double>::quiet_NaN(), 10),
-//         PointerData(PointerSignalKind::kScroll, 24, std::numeric_limits<double>::lowest(), 10),
-//         PointerData(PointerSignalKind::kScroll, 24, 10, std::numeric_limits<double>::infinity()),
-//         PointerData(PointerSignalKind::kScroll, 24, 10, std::numeric_limits<double>::quiet_NaN()),
-//         PointerData(PointerSignalKind::kScroll, 24, 10, std::numeric_limits<double>::lowest()),
-//     });
+    // Verify the results.
+    ASSERT_EQ(events.size(), static_cast<size_t>(2));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerScroll ||
+                events[1]->getType() == PointerEventType::kTransPointerScroll);
+}
 
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
-//     EXPECT_EQ(events.size(), 0);
+TEST_F(GestureBindingTest, ShouldSynthesizeKPrimaryButtonForTouchWhenNoButtonIsSet) {
+    const Offset location = Offset(10.0f, 10.0f) * devicePixelRatio;
 
-//     // Send packet with a valid scroll event.
-//     packet = PointerDataPacket({
-//         PointerData(PointerSignalKind::kScroll, 24, 10, 10),
-//     });
+    // Create a PointerDataPacket with various pointer changes.
+    PointerDataPacket packet = PointerDataPacket({
+        CreatePointerDataWithPosition(PointerChange::ADD, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::HOVER, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::DOWN, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::MOVE, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::UP, location.dx(), location.dy()),
+    });
 
-//     // Make sure PointerEventConverter can expand when device pixel ratio is valid.
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
-//     EXPECT_EQ(events.size(), 1);
-//     EXPECT_TRUE(dynamic_cast<PointerScrollEvent*>(events[0].get()) != nullptr);
+    // Convert PointerData to shared_ptr for PointerEventConverter.
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d : packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
 
-//     // Make sure PointerEventConverter returns none when device pixel ratio is invalid.
-//     PointerEventConverter::Expand(packet.data(), [](int viewId) { return 0; }, &events);
-//     EXPECT_EQ(events.size(), 0);
-// }
+    // Expand the PointerData into PointerEvents.
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
 
-// TEST_F(GestureBindingTest, CanExpandPointerScrollEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::ADD),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::HOVER, PointerSignalKind::kScroll),
-//     });
+    // Verify the results.
+    ASSERT_EQ(events.size(), static_cast<size_t>(5));
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
+    EXPECT_EQ(events[0]->getButtons(), 0);
 
-//     EXPECT_EQ(events.size(), 2);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerScrollEvent*>(events[1].get()) != nullptr);
-// }
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_EQ(events[1]->getButtons(), 0);
 
-// TEST_F(GestureBindingTest, ShouldSynthesizeKPrimaryButtonForTouchWhenNoButtonIsSet) {
-//     const double devicePixelRatio = 2.5;
-//     const Offset location = Offset(10.0, 10.0) * devicePixelRatio;
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerDown || events[2]->getType() == PointerEventType::kTransPointerDown);
+    EXPECT_EQ(events[2]->getButtons(), kPrimaryButton);
 
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(location.dx, location.dy, PointerChange::ADD),
-//         PointerData(location.dx, location.dy, PointerChange::HOVER),
-//         PointerData(location.dx, location.dy, PointerChange::DOWN),
-//         PointerData(location.dx, location.dy, PointerChange::MOVE),
-//         PointerData(location.dx, location.dy, PointerChange::UP),
-//     });
+    EXPECT_TRUE(events[3]->getType() == PointerEventType::kPointerMove || events[3]->getType() == PointerEventType::kTransPointerMove);
+    EXPECT_EQ(events[3]->getButtons(), kPrimaryButton);
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+    EXPECT_TRUE(events[4]->getType() == PointerEventType::kPointerUp || events[4]->getType() == PointerEventType::kTransPointerUp);
+    EXPECT_EQ(events[4]->getButtons(), 0);
+}
 
-//     EXPECT_EQ(events.size(), 5);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//     EXPECT_EQ(events[0]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//     EXPECT_EQ(events[1]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[2].get()) != nullptr);
-//     EXPECT_EQ(events[2]->GetButtons(), kPrimaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[3].get()) != nullptr);
-//     EXPECT_EQ(events[3]->GetButtons(), kPrimaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[4].get()) != nullptr);
-//     EXPECT_EQ(events[4]->GetButtons(), 0);
-// }
+TEST_F(GestureBindingTest, ShouldNotSynthesizeKPrimaryButtonForTouchWhenButtonIsSet) {
+    const Offset location = Offset(10.0f, 10.0f) * devicePixelRatio;
 
-// TEST_F(GestureBindingTest, ShouldNotSynthesizeKPrimaryButtonForTouchWhenAButtonIsSet) {
-//     const double devicePixelRatio = 2.5;
-//     const Offset location = Offset(10.0, 10.0) * devicePixelRatio;
+    // Create a PointerDataPacket with various pointer changes.
+    PointerDataPacket packet = PointerDataPacket({
+        CreatePointerDataWithPosition(PointerChange::ADD, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::HOVER, location.dx(), location.dy()),
+        CreatePointerDataWithPosition(PointerChange::DOWN, location.dx(), location.dy(), kSecondaryButton),
+        CreatePointerDataWithPosition(PointerChange::MOVE, location.dx(), location.dy(), kSecondaryButton),
+        CreatePointerDataWithPosition(PointerChange::UP, location.dx(), location.dy()),
+    });
 
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(location.dx, location.dy, PointerChange::ADD),
-//         PointerData(location.dx, location.dy, PointerChange::HOVER),
-//         PointerData(location.dx, location.dy, PointerChange::DOWN, kSecondaryButton),
-//         PointerData(location.dx, location.dy, PointerChange::MOVE, kSecondaryButton),
-//         PointerData(location.dx, location.dy, PointerChange::UP),
-//     });
+    // Convert PointerData to shared_ptr for PointerEventConverter.
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d : packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+    // Expand the PointerData into PointerEvents.
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        data, [this](int viewId) { return this->devicePixelRatio; }
+    );
 
-//     EXPECT_EQ(events.size(), 5);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//     EXPECT_EQ(events[0]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//     EXPECT_EQ(events[1]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[2].get()) != nullptr);
-//     EXPECT_EQ(events[2]->GetButtons(), kSecondaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[3].get()) != nullptr);
-//     EXPECT_EQ(events[3]->GetButtons(), kSecondaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[4].get()) != nullptr);
-//     EXPECT_EQ(events[4]->GetButtons(), 0);
-// }
+    // Verify the results.
+    ASSERT_EQ(events.size(), static_cast<size_t>(5));
 
-// TEST_F(GestureBindingTest, ShouldSynthesizeKPrimaryButtonForStylusWhenNoButtonIsSet) {
-//     const double devicePixelRatio = 2.5;
-//     const Offset location = Offset(10.0, 10.0) * devicePixelRatio;
+    // Check PointerAddedEvent.
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
+    EXPECT_EQ(events[0]->getButtons(), 0);
 
-//     for (const PointerDeviceKind kind : {PointerDeviceKind::kStylus, PointerDeviceKind::kInvertedStylus}) {
-//         const PointerDataPacket packet = PointerDataPacket({
-//             PointerData(location.dx, location.dy, PointerChange::ADD, kind),
-//             PointerData(location.dx, location.dy, PointerChange::HOVER, kind),
-//             PointerData(location.dx, location.dy, PointerChange::DOWN, kind),
-//             PointerData(location.dx, location.dy, PointerChange::MOVE, kSecondaryStylusButton, kind),
-//             PointerData(location.dx, location.dy, PointerChange::UP, kind),
-//         });
+    // Check PointerHoverEvent.
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+    EXPECT_EQ(events[1]->getButtons(), 0);
 
-//         std::vector<std::shared_ptr<PointerEvent>> events;
-//         PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+    // Check PointerDownEvent.
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerDown || events[2]->getType() == PointerEventType::kTransPointerDown);
+    EXPECT_EQ(events[2]->getButtons(), kSecondaryButton);
 
-//         EXPECT_EQ(events.size(), 5);
-//         EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//         EXPECT_EQ(events[0]->GetButtons(), 0);
-//         EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//         EXPECT_EQ(events[1]->GetButtons(), 0);
-//         EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[2].get()) != nullptr);
-//         EXPECT_EQ(events[2]->GetButtons(), kPrimaryButton);
-//         EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[3].get()) != nullptr);
-//         EXPECT_EQ(events[3]->GetButtons(), kSecondaryStylusButton);
-//         EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[4].get()) != nullptr);
-//         EXPECT_EQ(events[4]->GetButtons(), 0);
-//     }
-// }
+    // Check PointerMoveEvent.
+    EXPECT_TRUE(events[3]->getType() == PointerEventType::kPointerMove || events[3]->getType() == PointerEventType::kTransPointerMove);
+    EXPECT_EQ(events[3]->getButtons(), kSecondaryButton);
 
-// TEST_F(GestureBindingTest, ShouldSynthesizeKPrimaryButtonForUnknownDevicesWhenNoButtonIsSet) {
-//     const double devicePixelRatio = 2.5;
-//     const Offset location = Offset(10.0, 10.0) * devicePixelRatio;
-//     const PointerDeviceKind kind = PointerDeviceKind::kUnknown;
+    // Check PointerUpEvent.
+    EXPECT_TRUE(events[4]->getType() == PointerEventType::kPointerUp || events[4]->getType() == PointerEventType::kTransPointerUp);
+    EXPECT_EQ(events[4]->getButtons(), 0);
+}
 
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(location.dx, location.dy, PointerChange::ADD, kind),
-//         PointerData(location.dx, location.dy, PointerChange::HOVER, kind),
-//         PointerData(location.dx, location.dy, PointerChange::DOWN, kind),
-//         PointerData(location.dx, location.dy, PointerChange::MOVE, kSecondaryButton, kind),
-//         PointerData(location.dx, location.dy, PointerChange::UP, kind),
-//     });
+TEST_F(GestureBindingTest, ShouldSynthesizeKPrimaryButtonForStylusWhenNoButtonIsSet) {
+    const Offset location = Offset(10.0f, 10.0f) * devicePixelRatio;
+    
+    // Test for both stylus and inverted stylus.
+    for (const PointerDeviceKind kind : {PointerDeviceKind::STYLUS, PointerDeviceKind::INVERTEDSTYLUS}) {
+        // Create a PointerDataPacket with various pointer changes.
+        PointerDataPacket packet = PointerDataPacket({
+            CreatePointerDataWithPosition(PointerChange::ADD, location.dx(), location.dy(), 0, kind),
+            CreatePointerDataWithPosition(PointerChange::HOVER, location.dx(), location.dy(), 0, kind),
+            CreatePointerDataWithPosition(PointerChange::DOWN, location.dx(), location.dy(), 0, kind),
+            CreatePointerDataWithPosition(PointerChange::MOVE, location.dx(), location.dy(), kSecondaryButton, kind),
+            CreatePointerDataWithPosition(PointerChange::UP, location.dx(), location.dy(), 0, kind),
+        });
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+        // Convert PointerData to shared_ptr for PointerEventConverter.
+        std::vector<std::shared_ptr<PointerData>> data;
+        for (auto const& d : packet.getData()) {
+            data.emplace_back(std::make_shared<PointerData>(d));
+        }
 
-//     EXPECT_EQ(events.size(), 5);
-//     EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//     EXPECT_EQ(events[0]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//     EXPECT_EQ(events[1]->GetButtons(), 0);
-//     EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[2].get()) != nullptr);
-//     EXPECT_EQ(events[2]->GetButtons(), kPrimaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[3].get()) != nullptr);
-//     EXPECT_EQ(events[3]->GetButtons(), kSecondaryButton);
-//     EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[4].get()) != nullptr);
-//     EXPECT_EQ(events[4]->GetButtons(), 0);
-// }
+        // Expand the PointerData into PointerEvents.
+        std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+            data, [this](int viewId) { return this->devicePixelRatio; }
+        );
 
-// TEST_F(GestureBindingTest, ShouldNotSynthesizeKPrimaryButtonForMouse) {
-//     const double devicePixelRatio = 2.5;
-//     const Offset location = Offset(10.0, 10.0) * devicePixelRatio;
+        // Verify the results.
+        ASSERT_EQ(events.size(), static_cast<size_t>(5));
 
-//     for (const PointerDeviceKind kind : {PointerDeviceKind::kMouse}) {
-//         const PointerDataPacket packet = PointerDataPacket({
-//             PointerData(location.dx, location.dy, PointerChange::ADD, kind),
-//             PointerData(location.dx, location.dy, PointerChange::HOVER, kind),
-//             PointerData(location.dx, location.dy, PointerChange::DOWN, kind, kMiddleMouseButton),
-//             PointerData(location.dx, location.dy, PointerChange::MOVE, kind, kMiddleMouseButton | kSecondaryMouseButton),
-//             PointerData(location.dx, location.dy, PointerChange::UP, kind),
-//         });
+        // Check PointerAddedEvent.
+        EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
+        EXPECT_EQ(events[0]->getButtons(), 0);
 
-//         std::vector<std::shared_ptr<PointerEvent>> events;
-//         PointerEventConverter::Expand(packet.data(), [&packet](int viewId) { return packet.data()[0].devicePixelRatio; }, &events);
+        // Check PointerHoverEvent.
+        EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+        EXPECT_EQ(events[1]->getButtons(), 0);
 
-//         EXPECT_EQ(events.size(), 5);
-//         EXPECT_TRUE(dynamic_cast<PointerAddedEvent*>(events[0].get()) != nullptr);
-//         EXPECT_EQ(events[0]->GetButtons(), 0);
-//         EXPECT_TRUE(dynamic_cast<PointerHoverEvent*>(events[1].get()) != nullptr);
-//         EXPECT_EQ(events[1]->GetButtons(), 0);
-//         EXPECT_TRUE(dynamic_cast<PointerDownEvent*>(events[2].get()) != nullptr);
-//         EXPECT_EQ(events[2]->GetButtons(), kMiddleMouseButton);
-//         EXPECT_TRUE(dynamic_cast<PointerMoveEvent*>(events[3].get()) != nullptr);
-//         EXPECT_EQ(events[3]->GetButtons(), kMiddleMouseButton | kSecondaryMouseButton);
-//         EXPECT_TRUE(dynamic_cast<PointerUpEvent*>(events[4].get()) != nullptr);
-//         EXPECT_EQ(events[4]->GetButtons(), 0);
-//     }
-// }
+        // Check PointerDownEvent.
+        EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerDown || events[2]->getType() == PointerEventType::kTransPointerDown);
+        EXPECT_EQ(events[2]->getButtons(), kPrimaryButton);
 
-// TEST_F(GestureBindingTest, PointerPanZoomEvents) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMSTART),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMUPDATE),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMEND),
-//     });
+        // Check PointerMoveEvent.
+        EXPECT_TRUE(events[3]->getType() == PointerEventType::kPointerMove || events[3]->getType() == PointerEventType::kTransPointerMove);
+        EXPECT_EQ(events[3]->getButtons(), kSecondaryButton);
 
-//     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
-//         events.push_back(event);
-//     };
+        // Check PointerUpEvent.
+        EXPECT_TRUE(events[4]->getType() == PointerEventType::kPointerUp || events[4]->getType() == PointerEventType::kTransPointerUp);
+        EXPECT_EQ(events[4]->getButtons(), 0);
+    }
+}
 
-//     binding->platformDispatcher().OnPointerDataPacket(&packet);
-//     EXPECT_EQ(events.size(), 3);
-//     EXPECT_TRUE(dynamic_cast<PointerPanZoomStartEvent*>(events[0].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerPanZoomUpdateEvent*>(events[1].get()) != nullptr);
-//     EXPECT_TRUE(dynamic_cast<PointerPanZoomEndEvent*>(events[2].get()) != nullptr);
-// }
+TEST_F(GestureBindingTest, ShouldNotSynthesizeKPrimaryButtonForMouse) {
+    const Offset location = Offset(10.0f, 10.0f) * devicePixelRatio;
 
-// TEST_F(GestureBindingTest, ErrorHandler) {
-//     const PointerDataPacket packet = PointerDataPacket({
-//         PointerData(0, 0, Duration::Zero(), PointerChange::DOWN),
-//         PointerData(0, 0, Duration::Zero(), PointerChange::UP),
-//     });
+    // Test for mouse device.
+    for (const PointerDeviceKind kind : {PointerDeviceKind::MOUSE}) {
+        // Create a PointerDataPacket with various pointer changes.
+        PointerDataPacket packet = PointerDataPacket({
+            CreatePointerDataWithPosition(PointerChange::ADD, location.dx(), location.dy(), 0, kind),
+            CreatePointerDataWithPosition(PointerChange::HOVER, location.dx(), location.dy(), 0, kind),
+            CreatePointerDataWithPosition(PointerChange::DOWN, location.dx(), location.dy(), kMiddleMouseButton, kind),
+            CreatePointerDataWithPosition(PointerChange::MOVE, location.dx(), location.dy(), kMiddleMouseButton | kSecondaryMouseButton, kind),
+            CreatePointerDataWithPosition(PointerChange::UP, location.dx(), location.dy(), 0, kind),
+        });
 
-//     std::vector<std::string> events;
-//     binding->onHandlePointerEvent = [&events](std::shared_ptr<PointerEvent> event) {
-//         throw std::exception();
-//     };
-//     FlutterError::SetHandler([&events](const FlutterErrorDetails& details) {
-//         events.push_back(details.ToString());
-//     });
+        // Convert PointerData to shared_ptr for PointerEventConverter.
+        std::vector<std::shared_ptr<PointerData>> data;
+        for (auto const& d : packet.getData()) {
+            data.emplace_back(std::make_shared<PointerData>(d));
+        }
 
-//     try {
-//         binding->platformDispatcher().OnPointerDataPacket(&packet);
-//         EXPECT_EQ(events.size(), 1);
-//         EXPECT_TRUE(events[0].find("while handling a pointer data\npacket") != std::string::npos);
-//         EXPECT_TRUE(events[0].find("zipzapzooey") != std::string::npos);
-//         EXPECT_TRUE(events[0].find("PointerDownEvent") != std::string::npos);
-//         EXPECT_TRUE(events[0].find("PointerUpEvent") == std::string::npos);
-//     } catch (...) {
-//         // Ignore exceptions for the purpose of the test
-//     } finally {
-//         binding->onHandlePointerEvent = nullptr;
-//         FlutterError::SetHandler(FlutterError::PresentError);
-//     }
-// }
+        // Expand the PointerData into PointerEvents.
+        std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+            data, [this](int viewId) { return this->devicePixelRatio; }
+        );
+
+        // Verify the results.
+        ASSERT_EQ(events.size(), static_cast<size_t>(5));
+
+        // Check PointerAddedEvent.
+        EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerAdded);
+        EXPECT_EQ(events[0]->getButtons(), 0);
+
+        // Check PointerHoverEvent.
+        EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerHover || events[1]->getType() == PointerEventType::kTransPointerHover);
+        EXPECT_EQ(events[1]->getButtons(), 0);
+
+        // Check PointerDownEvent.
+        EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerDown || events[2]->getType() == PointerEventType::kTransPointerDown);
+        EXPECT_EQ(events[2]->getButtons(), kMiddleMouseButton);
+
+        // Check PointerMoveEvent.
+        EXPECT_TRUE(events[3]->getType() == PointerEventType::kPointerMove || events[3]->getType() == PointerEventType::kTransPointerMove);
+        EXPECT_EQ(events[3]->getButtons(), kMiddleMouseButton | kSecondaryMouseButton);
+
+        // Check PointerUpEvent.
+        EXPECT_TRUE(events[4]->getType() == PointerEventType::kPointerUp || events[4]->getType() == PointerEventType::kTransPointerUp);
+        EXPECT_EQ(events[4]->getButtons(), 0);
+    }
+}
+
+TEST_F(GestureBindingTest, PointerPanZoomEvents) {
+    // Create a PointerDataPacket with pan/zoom events.
+    const PointerDataPacket packet = PointerDataPacket({
+        PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMSTART),
+        PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMUPDATE),
+        PointerData(0, 0, Duration::Zero(), PointerChange::PANZOOMEND),
+    });
+
+    // Convert PointerData to shared_ptr for PointerEventConverter.
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d : packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+
+    // List to store the generated PointerEvents.
+    std::vector<std::shared_ptr<PointerEvent>> events;
+
+    // Set up the event handler to capture the generated events.
+    binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event) {
+        events.push_back(event);
+    };
+
+    // Trigger the platform dispatcher to process the PointerDataPacket.
+    auto cb = binding->getPlatformDispatcher().onPointerDataPacket();
+    if (cb) {
+        cb(packet);
+    }
+
+    // Verify the results.
+    ASSERT_EQ(events.size(), static_cast<size_t>(3));
+    EXPECT_TRUE(events[0]->getType() == PointerEventType::kPointerPanZoomStart || 
+        events[0]->getType() == PointerEventType::kTransPointerPanZoomStart);
+    EXPECT_TRUE(events[1]->getType() == PointerEventType::kPointerPanZoomUpdate ||
+        events[1]->getType() == PointerEventType::kTransPointerPanZoomUpdate);
+    EXPECT_TRUE(events[2]->getType() == PointerEventType::kPointerPanZoomEnd ||
+        events[2]->getType() == PointerEventType::kTransPointerPanZoomEnd);
+}
+
+TEST_F(GestureBindingTest, ErrorHandling) {
+    GTEST_SKIP() << "try-catch is not enabled in this test yet";
+}
+
+TEST_F(GestureBindingTest, ProcessesViewIDs) {
+    const int64_t startID = 987654;
+    const std::vector<PointerData> data = {
+        PointerData(startID, 0, Duration::Zero(), PointerChange::CANCEL),
+        PointerData(startID + 1, 0, Duration::Zero(), PointerChange::ADD),
+        PointerData(startID + 2, 0, Duration::Zero(), PointerChange::REMOVE),
+        PointerData(startID + 3, 0, Duration::Zero(), PointerChange::HOVER),
+        PointerData(startID + 4, 0, Duration::Zero(), PointerChange::DOWN),
+        PointerData(startID + 5, 0, Duration::Zero(), PointerChange::MOVE),
+        PointerData(startID + 6, 0, Duration::Zero(), PointerChange::UP),
+        PointerData(startID + 7, 0, Duration::Zero(), PointerChange::PANZOOMSTART),
+        PointerData(startID + 8, 0, Duration::Zero(), PointerChange::PANZOOMUPDATE),
+        PointerData(startID + 9, 0, Duration::Zero(), PointerChange::PANZOOMEND),
+    };
+
+    std::vector<int64_t> viewIds;
+    auto devicePixelRatioGetter = [&viewIds](int64_t viewId) -> double {
+        viewIds.push_back(viewId);
+        return static_cast<double>(viewId) / 10.0;
+    };
+
+    // Convert PointerData to shared_ptr for PointerEventConverter.
+    std::vector<std::shared_ptr<PointerData>> pointerData;
+    for (auto const& d : data) {
+        pointerData.emplace_back(std::make_shared<PointerData>(d));
+    }
+
+    // Expand the PointerData into PointerEvents.
+    std::vector<std::shared_ptr<PointerEvent>> events = PointerEventConverter::expand(
+        pointerData, devicePixelRatioGetter
+    );
+
+    // Generate the expected view IDs.
+    std::vector<int64_t> expectedViewIds;
+    for (int64_t i = 0; i < 10; ++i) {
+        expectedViewIds.push_back(startID + i);
+    }
+
+    // Verify the results.
+    EXPECT_EQ(viewIds, expectedViewIds);
+    ASSERT_EQ(events.size(), static_cast<size_t>(10));
+
+    // Check the view IDs of the generated events.
+    std::vector<int64_t> eventViewIds;
+    for (auto const& event : events) {
+        eventViewIds.push_back(event->getViewId());
+    }
+    EXPECT_EQ(eventViewIds, expectedViewIds);
+}
 
 }  // namespace keels
