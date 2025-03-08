@@ -369,7 +369,6 @@ std::shared_ptr<FlutterView> PlatformDispatcher::view(int64_t id) {
     if (_views.empty()) {
         return nullptr;
     }
-    std::cout << "_views size:  " << _views.size() << std::endl;
     auto it = _views.find(id);
     if(it==_views.end()) return nullptr;
     return it->second;

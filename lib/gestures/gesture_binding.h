@@ -1,7 +1,7 @@
 #ifndef FLUTTER_LIB_GESTURES_GESTURE_BINDING_H_
 #define FLUTTER_LIB_GESTURES_GESTURE_BINDING_H_
 
-#include <queue>
+#include <deque>
 #include <unordered_map>
 #include <memory>
 #include <functional>
@@ -108,7 +108,7 @@ private:
     std::unordered_map<int, std::unique_ptr<PointerEventResampler>> _resamplers;
 };
 
-class GestureBinding : public virtual BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget {
+class GestureBinding : public virtual BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget, public std::enable_shared_from_this<GestureBinding> {
 public:
     GestureBinding(const GestureBinding&) = delete;
     GestureBinding& operator=(const GestureBinding&) = delete;
@@ -143,7 +143,7 @@ private:
     void _handleSampleTimeChanged();
     void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
     void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) override;
-    std::queue<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
+    std::deque<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;
     _Resampler _resampler;
