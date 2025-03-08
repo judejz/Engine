@@ -21,6 +21,7 @@
 #include "flutter/lib/base/duration.h"
 #include "flutter/lib/foundation/diagnostics.h"
 #include "fml/memory/ref_ptr.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 
 namespace flutter{
@@ -107,7 +108,7 @@ public:
         return !(*this == other);
     }
 
-    std::string type() const { return "ImageStreamListener"; }
+    // std::string type() const { return "ImageStreamListener"; }
 
     ImageListener onImage_;
     ImageChunkListener onChunk_;
@@ -159,7 +160,7 @@ public:
     ImageStream() = default;
 
     // ImageStreamCompleter? get completer => _completer;
-    ImageStreamCompleter* completer() const { return _completer.get(); }
+    std::shared_ptr<ImageStreamCompleter> completer() const { return _completer; }
 
     // void setCompleter(ImageStreamCompleter value)
     void setCompleter(std::shared_ptr<ImageStreamCompleter> value);

@@ -5,7 +5,7 @@
 
 namespace keels {
 
-DecorationImage::DecorationImage(std::shared_ptr<ImageProvider> image,
+DecorationImage::DecorationImage(std::shared_ptr<ImageProviderBase> image,
                                  std::optional<std::function<void(const std::exception&, const std::string&)>> onError,
                                  std::shared_ptr<ColorFilter> colorFilter,
                                  std::optional<BoxFit> fit,
@@ -58,7 +58,7 @@ bool DecorationImage::operator==(const DecorationImage& other) const {
 }
 
 std::size_t DecorationImage::hashCode() const {
-    std::size_t hash = std::hash<std::shared_ptr<ImageProvider>>{}(image_);
+    std::size_t hash = std::hash<std::shared_ptr<ImageProviderBase>>{}(image_);
     // hash ^= colorFilter_ ? colorFilter_->hash() : 0;
     hash ^= fit_.has_value() ? static_cast<std::size_t>(fit_.value()) : 0;
     hash ^= alignment_->hashCode();

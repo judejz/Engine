@@ -72,7 +72,7 @@ private:
 
 class DecorationImage {
 public:
-    DecorationImage(std::shared_ptr<ImageProvider> image,
+    DecorationImage(std::shared_ptr<ImageProviderBase> image,
                     std::optional<std::function<void(const std::exception&, const std::string&)>> onError = std::nullopt,
                     std::shared_ptr<ColorFilter> colorFilter = nullptr,
                     std::optional<BoxFit> fit = std::nullopt,
@@ -97,7 +97,7 @@ public:
                                                  const std::shared_ptr<DecorationImage>& b,
                                                  double t);
 
-    std::shared_ptr<ImageProvider> image() const { return image_; }
+    std::shared_ptr<ImageProviderBase> image() const { return image_; }
     std::optional<std::function<void(const std::exception&, const std::string&)>> onError() const { return onError_; }
     std::shared_ptr<ColorFilter> colorFilter() const { return colorFilter_; }
     std::optional<BoxFit> fit() const { return fit_; }
@@ -112,7 +112,7 @@ public:
     bool isAntiAlias() const { return isAntiAlias_; }
 
 private:
-    std::shared_ptr<ImageProvider> image_;
+    std::shared_ptr<ImageProviderBase> image_;
     std::optional<std::function<void(const std::exception&, const std::string&)>> onError_;
     std::shared_ptr<ColorFilter> colorFilter_;
     std::optional<BoxFit> fit_;

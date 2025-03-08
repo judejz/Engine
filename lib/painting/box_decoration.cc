@@ -215,9 +215,9 @@ _BoxDecorationPainter::_BoxDecorationPainter(const BoxDecoration& decoration, st
     : BoxPainter(onChanged), decoration_(decoration) {}
 
 void _BoxDecorationPainter::paint(flutter::Canvas& canvas, const Offset& offset, const ImageConfiguration& configuration) {
-    assert(configuration.size.has_value());
-    Rect rect = offset & configuration.size.value();
-    TextDirection textDirection = configuration.textDirection;
+    assert(configuration.size().has_value());
+    Rect rect = offset & configuration.size().value();
+    TextDirection textDirection = configuration.textDirection().value();
     paintShadows(canvas, rect, textDirection);
     paintBackgroundColor(canvas, rect, textDirection);
     paintBackgroundImage(canvas, rect, configuration);
@@ -319,7 +319,7 @@ void _BoxDecorationPainter::paintBackgroundImage(flutter::Canvas& canvas, const 
         case BoxShape::rectangle: {
             if (decoration_.borderRadius()) {
             clipPath = fml::MakeRefCounted<Path>();
-            auto flutterRrect = convertToFlutterRRect(decoration_.borderRadius()->resolve(configuration.textDirection)->toRRect(rect));
+            auto flutterRrect = convertToFlutterRRect(decoration_.borderRadius()->resolve(configuration.textDirection().value())->toRRect(rect));
             clipPath->addRRect(flutterRrect);
             }
             break;

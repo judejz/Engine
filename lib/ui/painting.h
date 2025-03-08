@@ -674,7 +674,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     std::optional<TargetImageSizeCallback> getTargetSize =
         _getDefaultImageSize);
 std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
-    fml::RefPtr<ImmutableBuffer> buffer,
+    fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<int64_t> targetWidth = std::nullopt,
     std::optional<int64_t> targetHeight = std::nullopt,
     bool allowUpscaling = true);
