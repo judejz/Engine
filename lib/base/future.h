@@ -394,7 +394,12 @@ public:
         auto newState = std::make_shared<FutureState<U>>();
         state_->addCallback([newState, onValue](const FutureState<void>::ResultOrError& result) {
             if (std::holds_alternative<std::monostate>(result)) {
-                newState->setResult(onValue());
+                if constexpr (std::is_same_v<U, void>) {
+                    onValue();          // Execute the lambda, which returns nothing
+                    newState->setResult(); // Complete the new future with no value
+                } else {
+                    newState->setResult(onValue()); // For non-void U, pass the return value
+                }
             } else {
                 newState->setError(std::get<FutureError>(result));
             }
