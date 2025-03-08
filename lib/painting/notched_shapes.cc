@@ -1,72 +1,88 @@
 #include "notched_shapes.h"
 #include <cmath>
+
 namespace keels {
-SkPath CircularNotchedRectangle::getOuterPath(const SkRect& host, const SkRect& guest) const {
-    if (guest.isEmpty() || !SkRect::Intersects(host, guest)) {
-        SkPath path;
-        path.addRect(host);
+
+fml::RefPtr<Path> CircularNotchedRectangle::getOuterPath(
+    const Rect& host,
+    const std::optional<Rect>& guest) const {
+    if (!guest.has_value() || !host.overlaps(guest.value())) {
+        fml::RefPtr<Path> path = Path::Create();
+        path->addRect(host);
         return path;
     }
 
-    const float notchRadius = guest.width() / 2.0f;
+    const double notchRadius = guest->width() / 2.0;
+    constexpr double s1 = 15.0;
+    constexpr double s2 = 1.0;
+    const double r = notchRadius;
+    const double a = -1.0 * r - s2;
+    const double b = host.top - guest->center().dy();
 
-    const float s1 = 15.0f;
-    const float s2 = 1.0f;
+    const double n2 = std::sqrt(b * b * r * r * 
+                              (a * a + b * b - r * r));
+    const double p2xA = ((a * r * r) - n2) / (a * a + b * b);
+    const double p2xB = ((a * r * r) + n2) / (a * a + b * b);
+    const double p2yA = std::sqrt(r * r - p2xA * p2xA);
+    const double p2yB = std::sqrt(r * r - p2xB * p2xB);
 
-    const float r = notchRadius;
-    const float a = -1.0f * r - s2;
-    const float b = host.top() - guest.centerY();
+    std::vector<Offset> p(6);
+    p[0] = Offset(a - s1, b);
+    p[1] = Offset(a, b);
+    
+    const double cmp = b < 0 ? -1.0 : 1.0;
+    p[2] = (cmp * p2yA > cmp * p2yB) 
+        ? Offset(p2xA, p2yA) 
+        : Offset(p2xB, p2yB);
+    
+    p[3] = Offset(-p[2].dx(), p[2].dy());
+    p[4] = Offset(-p[1].dx(), p[1].dy());
+    p[5] = Offset(-p[0].dx(), p[0].dy());
 
-    const float n2 = std::sqrt(b * b * r * r * (a * a + b * b - r * r));
-    const float p2xA = ((a * r * r) - n2) / (a * a + b * b);
-    const float p2xB = ((a * r * r) + n2) / (a * a + b * b);
-    const float p2yA = std::sqrt(r * r - p2xA * p2xA);
-    const float p2yB = std::sqrt(r * r - p2xB * p2xB);
-
-    SkPoint p[6];
-
-    p[0] = SkPoint::Make(a - s1, b);
-    p[1] = SkPoint::Make(a, b);
-    const float cmp = b < 0 ? -1.0f : 1.0f;
-    p[2] = cmp * p2yA > cmp * p2yB ? SkPoint::Make(p2xA, p2yA) : SkPoint::Make(p2xB, p2yB);
-
-    p[3] = SkPoint::Make(-1.0f * p[2].x(), p[2].y());
-    p[4] = SkPoint::Make(-1.0f * p[1].x(), p[1].y());
-    p[5] = SkPoint::Make(-1.0f * p[0].x(), p[0].y());
-
-    for (int i = 0; i < 6; ++i) {
-        p[i].offset(guest.centerX(), guest.centerY());
+    const Offset center = guest->center();
+    for (auto& point : p) {
+        point = point + center;
     }
 
-    SkPath path;
-    path.moveTo(host.left(), host.top());
-    path.lineTo(p[0]);
-    path.quadTo(p[1], p[2]);
-    path.arcTo(SkRect::MakeLTRB(p[2].x(), p[2].y(), p[3].x(), p[3].y()), 0, 0, false);
-    path.quadTo(p[4], p[5]);
-    path.lineTo(host.right(), host.top());
-    path.lineTo(host.right(), host.bottom());
-    path.lineTo(host.left(), host.bottom());
-    path.close();
+    fml::RefPtr<Path> path = Path::Create();
+    path->moveTo(host.left, host.top);
+    path->lineTo(p[0].dx(), p[0].dy());
+    path->quadraticBezierTo(p[1].dx(), p[1].dy(), 
+                           p[2].dx(), p[2].dy());
+    path->arcTo(Rect::fromCircle(p[3], notchRadius), 
+                0,  // start angle
+                M_PI,  // sweep angle (180 degrees)
+                false);
+    path->quadraticBezierTo(p[4].dx(), p[4].dy(), 
+                           p[5].dx(), p[5].dy());
+    path->lineTo(host.right, host.top);
+    path->lineTo(host.right, host.bottom);
+    path->lineTo(host.left, host.bottom);
+    path->close();
 
     return path;
 }
 
-AutomaticNotchedShape::AutomaticNotchedShape(const SkPath& host, const SkPath& guest)
-    : host_(host), guest_(guest) {}
+AutomaticNotchedShape::AutomaticNotchedShape(
+    std::shared_ptr<ShapeBorder> host_shape,
+    std::shared_ptr<ShapeBorder> guest_shape)
+    : host_(std::move(host_shape)),
+      guest_(std::move(guest_shape)) {
+}
 
-SkPath AutomaticNotchedShape::getOuterPath(const SkRect& hostRect, const SkRect& guestRect) const {
-    SkPath hostPath = host_;
-    if (!guest_.isEmpty() && !guestRect.isEmpty()) {
-        SkPath guestPath = guest_;
-        guestPath.offset(guestRect.left() - hostRect.left(), guestRect.top() - hostRect.top());
-        return subtractShapes(hostPath, guestPath);
+fml::RefPtr<Path> AutomaticNotchedShape::getOuterPath(
+    const Rect& host_rect,
+    const std::optional<Rect>& guest_rect) const {
+    auto host_path = host_->getOuterPath(host_rect);
+    
+    if (guest_ && guest_rect.has_value()) {
+        auto guest_path = guest_->getOuterPath(guest_rect.value());
+        auto result = Path::Create();
+        result->op(host_path.get(), guest_path.get(), static_cast<int>(PathOperation::DIFFERENCE));
+        return result;
     }
-    return hostPath;
+    
+    return host_path;
 }
 
-SkPath AutomaticNotchedShape::subtractShapes(const SkPath& host, const SkPath& guest) const {
-    SkPath result = host;
-    return result;
-}
 } // namespace keels

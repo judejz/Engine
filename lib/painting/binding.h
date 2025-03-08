@@ -1,22 +1,19 @@
-#ifndef FLUTTER_LIB_PAINTING_BINDING_H
-#define FLUTTER_LIB_PAINTING_BINDING_H
+#ifndef PAINTING_BINDING_H
+#define PAINTING_BINDING_H
 
-#include <string>
-#include <vector>
-#include <iostream>
 #include <memory>
+#include <set>
+#include <map>
+#include <string>
+#include <cassert>
 #include <functional>
-#include <future>
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/services/binding.h"
+#include "flutter/lib/base/future.h"
+#include "flutter/lib/foundation/change_notifier.h"
+#include "flutter/lib/ui/painting.h"
 #include "image_cache.h"
 #include "shader_warm_up.h"
-#include "flutter/lib/foundation/binding.h"
-#include "flutter/lib/foundation/change_notifier.h"
-#include "flutter/lib/services/binding.h"
-#include "flutter/lib/ui/painting/codec.h"
-#include "flutter/lib/ui/painting/image_decoder.h"
-#include "flutter/lib/ui/painting/image_decoder_skia.h"
-#include "flutter/shell/common/platform_view.h"
-#include "flutter/shell/platform/common/geometry.h"
 
 namespace keels {
 
@@ -28,37 +25,47 @@ public:
     std::string toString() const override;
 
 private:
-    struct Listener {
-        size_t id;
-        std::function<void()> callback;
-    };
-    std::vector<Listener> _systemFontsCallbacks;
-    static std::atomic_size_t _nextId;
+    std::set<std::shared_ptr<VoidCallback>> _systemFontsCallbacks;
 };
 
 class PaintingBinding : virtual public ServicesBinding {
 public:
-    static PaintingBinding& getInstance();
+    static PaintingBinding& instance();
     void initInstances() override;
-    static std::shared_ptr<ShaderWarmUp> shaderWarmUp;
-    ImageCache& imageCache();
-    ImageCache createImageCache();
-    std::future<flutter::Codec> instantiateImageCodecFromBuffer(
-        flutter::ImmutableBuffer buffer, int cacheWidth = 0, int cacheHeight = 0, bool allowUpscaling = false);
-    std::future<flutter::Codec> instantiateImageCodecWithSize(
-        flutter::ImmutableBuffer buffer, std::function<TargetImageSize(const Size&)> getTargetSize);
+    static std::unique_ptr<ShaderWarmUp> shaderWarmUp;
+    ImageCache& imageCache() { return *_imageCache; }
+
+protected:
+    virtual std::unique_ptr<ImageCache> createImageCache();
+
+    [[deprecated("Use instantiateImageCodecWithSize instead.")]]
+    std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBufferBind(
+        fml::RefPtr<flutter::ImmutableBuffer> buffer,
+        std::optional<int64_t> targetWidth = std::nullopt,
+        std::optional<int64_t> targetHeight = std::nullopt,
+        bool allowUpscaling = true);
+
+    std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSizeBind(
+        fml::RefPtr<flutter::ImmutableBuffer> buffer,
+        std::optional<TargetImageSizeCallback> getTargetSize =
+            _getDefaultImageSize);
+
     void evict(const std::string& asset) override;
+
     void handleMemoryPressure() override;
-    Listenable& systemFonts();
-    std::future<void> handleSystemMessage(const std::string& systemMessage) override;
+
+    Listenable& systemFonts() { return _systemFonts; }
+
+    Future<void> handleSystemMessage(const std::map<std::string, std::string>& systemMessage) override;
 
 private:
-    ImageCache _imageCache;
+    static PaintingBinding* _instance;
+    std::unique_ptr<ImageCache> _imageCache;
     _SystemFontsNotifier _systemFonts;
-    std::unique_ptr<flutter::ImageDecoder> image_decoder_;
-    fml::WeakPtr<flutter::PlatformView> platform_view_;
 };
 
-} // namespace keels
+ImageCache& imageCache();
 
-#endif // BINDING_H
+}  // namespace keels
+
+#endif  // PAINTING_BINDING_H
