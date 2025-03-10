@@ -384,12 +384,12 @@ public:
 
     // [TODO] useless after data's type changed to 1*16 array
     std::vector<double> getStorageToList() const {
-        std::vector<double> dataList{16};
-        auto it = dataList.begin();
-        for (const auto& r : data) {
-            it = std::copy(r.begin(), r.end(), it);
-        }
-        return dataList;
+        return std::vector<double>{
+            data[0][0], data[0][1], data[0][2], data[0][3],
+            data[1][0], data[1][1], data[1][2], data[1][3],
+            data[2][0], data[2][1], data[2][2], data[2][3],
+            data[3][0], data[3][1], data[3][2], data[3][3],
+        };
     }
 
     void setFrom(const Matrix4& other) {

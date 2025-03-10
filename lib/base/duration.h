@@ -48,7 +48,7 @@ public:
         return this->duration_ >= other.duration_;
     }
 
-    bool isValid() {
+    bool isValid() const {
         return duration_ >= 0;
     }
 

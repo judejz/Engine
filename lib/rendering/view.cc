@@ -148,36 +148,36 @@ namespace keels {
     }
 
     void RenderView::compositeFrame() {
-      assert(_view);
-      // [TODO] release mode
-      // if (!kReleaseMode) {
-      //   FlutterTimeline.startSync('COMPOSITING');
-      // }
-      // [TODO] exception
-      // try {
-      fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create();
-      fml::RefPtr<Scene> scene = getLayer()->buildScene(*builder);
-      // [TODO]: _updateSystemChrome()
-      // if (automaticSystemUiAdjustment) {
-      //   _updateSystemChrome();
-      // }
-      assert(getConfiguration().logicalConstraints()->isSatisfiedBy(getSize()));
-      // [FIXME]: RefPtr to pointer
-      _view->render(scene.get(), getConfiguration().toPhysicalSize(getSize()));
-      scene->dispose2();
-      // [TODO] debug info
-      // assert(() {
-      //   if (debugRepaintRainbowEnabled || debugRepaintTextRainbowEnabled) {
-      //     debugCurrentRepaintColor = debugCurrentRepaintColor.withHue((debugCurrentRepaintColor.hue + 2.0) % 360.0);
-      //   }
-      //   return true;
-      // }());
-      // [TODO] exception
-      // } finally {
-      //   if (!kReleaseMode) {
-      //     FlutterTimeline.finishSync();
-      //   }
-      // }
+        assert(_view);
+        // [TODO] release mode
+        // if (!kReleaseMode) {
+        //   FlutterTimeline.startSync('COMPOSITING');
+        // }
+        // [TODO] exception
+        // try {
+        fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create();
+        fml::RefPtr<Scene> scene = getLayer()->buildScene(*builder);
+        // [TODO]: _updateSystemChrome()
+        // if (automaticSystemUiAdjustment) {
+        //   _updateSystemChrome();
+        // }
+        assert(getConfiguration().logicalConstraints()->isSatisfiedBy(getSize()));
+        // [FIXME]: RefPtr to pointer
+        _view->render(scene.get(), getConfiguration().toPhysicalSize(getSize()));
+        scene->dispose2();
+        // [TODO] debug info
+        // assert(() {
+        //   if (debugRepaintRainbowEnabled || debugRepaintTextRainbowEnabled) {
+        //     debugCurrentRepaintColor = debugCurrentRepaintColor.withHue((debugCurrentRepaintColor.hue + 2.0) % 360.0);
+        //   }
+        //   return true;
+        // }());
+        // [TODO] exception
+        // } finally {
+        //   if (!kReleaseMode) {
+        //     FlutterTimeline.finishSync();
+        //   }
+        // }
     }
 
     void RenderView::updateSemantics(flutter::SemanticsUpdate& update) {

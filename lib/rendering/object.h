@@ -131,8 +131,6 @@ public:
     /// stopped.
     void appendLayer(std::shared_ptr<Layer> layer);
 
-    bool isRecording();
-
     /// Stop recording to a canvas if recording has started.
     void stopRecordingIfNeeded();
 
@@ -228,11 +226,11 @@ private:
     std::shared_ptr<PictureLayer> _currentLayer;
     fml::RefPtr<flutter::PictureRecorder> _recorder;
     fml::RefPtr<flutter::Canvas> _canvas;
-    bool _isRecording = false;
 
     void _startRecording();
     void _compositeChild(RenderObject& child, const Offset& offset);
     static void _repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> childContext = nullptr);
+    bool isRecording() const;
 };
 
 // TODO add listenable

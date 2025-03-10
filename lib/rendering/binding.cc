@@ -114,7 +114,7 @@ void RendererBinding::_handleWebFirstFrame(Duration _) {
 
 void RendererBinding::_handlePersistentFrameCallback(Duration timeStamp) {
     drawFrame();
-    _scheduleMouseTrackerUpdate();
+    // [TODO] _scheduleMouseTrackerUpdate();
 }
 
 void RendererBinding::_scheduleMouseTrackerUpdate() {
