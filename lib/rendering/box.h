@@ -950,7 +950,7 @@ public:
     ///   // ...
     ///
     ///   @override
-    ///   void handleEvent(PointerEvent event, HitTestEntry entry) {
+    ///   void handleEvent(PointerEvent event, HitTestEntry<HitTestTarget> entry) {
     ///     assert(debugHandleEvent(event, entry));
     ///     // ... handle the event ...
     ///   }
@@ -958,7 +958,7 @@ public:
     ///   // ...
     /// }
     /// ```
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
 
     /// Implements the [debugPaintPointersEnabled] debugging feature.
     ///
@@ -970,7 +970,7 @@ public:
     ///   // ...
     ///
     ///   @override
-    ///   void handleEvent(PointerEvent event, HitTestEntry entry) {
+    ///   void handleEvent(PointerEvent event, HitTestEntry<HitTestTarget> entry) {
     ///     assert(debugHandleEvent(event, entry));
     ///     // ... handle the event ...
     ///   }
@@ -981,7 +981,7 @@ public:
     ///
     /// If you call this for a [PointerDownEvent], make sure you also call it for
     /// the corresponding [PointerUpEvent] or [PointerCancelEvent].
-    bool debugHandleEvent(PointerEvent& event, HitTestEntry& entry);
+    bool debugHandleEvent(PointerEvent& event, HitTestEntry<HitTestTarget>& entry);
 
     /// In debug mode, paints a border around this render box.
     ///
@@ -1234,8 +1234,8 @@ public:
 
 /// A hit test entry used by [RenderBox].
 /// [FIXME]: HitTestEntry should be a template class
-// class BoxHitTestEntry : public HitTestEntry<RenderBox> {
-class BoxHitTestEntry : public HitTestEntry {
+// class BoxHitTestEntry : public HitTestEntry<HitTestTarget><HitTestTarget><RenderBox> {
+class BoxHitTestEntry : public HitTestEntry<HitTestTarget> {
 public:
     /// Creates a box hit test entry.
     // BoxHitTestEntry(std::shared_ptr<HitTestTarget> target, std::shared_ptr<Offset> localPosition)

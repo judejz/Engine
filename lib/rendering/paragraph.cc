@@ -455,7 +455,7 @@ bool RenderParagraph::hitTestChildren(BoxHitTestResult& result, const Offset& po
             auto tmp = std::static_pointer_cast<TextSpan>(spanHit);
             span = std::static_pointer_cast<HitTestTarget>(tmp);
         }
-        auto hitTestEntry = HitTestEntry(span);
+        auto hitTestEntry = HitTestEntry<HitTestTarget>(span);
         result.add(hitTestEntry);
         return true;
     }

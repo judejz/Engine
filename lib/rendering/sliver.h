@@ -966,7 +966,7 @@ protected:
     // void debugPaint(PaintingContext& context, const Offset& offset);
 
     // This override exists only to change the type of the second argument.
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry &entry) override {}
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget> &entry) override {}
 
     // [TODO]: debug do not support now
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties);

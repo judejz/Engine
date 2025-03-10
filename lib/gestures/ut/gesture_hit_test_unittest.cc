@@ -37,7 +37,7 @@ class HitTestResultTest : public ::testing::Test {
   std::shared_ptr<_DummyHitTestTarget> target2 = std::make_shared<_DummyHitTestTarget>();
   std::shared_ptr<_DummyHitTestTarget> target3 = std::make_shared<_DummyHitTestTarget>();
   Matrix4 transform = Matrix4::translationValues(40.0f, 150.0f, 0.0f);
-  bool ComparePath(const std::vector<HitTestEntry>& expected, const std::vector<HitTestEntry>& actual) {
+  bool ComparePath(const std::vector<HitTestEntry<HitTestTarget>>& expected, const std::vector<HitTestEntry<HitTestTarget>>& actual) {
     if (expected.size() != actual.size()) {
       std::cout << "Expected size: " << expected.size() << " Actual size: " << actual.size() << std::endl;
       return false;
@@ -58,10 +58,10 @@ class HitTestResultTest : public ::testing::Test {
 };
 
 TEST_F(HitTestResultTest, WrappedHitTestResultGetsHitTestEntryAddedToWrappingHitTestResult) {
-  HitTestEntry entry1(target1);
-  HitTestEntry entry2(target2);
-  HitTestEntry entry3(target3);
-  std::vector<HitTestEntry> expectedPath;
+  HitTestEntry<HitTestTarget> entry1(target1);
+  HitTestEntry<HitTestTarget> entry2(target2);
+  HitTestEntry<HitTestTarget> entry3(target3);
+  std::vector<HitTestEntry<HitTestTarget>> expectedPath;
   auto son = std::make_shared<MyHitTestResult>();
   son->publicPushTransform(transform);
   std::shared_ptr<HitTestResult> wrapped = son;
@@ -91,7 +91,7 @@ TEST_F(HitTestResultTest, WrappedHitTestResultGetsHitTestEntryAddedToWrappingHit
 TEST_F(HitTestResultTest, HitTestResultShouldCorrectlyPushAndPopTransforms) {
   auto currentTransform = [](std::shared_ptr<HitTestResult> targetResult) {
       std::shared_ptr<_DummyHitTestTarget> target1 = std::make_shared<_DummyHitTestTarget>();
-      HitTestEntry entry(target1);
+      HitTestEntry<HitTestTarget> entry(target1);
       targetResult->add(entry);
       return entry.transform();
   };
@@ -132,7 +132,7 @@ TEST_F(HitTestResultTest, HitTestResultShouldCorrectlyPushAndPopTransforms) {
 TEST_F(HitTestResultTest, HitTestResultShouldCorrectlyPushAndPopOffsets) {
   auto currentTransform = [](std::shared_ptr<HitTestResult> targetResult) {
       std::shared_ptr<_DummyHitTestTarget> target1 = std::make_shared<_DummyHitTestTarget>();
-      HitTestEntry entry(target1);
+      HitTestEntry<HitTestTarget> entry(target1);
       targetResult->add(entry);
       return entry.transform();
   };
