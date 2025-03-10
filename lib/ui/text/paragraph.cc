@@ -9,6 +9,7 @@
 #include "flutter/common/task_runners.h"
 #include "flutter/fml/logging.h"
 #include "flutter/fml/task_runner.h"
+#include "flutter/lib/ui/text.h"
 #include "third_party/dart/runtime/include/dart_api.h"
 #include "third_party/skia/modules/skparagraph/include/DartTypes.h"
 #include "third_party/skia/modules/skparagraph/include/Paragraph.h"
@@ -21,6 +22,11 @@
 namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, Paragraph);
+
+fml::RefPtr<Paragraph> Paragraph::Create(
+    std::unique_ptr<txt::Paragraph> txt_paragraph) {
+  return fml::MakeRefCounted<Paragraph>(std::move(txt_paragraph));
+}
 
 Paragraph::Paragraph(std::unique_ptr<txt::Paragraph> paragraph)
     : m_paragraph_(std::move(paragraph)) {}
@@ -75,27 +81,7 @@ void Paragraph::paint(Canvas* canvas, double x, double y) {
   }
 }
 
-static tonic::Float32List EncodeTextBoxes(
-    const std::vector<txt::Paragraph::TextBox>& boxes) {
-  // Layout:
-  // First value is the number of values.
-  // Then there are boxes.size() groups of 5 which are LTRBD, where D is the
-  // text direction index.
-  tonic::Float32List result(
-      Dart_NewTypedData(Dart_TypedData_kFloat32, boxes.size() * 5));
-  uint64_t position = 0;
-  for (uint64_t i = 0; i < boxes.size(); i++) {
-    const txt::Paragraph::TextBox& box = boxes[i];
-    result[position++] = box.rect.fLeft;
-    result[position++] = box.rect.fTop;
-    result[position++] = box.rect.fRight;
-    result[position++] = box.rect.fBottom;
-    result[position++] = static_cast<float>(box.direction);
-  }
-  return result;
-}
-
-static std::vector<float> EncodeTextBoxes2(
+static std::vector<float> EncodeTextBoxes(
     const std::vector<txt::Paragraph::TextBox>& boxes) {
   // Layout:
   // First value is the number of values.
@@ -114,84 +100,29 @@ static std::vector<float> EncodeTextBoxes2(
   return result;
 }
 
-tonic::Float32List Paragraph::getRectsForRange(unsigned start,
-                                               unsigned end,
-                                               unsigned boxHeightStyle,
-                                               unsigned boxWidthStyle) {
+std::vector<float> Paragraph::getRectsForRange(int start,
+                                               int end,
+                                               int boxHeightStyle,
+                                               int boxWidthStyle) {
   std::vector<txt::Paragraph::TextBox> boxes = m_paragraph_->GetRectsForRange(
       start, end, static_cast<txt::Paragraph::RectHeightStyle>(boxHeightStyle),
       static_cast<txt::Paragraph::RectWidthStyle>(boxWidthStyle));
   return EncodeTextBoxes(boxes);
 }
 
-std::vector<float> Paragraph::getRectsForRange2(unsigned start,
-                                                unsigned end,
-                                                unsigned boxHeightStyle,
-                                                unsigned boxWidthStyle) {
-  std::vector<txt::Paragraph::TextBox> boxes = m_paragraph_->GetRectsForRange(
-      start, end, static_cast<txt::Paragraph::RectHeightStyle>(boxHeightStyle),
-      static_cast<txt::Paragraph::RectWidthStyle>(boxWidthStyle));
-  return EncodeTextBoxes2(boxes);
-}
-
-tonic::Float32List Paragraph::getRectsForPlaceholders() {
+std::vector<float> Paragraph::getRectsForPlaceholders() {
   std::vector<txt::Paragraph::TextBox> boxes =
       m_paragraph_->GetRectsForPlaceholders();
   return EncodeTextBoxes(boxes);
 }
 
-std::vector<float> Paragraph::getRectsForPlaceholders2() {
-  std::vector<txt::Paragraph::TextBox> boxes =
-      m_paragraph_->GetRectsForPlaceholders();
-  return EncodeTextBoxes2(boxes);
-}
-
-Dart_Handle Paragraph::getPositionForOffset(double dx, double dy) {
+::keels::TextPosition Paragraph::getPositionForOffset(
+    const ::keels::Offset& offset) const {
   txt::Paragraph::PositionWithAffinity pos =
-      m_paragraph_->GetGlyphPositionAtCoordinate(dx, dy);
-  std::vector<size_t> result = {
-      pos.position,                      // size_t already
-      static_cast<size_t>(pos.affinity)  // affinity (enum)
-  };
-  return tonic::DartConverter<decltype(result)>::ToDart(result);
-}
-
-std::vector<size_t> Paragraph::getPositionForOffset2(double dx, double dy) {
-  txt::Paragraph::PositionWithAffinity pos =
-      m_paragraph_->GetGlyphPositionAtCoordinate(dx, dy);
-  std::vector<size_t> result = {
-      pos.position,                      // size_t already
-      static_cast<size_t>(pos.affinity)  // affinity (enum)
-  };
-  return result;
-}
-
-Dart_Handle glyphInfoFrom(
-    Dart_Handle constructor,
-    const skia::textlayout::Paragraph::GlyphInfo& glyphInfo) {
-  std::array<Dart_Handle, 7> arguments = {
-      Dart_NewDouble(glyphInfo.fGraphemeLayoutBounds.fLeft),
-      Dart_NewDouble(glyphInfo.fGraphemeLayoutBounds.fTop),
-      Dart_NewDouble(glyphInfo.fGraphemeLayoutBounds.fRight),
-      Dart_NewDouble(glyphInfo.fGraphemeLayoutBounds.fBottom),
-      Dart_NewInteger(glyphInfo.fGraphemeClusterTextRange.start),
-      Dart_NewInteger(glyphInfo.fGraphemeClusterTextRange.end),
-      Dart_NewBoolean(glyphInfo.fDirection ==
-                      skia::textlayout::TextDirection::kLtr),
-  };
-  return Dart_InvokeClosure(constructor, arguments.size(), arguments.data());
-}
-
-Dart_Handle Paragraph::getGlyphInfoAt(unsigned utf16Offset,
-                                      Dart_Handle constructor) const {
-  skia::textlayout::Paragraph::GlyphInfo glyphInfo;
-  const bool found = m_paragraph_->GetGlyphInfoAt(utf16Offset, &glyphInfo);
-  if (!found) {
-    return Dart_Null();
-  }
-  Dart_Handle handle = glyphInfoFrom(constructor, glyphInfo);
-  tonic::CheckAndHandleError(handle);
-  return handle;
+      m_paragraph_->GetGlyphPositionAtCoordinate(offset.dx(), offset.dy());
+  return ::keels::TextPosition(
+      pos.position,
+      static_cast<::keels::TextAffinity>(static_cast<size_t>(pos.affinity)));
 }
 
 std::shared_ptr<keels::GlyphInfo> converToKeelsGlyphInfo(
@@ -206,7 +137,7 @@ std::shared_ptr<keels::GlyphInfo> converToKeelsGlyphInfo(
           : keels::TextDirection::RTL);
 }
 
-std::shared_ptr<keels::GlyphInfo> Paragraph::getGlyphInfoAt2(
+std::shared_ptr<keels::GlyphInfo> Paragraph::getGlyphInfoAt(
     unsigned utf16Offset) const {
   skia::textlayout::Paragraph::GlyphInfo glyphInfo;
   const bool found = m_paragraph_->GetGlyphInfoAt(utf16Offset, &glyphInfo);
@@ -216,21 +147,7 @@ std::shared_ptr<keels::GlyphInfo> Paragraph::getGlyphInfoAt2(
   return converToKeelsGlyphInfo(glyphInfo);
 }
 
-Dart_Handle Paragraph::getClosestGlyphInfo(double dx,
-                                           double dy,
-                                           Dart_Handle constructor) const {
-  skia::textlayout::Paragraph::GlyphInfo glyphInfo;
-  const bool found =
-      m_paragraph_->GetClosestGlyphInfoAtCoordinate(dx, dy, &glyphInfo);
-  if (!found) {
-    return Dart_Null();
-  }
-  Dart_Handle handle = glyphInfoFrom(constructor, glyphInfo);
-  tonic::CheckAndHandleError(handle);
-  return handle;
-}
-
-std::shared_ptr<keels::GlyphInfo> Paragraph::getClosestGlyphInfo2(
+std::shared_ptr<keels::GlyphInfo> Paragraph::getClosestGlyphInfo(
     double dx,
     double dy) const {
   skia::textlayout::Paragraph::GlyphInfo glyphInfo;
@@ -242,30 +159,24 @@ std::shared_ptr<keels::GlyphInfo> Paragraph::getClosestGlyphInfo2(
   return converToKeelsGlyphInfo(glyphInfo);
 }
 
-Dart_Handle Paragraph::getWordBoundary(unsigned utf16Offset) {
+::keels::TextRange Paragraph::getWordBoundary(
+    const ::keels::TextPosition& position) {
+  int64_t characterPosition = 0;
+  switch (position.getAffinity()) {
+    case ::keels::TextAffinity::UPSTREAM:
+      characterPosition = position.getOffset() - 1;
+    case ::keels::TextAffinity::DOWNSTREAM:
+      characterPosition = position.getOffset();
+  }
   txt::Paragraph::Range<size_t> point =
-      m_paragraph_->GetWordBoundary(utf16Offset);
-  std::vector<size_t> result = {point.start, point.end};
-  return tonic::DartConverter<decltype(result)>::ToDart(result);
+      m_paragraph_->GetWordBoundary(characterPosition);
+  return ::keels::TextRange(point.start, point.end);
 }
 
-std::vector<size_t> Paragraph::getWordBoundary2(unsigned utf16Offset) {
-  txt::Paragraph::Range<size_t> point =
-      m_paragraph_->GetWordBoundary(utf16Offset);
-  std::vector<size_t> result = {point.start, point.end};
-  return result;
-}
-
-keels::TextRange Paragraph::getWordBoundary3(unsigned utf16Offset) {
-  txt::Paragraph::Range<size_t> point =
-      m_paragraph_->GetWordBoundary(utf16Offset);
-  return keels::TextRange(point.start, point.end);
-}
-
-Dart_Handle Paragraph::getLineBoundary(unsigned utf16Offset) {
+std::vector<int64_t> Paragraph::getLineBoundary(unsigned utf16Offset) {
   std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
-  int line_start = -1;
-  int line_end = -1;
+  int64_t line_start = -1;
+  int64_t line_end = -1;
   for (txt::LineMetrics& line : metrics) {
     if (utf16Offset >= line.start_index && utf16Offset <= line.end_index) {
       line_start = line.start_index;
@@ -273,105 +184,54 @@ Dart_Handle Paragraph::getLineBoundary(unsigned utf16Offset) {
       break;
     }
   }
-  std::vector<int> result = {line_start, line_end};
-  return tonic::DartConverter<decltype(result)>::ToDart(result);
-}
-
-std::vector<int> Paragraph::getLineBoundary2(unsigned utf16Offset) {
-  std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
-  int line_start = -1;
-  int line_end = -1;
-  for (txt::LineMetrics& line : metrics) {
-    if (utf16Offset >= line.start_index && utf16Offset <= line.end_index) {
-      line_start = line.start_index;
-      line_end = line.end_index;
-      break;
-    }
-  }
-  std::vector<int> result = {line_start, line_end};
+  std::vector<int64_t> result = {line_start, line_end};
   return result;
 }
 
-tonic::Float64List Paragraph::computeLineMetrics() const {
-  std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
-
-  // Layout:
-  // boxes.size() groups of 9 which are the line metrics
-  // properties
-  tonic::Float64List result(
-      Dart_NewTypedData(Dart_TypedData_kFloat64, metrics.size() * 9));
-  uint64_t position = 0;
-  for (uint64_t i = 0; i < metrics.size(); i++) {
-    const txt::LineMetrics& line = metrics[i];
-    result[position++] = static_cast<double>(line.hard_break);
-    result[position++] = line.ascent;
-    result[position++] = line.descent;
-    result[position++] = line.unscaled_ascent;
-    // We add then round to get the height. The
-    // definition of height here is different
-    // than the one in LibTxt.
-    result[position++] = round(line.ascent + line.descent);
-    result[position++] = line.width;
-    result[position++] = line.left;
-    result[position++] = line.baseline;
-    result[position++] = static_cast<double>(line.line_number);
+::keels::TextRange Paragraph::getLineBoundary(
+    const ::keels::TextPosition& position) {
+  std::vector<int64_t> boundary =
+      getLineBoundary(static_cast<unsigned>(position.getOffset()));
+  ::keels::TextRange line = ::keels::TextRange(boundary[0], boundary[1]);
+  std::vector<int64_t> nextBoundary =
+      getLineBoundary(static_cast<unsigned>(position.getOffset() + 1));
+  ::keels::TextRange nextLine =
+      ::keels::TextRange(nextBoundary[0], nextBoundary[1]);
+  // If there is no next line, because we're at the end of the field, return
+  // line.
+  if (!nextLine.isValid()) {
+    return line;
   }
 
-  return result;
+  // _getLineBoundary only considers the offset and assumes that the
+  // TextAffinity is upstream. In the case that TextPosition is just after a
+  // word wrap (downstream), we need to return the line for the next offset.
+  if (position.getAffinity() == ::keels::TextAffinity::DOWNSTREAM &&
+      line != nextLine && position.getOffset() == line.end &&
+      line.end == nextLine.start) {
+    return ::keels::TextRange(nextBoundary[0], nextBoundary[1]);
+  }
+  return line;
 }
 
-std::vector<double> Paragraph::computeLineMetrics2() const {
-  std::vector<txt::LineMetrics> metrics = m_paragraph_->GetLineMetrics();
-
-  // Layout:
-  // boxes.size() groups of 9 which are the line metrics
-  // properties
-  std::vector<double> result(metrics.size() * 9);
-  uint64_t position = 0;
-  for (uint64_t i = 0; i < metrics.size(); i++) {
-    const txt::LineMetrics& line = metrics[i];
-    result[position++] = static_cast<double>(line.hard_break);
-    result[position++] = line.ascent;
-    result[position++] = line.descent;
-    result[position++] = line.unscaled_ascent;
-    // We add then round to get the height. The
-    // definition of height here is different
-    // than the one in LibTxt.
-    result[position++] = round(line.ascent + line.descent);
-    result[position++] = line.width;
-    result[position++] = line.left;
-    result[position++] = line.baseline;
-    result[position++] = static_cast<double>(line.line_number);
+std::vector<::keels::LineMetrics> Paragraph::computeLineMetrics() const {
+  std::vector<txt::LineMetrics> encoded = m_paragraph_->GetLineMetrics();
+  int position = 0;
+  std::vector<::keels::LineMetrics> metrics;
+  for (uint64_t i = 0; i < encoded.size(); i++) {
+    metrics.emplace_back(::keels::LineMetrics(
+        encoded[i].hard_break,                          // hardBreak (bool)
+        encoded[i].ascent,                              // ascent
+        encoded[i].descent,                             // descent
+        encoded[i].unscaled_ascent,                     // unscaledAscent
+        round(encoded[i].ascent + encoded[i].descent),  // height
+        encoded[i].width,                               // width
+        encoded[i].left,                                // left
+        encoded[i].baseline,                            // baseline
+        encoded[i].line_number                          // lineNumber
+        ));
   }
-  return result;
-}
-
-Dart_Handle Paragraph::getLineMetricsAt(int lineNumber,
-                                        Dart_Handle constructor) const {
-  skia::textlayout::LineMetrics line;
-  const bool found = m_paragraph_->GetLineMetricsAt(lineNumber, &line);
-  if (!found) {
-    return Dart_Null();
-  }
-  std::array<Dart_Handle, 9> arguments = {
-      Dart_NewBoolean(line.fHardBreak),
-      Dart_NewDouble(line.fAscent),
-      Dart_NewDouble(line.fDescent),
-      Dart_NewDouble(line.fUnscaledAscent),
-      // We add then round to get the height. The
-      // definition of height here is different
-      // than the one in LibTxt.
-      Dart_NewDouble(round(line.fAscent + line.fDescent)),
-      Dart_NewDouble(line.fWidth),
-      Dart_NewDouble(line.fLeft),
-      Dart_NewDouble(line.fBaseline),
-      Dart_NewInteger(line.fLineNumber),
-  };
-
-  Dart_Handle handle =
-      Dart_InvokeClosure(constructor, arguments.size(), arguments.data());
-  tonic::CheckAndHandleError(handle);
-  return handle;
+  return metrics;
 }
 
 std::shared_ptr<keels::LineMetrics> convertToKeelsLineMetrics(
@@ -381,7 +241,7 @@ std::shared_ptr<keels::LineMetrics> convertToKeelsLineMetrics(
       line.fHeight, line.fWidth, line.fLeft, line.fBaseline, line.fLineNumber);
 }
 
-std::shared_ptr<keels::LineMetrics> Paragraph::getLineMetricsAt2(
+std::shared_ptr<::keels::LineMetrics> Paragraph::getLineMetricsAt(
     int lineNumber) const {
   skia::textlayout::LineMetrics line;
   const bool found = m_paragraph_->GetLineMetricsAt(lineNumber, &line);
@@ -395,13 +255,52 @@ size_t Paragraph::getNumberOfLines() const {
   return m_paragraph_->GetNumberOfLines();
 }
 
-int Paragraph::getLineNumberAt(size_t utf16Offset) const {
-  return m_paragraph_->GetLineNumberAt(utf16Offset);
+std::optional<int> Paragraph::getLineNumberAt(size_t utf16Offset) const {
+  auto result = m_paragraph_->GetLineNumberAt(utf16Offset);
+  return result < 0 ? std::optional<int>{std::nullopt} : std::optional<int>{result};
 }
 
 void Paragraph::dispose() {
   m_paragraph_.reset();
-  ClearDartWrapper();
+}
+
+std::vector<::keels::TextBox> Paragraph::_decodeTextBoxes(
+    std::vector<float> encoded) {
+  int count = encoded.size() / 5;
+  std::vector<::keels::TextBox> boxes;
+  int position = 0;
+  for (int index = 0; index < count; ++index) {
+    auto left = encoded[position];
+    position++;
+    auto top = encoded[position];
+    position++;
+    auto right = encoded[position];
+    position++;
+    auto bottom = encoded[position];
+    boxes.emplace_back(::keels::TextBox::fromLTRBD(
+        left, top, right, bottom,
+        static_cast<::keels::TextDirection>(
+            static_cast<int>(encoded[position++]))  // TextDirection
+        ));
+  }
+  return boxes;
+}
+
+std::vector<::keels::TextBox> Paragraph::getBoxesForRange(int start,
+                                                          int end,
+                                                          int boxHeightStyle,
+                                                          int boxWidthStyle) {
+  return _decodeTextBoxes(
+      getRectsForRange(start, end, boxHeightStyle, boxWidthStyle));
+}
+
+std::vector<::keels::TextBox> Paragraph::getBoxesForPlaceholders() {
+  return _decodeTextBoxes(getRectsForPlaceholders());
+}
+
+std::shared_ptr<::keels::GlyphInfo> Paragraph::getClosestGlyphInfoForOffset(
+    const ::keels::Offset& offset) {
+  return getClosestGlyphInfo(offset.dx(), offset.dy());
 }
 
 }  // namespace flutter

@@ -13,8 +13,8 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/tonic/typed_data/typed_list.h"
 
-namespace keels{
-  class StringAttribute;
+namespace keels {
+class StringAttribute;
 }
 
 namespace flutter {
@@ -25,16 +25,7 @@ class SemanticsUpdateBuilder
   FML_FRIEND_MAKE_REF_COUNTED(SemanticsUpdateBuilder);
 
  public:
-  static void Create(Dart_Handle wrapper) {
-    UIDartState::ThrowIfUIOperationsProhibited();
-    auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
-    res->AssociateWithDartWrapper(wrapper);
-  }
-  // TODO: delete 2 in future
-  static fml::RefPtr<SemanticsUpdateBuilder> Create2() {
-    auto res = fml::MakeRefCounted<SemanticsUpdateBuilder>();
-    return res;
-  }
+  static fml::RefPtr<SemanticsUpdateBuilder> Create();
 
   ~SemanticsUpdateBuilder() override;
 
@@ -60,69 +51,28 @@ class SemanticsUpdateBuilder
       double thickness,
       std::string identifier,
       std::string label,
-      const std::vector<NativeStringAttribute*>& labelAttributes,
+      const std::vector<::keels::StringAttribute*>& labelAttributes,
       std::string value,
-      const std::vector<NativeStringAttribute*>& valueAttributes,
+      const std::vector<::keels::StringAttribute*>& valueAttributes,
       std::string increasedValue,
-      const std::vector<NativeStringAttribute*>& increasedValueAttributes,
+      const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
       std::string decreasedValue,
-      const std::vector<NativeStringAttribute*>& decreasedValueAttributes,
+      const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
       std::string hint,
-      const std::vector<NativeStringAttribute*>& hintAttributes,
+      const std::vector<::keels::StringAttribute*>& hintAttributes,
       std::string tooltip,
       int textDirection,
-      const tonic::Float64List& transform,
-      const tonic::Int32List& childrenInTraversalOrder,
-      const tonic::Int32List& childrenInHitTestOrder,
-      const tonic::Int32List& customAccessibilityActions);
-
-      void updateNode2(
-        int id,
-        int flags,
-        int actions,
-        int maxValueLength,
-        int currentValueLength,
-        int textSelectionBase,
-        int textSelectionExtent,
-        int platformViewId,
-        int scrollChildren,
-        int scrollIndex,
-        double scrollPosition,
-        double scrollExtentMax,
-        double scrollExtentMin,
-        double left,
-        double top,
-        double right,
-        double bottom,
-        double elevation,
-        double thickness,
-        std::string identifier,
-        std::string label,
-        const std::vector<::keels::StringAttribute*>& labelAttributes,
-        std::string value,
-        const std::vector<::keels::StringAttribute*>& valueAttributes,
-        std::string increasedValue,
-        const std::vector<::keels::StringAttribute*>& increasedValueAttributes,
-        std::string decreasedValue,
-        const std::vector<::keels::StringAttribute*>& decreasedValueAttributes,
-        std::string hint,
-        const std::vector<::keels::StringAttribute*>& hintAttributes,
-        std::string tooltip,
-        int textDirection,
-        const std::vector<double>& transform,
-        const std::vector<int32_t>& childrenInTraversalOrder,
-        const std::vector<int32_t>& childrenInHitTestOrder,
-        const std::vector<int32_t>& customAccessibilityActions);
+      const std::vector<double>& transform,
+      const std::vector<int32_t>& childrenInTraversalOrder,
+      const std::vector<int32_t>& childrenInHitTestOrder,
+      const std::vector<int32_t>& customAccessibilityActions);
 
   void updateCustomAction(int id,
                           std::string label,
                           std::string hint,
                           int overrideId);
 
-  void build(Dart_Handle semantics_update_handle);
-  
-  // TODO: delete 2 in future
-  fml::RefPtr<flutter::SemanticsUpdate> build2();
+  fml::RefPtr<flutter::SemanticsUpdate> build();
 
  private:
   explicit SemanticsUpdateBuilder();

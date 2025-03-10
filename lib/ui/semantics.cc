@@ -180,7 +180,7 @@ StringAttribute::StringAttribute(const TextRange& range) : range(range) {}
 TextRange StringAttribute::getRange() const { return range; }	
 
 SpellOutStringAttribute::SpellOutStringAttribute(const TextRange& range) : StringAttribute(range) {	
-    flutter::NativeStringAttribute::initSpellOutStringAttribute2(
+    flutter::NativeStringAttribute::initSpellOutStringAttribute(
         range.getStart(), range.getEnd());
   }
 
@@ -198,7 +198,7 @@ std::string SpellOutStringAttribute::toString() {
 
 LocaleStringAttribute::LocaleStringAttribute(const TextRange& range, const Locale& locale)	
 : StringAttribute(range), locale(locale) {	
-flutter::NativeStringAttribute::initLocaleStringAttribute2(	
+flutter::NativeStringAttribute::initLocaleStringAttribute(	
   range.getStart(), range.getEnd(), locale.toLanguageTag());	
 
 }	

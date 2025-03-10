@@ -164,7 +164,7 @@ namespace keels {
       assert(getConfiguration().logicalConstraints()->isSatisfiedBy(getSize()));
       // [FIXME]: RefPtr to pointer
       _view->render(scene.get(), getConfiguration().toPhysicalSize(getSize()));
-      scene->dispose2();
+      scene->dispose();
       // [TODO] debug info
       // assert(() {
       //   if (debugRepaintRainbowEnabled || debugRepaintTextRainbowEnabled) {

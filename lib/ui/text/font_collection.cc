@@ -6,6 +6,7 @@
 
 #include <mutex>
 
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/text/asset_manager_font_provider.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
@@ -23,7 +24,6 @@
 #include "txt/asset_font_manager.h"
 #include "txt/platform.h"
 #include "txt/test_font_manager.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
 
 #if FML_OS_MACOSX || FML_OS_IOS
 #include "txt/platform_mac.h"
@@ -151,36 +151,9 @@ void FontCollection::RegisterTestFonts() {
   collection_->DisableFontFallback();
 }
 
-void FontCollection::LoadFontFromList(Dart_Handle font_data_handle,
-                                      Dart_Handle callback,
+void FontCollection::LoadFontFromList(const std::vector<uint8_t>& font_data,
+                                      std::function<void()> callback,
                                       const std::string& family_name) {
-  tonic::Uint8List font_data(font_data_handle);
-  UIDartState::ThrowIfUIOperationsProhibited();
-  FontCollection& font_collection = UIDartState::Current()
-                                        ->platform_configuration()
-                                        ->client()
-                                        ->GetFontCollection();
-
-  std::unique_ptr<SkStreamAsset> font_stream = std::make_unique<SkMemoryStream>(
-      font_data.data(), font_data.num_elements(), true);
-  sk_sp<SkFontMgr> font_mgr = txt::GetDefaultFontManager();
-  sk_sp<SkTypeface> typeface = font_mgr->makeFromStream(std::move(font_stream));
-  txt::TypefaceFontAssetProvider& font_provider =
-      font_collection.dynamic_font_manager_->font_provider();
-  if (family_name.empty()) {
-    font_provider.RegisterTypeface(typeface);
-  } else {
-    font_provider.RegisterTypeface(typeface, family_name);
-  }
-  font_collection.collection_->ClearFontFamilyCache();
-
-  font_data.Release();
-  tonic::DartInvoke(callback, {tonic::ToDart(0)});
-}
-
-void FontCollection::LoadFontFromList2(const std::vector<uint8_t>& font_data,
-                                       std::function<void()> callback,
-                                       const std::string& family_name) {
   FontCollection& font_collection = ::keels::PlatformDispatcher::instance()
                                         .platformConfiguration()
                                         ->client()

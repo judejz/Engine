@@ -30,7 +30,7 @@ TEST(UI_TEST, createVertices) {
 }
 
 TEST(UI_TEST, sendSemanticsUpdate) {
-  auto builder = ::keels::SemanticsUpdateBuilder::Create2();
+  auto builder = ::keels::SemanticsUpdateBuilder::Create();
   ASSERT_TRUE(builder.get() != nullptr);
 
   std::string identifier = "identifier";
@@ -63,7 +63,7 @@ TEST(UI_TEST, sendSemanticsUpdate) {
   std::vector<int32_t> childrenInHitTestOrder;
   std::vector<int32_t> additionalActions;
 
-  builder->updateNode2(
+  builder->updateNode(
       0, 0, 0, 0, 0, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 10, 10, 0, 0, identifier,
       label, labelAttributes, value, valueAttributes, increasedValue,
       increasedValueAttributes, decreasedValue, decreasedValueAttributes, hint,
@@ -71,7 +71,7 @@ TEST(UI_TEST, sendSemanticsUpdate) {
       transform, childrenInTraversalOrder, childrenInHitTestOrder,
       additionalActions);
 
-  ASSERT_TRUE(builder->build2().get() != nullptr);
+  ASSERT_TRUE(builder->build().get() != nullptr);
   // TODO: _semanticsUpdate(builder.build2());
 
   // Clean up dynamically allocated StringAttributes

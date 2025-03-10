@@ -13,7 +13,7 @@ TEST(UI_TEST, validateSceneBuilderAndScene) {
   auto scene = builder->build();
   ASSERT_EQ(builder->layer_stack().size(), 0ul);
 
-  scene->dispose2();
+  scene->dispose();
   EXPECT_FALSE(scene->takeLayerTree(100, 100));
 }
 
@@ -26,7 +26,7 @@ TEST(UI_TEST, validateEngineLayerDispose) {
   ASSERT_TRUE(root_layer);
 
   auto scene = builder->build();
-  scene->dispose2();
+  scene->dispose();
   EXPECT_EQ(root_layer->layers().front().use_count(), 2);
 
   layer->dispose();

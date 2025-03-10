@@ -465,18 +465,12 @@ class TextPosition {
                TextAffinity affinity = TextAffinity::DOWNSTREAM);
   TextPosition() = default;
 
-  // Equality operator
   bool operator==(const TextPosition& other) const;
-
   bool operator!=(const TextPosition& other) const;
-
-  // Hash code function (mimicking Dart's hashCode)
+  
   size_t hashCode() const;
-
-  // To string function (similar to Dart's toString)
   std::string toString() const;
 
-  // Getter methods for offset and affinity
   int getOffset() const;
   TextAffinity getAffinity() const;
 

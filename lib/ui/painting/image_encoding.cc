@@ -233,9 +233,9 @@ void EncodeImageAndInvokeDataCallback(
 }  // namespace
 
 std::string EncodeImage(CanvasImage* canvas_image,
-                 int format,
-                 std::function<void(std::optional<std::vector<uint8_t>>,
-                                    const std::string*)> callback) {
+                        int format,
+                        std::function<void(std::optional<std::vector<uint8_t>>,
+                                           const std::string*)> callback) {
   if (!canvas_image) {
     return "encode called with non-genuine Image.";
   }

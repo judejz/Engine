@@ -32,13 +32,9 @@ class FontCollection {
 
   void RegisterTestFonts();
 
-  static void LoadFontFromList(Dart_Handle font_data_handle,
-                               Dart_Handle callback,
-                               const std::string& family_name);
-
-  static void LoadFontFromList2(const std::vector<uint8_t>& list,
-    std::function<void()> callback,
-                               const std::string& family_name);
+  static void LoadFontFromList(const std::vector<uint8_t>& list,
+                                std::function<void()> callback,
+                                const std::string& family_name);
 
  private:
   std::shared_ptr<txt::FontCollection> collection_;
