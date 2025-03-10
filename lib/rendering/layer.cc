@@ -231,14 +231,14 @@ std::string Layer::toString() {
 PictureLayer::PictureLayer(const Rect& canvasBounds): canvasBounds_(canvasBounds) {}
 
 
-std::optional<std::shared_ptr<flutter::Picture>> PictureLayer::getPicture() const {
+std::optional<fml::RefPtr<flutter::Picture>> PictureLayer::getPicture() const {
     return picture_;
 }
 
-void PictureLayer::setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture) {
+void PictureLayer::setPicture(std::optional<fml::RefPtr<flutter::Picture>> picture) {
     assert(!debugDisposed_);
     markNeedsAddToScene();
-    if (picture) {
+    if (picture_ && picture_.value()) {
         picture_.value()->dispose();
     }
     picture_= picture;
@@ -586,10 +586,10 @@ void ContainerLayer::addToScene(SceneBuilder& builder) {
 }
 
 void ContainerLayer::addChildrenToScene(SceneBuilder& builder) {
-    std::optional<std::shared_ptr<Layer>> child = getFirstChild();
-    while (child && child.value() != nullptr) {
-        child.value()->addToSceneWithRetainedRendering(builder);
-        child = child.value()->getNextSibling();
+    std::shared_ptr<Layer> child = getFirstChild();
+    while (child != nullptr) {
+        child->addToSceneWithRetainedRendering(builder);
+        child = child->getNextSibling();
     }
 }
 

@@ -215,8 +215,8 @@ public:
     // Adjust the [depth_] of this node's children, if any.
     virtual void redepthChildren();
 
-    std::shared_ptr<Layer> getNextSibling() const;
-    std::shared_ptr<Layer> getPreviousSibling() const;
+    std::shared_ptr<Layer> getNextSibling() const; // [TODO] return reference
+    std::shared_ptr<Layer> getPreviousSibling() const; // [TODO] return reference
 
     // Removes this layer from its parent layer's child list.
     void remove();
@@ -286,9 +286,9 @@ public:
     PictureLayer(const Rect& canvasBounds);
 
     // Setter and getter for the picture object
-    std::optional<std::shared_ptr<flutter::Picture>> getPicture() const;
+    std::optional<fml::RefPtr<flutter::Picture>> getPicture() const;
 
-    void setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture);
+    void setPicture(std::optional<fml::RefPtr<flutter::Picture>> picture);
 
     // Getter and setter for isComplexHint
     bool getIsComplexHint() const;
@@ -327,7 +327,7 @@ private:
     bool willChangeHint_ = false;
 
     // The picture recorded for this layer.
-    std::optional<std::shared_ptr<flutter::Picture>> picture_;
+    std::optional<fml::RefPtr<flutter::Picture>> picture_;
 };
 
 // A composited layer that maps a backend texture to a rectangle.
