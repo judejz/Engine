@@ -34,7 +34,7 @@ public:
     std::function<void(const PointerEnterEvent&)> onEnter() const { return onEnter_; }
     std::function<void(const PointerExitEvent&)> onExit() const { return onExit_; }
     bool validForMouseTracker() const { return true; }
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
 
     std::optional<std::string> semanticsLabel() const { return semanticsLabel_; }
     std::shared_ptr<const Locale> locale() const { return locale_; }

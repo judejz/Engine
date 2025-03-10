@@ -45,7 +45,7 @@ public:
 
     std::function<void(std::shared_ptr<PointerEvent>)> onHandleEvent;
 
-    void HandleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+    void HandleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
         handleEvent(event, entry);
         if (onHandleEvent) {
             onHandleEvent(event);
@@ -92,7 +92,7 @@ protected:
 //     });
 
 //     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry> entry) {
+//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
 //         events.push_back(event);
 //     };
 
@@ -120,7 +120,7 @@ protected:
 //     });
 
 //     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry> entry) {
+//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
 //         events.push_back(event);
 //     };
 
@@ -145,7 +145,7 @@ protected:
 //     });
 
 //     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry> entry) {
+//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
 //         events.push_back(event);
 //     };
 
@@ -420,7 +420,7 @@ protected:
 //     });
 
 //     std::vector<std::shared_ptr<PointerEvent>> events;
-//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry> entry) {
+//     binding->onHandleEvent = [&events](std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestEntry<HitTestTarget>> entry) {
 //         events.push_back(event);
 //     };
 

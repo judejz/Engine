@@ -118,7 +118,7 @@ namespace keels {
         // if (_child) {
         //   child->hitTest(BoxHitTestResult::wrap(result), position);
         // }
-        // result.add(HitTestEntry(this));
+        // result.add(HitTestEntry<HitTestTarget>(this));
         return true;
     }
 
