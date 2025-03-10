@@ -5,6 +5,18 @@
 
 namespace keels {
 
+AxisDirection applyGrowthDirectionToAxisDirection(AxisDirection axisDirection, GrowthDirection growthDirection)
+{
+    switch (growthDirection) {
+        case GrowthDirection::FORWARD:
+            return axisDirection;
+        case GrowthDirection::REVERSE:
+            return flipAxisDirection(axisDirection);
+        default:
+            return axisDirection;
+    }
+}
+
 SliverConstraints::SliverConstraints(AxisDirection axisDirection,
                                      GrowthDirection growthDirection,
                                      ScrollDirection userScrollDirection,
@@ -150,6 +162,208 @@ std::string SliverConstraints::toString() const
     //         }) + ")";
 
     return "SliverConstraints";
+}
+
+SliverGeometry::SliverGeometry(std::optional<double> layoutExtent,
+                               std::optional<double> hitTestExtent,
+                               std::optional<bool> visible,
+                               std::optional<double> cacheExtent,
+                               double scrollExtent,
+                               double paintExtent,
+                               double paintOrigin,
+                               double maxPaintExtent,
+                               double maxScrollObstructionExtent,
+                               double crossAxisExtent,
+                               bool hasVisualOverflow,
+                               double scrollOffsetCorrection)
+    : layoutExtent_(layoutExtent.value_or(paintExtent)),
+      hitTestExtent_(hitTestExtent.value_or(paintExtent)),
+      visible_(visible.value_or(paintExtent > 0.0)),
+      cacheExtent_(cacheExtent.value_or(paintExtent)),
+      scrollExtent_(scrollExtent),
+      paintExtent_(paintExtent),
+      paintOrigin_(paintOrigin),
+      maxPaintExtent_(maxPaintExtent),
+      maxScrollObstructionExtent_(maxScrollObstructionExtent),
+      crossAxisExtent_(crossAxisExtent),
+      hasVisualOverflow_(hasVisualOverflow),
+      scrollOffsetCorrection_(scrollOffsetCorrection)
+{
+    assert(scrollOffsetCorrection != 0.0);
+}
+
+SliverGeometry SliverGeometry::copyWith(std::optional<double> scrollExtent,
+                                        std::optional<double> paintExtent,
+                                        std::optional<double> paintOrigin,
+                                        std::optional<double> layoutExtent,
+                                        std::optional<double> maxPaintExtent,
+                                        std::optional<double> maxScrollObstructionExtent,
+                                        std::optional<double> crossAxisExtent,
+                                        std::optional<double> hitTestExtent,
+                                        std::optional<bool> visible,
+                                        std::optional<bool> hasVisualOverflow,
+                                        std::optional<double> cacheExtent) const
+{
+    return SliverGeometry(layoutExtent.has_value() ? layoutExtent : std::optional(layoutExtent_),
+                          hitTestExtent.has_value() ? hitTestExtent : std::optional(hitTestExtent_),
+                          visible.has_value() ? visible : std::optional(visible_),
+                          cacheExtent.has_value() ? cacheExtent : std::optional(cacheExtent_),
+                          scrollExtent.value_or(scrollExtent_), paintExtent.value_or(paintExtent_),
+                          paintOrigin.value_or(paintOrigin_), maxPaintExtent.value_or(maxPaintExtent_),
+                          maxScrollObstructionExtent.value_or(maxScrollObstructionExtent_),
+                          crossAxisExtent.value_or(crossAxisExtent_), hasVisualOverflow.value_or(hasVisualOverflow_));
+}
+
+const SliverGeometry SliverGeometry::zero = SliverGeometry();
+
+SliverHitTestResult::SliverHitTestResult() : HitTestResult() {}
+
+// SliverHitTestResult::SliverHitTestResult(HitTestResult* result)
+//     : HitTestResult(result) {}
+
+bool SliverHitTestResult::addWithAxisOffset(std::shared_ptr<Offset> &paintOffset,
+                                            double mainAxisOffset,
+                                            double crossAxisOffset,
+                                            double mainAxisPosition,
+                                            double crossAxisPosition,
+                                            SliverHitTest hitTest)
+{
+
+    if (paintOffset != nullptr) {
+        pushOffset(Offset{-paintOffset->dx(), -paintOffset->dy()});
+    }
+
+    const double transformedMain = mainAxisPosition - mainAxisOffset;
+    const double transformedCross = crossAxisPosition - crossAxisOffset;
+    bool isHit = hitTest(*this, transformedMain, transformedCross);
+
+    if (paintOffset != nullptr) {
+        popTransform();
+    }
+
+    return isHit;
+}
+
+std::shared_ptr<const Constraints> RenderSliver::constraints() const
+{
+    return RenderObject::constraints();
+}
+
+void RenderSliver::setGeometry(std::shared_ptr<SliverGeometry> &value)
+{
+    assert(!(getDebugDoingThisResize() && getDebugDoingThisLayout()));
+    assert(sizedByParent() || !getDebugDoingThisResize());
+
+    assert([&]() {
+        if ((sizedByParent() && getDebugDoingThisResize()) || (!sizedByParent() && getDebugDoingThisLayout())) {
+            return true;
+        }
+        // [TODO]
+        return true;
+        // [TODO]
+        // assert(!getDebugDoingThisResize());
+        // DiagnosticsNode? contract, violation, hint;
+        // if (debugDoingThisLayout) {
+        //     assert(sizedByParent);
+        //     violation = ErrorDescription('It appears that the geometry setter was called from performLayout().');
+        // } else {
+        //     violation = ErrorDescription('The geometry setter was called from outside layout (neither performResize()
+        //     nor performLayout() were being run for this object).'); if (owner != null && owner!.debugDoingLayout) {
+        //     hint = ErrorDescription('Only the object itself can set its geometry. It is a contract violation for
+        //     other objects to set it.');
+        //     }
+        // }
+        // if (sizedByParent) {
+        //     contract = ErrorDescription('Because this RenderSliver has sizedByParent set to true, it must set its
+        //     geometry in performResize().');
+        // } else {
+        //     contract = ErrorDescription('Because this RenderSliver has sizedByParent set to false, it must set its
+        //     geometry in performLayout().');
+        // }
+
+        // final List<DiagnosticsNode> information = <DiagnosticsNode>[
+        //     ErrorSummary('RenderSliver geometry setter called incorrectly.'),
+        //     violation,
+        //     if (hint != null) hint,
+        //     contract,
+        //     describeForError('The RenderSliver in question is'),
+        // ];
+        // throw FlutterError.fromParts(information);
+    }());
+
+    geometry_ = value;
+}
+
+Rect RenderSliver::getSemanticBounds() const
+{
+    return getPaintBounds();
+}
+
+Rect RenderSliver::getPaintBounds() const
+{
+    assert(geometry_ && "Geometry must be set before accessing paintBounds");
+
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    switch (sliverConstraints->getAxis()) {
+        case Axis::HORIZONTAL:
+            return Rect::fromLTWH(0.0, 0.0, geometry_->paintExtent(), sliverConstraints->crossAxisExtent);
+        case Axis::VERTICAL:
+            return Rect::fromLTWH(0.0, 0.0, sliverConstraints->crossAxisExtent, geometry_->paintExtent());
+    }
+}
+
+double RenderSliver::calculatePaintOffset(const SliverConstraints &constraints, double from, double to)
+{
+    assert(from <= to);
+    const double a = constraints.scrollOffset;
+    const double b = constraints.scrollOffset + constraints.remainingPaintExtent;
+    return clampDouble(clampDouble(to, a, b) - clampDouble(from, a, b), 0.0, constraints.remainingPaintExtent);
+}
+
+double RenderSliver::calculateCacheOffset(const SliverConstraints &constraints, double from, double to)
+{
+    assert(from <= to);
+    const double a = constraints.scrollOffset + constraints.cacheOrigin;
+    const double b = constraints.scrollOffset + constraints.remainingCacheExtent;
+    return clampDouble(clampDouble(to, a, b) - clampDouble(from, a, b), 0.0, constraints.remainingCacheExtent);
+}
+
+Size RenderSliver::getAbsoluteSizeRelativeToOrigin() const
+{
+    assert(getGeometry() != nullptr);
+    assert(!debugNeedsLayout());
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    const AxisDirection dir =
+        applyGrowthDirectionToAxisDirection(sliverConstraints->axisDirection, sliverConstraints->growthDirection);
+
+    switch (dir) {
+        case AxisDirection::UP:
+            return Size{sliverConstraints->crossAxisExtent, -getGeometry()->paintExtent()};
+        case AxisDirection::DOWN:
+            return Size{sliverConstraints->crossAxisExtent, getGeometry()->paintExtent()};
+        case AxisDirection::LEFT:
+            return Size{-getGeometry()->paintExtent(), sliverConstraints->crossAxisExtent};
+        case AxisDirection::RIGHT:
+            return Size{getGeometry()->paintExtent(), sliverConstraints->crossAxisExtent};
+    }
+}
+
+Size RenderSliver::getAbsoluteSize() const
+{
+    assert(getGeometry() != nullptr);
+    assert(!debugNeedsLayout());
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    switch (sliverConstraints->axisDirection) {
+        case AxisDirection::UP:
+        case AxisDirection::DOWN:
+            return Size{sliverConstraints->crossAxisExtent, getGeometry()->paintExtent()};
+        case AxisDirection::LEFT:
+        case AxisDirection::RIGHT:
+            return Size{getGeometry()->paintExtent(), sliverConstraints->crossAxisExtent};
+    }
 }
 
 } // namespace keels
