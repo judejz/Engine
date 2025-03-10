@@ -23,8 +23,8 @@ namespace keels {
 class _SystemFontsNotifier : public Listenable {
 public:
     void notifyListeners();
-    void addListener(const std::shared_ptr<std::function<void()>>& listener) override;
-    void removeListener(const std::shared_ptr<std::function<void()>>& listener) override;
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
     std::string toString() const override;
 
 private:
@@ -36,7 +36,7 @@ private:
     static std::atomic_size_t _nextId;
 };
 
-class PaintingBinding : public ServicesBinding {
+class PaintingBinding : virtual public ServicesBinding {
 public:
     static PaintingBinding& getInstance();
     void initInstances() override;

@@ -226,8 +226,8 @@ private:
     std::shared_ptr<ContainerLayer> _containerLayer;
     Rect _estimatedBounds;
     std::shared_ptr<PictureLayer> _currentLayer;
-    std::shared_ptr<flutter::PictureRecorder> _recorder;
-    std::shared_ptr<flutter::Canvas> _canvas;
+    fml::RefPtr<flutter::PictureRecorder> _recorder;
+    fml::RefPtr<flutter::Canvas> _canvas;
     bool _isRecording = false;
 
     void _startRecording();

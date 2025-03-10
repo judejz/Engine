@@ -69,6 +69,7 @@ source_set("services") {
   public_deps = [
     "//flutter/flow",
     "//flutter/lib/foundation",
+    "//flutter/lib/scheduler",
     "//flutter/lib/ui",
     "//flutter/lib/scheduler",
     "//flutter/shell/common:display",

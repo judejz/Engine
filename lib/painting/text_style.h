@@ -182,8 +182,12 @@ class TextStyle : public Diagnosticable {
                                        double t);
 
   UITextStyle getTextStyle(
-      std::optional<double> textScaleFactor = std::nullopt,
-      const TextScaler& textScaler = *TextScaler::noScaling());
+      const TextScaler& textScaler = *TextScaler::noScaling(),
+      [[deprecated(
+        "Use textScaler instead."
+        "Use of textScaleFactor was deprecated in preparation for the upcoming nonlinear text scaling support."
+        "This feature was deprecated after v3.12.0-2.0.pre.")]]
+      double textScaleFactor = 1.0);
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,

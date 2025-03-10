@@ -16,7 +16,8 @@ public:
 
     static const int kPlaceholderCodeUnit = 0xFFFC;
 
-    void build() const override;
+    void build(ParagraphBuilder& builder, const TextScaler& textScaler,
+               const std::vector<PlaceholderDimensions>& dimensions) override;
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
