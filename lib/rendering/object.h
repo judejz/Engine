@@ -26,6 +26,7 @@
 #include "flutter/lib/ui/painting/canvas.h"
 #include "flutter/lib/animation/curves.h"
 #include "flutter/lib/scheduler/binding.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
 
@@ -381,8 +382,7 @@ private:
     std::shared_ptr<SemanticsHandle> ensureSemantics(std::function<void()> listener);
     std::set<PipelineOwner*> _children;
     std::vector<DiagnosticsNode*> debugDescribeChildren();
-    // TODO DiagnosticPropertiesBuilder
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
     std::string _debugRootSuffixForTimelineEventNames();
 };
 

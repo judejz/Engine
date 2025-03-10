@@ -71,7 +71,7 @@ public:
     void performLayout() override;
 
     // void debugPaintSize(PaintingContext& context, const Offset& offset);
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 private:
     void _resolve();
@@ -101,7 +101,7 @@ public:
 
     void alignChild();
 
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>&) override;
 
 protected:
     void _resolve();
@@ -149,7 +149,7 @@ public:
     void performLayout() override;
 
     void debugPaintSize(PaintingContext& context, const Offset& offset);
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>&) override;
 
 private:
     double _widthFactor;

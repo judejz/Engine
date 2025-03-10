@@ -193,6 +193,6 @@ std::string StrutStyle::toString() const {
 }
 
 // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-void StrutStyle::debugFillProperties(DiagnosticPropertiesBuilder& properties, const std::string &prefix) {}
+void StrutStyle::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
 } // namespace keels

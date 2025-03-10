@@ -1,17 +1,23 @@
 #ifndef SEMANTICS_H
 #define SEMANTICS_H
 
+#include <any>
+#include <map>
 #include <string>
 #include <vector>
 #include <cassert>
 #include <iostream>
+#include <functional>
 #include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/semantics/semantics_event.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "semantics_event.h"
 #include "flutter/lib/foundation/key.h"
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
+
+using SemanticsActionHandler = std::function<void(std::any)>;
 
 class Range {
 public:
@@ -152,6 +158,14 @@ public:
     void setOnTap(std::optional<VoidCallback> value);
 
     void setOnLongPress(std::optional<VoidCallback> value);
+
+    void setOnScrollLeft(std::optional<VoidCallback> value);
+
+    void setOnScrollRight(std::optional<VoidCallback> value);
+
+    void setOnScrollUp(std::optional<VoidCallback> value);
+
+    void setOnScrollDown(std::optional<VoidCallback> value);
     
     void setIsLink(bool value);
 
@@ -168,8 +182,17 @@ private:
     std::shared_ptr<SemanticsSortKey> _sortKey;
     std::optional<VoidCallback> _onTap;
     std::optional<VoidCallback> _onLongPress;
+    std::optional<VoidCallback> _onScrollLeft;
+    std::optional<VoidCallback> _onScrollRight;
+    std::optional<VoidCallback> _onScrollUp;
+    std::optional<VoidCallback> _onScrollDown;
     int _flags = 0;
+    int _actionsAsBits = 0;
     bool _hasBeenAnnotated = false;
+    // std::map<SemanticsAction, SemanticsActionHandler> _actions;
+
+    void addAction(SemanticsAction action, SemanticsActionHandler handler);
+    void addArgumentlessAction(SemanticsAction action, std::optional<VoidCallback> handler);
 };
 
 class SemanticsSortKey {

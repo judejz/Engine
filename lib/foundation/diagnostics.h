@@ -548,7 +548,7 @@ namespace keels {
         );
 
         // Add additional properties associated with the node.
-        void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties);
+        virtual void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {};
 
         bool operator==(const Diagnosticable& other) const {
             // TODO this is a simplified implement, change to check context of Diagnosticable object
@@ -607,7 +607,7 @@ namespace keels {
             const std::optional<DiagnosticsTreeStyle>& style = std::nullopt
         );
         std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren();
-        void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties);
+        void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {};
 
     };
 

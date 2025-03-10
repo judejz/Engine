@@ -10,6 +10,18 @@
 #include "velocity_tracker.h"
 #include "recognizer.h"
 namespace keels {
+class LongPressDownDetails;
+class LongPressStartDetails;
+class LongPressMoveUpdateDetails;
+class LongPressEndDetails;
+
+using GestureLongPressDownCallback = std::function<void(const LongPressDownDetails&)>;
+using GestureLongPressCancelCallback = std::function<void()>;
+using GestureLongPressCallback = std::function<void()>;
+using GestureLongPressStartCallback = std::function<void(const LongPressStartDetails&)>;
+using GestureLongPressMoveUpdateCallback = std::function<void(const LongPressMoveUpdateDetails&)>;
+using GestureLongPressUpCallback = std::function<void()>;
+using GestureLongPressEndCallback = std::function<void(const LongPressEndDetails&)>;
 
 class LongPressDownDetails {
 public:
@@ -69,14 +81,6 @@ public:
 
 class LongPressGestureRecognizer : public PrimaryPointerGestureRecognizer {
 public:
-    using GestureLongPressDownCallback = std::function<void(const LongPressDownDetails&)>;
-    using GestureLongPressCancelCallback = std::function<void()>;
-    using GestureLongPressCallback = std::function<void()>;
-    using GestureLongPressStartCallback = std::function<void(const LongPressStartDetails&)>;
-    using GestureLongPressMoveUpdateCallback = std::function<void(const LongPressMoveUpdateDetails&)>;
-    using GestureLongPressUpCallback = std::function<void()>;
-    using GestureLongPressEndCallback = std::function<void(const LongPressEndDetails&)>;
-
     LongPressGestureRecognizer(
         std::optional<Duration> duration = std::nullopt,
         std::optional<double> preAcceptSlopTolerance = std::nullopt,

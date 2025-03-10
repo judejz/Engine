@@ -19,6 +19,7 @@
 #include <any>
 #include "flutter/lib/base/function_wrapper.h"
 #include "flutter/lib/base/duration.h"
+#include "flutter/lib/foundation/diagnostics.h"
 #include "fml/memory/ref_ptr.h"
 
 
@@ -57,56 +58,6 @@ public:
 private:
   Code code_;
   std::string message_;
-};
-// Simulates Dart's Diagnosticable, simplified to an empty class here.
-// In a real application, you might need to add debugging information as needed.
-class Diagnosticable {
-public:
-  virtual ~Diagnosticable() = default;
-  virtual std::string type() {return "Diagnosticable";}
-};
-
-// Simulates Dart's DiagnosticPropertiesBuilder, also simplified here.
-class DiagnosticPropertiesBuilder {
-public:
-    void add(std::any& property) {} // Placeholder implementation
-};
-
-// Simulates Dart's ObjectFlagProperty, IntProperty, etc., simplified here
-template <typename T>
-class ObjectFlagProperty : public Diagnosticable {
-public:
-    ObjectFlagProperty(const std::string& name, const T& value, const std::string& ifPresent = "", const std::string& ifNull = "") {}
-    std::string type() override {return "ObjectFlagProperty";}
-};
-
-class IntProperty : public Diagnosticable {
-public:
-    IntProperty(const std::string& name, int64_t value) {}
-    std::string type() override {return "IntProperty";}
-};
-
-class DiagnosticsProperty : public Diagnosticable
-{
-public:
-    DiagnosticsProperty(const std::string& name, const std::any& value, const std::string& ifNull = "", bool showName = true) {}
-    std::string type() override {return "DiagnosticsProperty";}
-};
-enum class DiagnosticLevel {
-    hidden,
-    info
-};
-
-class ObjectFlagProperty2 : public Diagnosticable {
-public:
-    ObjectFlagProperty2(const std::string& name, const std::any& value, const std::string& ifPresent = "", const std::string& ifNull = "", DiagnosticLevel level = DiagnosticLevel::info) {}
-    std::string type() override {return "ObjectFlagProperty2";}
-};
-
-class FlagProperty : public Diagnosticable {
-public:
-    FlagProperty(const std::string& name, bool value, const std::string& ifTrue = "") {}
-    std::string type() override {return "FlagProperty";}
 };
 
 // Forward declarations
@@ -189,16 +140,13 @@ public:
     // final int? expectedTotalBytes;
     const std::optional<int64_t>& expectedTotalBytes() const { return expectedTotalBytes_; }
 
-    //void debugFillProperties(DiagnosticPropertiesBuilder properties)
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties) {
-        // todo
-        //super.debugFillProperties(properties);
-        // auto pro1 = IntProperty("cumulativeBytesLoaded", cumulativeBytesLoaded_);
-        // auto pro2 = IntProperty(IntProperty("expectedTotalBytes", expectedTotalBytes_.value_or(-1)));
-        // properties.add(std::any(pro1));
-        // properties.add(std::any(pro2)); // Use -1 as a placeholder for null
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {
+        Diagnosticable::debugFillProperties(properties);
+        auto pro1 = IntProperty("cumulativeBytesLoaded", cumulativeBytesLoaded_);
+        auto pro2 = IntProperty(IntProperty("expectedTotalBytes", expectedTotalBytes_.value_or(-1)));
+        properties->add(std::make_shared<DiagnosticsNode>(pro1));
+        properties->add(std::make_shared<DiagnosticsNode>(pro2)); // Use -1 as a placeholder for null
     }
-    std::string type() override {return "ImageChunkEvent";}
 private:
     int64_t cumulativeBytesLoaded_;
     std::optional<int64_t> expectedTotalBytes_;
@@ -228,7 +176,7 @@ public:
     void* key() const { return _completer ? (void*)_completer.get() : (void*)const_cast<ImageStream*>(this); }
 
     //void debugFillProperties(DiagnosticPropertiesBuilder properties)
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {
         //super.debugFillProperties(properties);
         // properties.add(ObjectFlagProperty<std::shared_ptr<ImageStreamCompleter>>(
         //     "completer",
@@ -253,7 +201,6 @@ public:
         //     _completer->debugFillProperties(properties);
         // }
     }
-    std::string type() override {return "ImageStream";}
 private:
     // ImageStreamCompleter? _completer;
     std::shared_ptr<ImageStreamCompleter> _completer;
@@ -323,7 +270,7 @@ public:
     //    }
    }
     //void debugFillProperties(DiagnosticPropertiesBuilder description)
-    void debugFillProperties(DiagnosticPropertiesBuilder& description) {
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& description) override {
         //super.debugFillProperties(description);
         // description.add(DiagnosticsProperty(
         //     "current",
@@ -348,7 +295,6 @@ public:
         // ));
         // description.add(FlagProperty("disposed", _disposed, "<disposed>"/*ifTrue: '<disposed>'*/));
     }
-    std::string type() override {return "ImageStreamCompleter";}
     //void _maybeDispose()
     virtual void _maybeDispose();
     //String? debugLabel;
@@ -382,7 +328,6 @@ class OneFrameImageStreamCompleter : public ImageStreamCompleter {
 public:
     // OneFrameImageStreamCompleter(Future<ImageInfo> image, { InformationCollector? informationCollector })
     OneFrameImageStreamCompleter(std::function<Error(std::function<Error(ImageInfo)>)> getImage, std::function<Error(const std::string&)> informationCollector = nullptr);
-    std::string type() override {return "OneFrameImageStreamCompleter";}
 };
 
 // class MultiFrameImageStreamCompleter extends ImageStreamCompleter
@@ -468,7 +413,6 @@ private:
 
     // void _emitFrame(ImageInfo imageInfo)
     Error _emitFrame(const ImageInfo& imageInfo);
-    std::string type() override {return "MultiFrameImageStreamCompleter";}
 };
 
 } // namespace keels
