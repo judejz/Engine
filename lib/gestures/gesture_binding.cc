@@ -137,7 +137,7 @@ void GestureBinding::cancelPointer(int pointer) {
         // scheduleMicrotask(_flushPointerEventQueue);
         _flushPointerEventQueue();
     }
-    _pendingPointerEvents.push(std::make_shared<PointerCancelEvent>(pointer));
+    _pendingPointerEvents.push_front(std::make_shared<PointerCancelEvent>(pointer));
 }
 
 std::optional<double> GestureBinding::_devicePixelRatioForView(int32_t viewId) {
@@ -162,7 +162,7 @@ void GestureBinding::_handlePointerDataPacket(const PointerDataPacket& packet) {
     }
 
     for (auto& event: PointerEventConverter::expand(data, cb)) {
-        _pendingPointerEvents.push(event);
+        _pendingPointerEvents.push_back(event);
     }
     if (!locked()) {
         _flushPointerEventQueue();
@@ -173,10 +173,10 @@ void GestureBinding::_handlePointerDataPacket(const PointerDataPacket& packet) {
 
 void GestureBinding::_flushPointerEventQueue() {
     assert(!locked());
-
     while (!_pendingPointerEvents.empty()) {
-        handlePointerEvent(_pendingPointerEvents.front());
-        _pendingPointerEvents.pop();
+        auto front = _pendingPointerEvents.front();
+        _pendingPointerEvents.pop_front();
+        handlePointerEvent(front);
     }
 }
 
@@ -213,10 +213,10 @@ void GestureBinding::_handlePointerEventImmediately(std::shared_ptr<PointerEvent
                auto it = _hitTests.find(event->getPointer());
                if (it != _hitTests.end()) {
                    hitTestResult = std::make_shared<HitTestResult>(it->second);
+                   _hitTests.erase(event->getPointer());
                } else {
                    hitTestResult = nullptr;
                }
-               _hitTests.erase(event->getPointer());
     } else if (event->isDown() || event->getType() == PointerEventType::kPointerPanZoomUpdate || event->getType() == PointerEventType::kTransPointerPanZoomUpdate) {
         // Because events that occur with the pointer down (like
         // [PointerMoveEvent]s) should be dispatched to the same place that their
@@ -232,7 +232,7 @@ void GestureBinding::_handlePointerEventImmediately(std::shared_ptr<PointerEvent
 }
 
 void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
-    auto entry = HitTestEntry<HitTestTarget>(static_cast<std::shared_ptr<HitTestTarget>>(this));
+    auto entry = HitTestEntry<HitTestTarget>(shared_from_this());
     result.add(entry);
 }
 
@@ -245,6 +245,7 @@ void GestureBinding::dispatchEvent(std::shared_ptr<PointerEvent> event, std::sha
     if (!hitTestResult) {
         assert(event->getType() == PointerEventType::kPointerAdded || event->getType() == PointerEventType::kPointerRemoved);
         pointerRouter.route(event);
+        return;
     }
     for (HitTestEntry<HitTestTarget> entry : hitTestResult->path()) {
         auto matrix = std::make_shared<Matrix4>(entry.transform());
