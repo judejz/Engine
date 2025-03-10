@@ -1,33 +1,30 @@
 #ifndef FLUTTER_LIB_GESTURES_GESTURE_BINDING_H_
 #define FLUTTER_LIB_GESTURES_GESTURE_BINDING_H_
 
+#include <chrono>
 #include <deque>
-#include <unordered_map>
-#include <memory>
 #include <functional>
-#include <optional>
-#include <iostream>
-#include <chrono>
-#include <map>
-#include <vector>
-#include <chrono>
 #include <future>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <optional>
+#include <unordered_map>
+#include <vector>
 
-#include "flutter/lib/base/stopwatch.h"
-#include "flutter/lib/foundation/binding.h"
-#include "flutter/lib/ui/platform_dispatcher.h"
-#include "flutter/lib/ui/window/pointer_data_packet.h"
-#include "flutter/lib/ui/window/pointer_data.h"
-#include "flutter/lib/base/stopwatch.h"
-#include "events.h"
-#include "pointer_router.h"
-#include "arena.h"
-#include "utils.h"
-#include "pointer_signal_resolver.h"
-#include "resampler.h"
-#include "hit_test.h"
 #include "flutter/lib/base/duration.h"
+#include "flutter/lib/base/stopwatch.h"
 #include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/gestures/arena.h"
+#include "flutter/lib/gestures/events.h"
+#include "flutter/lib/gestures/hit_test.h"
+#include "flutter/lib/gestures/pointer_router.h"
+#include "flutter/lib/gestures/pointer_signal_resolver.h"
+#include "flutter/lib/gestures/resampler.h"
+#include "flutter/lib/gestures/utils.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
+#include "flutter/lib/ui/window/pointer_data.h"
+#include "flutter/lib/ui/window/pointer_data_packet.h"
 
 namespace keels {
 
@@ -56,22 +53,23 @@ public:
     }
 
     std::shared_ptr<Stopwatch> stopwatch() const {
-        return std::make_shared<Stopwatch>(); // flutter_ignore: stopwatch (see analyze.dart)
+        return std::make_shared<Stopwatch>(); // flutter_ignore: stopwatch (see
+                                              // analyze.dart)
     }
 };
 
 class _Resampler {
 public:
     _Resampler(HandleEventCallback handlePointerEvent,
-                _HandleSampleTimeChangedCallback handleSampleTimeChanged,
-                Duration sampleInterval)
+               _HandleSampleTimeChangedCallback handleSampleTimeChanged,
+               Duration sampleInterval)
         : _handlePointerEvent(handlePointerEvent),
           _handleSampleTimeChanged(handleSampleTimeChanged),
           _samplingInterval(sampleInterval) {}
 
     void addOrDispatch(std::shared_ptr<PointerEvent> event);
 
-    void sample(const Duration& offset, const SamplingClock& clock);
+    void sample(const Duration &offset, const SamplingClock &clock);
 
     void stop();
 
@@ -83,7 +81,8 @@ private:
     // Last frame time for resampling.
     Duration _frameTime = Duration::Zero();
     // Time since `_frameTime` was updated.
-    Stopwatch _frameTimeAge = Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
+    Stopwatch _frameTimeAge =
+        Stopwatch(); // flutter_ignore: stopwatch (see analyze.dart)
     // Last sample time and time stamp of last event.
     //
     // Only used for debugPrint of resampling margin.
@@ -99,8 +98,6 @@ private:
     // Timer used to schedule resampling.
     std::unique_ptr<Timer> _timer = std::make_unique<Timer>();
 
-    std::function<void()> _timeChangedHandler;
-
     // Interval used for sampling.
     Duration _samplingInterval;
 
@@ -108,41 +105,49 @@ private:
     std::unordered_map<int, std::unique_ptr<PointerEventResampler>> _resamplers;
 };
 
-class GestureBinding : public virtual BindingBase, public HitTestable, public HitTestDispatcher, public HitTestTarget, public std::enable_shared_from_this<GestureBinding> {
+class GestureBinding : public virtual BindingBase,
+                       public HitTestable,
+                       public HitTestDispatcher,
+                       public HitTestTarget,
+                       public std::enable_shared_from_this<GestureBinding> {
 public:
-    GestureBinding(const GestureBinding&) = delete;
-    GestureBinding& operator=(const GestureBinding&) = delete;
-    GestureBinding(GestureBinding&&) = delete;
-    GestureBinding& operator=(GestureBinding&&) = delete;
+    GestureBinding(const GestureBinding &) = delete;
+    GestureBinding &operator=(const GestureBinding &) = delete;
+    GestureBinding(GestureBinding &&) = delete;
+    GestureBinding &operator=(GestureBinding &&) = delete;
 
-    static GestureBinding& getInstance();
+    static GestureBinding &getInstance();
 
     void initInstances() override;
     void unlocked() override;
     void cancelPointer(int pointer);
     virtual void handlePointerEvent(std::shared_ptr<PointerEvent> event);
-    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event,
+                             const HitTestEntry<HitTestTarget> &entry) override;
     void resetGestureBinding();
     SamplingClock getSamplingClock() const;
     void setResamplingEnabled(bool enabled);
-    void setSamplingOffset(const Duration& offset);
-    void hitTest(HitTestResult& result, const Offset& position) override {}
-    PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
+    void setSamplingOffset(const Duration &offset);
+    void hitTest(HitTestResult &result, const Offset &position) override {}
+    PlatformDispatcher &platformDispatcher = PlatformDispatcher::instance();
     PointerRouter pointerRouter = PointerRouter();
     GestureArenaManager gestureArena = GestureArenaManager();
 
     GestureBinding();
+
 protected:
-    virtual SamplingClock* getDebugSamplingClock() const { return nullptr; }
+    virtual SamplingClock *getDebugSamplingClock() const { return nullptr; }
 
 private:
     std::optional<double> _devicePixelRatioForView(int32_t viewId);
-    void _handlePointerDataPacket(const PointerDataPacket& packet);
+    void _handlePointerDataPacket(const PointerDataPacket &packet);
     void _flushPointerEventQueue();
     void _handlePointerEventImmediately(std::shared_ptr<PointerEvent> event);
     void _handleSampleTimeChanged();
-    void hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) override;
-    void dispatchEvent(std::shared_ptr<PointerEvent> event, std::shared_ptr<HitTestResult> hitTestResult) override;
+    void hitTestInView(HitTestResult &result, const Offset &position,
+                       int64_t viewId) override;
+    void dispatchEvent(std::shared_ptr<PointerEvent> event,
+                       std::shared_ptr<HitTestResult> hitTestResult) override;
     std::deque<std::shared_ptr<PointerEvent>> _pendingPointerEvents;
     PointerSignalResolver pointerSignalResolver = PointerSignalResolver();
     std::unordered_map<int, HitTestResult> _hitTests;

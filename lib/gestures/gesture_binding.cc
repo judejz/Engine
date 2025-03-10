@@ -1,7 +1,7 @@
-#include "gesture_binding.h"
-#include "converter.h"
-#include "stopwatch.h"
+#include "flutter/lib/gestures/gesture_binding.h"
+#include "flutter/lib/base/stopwatch.h"
 #include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/gestures/converter.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {

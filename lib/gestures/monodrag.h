@@ -1,12 +1,12 @@
 #ifndef FLUTTER_LIB_GESTURES_MONODRAG_H_
 #define FLUTTER_LIB_GESTURES_MONODRAG_H_
 
-#include "constants.h"
-#include "drag_details.h"
-#include "events.h"
+#include "flutter/lib/gestures/constants.h"
+#include "flutter/lib/gestures/drag_details.h"
+#include "flutter/lib/gestures/events.h"
+#include "flutter/lib/gestures/recognizer.h"
+#include "flutter/lib/gestures/velocity_tracker.h"
 #include "flutter/lib/ui/pointer.h"
-#include "recognizer.h"
-#include "velocity_tracker.h"
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -102,7 +102,7 @@ public:
     defaultBuilder(const std::shared_ptr<PointerEvent> &event);
     static bool defaultButtonAcceptBehavior(int buttons);
 
-    void addPointer(const PointerDownEvent& event) override;
+    void addPointer(const PointerDownEvent &event) override;
     /// Configure the behavior of offsets passed to [onStart].
     ///
     /// If set to [DragStartBehavior.start], the [onStart] callback will be
@@ -348,7 +348,20 @@ protected:
 ///    track each touch point independently.
 class VerticalDragGestureRecognizer : public DragGestureRecognizer {
 public:
-    VerticalDragGestureRecognizer() : DragGestureRecognizer() {}
+    VerticalDragGestureRecognizer(
+        DragStartBehavior dragStartBehavior = DragStartBehavior::start,
+        MultitouchDragStrategy multitouchDragStrategy =
+            MultitouchDragStrategy::latestPointer,
+        GestureVelocityTrackerBuilder velocityTrackerBuilder = defaultBuilder,
+        bool onlyAcceptDragOnThreshold = false,
+        std::optional<std::string> debugOwner = std::nullopt,
+        std::optional<std::set<PointerDeviceKind>> supportedDevices =
+            std::nullopt,
+        std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt)
+        : DragGestureRecognizer(dragStartBehavior, multitouchDragStrategy,
+                                velocityTrackerBuilder,
+                                onlyAcceptDragOnThreshold, debugOwner,
+                                supportedDevices, allowedButtonsFilter) {}
 
     ~VerticalDragGestureRecognizer() = default;
     std::string debugDescription() const override;
@@ -383,7 +396,20 @@ private:
 ///    track each touch point independently.
 class HorizontalDragGestureRecognizer : public DragGestureRecognizer {
 public:
-    HorizontalDragGestureRecognizer() : DragGestureRecognizer() {}
+    HorizontalDragGestureRecognizer(
+        DragStartBehavior dragStartBehavior = DragStartBehavior::start,
+        MultitouchDragStrategy multitouchDragStrategy =
+            MultitouchDragStrategy::latestPointer,
+        GestureVelocityTrackerBuilder velocityTrackerBuilder = defaultBuilder,
+        bool onlyAcceptDragOnThreshold = false,
+        std::optional<std::string> debugOwner = std::nullopt,
+        std::optional<std::set<PointerDeviceKind>> supportedDevices =
+            std::nullopt,
+        std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt)
+        : DragGestureRecognizer(dragStartBehavior, multitouchDragStrategy,
+                                velocityTrackerBuilder,
+                                onlyAcceptDragOnThreshold, debugOwner,
+                                supportedDevices, allowedButtonsFilter) {}
     ~HorizontalDragGestureRecognizer() = default;
     std::string debugDescription() const override;
     bool isFlingGesture(const VelocityEstimate &estimate,
@@ -413,7 +439,20 @@ private:
 ///    some time has passed.
 class PanGestureRecognizer : public DragGestureRecognizer {
 public:
-    PanGestureRecognizer() : DragGestureRecognizer() {}
+    PanGestureRecognizer(
+        DragStartBehavior dragStartBehavior = DragStartBehavior::start,
+        MultitouchDragStrategy multitouchDragStrategy =
+            MultitouchDragStrategy::latestPointer,
+        GestureVelocityTrackerBuilder velocityTrackerBuilder = defaultBuilder,
+        bool onlyAcceptDragOnThreshold = false,
+        std::optional<std::string> debugOwner = std::nullopt,
+        std::optional<std::set<PointerDeviceKind>> supportedDevices =
+            std::nullopt,
+        std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt)
+        : DragGestureRecognizer(dragStartBehavior, multitouchDragStrategy,
+                                velocityTrackerBuilder,
+                                onlyAcceptDragOnThreshold, debugOwner,
+                                supportedDevices, allowedButtonsFilter) {}
     ~PanGestureRecognizer() = default;
     std::string debugDescription() const override;
     bool isFlingGesture(const VelocityEstimate &estimate,
