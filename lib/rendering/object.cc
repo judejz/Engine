@@ -151,7 +151,7 @@ void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
 }
 
 void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset) {
-    assert(!_isRecording);
+    assert(!isRecording());
     assert(child.isRepaintBoundary());
     assert(!_canvas || _canvas->getSaveCount() == 1);
 
@@ -176,17 +176,13 @@ void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset)
 }
 
 void PaintingContext::appendLayer(std::shared_ptr<Layer> layer) {
-    assert(!_isRecording);
+    assert(!isRecording());
     layer->remove();
     _containerLayer->append(layer);
 }
 
-bool PaintingContext::isRecording() {
-    return _isRecording;
-}
-
 void PaintingContext::_startRecording() {
-    assert(!_isRecording);
+    assert(!isRecording());
     _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
     _recorder = PictureRecorder::Create();
     _canvas = Canvas::Create(_recorder.get());
@@ -194,16 +190,34 @@ void PaintingContext::_startRecording() {
 }
 
 void PaintingContext::stopRecordingIfNeeded() {
-    if (!_isRecording) {
+    if (!isRecording()) {
         return;
     }
 
-    // [TODO] painting.dart 6435 dart2cpp ffi
-    // _currentLayer->setPicture(_recorder->endRecording());
+    assert([]() {
+        // [TODO] support debug
+        // if (debugRepaintRainbowEnabled) {
+        //     final Paint paint = Paint()
+        //     ..style = PaintingStyle.stroke
+        //     ..strokeWidth = 6.0
+        //     ..color = debugCurrentRepaintColor.toColor();
+        //     canvas.drawRect(estimatedBounds.deflate(3.0), paint);
+        // }
+        // if (debugPaintLayerBordersEnabled) {
+        //     final Paint paint = Paint()
+        //     ..style = PaintingStyle.stroke
+        //     ..strokeWidth = 1.0
+        //     ..color = const Color(0xFFFF9800);
+        //     canvas.drawRect(estimatedBounds, paint);
+        // }
+        return true;
+    }());
+
+    assert(_currentLayer && _recorder);
+    _currentLayer->setPicture(_recorder->endRecording());
     _currentLayer = nullptr;
     _recorder = nullptr;
     _canvas = nullptr;
-    _isRecording = false;
 }
 
 flutter::Canvas& PaintingContext::getCanvas() {
@@ -366,6 +380,21 @@ std::string PaintingContext::toString() const {
     return "PaintingContext#" + std::to_string(reinterpret_cast<uintptr_t>(this)) + "(layer: " + _containerLayer->toString() + ", canvas bounds: " + _estimatedBounds.toString() + ")";
 }
 // paintingcontext
+
+bool PaintingContext::isRecording() const {
+    bool hasCanvas = static_cast<bool>(_canvas);
+    assert(([hasCanvas, this]() {
+      if (hasCanvas) {
+        assert(static_cast<bool>(_currentLayer));
+        assert(static_cast<bool>(_recorder));
+      } else {
+        assert(!_currentLayer);
+        assert(!_recorder);
+      }
+      return true;
+    }()));
+    return hasCanvas;
+}
 
 // pipelineowner
 PipelineOwner::PipelineOwner(
