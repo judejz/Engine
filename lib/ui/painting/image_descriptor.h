@@ -112,6 +112,11 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
 
   void dispose();
 
+  void dispose2() {
+    buffer_.reset();
+    generator_.reset();
+  }
+
  private:
   ImageDescriptor(sk_sp<SkData> buffer,
                   const SkImageInfo& image_info,

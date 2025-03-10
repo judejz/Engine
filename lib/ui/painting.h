@@ -574,17 +574,18 @@ using LifeStackTrace = std::stack<std::string>;
 static std::shared_ptr<LifeStackTrace> currentStackTrace =
     std::make_shared<LifeStackTrace>();
 
-static std::unordered_set<std::shared_ptr<Image>> _handles;
+
 using ImageEventCallback = std::function<void(Image&)>;
-class Image : std::enable_shared_from_this<Image> {
+class Image {
  public:
-  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
-  Image(fml::RefPtr<_Image> image);
+  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image);
 
   static std::optional<ImageEventCallback> onCreate;
   static std::optional<ImageEventCallback> onDispose;
 
-  void dispose();
+  virtual ~Image() = default;
+  virtual void dispose();
 
   bool debugDisposed() const;
 
@@ -596,9 +597,9 @@ class Image : std::enable_shared_from_this<Image> {
   std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
   debugGetOpenHandleStackTraces() const;
 
-  std::shared_ptr<Image> clone();
+  virtual std::shared_ptr<Image> clone();
 
-  bool isCloneOf(const std::shared_ptr<Image>& other) const;
+  virtual bool isCloneOf(const std::shared_ptr<Image>& other) const;
 
   std::string toString() const;
 
@@ -611,7 +612,10 @@ class Image : std::enable_shared_from_this<Image> {
 
   fml::RefPtr<_Image> _image;
 
- private:
+protected:
+  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+
+private:
   int64_t width;
   int64_t height;
   bool _disposed = false;
@@ -621,7 +625,7 @@ class Image : std::enable_shared_from_this<Image> {
 inline std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image);
 
 /// Callback signature for [decodeImageFromList].
-using ImageDecoderCallback = std::function<void(_Image*)>;
+using ImageDecoderCallback = std::function<void(std::shared_ptr<Image> img)>;
 class FrameInfo {
  public:
   /// This class is created by the engine, and should not be instantiated
@@ -629,12 +633,14 @@ class FrameInfo {
   /// To obtain an instance of the [FrameInfo] interface, see
   /// [Codec.getNextFrame].
   FrameInfo(Duration duration, fml::RefPtr<_Image> image);
-  fml::RefPtr<_Image> getImage() const { return image; }
+  FrameInfo(Duration duration, std::shared_ptr<Image> image);
+  virtual ~FrameInfo()=default;
+  virtual std::shared_ptr<Image> getImage() const { return image; }
   Duration getDuration() const { return duration; }
 
  private:
   Duration duration;
-  fml::RefPtr<_Image> image;
+  std::shared_ptr<Image> image;
 };
 
 using Codec = ::flutter::Codec;

@@ -10,6 +10,10 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/skia/include/core/SkImage.h"
 
+namespace keels {
+class Image;
+}
+
 namespace flutter {
 
 // Must be kept in sync with painting.dart.
@@ -46,6 +50,8 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   }
 
   int colorSpace();
+
+  std::unordered_set<std::shared_ptr<::keels::Image>> _handles;
 
  private:
   CanvasImage();

@@ -23,6 +23,7 @@ class Codec : public RefCountedDartWrappable<Codec> {
   DEFINE_WRAPPERTYPEINFO();
 
  public:
+  ~Codec() = default;
   virtual int frameCount() const = 0;
 
   virtual int repetitionCount() const = 0;
@@ -32,6 +33,7 @@ class Codec : public RefCountedDartWrappable<Codec> {
           callback) = 0;
 
   void dispose();
+  virtual void dispose2() {}
 };
 
 }  // namespace flutter

@@ -34,7 +34,9 @@ std::string ImmutableBuffer::init(const std::vector<uint8_t>& data,
                                   std::function<void(void)> callback) {
   auto sk_data = MakeSkDataWithCopy((void*)(data.data()), data.size());
   auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-  callback();
+  if(callback){
+    callback();
+  }
   return "";
 }
 
