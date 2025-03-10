@@ -5,6 +5,442 @@
 
 namespace keels {
 
+RenderSemanticsAnnotations::RenderSemanticsAnnotations(
+    std::shared_ptr<RenderBox> &child,
+    std::shared_ptr<SemanticsProperties> &properties,
+    bool container,
+    bool explicitChildNodes,
+    bool excludeSemantics,
+    bool blockUserActions,
+    std::optional<TextDirection> textDirection
+) : RenderProxyBox(child),
+    _container(container),
+    _explicitChildNodes(explicitChildNodes),
+    _excludeSemantics(excludeSemantics),
+    _blockUserActions(blockUserActions),
+    _textDirection(textDirection),
+    _properties(std::move(properties))
+{
+    _updateAttributedFields(*_properties);
+}
+
+void RenderSemanticsAnnotations::setProperties(std::shared_ptr<SemanticsProperties>& value) {
+    if (!_properties && !value) {
+        return;
+    }
+    if (_properties != nullptr && value != nullptr && *_properties == *value) {
+        return;
+    }
+
+    _properties = value;
+    assert(_properties != nullptr);
+    _updateAttributedFields(*_properties);
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::setContainer(bool value) {
+    if (_container == value) return;
+    _container = value;
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::setExplicitChildNodes(bool value) {
+    if (_explicitChildNodes == value) return;
+    _explicitChildNodes = value;
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::setExcludeSemantics(bool value) {
+    if (_excludeSemantics == value) return;
+    _excludeSemantics = value;
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::setBlockUserActions(bool value) {
+    if (_blockUserActions == value) return;
+    _blockUserActions = value;
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::_updateAttributedFields(const SemanticsProperties& value) {
+    _attributedLabel = _effectiveAttributedLabel(value);
+    _attributedValue = _effectiveAttributedValue(value);
+    _attributedIncreasedValue = _effectiveAttributedIncreasedValue(value);
+    _attributedDecreasedValue = _effectiveAttributedDecreasedValue(value);
+    _attributedHint = _effectiveAttributedHint(value);
+}
+
+std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttributedLabel(const SemanticsProperties& value) {
+    if (value.attributedLabel.has_value()) {
+        return std::make_shared<AttributedString>(value.attributedLabel.value());
+    }
+    return value.label.has_value() ? std::make_shared<AttributedString>(value.label.value()) : nullptr;
+}
+
+std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttributedValue(const SemanticsProperties& value) {
+    if (value.attributedValue.has_value()) {
+        return std::make_shared<AttributedString>(value.attributedValue.value());
+    }
+    return value.value.has_value() ? std::make_shared<AttributedString>(value.value.value()) : nullptr;
+}
+
+std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttributedIncreasedValue(const SemanticsProperties& value) {
+    if (value.attributedIncreasedValue.has_value()) {
+        return std::make_shared<AttributedString>(value.attributedIncreasedValue.value());
+    }
+    return value.increasedValue.has_value() ? std::make_shared<AttributedString>(value.increasedValue.value()) : nullptr;
+}
+
+std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttributedDecreasedValue(const SemanticsProperties& value) {
+    if (value.attributedDecreasedValue.has_value()) {
+        return std::make_shared<AttributedString>(value.attributedDecreasedValue.value());
+    }
+    return value.decreasedValue.has_value() ? std::make_shared<AttributedString>(value.decreasedValue.value()) : nullptr;
+}
+
+std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttributedHint(const SemanticsProperties& value) {
+    if (value.attributedHint.has_value()) {
+        return std::make_shared<AttributedString>(value.attributedHint.value());
+    }
+    return value.hint.has_value() ? std::make_shared<AttributedString>(value.hint.value()) : nullptr;
+}
+
+void RenderSemanticsAnnotations::setTextDirection(std::optional<TextDirection> value) {
+    if (_textDirection.has_value() && _textDirection.value() == value.value()) {
+        return;
+    }
+    _textDirection = std::move(value);
+    markNeedsSemanticsUpdate();
+}
+
+void RenderSemanticsAnnotations::visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    if (getExcludeSemantics()) {
+        return;
+    }
+    RenderObject::visitChildrenForSemantics(visitor);
+}
+
+void RenderSemanticsAnnotations::describeSemanticsConfiguration(SemanticsConfiguration& config) {
+    RenderObject::describeSemanticsConfiguration(config);
+    config.setIsSemanticBoundary(_container);
+    config.explicitChildNodes = _explicitChildNodes;
+    config.isBlockingUserActions = _blockUserActions;
+
+    assert(((_properties->scopesRoute.value_or(false) && _explicitChildNodes) || 
+           !_properties->scopesRoute.value_or(false)) && 
+           "explicitChildNodes must be set to true if scopes route is true");
+    
+    assert(!(_properties->toggled.value_or(false) && _properties->checked.value_or(false) && 
+           "A semantics node cannot be toggled and checked at the same time"));
+
+    if (_properties->enabled.has_value()) {
+        config.setIsEnabled(_properties->enabled.value());
+    }
+    if (_properties->checked.has_value()) {
+        config.setIsChecked(_properties->checked.value());
+    }
+    if (_properties->mixed.has_value()) {
+        config.setIsCheckStateMixed(_properties->mixed.value());
+    }
+    if (_properties->toggled.has_value()) {
+        config.setIsToggled(_properties->toggled.value());
+    }
+    if (_properties->selected.has_value()) {
+        config.setIsSelected(_properties->selected.value());
+    }
+    if (_properties->button.has_value()) {
+        config.setIsButton(_properties->button.value());
+    }
+    if (_properties->expanded.has_value()) {
+        config.setIsExpanded(_properties->expanded.value());
+    }
+    if (_properties->link.has_value()) {
+        config.setIsLink(_properties->link.value());
+    }
+    if (_properties->slider.has_value()) {
+        config.setIsSlider(_properties->slider.value());
+    }
+    if (_properties->keyboardKey.has_value()) {
+        config.setIsKeyboardKey(_properties->keyboardKey.value());
+    }
+    if (_properties->header.has_value()) {
+        config.setIsHeader(_properties->header.value());
+    }
+    if (_properties->textField.has_value()) {
+        config.setIsTextField(_properties->textField.value());
+    }
+    if (_properties->readOnly.has_value()) {
+        config.setIsReadOnly(_properties->readOnly.value());
+    }
+    if (_properties->focusable.has_value()) {
+        config.setIsFocusable(_properties->focusable.value());
+    }
+    if (_properties->focused.has_value()) {
+        config.setIsFocused(_properties->focused.value());
+    }
+    if (_properties->inMutuallyExclusiveGroup.has_value()) {
+        config.setIsInMutuallyExclusiveGroup(_properties->inMutuallyExclusiveGroup.value());
+    }
+    if (_properties->obscured.has_value()) {
+        config.setIsObscured(_properties->obscured.value());
+    }
+    if (_properties->multiline.has_value()) {
+        config.setIsMultiline(_properties->multiline.value());
+    }
+    if (_properties->hidden.has_value()) {
+        config.setIsHidden(_properties->hidden.value());
+    }
+    if (_properties->image.has_value()) {
+        config.setIsImage(_properties->image.value());
+    }
+
+    if (_properties->identifier.has_value()) {
+        config.setIdentifier(_properties->identifier.value());
+    }
+
+    if (_attributedLabel != nullptr) {
+        config.setAttributedLabel(*_attributedLabel);
+    }
+    if (_attributedValue != nullptr) {
+        config.setAttributedValue(*_attributedValue);
+    }
+    if (_attributedIncreasedValue != nullptr) {
+        config.setAttributedIncreasedValue(*_attributedIncreasedValue);
+    }
+    if (_attributedDecreasedValue != nullptr) {
+        config.setAttributedDecreasedValue(*_attributedDecreasedValue);
+    }
+    if (_attributedHint != nullptr) {
+        config.setAttributedHint(*_attributedHint);
+    }
+    if (_properties->tooltip.has_value()) {
+        config.setTooltip(_properties->tooltip.value());
+    }
+    if (_properties->hintOverrides.has_value()) {
+        config.setHintOverrides(_properties->hintOverrides.value());
+    }
+    if (_properties->scopesRoute.has_value()) {
+        config.setScopesRoute(_properties->scopesRoute.value());
+    }
+    if (_properties->namesRoute.has_value()) {
+        config.setNamesRoute(_properties->namesRoute.value());
+    }
+    if (_properties->liveRegion.has_value()) {
+        config.setLiveRegion(_properties->liveRegion.value());
+    }
+    if (_properties->maxValueLength.has_value()) {
+        config.setMaxValueLength(_properties->maxValueLength.value());
+    }
+    if (_properties->currentValueLength.has_value()) {
+        config.setCurrentValueLength(_properties->currentValueLength.value());
+    }
+    if (getTextDirection().has_value()) {
+        config.setTextDirection(getTextDirection().value());
+    }
+    if (_properties->sortKey.has_value()) {
+        config.setSortKey(_properties->sortKey.value());
+    }
+    if (_properties->tagForChildren.has_value()) {
+        config.addTagForChildren(_properties->tagForChildren.value());
+    }
+
+    // Registering _perform* as action handlers instead of the user provided
+    // ones to ensure that changing a user provided handler from a non-null to
+    // another non-null value doesn't require a semantics update.
+    if (_properties->onTap.has_value()) {
+        config.setOnTap(std::make_optional<VoidCallback>([this]() { _performTap(); }));
+    }
+
+    if (_properties->onLongPress.has_value()) {
+        config.setOnLongPress(std::make_optional<VoidCallback>([this]() { _performLongPress(); }));
+    }
+    if (_properties->onDismiss.has_value()) {
+        config.setOnDismiss(std::make_optional<VoidCallback>([this]() { _performDismiss(); }));
+    }
+    if (_properties->onScrollLeft.has_value()) {
+        config.setOnScrollLeft(std::make_optional<VoidCallback>([this]() { _performScrollLeft(); }));
+    }
+    if (_properties->onScrollRight.has_value()) {
+        config.setOnScrollRight(std::make_optional<VoidCallback>([this]() { _performScrollRight(); }));
+    }
+    if (_properties->onScrollUp.has_value()) {
+        config.setOnScrollUp(std::make_optional<VoidCallback>([this]() { _performScrollUp(); }));
+    }
+    if (_properties->onScrollDown.has_value()) {
+        config.setOnScrollDown(std::make_optional<VoidCallback>([this]() { _performScrollDown(); }));
+    }
+    if (_properties->onIncrease.has_value()) {
+        config.setOnIncrease(std::make_optional<VoidCallback>([this]() { _performIncrease(); }));
+    }
+    if (_properties->onDecrease.has_value()) {
+        config.setOnDecrease(std::make_optional<VoidCallback>([this]() { _performDecrease(); }));
+    }
+    if (_properties->onCopy.has_value()) {
+        config.setOnCopy(std::make_optional<VoidCallback>([this]() { _performCopy(); }));
+    }
+    if (_properties->onCut.has_value()) {
+        config.setOnCut(std::make_optional<VoidCallback>([this]() { _performCut(); }));
+    }
+    if (_properties->onPaste.has_value()) {
+        config.setOnPaste(std::make_optional<VoidCallback>([this]() { _performPaste(); }));
+    }
+    if (_properties->onMoveCursorForwardByCharacter.has_value()) {
+        config.setOnMoveCursorForwardByCharacter(std::make_optional<MoveCursorHandler>(
+            [this](bool extendSelection) { _performMoveCursorForwardByCharacter(extendSelection); }));
+    }
+    if (_properties->onMoveCursorBackwardByCharacter.has_value()) {
+        config.setOnMoveCursorBackwardByCharacter(std::make_optional<MoveCursorHandler>(
+            [this](bool extendSelection) { _performMoveCursorBackwardByCharacter(extendSelection); }));
+    }
+    if (_properties->onMoveCursorForwardByWord.has_value()) {
+        config.setOnMoveCursorForwardByWord(std::make_optional<MoveCursorHandler>(
+            [this](bool extendSelection) { _performMoveCursorForwardByWord(extendSelection); }));
+    }
+    if (_properties->onMoveCursorBackwardByWord.has_value()) {
+        config.setOnMoveCursorBackwardByWord(std::make_optional<MoveCursorHandler>(
+            [this](bool extendSelection) { _performMoveCursorBackwardByWord(extendSelection); }));
+    }
+    if (_properties->onSetSelection.has_value()) {
+        config.setOnSetSelection(std::make_optional<SetSelectionHandler>(
+            [this](const TextSelection &selection) { _performSetSelection(selection); }));
+    }
+    if (_properties->onSetText.has_value()) {
+        config.setOnSetText(std::make_optional<SetTextHandler>([this](const std::string &text) { _performSetText(text); }));
+    }
+    if (_properties->onDidGainAccessibilityFocus.has_value()) {
+        config.setOnDidGainAccessibilityFocus(
+            std::make_optional<VoidCallback>([this]() { _performDidGainAccessibilityFocus(); }));
+    }
+    if (_properties->onDidLoseAccessibilityFocus.has_value()) {
+        config.setOnDidLoseAccessibilityFocus(
+            std::make_optional<VoidCallback>([this]() { _performDidLoseAccessibilityFocus(); }));
+    }
+    if (_properties->customSemanticsActions.has_value()) {
+        config.setCustomSemanticsActions(_properties->customSemanticsActions.value());
+    }
+    
+}
+
+void RenderSemanticsAnnotations::_performTap() {
+    if (_properties->onTap.has_value()) {
+        _properties->onTap.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performLongPress() {
+    if (_properties->onLongPress.has_value()) {
+        _properties->onLongPress.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performDismiss() {
+    if (_properties->onDismiss.has_value()) {
+        _properties->onDismiss.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performScrollLeft() {
+    if (_properties->onScrollLeft.has_value()) {
+        _properties->onScrollLeft.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performScrollRight() {
+    if (_properties->onScrollRight.has_value()) {
+        _properties->onScrollRight.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performScrollUp() {
+    if (_properties->onScrollUp.has_value()) {
+        _properties->onScrollUp.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performScrollDown() {
+    if (_properties->onScrollDown.has_value()) {
+        _properties->onScrollDown.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performIncrease() {
+    if (_properties->onIncrease.has_value()) {
+        _properties->onIncrease.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performDecrease() {
+    if (_properties->onDecrease.has_value()) {
+        _properties->onDecrease.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performCopy() {
+    if (_properties->onCopy.has_value()) {
+        _properties->onCopy.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performCut() {
+    if (_properties->onCut.has_value()) {
+        _properties->onCut.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performPaste() {
+    if (_properties->onPaste.has_value()) {
+        _properties->onPaste.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performMoveCursorForwardByCharacter(bool extendSelection) {
+    if (_properties->onMoveCursorForwardByCharacter.has_value()) {
+        _properties->onMoveCursorForwardByCharacter.value()(extendSelection);
+    }
+}
+
+void RenderSemanticsAnnotations::_performMoveCursorBackwardByCharacter(bool extendSelection) {
+    if (_properties->onMoveCursorBackwardByCharacter.has_value()) {
+        _properties->onMoveCursorBackwardByCharacter.value()(extendSelection);
+    }
+}
+
+void RenderSemanticsAnnotations::_performMoveCursorForwardByWord(bool extendSelection) {
+    if (_properties->onMoveCursorForwardByWord.has_value()) {
+        _properties->onMoveCursorForwardByWord.value()(extendSelection);
+    }
+}
+
+void RenderSemanticsAnnotations::_performMoveCursorBackwardByWord(bool extendSelection) {
+    if (_properties->onMoveCursorBackwardByWord.has_value()) {
+        _properties->onMoveCursorBackwardByWord.value()(extendSelection);
+    }
+}
+
+void RenderSemanticsAnnotations::_performSetSelection(const TextSelection &selection) {
+    if (_properties->onSetSelection.has_value()) {
+        _properties->onSetSelection.value()(selection);
+    }
+}
+
+void RenderSemanticsAnnotations::_performSetText(const std::string &text) {
+    if (_properties->onSetText.has_value()) {
+        _properties->onSetText.value()(text);
+    }
+}
+
+void RenderSemanticsAnnotations::_performDidGainAccessibilityFocus() {
+    if (_properties->onDidGainAccessibilityFocus.has_value()) {
+        _properties->onDidGainAccessibilityFocus.value()();
+    }
+}
+
+void RenderSemanticsAnnotations::_performDidLoseAccessibilityFocus() {
+    if (_properties->onDidLoseAccessibilityFocus.has_value()) {
+        _properties->onDidLoseAccessibilityFocus.value()();
+    }
+}
+
 // Constructor
 RenderDecoratedBox::RenderDecoratedBox(
     std::shared_ptr<Decoration> decoration,
