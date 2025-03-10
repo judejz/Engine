@@ -10,7 +10,11 @@
 
 #include "flutter/flow/layers/layer_tree.h"
 #include "flutter/lib/ui/dart_wrapper.h"
+#include "flutter/lib/ui/painting.h"
 
+namespace keels {
+class Image;
+}
 namespace flutter {
 
 class CanvasImage;
@@ -21,35 +25,20 @@ class Scene : public RefCountedDartWrappable<Scene> {
 
  public:
   ~Scene() override;
-  static void create(Dart_Handle scene_handle,
-                     std::shared_ptr<flutter::Layer> rootLayer,
-                     uint32_t rasterizerTracingThreshold,
-                     bool checkerboardRasterCacheImages,
-                     bool checkerboardOffscreenLayers);
-  
   static fml::RefPtr<Scene> create(std::shared_ptr<flutter::Layer> rootLayer,
-                                           uint32_t rasterizerTracingThreshold,
-                                           bool checkerboardRasterCacheImages,
-                                           bool checkerboardOffscreenLayers);
+                                   uint32_t rasterizerTracingThreshold,
+                                   bool checkerboardRasterCacheImages,
+                                   bool checkerboardOffscreenLayers);
 
   std::unique_ptr<flutter::LayerTree> takeLayerTree(uint64_t width,
                                                     uint64_t height);
 
-  Dart_Handle toImageSync(uint32_t width,
-                          uint32_t height,
-                          Dart_Handle raw_image_handle);
-  
-  fml::RefPtr<CanvasImage> toImageSync2(uint32_t width, uint32_t height);
+  fml::RefPtr<CanvasImage> toImageSync(uint32_t width, uint32_t height);
 
-  Dart_Handle toImage(uint32_t width,
-                      uint32_t height,
-                      Dart_Handle raw_image_handle);
-  
-  //TODO toImage dependence on Picture::RasterizeLayerTreeToImage
-
+  std::future<std::shared_ptr<::keels::Image>> toImage(uint32_t width,
+                                                       uint32_t height);
 
   void dispose();
-  void dispose2();
 
  private:
   Scene(std::shared_ptr<flutter::Layer> rootLayer,
@@ -60,10 +49,6 @@ class Scene : public RefCountedDartWrappable<Scene> {
   // Returns true if `dispose()` has not been called.
   bool valid();
 
-  void RasterizeToImage(uint32_t width,
-                        uint32_t height,
-                        Dart_Handle raw_image_handle);
-  
   fml::RefPtr<CanvasImage> RasterizeToImage(uint32_t width, uint32_t height);
 
   std::unique_ptr<LayerTree> BuildLayerTree(uint32_t width, uint32_t height);

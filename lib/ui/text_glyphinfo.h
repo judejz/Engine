@@ -29,6 +29,8 @@ class TextRange {
   std::string textInside(const std::string& text) const;
 
   bool operator==(const TextRange& other) const;
+  bool operator!=(const TextRange& other) const;
+  
   size_t hashCode() const;
   std::string toString() const;
 
@@ -93,7 +95,8 @@ class LineMetrics {
   int lineNumber;
 };
 
-std::vector<LineMetrics> _computeLineMetrics(const std::vector<double>& encoded);
+std::vector<LineMetrics> _computeLineMetrics(
+    const std::vector<double>& encoded);
 
 }  // namespace keels
 

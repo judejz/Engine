@@ -105,7 +105,7 @@ LineCaretMetrics _TextLayout::computeEndOfTextCaretAnchorOffset() const {
   int lastLineIndex = paragraph->getNumberOfLines() - 1;
   assert(lastLineIndex >= 0);
   std::shared_ptr<LineMetrics> lineMetricsOpt =
-      paragraph->getLineMetricsAt2(lastLineIndex);
+      paragraph->getLineMetricsAt(lastLineIndex);
   assert(lineMetricsOpt);
   LineMetrics lineMetrics = *lineMetricsOpt;
   // SkParagraph currently treats " " and "\t" as white spaces. Trailing white
@@ -127,7 +127,7 @@ LineCaretMetrics _TextLayout::computeEndOfTextCaretAnchorOffset() const {
   double baseline = lineMetrics.baseline;
   double dx;
   std::shared_ptr<keels::GlyphInfo> lastGlyphOpt =
-      paragraph->getGlyphInfoAt2(rawString.length() - 1);
+      paragraph->getGlyphInfoAt(rawString.length() - 1);
   // TODO(LongCatIsLooong): handle the case where maxLine is set to non-null
   // and the last line ends with trailing whitespaces.
   if (hasTrailingSpaces && lastGlyphOpt) {
@@ -197,9 +197,10 @@ fml::RefPtr<Paragraph> TextPainterLayoutCacheWithOffset::getParagraph() const {
   return layout->paragraph;
 }
 
-bool TextPainterLayoutCacheWithOffset::resizeToFit(double minWidth,
-                                                   double maxWidth,
-                                                   const TextWidthBasis& widthBasis) {
+bool TextPainterLayoutCacheWithOffset::resizeToFit(
+    double minWidth,
+    double maxWidth,
+    const TextWidthBasis& widthBasis) {
   assert(std::isfinite(layout->getMaxIntrinsicLineExtent()));
   assert(minWidth <= maxWidth);
 
@@ -239,16 +240,14 @@ bool TextPainterLayoutCacheWithOffset::resizeToFit(double minWidth,
 std::vector<TextBox>
 TextPainterLayoutCacheWithOffset::getInlinePlaceholderBoxes() {
   if (!cachedInlinePlaceholderBoxes) {
-    cachedInlinePlaceholderBoxes =
-        _decodeTextBoxes(getParagraph()->getRectsForPlaceholders2());
+    cachedInlinePlaceholderBoxes = getParagraph()->getBoxesForPlaceholders();
   }
   return *cachedInlinePlaceholderBoxes;
 }
 
 std::vector<LineMetrics> TextPainterLayoutCacheWithOffset::getLineMetrics() {
   if (!cachedLineMetrics) {
-    cachedLineMetrics =
-        _computeLineMetrics(getParagraph()->computeLineMetrics2());
+    cachedLineMetrics = getParagraph()->computeLineMetrics();
   }
   return *cachedLineMetrics;
 }
@@ -270,9 +269,8 @@ TextPainter::TextPainter(std::shared_ptr<InlineSpan> text,
     : text_(text),
       textAlign_(textAlign),
       textDirection_(textDirection),
-      textScaler_(textScaleFactor == 1.0
-                      ? textScaler
-                      : TextScaler::linear(textScaleFactor)),
+      textScaler_(textScaleFactor == 1.0 ? textScaler
+                                         : TextScaler::linear(textScaleFactor)),
       maxLines_(maxLines),
       ellipsis_(ellipsis),
       locale_(locale),
@@ -361,8 +359,7 @@ TextDirection TextPainter::getTextDirection() const {
   return textDirection_;
 }
 
-void TextPainter::setTextDirection(
-    TextDirection value) {
+void TextPainter::setTextDirection(TextDirection value) {
   if (textDirection_ == value) {
     return;
   }
@@ -551,7 +548,8 @@ WordBoundary::WordBoundary(const InlineSpan& text, Paragraph& paragraph)
     : _text(text), _paragraph(paragraph) {}
 
 std::shared_ptr<TextRange> WordBoundary::getTextBoundaryAt(int64_t position) {
-  return std::make_shared<TextRange>(_paragraph.getWordBoundary3(std::max(static_cast<int>(position), 0)));
+  return std::make_shared<TextRange>(_paragraph.getWordBoundary(
+      TextPosition(std::max(static_cast<int>(position), 0))));
 }
 
 int64_t WordBoundary::_codePointFromSurrogates(int64_t highSurrogate,
@@ -633,7 +631,8 @@ _UntilTextBoundary::_UntilTextBoundary(const UntilPredicate& predicate,
                                        const TextBoundary& textBoundary)
     : _predicate(predicate), _textBoundary(textBoundary) {}
 
-std::optional<int64_t> _UntilTextBoundary::getLeadingTextBoundaryAt(int64_t position) {
+std::optional<int64_t> _UntilTextBoundary::getLeadingTextBoundaryAt(
+    int64_t position) {
   if (position < 0) {
     return -1;  // Indicates null in C++
   }
@@ -643,7 +642,8 @@ std::optional<int64_t> _UntilTextBoundary::getLeadingTextBoundaryAt(int64_t posi
              : getLeadingTextBoundaryAt(offset.value() - 1);
 }
 
-std::optional<int64_t> _UntilTextBoundary::getTrailingTextBoundaryAt(int64_t position) {
+std::optional<int64_t> _UntilTextBoundary::getTrailingTextBoundaryAt(
+    int64_t position) {
   auto offset =
       _textBoundary.getTrailingTextBoundaryAt(std::max<int64_t>(position, 0));
   return (!offset.has_value() || _predicate(offset.value(), true))
@@ -1068,10 +1068,9 @@ std::optional<int64_t> TextPainter::getOffsetBefore(int64_t offset) {
 double TextPainter::getFullHeightForCaret(const TextPosition& position,
                                           const Rect& caretPrototype) {
   unsigned int heightStyle = static_cast<unsigned int>(BoxWidthStyle::TIGHT);
-  std::vector<TextBox> boxes =
-      _decodeTextBoxes(_getOrCreateLayoutTemplate()->getRectsForRange2(
-          0, 1, static_cast<unsigned int>(BoxHeightStyle::STRUT),
-          static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+  std::vector<TextBox> boxes = _getOrCreateLayoutTemplate()->getBoxesForRange(
+      0, 1, static_cast<unsigned int>(BoxHeightStyle::STRUT),
+      static_cast<unsigned int>(BoxWidthStyle::TIGHT));
   assert(boxes.size() == 1);
   TextBox textBox = boxes[0];
   return (textBox.toRect().bottom - textBox.toRect().top);
@@ -1170,7 +1169,7 @@ std::shared_ptr<LineCaretMetrics> TextPainter::_computeCaretMetrics(
   }
 
   std::shared_ptr<keels::GlyphInfo> glyphInfo =
-      cachedLayout.getParagraph()->getGlyphInfoAt2(offset);
+      cachedLayout.getParagraph()->getGlyphInfoAt(offset);
 
   if (glyphInfo == nullptr) {
     // If the glyph isn't laid out, then the position points to a character
@@ -1179,7 +1178,7 @@ std::shared_ptr<LineCaretMetrics> TextPainter::_computeCaretMetrics(
     fml::RefPtr<Paragraph> templateParagraph = _getOrCreateLayoutTemplate();
     assert(templateParagraph->getNumberOfLines() == 1);
     std::shared_ptr<keels::LineMetrics> lineMs =
-        templateParagraph->getLineMetricsAt2(0);
+        templateParagraph->getLineMetricsAt(0);
     assert(lineMs != nullptr);
     double baselineOffset = lineMs->baseline;
 
@@ -1210,15 +1209,14 @@ std::shared_ptr<LineCaretMetrics> TextPainter::_computeCaretMetrics(
 
   LineCaretMetrics metrics(Offset(0.0, 0.0), TextDirection::LTR);
 
-  _decodeTextBoxes(_getOrCreateLayoutTemplate()->getRectsForRange2(
+  _getOrCreateLayoutTemplate()->getBoxesForRange(
       0, 1, static_cast<unsigned int>(BoxHeightStyle::STRUT),
-      static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+      static_cast<unsigned int>(BoxWidthStyle::TIGHT));
 
-  std::vector<TextBox> boxes =
-      _decodeTextBoxes(cachedLayout.getParagraph()->getRectsForRange2(
-          graphemeRange.getStart(), graphemeRange.getEnd(),
-          static_cast<unsigned int>(BoxHeightStyle::STRUT),
-          static_cast<unsigned int>(BoxWidthStyle::TIGHT)));
+  std::vector<TextBox> boxes = cachedLayout.getParagraph()->getBoxesForRange(
+      graphemeRange.getStart(), graphemeRange.getEnd(),
+      static_cast<unsigned int>(BoxHeightStyle::STRUT),
+      static_cast<unsigned int>(BoxWidthStyle::TIGHT));
   if (!boxes.empty()) {
     bool anchorToLeft = (glyphInfo->writingDirection == TextDirection::LTR)
                             ? anchorToLeadingEdge
@@ -1260,11 +1258,9 @@ std::vector<TextBox> TextPainter::getBoxesForSelection(
     return {};
   }
 
-  std::vector<TextBox> boxes =
-      _decodeTextBoxes(cachedLayout.getParagraph()->getRectsForRange2(
-          selection.start, selection.end,
-          static_cast<unsigned int>(boxHeightStyle),
-          static_cast<unsigned int>(boxWidthStyle)));
+  std::vector<TextBox> boxes = cachedLayout.getParagraph()->getBoxesForRange(
+      selection.start, selection.end, static_cast<unsigned int>(boxHeightStyle),
+      static_cast<unsigned int>(boxWidthStyle));
 
   // If the offset is zero, return the boxes directly.
   if (offset == Offset::zero) {
@@ -1289,8 +1285,7 @@ std::shared_ptr<GlyphInfo> TextPainter::getClosestGlyphForOffset(
   TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
   Offset adjustedOffset = offset - cachedLayout.getPaintOffset();
   std::shared_ptr<GlyphInfo> rawGlyphInfo =
-      cachedLayout.getParagraph()->getClosestGlyphInfo2(adjustedOffset.dx(),
-                                                        adjustedOffset.dy());
+      cachedLayout.getParagraph()->getClosestGlyphInfoForOffset(adjustedOffset);
   if (!rawGlyphInfo || cachedLayout.getPaintOffset() == Offset::zero) {
     return rawGlyphInfo;
   }
@@ -1311,10 +1306,7 @@ TextPosition TextPainter::getPositionForOffset(const Offset& offset) {
 
   Offset relativeOffset = offset - cachedLayout.getPaintOffset();
 
-  std::vector<size_t> encoded =
-      cachedLayout.getParagraph()->getPositionForOffset2(relativeOffset.dx(),
-                                                         relativeOffset.dy());
-  return TextPosition(encoded[0], static_cast<TextAffinity>(encoded[1]));
+  return cachedLayout.getParagraph()->getPositionForOffset(relativeOffset);
 }
 
 TextRange TextPainter::getWordBoundary(const TextPosition& position) {
@@ -1323,11 +1315,7 @@ TextRange TextPainter::getWordBoundary(const TextPosition& position) {
 
   TextPainterLayoutCacheWithOffset& cachedLayout = *layoutCache_;
 
-  std::vector<size_t> wordBoundary =
-      cachedLayout.getParagraph()->getWordBoundary2(
-          static_cast<unsigned int>(position.getOffset()));
-
-  return TextRange(wordBoundary[0], wordBoundary[1]);
+  return cachedLayout.getParagraph()->getWordBoundary(position);
 }
 
 WordBoundary TextPainter::getWordBoundaries() const {
@@ -1339,9 +1327,7 @@ TextRange TextPainter::getLineBoundary(const TextPosition& position) {
   assert(_debugAssertTextLayoutIsValid());
   assert(layoutCache_ != nullptr);
 
-  std::vector<int> lineBoundary =
-      layoutCache_->getParagraph()->getLineBoundary2(position.getOffset());
-  return TextRange(lineBoundary[0], lineBoundary[1]);
+  return layoutCache_->getParagraph()->getLineBoundary(position);
 }
 
 LineMetrics TextPainter::_shiftLineMetrics(const LineMetrics& metrics,
@@ -1425,8 +1411,7 @@ double TextPainter::computeWidth(
     double maxWidth) {
   assert(textScaleFactor == 1.0 || *textScaler == *TextScaler::noScaling());
 
-  TextPainter painter(text, textAlign,
-                      textDirection, 1.0,
+  TextPainter painter(text, textAlign, textDirection, 1.0,
                       (*textScaler == *TextScaler::noScaling()
                            ? TextScaler::linear(textScaleFactor)
                            : textScaler),
@@ -1465,8 +1450,7 @@ double TextPainter::computeMaxIntrinsicWidth(
     double maxWidth) {
   assert(textScaleFactor == 1.0 || *textScaler == *(TextScaler::noScaling()));
 
-  TextPainter painter(text, textAlign,
-                      textDirection, 1.0,
+  TextPainter painter(text, textAlign, textDirection, 1.0,
                       (*textScaler == *TextScaler::noScaling()
                            ? TextScaler::linear(textScaleFactor)
                            : textScaler),

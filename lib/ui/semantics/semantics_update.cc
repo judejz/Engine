@@ -18,14 +18,6 @@ namespace flutter {
 
 IMPLEMENT_WRAPPERTYPEINFO(ui, SemanticsUpdate);
 
-void SemanticsUpdate::create(Dart_Handle semantics_update_handle,
-                             SemanticsNodeUpdates nodes,
-                             CustomAccessibilityActionUpdates actions) {
-  auto semantics_update = fml::MakeRefCounted<SemanticsUpdate>(
-      std::move(nodes), std::move(actions));
-  semantics_update->AssociateWithDartWrapper(semantics_update_handle);
-}
-
 fml::RefPtr<flutter::SemanticsUpdate> SemanticsUpdate::create(
     SemanticsNodeUpdates nodes,
     CustomAccessibilityActionUpdates actions) {
@@ -49,7 +41,7 @@ CustomAccessibilityActionUpdates SemanticsUpdate::takeActions() {
 }
 
 void SemanticsUpdate::dispose() {
-  ClearDartWrapper();
+  return;
 }
 
 }  // namespace flutter

@@ -228,65 +228,6 @@ FontVariation FontVariation::lerp(const FontVariation* a,
                        clampDouble(lerpedValue, -32768.0, 32767.999985));
 }
 
-TextRange::TextRange(int start, int end) : start(start), end(end) {
-  assert(start >= -1);
-  assert(end >= -1);
-}
-
-TextRange TextRange::collapsed(int offset) {
-  assert(offset >= -1);
-  return TextRange(offset, offset);
-}
-
-int TextRange::getStart() const {
-  return start;
-}
-int TextRange::getEnd() const {
-  return end;
-}
-bool TextRange::isValid() const {
-  return start >= 0 && end >= 0;
-}
-bool TextRange::isCollapsed() const {
-  return start == end;
-}
-bool TextRange::isNormalized() const {
-  return end >= start;
-}
-
-std::string TextRange::textBefore(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(0, start);
-}
-
-std::string TextRange::textAfter(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(end);
-}
-
-std::string TextRange::textInside(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(start, end - start);
-}
-
-bool TextRange::operator==(const TextRange& other) const {
-  return start == other.start && end == other.end;
-}
-
-size_t TextRange::hashCode() const {
-  size_t hash = 0;
-  hash ^= std::hash<int>{}(start);
-  hash ^= std::hash<int>{}(end);
-  return hash;
-}
-
-std::string TextRange::toString() const {
-  return "TextRange(start: " + std::to_string(start) +
-         ", end: " + std::to_string(end) + ")";
-}
-
-const TextRange TextRange::empty = TextRange(-1, -1);
-
 TextDecoration::TextDecoration(int mask) : _mask(mask) {}
 TextDecoration TextDecoration::combine(
     const std::vector<TextDecoration>& decorations) {
@@ -1207,7 +1148,7 @@ std::string ParagraphConstraints::toString() const {
 std::future<void> loadFontFromList(const std::vector<uint8_t>& list,
                                    const std::string& fontFamily) {
   return std::async(std::launch::async, [list, fontFamily]() {
-    flutter::FontCollection::LoadFontFromList2(
+    flutter::FontCollection::LoadFontFromList(
         list, []() { _sendFontChangeMessage(); },
         fontFamily.empty() ? "" : fontFamily);
   });

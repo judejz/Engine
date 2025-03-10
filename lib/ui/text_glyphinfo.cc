@@ -2,6 +2,70 @@
 #include "flutter/lib/ui/text_glyphinfo.h"
 
 namespace keels {
+
+TextRange::TextRange(int start, int end) : start(start), end(end) {
+  assert(start >= -1);
+  assert(end >= -1);
+}
+
+TextRange TextRange::collapsed(int offset) {
+  assert(offset >= -1);
+  return TextRange(offset, offset);
+}
+
+int TextRange::getStart() const {
+  return start;
+}
+int TextRange::getEnd() const {
+  return end;
+}
+bool TextRange::isValid() const {
+  return start >= 0 && end >= 0;
+}
+bool TextRange::isCollapsed() const {
+  return start == end;
+}
+bool TextRange::isNormalized() const {
+  return end >= start;
+}
+
+std::string TextRange::textBefore(const std::string& text) const {
+  assert(isNormalized());
+  return text.substr(0, start);
+}
+
+std::string TextRange::textAfter(const std::string& text) const {
+  assert(isNormalized());
+  return text.substr(end);
+}
+
+std::string TextRange::textInside(const std::string& text) const {
+  assert(isNormalized());
+  return text.substr(start, end - start);
+}
+
+bool TextRange::operator==(const TextRange& other) const {
+  return start == other.start && end == other.end;
+}
+
+bool TextRange::operator!=(const TextRange& other) const {
+  return !(*this == other);
+}
+
+size_t TextRange::hashCode() const {
+  size_t hash = 0;
+  hash ^= std::hash<int>{}(start);
+  hash ^= std::hash<int>{}(end);
+  return hash;
+}
+
+std::string TextRange::toString() const {
+  return "TextRange(start: " + std::to_string(start) +
+         ", end: " + std::to_string(end) + ")";
+}
+
+const TextRange TextRange::empty = TextRange(-1, -1);
+
 GlyphInfo::GlyphInfo(const Rect& bounds,
                      const TextRange& codeUnitRange,
                      TextDirection direction)
@@ -131,10 +195,11 @@ std::vector<LineMetrics> _computeLineMetrics(
     double height = encoded[position++];
     double width = encoded[position++];
     int64_t startIndex = static_cast<int64_t>(encoded[position++]);
-    
-    metrics.emplace_back(LineMetrics(isValid, ascent, descent, unscaledAscent, unscaledDescent,
-                                    baseline, height, width, startIndex));
-}
+
+    metrics.emplace_back(LineMetrics(isValid, ascent, descent, unscaledAscent,
+                                     unscaledDescent, baseline, height, width,
+                                     startIndex));
+  }
   return metrics;
 }
 

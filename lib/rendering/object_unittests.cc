@@ -293,7 +293,7 @@ TEST(ObjectTest, AddCompositionTest) {
     fml::RefPtr<flutter::SceneBuilder> refPtr = fml::MakeRefCounted<flutter::SceneBuilder>();
     SceneBuilder& sceneBuilder = *refPtr;
     sceneBuilder.Create();
-    root->buildScene(sceneBuilder)->dispose2();
+    root->buildScene(sceneBuilder)->dispose();
     EXPECT_TRUE(calledBack);
 }
 
