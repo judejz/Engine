@@ -121,7 +121,7 @@ public:
     void unlocked() override;
     void cancelPointer(int pointer);
     virtual void handlePointerEvent(std::shared_ptr<PointerEvent> event);
-    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
     void resetGestureBinding();
     SamplingClock getSamplingClock() const;
     void setResamplingEnabled(bool enabled);

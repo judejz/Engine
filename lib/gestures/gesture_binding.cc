@@ -232,7 +232,7 @@ void GestureBinding::_handlePointerEventImmediately(std::shared_ptr<PointerEvent
 }
 
 void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
-    auto entry = HitTestEntry(static_cast<std::shared_ptr<HitTestTarget>>(this));
+    auto entry = HitTestEntry<HitTestTarget>(static_cast<std::shared_ptr<HitTestTarget>>(this));
     result.add(entry);
 }
 
@@ -246,13 +246,13 @@ void GestureBinding::dispatchEvent(std::shared_ptr<PointerEvent> event, std::sha
         assert(event->getType() == PointerEventType::kPointerAdded || event->getType() == PointerEventType::kPointerRemoved);
         pointerRouter.route(event);
     }
-    for (HitTestEntry entry : hitTestResult->path()) {
+    for (HitTestEntry<HitTestTarget> entry : hitTestResult->path()) {
         auto matrix = std::make_shared<Matrix4>(entry.transform());
         entry.target()->handleEvent(event->transformed(matrix), entry);
     }
 }
 
-void GestureBinding::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void GestureBinding::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     pointerRouter.route(event);
     if (event->getType() == PointerEventType::kPointerDown || event->getType() == PointerEventType::kPointerPanZoomStart ||
         event->getType() == PointerEventType::kTransPointerPanZoomStart) {

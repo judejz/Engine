@@ -3,28 +3,8 @@
 namespace keels {
 
 // Implementation of DummyHitTestTarget
-void _DummyHitTestTarget::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void _DummyHitTestTarget::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     // Do nothing
-}
-
-// Implementation of HitTestEntry
-HitTestEntry::HitTestEntry(std::shared_ptr<HitTestTarget> target)
-    : target_(std::move(target)) {}
-
-std::shared_ptr<HitTestTarget> HitTestEntry::target() const {
-    return target_;
-}
-
-Matrix4 HitTestEntry::transform() const {
-    return *transform_;
-}
-
-void HitTestEntry::setTransform(Matrix4 transform) {
-    transform_ = std::make_shared<Matrix4>(transform);
-}
-
-bool HitTestEntry::operator==(const HitTestEntry& other) const {
-    return (target_ == other.target_) && (transform_ == other.transform_);
 }
 
 // Implementation of MatrixTransformPart
@@ -48,12 +28,12 @@ HitTestResult::HitTestResult() {
     transforms_->push_back(Matrix4::identity());
 }
 
-void HitTestResult::add(HitTestEntry& entry) {
+void HitTestResult::add(HitTestEntry<HitTestTarget>& entry) {
     entry.setTransform(lastTransform());
     path_->push_back(entry);
 }
 
-const std::vector<HitTestEntry>& HitTestResult::path() const {
+const std::vector<HitTestEntry<HitTestTarget>>& HitTestResult::path() const {
     return *path_;
 }
 

@@ -603,7 +603,7 @@ bool RenderBox::hitTest(BoxHitTestResult& result, const Offset& position) {
     // [TODO]: debug info and throw exception
     if (getSize().contains(position)) {
         if (hitTestChildren(result, position) || hitTestSelf(position)) {
-            // [FIXME]: HitTestEntry should be template class
+            // [FIXME]: HitTestEntry<HitTestTarget> should be template class
             // BoxHitTestEntry entry = BoxHitTestEntry(std::make_shared<RenderBox>(*this), position);
             // result.add(entry);
             return true;
@@ -663,11 +663,11 @@ Rect RenderBox::getPaintBounds() const {
     return Offset::zero & getSize();
 }
 
-void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     RenderObject::handleEvent(event, entry);
 }
 
-bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry& entry) {
+bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry<HitTestTarget>& entry) {
     // [TODO]: debug logic
     // assert([this, &event]() {
     //     if (debugPaintPointersEnabled) {

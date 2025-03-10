@@ -11,28 +11,42 @@
 
 namespace keels {
 
+template<typename T>
 class HitTestEntry;
 class HitTestTarget {
 public:
     virtual ~HitTestTarget() = default;
-    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) = 0;
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) = 0;
 };
 
 class _DummyHitTestTarget : public HitTestTarget {
 public:
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
 };
 
+template<typename T = HitTestTarget>
 class HitTestEntry {
 public:
-    HitTestEntry(std::shared_ptr<HitTestTarget> target);
-    std::shared_ptr<HitTestTarget> target() const;
-    Matrix4 transform() const;
-    void setTransform(Matrix4 transform);
-    bool operator==(const HitTestEntry& other) const;
+    static_assert(std::is_base_of<HitTestTarget, T>::value, "T must be a subclass of HitTestTarget");
+    HitTestEntry(std::shared_ptr<T> target) : target_(std::move(target)) {}
+    std::shared_ptr<T> target() const {
+        return target_;
+    };
+
+    Matrix4 transform() const {
+        return *transform_;
+    };
+
+    void setTransform(Matrix4 transform) {
+        transform_ = std::make_shared<Matrix4>(transform);
+    };
+
+    bool operator==(const HitTestEntry& other) const {
+        return (target_ == other.target_) && (transform_ == other.transform_);
+    };
     friend class HitTestResult;
 private:
-    std::shared_ptr<HitTestTarget> target_;
+    std::shared_ptr<T> target_;
     std::shared_ptr<Matrix4> transform_;
 };
 
@@ -76,15 +90,15 @@ public:
         newResult.localTransforms_ = other.localTransforms_;
         return newResult;
     }
-    void add(HitTestEntry& entry);
-    const std::vector<HitTestEntry>& path() const;
+    void add(HitTestEntry<HitTestTarget>& entry);
+    const std::vector<HitTestEntry<HitTestTarget>>& path() const;
     void pushTransform(const Matrix4& transform);
     void pushOffset(const Offset& offset);
     void popTransform();
     Matrix4 lastTransform();
 private:
     void globalizeTransforms();
-    std::shared_ptr<std::vector<HitTestEntry>> path_ = std::make_shared<std::vector<HitTestEntry>>();
+    std::shared_ptr<std::vector<HitTestEntry<HitTestTarget>>> path_ = std::make_shared<std::vector<HitTestEntry<HitTestTarget>>>();
     std::shared_ptr<std::vector<Matrix4>> transforms_ = std::make_shared<std::vector<Matrix4>>();
     std::shared_ptr<std::vector<std::unique_ptr<TransformPart>>> localTransforms_ = std::make_shared<std::vector<std::unique_ptr<TransformPart>>>();
 };
