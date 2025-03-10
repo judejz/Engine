@@ -1,9 +1,9 @@
-#include <chrono>
-#include <thread>
 #include "flutter/testing/testing.h"
 #include "gesture_tester.h"
 #include "monodrag.h"
 #include "gtest/gtest.h"
+#include <chrono>
+#include <thread>
 
 namespace keels {
 namespace testing {
@@ -15,59 +15,58 @@ protected:
 
     void TearDown() override {}
 
-    std::shared_ptr<PointerDownEvent> createSimulatedPointerDownEvent(int pointer,
-                                                                double x,
-                                                                double y) {
-    return std::make_shared<PointerDownEvent>(
-        0,                         // viewId
-        0,                         // embedderId
-        Duration::Zero(),     // timeStamp
-        pointer,                         // pointer
-        PointerDeviceKind::TOUCH,  // kind
-        0,                         // device
-        Offset(x, y),              // position
-        kPrimaryButton,            // buttons
-        false,                     // obscured
-        1.0,                       // pressure
-        1.0,                       // pressureMin
-        1.0,                       // pressureMax
-        0.0,                       // distanceMax
-        0.0,                       // size
-        0.0,                       // radiusMajor
-        0.0,                       // radiusMinor
-        0.0,                       // radiusMin
-        0.0,                       // radiusMax
-        0.0,                       // orientation
-        0.0                        // tilt
-    );
-  }
+    std::shared_ptr<PointerDownEvent>
+    createSimulatedPointerDownEvent(int pointer, double x, double y) {
+        return std::make_shared<PointerDownEvent>(
+            0,                        // viewId
+            0,                        // embedderId
+            Duration::Zero(),         // timeStamp
+            pointer,                  // pointer
+            PointerDeviceKind::TOUCH, // kind
+            0,                        // device
+            Offset(x, y),             // position
+            kPrimaryButton,           // buttons
+            false,                    // obscured
+            1.0,                      // pressure
+            1.0,                      // pressureMin
+            1.0,                      // pressureMax
+            0.0,                      // distanceMax
+            0.0,                      // size
+            0.0,                      // radiusMajor
+            0.0,                      // radiusMinor
+            0.0,                      // radiusMin
+            0.0,                      // radiusMax
+            0.0,                      // orientation
+            0.0                       // tilt
+        );
+    }
 
-    std::shared_ptr<PointerUpEvent> createSimulatedPointerUpEvent(int pointer,
-                                                              double x,
-                                                              double y) {
-    return std::make_shared<PointerUpEvent>(0,  // viewId
-                                            0,  // embedderId
-                                            Duration::Zero(),  // timeStamp
-                                            pointer,                      // pointer
-                                            PointerDeviceKind::TOUCH,  // kind
-                                            0,                         // device
-                                            Offset(x, y),  // position
-                                            0,             // buttons
-                                            false,         // obscured
-                                            0.0,           // pressure
-                                            1.0,           // pressureMin
-                                            1.0,           // pressureMax
-                                            0.0,           // distance
-                                            0.0,           // distanceMax
-                                            0.0,           // size
-                                            0.0,           // radiusMajor
-                                            0.0,           // radiusMinor
-                                            0.0,           // radiusMin
-                                            0.0,           // radiusMax
-                                            0.0,           // orientation
-                                            0.0            // tilt
-    );
-  }
+    std::shared_ptr<PointerUpEvent>
+    createSimulatedPointerUpEvent(int pointer, double x, double y) {
+        return std::make_shared<PointerUpEvent>(
+            0,                        // viewId
+            0,                        // embedderId
+            Duration::Zero(),         // timeStamp
+            pointer,                  // pointer
+            PointerDeviceKind::TOUCH, // kind
+            0,                        // device
+            Offset(x, y),             // position
+            0,                        // buttons
+            false,                    // obscured
+            0.0,                      // pressure
+            1.0,                      // pressureMin
+            1.0,                      // pressureMax
+            0.0,                      // distance
+            0.0,                      // distanceMax
+            0.0,                      // size
+            0.0,                      // radiusMajor
+            0.0,                      // radiusMinor
+            0.0,                      // radiusMin
+            0.0,                      // radiusMax
+            0.0,                      // orientation
+            0.0                       // tilt
+        );
+    }
 };
 
 TEST_F(MonoDragTest, acceptGestureToleratesANullLastPendingEventTimestamp) {
@@ -75,33 +74,33 @@ TEST_F(MonoDragTest, acceptGestureToleratesANullLastPendingEventTimestamp) {
     auto hours = std::chrono::hours(24 * 10); // 10 day
     auto tenDay =
         std::chrono::duration_cast<std::chrono::milliseconds>(hours).count();
-    PointerDownEvent event =
-        PointerDownEvent(0,                // viewId
-                                           0,                // embedderId
-                                           Duration(tenDay), // timeStamp
-                                           0,                // pointer
-                                           PointerDeviceKind::TOUCH, // kind
-                                           0,                        // device
-                                           Offset::zero,             // position
-                                           kPrimaryButton,           // buttons
-                                           true,                     // obscured
-                                           1.0,                      // pressure
-                                           1.0, // pressureMin
-                                           1.0, // pressureMax
-                                           0.0, // distanceMax
-                                           0.0, // size
-                                           0.0, // radiusMajor
-                                           0.0, // radiusMinor
-                                           0.0, // radiusMin
-                                           0.0, // radiusMax
-                                           0.0, // orientation
-                                           0.0  // tilt
-        );
+    PointerDownEvent event = PointerDownEvent(0,                // viewId
+                                              0,                // embedderId
+                                              Duration(tenDay), // timeStamp
+                                              0,                // pointer
+                                              PointerDeviceKind::TOUCH, // kind
+                                              0,              // device
+                                              Offset::zero,   // position
+                                              kPrimaryButton, // buttons
+                                              true,           // obscured
+                                              1.0,            // pressure
+                                              1.0,            // pressureMin
+                                              1.0,            // pressureMax
+                                              0.0,            // distanceMax
+                                              0.0,            // size
+                                              0.0,            // radiusMajor
+                                              0.0,            // radiusMinor
+                                              0.0,            // radiusMin
+                                              0.0,            // radiusMax
+                                              0.0,            // orientation
+                                              0.0             // tilt
+    );
 
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
     recognizer.addAllowedPointer(event);
-    EXPECT_EQ(recognizer.debugLastPendingEventTimestamp().value().inMicroseconds(),
-              event.getTimeStamp().inMicroseconds());
+    EXPECT_EQ(
+        recognizer.debugLastPendingEventTimestamp().value().inMicroseconds(),
+        event.getTimeStamp().inMicroseconds());
 
     recognizer.acceptGesture(event.getPointer());
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
@@ -115,28 +114,33 @@ TEST_F(MonoDragTest, acceptGestureToleratesANullLastPendingEventTimestamp) {
 
 TEST_F(
     MonoDragTest,
-    doNotCrashOnUpEventForAPendingPointerAfterWinningArenaForAnotherPointer)
-    {
+    doNotCrashOnUpEventForAPendingPointerAfterWinningArenaForAnotherPointer) {
     VerticalDragGestureRecognizer v;
     v.onStart = [](const DragStartDetails &details) {};
     HorizontalDragGestureRecognizer h;
     h.onStart = [](const DragStartDetails &details) {};
 
-   std::shared_ptr<PointerDownEvent>  down90 =createSimulatedPointerDownEvent(90, 10.0, 10.0);
-    std::shared_ptr<PointerUpEvent>  up90 = createSimulatedPointerUpEvent(90, 10.0, 10.0);
-    std::shared_ptr<PointerDownEvent>  down91 = createSimulatedPointerDownEvent(91, 20.0, 20.0);
-    std::shared_ptr<PointerUpEvent>  up91= createSimulatedPointerUpEvent(91, 20.0, 20.0);
+    std::shared_ptr<PointerDownEvent> down90 =
+        createSimulatedPointerDownEvent(90, 10.0, 10.0);
+    std::shared_ptr<PointerUpEvent> up90 =
+        createSimulatedPointerUpEvent(90, 10.0, 10.0);
+    std::shared_ptr<PointerDownEvent> down91 =
+        createSimulatedPointerDownEvent(91, 20.0, 20.0);
+    std::shared_ptr<PointerUpEvent> up91 =
+        createSimulatedPointerUpEvent(91, 20.0, 20.0);
 
     v.addPointer(*down90);
-    GestureBinding::getInstance()->gestureArena.close(down90->getPointer());
+    GestureBinding::getInstance().gestureArena.close(down90->getPointer());
     h.addPointer(*down91);
     v.addPointer(*down91);
-    GestureBinding::getInstance()->gestureArena.close(down91->getPointer());
+    GestureBinding::getInstance().gestureArena.close(down91->getPointer());
 
-    GestureBinding::getInstance()->handleEvent(
-        up90, HitTestEntry(std::make_unique<MockHitTestTarget>()));
-    GestureBinding::getInstance()->handleEvent(
-        up91, HitTestEntry(std::make_unique<MockHitTestTarget>()));
+    GestureBinding::getInstance().handleEvent(
+        up90,
+        HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
+    GestureBinding::getInstance().handleEvent(
+        up91,
+        HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
 }
 
 // TEST_F(
