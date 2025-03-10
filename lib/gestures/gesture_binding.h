@@ -10,7 +10,6 @@
 #include <chrono>
 #include <map>
 #include <vector>
-#include <chrono>
 #include <future>
 
 #include "flutter/lib/base/stopwatch.h"
@@ -18,7 +17,6 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/window/pointer_data_packet.h"
 #include "flutter/lib/ui/window/pointer_data.h"
-#include "flutter/lib/base/stopwatch.h"
 #include "events.h"
 #include "pointer_router.h"
 #include "arena.h"
@@ -27,7 +25,6 @@
 #include "resampler.h"
 #include "hit_test.h"
 #include "flutter/lib/base/duration.h"
-#include "flutter/lib/foundation/binding.h"
 
 namespace keels {
 
@@ -99,7 +96,7 @@ private:
     // Timer used to schedule resampling.
     std::unique_ptr<Timer> _timer = std::make_unique<Timer>();
 
-    std::function<void()> _timeChangedHandler;
+    // std::function<void()> _timeChangedHandler;
 
     // Interval used for sampling.
     Duration _samplingInterval;

@@ -44,8 +44,11 @@ public:
 
     // Resolves the gesture arena entry with the given disposition
     virtual void resolve(GestureDisposition disposition);
-    void accept() { resolve(GestureDisposition::accepted); }
-    void reject() { resolve(GestureDisposition::rejected); }
+    // void accept() { resolve(GestureDisposition::accepted); }
+    // void reject() { resolve(GestureDisposition::rejected); }
+
+// protected:
+//     GestureArenaEntry(GestureArenaManager* arena, int pointer, GestureArenaMember* member);
 
 private:
     GestureArenaManager* _arena;
@@ -70,7 +73,7 @@ public:
 class GestureArenaManager {
 public:
     // Adds a new member to the arena for the given pointer
-    std::unique_ptr<GestureArenaEntry> add(int pointer, GestureArenaMember* member);
+    std::shared_ptr<GestureArenaEntry> add(int pointer, GestureArenaMember* member);
 
     // Closes the arena for the given pointer
     void close(int pointer);
@@ -85,7 +88,7 @@ public:
     void release(int pointer);
 
 private:
-    std::unordered_map<int, std::unique_ptr<_GestureArena>> _arenas;
+    std::unordered_map<int, std::shared_ptr<_GestureArena>> _arenas{};
 
     // Resolves the arena in favor of a specific member
     void _resolve(int pointer, GestureArenaMember* member, GestureDisposition disposition);
