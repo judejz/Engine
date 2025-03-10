@@ -36,12 +36,12 @@ public:
     TestGestureArenaMember first{};
     TestGestureArenaMember second{};
 
-    std::unique_ptr<GestureArenaEntry> firstEntry;
+    std::shared_ptr<GestureArenaEntry> firstEntry;
     void addFirst() {
         firstEntry = arena->add(primaryKey, &first);
     }
 
-    std::unique_ptr<GestureArenaEntry> secondEntry;
+    std::shared_ptr<GestureArenaEntry> secondEntry;
     void addSecond() {
         secondEntry = arena->add(primaryKey, &second);
     }
