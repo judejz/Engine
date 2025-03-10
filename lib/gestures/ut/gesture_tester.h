@@ -7,18 +7,19 @@ namespace testing {
 class MockHitTestTarget : public HitTestTarget {
 public:
     void handleEvent(std::shared_ptr<PointerEvent> event,
-                     const HitTestEntry &entry) override {}
+                     const HitTestEntry<HitTestTarget> &entry) override {}
 };
 
 class GestureTester {
 public:
     void closeArena(int pointer) {
-        GestureBinding::getInstance()->gestureArena.close(pointer);
+        GestureBinding::getInstance().gestureArena.close(pointer);
     }
 
     void route(std::shared_ptr<PointerEvent> event) {
-        GestureBinding::getInstance()->handleEvent(
-            event, HitTestEntry(std::make_unique<MockHitTestTarget>()));
+        GestureBinding::getInstance().handleEvent(
+            event,
+            HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
     }
 
     void async_flushMicrotasks() {
