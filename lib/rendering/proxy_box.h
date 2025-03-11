@@ -4,10 +4,12 @@
 #include <cstdint>
 #include <vector>
 #include <string>
+#include <map>
 #include <memory>
 #include <optional>
 #include <unordered_set>
 #include "flutter/lib/gestures/drag_details.h"
+#include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/long_press.h"
 #include "flutter/lib/gestures/tap.h"
 #include "flutter/lib/painting/decoration.h"
@@ -306,6 +308,76 @@ private:
     void performSemanticScrollUp();
     void performSemanticScrollDown();
 };
+
+/// Calls callbacks in response to common pointer events.
+class RenderPointerListener : public RenderProxyBoxWithHitTestBehavior {
+public:
+    RenderPointerListener(
+        std::function<void(const PointerDownEvent&)> onPointerDown = nullptr,
+        std::function<void(const PointerMoveEvent&)> onPointerMove = nullptr,
+        std::function<void(const PointerUpEvent&)> onPointerUp = nullptr,
+        std::function<void(const PointerHoverEvent&)> onPointerHover = nullptr,
+        std::function<void(const PointerCancelEvent&)> onPointerCancel = nullptr,
+        std::function<void(const PointerPanZoomStartEvent&)> onPointerPanZoomStart = nullptr,
+        std::function<void(const PointerPanZoomUpdateEvent&)> onPointerPanZoomUpdate = nullptr,
+        std::function<void(const PointerPanZoomEndEvent&)> onPointerPanZoomEnd = nullptr,
+        std::function<void(const PointerSignalEvent&)> onPointerSignal = nullptr,
+        HitTestBehavior behavior = HitTestBehavior::DeferToChild,
+        std::shared_ptr<RenderBox> child = nullptr
+    ) : RenderProxyBoxWithHitTestBehavior(behavior, child),
+        onPointerDown(onPointerDown),
+        onPointerMove(onPointerMove),
+        onPointerUp(onPointerUp),
+        onPointerHover(onPointerHover),
+        onPointerCancel(onPointerCancel),
+        onPointerPanZoomStart(onPointerPanZoomStart),
+        onPointerPanZoomUpdate(onPointerPanZoomUpdate),
+        onPointerPanZoomEnd(onPointerPanZoomEnd),
+        onPointerSignal(onPointerSignal) {}
+
+    /// Called when a pointer comes into contact with the screen (for touch
+    /// pointers), or has its button pressed (for mouse pointers) at this widget's
+    /// location.
+    std::function<void(const PointerDownEvent&)> onPointerDown;
+
+    /// Called when a pointer that triggered an [onPointerDown] changes position.
+    std::function<void(const PointerMoveEvent&)> onPointerMove;
+
+    /// Called when a pointer that triggered an [onPointerDown] is no longer in
+    /// contact with the screen.
+    std::function<void(const PointerUpEvent&)> onPointerUp;
+
+    /// Called when a pointer that has not an [onPointerDown] changes position.
+    std::function<void(const PointerHoverEvent&)> onPointerHover;
+
+    /// Called when the input from a pointer that triggered an [onPointerDown] is
+    /// no longer directed towards this receiver.
+    std::function<void(const PointerCancelEvent&)> onPointerCancel;
+
+    /// Called when a pan/zoom begins such as from a trackpad gesture.
+    std::function<void(const PointerPanZoomStartEvent&)> onPointerPanZoomStart;
+
+    /// Called when a pan/zoom is updated.
+    std::function<void(const PointerPanZoomUpdateEvent&)> onPointerPanZoomUpdate;
+
+    /// Called when a pan/zoom finishes.
+    std::function<void(const PointerPanZoomEndEvent&)> onPointerPanZoomEnd;
+
+    /// Called when a pointer signal occurs over this object.
+    std::function<void(const PointerSignalEvent&)> onPointerSignal;
+
+    /// Computes the size for this render object when it has no child.
+    Size computeSizeForNoChild(const BoxConstraints& constraints) override {
+        return constraints.biggest();
+    };
+
+    /// Handles pointer events.
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
+    
+    /// Fills the diagnostic properties for debugging.
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
+};
+    
 }  // namespace keels
 
 #endif // FLUTTER_LIB_RENDERING_PROXY_BOX_H
