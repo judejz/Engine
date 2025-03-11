@@ -1,7 +1,9 @@
 #include "binding.h"
 
+#include <cmath>
+
 namespace keels {
-std::shared_ptr<StackTrace> _FrameCallbackEntry::debugCurrentCallbackStack_ = nullptr;
+const StackTrace* _FrameCallbackEntry::debugCurrentCallbackStack_ = nullptr;
 
 _FrameCallbackEntry::_FrameCallbackEntry(const FrameCallback& callback, bool rescheduling) : callback_(callback) {
     assert(([rescheduling, this]() {
@@ -29,18 +31,18 @@ _FrameCallbackEntry::_FrameCallbackEntry(const FrameCallback& callback, bool res
             debugStack_ = debugCurrentCallbackStack_;
         } else {
             // TODO(ianh): trim the frames from this library, so that the call to scheduleFrameCallback is the top one
-            debugStack_ = StackTrace::getCurrent();
+            debugStack_ = StackTrace::getCurrent().get(); // [TODO] notice the risk of shard_ptr --> raw ptr
         }
         return true;
     }()));
 }
 
-const std::shared_ptr<StackTrace>& _FrameCallbackEntry::getDebugCurrentCallbackStack() {
+const StackTrace* _FrameCallbackEntry::getDebugCurrentCallbackStack() {
     return debugCurrentCallbackStack_;
 }
 
-void _FrameCallbackEntry::setDebugCurrentCallbackStack(StackTrace* stackTrace) {
-    debugCurrentCallbackStack_.reset(stackTrace);
+void _FrameCallbackEntry::setDebugCurrentCallbackStack(const StackTrace* stackTrace) {
+    debugCurrentCallbackStack_ = stackTrace;
 }
 
 void SchedulerBinding::initInstances() {
@@ -60,10 +62,9 @@ SchedulerBinding& SchedulerBinding::getInstance() {
     return *instance;
 }
 
-bool SchedulerBinding::getFramesEnabled() {
+bool SchedulerBinding::getFramesEnabled() const {
     return _framesEnabled;
 }
-
 
 void SchedulerBinding::_setFramesEnabledState(bool enabled) {
     if (_framesEnabled == enabled) {
@@ -108,17 +109,21 @@ int SchedulerBinding::scheduleFrameCallback(const FrameCallback& callback, bool 
     return 0;
 }
 
-bool SchedulerBinding::getHasScheduledFrame() {
+bool SchedulerBinding::getHasScheduledFrame() const {
     return _hasScheduledFrame;
 }
 
-SchedulerPhase SchedulerBinding::getSchedulerPhase() {
+SchedulerPhase SchedulerBinding::getSchedulerPhase() const {
     return _schedulerPhase;
 }
 
-const Duration& SchedulerBinding::getCurrentFrameTimeStamp() {
+const Duration& SchedulerBinding::getCurrentFrameTimeStamp() const {
     assert(_currentFrameTimeStamp.isValid());
     return _currentFrameTimeStamp;
+}
+
+double SchedulerBinding::getTimeDilation() const {
+    return _timeDilation;
 }
 
 void SchedulerBinding::addPersistentFrameCallback(const FrameCallback& callback) {
@@ -163,7 +168,7 @@ void SchedulerBinding::_handleBeginFrame(const Duration& rawTimeStamp) {
         _rescheduleAfterWarmUpFrame = true;
         return;
     }
-    handleBeginFrame(&rawTimeStamp);
+    handleBeginFrame(rawTimeStamp);
 }
 
 void SchedulerBinding::_handleDrawFrame() {
@@ -187,53 +192,60 @@ void SchedulerBinding::_handleDrawFrame() {
     handleDrawFrame();
 }
 
+Duration SchedulerBinding::_adjustForEpoch(const Duration& rawTimeStamp) {
+    Duration rawDurationSinceEpoch = _firstRawTimeStampInEpoch.isValid()
+        ? rawTimeStamp - _firstRawTimeStampInEpoch
+        : Duration::Zero();
+    return Duration(std::round(rawDurationSinceEpoch.inMicroseconds() / _timeDilation) + _epochStart.inMicroseconds());
+}
  
-void SchedulerBinding::handleBeginFrame(const Duration* rawTimeStamp) {
-    // [TODO]
-    // _frameTimelineTask?.start('Frame');
-    // _firstRawTimeStampInEpoch ??= rawTimeStamp;
-    // _currentFrameTimeStamp = _adjustForEpoch(rawTimeStamp ?? _lastRawTimeStamp);
-    // if (rawTimeStamp != null) {
-    // _lastRawTimeStamp = rawTimeStamp;
-    // }
+void SchedulerBinding::handleBeginFrame(const Duration& rawTimeStamp) {
+    // [TODO] _frameTimelineTask?.start('Frame');
+    _firstRawTimeStampInEpoch = rawTimeStamp;
+    _currentFrameTimeStamp = _adjustForEpoch(rawTimeStamp.isValid() ? rawTimeStamp : _lastRawTimeStamp);
+    if (rawTimeStamp.isValid()) {
+        _lastRawTimeStamp = rawTimeStamp;
+    }
 
-    // assert(() {
-    // _debugFrameNumber += 1;
+    assert([]() {
+        // [TODO] support debug
+        // _debugFrameNumber += 1;
 
-    // if (debugPrintBeginFrameBanner || debugPrintEndFrameBanner) {
-    //     final StringBuffer frameTimeStampDescription = StringBuffer();
-    //     if (rawTimeStamp != null) {
-    //     _debugDescribeTimeStamp(_currentFrameTimeStamp!, frameTimeStampDescription);
-    //     } else {
-    //     frameTimeStampDescription.write('(warm-up frame)');
-    //     }
-    //     _debugBanner = '▄▄▄▄▄▄▄▄ Frame ${_debugFrameNumber.toString().padRight(7)}   ${frameTimeStampDescription.toString().padLeft(18)} ▄▄▄▄▄▄▄▄';
-    //     if (debugPrintBeginFrameBanner) {
-    //     debugPrint(_debugBanner);
-    //     }
-    // }
-    // return true;
-    // }());
+        // if (debugPrintBeginFrameBanner || debugPrintEndFrameBanner) {
+        //     final StringBuffer frameTimeStampDescription = StringBuffer();
+        //     if (rawTimeStamp != null) {
+        //     _debugDescribeTimeStamp(_currentFrameTimeStamp!, frameTimeStampDescription);
+        //     } else {
+        //     frameTimeStampDescription.write('(warm-up frame)');
+        //     }
+        //     _debugBanner = '▄▄▄▄▄▄▄▄ Frame ${_debugFrameNumber.toString().padRight(7)}   ${frameTimeStampDescription.toString().padLeft(18)} ▄▄▄▄▄▄▄▄';
+        //     if (debugPrintBeginFrameBanner) {
+        //     debugPrint(_debugBanner);
+        //     }
+        // }
+        return true;
+    }());
 
-    // assert(schedulerPhase == SchedulerPhase.idle);
-    // _hasScheduledFrame = false;
+    assert(_schedulerPhase == SchedulerPhase::IDLE);
+    _hasScheduledFrame = false;
+    // [TODO] support try catch
     // try {
-    // // TRANSIENT FRAME CALLBACKS
-    // _frameTimelineTask?.start('Animate');
-    // _schedulerPhase = SchedulerPhase.transientCallbacks;
-    // final Map<int, _FrameCallbackEntry> callbacks = _transientCallbacks;
-    // _transientCallbacks = <int, _FrameCallbackEntry>{};
-    // callbacks.forEach((int id, _FrameCallbackEntry callbackEntry) {
-    //     if (!_removedIds.contains(id)) {
-    //     _invokeFrameCallback(callbackEntry.callback, _currentFrameTimeStamp!, callbackEntry.debugStack);
-    //     }
-    // });
-    // _removedIds.clear();
+        // TRANSIENT FRAME CALLBACKS
+        // [TODO] _frameTimelineTask?.start('Animate');
+        _schedulerPhase = SchedulerPhase::TRANSIENTCALLBACKS;
+        auto callbacks = _transientCallbacks;
+        _transientCallbacks.clear();
+        for (const auto& [id, callback] : callbacks) {
+            if (_removedIds.find(id) != _removedIds.end()) {
+                _invokeFrameCallback(callback.callback_, _currentFrameTimeStamp, callback.debugStack_);
+            }
+        }
+        _removedIds.clear();
     // } finally {
-    // _schedulerPhase = SchedulerPhase.midFrameMicrotasks;
+        _schedulerPhase = SchedulerPhase::MIDFRAMEMICROTASKS;
     // }
 }
-  
+
 void SchedulerBinding::handleDrawFrame() {
     assert(_schedulerPhase == SchedulerPhase::MIDFRAMEMICROTASKS);
     // _frameTimelineTask?.finish(); // [TODO] end the "Animate" phase
@@ -278,7 +290,7 @@ void SchedulerBinding::handleDrawFrame() {
 }
 
 void SchedulerBinding::_invokeFrameCallback(const FrameCallback& callback, const Duration& timeStamp,
-    StackTrace* callbackStack) {
+    const StackTrace* callbackStack) {
     assert(_FrameCallbackEntry::getDebugCurrentCallbackStack() == nullptr);
     assert([callbackStack]() {
         _FrameCallbackEntry::setDebugCurrentCallbackStack(callbackStack);
