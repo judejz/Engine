@@ -59,8 +59,7 @@ void Canvas::saveLayerWithoutBounds(const ::keels::Paint& kpaint) {
   FML_DCHECK(paint.isNotNull());
   if (display_list_builder_) {
     DlPaint dl_paint;
-    const DlPaint* save_paint =
-        paint.paint(dl_paint, kSaveLayerWithPaintFlags);
+    const DlPaint* save_paint = paint.paint(dl_paint, kSaveLayerWithPaintFlags);
     FML_DCHECK(save_paint);
     TRACE_EVENT0("flutter", "ui.Canvas::saveLayer (Recorded)");
     builder()->SaveLayer(nullptr, save_paint);
@@ -80,8 +79,7 @@ void Canvas::saveLayer(const ::keels::Rect& rect,
                        SafeNarrow(rect.right), SafeNarrow(rect.bottom));
   if (display_list_builder_) {
     DlPaint dl_paint;
-    const DlPaint* save_paint =
-        paint.paint(dl_paint, kSaveLayerWithPaintFlags);
+    const DlPaint* save_paint = paint.paint(dl_paint, kSaveLayerWithPaintFlags);
     FML_DCHECK(save_paint);
     TRACE_EVENT0("flutter", "ui.Canvas::saveLayer (Recorded)");
     builder()->SaveLayer(&bounds, save_paint);
@@ -149,7 +147,6 @@ std::vector<double> Canvas::getTransform() {
   if (display_list_builder_) {
     SkM44 sk_m44 = builder()->GetTransformFullPerspective();
     SkScalar m44_values[16];
-    // The Float array stored by Dart Matrix4 is in column-major order
     sk_m44.getColMajor(m44_values);
     for (int i = 0; i < 16; i++) {
       matrix4[i] = m44_values[i];
@@ -177,8 +174,7 @@ void Canvas::clipRRect(const ::keels::RRect& rrect, bool doAntiAlias) {
 
 void Canvas::clipPath(const CanvasPath* path, bool doAntiAlias) {
   if (!path) {
-    Dart_ThrowException(
-        ToDart("Canvas.clipPath called with non-genuine Path."));
+    // TODO: Exception "Canvas.clipPath called with non-genuine Path.";
     return;
   }
   if (display_list_builder_) {
@@ -345,7 +341,7 @@ void Canvas::drawArc(const ::keels::Rect& rect,
   if (display_list_builder_) {
     DlPaint dl_paint;
     paint.paint(dl_paint,
-                 useCenter ? kDrawArcWithCenterFlags : kDrawArcNoCenterFlags);
+                useCenter ? kDrawArcWithCenterFlags : kDrawArcNoCenterFlags);
     builder()->DrawArc(
         SkRect::MakeLTRB(SafeNarrow(rect.left), SafeNarrow(rect.top),
                          SafeNarrow(rect.right), SafeNarrow(rect.bottom)),
@@ -679,9 +675,6 @@ void Canvas::drawShadow(const CanvasPath* path,
 
 void Canvas::Invalidate() {
   display_list_builder_ = nullptr;
-  if (dart_wrapper()) {
-    ClearDartWrapper();
-  }
 }
 
 }  // namespace flutter

@@ -28,18 +28,12 @@ IMPLEMENT_WRAPPERTYPEINFO(ui, SceneShader);
 SceneShader::SceneShader(fml::RefPtr<SceneNode> scene_node)
     : scene_node_(std::move(scene_node)) {}
 
-void SceneShader::Create(Dart_Handle wrapper, Dart_Handle scene_node_handle) {
-  auto* scene_node =
-      tonic::DartConverter<SceneNode*>::FromDart(scene_node_handle);
-  if (!scene_node) {
-    return;
-  }
-
-  auto res = fml::MakeRefCounted<SceneShader>(fml::Ref(scene_node));
-  res->AssociateWithDartWrapper(wrapper);
+fml::RefPtr<SceneShader> SceneShader::Create(
+    fml::RefPtr<SceneNode> scene_node) {
+  return fml::MakeRefCounted<SceneShader>(fml::Ref(scene_node));
 }
 
-void SceneShader::SetCameraTransform(const tonic::Float64List& matrix4) {
+void SceneShader::SetCameraTransform(const std::vector<double>& matrix4) {
   camera_transform_ =
       impeller::Matrix(static_cast<impeller::Scalar>(matrix4[0]),
                        static_cast<impeller::Scalar>(matrix4[1]),
@@ -89,7 +83,6 @@ std::shared_ptr<DlColorSource> SceneShader::shader(DlImageSampling sampling) {
 
 void SceneShader::Dispose() {
   scene_node_ = nullptr;
-  ClearDartWrapper();
 }
 
 SceneShader::~SceneShader() = default;
