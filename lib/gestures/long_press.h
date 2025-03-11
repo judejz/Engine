@@ -6,9 +6,10 @@
 #include <memory>
 #include <string>
 
-#include "../base/geometry.h"
-#include "velocity_tracker.h"
-#include "recognizer.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/gestures/recognizer.h"
+#include "flutter/lib/gestures/velocity_tracker.h"
+
 namespace keels {
 class LongPressDownDetails;
 class LongPressStartDetails;

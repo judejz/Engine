@@ -8,16 +8,14 @@
 #include <cassert>
 #include <iostream>
 #include <functional>
-#include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/foundation/key.h"
 #include "flutter/lib/semantics/semantics_event.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
-#include "semantics_event.h"
-#include "flutter/lib/foundation/key.h"
 #include "flutter/lib/ui/semantics.h"
 
 namespace keels {
 
-using SemanticsActionHandler = std::function<void(std::any)>;
+using SemanticsActionHandler = std::function<void(const std::any&)>;
 
 class Range {
 public:
@@ -189,9 +187,10 @@ private:
     int _flags = 0;
     int _actionsAsBits = 0;
     bool _hasBeenAnnotated = false;
+    // [TODO] _actions定义为map类型报错
     // std::map<SemanticsAction, SemanticsActionHandler> _actions;
 
-    void addAction(SemanticsAction action, SemanticsActionHandler handler);
+    void addAction(SemanticsAction action, SemanticsActionHandler& handler);
     void addArgumentlessAction(SemanticsAction action, std::optional<VoidCallback> handler);
 };
 

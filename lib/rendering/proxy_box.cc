@@ -266,7 +266,7 @@ void RenderProxyBoxWithHitTestBehavior::debugFillProperties(const std::shared_pt
     properties->add(std::make_shared<EnumProperty<HitTestBehavior>>("behavior", behavior, nullptr));
 }
 
-std::unordered_set<std::shared_ptr<SemanticsAction>> RenderSemanticsGestureHandler::getValidActions() const {
+const std::unordered_set<std::shared_ptr<SemanticsAction>>& RenderSemanticsGestureHandler::getValidActions() const {
     return validActions;
 }
 
@@ -388,7 +388,7 @@ void RenderSemanticsGestureHandler::performSemanticScrollLeft() {
             DragUpdateDetails(
                 std::nullopt,
                 Offset(primaryDelta, 0.0),
-                std::make_optional(primaryDelta),
+                primaryDelta,
                 localToGlobal(Offset(width / 2.0, height / 2.0))
             )
         );
@@ -405,7 +405,7 @@ void RenderSemanticsGestureHandler::performSemanticScrollRight() {
             DragUpdateDetails(
                 std::nullopt,
                 Offset(primaryDelta, 0.0),
-                std::make_optional(primaryDelta),
+                primaryDelta,
                 localToGlobal(Offset(width / 2.0, height / 2.0))
             )
         );
@@ -422,7 +422,7 @@ void RenderSemanticsGestureHandler::performSemanticScrollUp() {
             DragUpdateDetails(
                 std::nullopt,
                 Offset(0.0, primaryDelta),
-                std::make_optional(primaryDelta),
+                primaryDelta,
                 localToGlobal(Offset(width / 2.0, height / 2.0))
             )
         );
@@ -439,7 +439,7 @@ void RenderSemanticsGestureHandler::performSemanticScrollDown() {
             DragUpdateDetails(
                 std::nullopt,
                 Offset(0.0, primaryDelta),
-                std::make_optional(primaryDelta),
+                primaryDelta,
                 localToGlobal(Offset(width / 2.0, height / 2.0))
             )
         );

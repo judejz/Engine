@@ -1,15 +1,14 @@
 #ifndef STRUT_STYLE_H
 #define STRUT_STYLE_H
 
-#include "basic_types.h"
-#include "text_style.h"
-#include "gradient.h"
-#include "basic_types.h"
 #include <iostream>
 #include <optional>
 #include <string>
 #include <vector>
 #include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/painting/basic_types.h"
+#include "flutter/lib/painting/gradient.h"
+#include "flutter/lib/painting/text_style.h"
 #include "flutter/lib/services/mouse_cursor.h"
 
 namespace keels {
@@ -74,8 +73,7 @@ class StrutStyle : public Diagnosticable {
 
     std::string toString() const;
 
-    // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-    // [TODO] prefix是可选参数
+    // [TODO] 原dart中入参prefix是可选参数,C++中重写父类虚函数，暂不加入prefix入参
     void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>&properties) override;
 
   private : 
