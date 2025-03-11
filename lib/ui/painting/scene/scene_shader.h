@@ -24,9 +24,9 @@ class SceneShader : public Shader {
  public:
   ~SceneShader() override;
 
-  static void Create(Dart_Handle wrapper, Dart_Handle scene_node_handle);
+  static fml::RefPtr<SceneShader> Create(const SceneNode& scene_node);
 
-  void SetCameraTransform(const tonic::Float64List& matrix4);
+  void SetCameraTransform(const std::vector<double>& matrix4);
 
   void Dispose();
 
