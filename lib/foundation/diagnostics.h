@@ -1,10 +1,11 @@
 #ifndef FLUTTER_LIB_FOUNDATION_DIAGNOSTICS_H_
 #define FLUTTER_LIB_FOUNDATION_DIAGNOSTICS_H_
 
-#include "constants.h"
-#include "debug.h"
-#include "utils.h"
-#include "print.h"
+#include "flutter/lib/foundation/constants.h"
+#include "flutter/lib/foundation/debug.h"
+#include "flutter/lib/foundation/object.h"
+#include "flutter/lib/foundation/utils.h"
+#include "flutter/lib/foundation/print.h"
 #include "flutter/lib/base/clamp.h"
 
 #include <string>
@@ -21,6 +22,7 @@
 #include <iomanip>
 #include <variant>
 #include <regex>
+#include <unordered_map>
 
 namespace keels {
     enum class DiagnosticLevel {
@@ -51,6 +53,11 @@ namespace keels {
         // Special level indicating that no diagnostics should be shown.
         OFF
     };
+
+    bool operator<(DiagnosticLevel lhs, DiagnosticLevel rhs);
+
+    template <>
+    std::string describeEnum(const DiagnosticLevel& enumEntry);
 
     enum class DiagnosticsTreeStyle {
         // A style that does not display the tree, for release mode.
@@ -89,7 +96,7 @@ namespace keels {
         // Render only the children of a node truncating before the tree becomes too large.
         TRUNCATE_CHILDREN
     };
- 
+
     // Configuration specifying how a particular [DiagnosticsTreeStyle] should be rendered as text art.
     class TextTreeConfiguration {
     public:
@@ -396,12 +403,12 @@ namespace keels {
         return ss.str();
     }
 
-    // TODO getRuntimeType
+    // TODO hash code of `object`
     // Returns a summary of the runtime type and hash code of `object`.
-    // template <typename T>
-    // std::string describeIdentity(const std::optional<T>& object) {
-    //     return objectRuntimeType<T>(object, "<optimized out>") + "#" + shortHash<T>(object);
-    // }
+    template <typename T>
+    std::string describeIdentity(const std::shared_ptr<T>& object) {
+        return objectRuntimeType<T>(object, "<optimized out>");
+    }
 
     bool isSingleLine(const std::optional<DiagnosticsTreeStyle>& style);
 
@@ -476,7 +483,7 @@ namespace keels {
     };
 
     // Marker object indicating that a [DiagnosticsNode] has no default value.
-    extern const std::any kNoDefaultValue;
+    extern const NoDefaultValue kNoDefaultValue;
 
     // Signature for computing the value of a property.
     template <typename T>
@@ -532,7 +539,7 @@ namespace keels {
     };
 
     // A mixin class for providing string and [DiagnosticsNode] debug representations describing the properties of an object.
-    class Diagnosticable {
+    class Diagnosticable : public std::enable_shared_from_this<Diagnosticable> {
     public:
         Diagnosticable() = default;
         virtual ~Diagnosticable() = default;
@@ -542,7 +549,7 @@ namespace keels {
         std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::INFO);
 
         // Returns a debug representation of the object that is used by debugging tools and by [DiagnosticsNode.toStringDeep].
-        std::shared_ptr<DiagnosticsNode> toDiagnosticsNode(
+        virtual std::shared_ptr<DiagnosticsNode> toDiagnosticsNode(
             const std::optional<std::string>& name = std::nullopt,
             const std::optional<DiagnosticsTreeStyle>& style = std::nullopt
         );
@@ -582,7 +589,7 @@ namespace keels {
         );
 
         // Returns a list of [DiagnosticsNode] objects describing this node's children.
-        std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren();
+        virtual std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren();
     };
 
     // A mixin that helps dump string and [DiagnosticsNode] representations of trees.
@@ -605,14 +612,14 @@ namespace keels {
         std::shared_ptr<DiagnosticsNode> toDiagnosticsNode(
             const std::optional<std::string>& name = std::nullopt,
             const std::optional<DiagnosticsTreeStyle>& style = std::nullopt
-        );
-        std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren();
+        ) override;
+        std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren() override;
         void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {};
 
     };
 
     // Defines diagnostics data for a [value].
-    class DiagnosticsNode {
+    class DiagnosticsNode : public std::enable_shared_from_this<DiagnosticsNode> {
     public:
        DiagnosticsNode(
            const std::optional<std::string>& name,
@@ -691,6 +698,10 @@ namespace keels {
         // Children of this [DiagnosticsNode].
         virtual std::vector<std::shared_ptr<DiagnosticsNode>> getChildren();
 
+        virtual bool getShowName();
+
+        virtual std::optional<DiagnosticsTreeStyle> getStyle();
+
         // Diagnostics containing just a string `message` and not a concrete name or value.
         static std::shared_ptr<DiagnosticsProperty<void>> message(
             const std::string& message,
@@ -727,7 +738,7 @@ namespace keels {
     };
 
     // A delegate that configures how a hierarchy of [DiagnosticsNode]s should be serialized.
-    class DiagnosticsSerializationDelegate {
+    class DiagnosticsSerializationDelegate : public std::enable_shared_from_this<DiagnosticsSerializationDelegate>{
     public:
         virtual ~DiagnosticsSerializationDelegate() = default;
 
@@ -809,13 +820,13 @@ namespace keels {
     public:
         DiagnosticsProperty(
             const std::optional<std::string>& name,
-            std::optional<T> value,
+            const std::optional<T>& value,
             const std::optional<std::string>& description = std::nullopt,
             const std::optional<std::string>& ifNull = std::nullopt,
             const std::optional<std::string>& ifEmpty = std::nullopt,
             bool showName = true,
             bool showSeparator = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<T>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             bool missingIfNull = false,
             const std::optional<std::string>& linePrefix = std::nullopt,
@@ -847,7 +858,7 @@ namespace keels {
             const std::optional<std::string>& ifEmpty = std::nullopt,
             bool showName = true,
             bool showSeparator = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<T>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             bool missingIfNull = false,
             bool expandableValue = false,
@@ -868,8 +879,7 @@ namespace keels {
             valueComputed_(false),
             defaultLevel_(level),
             computeValue_(computeValue) {
-            // TODO assert defaultValue type is T or kNoDefaultValue?
-            assert(defaultValue.has_value());
+            assert(!defaultValue.has_value() || std::holds_alternative<NoDefaultValue>(defaultValue.value()) || std::holds_alternative<std::optional<T>>(defaultValue.value()));
         }
 
         std::map<std::string, std::optional<std::any>> toJsonMap(
@@ -894,8 +904,13 @@ namespace keels {
             if (properties.has_value()) {
                 json["properties"] = properties;
             }
-            if (defaultValue.has_value() && &defaultValue.value() != &kNoDefaultValue) {
-                json["defaultValue"] = defaultValue.value();
+            if (defaultValue.has_value()) {
+                if (!std::holds_alternative<NoDefaultValue>(defaultValue.value())) {
+                    auto defaultVal = std::get<std::optional<T>>(defaultValue.value());
+                    if (defaultVal.has_value()) {
+                        json["defaultValue"] = defaultVal.value();
+                    }
+                }
             }
             if (ifEmpty.has_value()) {
                 json["ifEmpty"] = ifEmpty.value();
@@ -911,37 +926,30 @@ namespace keels {
             if (exception.has_value()) {
                 json["exception"] = exception.value();
             }
-            // TODO get T type
-            json["propertyType"] = "DiagnosticsProperty";
+            json["propertyType"] = getPropertyType();
             // TODO replace with defaultLevel_.name
             json["defaultLevel"] = defaultLevel_;
             if constexpr(std::is_convertible_v<T, Diagnosticable> || std::is_convertible_v<T, DiagnosticsNode>) {
                 json["isDiagnosticableValue"] = true;
             }
-            // TODO v is num
             if (!v.has_value()) {
                 json["value"] = "null";
-            } else if constexpr(std::is_convertible_v<T, int64_t>) {
-                auto val = std::any_cast<int64_t>(v.value());
-                if (std::isfinite(val)) {
-                    json["value"] = val;
-                } else {
-                    json["value"] = std::to_string(val);
+            } else {
+                if constexpr(std::is_same_v<T, std::string>) {
+                    json["value"] = v.value();
                 }
-            } else if constexpr(std::is_convertible_v<T, double>) {
-                auto val = std::any_cast<double>(v.value());
-                if (std::isfinite(val)) {
-                    json["value"] = val;
-                } else {
-                    json["value"] = std::to_string(val);
+
+                if constexpr(std::is_same_v<T, bool>) {
+                    json["value"] =  v.value() ? "true" : "false";
                 }
-                
-            } else if constexpr(std::is_convertible_v<T, std::string>) {
-                auto val = std::any_cast<std::string>(v.value());
-                json["value"] = val;
-            } else if constexpr(std::is_convertible_v<T, bool>) {
-                auto val = std::any_cast<bool>(v.value());
-                json["value"] = val;
+
+                if constexpr(std::is_arithmetic_v<T>) {
+                    if (std::isfinite(v.value())) {
+                        json["value"] = v.value();
+                    } else {
+                        json["value"] = std::to_string(v.value());
+                    }
+                }
             }
             return json;
         }
@@ -982,7 +990,7 @@ namespace keels {
                     }
                 
                     if constexpr(std::is_convertible_v<T, Diagnosticable>) {
-                        return object.toDiagnosticsNode(style)->getProperties();
+                        return object.toDiagnosticsNode(std::nullopt, this->getStyle())->getProperties();
                     }
             }
             return {};
@@ -995,7 +1003,7 @@ namespace keels {
                     return object.getChildren();
                 }
                 if constexpr(std::is_convertible_v<T, Diagnosticable>) {
-                    return object.toDiagnosticsNode(style)->getChildren();
+                    return object.toDiagnosticsNode(std::nullopt, this->getStyle())->getChildren();
                 }
             }
             return {};
@@ -1006,34 +1014,50 @@ namespace keels {
             if (!v.has_value()) {
                 return "null";
             }
-            if constexpr(std::is_convertible_v<T, DiagnosticableTree>) {
+            if constexpr (std::is_convertible_v<T, DiagnosticableTree>) {
                 return static_cast<DiagnosticableTree>(v.value()).toStringShort();
             }
-            return "";
+            if constexpr (std::is_same_v<T, bool>) {
+                return v.value() ? "true" : "false";
+            }
+            if constexpr (std::is_convertible_v<T, std::string>) {
+                return static_cast<std::string>(v.value());
+            }
+            if constexpr (std::is_arithmetic_v<T>) {
+                return std::to_string(v.value());
+            }
+            if constexpr (supportToString<T>::value) {
+                return v.value().toString();
+            }
+            return "value not support to string";
         }
 
         std::optional<T> getValue2() {
             auto v = getValue();
             if (v.has_value()) {
-                return std::make_optional(std::any_cast<T>(v.value()));
+                return std::any_cast<T>(v.value());
             }
             return std::nullopt;
         }
 
         std::optional<std::any> getValue() override {
             maybeCacheValue();
-            return value_;
+            if (value_.has_value()) {
+                return std::make_optional<std::any>(value_.value());
+            }
+            return std::nullopt;
         }
 
         virtual bool isInteresting() {
             if (defaultValue.has_value()) {
-                if (&defaultValue.value() == &kNoDefaultValue) {
+                if (std::holds_alternative<NoDefaultValue>(defaultValue.value())) {
                     return true;
                 }
-                auto v = getValue();
-                return v.has_value() && (&v.value() == &defaultValue.value());
+                std::optional<T> v = getValue2();
+                std::optional<T> defaultVal = std::get<std::optional<T>>(defaultValue.value());
+                return !(v == defaultVal);
             }
-            return !getValue().has_value();
+            return getValue().has_value();
         }
 
         virtual DiagnosticLevel getLevel() override {
@@ -1056,6 +1080,30 @@ namespace keels {
             return defaultLevel_;
         }
 
+        // TODO support RTTI
+        virtual std::string getPropertyType() {
+            auto v = getValue2();
+            if (!v.has_value()) {
+                return "null";
+            }
+            if constexpr (supportGetType<T>::value) {
+                return v.value().getType();
+            }
+            if constexpr (std::is_enum_v<T>) {
+                return "enum";
+            }
+            if constexpr (std::is_same_v<T, std::string>) {
+                return "string";
+            }
+            if constexpr (std::is_same_v<T, bool>) {
+                return "bool";
+            }
+            if constexpr (std::is_arithmetic_v<T>) {
+                return "num";
+            }
+            return "value not support getType()";
+        }
+
         // member
         bool expandableValue;
         bool allowWrap;
@@ -1064,11 +1112,11 @@ namespace keels {
         std::optional<std::string> ifEmpty;
         std::optional<std::string> tooltip;
         bool missingIfNull;
-        std::optional<std::any> defaultValue;
+        std::optional<std::variant<NoDefaultValue, std::optional<T>>> defaultValue;
 
     private:
         std::string addTooltip(std::string text) {
-            return !tooltip.has_value() ? text : (text + "("  + tooltip.value() + ")");
+            return !tooltip.has_value() ? text : (text + " ("  + tooltip.value() + ")");
         }
 
         void maybeCacheValue() {
@@ -1108,7 +1156,7 @@ namespace keels {
             const std::optional<std::string>& ifEmpty = std::nullopt,
             bool showName = true,
             bool showSeparator = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<std::any>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             bool missingIfNull = false,
             const std::optional<std::string>& linePrefix = std::nullopt,
@@ -1139,7 +1187,7 @@ namespace keels {
             const std::optional<std::string>& ifEmpty = std::nullopt,
             bool showName = true,
             bool showSeparator = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<std::any>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             bool missingIfNull = false,
             bool expandableValue = false,
@@ -1160,14 +1208,19 @@ namespace keels {
             valueComputed_(false),
             defaultLevel_(level),
             computeValue_(computeValue) {
-            assert(defaultValue.has_value());
+            assert(!defaultValue.has_value() || std::holds_alternative<NoDefaultValue>(defaultValue.value()) || std::holds_alternative<std::optional<std::any>>(defaultValue.value()));
         }
 
         virtual std::map<std::string, std::optional<std::any>> toJsonMap(
             const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate) override {
             std::map<std::string, std::optional<std::any>> json = DiagnosticsNode::toJsonMap(delegate);
-            if (defaultValue.has_value() && &defaultValue.value() != &kNoDefaultValue) {
-                json["defaultValue"] = defaultValue.value();
+            if (defaultValue.has_value()) {
+                if (!std::holds_alternative<NoDefaultValue>(defaultValue.value())) {
+                    auto defaultVal = std::get<std::optional<std::any>>(defaultValue.value());
+                    if (defaultVal.has_value()) {
+                        json["defaultValue"] = defaultVal.value();
+                    }
+                }
             }
             if (ifEmpty.has_value()) {
                 json["ifEmpty"] = ifEmpty.value();
@@ -1184,7 +1237,7 @@ namespace keels {
                 // TODO replace with exception.value()
                 json["exception"] = exception.value();
             }
-            json["propertyType"] = "void";
+            json["propertyType"] = getPropertyType();
             // TODO replace with defaultLevel_.name
             json["defaultLevel"] = defaultLevel_;
             json["value"] = "null";
@@ -1196,7 +1249,6 @@ namespace keels {
         }
 
         std::string toDescription(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) override {
-            return "null";
             if (description_.has_value()) {
                 return addTooltip(description_.value());
             }
@@ -1224,13 +1276,17 @@ namespace keels {
             return std::nullopt;
         }
 
+        std::optional<std::any> getValue2() {
+            return std::nullopt;
+        }
+
         std::optional<std::any> getException() {
             return exception_;
         }
 
         bool isInteresting() {
             if (defaultValue.has_value()) {
-                if (&defaultValue.value() == &kNoDefaultValue) {
+                if (std::holds_alternative<NoDefaultValue>(defaultValue.value())) {
                     return true;
                 }
                 return false;
@@ -1266,6 +1322,10 @@ namespace keels {
             return {};
         }
 
+        virtual std::string getPropertyType() {
+            return "null";
+        }
+
         // member
         bool expandableValue;
         bool allowWrap;
@@ -1274,7 +1334,7 @@ namespace keels {
         std::optional<std::string> ifEmpty;
         std::optional<std::string> tooltip;
         bool missingIfNull;
-        std::optional<std::any> defaultValue;
+        std::optional<std::variant<NoDefaultValue, std::optional<std::any>>> defaultValue;
 
     private:
        std::string addTooltip(std::string text) {
@@ -1329,7 +1389,7 @@ namespace keels {
             const std::optional<std::string>& description = std::nullopt,
             const std::optional<std::string>& tooltip = std::nullopt,
             bool showName = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<std::string>>>& defaultValue = kNoDefaultValue,
             bool quoted = true,
             const std::optional<std::string>& ifEmpty = std::nullopt,
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
@@ -1371,7 +1431,7 @@ namespace keels {
             const std::optional<std::string>& ifNull = std::nullopt,
             const std::optional<std::string>& unit = std::nullopt,
             bool showName = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<T>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
             DiagnosticLevel level = DiagnosticLevel::INFO
@@ -1401,7 +1461,7 @@ namespace keels {
             const std::optional<std::string>& ifNull = std::nullopt,
             const std::optional<std::string>& unit = std::nullopt,
             bool showName = true,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<T>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& tooltip = std::nullopt,
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
             DiagnosticLevel level = DiagnosticLevel::INFO
@@ -1427,7 +1487,7 @@ namespace keels {
         std::map<std::string, std::optional<std::any>> toJsonMap(const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate) override {
             std::map<std::string, std::optional<std::any>> json = DiagnosticsProperty<T>::toJsonMap(delegate);
             if (unit.has_value()) {
-                json["unit"] = unit;
+                json["unit"] = unit.value();
             }
             json["numberToString"] = numberToString();
             return json;
@@ -1467,7 +1527,7 @@ namespace keels {
             const std::optional<std::string>& ifNull = std::nullopt,
             const std::optional<std::string>& unit = std::nullopt,
             const std::optional<std::string>& tooltip = std::nullopt,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<double>>>& defaultValue = kNoDefaultValue,
             bool showName = true,
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
             DiagnosticLevel level = DiagnosticLevel::INFO
@@ -1481,7 +1541,7 @@ namespace keels {
             bool showName = true,
             const std::optional<std::string>& unit = std::nullopt,
             const std::optional<std::string>& tooltip = std::nullopt,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<double>>>& defaultValue = kNoDefaultValue,
             DiagnosticLevel level = DiagnosticLevel::INFO
         ) : NumProperty<double>(name, computeValue, ifNull, unit, showName, defaultValue, tooltip, DiagnosticsTreeStyle::SINGLE_LINE, level) {}
     
@@ -1497,7 +1557,7 @@ namespace keels {
             const std::optional<std::string>& ifNull = std::nullopt,
             bool showName = true,
             const std::optional<std::string>& unit = std::nullopt,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<int64_t>>>& defaultValue = kNoDefaultValue,
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
             DiagnosticLevel level = DiagnosticLevel::INFO
         ) : NumProperty<int64_t>(name, value, ifNull, unit, showName, defaultValue, std::nullopt, style, level) {}
@@ -1531,7 +1591,7 @@ namespace keels {
             const std::optional<std::string>& ifTrue = std::nullopt,
             const std::optional<std::string>& ifFalse = std::nullopt,
             bool showName = false,
-            const std::optional<std::any>& defaultValue = std::nullopt,
+            const std::optional<std::variant<NoDefaultValue, std::optional<bool>>>& defaultValue = std::nullopt,
             DiagnosticLevel level = DiagnosticLevel::INFO
         ) : DiagnosticsProperty<bool>(
                 name, 
@@ -1576,7 +1636,7 @@ namespace keels {
         IterableProperty(
             const std::string& name,
             const std::optional<std::vector<T>>& value, 
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<std::vector<T>>>>& defaultValue = kNoDefaultValue,
             const std::optional<std::string>& ifNull = std::nullopt,
             const std::optional<std::string>& ifEmpty = "[]",
             DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
@@ -1605,14 +1665,29 @@ namespace keels {
 
         std::map<std::string, std::optional<std::any>> toJsonMap(const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate)  {
             std::map<std::string, std::optional<std::any>> json = DiagnosticsProperty<std::vector<T>>::toJsonMap(delegate);
-            auto v = getValue();
+            auto v = this->getValue2();
             if (v.has_value()) {
                 std::vector<std::string> stringValues(v.value().size());
                 std::transform(
                     v.value().begin(), 
                     v.value().end(), 
-                    std::back_inserter(stringValues),
-                    [](const T& val) {return std::to_string(val);});
+                    stringValues.begin(),
+                    [](const T& val)->std::string {
+                        if constexpr (std::is_same_v<T, bool>) {
+                            return val ? "true" : "false";
+                        }
+                        if constexpr (std::is_convertible_v<T, std::string>) {
+                            return static_cast<std::string>(val);;
+                        }
+                        if constexpr (std::is_arithmetic_v<T>) {
+                            return std::to_string(val);
+                        }
+                        if constexpr (supportToString<T>::value) {
+                            return val.toString();
+                        }
+                        return "value not support to string";
+                    }
+                );
                 json["values"] = stringValues;
             }
 
@@ -1620,7 +1695,7 @@ namespace keels {
         }
 
         std::string valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration)  {
-            auto v = getValue();
+            auto v = this->getValue2();
             if (!v.has_value()) {
                 return "null";
             }
@@ -1631,22 +1706,39 @@ namespace keels {
             }
 
             std::vector<std::string> formattedValues(v.value().size());
-            std::transform(v.value().begin(), v.value().end(), std::back_inserter(formattedValues),[](const T& val) {
-                if constexpr (std::is_same<T, double>::value) {
-                    return debugFormatDouble(val);
+            std::transform(
+                v.value().begin(),
+                v.value().end(),
+                formattedValues.begin(),
+                [](const T& val)->std::string {
+                    if constexpr (std::is_same_v<T, double>) {
+                        return debugFormatDouble(val);
+                    }
+                    if constexpr (std::is_same_v<T, bool>) {
+                        return val ? "true" : "false";
+                    }
+                    if constexpr (std::is_convertible_v<T, std::string>) {
+                        return static_cast<std::string>(val);;
+                    }
+                    if constexpr (std::is_arithmetic_v<T>) {
+                        return std::to_string(val);
+                    }
+                    if constexpr (supportToString<T>::value) {
+                        return val.toString();
+                    }
+                    return "value not support to string";
                 }
-                return std::to_string(val);
-            });
+            );
         
             if (parentConfiguration && !parentConfiguration->lineBreakProperties) {
                 return "[" + join(formattedValues, ", ") + "]";
             }
         
-            return join(formattedValues, isSingleLine( DiagnosticsProperty<std::vector<T>>::style) ? ", " : "\n");
+            return join(formattedValues, isSingleLine(this->getStyle()) ? ", " : "\n");
         }
 
         DiagnosticLevel getLevel() {
-            auto v = getValue();
+            auto v = this->getValue2();
             auto result = DiagnosticsProperty<std::vector<T>>::getLevel();
             auto ifEmpty = DiagnosticsProperty<std::vector<T>>::ifEmpty;
             if (!ifEmpty.has_value() && v.has_value() && v.value().empty() && result != DiagnosticLevel::HIDDEN) {
@@ -1668,7 +1760,7 @@ namespace keels {
         EnumProperty(
             const std::string& name,
             const std::optional<T>& value,
-            const std::optional<std::any>& defaultValue = kNoDefaultValue,
+            const std::optional<std::variant<NoDefaultValue, std::optional<T>>>& defaultValue = kNoDefaultValue,
             DiagnosticLevel level = DiagnosticLevel::INFO
         ) : DiagnosticsProperty<T>(
                 name, 
@@ -1690,9 +1782,8 @@ namespace keels {
             ) {}
 
         std::string valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration)  {
-            auto v = DiagnosticsProperty<T>::getValue();
-            // TODO get enum value name
-            return v.has_value() ? "": "null";
+            auto v = DiagnosticsProperty<T>::getValue2();
+            return v.has_value() ? describeEnum<T>(v.value()) : "null";
         }
     };
 
@@ -1729,30 +1820,6 @@ namespace keels {
             assert(ifPresent.has_value() || ifNull.has_value());
         }
 
-        ObjectFlagProperty(
-            const std::string& name,
-            const std::optional<T>& value,
-            DiagnosticLevel level = DiagnosticLevel::INFO
-        ) : DiagnosticsProperty<T>(
-                name, 
-                value, 
-                std::nullopt, 
-                std::nullopt, 
-                std::nullopt, 
-                false, 
-                true, 
-                kNoDefaultValue, 
-                std::nullopt, 
-                false, 
-                std::nullopt, 
-                false, 
-                true, 
-                true,
-                DiagnosticsTreeStyle::SINGLE_LINE,
-                level
-            ),
-            ifPresent("has" + name) {}
-        
         std::string valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration)  {
             auto v = DiagnosticsProperty<T>::getValue();
             if (v.has_value()) {
@@ -1797,11 +1864,26 @@ namespace keels {
             const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate)  {
             std::map<std::string, std::optional<std::any>> json = DiagnosticsProperty<T>::toJsonMap(delegate);
             if (ifPresent.has_value()) {
-                json["ifPresent"] = ifPresent;
+                json["ifPresent"] = ifPresent.value();
             }
     
             return json;
-        }    
+        }
+
+        static std::shared_ptr<ObjectFlagProperty> has(
+            const std::string& name,
+            const std::optional<T>& value,
+            DiagnosticLevel level = DiagnosticLevel::INFO
+        ) {
+            return std::make_shared<ObjectFlagProperty>(
+                name,
+                value,
+                "has " + name,
+                std::nullopt,
+                false,
+                level
+            );
+        }
 
         // member
         std::optional<std::string> ifPresent;
@@ -1809,16 +1891,16 @@ namespace keels {
 
     // A summary of multiple properties, indicating whether each of them is present (non-null) or absent (null).
     template <typename T>
-    class FlagsSummary : public DiagnosticsProperty<std::map<std::string, std::optional<T>>> {
+    class FlagsSummary : public DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>> {
     public:
         FlagsSummary(
             const std::string& name,
-            const std::map<std::string, std::optional<T>>& value,
+            const std::unordered_map<std::string, std::optional<T>>& value,
             const std::optional<std::string>& ifEmpty = std::nullopt,
             bool showName = true,
             bool showSeparator = true,
             DiagnosticLevel level = DiagnosticLevel::INFO
-        ) : DiagnosticsProperty<std::map<std::string, std::optional<T>>>(
+        ) : DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>(
                 name, 
                 value, 
                 std::nullopt, 
@@ -1837,8 +1919,8 @@ namespace keels {
                 level
         ) {}
 
-        std::map<std::string, std::optional<T>> getValue2() {
-            auto v = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::getValue();
+        std::unordered_map<std::string, std::optional<T>> getValue2() {
+            auto v = DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>::getValue2();
             if (v.has_value()) {
                 return v.value();
             }
@@ -1848,7 +1930,7 @@ namespace keels {
         }
 
         std::string valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration)  {
-            auto ifEmpty = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::ifEmpty;
+            auto ifEmpty = DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>::ifEmpty;
             if (!hasNonNullEntry() && ifEmpty.has_value()) {
                 return ifEmpty.value();
             }
@@ -1858,20 +1940,20 @@ namespace keels {
                 return "[" + join(result, ", ") + "]";
             }
             
-            return join(result, isSingleLine(DiagnosticsProperty<std::map<std::string, std::optional<T>>>::style) ? ", " : "\n");
+            return join(result, isSingleLine(this->getStyle()) ? ", " : "\n");
         }
 
         DiagnosticLevel getLevel() {
-            auto ifEmpty = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::ifEmpty;
+            auto ifEmpty = DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>::ifEmpty;
             if (!hasNonNullEntry() && !ifEmpty.has_value()) {
                 return DiagnosticLevel::HIDDEN;
             }
-            return DiagnosticsProperty<std::map<std::string, std::optional<T>>>::getLevel();
+            return DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>::getLevel();
         }
 
         std::map<std::string, std::optional<std::any>> toJsonMap(
             const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate)  {
-            std::map<std::string, std::optional<std::any>> json = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::toJsonMap(delegate);
+            std::map<std::string, std::optional<std::any>> json = DiagnosticsProperty<std::unordered_map<std::string, std::optional<T>>>::toJsonMap(delegate);
             auto v = getValue2();
             if (!v.empty()) {
                 json["values"] = formattedValues();
@@ -1928,12 +2010,12 @@ namespace keels {
             return cachedBuilder_;
         }
 
-        DiagnosticsTreeStyle getStyle() {
+        std::optional<DiagnosticsTreeStyle> getStyle() {
             if (kReleaseMode) {
                 return DiagnosticsTreeStyle::NONE;
             }
-            if (DiagnosticsNode::style.has_value()) {
-                return DiagnosticsNode::style.value();
+            if (DiagnosticsNode::getStyle().has_value()) {
+                return DiagnosticsNode::getStyle().value();
             }
             auto builder = getBuilder();
             assert(builder);
