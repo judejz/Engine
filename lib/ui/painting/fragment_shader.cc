@@ -68,13 +68,11 @@ void ReusableFragmentShader::SetImageSampler(int index_handle,
                                               CanvasImage* image) {
   uint64_t index = static_cast<uint64_t>(index_handle);
   if (index >= samplers_.size()) {
-    // TODO: Exception Dart_ThrowException(tonic::ToDart("Sampler index out of
-    // bounds"));
+    // TODO: Exception "Sampler index out of bounds"
     return;
   }
   if (!image->image()->isUIThreadSafe()) {
-    // TODO: Exception Dart_ThrowException(tonic::ToDart("Image is not
-    // thread-safe"));
+    // TODO: Exception "Image is not thread-safe"
     return;
   }
 
