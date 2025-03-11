@@ -58,6 +58,8 @@ source_set("rendering") {
     "paragraph.cc",
     "sliver.h",
     "sliver.cc",
+    "sliver_list.h",
+    "sliver_list.cc",
     "sliver_multi_box_adaptor.h",
     "sliver_multi_box_adaptor.cc",
     "viewport_offset.h",
