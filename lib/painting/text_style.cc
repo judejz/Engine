@@ -963,7 +963,7 @@ std::string TextStyle::toStringShort() const {
 }
 
 // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-void TextStyle::debugFillProperties(DiagnosticPropertiesBuilder& properties,
-                                    const std::string& prefix) {}
+// [TODO] prefix是可选参数
+void TextStyle::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
 }  // namespace keels

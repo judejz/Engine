@@ -839,7 +839,7 @@ public:
     /// called. For example, a render object might be a child of a [RenderOpacity]
     /// object, which calls [hitTest] on its children when its opacity is zero
     /// even though it does not [paint] its children.
-    bool hitTest(BoxHitTestResult& result, const Offset& position);
+    virtual bool hitTest(BoxHitTestResult& result, const Offset& position);
 
     /// Override this method if this render object can be hit even if its
     /// children were not hit.
@@ -1013,7 +1013,7 @@ public:
 
     /// Fills the diagnostic properties for this render box.
     // [TODO]: rely on DiagnosticPropertiesBuilder
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 protected:
     /// Called from [computeDryLayout] or [computeDryBaseline] within an assert if
@@ -1238,8 +1238,8 @@ public:
 class BoxHitTestEntry : public HitTestEntry<HitTestTarget> {
 public:
     /// Creates a box hit test entry.
-    // BoxHitTestEntry(std::shared_ptr<HitTestTarget> target, std::shared_ptr<Offset> localPosition)
-    //     : HitTestEntry(target), localPosition(localPosition) {}
+    BoxHitTestEntry(std::shared_ptr<HitTestTarget> target, std::shared_ptr<Offset> localPosition)
+        : HitTestEntry(target), localPosition(localPosition) {}
 
     /// The position of the hit test in the local coordinates of [target].
     std::shared_ptr<Offset> localPosition;

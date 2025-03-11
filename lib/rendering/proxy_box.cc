@@ -1,4 +1,7 @@
+#include <functional>
 #include "proxy_box.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
 
@@ -111,15 +114,14 @@ void RenderDecoratedBox::paint(PaintingContext& context, const Offset& offset) {
     }
 }
 
-void RenderDecoratedBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+void RenderDecoratedBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderProxyBox::debugFillProperties(properties);
     // [TODO] toDiagnosticsNode decoration in painting
     // properties.add(_decoration->toDiagnosticsNode("decoration"));
-    properties.add(std::make_shared<DiagnosticsProperty<ImageConfiguration>>(
+    properties->add(std::make_shared<DiagnosticsProperty<ImageConfiguration>>(
         "configuration", 
         _configuration
     ));
-    
 }
 
 void RenderDecoratedBox::markNeedsPaint() {
@@ -236,11 +238,227 @@ void RenderConstrainedBox::debugPaintSize(PaintingContext& context, const Offset
     assert(debugPaintSizeHelper(context, offset));
 }
 
-void RenderConstrainedBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+void RenderConstrainedBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderProxyBox::debugFillProperties(properties);
-    properties.add(std::make_shared<DiagnosticsProperty<BoxConstraints>>(
+    properties->add(std::make_shared<DiagnosticsProperty<BoxConstraints>>(
         "additionalConstraints", 
         _additionalConstraints
     ));
 }
+
+bool RenderProxyBoxWithHitTestBehavior::hitTest(BoxHitTestResult& result, const Offset& position) {
+    bool hitTarget = false;
+    if (RenderBox::getSize().contains(position)) {
+        hitTarget = hitTestChildren(result, position) || hitTestSelf(position);
+        if (hitTarget || behavior == HitTestBehavior::Translucent) {
+            // result.add(BoxHitTestEntry(std::make_shared<RenderProxyBoxWithHitTestBehavior>(this), std::make_shared<Offset>(position)));
+        }
+    }
+    return hitTarget;
 }
+
+bool RenderProxyBoxWithHitTestBehavior::hitTestSelf(const Offset& position) {
+    return behavior == HitTestBehavior::Opaque;
+}
+
+void RenderProxyBoxWithHitTestBehavior::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    RenderProxyBox::debugFillProperties(properties);
+    properties->add(std::make_shared<EnumProperty<HitTestBehavior>>("behavior", behavior, nullptr));
+}
+
+const std::unordered_set<std::shared_ptr<SemanticsAction>>& RenderSemanticsGestureHandler::getValidActions() const {
+    return validActions;
+}
+
+void RenderSemanticsGestureHandler::setValidActions(const std::unordered_set<std::shared_ptr<SemanticsAction>>& value) {
+    if (value == validActions) {
+        return;
+    }
+    validActions = value;
+    markNeedsSemanticsUpdate();
+}
+
+GestureTapCallback* RenderSemanticsGestureHandler::getOnTap() const {
+    return onTap;
+}
+
+void RenderSemanticsGestureHandler::setOnTap(GestureTapCallback* value) {
+    if (onTap == value) {
+        return;
+    }
+    bool hadHandler = static_cast<bool>(onTap);
+    onTap = value;
+    if (static_cast<bool>(value) != hadHandler) {
+        markNeedsSemanticsUpdate();
+    }
+}
+
+GestureLongPressCallback* RenderSemanticsGestureHandler::getOnLongPress() const {
+    return onLongPress;
+}
+
+void RenderSemanticsGestureHandler::setOnLongPress(GestureLongPressCallback* value) {
+    if (onLongPress == value) {
+        return;
+    }
+    bool hadHandler = static_cast<bool>(onLongPress);
+    onLongPress = value;
+    if (static_cast<bool>(value) != hadHandler) {
+        markNeedsSemanticsUpdate();
+    }
+}
+
+GestureDragUpdateCallback* RenderSemanticsGestureHandler::getOnHorizontalDragUpdate() const {
+    return onHorizontalDragUpdate;
+}
+
+void RenderSemanticsGestureHandler::setOnHorizontalDragUpdate(GestureDragUpdateCallback* value) {
+    if (onHorizontalDragUpdate == value) {
+        return;
+    }
+    bool hadHandler = static_cast<bool>(onHorizontalDragUpdate);
+    onHorizontalDragUpdate = value;
+    if (static_cast<bool>(value) != hadHandler) {
+        markNeedsSemanticsUpdate();
+    }
+}
+
+GestureDragUpdateCallback* RenderSemanticsGestureHandler::getOnVerticalDragUpdate() const {
+    return onVerticalDragUpdate;
+}
+
+void RenderSemanticsGestureHandler::setOnVerticalDragUpdate(GestureDragUpdateCallback* value) {
+    if (onVerticalDragUpdate == value) {
+        return;
+    }
+    bool hadHandler = static_cast<bool>(onVerticalDragUpdate);
+    onVerticalDragUpdate = value;
+    if (static_cast<bool>(value) != hadHandler) {
+        markNeedsSemanticsUpdate();
+    }
+}
+
+void RenderSemanticsGestureHandler::describeSemanticsConfiguration(SemanticsConfiguration& config) {
+    RenderProxyBoxWithHitTestBehavior::describeSemanticsConfiguration(config);
+
+    if (onTap && isValidAction(SemanticsAction::tap)) {
+        config.setOnTap(onTap ? std::optional<VoidCallback>(*onTap) : std::nullopt);
+    }
+    if (onLongPress && isValidAction(SemanticsAction::longPress)) {
+        config.setOnLongPress(onLongPress ? std::optional<VoidCallback>(*onLongPress) : std::nullopt);
+    }
+    if (onHorizontalDragUpdate) {
+        if (isValidAction(SemanticsAction::scrollRight)) {
+            RenderSemanticsGestureHandler handler;
+            auto onScrollRight = [&handler]() { handler.performSemanticScrollRight(); };
+            config.setOnScrollRight(onScrollRight);
+        }
+        if (isValidAction(SemanticsAction::scrollLeft)) {
+            RenderSemanticsGestureHandler handler;
+            auto onScrollLeft = [&handler]() { handler.performSemanticScrollLeft(); };
+            config.setOnScrollLeft(onScrollLeft);
+        }
+    }
+    if (onVerticalDragUpdate) {
+        if (isValidAction(SemanticsAction::scrollUp)) {
+            RenderSemanticsGestureHandler handler;
+            auto onScrollUp = [&handler]() { handler.performSemanticScrollUp(); };
+            config.setOnScrollUp(onScrollUp);
+        }
+        if (isValidAction(SemanticsAction::scrollDown)) {
+            RenderSemanticsGestureHandler handler;
+            auto onScrollDown = [&handler]() { handler.performSemanticScrollDown(); };
+            config.setOnScrollDown(onScrollDown);
+        }
+    }
+}
+
+bool RenderSemanticsGestureHandler::isValidAction(SemanticsAction action) const {
+    auto it = std::find(validActions.begin(), validActions.end(), std::make_shared<SemanticsAction>(action));
+    return validActions.empty() || (it != validActions.end());
+}
+
+void RenderSemanticsGestureHandler::performSemanticScrollLeft() {
+    if (onHorizontalDragUpdate != nullptr) {
+        RenderBox renderBox;
+        double width = renderBox.getSize().width();
+        double height = renderBox.getSize().height();
+        const double primaryDelta = width * (-scrollFactor);
+        (*onHorizontalDragUpdate)(
+            DragUpdateDetails(
+                std::nullopt,
+                Offset(primaryDelta, 0.0),
+                primaryDelta,
+                localToGlobal(Offset(width / 2.0, height / 2.0))
+            )
+        );
+    }
+}
+
+void RenderSemanticsGestureHandler::performSemanticScrollRight() {
+    if (onHorizontalDragUpdate) {
+        RenderBox renderBox;
+        double width = renderBox.getSize().width();
+        double height = renderBox.getSize().height();
+        const double primaryDelta = width * scrollFactor;
+        (*onHorizontalDragUpdate)(
+            DragUpdateDetails(
+                std::nullopt,
+                Offset(primaryDelta, 0.0),
+                primaryDelta,
+                localToGlobal(Offset(width / 2.0, height / 2.0))
+            )
+        );
+    }
+}
+
+void RenderSemanticsGestureHandler::performSemanticScrollUp() {
+    if (onVerticalDragUpdate) {
+        RenderBox renderBox;
+        double width = renderBox.getSize().width();
+        double height = renderBox.getSize().height();
+        const double primaryDelta = height * (-scrollFactor);
+        (*onVerticalDragUpdate)(
+            DragUpdateDetails(
+                std::nullopt,
+                Offset(0.0, primaryDelta),
+                primaryDelta,
+                localToGlobal(Offset(width / 2.0, height / 2.0))
+            )
+        );
+    }
+}
+
+void RenderSemanticsGestureHandler::performSemanticScrollDown() {
+    if (onVerticalDragUpdate) {
+        RenderBox renderBox;
+        double width = renderBox.getSize().width();
+        double height = renderBox.getSize().height();
+        const double primaryDelta = height * scrollFactor;
+        (*onVerticalDragUpdate)(
+            DragUpdateDetails(
+                std::nullopt,
+                Offset(0.0, primaryDelta),
+                primaryDelta,
+                localToGlobal(Offset(width / 2.0, height / 2.0))
+            )
+        );
+    }
+}
+
+void RenderSemanticsGestureHandler::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    RenderProxyBoxWithHitTestBehavior::debugFillProperties(properties);
+    std::vector<std::string> gestures;
+    if (onTap) gestures.push_back("tap");
+    if (onLongPress) gestures.push_back("long press");
+    if (onHorizontalDragUpdate) gestures.push_back("horizontal scroll");
+    if (onVerticalDragUpdate) gestures.push_back("vertical scroll");
+
+    if (gestures.empty()) {
+        gestures.push_back("<none>");
+    }
+
+    // [TODO] IterableProperty中使用std::any的地方会报错
+    // properties->add(std::make_shared<IterableProperty<std::string>>("gestures", gestures));
+}
+} // namespace keels

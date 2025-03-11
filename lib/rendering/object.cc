@@ -633,10 +633,9 @@ std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
     return nodes;
 }
 
-// [TODO] DiagnosticPropertiesBuilder in foudation
-void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
-    // [TODO] super.debugFillProperties(properties);
-    // properties.add(std::make_shared<DiagnosticsProperty<RenderObject>>(
+void PipelineOwner::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    DiagnosticableTreeMixin::debugFillProperties(properties);
+    // properties->add(std::make_shared<DiagnosticsProperty<RenderObject>>(
     //     "rootNode", 
     //     _rootNode,
     //     nullptr

@@ -1,14 +1,20 @@
-#ifndef RENDER_PROXY_BOX_H
-#define RENDER_PROXY_BOX_H
+#ifndef FLUTTER_LIB_RENDERING_PROXY_BOX_H
+#define FLUTTER_LIB_RENDERING_PROXY_BOX_H
 
-
-#include "box.h"
-#include "object.h"
+#include <cstdint>
+#include <vector>
+#include <string>
 #include <memory>
 #include <optional>
-
-#include "flutter/lib/painting/imageProvider.h"
+#include <unordered_set>
+#include "flutter/lib/gestures/drag_details.h"
+#include "flutter/lib/gestures/long_press.h"
+#include "flutter/lib/gestures/tap.h"
 #include "flutter/lib/painting/decoration.h"
+#include "flutter/lib/painting/imageProvider.h"
+#include "flutter/lib/rendering/box.h"
+#include "flutter/lib/rendering/object.h"
+#include "flutter/lib/ui/semantics.h"
 
 namespace keels {
 
@@ -172,7 +178,7 @@ public:
     void dispose() override;
     bool hitTestSelf(const Offset& position) override;
     void paint(PaintingContext& context, const Offset& offset) override;
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 private:
     std::shared_ptr<Decoration> _decoration;
@@ -203,13 +209,103 @@ public:
     Size _computeDryLayout(const BoxConstraints& constraints);
 
     void debugPaintSize(PaintingContext& context, const Offset& offset);
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 private:
     BoxConstraints _additionalConstraints;
     bool debugPaintSizeHelper(PaintingContext& context, const Offset& offset);
 };
 
-}
+// How to behave during hit tests.
+enum class HitTestBehavior {
+    // Targets that defer to their children receive events within their bounds
+    // only if one of their children is hit by the hit test.
+    DeferToChild,
+  
+    // Opaque targets can be hit by hit tests, causing them to both receive
+    // events within their bounds and prevent targets visually behind them from
+    // also receiving events.
+    Opaque,
+  
+    // Translucent targets both receive events within their bounds and permit
+    // targets visually behind them to also receive events.
+    Translucent,
+};
+  
+// A RenderProxyBox subclass that allows you to customize the hit-testing behavior.
+class RenderProxyBoxWithHitTestBehavior : public RenderProxyBox {
+public:
+    RenderProxyBoxWithHitTestBehavior(
+        HitTestBehavior behavior = HitTestBehavior::DeferToChild,
+        std::shared_ptr<RenderBox> child = nullptr
+    ) : RenderProxyBox(child), behavior(behavior) {}
+    ~RenderProxyBoxWithHitTestBehavior() {}
+    
+    bool hitTest(BoxHitTestResult& result, const Offset& position) override;
+    bool hitTestSelf(const Offset& position) override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
+private:
+    HitTestBehavior behavior;
+};
 
-#endif
+// Listens for the specified gestures from the semantics server (e.g.an accessibility tool).
+class RenderSemanticsGestureHandler : public RenderProxyBoxWithHitTestBehavior {
+public:
+     RenderSemanticsGestureHandler(
+        std::shared_ptr<RenderBox> child = nullptr,
+        GestureTapCallback* onTap = nullptr,
+        GestureLongPressCallback* onLongPress = nullptr,
+        GestureDragUpdateCallback* onHorizontalDragUpdate = nullptr,
+        GestureDragUpdateCallback* onVerticalDragUpdate = nullptr,
+        double scrollFactor = 0.8,
+        HitTestBehavior behavior = HitTestBehavior::DeferToChild
+    ) : RenderProxyBoxWithHitTestBehavior(behavior, child),
+        onTap(onTap),
+        onLongPress(onLongPress),
+        onHorizontalDragUpdate(onHorizontalDragUpdate),
+        onVerticalDragUpdate(onVerticalDragUpdate),
+        scrollFactor(scrollFactor) {
+        assert(scrollFactor != 0);
+    }
+
+    const std::unordered_set<std::shared_ptr<SemanticsAction>>& getValidActions() const;
+    void setValidActions(const std::unordered_set<std::shared_ptr<SemanticsAction>>& value);
+
+    // Called when the user taps on the render object.
+    GestureTapCallback* getOnTap() const;
+    void setOnTap(GestureTapCallback* value);
+
+    // Called when the user presses on the render object for a long period of time.
+    GestureLongPressCallback* getOnLongPress() const;
+    void setOnLongPress(GestureLongPressCallback* value);
+
+    // Called when the user scrolls to the left or to the right.
+    GestureDragUpdateCallback* getOnHorizontalDragUpdate() const;
+    void setOnHorizontalDragUpdate(GestureDragUpdateCallback* value);
+
+    // Called when the user scrolls up or down.
+    GestureDragUpdateCallback* getOnVerticalDragUpdate() const;
+    void setOnVerticalDragUpdate(GestureDragUpdateCallback* value);
+
+    // The fraction of the dimension of this render box to use when scrolling. 
+    // For example, if this is 0.8 and the box is 200 pixels wide, then when a left-scroll action is 
+    // received from the accessibility system, it will translate into a 160 pixel leftwards drag.
+    void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
+
+private:
+    std::unordered_set<std::shared_ptr<SemanticsAction>> validActions;
+    GestureTapCallback* onTap = nullptr;
+    GestureLongPressCallback* onLongPress = nullptr;
+    GestureDragUpdateCallback* onHorizontalDragUpdate = nullptr;
+    GestureDragUpdateCallback* onVerticalDragUpdate = nullptr;
+    double scrollFactor;
+    bool isValidAction(SemanticsAction action) const;
+    void performSemanticScrollLeft();
+    void performSemanticScrollRight();
+    void performSemanticScrollUp();
+    void performSemanticScrollDown();
+};
+}  // namespace keels
+
+#endif // FLUTTER_LIB_RENDERING_PROXY_BOX_H
