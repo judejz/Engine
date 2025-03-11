@@ -214,7 +214,7 @@ SliverGeometry SliverGeometry::copyWith(std::optional<double> scrollExtent,
                           crossAxisExtent.value_or(crossAxisExtent_), hasVisualOverflow.value_or(hasVisualOverflow_));
 }
 
-const SliverGeometry SliverGeometry::zero = SliverGeometry();
+std::shared_ptr<SliverGeometry> SliverGeometry::zero = std::make_shared<SliverGeometry>();
 
 SliverHitTestResult::SliverHitTestResult() : HitTestResult() {}
 
@@ -364,6 +364,16 @@ Size RenderSliver::getAbsoluteSize() const
         case AxisDirection::RIGHT:
             return Size{getGeometry()->paintExtent(), sliverConstraints->crossAxisExtent};
     }
+}
+
+std::string SliverLogicalParentData::toString() const {
+    std::string str = "layoutOffset=";
+    if (!layoutOffset.has_value()) {
+        str += "None";
+    } else {
+        str += std::to_string(layoutOffset.value());
+    }
+    return str;
 }
 
 } // namespace keels

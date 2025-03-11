@@ -43,6 +43,10 @@ bool isRenderBox(RenderObjectKind kind);
 enum class ParentDataKind : uint8_t {
     OBJECT,
     BOX,
+    SLIVERLOGICAL,
+    SLIVERLOGICALCONTAINER,
+    SLIVERMULTIBOXADAPTOR,
+    KEEPALIVEPARENTDATAMIXIN,
 };
 
 class Constraints {
@@ -765,7 +769,7 @@ public:
  
         FinallyGuard guard(_doingThisLayoutWithCallback); 
 
-        const auto* p = dynamic_cast<const T*>(constraints().get()); 
+        const auto* p = static_cast<const T*>(constraints().get()); 
         assert(p != nullptr);
         assert(getOwner() != nullptr);
         getOwner()->_enableMutationsToDirtySubtrees([&]() { 
@@ -999,7 +1003,7 @@ public:
     void _marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp = false); 
  
     // // void visitChildrenForSemantics(RenderObjectVisitor visitor); 
-    void visitChildrenForSemantics(RenderObjectVisitor visitor); 
+    virtual void visitChildrenForSemantics(RenderObjectVisitor visitor); 
  
     // // void assembleSemanticsNode( 
     // //   SemanticsNode node, 
@@ -1519,7 +1523,7 @@ public:
     ///
     /// If `after` is null, then this inserts the child at the start of the list,
     /// and the child becomes the new [firstChild].
-    void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+    virtual void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
         // [TODO] : assert需要进一步修改
         // assert(child.get() != this && "A RenderObject cannot be inserted into itself.");
         // assert(after.get() != this && "A RenderObject cannot be both parent and sibling.");
@@ -1549,15 +1553,15 @@ public:
     /// Remove this child from the child list.
     ///
     /// Requires the child to be present in the child list.
-    void remove(std::shared_ptr<ChildType> child) {
+    virtual void remove(std::shared_ptr<ChildType> child) {
         _removeFromChildList(child);
-        dropChild(child);
+        this->dropChild(child);
     }
 
     /// Remove all children from this render object's child list.
     ///
     /// More efficient than removing them individually.
-    void removeAll() {
+    virtual void removeAll() {
         std::shared_ptr<ChildType> child = _firstChild;
         while (child) {
             std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
@@ -1565,7 +1569,7 @@ public:
             childParentData->previousSibling = nullptr;
             childParentData->nextSibling = nullptr;
             
-            dropChild(child.get());
+            this->dropChild(child);
             child = next;
         }
         _firstChild = nullptr;
@@ -1578,9 +1582,10 @@ public:
     /// More efficient than removing and re-adding the child. Requires the child
     /// to already be in the child list at some position. Pass null for `after` to
     /// move the child to the start of the child list.
-    void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
-        assert(child.get() != this);
-        assert(after.get() != this);
+    virtual void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+        // [TODO]: 类型不匹配
+        // assert(child.get() != this);
+        // assert(after.get() != this);
         assert(child != after);
         assert(child->getParent() == this);
         

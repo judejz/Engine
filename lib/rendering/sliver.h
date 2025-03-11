@@ -379,7 +379,7 @@ public:
                             std::optional<double> cacheExtent) const;
 
     /// A sliver that occupies no space at all.
-    static const SliverGeometry zero;
+    static std::shared_ptr<SliverGeometry> zero;
 
     /// The (estimated) total scrollable extent that this sliver has content for.
     ///
@@ -894,7 +894,7 @@ protected:
     /// sliver's zero scroll offset.
     ///
     /// Calling this for a child that is not visible is not valid.
-    virtual double childMainAxisPosition(const RenderObject &child)
+    virtual double childMainAxisPosition(const std::shared_ptr<RenderObject> &child)
     {
         assert(false && "RenderSliver subclass must implement childMainAxisPosition");
         return 0.0;
@@ -977,5 +977,130 @@ private:
     std::shared_ptr<SliverGeometry> geometry_;
 };
 
+/// Parent data structure used by parents of slivers that position their
+/// children using layout offsets.
+///
+/// This data structure is optimized for fast layout. It is best used by parents
+/// that expect to have many children whose relative positions don't change even
+/// when the scroll offset does.
+class SliverLogicalParentData : public ParentData {
+public:
+    ParentDataKind getParengDataKind() override { return ParentDataKind::SLIVERLOGICAL; }
+    /// The position of the child relative to the zero scroll offset.
+    ///
+    /// The number of pixels from the zero scroll offset of the parent sliver
+    /// (the line at which its [SliverConstraints.scrollOffset] is zero) to the
+    /// side of the child closest to that offset. A [layoutOffset] can be null
+    /// when it cannot be determined. The value will be set after layout.
+    ///
+    /// In a typical list, this does not change as the parent is scrolled.
+    ///
+    /// Defaults to null.
+    std::optional<double> layoutOffset = std::nullopt;
+
+    std::string toString() const override;
+};
+
+/// Mixin for [RenderSliver] subclasses that provides some utility functions.
+template<typename SuperClass>
+class RenderSliverHelpers : public SuperClass {
+// mixin RenderSliverHelpers implements RenderSliver
+public:
+    /// Utility function for [hitTestChildren] for use when the children are
+    /// [RenderBox] widgets.
+    ///
+    /// This function takes care of converting the position from the sliver
+    /// coordinate system to the Cartesian coordinate system used by [RenderBox].
+    ///
+    /// This function relies on [childMainAxisPosition] to determine the position of
+    /// child in question.
+    ///
+    /// Calling this for a child that is not visible is not valid.
+    bool hitTestBoxChild(
+        BoxHitTestResult& result, RenderBox& child, double mainAxisPosition, double crossAxisPosition)
+    {
+        auto sliverConstraints = std::static_pointer_cast<const SliverConstraints>(this->constraints());
+        const bool rightWayUp = _getRightWayUp(*sliverConstraints);
+        double delta = this->childMainAxisPosition(std::make_shared<RenderObject>(child));  // RenderSliver
+        const double crossAxisDelta = this->childCrossAxisPosition(child); // RenderSliver
+        double absolutePosition = mainAxisPosition - delta;
+        const double absoluteCrossAxisPosition = crossAxisPosition - crossAxisDelta;
+        Offset paintOffset, transformedPosition;
+    
+        switch (sliverConstraints->getAxis()) {
+            case Axis::HORIZONTAL:
+                if (!rightWayUp) {
+                    absolutePosition = child.getSize().width() - absolutePosition;
+                    delta = this->getGeometry()->paintExtent() - child.getSize().width() - delta;
+                }
+                paintOffset = Offset(delta, crossAxisDelta);
+                transformedPosition = Offset(absolutePosition, absoluteCrossAxisPosition);
+                break;
+            case Axis::VERTICAL:
+                if (!rightWayUp) {
+                    absolutePosition = child.getSize().height() - absolutePosition;
+                    delta = this->getGeometry()->paintExtent() - child.getSize().height() - delta;
+                }
+                paintOffset = Offset(crossAxisDelta, delta);
+                transformedPosition = Offset(absoluteCrossAxisPosition, absolutePosition);
+                break;
+            default:
+                break;
+        }
+        
+        return result.addWithOutOfBandPosition(
+            std::make_shared<Offset>(paintOffset), nullptr, nullptr,
+            [&](BoxHitTestResult& res) {
+                return child.hitTest(res, transformedPosition);
+            }
+        );
+    }
+
+    /// Utility function for [applyPaintTransform] for use when the children are
+    /// [RenderBox] widgets.
+    ///
+    /// This function turns the value returned by [childMainAxisPosition] and
+    /// [childCrossAxisPosition] for the child in question into a translation that
+    /// it then applies to the given matrix.
+    ///
+    /// Calling this for a child that is not visible is not valid.
+    void applyPaintTransformForBoxChild(const RenderBox& child, Matrix4& transform) {
+        auto sliverConstraints = std::static_pointer_cast<const SliverConstraints>(this->constraints());
+        const bool rightWayUp = _getRightWayUp(*sliverConstraints);
+        double delta = this->childMainAxisPosition(std::make_shared<RenderObject>(child));
+        const double crossAxisDelta = this->childCrossAxisPosition(child);
+
+        switch (sliverConstraints->getAxis()) {
+            case Axis::HORIZONTAL:
+                if (!rightWayUp) {
+                    delta = this->getGeometry()->paintExtent() - child.getSize().width() - delta;
+                }
+                transform.translate(delta, crossAxisDelta);
+                break;
+            case Axis::VERTICAL:
+                if (!rightWayUp) {
+                    delta = this->getGeometry()->paintExtent() - child.getSize().height() - delta;
+                }
+                transform.translate(crossAxisDelta, delta);
+                break;
+            default:
+                break;
+        }
+    }
+
+protected:
+    /// Determines if the current layout is "right way up" (not reversed).
+    bool _getRightWayUp(const SliverConstraints& constraints) {
+        const bool reversed = axisDirectionIsReversed(constraints.axisDirection);
+        switch (constraints.growthDirection) {
+            case GrowthDirection::FORWARD:
+                return !reversed;
+            case GrowthDirection::REVERSE:
+                return reversed;
+            default:
+                break;
+        }
+    }
+};
 } // namespace keels
 #endif // SLIVER_H
