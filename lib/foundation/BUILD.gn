@@ -134,6 +134,7 @@ if (enable_unittests) {
 
     if (is_debug) {
       sources += [
+        "diagnostics_unittest.cc",
         "debug_unittest.cc"
       ]
     }

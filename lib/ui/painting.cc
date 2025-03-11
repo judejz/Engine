@@ -329,6 +329,10 @@ std::string Color::toString() const {
   return oss.str();
 }
 
+std::string Color::getType() const {
+  return "Color";
+}
+
 bool Paint::operator==(const Paint& other) const {
   auto shader = _objects[_kShaderIndex];
   auto otherShader = other._objects[_kShaderIndex];

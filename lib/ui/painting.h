@@ -245,6 +245,8 @@ class Color {
   size_t hashCode() const;
   std::string toString() const;
 
+  std::string getType() const;
+
  private:
   int32_t value{0};  // 32-bit ARGB value
   static double hue2rgb(double p, double q, double t);

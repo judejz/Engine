@@ -1054,7 +1054,7 @@ void RenderParagraph::_layoutTextWithConstraints(const BoxConstraints& constrain
 VoidCallback RenderParagraph::_createShowOnScreenFor(std::shared_ptr<Key> key) {
     return [this, key]() {
         auto node = _cachedChildNodes.at(key);
-        showOnScreen(shared_from_this(), node->getRect());
+        showOnScreen(std::enable_shared_from_this<RenderObject>::shared_from_this(), node->getRect());
     };
 }
 
@@ -1692,7 +1692,7 @@ SelectionResult _SelectableFragment::_handleGranularlyExtendSelection(
             newPosition = *_moveToTextBoundaryAtDirection(
                 std::make_shared<TextPosition>(targetedEdge), 
                 forward, 
-                std::make_shared<LineBoundary>(shared_from_this()));
+                std::make_shared<LineBoundary>(std::enable_shared_from_this<_SelectableFragment>::shared_from_this()));
             result = SelectionResult::END;
             break;
         }

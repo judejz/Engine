@@ -476,6 +476,11 @@ bool Rect::operator==(const Rect& other) const {
          other.bottom == bottom;
 }
 
+bool Rect::operator!=(const Rect& other) const {
+  return other.left != left || other.top != top || other.right != right ||
+         other.bottom != bottom;
+}
+
 size_t Rect::hashCode() const {
   return std::hash<double>()(left) ^ std::hash<double>()(top) ^
          std::hash<double>()(right) ^ std::hash<double>()(bottom);
