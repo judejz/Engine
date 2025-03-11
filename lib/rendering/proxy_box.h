@@ -268,7 +268,7 @@ public:
         assert(scrollFactor != 0);
     }
 
-    std::unordered_set<std::shared_ptr<SemanticsAction>> getValidActions() const;
+    const std::unordered_set<std::shared_ptr<SemanticsAction>>& getValidActions() const;
     void setValidActions(const std::unordered_set<std::shared_ptr<SemanticsAction>>& value);
 
     // Called when the user taps on the render object.

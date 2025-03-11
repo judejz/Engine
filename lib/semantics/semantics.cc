@@ -190,7 +190,7 @@ void SemanticsConfiguration::setSortKey(std::shared_ptr<SemanticsSortKey> value)
     _hasBeenAnnotated = true;
 }
 
-void SemanticsConfiguration::addAction(SemanticsAction action, SemanticsActionHandler handler) {
+void SemanticsConfiguration::addAction(SemanticsAction action, SemanticsActionHandler& handler) {
     assert(handler != nullptr);
     // [TODO] _actions定义为map类型报错
     // _actions[action] = handler;
