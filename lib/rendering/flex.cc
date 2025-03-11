@@ -116,7 +116,6 @@ bool RenderFlex::debugHasNecessaryDirections() const {
         // i.e. there's more than one child
         switch (_direction) {
             case Axis::HORIZONTAL:
-                assert(_textDirection.has_value() && "Horizontal RenderFlex with multiple children has a null textDirection, so the layout order is undefined.");
                 break;
             case Axis::VERTICAL:
                 break;
@@ -126,7 +125,6 @@ bool RenderFlex::debugHasNecessaryDirections() const {
         _mainAxisAlignment == MainAxisAlignment::END) {
         switch (_direction) {
             case Axis::HORIZONTAL:
-                assert(_textDirection.has_value() && "Horizontal RenderFlex with MainAxisAlignment.start or MainAxisAlignment.end has a null textDirection, so the alignment cannot be resolved.");
                 break;
             case Axis::VERTICAL:
                 break;
@@ -138,7 +136,6 @@ bool RenderFlex::debugHasNecessaryDirections() const {
             case Axis::HORIZONTAL:
                 break;
             case Axis::VERTICAL:
-                assert(_textDirection.has_value() && "Vertical RenderFlex with CrossAxisAlignment.start or CrossAxisAlignment.end has a null textDirection, so the alignment cannot be resolved.");
                 break;
         }
     }

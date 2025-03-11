@@ -5,6 +5,7 @@
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/immutable_buffer.h"
 #include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/capsule_stream.h"
 
 TEST(UI_TEST, validateSceneBuilderAndScene) {
   auto builder = ::flutter::SceneBuilder::Create();
@@ -88,4 +89,19 @@ TEST(UI_TEST, AysnTast1) {
   ASSERT_TRUE(r1.get()==10);
   r2.get();
   ASSERT_TRUE(val==100);
+}
+
+TEST(UI_TEST, StreamTest) {
+  keels::CapsuleStreamController<int32_t> cs;
+  auto &stream = cs.stream;
+  int sum = 0;
+  bool closed = false;
+  stream.listen([&sum](const int&d){ sum += d;}, nullptr, [&closed](){closed=true;});
+  for(int i=0;i<10;i++) {
+    cs.add(i);
+  }
+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  cs.close();
+  EXPECT_EQ(sum, 45);
+  EXPECT_TRUE(closed);
 }
