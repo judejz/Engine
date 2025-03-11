@@ -667,7 +667,7 @@ void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEn
     RenderObject::handleEvent(event, entry);
 }
 
-bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry<HitTestTarget>& entry) {
+bool RenderBox::debugHandleEvent(PointerEvent& event, const HitTestEntry<HitTestTarget>& entry) {
     // [TODO]: debug logic
     // assert([this, &event]() {
     //     if (debugPaintPointersEnabled) {

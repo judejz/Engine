@@ -981,7 +981,7 @@ public:
     ///
     /// If you call this for a [PointerDownEvent], make sure you also call it for
     /// the corresponding [PointerUpEvent] or [PointerCancelEvent].
-    bool debugHandleEvent(PointerEvent& event, HitTestEntry<HitTestTarget>& entry);
+    bool debugHandleEvent(PointerEvent& event, const HitTestEntry<HitTestTarget>& entry);
 
     /// In debug mode, paints a border around this render box.
     ///
