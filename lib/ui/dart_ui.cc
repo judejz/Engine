@@ -57,24 +57,6 @@ typedef CanvasPathMeasure PathMeasure;
 typedef CanvasGradient Gradient;
 typedef CanvasPath Path;
 
-#ifdef IMPELLER_ENABLE_3D
-
-#define FFI_FUNCTION_LIST_3D(V) \
-  V(SceneNode::Create)          \
-  V(SceneShader::Create)
-
-#define FFI_METHOD_LIST_3D(V)        \
-  V(SceneNode, initFromAsset)        \
-  V(SceneNode, initFromTransform)    \
-  V(SceneNode, AddChild)             \
-  V(SceneNode, SetTransform)         \
-  V(SceneNode, SetAnimationState)    \
-  V(SceneNode, SeekAnimation)        \
-  V(SceneShader, SetCameraTransform) \
-  V(SceneShader, Dispose)
-
-#endif  // IMPELLER_ENABLE_3D
-
 #define FFI_FUNCTION_INSERT(FUNCTION)           \
   g_function_dispatchers.insert(std::make_pair( \
       std::string_view(#FUNCTION),              \
@@ -99,10 +81,7 @@ void* ResolveFfiNativeFunction(const char* name, uintptr_t args) {
 }
 
 void InitDispatcherMap() {
-#ifdef IMPELLER_ENABLE_3D
-  FFI_FUNCTION_LIST_3D(FFI_FUNCTION_INSERT)
-  FFI_METHOD_LIST_3D(FFI_METHOD_INSERT)
-#endif  // IMPELLER_ENABLE_3D
+  return;
 }
 
 }  // anonymous namespace

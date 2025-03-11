@@ -15,6 +15,9 @@
 
 #include "third_party/tonic/dart_library_natives.h"
 
+namespace keels {
+class SceneNodeValue;
+}
 namespace flutter {
 
 class SceneShader;
@@ -35,16 +38,16 @@ class SceneNode : public RefCountedDartWrappable<SceneNode> {
   SceneNode();
   ~SceneNode() override;
 
-  static void Create(Dart_Handle wrapper);
+  static fml::RefPtr<SceneNode> Create();
 
   std::string initFromAsset(const std::string& asset_name,
-                            Dart_Handle completion_callback_handle);
+                            std::function<void()> completion_callback_handle);
 
-  void initFromTransform(const tonic::Float64List& matrix4);
+  void initFromTransform(const std::vector<double>& matrix4);
 
-  void AddChild(Dart_Handle scene_node_handle);
+  void AddChild(fml::RefPtr<SceneNode> sceneNode);
 
-  void SetTransform(const tonic::Float64List& matrix4);
+  void SetTransform(const std::vector<double>& matrix4);
 
   void SetAnimationState(const std::string& animation_name,
                          bool playing,
@@ -55,6 +58,17 @@ class SceneNode : public RefCountedDartWrappable<SceneNode> {
   void SeekAnimation(const std::string& animation_name, double time);
 
   fml::RefPtr<SceneNode> node(Dart_Handle shader);
+
+  static std::shared_ptr<::keels::SceneNodeValue> fromAsset(
+      const std::string& assetKey);
+
+  static ::keels::SceneNodeValue fromTransform(
+      const std::vector<double> matrix4);
+
+  static std::future<void> _reinitializeScene(const std::string& assetKey);
+
+  static std::unordered_map<std::string, std::weak_ptr<::keels::SceneNodeValue>>
+      _ipsceneRegistry;
 
  private:
   std::shared_ptr<impeller::scene::Node> node_;

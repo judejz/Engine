@@ -15,6 +15,7 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
 
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "impeller/core/runtime_types.h"
 #include "third_party/skia/include/core/SkString.h"
 #include "third_party/tonic/converter/dart_converter.h"
@@ -44,10 +45,11 @@ static std::string RuntimeStageBackendToString(
 std::string FragmentProgram::initFromAsset(const std::string& asset_name) {
   FML_TRACE_EVENT("flutter", "FragmentProgram::initFromAsset", "asset",
                   asset_name);
-  std::shared_ptr<AssetManager> asset_manager = UIDartState::Current()
-                                                    ->platform_configuration()
-                                                    ->client()
-                                                    ->GetAssetManager();
+  std::shared_ptr<AssetManager> asset_manager =
+      ::keels::PlatformDispatcher::instance()
+          .platformConfiguration()
+          ->client()
+          ->GetAssetManager();
   std::unique_ptr<fml::Mapping> data = asset_manager->GetAsMapping(asset_name);
   if (data == nullptr) {
     return std::string("Asset '") + asset_name + std::string("' not found");
@@ -61,7 +63,8 @@ std::string FragmentProgram::initFromAsset(const std::string& asset_name) {
            std::string("' does not contain any shader data.");
   }
 
-  auto backend = UIDartState::Current()->GetRuntimeStageBackend();
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  auto backend = context->runtime_stage_backend;
   auto runtime_stage = runtime_stages[backend];
   if (!runtime_stage) {
     std::ostringstream stream;
@@ -89,7 +92,7 @@ std::string FragmentProgram::initFromAsset(const std::string& asset_name) {
     }
   }
 
-  if (UIDartState::Current()->IsImpellerEnabled()) {
+  if (::keels::_impellerEnabled) {
     runtime_effect_ = DlRuntimeEffect::MakeImpeller(std::move(runtime_stage));
   } else {
     const auto& code_mapping = runtime_stage->GetCodeMapping();
@@ -106,25 +109,9 @@ std::string FragmentProgram::initFromAsset(const std::string& asset_name) {
     runtime_effect_ = DlRuntimeEffect::MakeSkia(result.effect);
   }
 
-  Dart_Handle ths = Dart_HandleFromWeakPersistent(dart_wrapper());
-  if (Dart_IsError(ths)) {
-    Dart_PropagateError(ths);
-  }
-  Dart_Handle result = Dart_SetField(ths, tonic::ToDart("_samplerCount"),
-                                     Dart_NewInteger(sampled_image_count));
-  if (Dart_IsError(result)) {
-    return "Failed to set sampler count for fragment program.";
-  }
-
   size_t rounded_uniform_bytes =
       (other_uniforms_bytes + sizeof(float) - 1) & ~(sizeof(float) - 1);
   size_t float_count = rounded_uniform_bytes / sizeof(float);
-
-  result = Dart_SetField(ths, tonic::ToDart("_uniformFloatCount"),
-                         Dart_NewInteger(float_count));
-  if (Dart_IsError(result)) {
-    return "Failed to set uniform float count for fragment program.";
-  }
 
   return "";
 }
