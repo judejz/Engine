@@ -1218,8 +1218,6 @@ namespace keels {
             );
     }
 
-    void Diagnosticable::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
-
     // DiagnosticableTree
     std::string DiagnosticableTree::toStringShallow(const std::string& joiner, DiagnosticLevel minLevel) {
         std::optional<std::string> shallowString;
@@ -1333,8 +1331,6 @@ namespace keels {
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticableTreeMixin::debugDescribeChildren() {
         return {};
     }
-
-    void DiagnosticableTreeMixin::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
     // DiagnosticsBlock
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticsBlock::getChildren() {

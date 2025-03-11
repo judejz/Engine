@@ -213,8 +213,8 @@ class TextStyle : public Diagnosticable {
   std::string toStringShort() const;
 
   // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-  void debugFillProperties(DiagnosticPropertiesBuilder& properties,
-                           const std::string &prefix);
+  // [TODO] prefix是可选参数
+  void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
  private:
   bool inherit;

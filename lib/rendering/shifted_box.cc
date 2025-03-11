@@ -201,13 +201,13 @@ void RenderPadding::performLayout() {
 //     }());
 // }
 
-void RenderPadding::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+void RenderPadding::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderShiftedBox::debugFillProperties(properties);
-    properties.add(std::make_shared<DiagnosticsProperty<EdgeInsets>>(
+    properties->add(std::make_shared<DiagnosticsProperty<EdgeInsets>>(
         "padding", 
         _padding
     ));
-    properties.add(std::make_shared<EnumProperty<TextDirection>>(
+    properties->add(std::make_shared<EnumProperty<TextDirection>>(
         "textDirection", 
         _textDirection,
         nullptr
@@ -272,13 +272,13 @@ void RenderAligningShiftedBox::alignChild() {
     // childParentData->offset = _resolvedAlignment->alongOffset(getSize() - _child->getSize());
 }
 
-void RenderAligningShiftedBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+void RenderAligningShiftedBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderShiftedBox::debugFillProperties(properties);
-    properties.add(std::make_shared<DiagnosticsProperty<Alignment>>(
+    properties->add(std::make_shared<DiagnosticsProperty<Alignment>>(
         "alignment", 
         _alignment
     ));
-    properties.add(std::make_shared<EnumProperty<TextDirection>>(
+    properties->add(std::make_shared<EnumProperty<TextDirection>>(
         "textDirection", 
         _textDirection,
         nullptr
@@ -438,14 +438,14 @@ void RenderPositionedBox::debugPaintSize(PaintingContext& context, const Offset&
     assert(debugPaintSizeHelper(context, offset));
 }
 
-void RenderPositionedBox::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
+void RenderPositionedBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderAligningShiftedBox::debugFillProperties(properties);
-    properties.add(std::make_shared<DoubleProperty>(
+    properties->add(std::make_shared<DoubleProperty>(
         "widthFactor", 
         _widthFactor,
         std::isnan(_heightFactor) ? "expand" : nullptr
     ));
-    properties.add(std::make_shared<DoubleProperty>(
+    properties->add(std::make_shared<DoubleProperty>(
         "heightFactor", 
         _heightFactor,
         std::isnan(_heightFactor) ? "expand" : nullptr

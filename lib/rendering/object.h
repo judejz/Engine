@@ -1,4 +1,5 @@
-#pragma once
+#ifndef FLUTTER_LIB_RENDERING_OBJECT_H
+#define FLUTTER_LIB_RENDERING_OBJECT_H
 #include <string>
 #include <functional>
 #include <cassert>
@@ -11,21 +12,21 @@
 #include <optional>
 #include <vector>
 #include <set>
-#include "layer.h"
-#include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/animation/curves.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/change_notifier.h"
+#include "flutter/lib/foundation/diagnostics.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
-#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/painting/clip.h"
+#include "flutter/lib/rendering/layer.h"
+#include "flutter/lib/scheduler/binding.h"
 #include "flutter/lib/semantics/binding.h"
 #include "flutter/lib/semantics/semantics.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/canvas.h"
-#include "flutter/lib/animation/curves.h"
-#include "flutter/lib/scheduler/binding.h"
 
 namespace keels {
 
@@ -381,8 +382,7 @@ private:
     std::shared_ptr<SemanticsHandle> ensureSemantics(std::function<void()> listener);
     std::set<PipelineOwner*> _children;
     std::vector<DiagnosticsNode*> debugDescribeChildren();
-    // TODO DiagnosticPropertiesBuilder
-    void debugFillProperties(DiagnosticPropertiesBuilder& properties);
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
     std::string _debugRootSuffixForTimelineEventNames();
 };
 
@@ -1992,3 +1992,4 @@ namespace std {
         }
     };
 } // namespace std
+#endif // FLUTTER_LIB_RENDERING_OBJECT_H

@@ -190,14 +190,51 @@ void SemanticsConfiguration::setSortKey(std::shared_ptr<SemanticsSortKey> value)
     _hasBeenAnnotated = true;
 }
 
+void SemanticsConfiguration::addAction(SemanticsAction action, SemanticsActionHandler& handler) {
+    assert(handler != nullptr);
+    // [TODO] _actions定义为map类型报错
+    // _actions[action] = handler;
+    _actionsAsBits |= action.getIndex();
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::addArgumentlessAction(SemanticsAction action, std::optional<VoidCallback> handler) {
+    assert(handler != nullptr);
+    // [TODO] 待实现
+    // addAction(action, [handler](std::any args) {
+    //     assert(!args.has_value());
+    //     handler();
+    // });
+}
+
 void SemanticsConfiguration::setOnTap(std::optional<VoidCallback> value) {
-    // TODO _addArgumentlessAction(SemanticsAction.tap, value!);
+    addArgumentlessAction(SemanticsAction::tap, value);
     _onTap = value;
 }
 
 void SemanticsConfiguration::setOnLongPress(std::optional<VoidCallback> value) {
-    // TODO _addArgumentlessAction(SemanticsAction.longPress, value!);
+    addArgumentlessAction(SemanticsAction::longPress, value);
     _onLongPress = value;
+}
+
+void SemanticsConfiguration::setOnScrollLeft(std::optional<VoidCallback> value) {
+    addArgumentlessAction(SemanticsAction::scrollLeft, value);
+    _onScrollLeft = value;
+}
+
+void SemanticsConfiguration::setOnScrollRight(std::optional<VoidCallback> value) {
+    addArgumentlessAction(SemanticsAction::scrollRight, value);
+    _onScrollRight = value;
+}
+
+void SemanticsConfiguration::setOnScrollUp(std::optional<VoidCallback> value) {
+    addArgumentlessAction(SemanticsAction::scrollUp, value);
+    _onScrollUp = value;
+}
+
+void SemanticsConfiguration::setOnScrollDown(std::optional<VoidCallback> value) {
+    addArgumentlessAction(SemanticsAction::scrollDown, value);
+    _onScrollDown = value;
 }
 
 void SemanticsConfiguration::setIsLink(bool value) {
