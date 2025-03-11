@@ -1,11 +1,11 @@
-#include "paragraph.h"
+#include "flutter/lib/rendering/paragraph.h"
 #include "flutter/lib/gestures/tap.h"
 #include "flutter/lib/gestures/multitap.h"
 #include "flutter/lib/gestures/long_press.h"
 #include "flutter/lib/painting/text_span.h"
-#include "debug.h"
+#include "flutter/lib/rendering/debug.h"
 #include "flutter/lib/painting/matrix_utils.h"
-#include "layout_helper.h"
+#include "flutter/lib/rendering/layout_helper.h"
 
 namespace keels {
 PlaceholderSpanIndexSemanticsTag::PlaceholderSpanIndexSemanticsTag(int64_t index)
@@ -1054,7 +1054,7 @@ void RenderParagraph::_layoutTextWithConstraints(const BoxConstraints& constrain
 VoidCallback RenderParagraph::_createShowOnScreenFor(std::shared_ptr<Key> key) {
     return [this, key]() {
         auto node = _cachedChildNodes.at(key);
-        showOnScreen(shared_from_this(), node->getRect());
+        showOnScreen(std::enable_shared_from_this<RenderObject>::shared_from_this(), node->getRect());
     };
 }
 
@@ -1692,7 +1692,7 @@ SelectionResult _SelectableFragment::_handleGranularlyExtendSelection(
             newPosition = *_moveToTextBoundaryAtDirection(
                 std::make_shared<TextPosition>(targetedEdge), 
                 forward, 
-                std::make_shared<LineBoundary>(shared_from_this()));
+                std::make_shared<LineBoundary>(std::enable_shared_from_this<_SelectableFragment>::shared_from_this()));
             result = SelectionResult::END;
             break;
         }

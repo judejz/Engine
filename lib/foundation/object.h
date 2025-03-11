@@ -5,7 +5,13 @@
 #include <memory>
 
 namespace keels {
-    // TODO not support RTTI, class should implement getType() func
+    template <typename T, typename = void>
+    struct supportGetType : std::false_type {};
+
+    template <typename T>
+    struct supportGetType<T, std::void_t<decltype(std::is_same_v<std::string, decltype(std::declval<T>().getType())>)>> 
+        : std::bool_constant<std::is_same_v<std::string, decltype(std::declval<T>().getType())>> {};
+
     template <typename T>
     std::string objectRuntimeType(const std::shared_ptr<T>& object, const std::string& optimizedValue) {
         if (!object) {
@@ -13,7 +19,9 @@ namespace keels {
         }
         std::string result = optimizedValue;
         assert([&](){
-            result = object->getType();
+            if constexpr (supportGetType<T>::value) {
+                result = object->getType();
+            }
             return true;
         }());
         return result;

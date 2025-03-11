@@ -1,10 +1,10 @@
 #ifndef FLUTTER_LIB_FOUNDATION_ASSERTIONS_H_
 #define FLUTTER_LIB_FOUNDATION_ASSERTIONS_H_
 
-#include "diagnostics.h"
-#include "basic_types.h"
-#include "stack_frame.h"
-#include "utils.h"
+#include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/foundation/basic_types.h"
+#include "flutter/lib/foundation/stack_frame.h"
+#include "flutter/lib/foundation/utils.h"
 
 #include <iostream>
 #include <string>
@@ -647,8 +647,8 @@ namespace keels {
                 return {};
             }
             
-            IterableFilter<std::string> filter = stackFilter.has_value()?stackFilter.value():FlutterError<T>::defaultStackFilter();
-            std::vector<std::string> frames = filter(split(FlutterError<T>::demangleStackTrace(stack), '\n'));
+            IterableFilter<std::string> filter = stackFilter.has_value()?stackFilter.value():FlutterError<T>::defaultStackFilter;
+            std::vector<std::string> frames = filter(split(FlutterError<T>::demangleStackTrace(stack)->toString(), '\n'));
     
             std::vector<std::shared_ptr<DiagnosticsNode>> result;
             for (const auto& frame : frames) {

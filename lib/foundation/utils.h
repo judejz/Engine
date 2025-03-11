@@ -10,6 +10,7 @@
 #include <sstream>
 #include <any>
 #include <map>
+#include <algorithm>
 
 
 // [TODO] All contents in this file are mocked. NEED TO REMOVE
@@ -19,7 +20,20 @@ namespace keels {
 
     std::string join(const std::vector<std::string>& list, const std::string& delimiter);
 
+    std::string trimRight(const std::string& str);
+
     std::pair<std::string, std::string> parseUriPath(const std::string& uriPath);
+     
+    template <typename T>
+    std::string describeEnum(const T& enumEntry) {
+        return "enum entry not support to string";
+    }
+
+    template <typename T, typename = void>
+    struct supportToString : std::false_type {};
+
+    template <typename T>
+    struct supportToString<T, std::void_t<decltype(std::declval<T>().toString())>> : std::true_type {};
 
     class Endian {
     public:

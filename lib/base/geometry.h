@@ -176,6 +176,7 @@ class Rect {
   static Rect lerp(const Rect* a, const Rect* b, double t);
 
   bool operator==(const Rect& other) const;
+  bool operator!=(const Rect& other) const;
   size_t hashCode() const;
   std::string toString() const;
 

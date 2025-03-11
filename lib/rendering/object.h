@@ -379,7 +379,7 @@ private:
     bool _debugSetParent(PipelineOwner* child, PipelineOwner* parent);
     std::shared_ptr<SemanticsHandle> ensureSemantics(std::function<void()> listener);
     std::set<PipelineOwner*> _children;
-    std::vector<DiagnosticsNode*> debugDescribeChildren();
+    std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren() override;
     void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
     std::string _debugRootSuffixForTimelineEventNames();
 };
@@ -1491,7 +1491,7 @@ public:
 
 template <typename SuperClass, typename ChildType, typename ParentDataType>
 class ContainerRenderObjectMixin : public SuperClass {
-    // static_assert(std::is_base_of_v<ContainerParentDataMixin<SuperClass, ChildType>, ParentDataType>, 
+    // static_assert(std::is_base_of_v<ContainerParentDataMixin<SuperClass, ChildType>, ParentDataType>,
     //               "ParentDataType must extend ContainerParentDataMixin<ChildType>");
     static_assert(std::is_base_of_v<RenderObject, ChildType>,
         "ChildType must be derived from RenderObject");

@@ -1,6 +1,6 @@
 #include <memory>
 #include <map>
-#include "object.h"
+#include "flutter/lib/rendering/object.h"
 #include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
 #include "flutter/lib/painting/clip.h"
@@ -653,8 +653,8 @@ void PipelineOwner::flushSemantics() {
     }
 }
 
-std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
-    std::vector<DiagnosticsNode*> nodes;
+std::vector<std::shared_ptr<DiagnosticsNode>> PipelineOwner::debugDescribeChildren() {
+    std::vector<std::shared_ptr<DiagnosticsNode>> nodes;
     for (auto child : _children) {
         // [TODO] toDiagnosticsNode in DiagnosticableTreeMixin
         // nodes.push_back(child->toDiagnosticsNode());
@@ -2065,7 +2065,7 @@ void RenderObject::showOnScreen(
 ) {
     if (dynamic_cast<RenderObject*>(getParent()) != nullptr) {
         getParent()->showOnScreen(
-            descendant ? descendant : shared_from_this(),
+            descendant ? descendant : std::enable_shared_from_this<RenderObject>::shared_from_this(),
             rect, duration, curve
         );
     }

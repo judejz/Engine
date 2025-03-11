@@ -1,4 +1,4 @@
-#include "shifted_box.h"
+#include "flutter/lib/rendering/shifted_box.h"
 
 namespace keels {
 double RenderShiftedBox::computeMinIntrinsicWidth(double height) {
@@ -210,7 +210,7 @@ void RenderPadding::debugFillProperties(const std::shared_ptr<DiagnosticProperti
     properties->add(std::make_shared<EnumProperty<TextDirection>>(
         "textDirection", 
         _textDirection,
-        nullptr
+        std::nullopt
     ));
 }
 
@@ -281,7 +281,7 @@ void RenderAligningShiftedBox::debugFillProperties(const std::shared_ptr<Diagnos
     properties->add(std::make_shared<EnumProperty<TextDirection>>(
         "textDirection", 
         _textDirection,
-        nullptr
+        std::nullopt
     ));
 }
 
