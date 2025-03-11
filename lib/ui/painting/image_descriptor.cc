@@ -45,9 +45,8 @@ fml::RefPtr<ImageDescriptor> ImageDescriptor::initEncoded(
     return nullptr;
   }
 
-  // This has to be valid because this method is called from Dart.
-  auto dart_state = UIDartState::Current();
-  auto registry = dart_state->GetImageGeneratorRegistry();
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  auto registry = context->image_generator_registry;
 
   if (!registry) {
     return nullptr;
