@@ -461,4 +461,61 @@ void RenderSemanticsGestureHandler::debugFillProperties(const std::shared_ptr<Di
     // [TODO] IterableProperty中使用std::any的地方会报错
     // properties->add(std::make_shared<IterableProperty<std::string>>("gestures", gestures));
 }
+
+void RenderPointerListener::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
+    assert(debugHandleEvent(*event, entry));
+    switch (event->getType())
+    {
+    case PointerEventType::kPointerDown:
+        if (onPointerDown) onPointerDown(static_cast<PointerDownEvent&>(*event));
+        break;
+    case PointerEventType::kPointerMove:
+        if (onPointerMove) onPointerMove(static_cast<PointerMoveEvent&>(*event));
+        break;
+    case PointerEventType::kPointerUp:
+        if (onPointerUp) onPointerUp(static_cast<PointerUpEvent&>(*event));
+        break;
+    case PointerEventType::kPointerHover:
+        if (onPointerHover) onPointerHover(static_cast<PointerHoverEvent&>(*event));
+        break;
+    case PointerEventType::kPointerCancel:
+        if (onPointerCancel) onPointerCancel(static_cast<PointerCancelEvent&>(*event));
+        break;
+    case PointerEventType::kPointerPanZoomStart:
+        if (onPointerPanZoomStart) onPointerPanZoomStart(static_cast<PointerPanZoomStartEvent&>(*event));
+        break;
+    case PointerEventType::kPointerPanZoomUpdate:
+        if (onPointerPanZoomUpdate) onPointerPanZoomUpdate(static_cast<PointerPanZoomUpdateEvent&>(*event));
+        break;
+    case PointerEventType::kPointerPanZoomEnd:
+        if (onPointerPanZoomEnd) onPointerPanZoomEnd(static_cast<PointerPanZoomEndEvent&>(*event));
+        break;
+    case PointerEventType::kPointerSignal:
+        if (onPointerSignal) onPointerSignal(static_cast<PointerSignalEvent&>(*event));
+        break;
+    default:
+        break;
+    }
+}
+
+using eventCallback = std::function<void(const PointerEvent&)>;
+void RenderPointerListener::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    RenderProxyBoxWithHitTestBehavior::debugFillProperties(properties);
+    properties->add(std::make_shared<FlagsSummary<eventCallback>>(
+        "listeners",
+        std::map<std::string, std::optional<eventCallback>>{
+            {"down", std::nullopt}, // [TODO] onPointerDown
+            {"move", std::nullopt}, // [TODO] onPointerMove
+            {"up", std::nullopt}, // [TODO] onPointerUp
+            {"hover", std::nullopt}, // [TODO] onPointerHover
+            {"cancel", std::nullopt}, // [TODO] onPointerCancel
+            {"panZoomStart", std::nullopt}, //[TODO] onPointerPanZoomStart
+            {"panZoomUpdate", std::nullopt}, // [TODO] onPointerPanZoomUpdate
+            {"panZoomEnd", std::nullopt}, // [TODO] onPointerPanZoomEnd
+            {"signal", std::nullopt}, // [TODO] onPointerSignal
+        },
+        std::nullopt
+    ));
+}
+
 } // namespace keels

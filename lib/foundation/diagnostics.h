@@ -1838,7 +1838,7 @@ namespace keels {
         ) {}
 
         std::map<std::string, std::optional<T>> getValue2() {
-            auto v = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::getValue();
+            auto v = DiagnosticsProperty<std::map<std::string, std::optional<T>>>::getValue2();
             if (v.has_value()) {
                 return v.value();
             }
