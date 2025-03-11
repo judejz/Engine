@@ -76,7 +76,7 @@ class StrutStyle : public Diagnosticable {
     // [TODO] 原dart中入参prefix是可选参数,C++中重写父类虚函数，暂不加入prefix入参
     void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>&properties) override;
 
-  private : 
+  private :
     std::optional<std::string> package_;
 };
 } // namespace keels

@@ -8,6 +8,10 @@ namespace keels {
         while (std::getline(stream, line, delimiter)) {
             lines.push_back(line);
         }
+        // keep the same as the split() of strings in Dart
+        if (!s.empty() && s.back()==delimiter) {
+            lines.push_back("");
+        }
         return lines;
     }
 
@@ -20,6 +24,13 @@ namespace keels {
             oss << list[i];
         }
         return oss.str();
+    }
+
+    std::string trimRight(const std::string& str) {
+        auto it = std::find_if_not(str.rbegin(), str.rend(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+        return std::string(str.begin(), it.base());
     }
 
     std::pair<std::string, std::string> parseUriPath(const std::string& uriPath) {

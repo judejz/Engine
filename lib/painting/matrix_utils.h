@@ -124,7 +124,7 @@ namespace keels {
                 const std::string &name,
                 Matrix4 &value,
                 bool showName = true,
-                std::any defaultValue = std::any{}, // TODO foundation\diagnostics.dart 的 kNoDefaultValue
+                const std::optional<std::variant<NoDefaultValue, std::optional<Matrix4>>>& defaultValue = kNoDefaultValue, // TODO foundation\diagnostics.dart 的 kNoDefaultValue
                 DiagnosticLevel level = DiagnosticLevel::INFO)
                 : DiagnosticsProperty<Matrix4>(name, value, std::nullopt, std::nullopt, std::nullopt, showName, true, defaultValue, std::nullopt, false, std::nullopt, false, true, true, DiagnosticsTreeStyle::SINGLE_LINE, level) {}
 

@@ -647,8 +647,8 @@ namespace keels {
                 return {};
             }
             
-            IterableFilter<std::string> filter = stackFilter.has_value()?stackFilter.value():FlutterError<T>::defaultStackFilter();
-            std::vector<std::string> frames = filter(split(FlutterError<T>::demangleStackTrace(stack), '\n'));
+            IterableFilter<std::string> filter = stackFilter.has_value()?stackFilter.value():FlutterError<T>::defaultStackFilter;
+            std::vector<std::string> frames = filter(split(FlutterError<T>::demangleStackTrace(stack)->toString(), '\n'));
     
             std::vector<std::shared_ptr<DiagnosticsNode>> result;
             for (const auto& frame : frames) {

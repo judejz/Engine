@@ -263,7 +263,7 @@ bool RenderProxyBoxWithHitTestBehavior::hitTestSelf(const Offset& position) {
 
 void RenderProxyBoxWithHitTestBehavior::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
     RenderProxyBox::debugFillProperties(properties);
-    properties->add(std::make_shared<EnumProperty<HitTestBehavior>>("behavior", behavior, nullptr));
+    properties->add(std::make_shared<EnumProperty<HitTestBehavior>>("behavior", behavior, std::nullopt));
 }
 
 const std::unordered_set<std::shared_ptr<SemanticsAction>>& RenderSemanticsGestureHandler::getValidActions() const {
