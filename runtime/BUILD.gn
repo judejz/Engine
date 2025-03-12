@@ -125,6 +125,11 @@ source_set("runtime") {
     # instead puts Observatory into the runner's package.
     deps += [ "$dart_src/runtime/observatory:embedded_observatory_archive" ]
   }
+
+  # [TEMP] temporarily for debug engine on Linux
+  if (flutter_runtime_mode == "debug" && is_linux && !is_android && !is_ohos) {
+    defines = [ "DEBUG_ENGINE_ON_LINUX" ]
+  }
 }
 
 if (enable_unittests) {

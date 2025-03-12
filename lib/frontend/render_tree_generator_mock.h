@@ -7,6 +7,8 @@
  * with engine's.
  */
 
+#include <stdint.h>
+
 namespace keels {
 typedef struct {
     const char *textStr;
