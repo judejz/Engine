@@ -13,6 +13,13 @@
 namespace keels {
 class BoxPainter;
 
+enum class DecorationType {
+    DEFAULT,
+    BOX_DECORATION,
+    SHAPE_DECORATION,
+    FLUTTER_LOGO_DECORATION,
+};
+
 class Decoration {
 public:
     Decoration() = default;
@@ -28,10 +35,11 @@ public:
     virtual bool hitTest(const Size& size, const Offset& position, TextDirection textDirection = TextDirection::UNSET) const;
     virtual std::shared_ptr<BoxPainter> createBoxPainter(std::function<void()> onChanged = nullptr) = 0;
     virtual fml::RefPtr<Path> getClipPath(const Rect& rect, TextDirection textDirection) const;
+    virtual DecorationType getType() const = 0;
 
 protected:
-    virtual std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t) const;
-    virtual std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t) const;
+    virtual std::shared_ptr<Decoration> lerpFrom(const std::shared_ptr<Decoration>& a, double t);
+    virtual std::shared_ptr<Decoration> lerpTo(const std::shared_ptr<Decoration>& b, double t);
 
 // private:
 //     Decoration(const Decoration&) = delete; // Enforce immutability
