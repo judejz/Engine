@@ -170,7 +170,8 @@ Size RenderPadding::_computeDryLayout(const BoxConstraints& constraints) {
 }
 
 void RenderPadding::performLayout() {
-    auto constraints = std::const_pointer_cast<BoxConstraints>(this->constraints());
+    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());	
+    auto constraints = std::static_pointer_cast<BoxConstraints>(non_cast);
     _resolve();
     assert(_resolvedPadding != nullptr);
     if (_child == nullptr) {
@@ -363,7 +364,8 @@ Size RenderPositionedBox::_computeDryLayout(const BoxConstraints& constraints) {
 }
 
 void RenderPositionedBox::performLayout() {
-    auto constraints = std::const_pointer_cast<BoxConstraints>(this->constraints());
+    auto non_cast = std::const_pointer_cast<Constraints>(this->constraints());	
+    auto constraints = std::static_pointer_cast<BoxConstraints>(non_cast);
     bool shrinkWrapWidth = !std::isnan(_widthFactor) || constraints->maxWidth == std::numeric_limits<double>::infinity();
     bool shrinkWrapHeight = !std::isnan(_heightFactor) || constraints->maxHeight == std::numeric_limits<double>::infinity();
 

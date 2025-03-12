@@ -392,8 +392,7 @@ double RenderParagraph::computeMaxIntrinsicHeight(double width) {
 std::optional<double> RenderParagraph::computeDistanceToActualBaseline(TextBaseline baseline) {
     assert(!debugNeedsLayout());  // RenderObject
     assert(constraints()->debugAssertIsValid());
-    auto curConstraint = constraints();
-    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
     _layoutTextWithConstraints(*boxConstraint);
     // [TODO] :(garyq): Since our metric for ideographic baseline is currently
     // inaccurate and the non-alphabetic baselines are based off of the

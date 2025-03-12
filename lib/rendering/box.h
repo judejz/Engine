@@ -801,7 +801,7 @@ public:
     virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) { return std::nullopt; }
 
     /// The box constraints most recently received from the parent.
-    std::shared_ptr<const BoxConstraints> constraints() const;
+    std::shared_ptr<const Constraints> constraints() const override;
 
     /// Asserts that this render box meets its constraints.
     void debugAssertDoesMeetConstraints() const override;

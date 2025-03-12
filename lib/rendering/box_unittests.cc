@@ -31,7 +31,8 @@ public:
 class FakeMissingSizeRenderBox : public RenderBox {
 public:
     void performLayout() override {
-        setSize(constraints()->biggest());
+        auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
+        setSize(curConstraint->biggest());
     }
 
     bool hasSize() {
@@ -52,7 +53,8 @@ public:
 class BadBaselineRenderBox : public RenderBox {
 public:
     void performLayout() override {
-        setSize(constraints()->biggest());
+        auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
+        setSize(curConstraint->biggest());
     }
 
     std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) {

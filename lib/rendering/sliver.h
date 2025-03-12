@@ -702,7 +702,7 @@ public:
 class RenderSliver : public RenderObject {
 public:
     // layout input
-    std::shared_ptr<const Constraints> constraints() const;
+    std::shared_ptr<const Constraints> constraints() const override;
 
     /// The amount of space this sliver occupies.
     ///

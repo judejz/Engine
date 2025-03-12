@@ -168,8 +168,8 @@ public:
     bool sizedByParent() const override { return true; }
 
     void performResize() override {
-        // [TODO] no member named 'constrain' in 'keels::Constraints'
-        _size = constraints()->constrain(fixed_size_);
+        auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
+        _size = curConstraint->constrain(fixed_size_);
     }
 
     void performLayout() override {
