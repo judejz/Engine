@@ -107,6 +107,7 @@ template("embedder_source_set") {
       "//flutter/common/graphics",
       "//flutter/flow",
       "//flutter/fml",
+      "//flutter/lib/frontend", # [TEMP] temporarily for debug engine on Linux
       "//flutter/lib/ui",
       "//flutter/runtime:libdart",
       "//flutter/shell/common",

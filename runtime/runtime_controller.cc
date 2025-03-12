@@ -25,6 +25,11 @@
 #include "flutter/runtime/runtime_delegate.h"
 #include "third_party/tonic/dart_message_handler.h"
 
+// [TEMP] temporarily for debug engine on Linux
+#if defined(DEBUG_ENGINE_ON_LINUX)
+#include "flutter/lib/frontend/_debug_engine.h"
+#endif
+
 namespace flutter {
 
 RuntimeController::RuntimeController(RuntimeDelegate& p_client,
@@ -490,6 +495,12 @@ bool RuntimeController::LaunchCapsule(
 
   auto _ = ::keels::PlatformDispatcher::instance().implicitView();
 
+// [TEMP] temporarily for debug engine on Linux
+#if defined(DEBUG_ENGINE_ON_LINUX)
+  ::keels::CapsuleFuture::RunTask(fml::MakeCopyable([]()mutable{
+    keels::DebugEngine();
+  }), ::keels::CapsuleFuture::TaskType::UI);
+#else
   // [TODO] optimize loading and starting up
   void* handle = dlopen("libfrontend.so", RTLD_LAZY);
   if (handle == nullptr) {
@@ -506,6 +517,7 @@ bool RuntimeController::LaunchCapsule(
   ::keels::CapsuleFuture::RunTask(fml::MakeCopyable([startup]()mutable{
     startup();
   }), ::keels::CapsuleFuture::TaskType::UI);
+#endif
 
   return true;
 }
