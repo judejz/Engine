@@ -49,6 +49,32 @@ namespace keels {
         return {package, packagePath};
     }
 
+    std::string trim(const std::string& str) {
+        auto start = std::find_if_not(str.begin(), str.end(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+
+        auto end = std::find_if_not(str.rbegin(), str.rend(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+
+        if (start >= end.base()) {
+            return "";
+        }
+
+        return std::string(start, end.base());
+    }
+
+    template <>
+    std::string to_string(const std::string& value) {
+        return value;
+    }
+
+    template <>
+    std::string to_string(const bool& value) {
+        return value ? "true" : "false";
+    }
+
     // Endian
     const Endian Endian::big = Endian(false);
     const Endian Endian::little = Endian(true);

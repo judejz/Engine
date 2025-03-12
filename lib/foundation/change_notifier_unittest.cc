@@ -30,6 +30,20 @@ public:
     bool testHasListeners() {
         return this->hasListeners();
     }
+
+    void initialize() override{
+        if (kFlutterMemoryAllocationsEnabled) {
+            ChangeNotifier::maybeDispatchObjectCreation(
+                std::static_pointer_cast<HasListenersTester<T>>(std::enable_shared_from_this<ChangeNotifier>::shared_from_this())
+            );
+        }
+    }
+
+    static std::shared_ptr<HasListenersTester<T>> create(const T& value) {
+        auto obj  = std::make_shared<HasListenersTester<T>>(value);
+        obj->initialize();
+        return obj;
+    }
 };
 
 class A {
@@ -42,25 +56,31 @@ public:
 
 class B : public ChangeNotifier, public A {
 public:
-    B() {
-        if (kFlutterMemoryAllocationsEnabled) {
-            ChangeNotifier::maybeDispatchObjectCreation(std::make_shared<B>(*this));
-        }
-    }
+    B() {}
 
     void test() override {
         notifyListeners();
         A::test();
     }
+
+    void initialize() {
+        if (kFlutterMemoryAllocationsEnabled) {
+            ChangeNotifier::maybeDispatchObjectCreation(
+                std::static_pointer_cast<B>(std::enable_shared_from_this<ChangeNotifier>::shared_from_this())
+            );
+        }
+    }
+
+    static std::shared_ptr<B> create() {
+        auto obj  = std::make_shared<B>();
+        obj->initialize();
+        return obj;
+    }    
 };
 
 class Counter : public ChangeNotifier {
 public:
-    Counter() {
-        if (kFlutterMemoryAllocationsEnabled) {
-            ChangeNotifier::maybeDispatchObjectCreation(std::make_shared<Counter>(*this));
-        }
-    }
+    Counter() {}
 
     int64_t getValue() {
         return value_;
@@ -77,6 +97,20 @@ public:
         notifyListeners();
     }
 
+    void initialize() {
+        if (kFlutterMemoryAllocationsEnabled) {
+            ChangeNotifier::maybeDispatchObjectCreation(
+                std::static_pointer_cast<Counter>(std::enable_shared_from_this<ChangeNotifier>::shared_from_this())
+            );
+        }
+    }
+
+    static std::shared_ptr<Counter> create() {
+        auto obj  = std::make_shared<Counter>();
+        obj->initialize();
+        return obj;
+    }    
+
 private:
     int64_t value_ = 0;
 };
@@ -84,22 +118,22 @@ private:
 #ifdef NDEBUG
 #else
 TEST(ChangeNotifierTest, ChangeNotifierCanNotDisposeInCallback) {
-    TestNotifier test;
+    auto test = std::make_shared<TestNotifier>();
     bool callbackDidFinish = false;
     auto foo = std::make_shared<VoidCallback>([&](){
-        test.dispose();
+        test->dispose();
         callbackDidFinish = true;
     });
-    test.addListener(foo);
-    EXPECT_DEATH(test.notify(), ".*dispose().*");
+    test->addListener(foo);
+    EXPECT_DEATH(test->notify(), ".*dispose().*");
     EXPECT_EQ(callbackDidFinish, false);
-    test.dispose();
+    test->dispose();
 }
 
 TEST(ChangeNotifierTest, ThrowsFlutterErrorWhenDisposedAndCalled) {
-    TestNotifier testNotifier;
-    testNotifier.dispose();
-    EXPECT_DEATH(testNotifier.dispose(), ".*A .* was used after being disposed.*");
+    auto testNotifier = std::make_shared<TestNotifier>();
+    testNotifier->dispose();
+    EXPECT_DEATH(testNotifier->dispose(), ".*A .* was used after being disposed.*");
 }
 
 TEST(ChangeNotifierTest, CallingDebugAssertNotDisposedWorksAsIntended) {
@@ -110,13 +144,13 @@ TEST(ChangeNotifierTest, CallingDebugAssertNotDisposedWorksAsIntended) {
 }
 
 TEST(ChangeNotifierTest, CannotUseADisposedChangeNotifierExceptForRemoveListener) {
-    TestNotifier source;
+    auto source = std::make_shared<TestNotifier>();
     auto listener = std::make_shared<VoidCallback>([](){});
 
-    source.dispose();
-    EXPECT_DEATH(source.addListener(listener);, ".*A .* was used after being disposed.*");
-    EXPECT_DEATH(source.dispose();, ".*A .* was used after being disposed.*");
-    EXPECT_DEATH(source.notify();, ".*A .* was used after being disposed.*");
+    source->dispose();
+    EXPECT_DEATH(source->addListener(listener);, ".*A .* was used after being disposed.*");
+    EXPECT_DEATH(source->dispose();, ".*A .* was used after being disposed.*");
+    EXPECT_DEATH(source->notify();, ".*A .* was used after being disposed.*");
 }
 
 #endif
@@ -140,76 +174,76 @@ TEST(ChangeNotifierTest, ChangeNotifierSuccess) {
         std::cout << "ArgumentError" << std::endl;
     });
 
-    TestNotifier test;
-    test.addListener(listener);
-    test.addListener(listener);
-    test.notify();
+    auto test = std::make_shared<TestNotifier>();
+    test->addListener(listener);
+    test->addListener(listener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener"}));
     log.clear();
 
-    test.removeListener(listener);
-    test.notify();
+    test->removeListener(listener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener"}));
     log.clear();
 
-    test.removeListener(listener);
-    test.notify();
+    test->removeListener(listener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{}));
     log.clear();
 
-    test.removeListener(listener);
-    test.notify();
+    test->removeListener(listener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{}));
     log.clear();
 
-    test.addListener(listener);
-    test.notify();
+    test->addListener(listener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener"}));
     log.clear();
 
-    test.addListener(listener1);
-    test.notify();
+    test->addListener(listener1);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener1"}));
     log.clear();
 
-    test.addListener(listener2);
-    test.notify();
+    test->addListener(listener2);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener1", "listener2"}));
     log.clear();
 
-    test.removeListener(listener1);
-    test.notify();
+    test->removeListener(listener1);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener2"}));
     log.clear();
 
-    test.addListener(listener1);
-    test.notify();
+    test->addListener(listener1);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener2", "listener1"}));
     log.clear();
 
     OutputCapturer oc;
-    test.addListener(badListener);
-    test.notify();
+    test->addListener(badListener);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener", "listener2", "listener1", "badListener"}));
     EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"ArgumentError"}));
     log.clear();
     oc.reset();
 
-    test.addListener(listener1);
-    test.removeListener(listener);
-    test.removeListener(listener1);
-    test.removeListener(listener2);
-    test.addListener(listener2);
-    test.notify();
+    test->addListener(listener1);
+    test->removeListener(listener);
+    test->removeListener(listener1);
+    test->removeListener(listener2);
+    test->addListener(listener2);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"badListener", "listener1", "listener2"}));
     EXPECT_EQ(oc.getLines(), (std::vector<std::string>{"ArgumentError"}));
     log.clear();
     oc.reset();
-    test.dispose();
+    test->dispose();
 }
 
 TEST(ChangeNotifierTest, ChangeNotifierWithMutatingListener) {
-    TestNotifier test;
+    auto test = std::make_shared<TestNotifier>();
     std::vector<std::string> log = {};
     auto listener1 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener1");
@@ -225,29 +259,29 @@ TEST(ChangeNotifierTest, ChangeNotifierWithMutatingListener) {
 
     auto listener2 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener2");
-        test.removeListener(listener1);
-        test.removeListener(listener3);
-        test.addListener(listener4);
+        test->removeListener(listener1);
+        test->removeListener(listener3);
+        test->addListener(listener4);
     });
 
-    test.addListener(listener1);
-    test.addListener(listener2);
-    test.addListener(listener3);
-    test.notify();
+    test->addListener(listener1);
+    test->addListener(listener2);
+    test->addListener(listener3);
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener1", "listener2"}));
     log.clear();
 
-    test.notify();
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener2", "listener4"}));
     log.clear();
 
-    test.notify();
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener2", "listener4", "listener4"}));
     log.clear();
 }
 
 TEST(ChangeNotifierTest, AddAndRemovedImmediatelyDuringNotifyListeners) {
-    TestNotifier source;
+    auto source = std::make_shared<TestNotifier>();
     std::vector<std::string> log = {};
     auto listener3 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener3");
@@ -259,56 +293,56 @@ TEST(ChangeNotifierTest, AddAndRemovedImmediatelyDuringNotifyListeners) {
 
     auto listener1 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener1");
-        source.addListener(listener2);
-        source.removeListener(listener2);
-        source.addListener(listener3);
+        source->addListener(listener2);
+        source->removeListener(listener2);
+        source->addListener(listener3);
     });
 
-    source.addListener(listener1);
-    source.notify();
+    source->addListener(listener1);
+    source->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener1"}));
     log.clear();
 }
 
 TEST(ChangeNotifierTest, ListenerRemovesItself) {
-    TestNotifier source;
+    auto source = std::make_shared<TestNotifier>();
     std::vector<std::string> log = {};
 
     std::shared_ptr<VoidCallback> selfRemovingListener = std::make_shared<VoidCallback>([&](){
         log.push_back("selfRemovingListener");
-        source.removeListener(selfRemovingListener);
+        source->removeListener(selfRemovingListener);
     });
 
     auto listener1 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener1");
     });
 
-    source.addListener(listener1);
-    source.addListener(selfRemovingListener);
-    source.addListener(listener1);
+    source->addListener(listener1);
+    source->addListener(selfRemovingListener);
+    source->addListener(listener1);
 
-    source.notify();
+    source->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener1", "selfRemovingListener", "listener1"}));
     log.clear();
 }
 
 TEST(ChangeNotifierTest, FirstListenerRemovesItself) {
-    TestNotifier source;
+    auto source = std::make_shared<TestNotifier>();
     std::vector<std::string> log = {};
 
     std::shared_ptr<VoidCallback> selfRemovingListener = std::make_shared<VoidCallback>([&](){
         log.push_back("selfRemovingListener");
-        source.removeListener(selfRemovingListener);
+        source->removeListener(selfRemovingListener);
     });
 
     auto listener1 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener1");
     });
 
-    source.addListener(selfRemovingListener);
-    source.addListener(listener1);
+    source->addListener(selfRemovingListener);
+    source->addListener(listener1);
     
-    source.notifyListeners();
+    source->notifyListeners();
     EXPECT_EQ(log, (std::vector<std::string>{"selfRemovingListener", "listener1"}));
     log.clear();
 }
@@ -425,33 +459,34 @@ TEST(ChangeNotifierTest, CanRemoveFromMergedNotifier) {
 }
 
 TEST(ChangeNotifierTest, CanRemoveListenerOnADisposedChangeNotifier) {
-    TestNotifier source;
-    source.dispose();
+    auto source = std::make_shared<TestNotifier>();
+    source->dispose();
     auto listener = std::make_shared<VoidCallback>([](){});
-    source.removeListener(listener);
+    source->removeListener(listener);
 }
 
 TEST(ChangeNotifierTest, CanCheckHasListenerOnADisposedChangeNotifier) {
-    HasListenersTester<int64_t> source(0);
+    auto source = HasListenersTester<int64_t>::create(0);
     auto listener = std::make_shared<VoidCallback>([](){});
-    source.addListener(listener);
-    EXPECT_TRUE(source.testHasListeners());
-    source.dispose();
-    EXPECT_FALSE(source.testHasListeners());
+    source->addListener(listener);
+    EXPECT_TRUE(source->testHasListeners());
+    source->dispose();
+    EXPECT_FALSE(source->testHasListeners());
 }
 
 TEST(ChangeNotifierTest, ValueNotifier) {
-    ValueNotifier<double> notifier(2.0);
+    
+    auto notifier = ValueNotifier<double>::create(2.0);;
     std::vector<double> log = {};
     auto listener = std::make_shared<VoidCallback>([&](){
-        log.push_back(notifier.getValue());
+        log.push_back(notifier->getValue());
     });
 
-    notifier.addListener(listener);
-    notifier.setValue(3.0);
+    notifier->addListener(listener);
+    notifier->setValue(3.0);
     EXPECT_EQ(log, (std::vector<double>{3.0}));
     log.clear();
-    notifier.setValue(3.0);
+    notifier->setValue(3.0);
     EXPECT_EQ(log, (std::vector<double>{}));
 }
 
@@ -508,88 +543,88 @@ TEST(ChangeNotifierTest, ListenableMergeDoesNotLeak) {
 }
 
 TEST(ChangeNotifierTest, HasListeners) {
-    HasListenersTester<bool> notifier(true);
-    EXPECT_FALSE(notifier.testHasListeners());
+    auto notifier = HasListenersTester<bool>::create(true);
+    EXPECT_FALSE(notifier->testHasListeners());
 
     auto test1 = std::make_shared<VoidCallback>([](){});
     auto test2 = std::make_shared<VoidCallback>([](){});
 
-    notifier.addListener(test1);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->addListener(test1);
+    EXPECT_TRUE(notifier->testHasListeners());
 
-    notifier.addListener(test1);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->addListener(test1);
+    EXPECT_TRUE(notifier->testHasListeners());
     
-    notifier.removeListener(test1);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->removeListener(test1);
+    EXPECT_TRUE(notifier->testHasListeners());
     
-    notifier.removeListener(test1);
-    EXPECT_FALSE(notifier.testHasListeners());
+    notifier->removeListener(test1);
+    EXPECT_FALSE(notifier->testHasListeners());
     
-    notifier.addListener(test1);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->addListener(test1);
+    EXPECT_TRUE(notifier->testHasListeners());
     
-    notifier.addListener(test2);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->addListener(test2);
+    EXPECT_TRUE(notifier->testHasListeners());
     
-    notifier.removeListener(test1);
-    EXPECT_TRUE(notifier.testHasListeners());
+    notifier->removeListener(test1);
+    EXPECT_TRUE(notifier->testHasListeners());
     
-    notifier.removeListener(test2);
-    EXPECT_FALSE(notifier.testHasListeners());
+    notifier->removeListener(test2);
+    EXPECT_FALSE(notifier->testHasListeners());
 }
 
 TEST(ChangeNotifierTest, ChangeNotifierAsAMixin) {
-    B b;
+    auto b = B::create();
     int64_t notifications = 0;
     auto listener = std::make_shared<VoidCallback>([&](){
         notifications += 1;
     });
-    b.addListener(listener);
-    EXPECT_FALSE(b.result);
+    b->addListener(listener);
+    EXPECT_FALSE(b->result);
     EXPECT_EQ(notifications, 0);
-    b.test();
-    EXPECT_TRUE(b.result);
+    b->test();
+    EXPECT_TRUE(b->result);
     EXPECT_EQ(notifications, 1);
 }
 
 TEST(ChangeNotifierTest, NotifyListenerCanBeCalledRecursively) {
-    Counter counter;
+    auto counter = Counter::create();
     std::vector<std::string> log = {};
     auto listener1 = std::make_shared<VoidCallback>([&](){
         log.push_back("listener1");
-        if (counter.getValue() < 0) {
-            counter.setValue(0);
+        if (counter->getValue() < 0) {
+            counter->setValue(0);
         }
     });
 
-    counter.addListener(listener1);
-    counter.notify();
+    counter->addListener(listener1);
+    counter->notify();
     EXPECT_EQ(log, (std::vector<std::string>{"listener1"}));
     log.clear();
 
-    counter.setValue(3);
+    counter->setValue(3);
     EXPECT_EQ(log, (std::vector<std::string>{"listener1"}));
     log.clear();
 
-    counter.setValue(-3);
+    counter->setValue(-3);
     EXPECT_EQ(log, (std::vector<std::string>{"listener1", "listener1"}));
     log.clear();
 }
 
 TEST(ChangeNotifierTest, RemoveListenersWhileNotifyingOnAListWhichWillNotResize) {
-    TestNotifier test;
+    auto test = std::make_shared<TestNotifier>();
     std::vector<std::string> log = {};
     std::vector<std::shared_ptr<VoidCallback>> listeners = {};
 
     std::shared_ptr<VoidCallback> autoRemove = std::make_shared<VoidCallback>([&](){
-        test.removeListener(listeners[1]);
-        test.removeListener(listeners[3]);
-        test.removeListener(listeners[4]);
-        test.removeListener(autoRemove);
+        test->removeListener(listeners[1]);
+        test->removeListener(listeners[3]);
+        test->removeListener(listeners[4]);
+        test->removeListener(autoRemove);
     });
 
-    test.addListener(autoRemove);
+    test->addListener(autoRemove);
 
     for (int i = 0; i < 12; i++) {
         auto listener = std::make_shared<VoidCallback>([&log, i](){
@@ -597,7 +632,7 @@ TEST(ChangeNotifierTest, RemoveListenersWhileNotifyingOnAListWhichWillNotResize)
         });
   
         listeners.push_back(listener);
-        test.addListener(listener);
+        test->addListener(listener);
     }
 
     std::vector<int64_t> remainingListenerIndexes = {0, 2, 5, 6, 7, 8, 9, 10, 11};
@@ -605,12 +640,12 @@ TEST(ChangeNotifierTest, RemoveListenersWhileNotifyingOnAListWhichWillNotResize)
     for (auto i : remainingListenerIndexes) {
         expectedLog.push_back("listener" + std::to_string(i));
     }
-    test.notify();
+    test->notify();
     EXPECT_EQ(log, expectedLog);
     for (auto i : remainingListenerIndexes) {
-        test.removeListener(listeners[i]);
+        test->removeListener(listeners[i]);
     }
     log.clear();
-    test.notify();
+    test->notify();
     EXPECT_EQ(log, (std::vector<std::string>{}));
 }

@@ -27,4 +27,9 @@ const bool kMemoryAllocations = []() {
 }();
 
 const bool kFlutterMemoryAllocationsEnabled = kMemoryAllocations || kDebugMode;
+
+bool kIsFlutterTest = []() {
+    const char* env = std::getenv("FLUTTER_TEST");
+    return env && std::string(env) == "true";
+}();
 }

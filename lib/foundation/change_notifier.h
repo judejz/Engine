@@ -1,7 +1,7 @@
 #ifndef FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H_
 #define FLUTTER_LIB_FOUNDATION_CHANGE_NOTIFIER_H_
 
-#include "memory_allocations.h"
+#include "flutter/lib/foundation/memory_allocations.h"
 #include <functional>
 #include <optional>
 #include <string>
@@ -46,7 +46,7 @@ namespace keels {
 
     extern const std::string flutterFoundationLibrary;
 
-    class ChangeNotifier : virtual public Listenable {
+    class ChangeNotifier : public std::enable_shared_from_this<ChangeNotifier>, virtual public Listenable {
     public:
         ChangeNotifier() = default;
 
@@ -103,11 +103,7 @@ namespace keels {
     template <typename T>
     class ValueNotifier : public ChangeNotifier, public ValueListenable<T> {
     public:
-        ValueNotifier(const T& value) : value_(value) {
-            if (kFlutterMemoryAllocationsEnabled) {
-                ChangeNotifier::maybeDispatchObjectCreation(std::make_shared<ValueNotifier>(*this));
-            }
-        }
+        ValueNotifier(const T& value) : value_(value) {}
 
         T getValue() const override {
             return value_;
@@ -137,6 +133,20 @@ namespace keels {
 
         virtual std::string getType() const override {
             return "ValueNotifier";
+        }
+
+        virtual void initialize() {
+            if (kFlutterMemoryAllocationsEnabled) {
+                ChangeNotifier::maybeDispatchObjectCreation(
+                    std::static_pointer_cast<ValueNotifier<T>>(std::enable_shared_from_this<ChangeNotifier>::shared_from_this())
+                );
+            }
+        }
+
+        static std::shared_ptr<ValueNotifier<T>> create(const T& value) {
+            auto obj  = std::make_shared<ValueNotifier<T>>(value);
+            obj->initialize();
+            return obj;
         }
 
     private:
