@@ -102,9 +102,12 @@ if (enable_unittests) {
       "ut/gesture_arena_unittest.cc",
       "ut/gesture_binding_unittest.cc",
       "ut/gesture_hit_test_unittest.cc",
+      "ut/gesture_monodrag_unittests.cc",
       "ut/gesture_pointer_router_unittests.cc",
       "ut/gesture_pointer_signal_resolver_unittests.cc",
       "ut/gesture_resampler_unittests.cc",
+      "ut/gesture_recognizer_unittests.cc",
+      "ut/gesture_tester.h",
       "ut/lsq_solver_unittests.cc",
     ]
 
