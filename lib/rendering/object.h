@@ -1152,7 +1152,7 @@ protected:
     std::optional<bool> _debugCanParentUseSize;
 
     bool _needsCompositing = false;
-    bool _needsCompositingBitsUpdate = true;
+    bool _needsCompositingBitsUpdate = false;
     bool _wasRepaintBoundary = false;
     bool _needsPaint = true;
     bool _needsCompositedLayerUpdate = false;
