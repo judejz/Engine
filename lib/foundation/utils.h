@@ -22,6 +22,8 @@ namespace keels {
 
     std::string trimRight(const std::string& str);
 
+    std::string trim(const std::string& str);
+
     std::pair<std::string, std::string> parseUriPath(const std::string& uriPath);
      
     template <typename T>
@@ -34,6 +36,24 @@ namespace keels {
 
     template <typename T>
     struct supportToString<T, std::void_t<decltype(std::declval<T>().toString())>> : std::true_type {};
+
+    // common toString
+    template <typename T>
+    std::string to_string(const T& value) {
+        if constexpr (supportToString<T>::value) {
+            return value.toString();
+        }
+
+        if constexpr(std::is_arithmetic_v<T>) {
+            return std::to_string(value);
+        }
+        
+        if constexpr(std::is_convertible_v<T, std::string>) {
+            return static_cast<std::string>(value);
+        }
+
+        return "value not support to string";
+    }
 
     class Endian {
     public:
@@ -76,7 +96,7 @@ namespace keels {
     template <typename T>
     class AssertionError : public std::runtime_error {
     public:
-        AssertionError(const std::optional<T>& message) : message(message) {}
+        AssertionError(const std::optional<T>& message) : std::runtime_error(""), message(message) {}
 
         std::string toString() {
             if (message.has_value) {

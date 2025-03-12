@@ -161,7 +161,7 @@ void ScrollPosition::saveOffset() {
 }
 
 double ScrollPosition::applyBoundaryConditions(double value) {
-    double result = physics->applyBoundaryConditions(std::static_pointer_cast<ScrollMetrics>(shared_from_this()), value);
+    double result = physics->applyBoundaryConditions(std::static_pointer_cast<ScrollMetrics>(std::enable_shared_from_this<ScrollPosition>::shared_from_this()), value);
     assert([&]() {
         double delta = value - getPixels();
         if (std::abs(result) > std::abs(delta)) {

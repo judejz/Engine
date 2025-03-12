@@ -17,13 +17,13 @@ namespace keels {
     ) : number(number),
         column(column),
         line(line),
-        packageScheme(std::move(packageScheme)),
-        package(std::move(package)),
-        packagePath(std::move(packagePath)),
-        className(std::move(className)),
-        method(std::move(method)),
+        packageScheme(packageScheme),
+        package(package),
+        packagePath(packagePath),
+        className(className),
+        method(method),
         isConstructor(isConstructor),
-        source(std::move(source)) {}
+        source(source) {}
 
     // Hash function implementation
     size_t StackFrame::Hash() const {
@@ -43,10 +43,10 @@ namespace keels {
                "className: " + className + ", method: " + method + ")";
     }
 
-    const std::shared_ptr<StackFrame> StackFrame::asynchronousSuspension = std::make_shared<StackFrame>(
+    const StackFrame StackFrame::asynchronousSuspension = StackFrame(
         -1, -1, -1, "", "", "", "", "asynchronous suspension", false, "<asynchronous suspension>");
 
-    const std::shared_ptr<StackFrame> StackFrame::stackOverFlowElision = std::make_shared<StackFrame>(
+    const StackFrame StackFrame::stackOverFlowElision = StackFrame(
         -1, -1, -1, "", "", "", "", "...", false, "...");
 
     
@@ -56,7 +56,7 @@ namespace keels {
 
     std::vector<std::shared_ptr<StackFrame>> StackFrame::fromStackString(const std::string& stack) {
         std::vector<std::shared_ptr<StackFrame>> results;
-        for(const auto& line : split(stack, '\n')) {
+        for(const auto& line : split(trim(stack), '\n')) {
             if (!line.empty()) {
                 auto frame = StackFrame::fromStackTraceLine(line);
                 if (frame) {
@@ -77,16 +77,16 @@ namespace keels {
 
     std::shared_ptr<StackFrame> StackFrame::tryParseWebDebugFrame(const std::string& line) {
         bool hasPackage = line.find("package") == 0;
-        std::regex parser(hasPackage ? R"(^(package.+?)\s+(\d+):(\d+)\s+(.+))" : R"(^(.+?)\s+(\d+):(\d+)\s+(.+)))");
+
         std::smatch match;
-        if (std::regex_match(line, match, parser)) {
+        if (std::regex_match(line, match, hasPackage ? webDebugFramePatternWithPackage : webDebugFramePatternWithoutPackage)) {
             std::string packageScheme = "<unknown>";
             std::string package = "<unknown>";
             std::string packagePath = "<unknown>";
 
             if (hasPackage) {
                 packageScheme = "package";
-                std::string uriPath = match[1].str().substr(8); // remove "package:" prefix
+                std::string uriPath = match[1].str().substr(8);
                 auto [pkg, pkgPath] = parseUriPath(uriPath);
                 package = pkg;
                 packagePath = pkgPath;
@@ -103,6 +103,10 @@ namespace keels {
     }
 
     const std::regex StackFrame::webNonDebugFramePattern(R"(^\s*at ([^\s]+).*$)");
+
+    const std::regex StackFrame::webDebugFramePatternWithPackage(R"(^(package.+) (\d+):(\d+)\s+(.+)$)");
+
+    const std::regex StackFrame::webDebugFramePatternWithoutPackage(R"(^(.+) (\d+):(\d+)\s+(.+)$)");
 
     std::shared_ptr<StackFrame> StackFrame::tryParseWebNonDebugFrame(const std::string& line) {
         std::smatch match;
@@ -121,9 +125,9 @@ namespace keels {
 
     std::shared_ptr<StackFrame> StackFrame::fromStackTraceLine(const std::string& line) {
         if (line == "<asynchronous suspension>") {
-            return StackFrame::asynchronousSuspension;
+            return std::make_shared<StackFrame>(StackFrame::asynchronousSuspension);
         } else if (line == "...") {
-            return StackFrame::stackOverFlowElision;
+            return std::make_shared<StackFrame>(StackFrame::stackOverFlowElision);
         }
         assert([&](){
             auto result = line != "===== asynchronous gap ===========================";
@@ -139,7 +143,7 @@ namespace keels {
             return tryParseWebFrame(line);
         }
 
-        std::regex parser(R"(^#(\d+) +(.+) \((.+?):?(\d+){0,1}:?(\d+){0,1}\)$)");
+        static const std::regex parser(R"(^#(\d+) +(.+) \((.+?):?(\d+){0,1}:?(\d+){0,1}\)$)");
         std::smatch match;
         assert([&](){
             auto result = std::regex_match(line, match, parser);
@@ -150,24 +154,20 @@ namespace keels {
         }());
         bool isConstructor = false;
         std::string className = "";
+        
         std::string method = match[2].str();
-        method.erase(std::remove(method.begin(), method.end(), '.'), method.end()); // Remove remaining dots
-        if (method.find(".<anonymous closure>") != std::string::npos) {
-            method.erase(method.find(".<anonymous closure>"), std::string(".<anonymous closure>").length());
-        }
-
+        static const std::regex pattern(R"(\.<anonymous closure>)");
+        method = std::regex_replace(method, pattern, "");
         if (method.rfind("new", 0) == 0) {
             std::vector<std::string> methodParts = split(method, ' ');
-            if (methodParts.size() > 1) {
-                className = methodParts[1];
-                method = "";
-                if (className.find(".") != std::string::npos) {
-                    std::vector<std::string> parts = split(className, '.');
-                    className = parts[0];
-                    method = parts[1];
-                }
-                isConstructor = true;
+            className = methodParts.size() > 1 ? methodParts[1] : "<unknown>";
+            method = "";
+            if (className.find(".") != std::string::npos) {
+                std::vector<std::string> parts = split(className, '.');
+                className = parts[0];
+                method = parts[1];
             }
+            isConstructor = true;
         } else if (method.find(".") != std::string::npos) {
             std::vector<std::string> parts = split(method, '.');
             className = parts[0];
@@ -210,7 +210,7 @@ namespace keels {
         );
     }
 
-    bool StackFrame::operator==(const StackFrame& other) {
+    bool StackFrame::operator==(const StackFrame& other) const {
         return other.number == number
         && other.package == package
         && other.line == line

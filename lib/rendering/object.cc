@@ -17,7 +17,7 @@ _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback 
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectCreated(
+        FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
             "package:flutter/rendering.dart",
             "_LocalSemanticsHandle",
             *this
@@ -35,7 +35,7 @@ void _LocalSemanticsHandle::dispose() {
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectDisposed(*this);
+        FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
     } 
  
     if (listener) { 
@@ -403,7 +403,7 @@ PipelineOwner::PipelineOwner(
     onSemanticsUpdate(onSemanticsUpdate),
     onSemanticsOwnerDisposed(onSemanticsOwnerDisposed) {
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectCreated(
+        FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
             "package:flutter/rendering.dart",
             "PipelineOwner",
             *this
@@ -730,7 +730,7 @@ void PipelineOwner::dispose() {
     assert(_manifold == nullptr);
     assert(_debugParent == nullptr);
 
-    FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectDisposed(*this);
+    FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
 
     if (_semanticsOwner) {
         // [TODO] semanticsOwner in semantics
@@ -788,7 +788,7 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 
 RenderObject::RenderObject() {
   if (kFlutterMemoryAllocationsEnabled) { 
-    FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectCreated(
+    FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
         _flutterRenderingLibrary,
         "RenderObject",
         *this
@@ -814,7 +814,7 @@ void RenderObject::dispose()
 {
     assert(!_debugDisposed && "Double dispose detected");
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectDisposed(*this);
+        FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
     }
     _layerHandle.setLayer(nullptr);
 
