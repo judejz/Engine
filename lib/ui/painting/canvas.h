@@ -29,8 +29,7 @@ class Paragraph;
 
 using ListObjects = std::vector<std::shared_ptr<std::any>>;
 using OptionalByteData = std::optional<std::vector<uint8_t>>;
-class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
-  DEFINE_WRAPPERTYPEINFO();
+class Canvas : public fml::RefCountedThreadSafe<Canvas>, DisplayListOpFlags {
   FML_FRIEND_MAKE_REF_COUNTED(Canvas);
 
  public:

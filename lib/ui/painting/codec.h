@@ -19,8 +19,7 @@ class CanvasImage;
 // A handle to an SkCodec object.
 //
 // Doesn't mirror SkCodec's API but provides a simple sequential access API.
-class Codec : public RefCountedDartWrappable<Codec> {
-  DEFINE_WRAPPERTYPEINFO();
+class Codec : public fml::RefCountedThreadSafe<Codec> {
 
  public:
   ~Codec() = default;
@@ -33,7 +32,6 @@ class Codec : public RefCountedDartWrappable<Codec> {
           callback) = 0;
 
   void dispose();
-  virtual void dispose2() {}
 };
 
 }  // namespace flutter

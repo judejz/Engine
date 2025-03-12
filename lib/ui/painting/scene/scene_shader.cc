@@ -23,8 +23,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SceneShader);
-
 SceneShader::SceneShader(fml::RefPtr<SceneNode> scene_node)
     : scene_node_(std::move(scene_node)) {}
 

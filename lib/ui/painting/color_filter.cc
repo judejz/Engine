@@ -14,8 +14,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ColorFilter);
-
 fml::RefPtr<ColorFilter> ColorFilter::Create() {
   return fml::MakeRefCounted<ColorFilter>();
 }

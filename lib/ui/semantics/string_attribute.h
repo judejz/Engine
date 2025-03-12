@@ -54,8 +54,7 @@ struct LocaleStringAttribute : StringAttribute {
 //------------------------------------------------------------------------------
 /// The peer class for all of the StringAttribute subclasses in semantics.dart.
 class NativeStringAttribute
-    : public RefCountedDartWrappable<NativeStringAttribute> {
-  DEFINE_WRAPPERTYPEINFO();
+    : public fml::RefCountedThreadSafe<NativeStringAttribute> {
   FML_FRIEND_MAKE_REF_COUNTED(NativeStringAttribute);
 
  public:

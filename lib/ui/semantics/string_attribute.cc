@@ -14,8 +14,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, NativeStringAttribute);
-
 NativeStringAttribute::NativeStringAttribute() {}
 
 NativeStringAttribute::~NativeStringAttribute() {}

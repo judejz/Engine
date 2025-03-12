@@ -20,8 +20,7 @@ namespace flutter {
 
 class FragmentShader;
 
-class FragmentProgram : public RefCountedDartWrappable<FragmentProgram> {
-  DEFINE_WRAPPERTYPEINFO();
+class FragmentProgram : public fml::RefCountedThreadSafe<FragmentProgram> {
   FML_FRIEND_MAKE_REF_COUNTED(FragmentProgram);
 
  public:

@@ -12,8 +12,7 @@ namespace flutter {
 
 class EngineLayer;
 
-class EngineLayer : public RefCountedDartWrappable<EngineLayer> {
-  DEFINE_WRAPPERTYPEINFO();
+class EngineLayer : public fml::RefCountedThreadSafe<EngineLayer> {
 
  public:
   ~EngineLayer() override;
