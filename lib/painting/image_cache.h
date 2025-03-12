@@ -8,12 +8,8 @@
 #include <unordered_map>
 
 #include "flutter/lib/foundation/memory_allocations.h"
+#include "flutter/lib/painting/image_stream.h"
 namespace keels {
-// Forward declarations
-class ImageStreamCompleter;
-class ImageStreamCompleterHandle;
-class ImageInfo;
-class ImageStreamListener;
 class TimelineTask;
 
 class _CachedImage;
