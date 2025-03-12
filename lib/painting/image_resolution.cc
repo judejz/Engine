@@ -23,33 +23,45 @@ std::string AssetImage::getKeyName() const {
 }
 
 std::future<AssetBundleImageKey> AssetImage::obtainKey(const ImageConfiguration& configuration) {
-    std::shared_ptr<AssetBundle> chosenBundle = bundle ? bundle : configuration.bundle;
+    std::shared_ptr<AssetBundle> chosenBundle = bundle ? bundle : configuration.bundle();
     std::promise<AssetBundleImageKey> promise;
     std::future<AssetBundleImageKey> result = promise.get_future();
 
-    AssetManifest::loadFromAssetBundle(chosenBundle).then([this, chosenBundle, configuration, &promise](AssetManifest manifest) {
+    // AssetManifest::loadFromAssetBundle(chosenBundle).then([this, chosenBundle, configuration, &promise](AssetManifest manifest) {
+    //     std::vector<AssetMetadata> candidateVariants = manifest.getAssetVariants(getKeyName());
+    //     AssetMetadata chosenVariant = _chooseVariant(getKeyName(), configuration, candidateVariants);
+    //     AssetBundleImageKey key(chosenBundle, chosenVariant.key, chosenVariant.targetDevicePixelRatio);
+    //     promise.set_value(key);
+    // }).on_error([&promise](std::exception_ptr e) {
+    //     promise.set_exception(e);
+    // });
+
+    return CapsuleFuture::PostTask<AssetBundleImageKey>([&]() {
+        // Load manifest synchronously within the task (CapsuleFuture handles threading)
+        std::future<AssetManifest> manifestFuture = AssetManifest::loadFromAssetBundle(chosenBundle);
+        AssetManifest manifest = manifestFuture.get(); // Blocking call to get manifest
+
         std::vector<AssetMetadata> candidateVariants = manifest.getAssetVariants(getKeyName());
         AssetMetadata chosenVariant = _chooseVariant(getKeyName(), configuration, candidateVariants);
-        AssetBundleImageKey key(chosenBundle, chosenVariant.key, chosenVariant.targetDevicePixelRatio);
-        promise.set_value(key);
-    }).on_error([&promise](std::exception_ptr e) {
-        promise.set_exception(e);
-    });
+        double scale = chosenVariant.targetDevicePixelRatio ? chosenVariant.targetDevicePixelRatio : _naturalResolution;
+        return AssetBundleImageKey(chosenBundle, chosenVariant.key, scale);
+    }, CapsuleFuture::TaskType::IO);
 
     return result;
 }
 
 AssetMetadata AssetImage::_chooseVariant(const std::string& mainAssetKey, const ImageConfiguration& config, const std::vector<AssetMetadata>& candidateVariants) const {
-    if (candidateVariants.empty() || config.devicePixelRatio == 0) {
+    if (candidateVariants.empty() || config.devicePixelRatio() == 0) {
         return AssetMetadata(mainAssetKey, 0, true);
     }
 
     std::map<double, AssetMetadata> candidatesByDevicePixelRatio;
     for (const auto& candidate : candidateVariants) {
-        candidatesByDevicePixelRatio[candidate.targetDevicePixelRatio] = candidate;
+        double dpr = candidate.targetDevicePixelRatio ? candidate.targetDevicePixelRatio : _naturalResolution;
+        candidatesByDevicePixelRatio.insert({dpr, candidate});
     }
 
-    return _findBestVariant(candidatesByDevicePixelRatio, config.devicePixelRatio);
+    return _findBestVariant(candidatesByDevicePixelRatio, config.devicePixelRatio().value_or(0.0));
 }
 
 AssetMetadata AssetImage::_findBestVariant(const std::map<double, AssetMetadata>& candidatesByDpr, double value) const {
