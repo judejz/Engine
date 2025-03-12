@@ -13,7 +13,7 @@ LinearBorderEdge::LinearBorderEdge(double size, double alignment)
     assert(alignment >= -1.0 && alignment <= 1.0 && "Alignment must be between -1.0 and 1.0.");
 }
 
-bool LinearBorderEdge::operator==(const LinearBorderEdge& other) const {
+bool LinearBorderEdge::operator==(LinearBorderEdge& other) const {
     return size_ == other.size_ && alignment_ == other.alignment_;
 }
 
@@ -36,45 +36,42 @@ std::string LinearBorderEdge::toString() const {
 }
 
 // LinearBorder Implementation
-const LinearBorder LinearBorder::none = LinearBorder();
+LinearBorder LinearBorder::none = LinearBorder();
 
-LinearBorder::LinearBorder(const BorderSide& side, std::unique_ptr<const LinearBorderEdge> start,
-                           std::unique_ptr<const LinearBorderEdge> end, std::unique_ptr<const LinearBorderEdge> top,
-                           std::unique_ptr<const LinearBorderEdge> bottom)
+LinearBorder::LinearBorder(const BorderSide& side, std::shared_ptr<LinearBorderEdge> start,
+                           std::shared_ptr<LinearBorderEdge> end, std::shared_ptr<LinearBorderEdge> top,
+                           std::shared_ptr<LinearBorderEdge> bottom)
     : OutlinedBorder(side), start_(std::move(start)), end_(std::move(end)),
       top_(std::move(top)), bottom_(std::move(bottom)) {}
 
 LinearBorder LinearBorder::createStart(const BorderSide& side, double alignment, double size) {
-    return LinearBorder(side, std::make_unique<LinearBorderEdge>(size, alignment), nullptr, nullptr, nullptr);
+    return LinearBorder(side, std::make_shared<LinearBorderEdge>(size, alignment), nullptr, nullptr, nullptr);
 }
 
 LinearBorder LinearBorder::createEnd(const BorderSide& side, double alignment, double size) {
-    return LinearBorder(side, nullptr, std::make_unique<LinearBorderEdge>(size, alignment), nullptr, nullptr);
+    return LinearBorder(side, nullptr, std::make_shared<LinearBorderEdge>(size, alignment), nullptr, nullptr);
 }
 
 LinearBorder LinearBorder::createTop(const BorderSide& side, double alignment, double size) {
-    return LinearBorder(side, nullptr, nullptr, std::make_unique<LinearBorderEdge>(size, alignment), nullptr);
+    return LinearBorder(side, nullptr, nullptr, std::make_shared<LinearBorderEdge>(size, alignment), nullptr);
 }
 
 LinearBorder LinearBorder::createBottom(const BorderSide& side, double alignment, double size) {
-    return LinearBorder(side, nullptr, nullptr, nullptr, std::make_unique<LinearBorderEdge>(size, alignment));
+    return LinearBorder(side, nullptr, nullptr, nullptr, std::make_shared<LinearBorderEdge>(size, alignment));
 }
 
-std::unique_ptr<LinearBorderEdge> LinearBorder::lerp(const LinearBorderEdge* a, const LinearBorderEdge* b, double t) {
+std::shared_ptr<LinearBorderEdge> LinearBorder::lerp(std::shared_ptr<LinearBorderEdge> a, std::shared_ptr<LinearBorderEdge> b, double t) {
     if (a == b) {
-        return a ? std::make_unique<LinearBorderEdge>(a->size_, a->alignment_) : nullptr;
+        return a ;
     }
 
-    const LinearBorderEdge* defaultA = a ? a : (b ? new LinearBorderEdge(0.0, b->alignment_) : new LinearBorderEdge(0.0, 0.0));
-    const LinearBorderEdge* defaultB = b ? b : (a ? new LinearBorderEdge(0.0, a->alignment_) : new LinearBorderEdge(0.0, 0.0));
+    std::shared_ptr<LinearBorderEdge> defaultA = a ? a : (b ? std::make_shared<LinearBorderEdge>(0.0, b->alignment_) :std::make_shared<LinearBorderEdge>(0.0, 0.0));
+    std::shared_ptr<LinearBorderEdge> defaultB = b ? b : (a ? std::make_shared<LinearBorderEdge>(0.0, a->alignment_) : std::make_shared<LinearBorderEdge>(0.0, 0.0));
 
-    auto result = std::make_unique<LinearBorderEdge>(
+    auto result = std::make_shared<LinearBorderEdge>(
         lerpDouble(defaultA->size_, defaultB->size_, t),
         lerpDouble(defaultA->alignment_, defaultB->alignment_, t)
     );
-
-    if (!a) delete defaultA;
-    if (!b) delete defaultB;
 
     return result;
 }
@@ -82,10 +79,10 @@ std::unique_ptr<LinearBorderEdge> LinearBorder::lerp(const LinearBorderEdge* a, 
 std::shared_ptr<ShapeBorder> LinearBorder::scale(double t) {
     return std::make_shared<LinearBorder>(
         side_.scale(t),
-        start_ ? std::make_unique<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr,
-        end_ ? std::make_unique<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr,
-        top_ ? std::make_unique<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr,
-        bottom_ ? std::make_unique<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr
+        start_ ? std::make_shared<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr,
+        end_ ? std::make_shared<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr,
+        top_ ? std::make_shared<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr,
+        bottom_ ? std::make_shared<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr
     );
 }
 
@@ -104,10 +101,10 @@ std::shared_ptr<ShapeBorder> LinearBorder::lerpFrom(std::shared_ptr<ShapeBorder>
         auto aLinear = std::static_pointer_cast<LinearBorder>(a);
         return std::make_shared<LinearBorder>(
             BorderSide::lerp(aLinear->side_, side_, t),
-            lerp(aLinear->start(), start_.get(), t),
-            lerp(aLinear->end(), end_.get(), t),
-            lerp(aLinear->top(), top_.get(), t),
-            lerp(aLinear->bottom(), bottom_.get(), t)
+            lerp(aLinear->start(), start_, t),
+            lerp(aLinear->end(), end_, t),
+            lerp(aLinear->top(), top_, t),
+            lerp(aLinear->bottom(), bottom_, t)
         );
     }
     return ShapeBorder::lerpFrom(a, t);
@@ -118,36 +115,36 @@ std::shared_ptr<ShapeBorder> LinearBorder::lerpTo(std::shared_ptr<ShapeBorder> b
         auto bLinear = std::static_pointer_cast<LinearBorder>(b);
         return std::make_shared<LinearBorder>(
             BorderSide::lerp(side_, bLinear->side_, t),
-            lerp(start_.get(), bLinear->start(), t),
-            lerp(end_.get(), bLinear->end(), t),
-            lerp(top_.get(), bLinear->top(), t),
-            lerp(bottom_.get(), bLinear->bottom(), t)
+            lerp(start_, bLinear->start(), t),
+            lerp(end_, bLinear->end(), t),
+            lerp(top_, bLinear->top(), t),
+            lerp(bottom_, bLinear->bottom(), t)
         );
     }
     return ShapeBorder::lerpTo(b, t);
 }
 
 std::shared_ptr<LinearBorder> LinearBorder::copyWithLinear(const BorderSide& side,
-                                                           std::unique_ptr<const LinearBorderEdge> start,
-                                                           std::unique_ptr<const LinearBorderEdge> end,
-                                                           std::unique_ptr<const LinearBorderEdge> top,
-                                                           std::unique_ptr<const LinearBorderEdge> bottom) {
+                                                           std::shared_ptr<LinearBorderEdge> start,
+                                                           std::shared_ptr<LinearBorderEdge> end,
+                                                           std::shared_ptr<LinearBorderEdge> top,
+                                                           std::shared_ptr<LinearBorderEdge> bottom) {
     return std::make_shared<LinearBorder>(
         side.width_ == 0.0 ? this->side_ : side,
-        start ? std::move(start) : (start_ ? std::make_unique<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr),
-        end ? std::move(end) : (end_ ? std::make_unique<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr),
-        top ? std::move(top) : (top_ ? std::make_unique<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr),
-        bottom ? std::move(bottom) : (bottom_ ? std::make_unique<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr)
+        start ? std::move(start) : (start_ ? std::make_shared<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr),
+        end ? std::move(end) : (end_ ? std::make_shared<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr),
+        top ? std::move(top) : (top_ ? std::make_shared<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr),
+        bottom ? std::move(bottom) : (bottom_ ? std::make_shared<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr)
     );
 }
 
 std::shared_ptr<OutlinedBorder> LinearBorder::copyWith(const BorderSide& side) {
     return std::make_shared<LinearBorder>(
         side,
-        start_ ? std::make_unique<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr,
-        end_ ? std::make_unique<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr,
-        top_ ? std::make_unique<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr,
-        bottom_ ? std::make_unique<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr
+        start_ ? std::make_shared<LinearBorderEdge>(start_->size(), start_->alignment()) : nullptr,
+        end_ ? std::make_shared<LinearBorderEdge>(end_->size(), end_->alignment()) : nullptr,
+        top_ ? std::make_shared<LinearBorderEdge>(top_->size(), top_->alignment()) : nullptr,
+        bottom_ ? std::make_shared<LinearBorderEdge>(bottom_->size(), bottom_->alignment()) : nullptr
     );
 }
 

@@ -137,7 +137,7 @@ public:
     static std::shared_ptr<OutlinedBorder> lerp(std::shared_ptr<OutlinedBorder> a, std::shared_ptr<OutlinedBorder> b, double t); // Changed return type
     std::string toString() const override;
 
-     virtual BorderType getBorderType() const override { //keep this
+    virtual BorderType getBorderType() const override { //keep this
         return BorderType::Outlined;
     }
     bool operator==(const ShapeBorder& other) const override; // Keep these, implementation exists
