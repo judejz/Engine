@@ -430,14 +430,18 @@ void PlatformDispatcher::_drawFrame() const {
     }
 }
 
+std::unique_ptr<PlatformDispatcher> PlatformDispatcher::_instance = nullptr;
 
 PlatformDispatcher& PlatformDispatcher::instance() {
-    static std::unique_ptr<PlatformDispatcher> instance;
-    if(!instance) {
+    if(!PlatformDispatcher::_instance) {
         auto ptr = new PlatformDispatcher;
-        instance = std::unique_ptr<PlatformDispatcher>(ptr);
+        PlatformDispatcher::_instance = std::unique_ptr<PlatformDispatcher>(ptr);
     }
-    return *instance;
+    return *PlatformDispatcher::_instance;
+}
+
+void PlatformDispatcher::reset() {
+    PlatformDispatcher::_instance = nullptr;
 }
 
 PointerDataPacket PlatformDispatcher::_unpackPointerDataPacket(const ByteData &packet) {
