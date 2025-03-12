@@ -15,7 +15,7 @@ namespace keels {
 void RenderTreeGenerator::CreateRoot() {
     FML_LOG(WARNING) << "RenderTreeGenerator::CreateRoot";
     if (root_ == nullptr) {
-        root_.reset(&RenderingFlutterBinding::ensureInitialized());
+        root_ = &RenderingFlutterBinding::ensureInitialized();
     }
 
     // [TODO] If necessary: 
@@ -49,7 +49,7 @@ void RenderTreeGenerator::CreateRoot() {
     defaultRenderView->prepareInitialFrame();
 
     // Schedule a frame to render the UI
-    static_cast<SchedulerBinding*>(root_.get())->scheduleFrame();
+    root_->scheduleFrame();
 
     // Clear the first list of objects after setup
     objLists_[0].clear();

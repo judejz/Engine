@@ -816,7 +816,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<TextDirection>& textDirection,
     std::shared_ptr<TextScaler> textScaler,
     const std::optional<std::string>& ellipsis,
-    const std::optional<int64_t>& maxLines,
+    int64_t maxLines,
     const std::optional<TextHeightBehavior>& textHeightBehavior,
     const std::optional<Locale>& locale,
     const std::optional<std::string>& fontFamily,
@@ -825,7 +825,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<FontStyle>& fontStyle,
     const std::optional<double>& height,
     const std::shared_ptr<StrutStyle> strutStyle) const {
-  assert(!maxLines || *maxLines > 0);
+  assert(maxLines != 0);
 
   std::optional<TextHeightBehavior> effectiveTextHeightBehavior;
   if (textHeightBehavior) {

@@ -1138,10 +1138,11 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     const bool isRelayoutBoundary = !parentUsesSize || sizedByParent() || 
                                   constraints->isTight() || 
                                   dynamic_cast<RenderObject*>(getParent()) == nullptr;
-    assert(getParent() != nullptr);
-    RenderObject* relayoutBoundary = isRelayoutBoundary ? 
-        this : 
-        getParent()->_relayoutBoundary;
+    RenderObject* relayoutBoundary = this;
+    if (!isRelayoutBoundary) {
+        assert(getParent() != nullptr);
+        relayoutBoundary = getParent()->_relayoutBoundary;
+    }
 
     assert([&]() {
         _debugCanParentUseSize = parentUsesSize;
@@ -1282,7 +1283,7 @@ void RenderObject::_updateCompositingBits() {
 
 void RenderObject::markNeedsPaint() {
     assert(!_debugDisposed);
-    assert(getOwner() == nullptr || getOwner()->getDebugDoingPaint());
+    assert(getOwner() == nullptr || !getOwner()->getDebugDoingPaint());
     if (_needsPaint) return;
     _needsPaint = true;
 
@@ -1586,7 +1587,7 @@ void RenderObject::clearSemantics() {
 
 void RenderObject::markNeedsSemanticsUpdate() {
     assert(!_debugDisposed);
-    assert(!attached() || getOwner()->getDebugDoingSemantics());
+    assert(!attached() || !getOwner()->getDebugDoingSemantics());
 
     if (!attached() || getOwner()->getSemanticsOwner() == nullptr) {
         _cachedSemanticsConfiguration = nullptr;
