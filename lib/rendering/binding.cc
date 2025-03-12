@@ -10,12 +10,12 @@ RendererBinding::RendererBinding() {
 }
 
 RendererBinding& RendererBinding::getInstance() {
-    static std::unique_ptr<RendererBinding> instance = nullptr;
+    static std::unique_ptr<RendererBinding> instance;
     if (!instance) {
         instance = std::make_unique<RendererBinding>();
         instance->initInstances();
         instance->initServiceExtensions();
-        *BindingBase::checkInstance(instance);
+        BindingBase::checkInstance(instance);
     }
     return *instance;
 }

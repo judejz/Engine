@@ -444,9 +444,9 @@ void RenderSemanticsAnnotations::_performDidLoseAccessibilityFocus() {
 // Constructor
 RenderDecoratedBox::RenderDecoratedBox(
     std::shared_ptr<Decoration> decoration,
+    std::shared_ptr<RenderBox> child,
     DecorationPosition position,
-    ImageConfiguration configuration,
-    std::shared_ptr<RenderBox> child
+    ImageConfiguration configuration
 ) : RenderProxyBox(child),
     _decoration(std::move(decoration)),
     _position(position),

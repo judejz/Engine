@@ -371,7 +371,7 @@ private:
     bool _debugDoingSemantics = false;
     int _outstandingSemanticsHandles = 0;
 
-    std::shared_ptr<RenderObject> _rootNode = nullptr;
+    std::shared_ptr<RenderObject> _rootNode;
     SemanticsOwner* _semanticsOwner;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;

@@ -535,8 +535,7 @@ std::optional<double> RenderBox::getDistanceToBaseline(TextBaseline baseline, bo
 
 std::optional<double> RenderBox::getDistanceToActualBaseline(TextBaseline baseline) {
     assert(_debugDoingBaseline);
-    auto curConstraint = constraints();
-    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
     std::pair<BoxConstraints, TextBaseline> input = std::make_pair(*boxConstraint, baseline);
     return _computeIntrinsics<std::pair<BoxConstraints, TextBaseline>, BaselineOffset>(_Baseline::baseline, input,
                               [this](const std::pair<BoxConstraints, TextBaseline>& p) { return BaselineOffset(computeDistanceToActualBaseline(p.second)); })
@@ -696,12 +695,12 @@ bool BoxHitTestResult::addWithPaintTransform(
 ) {
     std::shared_ptr<Matrix4> invertedTransform = nullptr;
     if (transform != nullptr) {
-        // [TODO]: tryInvert
-        // invertedTransform = Matrix4::tryInvert(PointerEvent::removePerspectiveTransform(transform));
-        // if (invertedTransform == nullptr) {
-        //     // Objects are not visible on screen and cannot be hit-tested.
-        //     return false;
-        // }
+        auto inverted = Matrix4::tryInvert(PointerEvent::removePerspectiveTransform(transform.get()));
+        invertedTransform = inverted ? std::make_shared<Matrix4>(*inverted) : nullptr;
+        if (invertedTransform == nullptr) {
+            // Objects are not visible on screen and cannot be hit-tested.
+            return false;
+        }
     }
     return addWithRawTransform(invertedTransform, position, hitTest);
 }
