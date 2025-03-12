@@ -27,8 +27,15 @@ source_set("frontend") {
     cflags += [ "-Wno-implicit-int-float-conversion" ]
   }
 
+  # [TEMP] temporarily for debug engine on Linux
+  if (flutter_runtime_mode == "debug" && is_linux && !enable_unittests) {
+    assert(!is_android && !is_ohos)
+    defines = [ "DEBUG_ENGINE_ON_LINUX" ]
+  }
+
   sources = [
     "render_tree_generator.cpp",
+    "_debug_engine.cpp",
   ]
 
   public_configs = [ "//flutter:config" ]
