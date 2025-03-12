@@ -484,6 +484,13 @@ bool RuntimeController::LaunchCapsule(
 
   auto _ = ::keels::PlatformDispatcher::instance().implicitView();
 
+// [TEMP] temporarily for debug engine on Linux
+#if defined(DEBUG_ENGINE_ON_LINUX)
+#include "flutter/lib/frontend/_debug_engine.h"
+  context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([]()mutable{
+    keels::DebugEngine();
+  }));
+#else
   // [TODO] optimize loading and starting up
   void* handle = dlopen("libfrontend.so", RTLD_LAZY);
   if (handle == nullptr) {
@@ -500,6 +507,7 @@ bool RuntimeController::LaunchCapsule(
   context_.task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable([startup]()mutable{
     startup();
   }));
+#endif
 
   return true;
 }

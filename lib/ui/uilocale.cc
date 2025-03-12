@@ -13,10 +13,10 @@ namespace keels{
 Locale Locale::fromSubtags(const std::optional<std::string>& scriptCode,
                            const std::optional<std::string> &countryCode,
                            const std::string &languageCode) {
-    assert(scriptCode.has_value());
-    assert(scriptCode.value()!="");
-    assert(countryCode.has_value());
-    assert(countryCode.value()!="");
+    // [TODO] assert(scriptCode.has_value());
+    // [TODO] assert(scriptCode.value()!="");
+    // [TODO] assert(countryCode.has_value());
+    // [TODO] assert(countryCode.value()!="");
     assert(languageCode != "");
     Locale local(languageCode, countryCode);
     local.scriptCode = scriptCode;

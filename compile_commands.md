@@ -19,3 +19,11 @@ cd engine
 ./ohos  # 生成物位于 engine/src/out/ohos_xxx_arm64/libflutter.so
 ./ohos -t debug|release|profile  # 单独编译debug/release/profile模式
 ```
+
+### Host(Linux) Debug
+
+```bash
+cd engine/src/flutter
+./tools/gn --unoptimized --no-goma --no-enable-unittests --runtime-mode debug --target-os linux --linux --linux-cpu x64 --backtrace
+ninja -C ../out/linux_debug_unopt_x64
+```
