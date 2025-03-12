@@ -22,8 +22,7 @@ namespace flutter {
 
 class Paragraph;
 
-class ParagraphBuilder : public RefCountedDartWrappable<ParagraphBuilder> {
-  DEFINE_WRAPPERTYPEINFO();
+class ParagraphBuilder : public fml::RefCountedThreadSafe<ParagraphBuilder> {
   FML_FRIEND_MAKE_REF_COUNTED(ParagraphBuilder);
 
  public:

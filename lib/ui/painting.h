@@ -253,118 +253,20 @@ class Color {
 };
 
 enum class BlendMode {
-  CLEAR,
-  SRC,
-  DST,
-  SRC_OVER,
-  DST_OVER,
-  SRC_IN,
-  DST_IN,
-  SRC_OUT,
-  DST_OUT,
-  SRC_ATOP,
-  DST_ATOP,
-  XOR_,
-  PLUS,
-  MODULATE,
-  SCREEN,
-  OVERLAY,
-  DARKEN,
-  LIGHTEN,
-  COLOR_DODGE,
-  COLOR_BURN,
-  HARD_LIGHT,
-  SOFT_LIGHT,
-  DIFFERENCE,
-  EXCLUSION,
-  MULTIPLY,
-  HUE,
-  SATURATION,
-  COLOR,
-  LUMINOSITY
+  // clang-format off
+  CLEAR, SRC, DST, SRC_OVER, DST_OVER, SRC_IN, DST_IN,
+  SRC_OUT, DST_OUT, SRC_ATOP, DST_ATOP, XOR_, PLUS,
+  MODULATE, SCREEN, OVERLAY, DARKEN, LIGHTEN, COLOR_DODGE,
+  COLOR_BURN, HARD_LIGHT, SOFT_LIGHT, DIFFERENCE, EXCLUSION,
+  MULTIPLY, HUE, SATURATION, COLOR, LUMINOSITY
+  // clang-format on
 };
 
-inline std::string blendModeToString(BlendMode mode) {
-  switch (mode) {
-    case BlendMode::CLEAR:
-      return "CLEAR";
-    case BlendMode::SRC:
-      return "SRC";
-    case BlendMode::DST:
-      return "DST";
-    case BlendMode::SRC_OVER:
-      return "SRC_OVER";
-    case BlendMode::DST_OVER:
-      return "DST_OVER";
-    case BlendMode::SRC_IN:
-      return "SRC_IN";
-    case BlendMode::DST_IN:
-      return "DST_IN";
-    case BlendMode::SRC_OUT:
-      return "SRC_OUT";
-    case BlendMode::DST_OUT:
-      return "DST_OUT";
-    case BlendMode::SRC_ATOP:
-      return "SRC_ATOP";
-    case BlendMode::DST_ATOP:
-      return "DST_ATOP";
-    case BlendMode::XOR_:
-      return "XOR_";
-    case BlendMode::PLUS:
-      return "PLUS";
-    case BlendMode::MODULATE:
-      return "MODULATE";
-    case BlendMode::SCREEN:
-      return "SCREEN";
-    case BlendMode::OVERLAY:
-      return "OVERLAY";
-    case BlendMode::DARKEN:
-      return "DARKEN";
-    case BlendMode::LIGHTEN:
-      return "LIGHTEN";
-    case BlendMode::COLOR_DODGE:
-      return "COLOR_DODGE";
-    case BlendMode::COLOR_BURN:
-      return "COLOR_BURN";
-    case BlendMode::HARD_LIGHT:
-      return "HARD_LIGHT";
-    case BlendMode::SOFT_LIGHT:
-      return "SOFT_LIGHT";
-    case BlendMode::DIFFERENCE:
-      return "DIFFERENCE";
-    case BlendMode::EXCLUSION:
-      return "EXCLUSION";
-    case BlendMode::MULTIPLY:
-      return "MULTIPLY";
-    case BlendMode::HUE:
-      return "HUE";
-    case BlendMode::SATURATION:
-      return "SATURATION";
-    case BlendMode::COLOR:
-      return "COLOR";
-    case BlendMode::LUMINOSITY:
-      return "LUMINOSITY";
-    default:
-      return "Unknown BlendMode";
-  }
-}
+std::string blendModeToString(BlendMode mode);
 
 enum class FilterQuality { NONE, LOW, MEDIUM, HIGH };
 
-inline std::string filterQualityToString(FilterQuality quality) {
-  switch (quality) {
-    case FilterQuality::NONE:
-      return "none";
-    case FilterQuality::LOW:
-      return "low";
-    case FilterQuality::MEDIUM:
-      return "medium";
-    case FilterQuality::HIGH:
-      return "high";
-    default:
-      return "unknown";
-  }
-}
+std::string filterQualityToString(FilterQuality quality);
 
 enum class StrokeCap { BUTT, ROUND, SQUARE };
 enum class StrokeJoin { MITER, ROUND, BEVEL };
@@ -576,11 +478,12 @@ using LifeStackTrace = std::stack<std::string>;
 static std::shared_ptr<LifeStackTrace> currentStackTrace =
     std::make_shared<LifeStackTrace>();
 
-
 using ImageEventCallback = std::function<void(Image&)>;
 class Image {
  public:
-  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image,
+                                       int64_t width,
+                                       int64_t height);
   static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image);
 
   static std::optional<ImageEventCallback> onCreate;
@@ -614,10 +517,10 @@ class Image {
 
   fml::RefPtr<_Image> _image;
 
-protected:
+ protected:
   Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
 
-private:
+ private:
   int64_t width;
   int64_t height;
   bool _disposed = false;
@@ -636,7 +539,7 @@ class FrameInfo {
   /// [Codec.getNextFrame].
   FrameInfo(Duration duration, fml::RefPtr<_Image> image);
   FrameInfo(Duration duration, std::shared_ptr<Image> image);
-  virtual ~FrameInfo()=default;
+  virtual ~FrameInfo() = default;
   virtual std::shared_ptr<Image> getImage() const { return image; }
   Duration getDuration() const { return duration; }
 

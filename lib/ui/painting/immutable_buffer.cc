@@ -22,8 +22,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ImmutableBuffer);
-
 ImmutableBuffer::~ImmutableBuffer() {}
 
 fml::RefPtr<ImmutableBuffer> ImmutableBuffer::Create(int length) {

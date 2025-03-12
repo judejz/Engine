@@ -26,8 +26,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Scene);
-
 fml::RefPtr<Scene> Scene::create(std::shared_ptr<flutter::Layer> rootLayer,
                                  uint32_t rasterizerTracingThreshold,
                                  bool checkerboardRasterCacheImages,

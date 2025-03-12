@@ -13,8 +13,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, PictureRecorder);
-
 fml::RefPtr<PictureRecorder> PictureRecorder::Create() {
   return fml::MakeRefCounted<PictureRecorder>();
 }

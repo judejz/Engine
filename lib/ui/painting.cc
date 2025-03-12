@@ -1059,9 +1059,9 @@ void decodeImageFromPixels(const Uint8List& pixels,
   auto frameInfoFuture = getNextFrame(codec.get());
   auto img = frameInfoFuture.get().getImage();
 
-  codec->dispose2();
-  descriptor->dispose2();
-  buffer->dispose2();
+  codec->dispose();
+  descriptor->dispose();
+  buffer->dispose();
   callback(img);
 }
 
@@ -1899,6 +1899,88 @@ void FragmentProgram::_reinitializeShader(const std::string& assetKey) {
 fml::RefPtr<FragmentShader> FragmentProgram::fragmentShader() {
   return FragmentShader::Create(fml::Ref(this), _uniformFloatCount,
                                  _samplerCount);
+}
+
+
+
+std::string filterQualityToString(FilterQuality quality) {
+  switch (quality) {
+    case FilterQuality::NONE:
+      return "none";
+    case FilterQuality::LOW:
+      return "low";
+    case FilterQuality::MEDIUM:
+      return "medium";
+    case FilterQuality::HIGH:
+      return "high";
+    default:
+      return "unknown";
+  }
+}
+
+std::string blendModeToString(BlendMode mode) {
+  switch (mode) {
+    case BlendMode::CLEAR:
+      return "CLEAR";
+    case BlendMode::SRC:
+      return "SRC";
+    case BlendMode::DST:
+      return "DST";
+    case BlendMode::SRC_OVER:
+      return "SRC_OVER";
+    case BlendMode::DST_OVER:
+      return "DST_OVER";
+    case BlendMode::SRC_IN:
+      return "SRC_IN";
+    case BlendMode::DST_IN:
+      return "DST_IN";
+    case BlendMode::SRC_OUT:
+      return "SRC_OUT";
+    case BlendMode::DST_OUT:
+      return "DST_OUT";
+    case BlendMode::SRC_ATOP:
+      return "SRC_ATOP";
+    case BlendMode::DST_ATOP:
+      return "DST_ATOP";
+    case BlendMode::XOR_:
+      return "XOR_";
+    case BlendMode::PLUS:
+      return "PLUS";
+    case BlendMode::MODULATE:
+      return "MODULATE";
+    case BlendMode::SCREEN:
+      return "SCREEN";
+    case BlendMode::OVERLAY:
+      return "OVERLAY";
+    case BlendMode::DARKEN:
+      return "DARKEN";
+    case BlendMode::LIGHTEN:
+      return "LIGHTEN";
+    case BlendMode::COLOR_DODGE:
+      return "COLOR_DODGE";
+    case BlendMode::COLOR_BURN:
+      return "COLOR_BURN";
+    case BlendMode::HARD_LIGHT:
+      return "HARD_LIGHT";
+    case BlendMode::SOFT_LIGHT:
+      return "SOFT_LIGHT";
+    case BlendMode::DIFFERENCE:
+      return "DIFFERENCE";
+    case BlendMode::EXCLUSION:
+      return "EXCLUSION";
+    case BlendMode::MULTIPLY:
+      return "MULTIPLY";
+    case BlendMode::HUE:
+      return "HUE";
+    case BlendMode::SATURATION:
+      return "SATURATION";
+    case BlendMode::COLOR:
+      return "COLOR";
+    case BlendMode::LUMINOSITY:
+      return "LUMINOSITY";
+    default:
+      return "Unknown BlendMode";
+  }
 }
 
 }  // namespace keels

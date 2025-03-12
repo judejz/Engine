@@ -29,8 +29,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SceneNode);
-
 fml::RefPtr<SceneNode> SceneNode::Create() {
   return fml::MakeRefCounted<SceneNode>();
 }

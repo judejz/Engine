@@ -21,8 +21,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Paragraph);
-
 fml::RefPtr<Paragraph> Paragraph::Create(
     std::unique_ptr<txt::Paragraph> txt_paragraph) {
   return fml::MakeRefCounted<Paragraph>(std::move(txt_paragraph));

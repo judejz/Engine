@@ -31,8 +31,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SceneBuilder);
-
 SceneBuilder::SceneBuilder() {
   // Add a ContainerLayer as the root layer, so that AddLayer operations are
   // always valid.
@@ -245,19 +243,18 @@ void SceneBuilder::addPicture(const ::keels::Offset& offset,
   // been disposed but not collected yet, but the display list is null.
   if (picture->display_list()) {
     auto layer = std::make_unique<flutter::DisplayListLayer>(
-        SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())), picture->display_list(),
-        !!(hints & 1), !!(hints & 2));
+        SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),
+        picture->display_list(), !!(hints & 1), !!(hints & 2));
     AddLayer(std::move(layer));
   }
 }
 
-void SceneBuilder::addTexture(
-    int64_t textureId,
-    const ::keels::Offset& offset,
-    double width,
-    double height,
-    bool freeze,
-    int filterQualityIndex) {
+void SceneBuilder::addTexture(int64_t textureId,
+                              const ::keels::Offset& offset,
+                              double width,
+                              double height,
+                              bool freeze,
+                              int filterQualityIndex) {
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   auto layer = std::make_unique<flutter::TextureLayer>(
       SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),

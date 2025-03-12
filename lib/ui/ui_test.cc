@@ -77,7 +77,7 @@ TEST(UI_TEST, toByteDataWithoutGPU_toByteDataRetries) {
 
   // TODO toImage 需要异步操作，但是 UT 没有启动 IO 线程
   // 在UT 阶段 ::keels::PlatformDispatcher::instance().context() 这个值是 null
-  // auto image = picture->toImage2(100, 100);
+  // auto image = picture->toImage(100, 100);
 }
 
 TEST(UI_TEST, AysnTast1) {

@@ -12,8 +12,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Vertices);
-
 Vertices::Vertices() {}
 
 Vertices::~Vertices() {}
@@ -55,7 +53,8 @@ fml::RefPtr<Vertices> Vertices::init(
   if (colors.has_value()) {
     // SkVertices::Builder assumes equal numbers of elements
     FML_DCHECK(positions.size() / 2 == colors.value().size());
-    builder.store_colors(reinterpret_cast<const SkColor*>(colors.value().data()));
+    builder.store_colors(
+        reinterpret_cast<const SkColor*>(colors.value().data()));
   }
 
   if (indices.has_value() && indices.value().size() > 0) {
