@@ -18,8 +18,6 @@ namespace flutter {
 
 typedef CanvasPathMeasure PathMeasure;
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, PathMeasure);
-
 fml::RefPtr<CanvasPathMeasure> CanvasPathMeasure::Create(
     const CanvasPath* path,
     bool forceClosed) {

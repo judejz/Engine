@@ -16,8 +16,7 @@ class TextBox;
 class TextPosition;
 }  // namespace keels
 namespace flutter {
-class Paragraph : public RefCountedDartWrappable<Paragraph> {
-  DEFINE_WRAPPERTYPEINFO();
+class Paragraph : public fml::RefCountedThreadSafe<Paragraph> {
   FML_FRIEND_MAKE_REF_COUNTED(Paragraph);
 
  public:

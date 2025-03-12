@@ -26,8 +26,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, FragmentProgram);
-
 static std::string RuntimeStageBackendToString(
     impeller::RuntimeStageBackend backend) {
   switch (backend) {

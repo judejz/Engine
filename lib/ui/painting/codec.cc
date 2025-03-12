@@ -12,9 +12,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Codec);
-
-void Codec::dispose() {
-}
+void Codec::dispose() {}
 
 }  // namespace flutter

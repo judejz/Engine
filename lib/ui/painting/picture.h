@@ -19,8 +19,7 @@ class Image;
 namespace flutter {
 class Canvas;
 
-class Picture : public RefCountedDartWrappable<Picture> {
-  DEFINE_WRAPPERTYPEINFO();
+class Picture : public fml::RefCountedThreadSafe<Picture> {
   FML_FRIEND_MAKE_REF_COUNTED(Picture);
 
  public:

@@ -105,7 +105,7 @@ class RefCountedThreadSafe : public internal::RefCountedThreadSafeBase {
   // Destructor. Note that this object should only be destroyed via |Release()|
   // (see above), or something that calls |Release()| (see, e.g., |RefPtr<>| in
   // ref_ptr.h).
-  ~RefCountedThreadSafe() {}
+  virtual ~RefCountedThreadSafe() {}
 
  private:
 #ifndef NDEBUG

@@ -90,8 +90,7 @@ public:
             std::promise<std::unique_ptr<FrameInfo>>(); // Reset for next frame.
     }
 
-    void dispose2() override {}
-    std::string type() { return "MockCodec"; }
+    std::string type() { return "MockCodec";}
     int64_t frameCount_ = 0;
     int64_t repetitionCount_ = 0;
     int numFramesAsked = 0;

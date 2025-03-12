@@ -29,7 +29,7 @@ class Codec;
 ///         The Codec initialization actually happens in initEncoded, making
 ///         `initstantiateCodec` a lightweight operation.
 /// @see    `ImageGenerator`
-class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
+class ImageDescriptor : public fml::RefCountedThreadSafe<ImageDescriptor> {
  public:
   ~ImageDescriptor() override = default;
 
@@ -131,7 +131,6 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
 
   const SkImageInfo CreateImageInfo() const;
 
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(ImageDescriptor);
   FML_DISALLOW_COPY_AND_ASSIGN(ImageDescriptor);
 

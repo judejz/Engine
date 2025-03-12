@@ -24,7 +24,7 @@ namespace flutter {
 ///
 /// It is expected that C++ users of this object will not modify the data
 /// argument. No Dart side calls are provided to do so.
-class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
+class ImmutableBuffer : public fml::RefCountedThreadSafe<ImmutableBuffer> {
  public:
   ImmutableBuffer(int length) : _length(length) {};
   ~ImmutableBuffer() override;
@@ -102,7 +102,6 @@ class ImmutableBuffer : public RefCountedDartWrappable<ImmutableBuffer> {
 
   static sk_sp<SkData> MakeSkDataWithCopy(const void* data, size_t length);
 
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(ImmutableBuffer);
   FML_DISALLOW_COPY_AND_ASSIGN(ImmutableBuffer);
 };

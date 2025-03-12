@@ -144,8 +144,6 @@ const int kSForceStrutHeightMask = 1 << kSForceStrutHeightIndex;
 
 }  // namespace
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ParagraphBuilder);
-
 const std::u16string& utf8ToUtf16(
     const std::optional<std::string>& utf8StrOpt) {
   static std::u16string utf16Str;
