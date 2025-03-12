@@ -87,7 +87,7 @@ std::string ImageConfiguration::toString() const {
     }
     if (platform_) {
         if (has_args) oss << ", ";
-        oss << "platform: "; // Placeholder; implement platformName if needed
+        oss << "platform: " << targetPlatformToString(platform_.value());
         has_args = true;
     }
     oss << ")";
@@ -137,29 +137,29 @@ std::future<std::optional<ImageCacheStatus>> ImageProvider<T>::obtainCacheStatus
     std::promise<std::optional<ImageCacheStatus>> promise;
     auto future = promise.get_future();
 
-    // createErrorHandlerAndKey(
-    //     configuration,
-    //     [promise = std::move(promise)](const T& key, ImageErrorListener inner_handle_error) mutable {
-    //         promise.set_value(PaintingBinding::instance().imageCache()->statusForKey(key.toString()));
-    //     },
-    //     [promise = std::move(promise), handle_error, configuration](const T* key, Error::Code exception, const std::string& stack) mutable -> std::future<void> {
-    //         if (handle_error.has_value()) {
-    //             (*handle_error)(exception, stack);
-    //         } else {
-    //             auto collector = [&]() -> std::vector<DiagnosticsNode> {
-    //                 return {
-    //                     // DiagnosticsProperty<ImageProvider<T>>("Image provider", this),
-    //                     // DiagnosticsProperty<ImageConfiguration>("Image configuration", configuration),
-    //                     // DiagnosticsProperty<T>("Image key", key ? *key : T(), !key)
-    //                 };
-    //             };
-    //             // FlutterError::reportError(FlutterErrorDetails(
-    //             //     "while checking the cache location of an image", collector, exception, stack));
-    //             std::cerr << "while checking the cache location of an image, error occurred code: " << static_cast<int64_t>(exception) << std::endl; 
-    //         }
-    //         promise.set_value(std::nullopt);
-    //         return CapsuleFuture::PostTask([]() {});
-    //     });
+    createErrorHandlerAndKey(
+        configuration,
+        [&](const T& key, ImageErrorListener inner_handle_error) mutable {
+            promise.set_value(PaintingBinding::instance().imageCache()->statusForKey(key.toString()));
+        },
+        [&](const T* key, Error::Code exception, const std::string& stack) mutable -> std::future<void> {
+            if (handle_error.has_value()) {
+                (*handle_error)(exception, stack);
+            } else {
+                auto collector = [&]() -> std::vector<DiagnosticsNode> {
+                    return {
+                        // DiagnosticsProperty<ImageProvider<T>>("Image provider", this),
+                        // DiagnosticsProperty<ImageConfiguration>("Image configuration", configuration),
+                        // DiagnosticsProperty<T>("Image key", key ? *key : T(), !key)
+                    };
+                };
+                // FlutterError::reportError(FlutterErrorDetails(
+                //     "while checking the cache location of an image", collector, exception, stack));
+                std::cerr << "while checking the cache location of an image, error occurred code: " << static_cast<int64_t>(exception) << std::endl; 
+            }
+            promise.set_value(std::nullopt);
+            return CapsuleFuture::PostTask([]() {});
+        });
 
     return future;
 }
@@ -209,6 +209,11 @@ void ImageProvider<T>::resolveStreamForKey(
 }
 
 template<typename T>
+std::shared_ptr<ImageStreamCompleter> ImageProvider<T>::loadImage(const T& key, DecodeCB decode) {
+    return std::make_shared<AbstractImageStreamCompleter>();
+}
+
+template<typename T>
 std::shared_ptr<ImageStreamCompleter> ImageProvider<T>::loadBuffer(const T& key, DecoderBufferCallback decode) {
     return std::make_shared<AbstractImageStreamCompleter>();
 }
@@ -221,11 +226,13 @@ void ImageProvider<T>::createErrorHandlerAndKey(
     std::optional<T> obtained_key;
     bool did_error = false;
 
-    // auto handle_error = [&did_error, &obtained_key, error_callback](const std::string& exception, const std::string& stack) {
-    //     if (did_error) return CapsuleFuture::PostTask([]() {});
+    // auto handle_error = make_wrapper([&](Error::Code exception, const std::optional<std::string>& stack) {
+    //     if (did_error) {
+    //         return CapsuleFuture::PostTask([]() {});
+    //     }
     //     did_error = true;
-    //     return error_callback(obtained_key.has_value() ? &*obtained_key : nullptr, exception, stack);
-    // };
+    //     return error_callback(obtained_key.has_value() ? &*obtained_key : nullptr, exception, stack.value());
+    // });
 
     auto key_future = obtainKey(configuration);
     CapsuleFuture::PostTask([&]() mutable {
@@ -340,8 +347,9 @@ size_t ResizeImageKey::hashCode() const {
 }
 
 // ResizeImage implementation
-ResizeImage::ResizeImage(
-    std::shared_ptr<ImageProvider<std::string>> image_provider,
+template<typename T>
+ResizeImage<T>::ResizeImage(
+    std::shared_ptr<ImageProvider<T>> image_provider,
     std::optional<int> width,
     std::optional<int> height,
     ResizeImagePolicy policy,
@@ -353,8 +361,8 @@ ResizeImage::ResizeImage(
       allow_upscaling_(allow_upscaling) {
     assert(width_.has_value() || height_.has_value());
 }
-
-std::future<ResizeImageKey> ResizeImage::obtainKey(const ImageConfiguration& configuration) {
+template<typename T>
+std::future<ResizeImageKey> ResizeImage<T>::obtainKey(const ImageConfiguration& configuration) {
     return CapsuleFuture::PostTask<ResizeImageKey>([this, configuration]() {
         auto key_future = image_provider_->obtainKey(configuration);
         auto key = key_future.get();
@@ -362,7 +370,8 @@ std::future<ResizeImageKey> ResizeImage::obtainKey(const ImageConfiguration& con
     });
 }
 
-std::shared_ptr<ImageStreamCompleter> ResizeImage::loadBuffer(const ResizeImageKey& key, DecoderBufferCallback decode) {
+template<typename T>
+std::shared_ptr<ImageStreamCompleter> ResizeImage<T>::loadBuffer(const ResizeImageKey& key, DecoderBufferCallback decode) {
     auto decode_resize =
         [this, &decode](fml::RefPtr<flutter::ImmutableBuffer> buffer, std::optional<int> cache_width, std::optional<int> cache_height, bool allow_upscaling)->std::future<fml::RefPtr<flutter::Codec>> {
             assert(!cache_width && !cache_height && !allow_upscaling);
@@ -378,7 +387,8 @@ std::shared_ptr<ImageStreamCompleter> ResizeImage::loadBuffer(const ResizeImageK
     return completer;
 }
 
-std::shared_ptr<ImageStreamCompleter> ResizeImage::loadImage(const ResizeImageKey& key, DecodeCB decode) {
+template<typename T>
+std::shared_ptr<ImageStreamCompleter> ResizeImage<T>::loadImage(const ResizeImageKey& key, DecodeCB decode) {
     auto decode_resize = [this, &key, &decode](fml::RefPtr<flutter::ImmutableBuffer> buffer, std::optional<TargetImageSizeCallback> get_target_size)->std::future<fml::RefPtr<Codec>> {
         assert(!get_target_size);
         return decode(buffer, [this, key](int intrinsic_width, int intrinsic_height) {
@@ -437,7 +447,17 @@ std::shared_ptr<ImageStreamCompleter> ResizeImage::loadImage(const ResizeImageKe
     return completer;
 }
 
-void ResizeImage::configureErrorListener(std::shared_ptr<ImageStreamCompleter> completer, const ResizeImageKey& key) {
+template<typename T>
+std::shared_ptr<ImageProvider<T>> ResizeImage<T>::resizeIfNeeded(std::optional<int> width, std::optional<int> height,
+                                                              std::shared_ptr<ImageProvider<T>> provider) {
+    if (!width || !height) {
+        return std::make_shared<ResizeImage>(provider, width, height);
+    }
+    return provider;
+}
+
+template<typename T>
+void ResizeImage<T>::configureErrorListener(std::shared_ptr<ImageStreamCompleter> completer, const ResizeImageKey& key) {
     // completer->addEphemeralErrorListener([key](const std::string& exception, const std::string& stack) {
     //     CapsuleFuture::PostTask([key]() {
     //         PaintingBinding::instance().imageCache()->evict(key.providerCacheKey());
