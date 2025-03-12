@@ -194,7 +194,7 @@ class TextStyle : public Diagnosticable {
       const std::optional<TextDirection>& textDirection = std::nullopt,
       std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       const std::optional<std::string>& ellipsis = std::nullopt,
-      const std::optional<int64_t>& maxLines = std::nullopt,
+      int64_t maxLines = -1,
       const std::optional<TextHeightBehavior>& textHeightBehavior =
           std::nullopt,
       const std::optional<Locale>& locale = std::nullopt,

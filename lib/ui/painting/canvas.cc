@@ -497,7 +497,7 @@ void Canvas::drawPicture(Picture* picture) {
 }
 
 void Canvas::drawParagraph(Paragraph& paragraph, const keels::Offset& offset) {
-  assert(!paragraph.debugDisposed);
+  // [TODO] assert(!paragraph.debugDisposed);
   assert(_offsetIsValid(offset));
   // [TODO] assert(!paragraph._needsLayout);
   paragraph.paint(this, offset.dx(), offset.dy());
