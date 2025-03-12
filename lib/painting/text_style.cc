@@ -54,10 +54,7 @@ TextStyle::TextStyle(bool inherit,
       package(package),
       overflow(overflow) {
   if (package.has_value()) {
-    this->fontFamily = "packages/" + package.value() + "/" +
-                       (fontFamily.has_value() ? fontFamily.value() : "");
-  } else {
-    this->fontFamily = fontFamily.value_or("");
+    this->fontFamily = "packages/" + package.value() + "/" + fontFamily.value_or("");
   }
 
   assert(!(color.has_value() && foreground.has_value()) &&
@@ -813,10 +810,10 @@ UITextStyle TextStyle::getTextStyle(const TextScaler& textScaler, double textSca
 
 ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<TextAlign>& textAlign,
-    const std::optional<TextDirection>& textDirection,
+    TextDirection textDirection,
     std::shared_ptr<TextScaler> textScaler,
     const std::optional<std::string>& ellipsis,
-    const std::optional<int64_t>& maxLines,
+    int64_t maxLines,
     const std::optional<TextHeightBehavior>& textHeightBehavior,
     const std::optional<Locale>& locale,
     const std::optional<std::string>& fontFamily,
@@ -825,7 +822,7 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<FontStyle>& fontStyle,
     const std::optional<double>& height,
     const std::shared_ptr<StrutStyle> strutStyle) const {
-  assert(!maxLines || *maxLines > 0);
+  assert(maxLines != 0);
 
   std::optional<TextHeightBehavior> effectiveTextHeightBehavior;
   if (textHeightBehavior) {
@@ -859,11 +856,12 @@ ParagraphStyle TextStyle::getParagraphStyle(
 
   return ParagraphStyle(
       textAlign, textDirection, maxLines,
-      fontFamily.value_or(this->fontFamily.value_or("")), finalFontSize,
-      height.value_or(this->height.value_or(1.0)), effectiveTextHeightBehavior,
-      fontWeight.value_or(
-          this->fontWeight.value_or(FontWeight(FontWeight::w100))),
-      fontStyle.value_or(this->fontStyle.value_or(FontStyle{})),
+      fontFamily.has_value() ? fontFamily : this->fontFamily,
+      finalFontSize,
+      height.has_value() ? height : this->height,
+      effectiveTextHeightBehavior,
+      fontWeight.has_value() ? fontWeight : this->fontWeight,
+      fontStyle.has_value() ? fontStyle : this->fontStyle,
       scaledStrutStyle, ellipsis, locale);
 }
 

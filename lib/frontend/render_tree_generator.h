@@ -22,7 +22,7 @@ public:
     void SetDepth(int depth);
 
 private:
-    std::unique_ptr<RendererBinding> root_ = nullptr;
+    RendererBinding* root_ = nullptr;
 
     std::vector<std::vector<RenderBox*>> objLists_{};
     int curDepth_ = 0;

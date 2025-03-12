@@ -34,14 +34,14 @@ public:
     ViewConfiguration(
         std::shared_ptr<const BoxConstraints> physicalConstraints,
         std::shared_ptr<const BoxConstraints> logicalConstraints,
-        bool devicePixelRatio = 1.0);
+        double devicePixelRatio = 1.0);
 
     /// Creates a view configuration for the provided [FlutterView].
     static std::shared_ptr<ViewConfiguration> fromView(const FlutterView& view);
 
     std::shared_ptr<const BoxConstraints> physicalConstraints() const { return physicalConstraints_; };
     std::shared_ptr<const BoxConstraints> logicalConstraints() const { return logicalConstraints_; }
-    bool devicePixelRatio() const { return devicePixelRatio_; }
+    double devicePixelRatio() const { return devicePixelRatio_; }
 
     /// Creates a transformation matrix that applies the [devicePixelRatio].
     ///
@@ -247,7 +247,7 @@ private:
     Size _size = Size::zero;
     std::shared_ptr<ViewConfiguration> _configuration;
     std::shared_ptr<FlutterView> _view;
-    std::shared_ptr<Matrix4> _rootTransform;
+    std::optional<Matrix4> _rootTransform;
 
     static std::vector<DebugPaintCallback> _debugPaintCallbacks;
 };
