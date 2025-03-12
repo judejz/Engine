@@ -174,9 +174,9 @@ public:
     ///
     /// * [RenderObject.describeSemanticsConfiguration], for important
     ///   details about not mutating a [SemanticsConfiguration] out of context.
-    // [TODO]
-    // void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
-    // void visitChildrenForSemantics(std::function<void(RenderObject*)> visitor) override;
+    void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
+
+    void visitChildrenForSemantics(RenderObjectVisitor visitor) override;
 
     /// The direction in which the [SliverConstraints.scrollOffset] increases.
     ///
@@ -192,18 +192,16 @@ public:
     /// is typically [AxisDirection.left] if the ambient [TextDirection] is
     /// [TextDirection.rtl] and [AxisDirection.right] if the ambient
     /// [TextDirection] is [TextDirection.ltr].
-    AxisDirection crossAxisDirection() const { return _crossAxisDirection; }
+    AxisDirection getCrossAxisDirection() const { return _crossAxisDirection; }
     void setCrossAxisDirection(AxisDirection value);
 
     /// The axis along which the viewport scrolls.
     ///
     /// For example, if the [axisDirection] is [AxisDirection.down], then the
     /// [axis] is [Axis.vertical] and the viewport scrolls vertically.
-
-    // [TODO]
-    // Axis getAxis() const {
-    //     return getAxisDirection()
-    // }
+    Axis getAxis() const {
+        return axisDirectionToAxis(getAxisDirection());
+    }
 
     /// Which part of the content inside the viewport should be visible.
     ///
@@ -252,9 +250,266 @@ public:
     }
     void setCacheExtent(double value);
 
+    /// {@template flutter.rendering.RenderViewportBase.cacheExtentStyle}
+    /// Controls how the [cacheExtent] is interpreted.
+    ///
+    /// If set to [CacheExtentStyle.pixel], the [cacheExtent] will be
+    /// treated as a logical pixels, and the default [cacheExtent] is
+    /// [RenderAbstractViewport.defaultCacheExtent].
+    ///
+    /// If set to [CacheExtentStyle.viewport], the [cacheExtent] will be
+    /// treated as a multiplier for the main axis extent of the
+    /// viewport. In this case there is no default [cacheExtent]; it
+    /// must be explicitly specified.
+    /// {@endtemplate}
+    ///
+    /// Changing the [cacheExtentStyle] without also changing the [cacheExtent]
+    /// is rarely the correct choice.
+    CacheExtentStyle getCacheExtentStyle() const { return _cacheExtentStyle; }
+    void setCacheExtentStyle(CacheExtentStyle value);
+
+    /// {@macro flutter.material.Material.clipBehavior}
+    ///
+    /// Defaults to [Clip.hardEdge].
+    Clip getBehavior() const { return _clipBehavior; }
+    void setBehavior(Clip value);
+
+    void attach(PipelineOwner* owner) override;
+    void detach() override;
+
+    double computeMinIntrinsicWidth(double height) override;
+
+    double computeMaxIntrinsicWidth(double height) override;
+
+    double computeMinIntrinsicHeight(double width) override;
+
+    double computeMaxIntrinsicHeight(double width) override;
+
+    bool isRepaintBoundary() const override {
+        return true;
+    }
+
+    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+
+    std::shared_ptr<Rect> describeSemanticsClip(RenderObject* child) override;
+
+    void paint(PaintingContext& context, const Offset& offset) override;
+
+    void dispose() override;
+
+    // [TODO]: debug do not support now
+    // void debugFillProperties(DiagnosticPropertiesBuilder properties);
+
+    // [TODO]: debug do not support now
+    // List<DiagnosticsNode> debugDescribeChildren();
+
+    void showOnScreen(
+        std::shared_ptr<RenderObject> descendant,
+        std::optional<Rect> rect,
+        Duration duration = Duration::Zero(),
+        Curve curve = Curves::ease
+    ) override;
+
+    /// Make (a portion of) the given `descendant` of the given `viewport` fully
+    /// visible in the `viewport` by manipulating the provided [ViewportOffset]
+    /// `offset`.
+    ///
+    /// The optional `rect` parameter describes which area of the `descendant`
+    /// should be shown in the viewport. If `rect` is null, the entire
+    /// `descendant` will be revealed. The `rect` parameter is interpreted
+    /// relative to the coordinate system of `descendant`.
+    ///
+    /// The returned [Rect] describes the new location of `descendant` or `rect`
+    /// in the viewport after it has been revealed. See [RevealedOffset.rect]
+    /// for a full definition of this [Rect].
+    ///
+    /// If `descendant` is null, this is a no-op and `rect` is returned.
+    ///
+    /// If both `descendant` and `rect` are null, null is returned because there is
+    /// nothing to be shown in the viewport.
+    ///
+    /// The `duration` parameter can be set to a non-zero value to animate the
+    /// target object into the viewport with an animation defined by `curve`.
+    ///
+    /// See also:
+    ///
+    /// * [RenderObject.showOnScreen], overridden by [RenderViewportBase] and the
+    ///   renderer for [SingleChildScrollView] to delegate to this method.
+    static std::optional<Rect> showInViewport(
+        std::optional<RenderObject> &descendant,
+        std::optional<Rect> &rect,
+        RenderAbstractViewport &viewport,
+        ViewportOffset &offset,
+        Duration duration = Duration::Zero(),
+        Curve curve = Curves::ease);
+
     ~RenderViewportBase() override;
 
+protected:
+    /// Throws an exception saying that the object does not support returning
+    /// intrinsic dimensions if, in debug mode, we are not in the
+    /// [RenderObject.debugCheckingIntrinsics] mode.
+    ///
+    /// This is used by [computeMinIntrinsicWidth] et al because viewports do not
+    /// generally support returning intrinsic dimensions. See the discussion at
+    /// [computeMinIntrinsicWidth].
+    bool debugThrowIfNotCheckingIntrinsics();
+
+    /// Determines the size and position of some of the children of the viewport.
+    ///
+    /// This function is the workhorse of `performLayout` implementations in
+    /// subclasses.
+    ///
+    /// Layout starts with `child`, proceeds according to the `advance` callback,
+    /// and stops once `advance` returns null.
+    ///
+    ///  * `scrollOffset` is the [SliverConstraints.scrollOffset] to pass the
+    ///    first child. The scroll offset is adjusted by
+    ///    [SliverGeometry.scrollExtent] for subsequent children.
+    ///  * `overlap` is the [SliverConstraints.overlap] to pass the first child.
+    ///    The overlay is adjusted by the [SliverGeometry.paintOrigin] and
+    ///    [SliverGeometry.paintExtent] for subsequent children.
+    ///  * `layoutOffset` is the layout offset at which to place the first child.
+    ///    The layout offset is updated by the [SliverGeometry.layoutExtent] for
+    ///    subsequent children.
+    ///  * `remainingPaintExtent` is [SliverConstraints.remainingPaintExtent] to
+    ///    pass the first child. The remaining paint extent is updated by the
+    ///    [SliverGeometry.layoutExtent] for subsequent children.
+    ///  * `mainAxisExtent` is the [SliverConstraints.viewportMainAxisExtent] to
+    ///    pass to each child.
+    ///  * `crossAxisExtent` is the [SliverConstraints.crossAxisExtent] to pass to
+    ///    each child.
+    ///  * `growthDirection` is the [SliverConstraints.growthDirection] to pass to
+    ///    each child.
+    ///
+    /// Returns the first non-zero [SliverGeometry.scrollOffsetCorrection]
+    /// encountered, if any. Otherwise returns 0.0. Typical callers will call this
+    /// function repeatedly until it returns 0.0.
+    double layoutChildSequence(std::optional<RenderSliver> child,
+                               double scrollOffset,
+                               double overlap,
+                               double layoutOffset,
+                               double remainingPaintExtent,
+                               double mainAxisExtent,
+                               GrowthDirection growthDirection,
+                               std::function<std::optional<RenderSliver>(RenderSliver child)> advance,
+                               double remainingCacheExtent,
+                               double cacheOrigin);
+
+    // [TODO]: debug do not support now
+    // void debugPaintSize(PaintingContext& context, const Offset& offset);
+
+    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override;
+
+    // [TODO]
+    // @override
+    // RevealedOffset getOffsetToReveal(
+    //     RenderObject target,
+    //     double alignment, {
+    //     Rect? rect,
+    //     Axis? axis,
+    // })
+
+    /// The offset at which the given `child` should be painted.
+    ///
+    /// The returned offset is from the top left corner of the inside of the
+    /// viewport to the top left corner of the paint coordinate system of the
+    /// `child`.
+    ///
+    /// See also:
+    ///
+    ///  * [paintOffsetOf], which uses the layout offset and growth direction
+    ///    computed for the child during layout.
+    // [TODO]
+    Offset computeAbsolutePaintOffset(RenderSliver &child, double layoutOffset, GrowthDirection growthDirection);
+
+    // API TO BE IMPLEMENTED BY SUBCLASSES
+
+    // setupParentData
+
+    // performLayout (and optionally sizedByParent and performResize)
+
+    /// Whether the contents of this viewport would paint outside the bounds of
+    /// the viewport if [paint] did not clip.
+    ///
+    /// This property enables an optimization whereby [paint] can skip apply a
+    /// clip of the contents of the viewport are known to paint entirely within
+    /// the bounds of the viewport.
+    virtual bool getHasVisualOverflow() = 0;
+
+    /// The offset at which the given `child` should be painted.
+    ///
+    /// The returned offset is from the top left corner of the inside of the
+    /// viewport to the top left corner of the paint coordinate system of the
+    /// `child`.
+    ///
+    /// See also:
+    ///
+    ///  * [computeAbsolutePaintOffset], which computes the paint offset from an
+    ///    explicit layout offset and growth direction instead of using the values
+    ///    computed for the child during layout.
+    virtual Offset paintOffsetOf(RenderSliver &child) = 0;
+
+    /// Returns the scroll offset within the viewport for the given
+    /// `scrollOffsetWithinChild` within the given `child`.
+    ///
+    /// The returned value is an estimate that assumes the slivers within the
+    /// viewport do not change the layout extent in response to changes in their
+    /// scroll offset.
+    virtual double scrollOffsetOf(RenderSliver &child, double scrollOffsetWithinChild) = 0;
+
+    /// Returns the total scroll obstruction extent of all slivers in the viewport
+    /// before [child].
+    ///
+    /// This is the extent by which the actual area in which content can scroll
+    /// is reduced. For example, an app bar that is pinned at the top will reduce
+    /// the area in which content can actually scroll by the height of the app bar.
+    virtual double maxScrollObstructionExtentBefore(RenderSliver &child) = 0;
+
+    /// Converts the `parentMainAxisPosition` into the child's coordinate system.
+    ///
+    /// The `parentMainAxisPosition` is a distance from the top edge (for vertical
+    /// viewports) or left edge (for horizontal viewports) of the viewport bounds.
+    /// This describes a line, perpendicular to the viewport's main axis, heretofore
+    /// known as the target line.
+    ///
+    /// The child's coordinate system's origin in the main axis is at the leading
+    /// edge of the given child, as given by the child's
+    /// [SliverConstraints.axisDirection] and [SliverConstraints.growthDirection].
+    ///
+    /// This method returns the distance from the leading edge of the given child to
+    /// the target line described above.
+    ///
+    /// (The `parentMainAxisPosition` is not from the leading edge of the
+    /// viewport, it's always the top or left edge.)
+    virtual double computeChildMainAxisPosition(RenderSliver child, double parentMainAxisPosition) = 0;
+
+    /// The index of the first child of the viewport relative to the center child.
+    ///
+    /// For example, the center child has index zero and the first child in the
+    /// reverse growth direction has index -1.
+    virtual int getIndexOfFirstChild() = 0;
+
+    /// A short string to identify the child with the given index.
+    ///
+    /// Used by [debugDescribeChildren] to label the children.
+    virtual std::string labelForChild(int index) = 0;
+
+    /// Provides an iterable that walks the children of the viewport, in the order
+    /// that they should be painted.
+    ///
+    /// This should be the reverse order of [childrenInHitTestOrder].
+    virtual std::vector<RenderSliver> getChildrenInPaintOrder() = 0;
+
+    /// Provides an iterable that walks the children of the viewport, in the order
+    /// that hit-testing should use.
+    ///
+    /// This should be the reverse order of [childrenInPaintOrder].
+    virtual std::vector<RenderSliver> getChildrenInHitTestOrder() = 0;
+
 private:
+    void _paintContents(PaintingContext &context, Offset &offset);
+
     AxisDirection _axisDirection;
     AxisDirection _crossAxisDirection;
     std::shared_ptr<ViewportOffset> _offset;
