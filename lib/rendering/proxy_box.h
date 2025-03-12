@@ -15,6 +15,8 @@
 #include "flutter/lib/rendering/box.h"
 #include "flutter/lib/rendering/object.h"
 #include "flutter/lib/ui/semantics.h"
+#include "flutter/lib/semantics/semantics.h"
+#include "flutter/lib/services/text_editing.h"
 
 namespace keels {
 
@@ -139,6 +141,128 @@ public:
     explicit RenderProxyBox(std::shared_ptr<RenderBox> child = nullptr) {
         setChild(std::move(child));
     }
+};
+
+/// Add annotations to the [SemanticsNode] for this subtree.
+class RenderSemanticsAnnotations : public RenderProxyBox {
+public:
+    /// Creates a render object that attaches a semantic annotation.
+    ///
+    /// If the [SemanticsProperties.attributedLabel] is not null, the [textDirection] must also not be null.
+    RenderSemanticsAnnotations(
+        std::shared_ptr<RenderBox> &child,
+        std::shared_ptr<SemanticsProperties> &properties,
+        bool container = false,
+        bool explicitChildNodes = false,
+        bool excludeSemantics = false,
+        bool blockUserActions = false,
+        std::optional<TextDirection> textDirection = std::nullopt
+    );
+
+    /// All of the [SemanticsProperties] for this [RenderSemanticsAnnotations].
+    std::shared_ptr<SemanticsProperties>& getProperties() { return _properties; }
+    void setProperties(std::shared_ptr<SemanticsProperties>& value);
+
+    /// If 'container' is true, this [RenderObject] will introduce a new
+    /// node in the semantics tree. Otherwise, the semantics will be
+    /// merged with the semantics of any ancestors.
+    ///
+    /// Whether descendants of this [RenderObject] can add their semantic information
+    /// to the [SemanticsNode] introduced by this configuration is controlled by
+    /// [explicitChildNodes].
+    bool getContainer() const { return _container; }
+    void setContainer(bool value);
+
+    /// Whether descendants of this [RenderObject] are allowed to add semantic
+    /// information to the [SemanticsNode] annotated by this widget.
+    ///
+    /// When set to false descendants are allowed to annotate [SemanticsNode]s of
+    /// their parent with the semantic information they want to contribute to the
+    /// semantic tree.
+    /// When set to true the only way for descendants to contribute semantic
+    /// information to the semantic tree is to introduce new explicit
+    /// [SemanticsNode]s to the tree.
+    ///
+    /// This setting is often used in combination with
+    /// [SemanticsConfiguration.isSemanticBoundary] to create semantic boundaries
+    /// that are either writable or not for children.
+    bool getExplicitChildNodes() const { return _explicitChildNodes; }
+    void setExplicitChildNodes(bool value);
+
+    /// Whether descendants of this [RenderObject] should have their semantic
+    /// information ignored.
+    ///
+    /// When this flag is set to true, all child semantics nodes are ignored.
+    /// This can be used as a convenience for cases where a child is wrapped in
+    /// an [ExcludeSemantics] widget and then another [Semantics] widget.
+    bool getExcludeSemantics() const { return _excludeSemantics; }
+    void setExcludeSemantics(bool value);
+
+    /// Whether to block user interactions for the semantics subtree.
+    ///
+    /// Setting this true prevents user from activating pointer related
+    /// [SemanticsAction]s, such as [SemanticsAction.tap] or
+    /// [SemanticsAction.longPress].
+    bool getBlockUserActions() const { return _blockUserActions; }
+    void setBlockUserActions(bool value);
+
+    /// If non-null, sets the [SemanticsNode.textDirection] semantic to the given
+    /// value.
+    ///
+    /// This must not be null if [SemanticsProperties.attributedLabel],
+    /// [SemanticsProperties.attributedHint],
+    /// [SemanticsProperties.attributedValue],
+    /// [SemanticsProperties.attributedIncreasedValue], or
+    /// [SemanticsProperties.attributedDecreasedValue] are not null.
+    std::optional<TextDirection> getTextDirection() { return _textDirection; }
+    void setTextDirection(std::optional<TextDirection> value);
+
+    void visitChildrenForSemantics(RenderObjectVisitor visitor) override;
+
+    void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
+
+private:
+    void _updateAttributedFields(const SemanticsProperties& properties);
+
+    std::shared_ptr<AttributedString> _effectiveAttributedLabel(const SemanticsProperties& value);
+    std::shared_ptr<AttributedString> _effectiveAttributedValue(const SemanticsProperties& value);
+    std::shared_ptr<AttributedString> _effectiveAttributedIncreasedValue(const SemanticsProperties& value);
+    std::shared_ptr<AttributedString> _effectiveAttributedDecreasedValue(const SemanticsProperties& value);
+    std::shared_ptr<AttributedString> _effectiveAttributedHint(const SemanticsProperties& value);
+
+    std::shared_ptr<AttributedString> _attributedLabel;
+    std::shared_ptr<AttributedString> _attributedValue;
+    std::shared_ptr<AttributedString> _attributedIncreasedValue;
+    std::shared_ptr<AttributedString> _attributedDecreasedValue;
+    std::shared_ptr<AttributedString> _attributedHint;
+
+    void _performTap();
+    void _performLongPress();
+    void _performDismiss();
+    void _performScrollLeft();
+    void _performScrollRight();
+    void _performScrollUp();
+    void _performScrollDown();
+    void _performIncrease();
+    void _performDecrease();
+    void _performCopy();
+    void _performCut();
+    void _performPaste();
+    void _performMoveCursorForwardByCharacter(bool extendSelection);
+    void _performMoveCursorBackwardByCharacter(bool extendSelection);
+    void _performMoveCursorForwardByWord(bool extendSelection);
+    void _performMoveCursorBackwardByWord(bool extendSelection);
+    void _performSetSelection(const TextSelection &selection);
+    void _performSetText(const std::string &text);
+    void _performDidGainAccessibilityFocus();
+    void _performDidLoseAccessibilityFocus();
+
+    bool _container;
+    bool _explicitChildNodes;
+    bool _excludeSemantics;
+    bool _blockUserActions;
+    std::optional<TextDirection> _textDirection;
+    std::shared_ptr<SemanticsProperties> _properties;
 };
 
 enum class DecorationPosition : uint8_t {
