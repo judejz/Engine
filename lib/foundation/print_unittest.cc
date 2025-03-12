@@ -1,5 +1,5 @@
-#include "print.h"
-#include "capture_output.h"
+#include "flutter/lib/foundation/print.h"
+#include "flutter/lib/foundation/capture_output.h"
 #include <gtest/gtest.h>
 #include <sstream>
 #include <chrono>

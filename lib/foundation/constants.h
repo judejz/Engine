@@ -22,6 +22,9 @@ extern const double precisionErrorTolerance;
 extern const bool kMemoryAllocations;
 
 extern const bool kFlutterMemoryAllocationsEnabled;
+
+// A constant that is true if run unittest.
+extern bool kIsFlutterTest;
 } // namespace keels
 
 #endif // FLUTTER_LIB_FOUNDATION_CONSTANTS_H_

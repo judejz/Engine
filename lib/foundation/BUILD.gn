@@ -74,7 +74,9 @@ source_set("foundation") {
     "bitfield.h",
     "bitfield.cc",
     "capture_output.h",
-    "capture_output.cc"
+    "capture_output.cc",
+    "basic_types.h",
+    "basic_types.cc"
   ]
 
   public_configs = [
@@ -100,6 +102,7 @@ source_set("foundation") {
     "//flutter/third_party/rapidjson",
     "//flutter/third_party/json",
     "//third_party/zlib:zlib",
+    "//flutter/third_party/icu",
   ]
 }
 
@@ -114,6 +117,8 @@ if (enable_unittests) {
     public_configs = [ "//flutter:export_dynamic_symbols" ]
 
     sources = [
+      "constants_unittest.cc",
+      "basic_types_unittest.cc",
       "persistent_hash_map_unittest.cc",
       "licenses_unittest.cc",
       "annotations_unittest.cc",
@@ -129,7 +134,13 @@ if (enable_unittests) {
       "change_notifier_unittest.cc",
       "node_unittest.cc",
       "object_unittest.cc",
-      "synchronous_future_unittest.cc"
+      "synchronous_future_unittest.cc",
+      "bitfield_unittest.cc",
+      "assertions_unittest.cc",
+      "timeline_unittest.cc",
+      "isolates_unittest.cc",
+      "memory_allocations_unittest.cc",
+      # "service_extensions_unittest.cc"
     ]
 
     if (is_debug) {

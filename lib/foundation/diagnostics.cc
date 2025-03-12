@@ -58,7 +58,7 @@ namespace keels {
         beforeName(params.beforeName),
         suffixLineOne(params.suffixLineOne),
         mandatoryFooter(params.mandatoryFooter),
-        childLinkSpace(std::string(params.linkCharacter.length(), ' ')) {
+        childLinkSpace(std::string(icu::UnicodeString::fromUTF8(params.linkCharacter).length(), ' ')) {
     }
     
     // Default text tree configuration.
@@ -352,7 +352,7 @@ namespace keels {
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "";
         params.prefixLastChildLineOne = "";
-        params.prefixOtherLines = " ";
+        params.prefixOtherLines = "";
         params.prefixOtherLinesRootNode = "";
         params.propertyPrefixIfChildren = "";
         params.propertyPrefixNoChildren = "";
@@ -410,7 +410,7 @@ namespace keels {
         params.beforeProperties = "(";
         params.afterProperties = ")";
         params.prefixLineOne = "";
-        params.prefixOtherLines = " ";
+        params.prefixOtherLines = "";
         params.prefixLastChildLineOne = "";
         params.lineBreakProperties = false;
         params.addBlankLineIfNoChildren = false;
@@ -474,10 +474,12 @@ namespace keels {
 
     bool PrefixedStringBuilder::getRequiresMultipleLines() {
         auto currentPrefix = getCurrentPrefix(true);
-        auto currentPrefixLen = currentPrefix.has_value() ? currentPrefix.value().length() : 0;
         auto wrapWidthLen = wrapWidth.has_value() ? wrapWidth.value() : 0;
+        auto currentPrefixLen = currentPrefix.has_value() ? icu::UnicodeString::fromUTF8(currentPrefix.value()).length() : 0;
+        auto currentLineLen = wrapWidth.has_value() ? icu::UnicodeString::fromUTF8(currentLine_.str()).length() : 0;
+
         return numLines_ > 1 || (numLines_ == 1 && !currentLine_.str().empty()) 
-            || (static_cast<int64_t>(currentLine_.str().length() + currentPrefixLen) > wrapWidthLen);
+            || (static_cast<int64_t>(currentLineLen + currentPrefixLen) > wrapWidthLen);
     }
 
     bool PrefixedStringBuilder::isCurrentLineEmpty() {
@@ -494,12 +496,13 @@ namespace keels {
             return;
         }
 
-        auto prefixOtherLinesLen = prefixOtherLines_.has_value() ? prefixOtherLines_.value().length() : 0;
+        auto prefixLineOneLen = icu::UnicodeString::fromUTF8(prefixLineOne).length();
+        auto prefixOtherLinesLen = prefixOtherLines_.has_value() ? icu::UnicodeString::fromUTF8(prefixOtherLines_.value()).length() : 0;
         std::vector<std::string> lines = wordWrapLine(
             text, 
             wrappableRanges_, 
             wrapWidth.has_value() ? wrapWidth.value() : 0, 
-            firstLine ? prefixLineOne.length() : prefixOtherLinesLen, 
+            firstLine ? prefixLineOneLen : prefixOtherLinesLen, 
             prefixOtherLinesLen
         );
         for (size_t i = 0; i < lines.size(); i++) {
@@ -519,7 +522,8 @@ namespace keels {
         int64_t startOffset, 
         int64_t otherLineOffset
     ) {
-        if ((static_cast<int64_t>(message.length()) + startOffset) < width) {
+        auto newMessage = icu::UnicodeString::fromUTF8(message);
+        if ((static_cast<int64_t>(newMessage.length()) + startOffset) < width) {
             return {message};
         }
 
@@ -549,17 +553,17 @@ namespace keels {
         };
 
         while (true) {
-            auto messageLen = static_cast<int64_t>(message.length());
+            auto messageLen = static_cast<int64_t>(newMessage.length());
             switch (mode) {
                 case WordWrapParseMode::IN_SPACE:
-                    while ((index < messageLen) && (message[index] == ' ')) {
+                    while ((index < messageLen) && (newMessage[index] == 0x0020)) {
                         index += 1;
                     }
                     lastWordStart = index;
                     mode = WordWrapParseMode::IN_WORD;
                     break;
                 case WordWrapParseMode::IN_WORD:
-                    while ((index < messageLen) && (message[index] != ' ' || noWrap(index))) {
+                    while ((index < messageLen) && (newMessage[index] != 0x0020 || noWrap(index))) {
                         index += 1;
                     }
                     mode = WordWrapParseMode::AT_BREAK;
@@ -569,14 +573,17 @@ namespace keels {
                         if ((index - startForLengthCalculations <= width) || !lastWordEnd.has_value()) {
                             lastWordEnd = index;
                         }
-                        std::string line = message.substr(start, lastWordEnd.value() - start);
+                        std::string line;
+                        icu::UnicodeString sub;
+                        newMessage.extract(start, lastWordEnd.value() - start, sub);
+                        sub.toUTF8String(line);
                         wrappedLine.push_back(line);
                         addPrefix = true;
                         if (lastWordEnd.value() >= messageLen) {
                             return wrappedLine;
                         }
                         if (lastWordEnd.value() == index) {
-                            while (index < messageLen && (message[index] == ' ')) {
+                            while (index < messageLen && (newMessage[index] == ' ')) {
                                 index += 1;
                             }
                             start = index;
@@ -612,8 +619,8 @@ namespace keels {
             std::string line = lines[i];
             if (!line.empty()) {
                 if (allowWrap && wrapWidth.has_value()) {
-                    int64_t wrapStart = currentLine_.str().length();
-                    int64_t wrapEnd = wrapStart + line.length();
+                    int64_t wrapStart = icu::UnicodeString::fromUTF8(currentLine_.str()).length();
+                    int64_t wrapEnd = wrapStart + icu::UnicodeString::fromUTF8(line).length();
                     if (!wrappableRanges_.empty() && wrappableRanges_.back() == wrapStart) {
                         wrappableRanges_.back() = wrapEnd;
                     } else {
@@ -639,7 +646,7 @@ namespace keels {
         auto newLine = (prefix.has_value() ? prefix.value() : "null") + line;
         buffer_ << trimRight(newLine);
         if (includeLineBreak) {
-            buffer_ << '\n';
+            buffer_ << "\n";
         }
         numLines_++;
     }
@@ -658,7 +665,7 @@ namespace keels {
         assert(currentLine_.str().empty());
         buffer_ << lines;
         if (lines.back() != '\n') {
-            buffer_ << '\n';
+            buffer_ << "\n";
         }
         numLines_++;
         updatePrefix();
@@ -667,15 +674,22 @@ namespace keels {
     void PrefixedStringBuilder::writeStretched(const std::string& text, int64_t targetLineLength) {
         write(text);
         auto prefix = getCurrentPrefix(buffer_.str().empty());
-        auto prefixLength = prefix.has_value() ? prefix.value().length() : 0;
-        int64_t currentLineLength = currentLine_.str().length() + prefixLength;
+        auto prefixLength = prefix.has_value() ? icu::UnicodeString::fromUTF8(prefix.value()).length() : 0;
+        int64_t currentLineLength = icu::UnicodeString::fromUTF8(currentLine_.str()).length() + prefixLength;
         assert(currentLine_.str().length() > 0);
         int64_t targetLength = targetLineLength - currentLineLength;
         if (targetLength > 0) {
             assert(!text.empty());
-            char lastChar = text[text.length() - 1];
-            assert(lastChar != '\n');
-            currentLine_ << std::string(targetLength, lastChar);
+            icu::UnicodeString ustr = icu::UnicodeString::fromUTF8(text);
+            auto lastChar = ustr.char32At(ustr.length() - 1);
+            assert(lastChar != 0x000A);
+            icu::UnicodeString repeatedStr;
+            for (int i = 0; i < targetLength; ++i) {
+                repeatedStr.append(lastChar);
+            }
+            std::string result;
+            repeatedStr.toUTF8String(result);
+            currentLine_ << result;
         }
         // Mark the entire line as not wrappable.
         wrappableRanges_.clear();
@@ -730,11 +744,11 @@ namespace keels {
         const std::shared_ptr<TextTreeConfiguration>& parentConfiguration
     ) {
         bool isSingleLineStyle = isSingleLine(node->getStyle()) && (parentConfiguration ? !parentConfiguration->lineBreakProperties : true);
-        std::optional<std::string> newPrefixOtherLines = prefixOtherLines.has_value() ? prefixOtherLines : std::make_optional(prefixLineOne);
+        std::string newPrefixOtherLines = prefixOtherLines.has_value() ? prefixOtherLines.value() : prefixLineOne;
         std::string newPrefixLineOne = prefixLineOne;
         if (node->linePrefix.has_value()) {
             newPrefixLineOne += node->linePrefix.value();
-            newPrefixOtherLines = newPrefixOtherLines.value() + node->linePrefix.value();
+            newPrefixOtherLines += node->linePrefix.value();
         }
 
         auto config = node->getTextTreeConfiguration();
@@ -744,8 +758,8 @@ namespace keels {
             return "";
         }
 
-        if (!newPrefixOtherLines.has_value()) {
-            newPrefixOtherLines = config->prefixOtherLinesRootNode;
+        if (newPrefixOtherLines.empty()) {
+            newPrefixOtherLines += config->prefixOtherLinesRootNode;
         }
 
         if (node->getStyle().has_value() && node->getStyle().value() == DiagnosticsTreeStyle::TRUNCATE_CHILDREN) {
@@ -765,13 +779,13 @@ namespace keels {
                         for (int i = 0; i < 2 * depth; ++i) {
                             spaces += " ";
                         }
-                        descendants.push_back(newPrefixOtherLines.value() + spaces + childName);
+                        descendants.push_back(newPrefixOtherLines + spaces + childName);
                         if (depth < maxDepth) {
                             visitor(child);
                         }
                         depth -= 1;
                     } else if (lines == maxLines) {
-                        descendants.push_back(newPrefixOtherLines.value() + "  ...(descendants list truncated after " + std::to_string(lines) + " lines)");
+                        descendants.push_back(newPrefixOtherLines + "  ...(descendants list truncated after " + std::to_string(lines) + " lines)");
                     }
                     lines += 1;
                 }
@@ -793,7 +807,7 @@ namespace keels {
             }
             return information.str();
         }
-        auto prefixOtherLinesLength = newPrefixOtherLines.has_value() ? static_cast<int64_t>(newPrefixOtherLines.value().length()) : 0;
+        auto prefixOtherLinesLength = static_cast<int64_t>(icu::UnicodeString::fromUTF8(newPrefixOtherLines).length());
         auto wrapWidth = std::max(wrapWidth_, prefixOtherLinesLength + wrapWidthProperties_);
 
         PrefixedStringBuilder builder(newPrefixLineOne, newPrefixOtherLines, wrapWidth);
@@ -860,7 +874,7 @@ namespace keels {
         }
 
         if (!config->suffixLineOne.empty()) {
-            if (builder.wrapWidth.has_value()) {
+            if (!builder.wrapWidth.has_value()) {
                 // TODO replace with throw error
                 std::cerr << "builder.wrapWidth is empty for debugRender" << std::endl;
                 return "";
@@ -968,9 +982,9 @@ namespace keels {
         }
 
         std::string prefixChildren = config->bodyIndent;
-        std::string prefixChildrenRaw = newPrefixOtherLines.has_value() ? newPrefixOtherLines.value() : "null" + prefixChildren;
+        std::string prefixChildrenRaw = newPrefixOtherLines + prefixChildren;
         if (children.empty() && config->addBlankLineIfNoChildren && builder.getRequiresMultipleLines() &&
-            builder.getPrefixOtherLines().has_value() && trimRight(builder.getPrefixOtherLines().value()).empty()) {
+            builder.getPrefixOtherLines().has_value() && !trimRight(builder.getPrefixOtherLines().value()).empty()) {
             builder.write(config->lineBreak);
         }
 
@@ -1005,7 +1019,7 @@ namespace keels {
                                 childConfig->mandatoryFooter,
                                 std::max(
                                     builder.wrapWidth.has_value() ? builder.wrapWidth.value() : 0,
-                                    wrapWidthProperties_ + static_cast<int64_t>(childPrefixOtherLines.length())
+                                    wrapWidthProperties_ + static_cast<int64_t>(icu::UnicodeString::fromUTF8(childPrefixOtherLines).length())
                                 )
                             );
                         }
@@ -1031,7 +1045,7 @@ namespace keels {
                                 childConfig->mandatoryFooter,
                                 std::max(
                                     builder.wrapWidth.has_value() ? builder.wrapWidth.value() : 0,
-                                    wrapWidthProperties_ + static_cast<int64_t>(childPrefixOtherLines.length())
+                                    wrapWidthProperties_ + static_cast<int64_t>(icu::UnicodeString::fromUTF8(childPrefixOtherLines).length())
                                 )
                             );
                         }
@@ -1066,7 +1080,7 @@ namespace keels {
             if (ifEmpty.has_value() && text.value().empty()) {
                 return ifEmpty.value();
             }
-            return text.value();
+            return "\"" + text.value() + "\"";
         }
         return text.has_value() ? text.value() : "null";
     }
@@ -1619,6 +1633,10 @@ namespace keels {
 
     std::optional<std::any> DiagnosticsBlock::getValue() {
         return value;
+    }
+
+    bool DiagnosticsBlock::getAllowTruncate() {
+        return allowTruncate;
     }
 
     // DiagnosticsSerializationDelegate

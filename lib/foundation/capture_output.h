@@ -11,6 +11,8 @@ namespace keels {
     public:
         OutputCapturer() : original(std::cout.rdbuf(buffer.rdbuf())) {}
 
+        OutputCapturer(std::ostream& stream) : original(stream.rdbuf(buffer.rdbuf())) {}
+
         ~OutputCapturer() { std::cout.rdbuf(original); }
 
         std::vector<std::string> getLines();

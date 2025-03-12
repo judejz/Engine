@@ -31,7 +31,19 @@ namespace keels {
             const std::string& source = ""
         );
 
-        bool operator==(const StackFrame& other);
+        StackFrame(const StackFrame& other) : 
+            number(other.number),
+            column(other.column),
+            line(other.line),
+            packageScheme(other.packageScheme),
+            package(other.package),
+            packagePath(other.packagePath),
+            className(other.className),
+            method(other.method),
+            isConstructor(other.isConstructor),
+            source(other.source) {}
+
+        bool operator==(const StackFrame& other) const;
 
         // The zero-indexed frame number.
         const int number;
@@ -88,10 +100,12 @@ namespace keels {
         static std::shared_ptr<StackFrame> tryParseWebNonDebugFrame(const std::string& line);
 
         // A stack frame representing an asynchronous suspension.
-        static const std::shared_ptr<StackFrame> asynchronousSuspension;
+        static const StackFrame asynchronousSuspension;
         // A stack frame representing a Dart elided stack overflow frame.
-        static const std::shared_ptr<StackFrame> stackOverFlowElision;
+        static const StackFrame stackOverFlowElision;
         static const std::regex webNonDebugFramePattern;
+        static const std::regex webDebugFramePatternWithPackage;
+        static const std::regex webDebugFramePatternWithoutPackage;
     };
 } // namespace keels
 #endif // FLUTTER_LIB_FOUNDATION_STACKFRAME_H_
