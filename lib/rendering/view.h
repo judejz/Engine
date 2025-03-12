@@ -247,7 +247,7 @@ private:
     Size _size = Size::zero;
     std::shared_ptr<ViewConfiguration> _configuration;
     std::shared_ptr<FlutterView> _view;
-    std::shared_ptr<Matrix4> _rootTransform;
+    std::optional<Matrix4> _rootTransform;
 
     static std::vector<DebugPaintCallback> _debugPaintCallbacks;
 };
