@@ -6,7 +6,7 @@ namespace keels {
     ViewConfiguration::ViewConfiguration(
         std::shared_ptr<const BoxConstraints> physicalConstraints,
         std::shared_ptr<const BoxConstraints> logicalConstraints,
-        bool devicePixelRatio) : 
+        double devicePixelRatio) : 
             physicalConstraints_(physicalConstraints),
             logicalConstraints_(logicalConstraints),
             devicePixelRatio_(devicePixelRatio) {}
@@ -83,14 +83,14 @@ namespace keels {
 
     void RenderView::prepareInitialFrame() {
         assert(_owner);
-        assert(_rootTransform);
+        assert(!_rootTransform);
         scheduleInitialLayout();
         scheduleInitialPaint(_updateMatricesAndCreateNewRootLayer());
         assert(_rootTransform);
     }
 
     std::shared_ptr<TransformLayer> RenderView::_updateMatricesAndCreateNewRootLayer() {
-        Matrix4 _rootTransform(getConfiguration().toMatrix());
+        _rootTransform = getConfiguration().toMatrix();
         auto rootLayer = std::make_shared<TransformLayer>(_rootTransform, Offset::zero);
         rootLayer->attach(this);
         return rootLayer;
@@ -105,7 +105,7 @@ namespace keels {
     void RenderView::performLayout() {
         assert(_rootTransform);
         auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
-        bool sizedByChild = curConstraint->isTight();
+        bool sizedByChild = !curConstraint->isTight();
         if (_child) {
             _child->layout(curConstraint, sizedByChild);
         }
@@ -142,7 +142,7 @@ namespace keels {
     }
 
     void RenderView::applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) {
-        assert(_rootTransform != nullptr);
+        assert(_rootTransform);
         assert(isRenderBox(patintChild.getRenderObjectKind()));
         transform.multiply(*_rootTransform);
         RenderObject::applyPaintTransform(patintChild, transform);

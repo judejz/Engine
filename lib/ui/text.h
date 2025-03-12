@@ -353,8 +353,8 @@ class UIStrutStyle {
 
 std::vector<int32_t> _encodeParagraphStyle(
     std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int> maxLines,
+    TextDirection textDirection,
+    int64_t maxLines,
     std::optional<std::string> fontFamily,
     std::optional<double> fontSize,
     std::optional<double> height,
@@ -369,8 +369,8 @@ class ParagraphStyle {
  public:
   ParagraphStyle(
       std::optional<TextAlign> textAlign = std::nullopt,
-      std::optional<TextDirection> textDirection = std::nullopt,
-      std::optional<int64_t> maxLines = std::nullopt,
+      TextDirection textDirection = TextDirection::UNSET,
+      int64_t maxLines = -1,
       std::optional<std::string> fontFamily = std::nullopt,
       std::optional<double> fontSize = std::nullopt,
       std::optional<double> height = std::nullopt,

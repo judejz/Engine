@@ -902,6 +902,22 @@ void RenderObject::attach(PipelineOwner* owner) {
         _needsLayout = false;
         markNeedsLayout();
     }
+    if (_needsCompositingBitsUpdate) {
+      _needsCompositingBitsUpdate = false;
+      markNeedsCompositingBitsUpdate();
+    }
+    if (_needsPaint && _layerHandle.getLayer() != nullptr) {
+      // Don't enter this block if we've never painted at all;
+      // scheduleInitialPaint() will handle it
+      _needsPaint = false;
+      markNeedsPaint();
+    }
+    if (_needsSemanticsUpdate && _semanticsConfiguration()->isSemanticBoundary()) {
+      // Don't enter this block if we've never updated semantics at all;
+      // scheduleInitialSemantics() will handle it
+      _needsSemanticsUpdate = false;
+      markNeedsSemanticsUpdate();
+    }
 }
 
 void RenderObject::detach() {
@@ -1138,10 +1154,11 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     const bool isRelayoutBoundary = !parentUsesSize || sizedByParent() || 
                                   constraints->isTight() || 
                                   dynamic_cast<RenderObject*>(getParent()) == nullptr;
-    assert(getParent() != nullptr);
-    RenderObject* relayoutBoundary = isRelayoutBoundary ? 
-        this : 
-        getParent()->_relayoutBoundary;
+    RenderObject* relayoutBoundary = this;
+    if (!isRelayoutBoundary) {
+        assert(getParent() != nullptr);
+        relayoutBoundary = getParent()->_relayoutBoundary;
+    }
 
     assert([&]() {
         _debugCanParentUseSize = parentUsesSize;
@@ -1282,7 +1299,7 @@ void RenderObject::_updateCompositingBits() {
 
 void RenderObject::markNeedsPaint() {
     assert(!_debugDisposed);
-    assert(getOwner() == nullptr || getOwner()->getDebugDoingPaint());
+    assert(getOwner() == nullptr || !getOwner()->getDebugDoingPaint());
     if (_needsPaint) return;
     _needsPaint = true;
 
@@ -1586,7 +1603,7 @@ void RenderObject::clearSemantics() {
 
 void RenderObject::markNeedsSemanticsUpdate() {
     assert(!_debugDisposed);
-    assert(!attached() || getOwner()->getDebugDoingSemantics());
+    assert(!attached() || !getOwner()->getDebugDoingSemantics());
 
     if (!attached() || getOwner()->getSemanticsOwner() == nullptr) {
         _cachedSemanticsConfiguration = nullptr;
