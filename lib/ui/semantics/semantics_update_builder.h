@@ -20,14 +20,13 @@ class StringAttribute;
 namespace flutter {
 
 class SemanticsUpdateBuilder
-    : public RefCountedDartWrappable<SemanticsUpdateBuilder> {
-  DEFINE_WRAPPERTYPEINFO();
+    : public fml::RefCountedThreadSafe<SemanticsUpdateBuilder> {
   FML_FRIEND_MAKE_REF_COUNTED(SemanticsUpdateBuilder);
 
  public:
   static fml::RefPtr<SemanticsUpdateBuilder> Create();
 
-  ~SemanticsUpdateBuilder() override;
+  ~SemanticsUpdateBuilder();
 
   void updateNode(
       int id,

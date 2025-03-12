@@ -17,12 +17,11 @@ class DartLibraryNatives;
 
 namespace flutter {
 
-class ImageFilter : public RefCountedDartWrappable<ImageFilter> {
-  DEFINE_WRAPPERTYPEINFO();
+class ImageFilter : public fml::RefCountedThreadSafe<ImageFilter> {
   FML_FRIEND_MAKE_REF_COUNTED(ImageFilter);
 
  public:
-  ~ImageFilter() override;
+  ~ImageFilter();
   static fml::RefPtr<ImageFilter> Create();
 
   static DlImageSampling SamplingFromIndex(int filterQualityIndex);

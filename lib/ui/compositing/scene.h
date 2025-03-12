@@ -19,12 +19,11 @@ namespace flutter {
 
 class CanvasImage;
 
-class Scene : public RefCountedDartWrappable<Scene> {
-  DEFINE_WRAPPERTYPEINFO();
+class Scene : public fml::RefCountedThreadSafe<Scene> {
   FML_FRIEND_MAKE_REF_COUNTED(Scene);
 
  public:
-  ~Scene() override;
+  ~Scene();
   static fml::RefPtr<Scene> create(std::shared_ptr<flutter::Layer> rootLayer,
                                    uint32_t rasterizerTracingThreshold,
                                    bool checkerboardRasterCacheImages,

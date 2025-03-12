@@ -10,12 +10,11 @@
 
 namespace flutter {
 
-class Shader : public RefCountedDartWrappable<Shader> {
-  DEFINE_WRAPPERTYPEINFO();
+class Shader : public fml::RefCountedThreadSafe<Shader> {
   FML_FRIEND_MAKE_REF_COUNTED(Shader);
 
  public:
-  ~Shader() override;
+  virtual ~Shader();
 
   virtual std::shared_ptr<DlColorSource> shader(DlImageSampling) = 0;
 

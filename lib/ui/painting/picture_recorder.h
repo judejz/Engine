@@ -12,14 +12,13 @@ namespace flutter {
 class Canvas;
 class Picture;
 
-class PictureRecorder : public RefCountedDartWrappable<PictureRecorder> {
-  DEFINE_WRAPPERTYPEINFO();
+class PictureRecorder : public fml::RefCountedThreadSafe<PictureRecorder> {
   FML_FRIEND_MAKE_REF_COUNTED(PictureRecorder);
 
  public:
   static fml::RefPtr<PictureRecorder> Create();
 
-  ~PictureRecorder() override;
+  ~PictureRecorder();
 
   sk_sp<DisplayListBuilder> BeginRecording(SkRect bounds);
   fml::RefPtr<Picture> endRecording();
@@ -29,7 +28,7 @@ class PictureRecorder : public RefCountedDartWrappable<PictureRecorder> {
   PictureRecorder();
 
  private:
-  // TODO: move from private to public for compile, need fix later 
+  // TODO: move from private to public for compile, need fix later
   // PictureRecorder();
 
   sk_sp<DisplayListBuilder> display_list_builder_;

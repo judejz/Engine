@@ -19,11 +19,7 @@
 
 #include "flutter/fml/logging.h"
 
-using tonic::ToDart;
-
 namespace flutter {
-
-IMPLEMENT_WRAPPERTYPEINFO(ui, Canvas);
 
 fml::RefPtr<Canvas> Canvas::Create(PictureRecorder* recorder,
                                    const ::keels::Rect rect) {

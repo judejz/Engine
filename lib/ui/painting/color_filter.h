@@ -14,8 +14,7 @@ namespace flutter {
 // A handle to an SkCodec object.
 //
 // Doesn't mirror SkCodec's API but provides a simple sequential access API.
-class ColorFilter : public RefCountedDartWrappable<ColorFilter> {
-  DEFINE_WRAPPERTYPEINFO();
+class ColorFilter : public fml::RefCountedThreadSafe<ColorFilter> {
   FML_FRIEND_MAKE_REF_COUNTED(ColorFilter);
 
  public:
@@ -26,7 +25,7 @@ class ColorFilter : public RefCountedDartWrappable<ColorFilter> {
   void initSrgbToLinearGamma();
   void initLinearToSrgbGamma();
 
-  ~ColorFilter() override;
+  ~ColorFilter();
 
   const std::shared_ptr<const DlColorFilter> filter() const { return filter_; }
 

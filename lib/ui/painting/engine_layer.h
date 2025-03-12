@@ -12,11 +12,10 @@ namespace flutter {
 
 class EngineLayer;
 
-class EngineLayer : public RefCountedDartWrappable<EngineLayer> {
-  DEFINE_WRAPPERTYPEINFO();
+class EngineLayer : public fml::RefCountedThreadSafe<EngineLayer> {
 
  public:
-  ~EngineLayer() override;
+  ~EngineLayer();
 
   static fml::RefPtr<EngineLayer> MakeRetained(
       const std::shared_ptr<flutter::ContainerLayer>& layer);

@@ -30,13 +30,12 @@ class SceneShader;
 ///         Internally, nodes may have an animation player, which is controlled
 ///         via the mutation log in the `DlSceneColorSource`, which is built by
 ///         `SceneShader`.
-class SceneNode : public RefCountedDartWrappable<SceneNode> {
-  DEFINE_WRAPPERTYPEINFO();
+class SceneNode : public fml::RefCountedThreadSafe<SceneNode> {
   FML_FRIEND_MAKE_REF_COUNTED(SceneShader);
 
  public:
   SceneNode();
-  ~SceneNode() override;
+  ~SceneNode();
 
   static fml::RefPtr<SceneNode> Create();
 

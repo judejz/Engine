@@ -12,12 +12,11 @@
 
 namespace flutter {
 
-class Vertices : public RefCountedDartWrappable<Vertices> {
-  DEFINE_WRAPPERTYPEINFO();
+class Vertices : public fml::RefCountedThreadSafe<Vertices> {
   FML_FRIEND_MAKE_REF_COUNTED(Vertices);
 
  public:
-  ~Vertices() override;
+  ~Vertices();
 
   static fml::RefPtr<Vertices> init(
       int vertex_mode,

@@ -13,11 +13,10 @@
 namespace flutter {
 
 class CanvasGradient : public Shader {
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(CanvasGradient);
 
  public:
-  ~CanvasGradient() override;
+  ~CanvasGradient();
   static fml::RefPtr<CanvasGradient> Create();
 
   void initLinear(const std::vector<float>& end_points,

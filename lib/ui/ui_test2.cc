@@ -72,7 +72,7 @@ TEST(UI_TEST, sendSemanticsUpdate) {
       additionalActions);
 
   ASSERT_TRUE(builder->build().get() != nullptr);
-  // TODO: _semanticsUpdate(builder.build2());
+  // TODO: _semanticsUpdate(builder.build());
 
   // Clean up dynamically allocated StringAttributes
   //   for (auto attr : labelAttributes)
@@ -104,7 +104,7 @@ TEST(UI_TEST, encodeImageProducesExternalUint8List) {
   ::keels::Offset c(50.0, 50.0);
   canvas->drawCircle(c, 25.0, *paint);
   auto picture = recorder->endRecording();
-  // auto image = picture->toImage2(100, 100);
+  // auto image = picture->toImage(100, 100);
   // EncodeImage(image, static_cast<int>(ImageByteFormat::PNG),
   // [](std::vector<uint8_t> result,  const std::string* error) {
   //     // The buffer should be non-null and writable.
@@ -122,7 +122,7 @@ TEST(UI_TEST, pumpImage) {
   std::promise<::keels::_Image*> promise;
   std::future<::keels::_Image*> future = promise.get_future();
 
-  // TODO decodeImageFromPixels调用中getNextFrame2 需要异步操作，但是 UT
+  // TODO decodeImageFromPixels调用中getNextFrame 需要异步操作，但是 UT
   // 没有启动 IO 线程 在UT 阶段
   // ::keels::PlatformDispatcher::instance().context() 这个值是 null
 
@@ -148,12 +148,12 @@ TEST(UI_TEST, pumpImage) {
   //     auto recorder = ::keels::PictureRecorder::Create();
   //     auto canvas = ::keels::Canvas::Create(recorder.get());
   //     canvas->drawPaint2(::keels::Paint());
-  //     picture = recorder->endRecording2();
+  //     picture = recorder->endRecording();
   //     auto builder = ::keels::SceneBuilder::Create();
-  //     layer = builder->pushOffset2(0, 0, nullptr);
+  //     layer = builder->pushOffset(0, 0, nullptr);
   //     builder->addPicture2(::keels::Offset::zero, picture.get());
 
-  //     auto scene = builder->build2();
+  //     auto scene = builder->build();
   //     ::keels::window->render(scene.get());
   //     scene->dispose();
   //   };
@@ -162,15 +162,15 @@ TEST(UI_TEST, pumpImage) {
   //     auto recorder = ::keels::PictureRecorder::Create();
   //     auto canvas = ::keels::Canvas::Create(recorder.get());
   //     canvas->drawImage2(image, ::keels::Offset::zero, ::keels::Paint());
-  //     picture = recorder->endRecording2();
+  //     picture = recorder->endRecording();
 
   //     auto builder = ::keels::SceneBuilder::Create();
-  //     layer = builder->pushOffset2(0, 0, nullptr);
+  //     layer = builder->pushOffset(0, 0, nullptr);
   //     builder->addPicture2(::keels::Offset::zero, picture.get());
 
   //     // _captureImageAndPicture(image, picture);
 
-  //     auto scene = builder->build2();
+  //     auto scene = builder->build();
   //     ::keels::window->render(scene.get());
   //     scene->dispose();
   //     ::keels::window->setOnBeginFrame(renderBlank);

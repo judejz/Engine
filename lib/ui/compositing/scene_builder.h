@@ -24,8 +24,7 @@
 
 namespace flutter {
 
-class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
-  DEFINE_WRAPPERTYPEINFO();
+class SceneBuilder : public fml::RefCountedThreadSafe<SceneBuilder> {
   FML_FRIEND_MAKE_REF_COUNTED(SceneBuilder);
 
  public:
@@ -33,7 +32,7 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
     return fml::MakeRefCounted<SceneBuilder>();
   }
 
-  ~SceneBuilder() override;
+  ~SceneBuilder();
 
   void pushTransformHandle(const std::vector<double>& matrix4,
                            const fml::RefPtr<EngineLayer>& oldLayer);

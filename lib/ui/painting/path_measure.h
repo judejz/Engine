@@ -18,12 +18,11 @@
 
 namespace flutter {
 
-class CanvasPathMeasure : public RefCountedDartWrappable<CanvasPathMeasure> {
-  DEFINE_WRAPPERTYPEINFO();
+class CanvasPathMeasure : public fml::RefCountedThreadSafe<CanvasPathMeasure> {
   FML_FRIEND_MAKE_REF_COUNTED(CanvasPathMeasure);
 
  public:
-  ~CanvasPathMeasure() override;
+  ~CanvasPathMeasure();
   static fml::RefPtr<CanvasPathMeasure> Create(const CanvasPath* path,
                                                 bool forceClosed);
 

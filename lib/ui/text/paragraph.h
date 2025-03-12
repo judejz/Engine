@@ -16,14 +16,13 @@ class TextBox;
 class TextPosition;
 }  // namespace keels
 namespace flutter {
-class Paragraph : public RefCountedDartWrappable<Paragraph> {
-  DEFINE_WRAPPERTYPEINFO();
+class Paragraph : public fml::RefCountedThreadSafe<Paragraph> {
   FML_FRIEND_MAKE_REF_COUNTED(Paragraph);
 
  public:
   static fml::RefPtr<Paragraph> Create(
       std::unique_ptr<txt::Paragraph> txt_paragraph);
-  ~Paragraph() override;
+  ~Paragraph();
 
   double width();
   double height();
