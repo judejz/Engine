@@ -87,7 +87,7 @@ std::string ImageConfiguration::toString() const {
     }
     if (platform_) {
         if (has_args) oss << ", ";
-        oss << "platform: "; // Placeholder; implement platformName if needed
+        oss << "platform: " << targetPlatformToString(platform_.value());
         has_args = true;
     }
     oss << ")";
@@ -206,6 +206,11 @@ void ImageProvider<T>::resolveStreamForKey(
     if (completer) {
         stream->setCompleter(completer);
     }
+}
+
+template<typename T>
+std::shared_ptr<ImageStreamCompleter> ImageProvider<T>::loadImage(const T& key, DecodeCB decode) {
+    return std::make_shared<AbstractImageStreamCompleter>();
 }
 
 template<typename T>

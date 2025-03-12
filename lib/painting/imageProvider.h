@@ -120,7 +120,7 @@ public:
         std::optional<ImageErrorListener> handle_error = std::nullopt) override;
 
     virtual std::future<T> obtainKey(const ImageConfiguration& configuration) = 0;
-    virtual std::shared_ptr<ImageStreamCompleter> loadImage(const T& key, DecodeCB decode) = 0;
+    virtual std::shared_ptr<ImageStreamCompleter> loadImage(const T& key, DecodeCB decode);
 
     std::future<bool> evict(
         std::shared_ptr<ImageCache> cache = nullptr,
