@@ -82,14 +82,14 @@ namespace keels {
 
     void RenderView::prepareInitialFrame() {
         assert(_owner);
-        assert(_rootTransform);
+        assert(!_rootTransform);
         scheduleInitialLayout();
         scheduleInitialPaint(_updateMatricesAndCreateNewRootLayer());
         assert(_rootTransform);
     }
 
     std::shared_ptr<TransformLayer> RenderView::_updateMatricesAndCreateNewRootLayer() {
-        Matrix4 _rootTransform(getConfiguration().toMatrix());
+        _rootTransform = getConfiguration().toMatrix();
         auto rootLayer = std::make_shared<TransformLayer>(_rootTransform, Offset::zero);
         rootLayer->attach(this);
         return rootLayer;
@@ -141,7 +141,7 @@ namespace keels {
     }
 
     void RenderView::applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) {
-        assert(_rootTransform != nullptr);
+        assert(_rootTransform);
         assert(isRenderBox(patintChild.getRenderObjectKind()));
         transform.multiply(*_rootTransform);
         RenderObject::applyPaintTransform(patintChild, transform);

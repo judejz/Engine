@@ -1041,7 +1041,7 @@ void RenderParagraph::_disposeSelectableFragments() {
 }
 
 double RenderParagraph::_adjustMaxWidth(double maxWidth) const {
-    return getSoftWrap() || (getOverflow() == TextOverflow::ELLIPSIS ? maxWidth : std::numeric_limits<double>::infinity());
+    return (getSoftWrap() || getOverflow() == TextOverflow::ELLIPSIS) ? maxWidth : std::numeric_limits<double>::infinity();
 }
 
 void RenderParagraph::_layoutTextWithConstraints(const BoxConstraints& constraints) {

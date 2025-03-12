@@ -717,8 +717,8 @@ std::string UITextStyle::toString(const std::optional<T>& opt) const {
 
 std::vector<int32_t> _encodeParagraphStyle(
     std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int> maxLines,
+    TextDirection textDirection,
+    int64_t maxLines,
     std::optional<std::string> fontFamily,
     std::optional<double> fontSize,
     std::optional<double> height,
@@ -735,9 +735,9 @@ std::vector<int32_t> _encodeParagraphStyle(
     result[0] |= 1 << 1;  // Set the flag
     result[1] = static_cast<int>(textAlign.value());
   }
-  if (textDirection) {
+  if (textDirection != TextDirection::UNSET) {
     result[0] |= 1 << 2;  // Set the flag
-    result[2] = static_cast<int>(textDirection.value());
+    result[2] = static_cast<int>(textDirection);
   }
   if (fontWeight) {
     result[0] |= 1 << 3;  // Set the flag
@@ -747,9 +747,9 @@ std::vector<int32_t> _encodeParagraphStyle(
     result[0] |= 1 << 4;  // Set the flag
     result[4] = static_cast<int>(fontStyle.value());
   }
-  if (maxLines) {
+  if (maxLines >= 0) {
     result[0] |= 1 << 5;  // Set the flag
-    result[5] = maxLines.value();
+    result[5] = static_cast<int32_t>(maxLines);
   }
   if (textHeightBehavior) {
     result[0] |= 1 << 6;  // Set the flag
@@ -784,8 +784,8 @@ std::vector<int32_t> _encodeParagraphStyle(
 
 ParagraphStyle::ParagraphStyle(
     std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int64_t> maxLines,
+    TextDirection textDirection,
+    int64_t maxLines,
     std::optional<std::string> fontFamily,
     std::optional<double> fontSize,
     std::optional<double> height,
