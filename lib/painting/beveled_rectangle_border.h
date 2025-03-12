@@ -20,6 +20,7 @@ public:
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
+    std::shared_ptr<OutlinedBorder> copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> borderRadius);
 
     fml::RefPtr<Path> getInnerPath(const Rect& rect,
                                    const std::optional<TextDirection>& textDirection = std::nullopt) const override;

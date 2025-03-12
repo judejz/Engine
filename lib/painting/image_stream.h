@@ -32,7 +32,46 @@ namespace keels {
 
 using Codec = ::flutter::Codec;
 class FrameInfo;
-class ImageInfo;
+class ImageInfo {
+public:
+    ImageInfo(std::shared_ptr<Image> image, double scale = 1.0, const std::string& debugLabel = "")
+        : image_(image), scale_(scale), debugLabel_(debugLabel) {}
+
+    std::shared_ptr<ImageInfo> clone() const {
+        return std::make_shared<ImageInfo>(image_, scale_, debugLabel_);
+    }
+
+    bool isCloneOf(const ImageInfo& other) const {
+        return other.image_ == image_ && scale_ == other.scale_ && other.debugLabel_ == debugLabel_;
+    }
+
+    int64_t sizeBytes() const {
+        return image_->getHeight() * image_->getWidth() * 4; // Assuming RGBA
+    }
+
+    double scale() const { return scale_; }
+    const std::string& debugLabel() const { return debugLabel_; }
+    std::shared_ptr<Image> image() const { return image_; }
+
+    void dispose() {
+        image_->dispose();
+    }
+
+    std::string toString() const {
+        std::ostringstream oss;
+        oss << (debugLabel_.empty() ? "" : debugLabel_ + " ") << "Image @ " << scale_ << "x";
+        return oss.str();
+    }
+
+    bool operator==(const ImageInfo& other) const {
+        return image_ == other.image_ && scale_ == other.scale_ && debugLabel_ == other.debugLabel_;
+    }
+
+private:
+    std::shared_ptr<Image> image_;
+    double scale_;
+    std::string debugLabel_;
+};
 
 // Simple Error class (Error)
 class Error {
