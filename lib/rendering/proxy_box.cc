@@ -12,7 +12,7 @@ RenderSemanticsAnnotations::RenderSemanticsAnnotations(
     bool explicitChildNodes,
     bool excludeSemantics,
     bool blockUserActions,
-    std::optional<TextDirection> textDirection
+    TextDirection textDirection
 ) : RenderProxyBox(child),
     _container(container),
     _explicitChildNodes(explicitChildNodes),
@@ -105,8 +105,9 @@ std::shared_ptr<AttributedString> RenderSemanticsAnnotations::_effectiveAttribut
     return value.hint.has_value() ? std::make_shared<AttributedString>(value.hint.value()) : nullptr;
 }
 
-void RenderSemanticsAnnotations::setTextDirection(std::optional<TextDirection> value) {
-    if (_textDirection.has_value() && _textDirection.value() == value.value()) {
+void RenderSemanticsAnnotations::setTextDirection(TextDirection value) {
+    assert(value != TextDirection::UNSET);
+    if (_textDirection != TextDirection::UNSET && _textDirection == value) {
         return;
     }
     _textDirection = std::move(value);
@@ -234,8 +235,8 @@ void RenderSemanticsAnnotations::describeSemanticsConfiguration(SemanticsConfigu
     if (_properties->currentValueLength.has_value()) {
         config.setCurrentValueLength(_properties->currentValueLength.value());
     }
-    if (getTextDirection().has_value()) {
-        config.setTextDirection(getTextDirection().value());
+    if (getTextDirection() != TextDirection::UNSET) {
+        config.setTextDirection(getTextDirection());
     }
     if (_properties->sortKey.has_value()) {
         config.setSortKey(_properties->sortKey.value());

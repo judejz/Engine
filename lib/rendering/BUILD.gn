@@ -64,6 +64,8 @@ source_set("rendering") {
     "sliver_multi_box_adaptor.cc",
     "viewport_offset.h",
     "viewport_offset.cc",
+    "viewport.h",
+    "viewport.cc",
     "layout_helper.h",
     "layout_helper.cc",
     "proxy_box.h",
