@@ -294,8 +294,8 @@ public:
         const PaintingContextCallback& painter,
         const Offset& offset,
         Rect* childPaintBounds = nullptr) {
-        pushedLayers_.push_back(childLayer); // 记录推送的子层
-        PaintingContext::pushLayer(childLayer, painter, offset, childPaintBounds); // 调用基类实现
+        pushedLayers_.push_back(childLayer);
+        PaintingContext::pushLayer(childLayer, painter, offset, childPaintBounds);
     }
 
 private:
