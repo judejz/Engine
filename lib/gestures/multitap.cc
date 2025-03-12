@@ -144,7 +144,7 @@ void DoubleTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
         kDoubleTapMinTime,
         setting);
     _trackers[event->getPointer()] = tracker;
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); });
     tracker->startTrackingPointer(route, event->getTransform());
 }
 
@@ -227,7 +227,7 @@ void DoubleTapGestureRecognizer::_clearTrackers() {
 }
 
 void DoubleTapGestureRecognizer::_freezeTracker(const std::shared_ptr<_TapTracker>& tracker) {
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); });
     tracker->stopTrackingPointer(route);
 }
 
@@ -274,7 +274,7 @@ _TapGesture::_TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecog
       gestureRecognizer(gestureRecognizer),
       _lastPosition(OffsetPair::fromEventPosition(event)) {
     
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); });
     startTrackingPointer(route, event->getTransform());
     if (longTapDelay > Duration::Zero()) {
         // TODO Timer need to be implemented
@@ -293,7 +293,7 @@ void _TapGesture::handleEvent(const std::shared_ptr<PointerEvent>& event) {
     } else if (event->getType() == PointerEventType::kPointerCancel || event->getType() == PointerEventType::kTransPointerCancel) {
         cancel();
     } else if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp) {
-        PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); }};
+        PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); });
         stopTrackingPointer(route);
         _finalPosition = std::make_unique<OffsetPair>(OffsetPair::fromEventPosition(event));
         _check();
@@ -311,7 +311,7 @@ void _TapGesture::accept() {
 }
 
 void _TapGesture::reject() {
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->handleEvent(event); });
     stopTrackingPointer(route);
     gestureRecognizer->_dispatchCancel(pointer);
 }
@@ -498,7 +498,7 @@ void SerialTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
         setting);
     assert(_pendingTap == nullptr);
     _pendingTap = tracker;
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); });
     tracker->startTrackingPointer(route, event->getTransform());
 }
 
@@ -550,7 +550,7 @@ void SerialTapGestureRecognizer::_registerTap(const std::shared_ptr<PointerUpEve
         tracker->entry->resolve(GestureDisposition::accepted);
     }
     assert(_gestureResolutions[event->getPointer()] == GestureDisposition::accepted);
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); });
     tracker->stopTrackingPointer(route);
     // Note, order is important below in order for the clear -> reject logic to
     // work properly.
@@ -560,7 +560,7 @@ void SerialTapGestureRecognizer::_registerTap(const std::shared_ptr<PointerUpEve
 }
 
 void SerialTapGestureRecognizer::_stopTrackingPointer(const std::shared_ptr<_TapTracker>& tracker) {
-    PointerRoute route = {0, [this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); }};
+    PointerRoute route([this](const std::shared_ptr<PointerEvent> event){ this->_handleEvent(event); });
     tracker->stopTrackingPointer(route);
 }
 

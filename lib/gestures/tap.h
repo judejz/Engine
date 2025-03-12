@@ -257,9 +257,9 @@ class BaseTapGestureRecognizer : public PrimaryPointerGestureRecognizer {
 class TapGestureRecognizer : public BaseTapGestureRecognizer {
  public:
   explicit TapGestureRecognizer(
-      const std::string& debugOwner,
-      std::optional<std::set<PointerDeviceKind>> supportedDevices,
-      std::optional<AllowedButtonsFilter> allowedButtonsFilter);
+      const std::string& debugOwner = "TapGestureRecognizer",
+      std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
+      std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt);
   // 回调函数指针
   GestureTapDownCallback onTapDown{};
   GestureTapUpCallback onTapUp{};

@@ -195,10 +195,9 @@ TEST_F(GestureBindingTest, PointerHoverEvents) {
     });
 
     std::vector<std::shared_ptr<PointerEvent>> pointerRouterEvents;
-    PointerRoute route = {
-        0, [&pointerRouterEvents](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute route([&pointerRouterEvents](const std::shared_ptr<PointerEvent> event) {
             pointerRouterEvents.push_back(event);
-        }};
+        });
     binding->pointerRouter.addGlobalRoute(route);
 
     std::vector<std::shared_ptr<PointerEvent>> events;

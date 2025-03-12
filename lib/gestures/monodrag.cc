@@ -167,7 +167,7 @@ void DragGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> event) {
             }
             globalDistanceMoved_ =
                 globalDistanceMoved_ + PointerEvent::transformDeltaViaPositions(
-                                           &localToGlobalTransform.value(),
+                    localToGlobalTransform.has_value() ? &localToGlobalTransform.value() : nullptr,
                                            Offset::zero, movedLocally,
                                            localPosition)
                                                .distance() *

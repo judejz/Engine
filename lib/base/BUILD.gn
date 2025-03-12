@@ -15,6 +15,7 @@ source_set("base") {
     "geometry.h",
     "lerp.h",
     "matrix4.h",
+    "ordered_map.h",
     "stopwatch.h",
     "stopwatch.cc",
     "function_wrapper.h",
