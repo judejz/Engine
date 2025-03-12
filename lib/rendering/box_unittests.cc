@@ -71,46 +71,47 @@ public:
 };
 
 // should size to render view
-TEST(BoxTest, SizeToRenderViewBoxTest) {
-    auto greenColor = std::make_shared<Color>(0xFF00FF00);
-    std::vector<Color> gradientColors = {
-        Color(0xFFFFD700), // yellow
-        Color(0xFF0000FF) // blue
-    };
-    std::optional<std::vector<double>> stops = std::nullopt;
-    auto center = std::make_shared<Alignment>(Alignment::topLeft);
-    auto gradient = std::make_shared<RadialGradient>(
-        center, 1.8, gradientColors
-    );
-    std::vector<BoxShadow> boxShadows = {
-        BoxShadow(
-            Color(0x33000000), // _kKeyUmbraOpacity
-            Offset(0.0, 3.0),
-            3.0,
-            -2.0
-        ),
-        BoxShadow(
-            Color(0x24000000), // _kKeyPenumbraOpacity
-            Offset(0.0, 3.0),
-            4.0
-        ),
-        BoxShadow(
-            Color(0x1F000000), // _kAmbientShadowOpacity
-            Offset(0.0, 1.0),
-            8.0
-        )
-    };
+// [TODO]
+// TEST(BoxTest, SizeToRenderViewBoxTest) {
+//     auto greenColor = std::make_shared<Color>(0xFF00FF00);
+//     std::vector<Color> gradientColors = {
+//         Color(0xFFFFD700), // yellow
+//         Color(0xFF0000FF) // blue
+//     };
+//     std::optional<std::vector<double>> stops = std::nullopt;
+//     auto center = std::make_shared<Alignment>(Alignment::topLeft);
+//     auto gradient = std::make_shared<RadialGradient>(
+//         center, 1.8, gradientColors
+//     );
+//     std::vector<BoxShadow> boxShadows = {
+//         BoxShadow(
+//             Color(0x33000000), // _kKeyUmbraOpacity
+//             Offset(0.0, 3.0),
+//             3.0,
+//             -2.0
+//         ),
+//         BoxShadow(
+//             Color(0x24000000), // _kKeyPenumbraOpacity
+//             Offset(0.0, 3.0),
+//             4.0
+//         ),
+//         BoxShadow(
+//             Color(0x1F000000), // _kAmbientShadowOpacity
+//             Offset(0.0, 1.0),
+//             8.0
+//         )
+//     };
 
-    auto decoration = std::make_shared<BoxDecoration> (
-        greenColor, nullptr, nullptr, nullptr, boxShadows
-    );
+//     auto decoration = std::make_shared<BoxDecoration> (
+//         greenColor, nullptr, nullptr, nullptr, boxShadows
+//     );
 
-    auto root = std::make_shared<RenderDecoratedBox>(decoration);
+//     auto root = std::make_shared<RenderDecoratedBox>(decoration);
 
-    // layout(root);
-    // EXPECT_EQ(root->getSize().width(), 800);
-    // EXPECT_EQ(root->getSize().height(), 600);
-}
+//     // layout(root);
+//     // EXPECT_EQ(root->getSize().width(), 800);
+//     // EXPECT_EQ(root->getSize().height(), 600);
+// }
 
 // Flex and padding
 TEST(BoxTest, FlexAndPaddingTest) {

@@ -158,11 +158,11 @@ public:
         bool explicitChildNodes = false,
         bool excludeSemantics = false,
         bool blockUserActions = false,
-        std::optional<TextDirection> textDirection = std::nullopt
+        TextDirection textDirection = TextDirection::UNSET
     );
 
     /// All of the [SemanticsProperties] for this [RenderSemanticsAnnotations].
-    std::shared_ptr<SemanticsProperties>& getProperties() { return _properties; }
+    const std::shared_ptr<SemanticsProperties>& getProperties() const { return _properties; }
     void setProperties(std::shared_ptr<SemanticsProperties>& value);
 
     /// If 'container' is true, this [RenderObject] will introduce a new
@@ -216,8 +216,8 @@ public:
     /// [SemanticsProperties.attributedValue],
     /// [SemanticsProperties.attributedIncreasedValue], or
     /// [SemanticsProperties.attributedDecreasedValue] are not null.
-    std::optional<TextDirection> getTextDirection() { return _textDirection; }
-    void setTextDirection(std::optional<TextDirection> value);
+    TextDirection getTextDirection() { return _textDirection; }
+    void setTextDirection(TextDirection value);
 
     void visitChildrenForSemantics(RenderObjectVisitor visitor) override;
 
@@ -263,7 +263,7 @@ private:
     bool _explicitChildNodes;
     bool _excludeSemantics;
     bool _blockUserActions;
-    std::optional<TextDirection> _textDirection;
+    TextDirection _textDirection;
     std::shared_ptr<SemanticsProperties> _properties;
 };
 
