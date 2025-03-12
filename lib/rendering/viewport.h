@@ -29,10 +29,69 @@ enum class CacheExtentStyle {
   VIEWPORT,
 };
 
+/// Return value for [RenderAbstractViewport.getOffsetToReveal].
+///
+/// It indicates the [offset] required to reveal an element in a viewport and
+/// the [rect] position said element would have in the viewport at that
+/// [offset].
 class RevealedOffset {
 public:
-    RevealedOffset() = default;
+    /// Instantiates a return value for [RenderAbstractViewport.getOffsetToReveal].
+    RevealedOffset(double offset, Rect rect);;
     virtual ~RevealedOffset() = default;
+
+    /// Offset for the viewport to reveal a specific element in the viewport.
+    ///
+    /// See also:
+    ///
+    ///  * [RenderAbstractViewport.getOffsetToReveal], which calculates this
+    ///    value for a specific element.
+    double offset;
+
+    /// The [Rect] in the outer coordinate system of the viewport at which the
+    /// to-be-revealed element would be located if the viewport's offset is set
+    /// to [offset].
+    ///
+    /// A viewport usually has two coordinate systems and works as an adapter
+    /// between the two:
+    ///
+    /// The inner coordinate system has its origin at the top left corner of the
+    /// content that moves inside the viewport. The origin of this coordinate
+    /// system usually moves around relative to the leading edge of the viewport
+    /// when the viewport offset changes.
+    ///
+    /// The outer coordinate system has its origin at the top left corner of the
+    /// visible part of the viewport. This origin stays at the same position
+    /// regardless of the current viewport offset.
+    ///
+    /// In other words: [rect] describes where the revealed element would be
+    /// located relative to the top left corner of the visible part of the
+    /// viewport if the viewport's offset is set to [offset].
+    ///
+    /// See also:
+    ///
+    ///  * [RenderAbstractViewport.getOffsetToReveal], which calculates this
+    ///    value for a specific element.
+    Rect rect;
+
+
+    /// Determines which provided leading or trailing edge of the viewport, as
+    /// [RevealedOffset]s, will be used for [RenderViewportBase.showInViewport]
+    /// accounting for the size and already visible portion of the [RenderObject]
+    /// that is being revealed.
+    ///
+    /// Also used by [RenderTwoDimensionalViewport.showInViewport] for each
+    /// horizontal and vertical [Axis].
+    ///
+    /// If the target [RenderObject] is already fully visible, this will return
+    /// null.
+    static std::optional<RevealedOffset> clampOffset(
+        const RevealedOffset& leadingEdgeOffset,
+        const RevealedOffset& trailingEdgeOffset,
+        double currentOffset
+    );
+
+    std::string toString() const;
 };
 
 /// An interface for render objects that are bigger on the inside.
@@ -298,43 +357,132 @@ public:
     ///
     /// The [offset] must be specified. For testing purposes, consider passing a
     /// [ViewportOffset.zero] or [ViewportOffset.fixed].
-    // RenderViewport(
-    //     AxisDirection axisDirection,
-    //     AxisDirection crossAxisDirection,
-    //     std::shared_ptr<ViewportOffset> offset,
-    //     double anchor = 0.0,
-    //     const std::vector<std::shared_ptr<RenderSliver>>& children = {},
-    //     std::shared_ptr<RenderSliver> center = nullptr,
-    //     double? cacheExtent = nullptr,
-    //     CacheExtentStyle cacheExtentStyle = CacheExtentStyle::viewport,
-    //     Clip clipBehavior = Clip::hardEdge
-    // );
+    RenderViewport(
+        AxisDirection axisDirection,
+        AxisDirection crossAxisDirection,
+        std::shared_ptr<ViewportOffset> offset,
+        double anchor = 0.0,
+        const std::vector<std::shared_ptr<RenderSliver>>& children = {},
+        std::shared_ptr<RenderSliver> center = nullptr,
+        std::optional<double> cacheExtent = std::nullopt,
+        CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
+        Clip clipBehavior = Clip::HARD_EDGE
+    );
 
-    // static const SemanticsTag useTwoPaneSemantics;
-    // static const SemanticsTag excludeFromScrolling;
+    /// If a [RenderAbstractViewport] overrides
+    /// [RenderObject.describeSemanticsConfiguration] to add the [SemanticsTag]
+    /// [useTwoPaneSemantics] to its [SemanticsConfiguration], two semantics nodes
+    /// will be used to represent the viewport with its associated scrolling
+    /// actions in the semantics tree.
+    ///
+    /// Two semantics nodes (an inner and an outer node) are necessary to exclude
+    /// certain child nodes (via the [excludeFromScrolling] tag) from the
+    /// scrollable area for semantic purposes: The [SemanticsNode]s of children
+    /// that should be excluded from scrolling will be attached to the outer node.
+    /// The semantic scrolling actions and the [SemanticsNode]s of scrollable
+    /// children will be attached to the inner node, which itself is a child of
+    /// the outer node.
+    ///
+    /// See also:
+    ///
+    /// * [RenderViewportBase.describeSemanticsConfiguration], which adds this
+    ///   tag to its [SemanticsConfiguration].
+    static const SemanticsTag useTwoPaneSemantics;
 
-    // void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    /// When a top-level [SemanticsNode] below a [RenderAbstractViewport] is
+    /// tagged with [excludeFromScrolling] it will not be part of the scrolling
+    /// area for semantic purposes.
+    ///
+    /// This behavior is only active if the [RenderAbstractViewport]
+    /// tagged its [SemanticsConfiguration] with [useTwoPaneSemantics].
+    /// Otherwise, the [excludeFromScrolling] tag is ignored.
+    ///
+    /// As an example, a [RenderSliver] that stays on the screen within a
+    /// [Scrollable] even though the user has scrolled past it (e.g. a pinned app
+    /// bar) can tag its [SemanticsNode] with [excludeFromScrolling] to indicate
+    /// that it should no longer be considered for semantic actions related to
+    /// scrolling.
+    static const SemanticsTag excludeFromScrolling;
 
-    // double getAnchor() const { return _anchor; }
-    // void setAnchor(double value);
+    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
 
-    // std::shared_ptr<RenderSliver> getCenter() const { return _center; }
-    // void setCenter(const std::shared_ptr<RenderSliver> &value);
+    /// The relative position of the zero scroll offset.
+    ///
+    /// For example, if [anchor] is 0.5 and the [axisDirection] is
+    /// [AxisDirection.down] or [AxisDirection.up], then the zero scroll offset is
+    /// vertically centered within the viewport. If the [anchor] is 1.0, and the
+    /// [axisDirection] is [AxisDirection.right], then the zero scroll offset is
+    /// on the left edge of the viewport.
+    ///
+    /// {@macro flutter.rendering.GrowthDirection.sample}
+    double getAnchor() const { return _anchor; }
 
-    // bool sizedByParent() const override { return true; }
+    void setAnchor(double value);
+
+    /// The first child in the [GrowthDirection.forward] growth direction.
+    ///
+    /// This child that will be at the position defined by [anchor] when the
+    /// [ViewportOffset.pixels] of [offset] is `0`.
+    ///
+    /// Children after [center] will be placed in the [axisDirection] relative to
+    /// the [center].
+    ///
+    /// Children before [center] will be placed in the opposite of
+    /// the [axisDirection] relative to the [center]. These children above
+    /// [center] will have a growth direction of [GrowthDirection.reverse].
+    ///
+    /// The [center] must be a direct child of the viewport.
+    ///
+    /// {@macro flutter.rendering.GrowthDirection.sample}
+    std::shared_ptr<RenderSliver> getCenter() const { return _center; }
+
+    void setCenter(const std::shared_ptr<RenderSliver> &value);
+
+    bool sizedByParent() const override { return true; }
+
+    void performLayout() override;
+
+    bool getHasVisualOverflow() { return _hasVisualOverflow; }
+
+    void updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry);
+
+    void updateChildLayoutOffset(std::shared_ptr<RenderSliver> child, double layoutOffset, GrowthDirection growthDirection);
+
+    Offset paintOffsetOf(std::shared_ptr<RenderSliver> child);
+
+    double scrollOffsetOf(std::shared_ptr<RenderSliver> child, double scrollOffsetWithinChild);
+
+    double maxScrollObstructionExtentBefore(std::shared_ptr<RenderSliver> child);
+
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
+
+    double computeChildMainAxisPosition(std::shared_ptr<RenderSliver> child, double parentMainAxisPosition);
+
+    int getIndexOfFirstChild();
+
+    std::string labelForChild(int index);
+
+    std::vector<std::shared_ptr<RenderSliver>> childrenInHitTestOrder();
+
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 protected:
-    // Size computeDryLayout(const BoxConstraints& constraints) override;
+    Size computeDryLayout(const Constraints& constraints) override;
 
 private:
-    // static constexpr int _maxLayoutCyclesPerChild = 10;
+    Size _computeDryLayout(const BoxConstraints& constraints);
+    double _anchor;
+    std::shared_ptr<RenderSliver> _center;
+    static constexpr int _maxLayoutCyclesPerChild = 10;
 
-    // double _anchor;
-    // std::shared_ptr<RenderSliver> _center;
-    // // FIXME: Late initialized variables may cause indeterminate state if accessed before layout
-    // double _minScrollExtent = 0;
-    // double _maxScrollExtent = 0;
-    // bool _hasVisualOverflow = false;
+    // [TODO] FIXME: Late initialized variables may cause indeterminate state if accessed before layout
+    // Out-of-band data computed during layout.
+    double _minScrollExtent = 0;
+    double _maxScrollExtent = 0;
+
+    bool _hasVisualOverflow = false;
+
+    double _attemptLayout(double mainAxisExtent, double crossAxisExtent, double correctedOffset);
 };
 
 } // namespace keels
