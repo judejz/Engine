@@ -52,8 +52,8 @@ source_set("painting") {
     "box_shadow.h",
     "box_fit.cc",
     "box_fit.h",
-    # "image_resolution.cc",
-    # "image_resolution.h",
+    "image_resolution.cc",
+    "image_resolution.h",
     "alignment.cc",
     "alignment.h",
     "inline_span.cc",
@@ -146,6 +146,8 @@ if (enable_unittests) {
       "alignment_unittests.cc",
       "border_radius_unittests.cc",
       "border_unittests.cc",
+      "beveled_rectangle_border_unittests.cc",
+      "circle_border_unittests.cc",
       "box_fit_unittests.cc",
       "edge_insets_unittests.cc",
       "fractional_offset_unittests.cc",
@@ -153,6 +155,7 @@ if (enable_unittests) {
       "border_side_unittests.cc",
       "text_scalar_unittests.cc",
       "image_stream_unittestes.cc",
+      #"image_cache_unittests.cc"
     ]
 
     deps = [
