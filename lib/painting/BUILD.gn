@@ -52,8 +52,8 @@ source_set("painting") {
     "box_shadow.h",
     "box_fit.cc",
     "box_fit.h",
-    # "image_resolution.cc",
-    # "image_resolution.h",
+    "image_resolution.cc",
+    "image_resolution.h",
     "alignment.cc",
     "alignment.h",
     "inline_span.cc",
@@ -153,6 +153,7 @@ if (enable_unittests) {
       "border_side_unittests.cc",
       "text_scalar_unittests.cc",
       "image_stream_unittestes.cc",
+      #"image_cache_unittests.cc"
     ]
 
     deps = [
