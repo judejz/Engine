@@ -215,6 +215,19 @@ std::shared_ptr<OutlinedBorder> StarBorder::copyWith(const BorderSide& side) {
     );
 }
 
+std::shared_ptr<OutlinedBorder> StarBorder::copyWith(
+    std::optional<BorderSide> side,
+    std::optional<double> points,
+    std::optional<double> innerRadiusRatio,
+    std::optional<double> pointRounding,
+    std::optional<double> valleyRounding,
+    std::optional<double> rotation,
+    std::optional<double> squash) {
+    return std::make_shared<StarBorder>(side.value_or(side_), points.value_or(points_), innerRadiusRatio.value_or(innerRadiusRatio_),
+                                                                                        pointRounding.value_or(pointRounding_), valleyRounding.value_or(valleyRounding_),
+                                                                                        rotation.value_or(rotationRadians_), squash.value_or(squash_));
+}
+
 fml::RefPtr<Path> StarBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     Rect adjustedRect = rect.deflate(side_.getStrokeInset());
     return StarGenerator(points_, innerRadiusRatio(), pointRounding_, valleyRounding_, rotationRadians_, squash_)

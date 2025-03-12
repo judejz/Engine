@@ -74,6 +74,12 @@ std::shared_ptr<OutlinedBorder> RoundedRectangleBorder::copyWith(const BorderSid
     return std::make_shared<RoundedRectangleBorder>(side, borderRadius_);
 }
 
+std::shared_ptr<OutlinedBorder> RoundedRectangleBorder::copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> radius) {
+    auto bd = side.value_or(side_);
+    auto rd = radius.value_or(borderRadius_);
+    return std::make_shared<RoundedRectangleBorder>(bd, rd);
+}
+
 fml::RefPtr<Path> RoundedRectangleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect);
     auto adjustedRect = borderRect.deflate(side_.getStrokeInset());

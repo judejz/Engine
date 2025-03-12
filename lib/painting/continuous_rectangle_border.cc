@@ -57,6 +57,12 @@ std::shared_ptr<OutlinedBorder> ContinuousRectangleBorder::copyWith(const Border
     return std::make_shared<ContinuousRectangleBorder>(side, borderRadius_);
 }
 
+std::shared_ptr<OutlinedBorder> ContinuousRectangleBorder::copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> radius) {
+    auto sd = side.value_or(side_);
+    auto br = radius.value_or(borderRadius_);
+    return std::make_shared<ContinuousRectangleBorder>(sd, br);
+}
+
 double ContinuousRectangleBorder::clampToShortest(const RRect& rrect, double value) const {
     return value > rrect.shortestSide() ? rrect.shortestSide() : value;
 }

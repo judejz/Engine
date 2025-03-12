@@ -29,22 +29,22 @@ private:
 class LinearBorder : public OutlinedBorder {
 public:
     LinearBorder(const BorderSide& side = BorderSide::none,
-                 std::unique_ptr<const LinearBorderEdge> start = nullptr,
-                 std::unique_ptr<const LinearBorderEdge> end = nullptr,
-                 std::unique_ptr<const LinearBorderEdge> top = nullptr,
-                 std::unique_ptr<const LinearBorderEdge> bottom = nullptr);
+                 std::shared_ptr<LinearBorderEdge> start = nullptr,
+                 std::shared_ptr<LinearBorderEdge> end = nullptr,
+                 std::shared_ptr<LinearBorderEdge> top = nullptr,
+                 std::shared_ptr<LinearBorderEdge> bottom = nullptr);
 
     static LinearBorder createStart(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
     static LinearBorder createEnd(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
     static LinearBorder createTop(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
     static LinearBorder createBottom(const BorderSide& side = BorderSide::none, double alignment = 0.0, double size = 1.0);
 
-    static const LinearBorder none;
+    static LinearBorder none;
 
-    const LinearBorderEdge* start() const { return start_.get(); }
-    const LinearBorderEdge* end() const { return end_.get(); }
-    const LinearBorderEdge* top() const { return top_.get(); }
-    const LinearBorderEdge* bottom() const { return bottom_.get(); }
+    std::shared_ptr<LinearBorderEdge> start() const { return start_; }
+    std::shared_ptr<LinearBorderEdge> end() const { return end_; }
+    std::shared_ptr<LinearBorderEdge> top() const { return top_; }
+    std::shared_ptr<LinearBorderEdge> bottom() const { return bottom_; }
 
     std::shared_ptr<ShapeBorder> scale(double t) override;
     std::shared_ptr<EdgeInsetsGeometry> getDimensions() const override;
@@ -52,10 +52,10 @@ public:
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::shared_ptr<LinearBorder> copyWithLinear(const BorderSide& side = BorderSide::none,
-                                                 std::unique_ptr<const LinearBorderEdge> start = nullptr,
-                                                 std::unique_ptr<const LinearBorderEdge> end = nullptr,
-                                                 std::unique_ptr<const LinearBorderEdge> top = nullptr,
-                                                 std::unique_ptr<const LinearBorderEdge> bottom = nullptr);
+                                                 std::shared_ptr<LinearBorderEdge> start = nullptr,
+                                                 std::shared_ptr<LinearBorderEdge> end = nullptr,
+                                                 std::shared_ptr<LinearBorderEdge> top = nullptr,
+                                                 std::shared_ptr<LinearBorderEdge> bottom = nullptr);
 
     std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
 
@@ -74,14 +74,14 @@ public:
     size_t getHashCode() const override; // Remove override
 
     std::string toString() const override;
+    static std::shared_ptr<LinearBorderEdge> lerp(std::shared_ptr<LinearBorderEdge> a, std::shared_ptr<LinearBorderEdge> b, double t);
 
 private:
-    std::unique_ptr<const LinearBorderEdge> start_;
-    std::unique_ptr<const LinearBorderEdge> end_;
-    std::unique_ptr<const LinearBorderEdge> top_;
-    std::unique_ptr<const LinearBorderEdge> bottom_;
+    std::shared_ptr<LinearBorderEdge> start_;
+    std::shared_ptr<LinearBorderEdge> end_;
+    std::shared_ptr<LinearBorderEdge> top_;
+    std::shared_ptr<LinearBorderEdge> bottom_;
 
-    static std::unique_ptr<LinearBorderEdge> lerp(const LinearBorderEdge* a, const LinearBorderEdge* b, double t);
     void drawEdge(flutter::Canvas& canvas, const Rect& rect, const Color& color) const;
 };
 

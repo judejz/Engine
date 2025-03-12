@@ -120,7 +120,7 @@ public:
         std::optional<ImageErrorListener> handle_error = std::nullopt) override;
 
     virtual std::future<T> obtainKey(const ImageConfiguration& configuration) = 0;
-    virtual std::shared_ptr<ImageStreamCompleter> loadImage(const T& key, DecodeCB decode) = 0;
+    virtual std::shared_ptr<ImageStreamCompleter> loadImage(const T& key, DecodeCB decode);
 
     std::future<bool> evict(
         std::shared_ptr<ImageCache> cache = nullptr,
@@ -207,10 +207,11 @@ private:
 };
 
 // ResizeImage
+template<typename T>
 class ResizeImage : public ImageProvider<ResizeImageKey> {
 public:
     ResizeImage(
-        std::shared_ptr<ImageProvider<std::string>> image_provider,
+        std::shared_ptr<ImageProvider<T>> image_provider,
         std::optional<int> width,
         std::optional<int> height,
         ResizeImagePolicy policy = ResizeImagePolicy::kExact,
@@ -219,11 +220,13 @@ public:
     std::future<ResizeImageKey> obtainKey(const ImageConfiguration& configuration) override;
     std::shared_ptr<ImageStreamCompleter> loadImage(const ResizeImageKey& key, DecodeCB decode) override;
     std::shared_ptr<ImageStreamCompleter> loadBuffer(const ResizeImageKey& key, DecoderBufferCallback decode) override;
+    static std::shared_ptr<ImageProvider<T>> resizeIfNeeded(std::optional<int> width, std::optional<int> height,
+                                                            std::shared_ptr<ImageProvider<T>> provider);
 
 private:
     void configureErrorListener(std::shared_ptr<ImageStreamCompleter> completer, const ResizeImageKey& key);
 
-    std::shared_ptr<ImageProvider<std::string>> image_provider_;
+    std::shared_ptr<ImageProvider<T>> image_provider_;
     std::optional<int> width_;
     std::optional<int> height_;
     ResizeImagePolicy policy_;
