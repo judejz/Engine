@@ -954,4 +954,69 @@ void RenderPointerListener::debugFillProperties(const std::shared_ptr<Diagnostic
     ));
 }
 
+/// Creates a render object that is invisible to hit testing.
+RenderIgnorePointer::RenderIgnorePointer(
+    std::shared_ptr<RenderBox> child,
+    bool ignoring,
+    std::optional<bool> ignoringSemantics
+) : RenderProxyBox(child), _ignoring(ignoring), _ignoringSemantics(ignoringSemantics) {}
+
+/// Whether this render object is ignored during hit testing.
+bool RenderIgnorePointer::getIgnoring() const {
+    return _ignoring;
+}
+
+void RenderIgnorePointer::setIgnoring(bool value) {
+    if (value == _ignoring) {
+        return;
+    }
+    _ignoring = value;
+    if (!_ignoringSemantics.has_value()) {
+        markNeedsSemanticsUpdate();
+    }
+}
+
+/// Whether the semantics of this render object is ignored when compiling the semantics tree.
+std::optional<bool> RenderIgnorePointer::getIgnoringSemantics() const {
+    return _ignoringSemantics;
+}
+
+void RenderIgnorePointer::setIgnoringSemantics(std::optional<bool> value) {
+    if (value == _ignoringSemantics) {
+        return;
+    }
+    _ignoringSemantics = value;
+    markNeedsSemanticsUpdate();
+}
+
+bool RenderIgnorePointer::hitTest(BoxHitTestResult& result, const Offset& position) {
+    return !getIgnoring() && RenderProxyBox::hitTest(result, position);
+}
+
+void RenderIgnorePointer::visitChildrenForSemantics(RenderObjectVisitor visitor) {
+    if (_ignoringSemantics.value_or(false)) {
+        return;
+    }
+    RenderProxyBox::visitChildrenForSemantics(visitor);
+}
+
+void RenderIgnorePointer::describeSemanticsConfiguration(SemanticsConfiguration& config) {
+    RenderProxyBox::describeSemanticsConfiguration(config);
+    // Do not block user interactions if _ignoringSemantics is false; otherwise,
+    // delegate to _ignoring
+    config.isBlockingUserActions = _ignoring && _ignoringSemantics.value_or(true);
+}
+
+void RenderIgnorePointer::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    RenderProxyBox::debugFillProperties(properties);
+    properties->add(std::make_shared<DiagnosticsProperty<bool>>("ignoring", _ignoring));
+    std::string str = "";
+    if (_ignoringSemantics.has_value()) {
+        str = "implicitly ";
+        str += _ignoringSemantics.value() ? "true" : "false";
+    } else {
+        str = "null";
+    }
+    properties->add(std::make_shared<DiagnosticsProperty<bool>>("ignoringSemantics", _ignoringSemantics, str));
+}
 } // namespace keels

@@ -502,6 +502,61 @@ public:
     void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 };
     
+/// A render object that is invisible during hit testing.
+///
+/// When [ignoring] is true, this render object (and its subtree) is invisible
+/// to hit testing. It still consumes space during layout and paints its child
+/// as usual. It just cannot be the target of located events, because its render
+/// object returns false from [hitTest].
+///
+/// ## Semantics
+///
+/// Using this class may also affect how the semantics subtree underneath is
+/// collected.
+///
+/// {@macro flutter.widgets.IgnorePointer.semantics}
+///
+/// {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
+///
+/// See also:
+///
+///  * [RenderAbsorbPointer], which takes the pointer events but prevents any
+///    nodes in the subtree from seeing them.
+class RenderIgnorePointer : public RenderProxyBox {
+public:
+    /// Creates a render object that is invisible to hit testing.
+    RenderIgnorePointer(
+        std::shared_ptr<RenderBox> child = nullptr,
+        bool ignoring = true,
+        std::optional<bool> ignoringSemantics = std::nullopt
+    );
+
+    /// Whether this render object is ignored during hit testing.
+    ///
+    /// Regardless of whether this render object is ignored during hit testing, it
+    /// will still consume space during layout and be visible during painting.
+    ///
+    /// {@macro flutter.widgets.IgnorePointer.semantics}
+    bool getIgnoring() const;
+    void setIgnoring(bool value);
+
+    /// Whether the semantics of this render object is ignored when compiling the semantics tree.
+    ///
+    /// {@macro flutter.widgets.IgnorePointer.ignoringSemantics}
+    ///
+    /// See [SemanticsNode] for additional information about the semantics tree.
+    std::optional<bool> getIgnoringSemantics() const;
+    void setIgnoringSemantics(std::optional<bool> value);
+
+    bool hitTest(BoxHitTestResult& result, const Offset& position) override;
+    void visitChildrenForSemantics(RenderObjectVisitor visitor) override;
+    void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
+
+private:
+    bool _ignoring;
+    std::optional<bool> _ignoringSemantics;
+};
 }  // namespace keels
 
 #endif // FLUTTER_LIB_RENDERING_PROXY_BOX_H
