@@ -29,6 +29,7 @@ source_set("frontend") {
 
   sources = [
     "render_tree_generator.cpp",
+    "_debug_engine.cpp",
   ]
 
   public_configs = [ "//flutter:config" ]
