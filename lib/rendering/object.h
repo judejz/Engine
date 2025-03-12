@@ -1099,7 +1099,7 @@ public:
     ///
     /// * [RenderViewportBase.showInViewport], which [RenderViewportBase] and
     ///   [SingleChildScrollView] delegate this method to.
-    void showOnScreen(
+    virtual void showOnScreen(
         std::shared_ptr<RenderObject> descendant,
         std::optional<Rect> rect,
         Duration duration = Duration::Zero(),
