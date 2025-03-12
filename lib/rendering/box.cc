@@ -695,7 +695,6 @@ bool BoxHitTestResult::addWithPaintTransform(
 ) {
     std::shared_ptr<Matrix4> invertedTransform = nullptr;
     if (transform != nullptr) {
-        // [TODO]: tryInvert
         auto inverted = Matrix4::tryInvert(PointerEvent::removePerspectiveTransform(transform.get()));
         invertedTransform = inverted ? std::make_shared<Matrix4>(*inverted) : nullptr;
         if (invertedTransform == nullptr) {

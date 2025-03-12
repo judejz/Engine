@@ -15,7 +15,7 @@ RendererBinding& RendererBinding::getInstance() {
         instance = std::make_unique<RendererBinding>();
         instance->initInstances();
         instance->initServiceExtensions();
-        *BindingBase::checkInstance(instance);
+        BindingBase::checkInstance(instance);
     }
     return *instance;
 }
