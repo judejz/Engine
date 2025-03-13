@@ -165,7 +165,7 @@ public:
     /// Alerts the developer that the child's parentData needs to be of type
     /// [KeepAliveParentDataMixin].
     void setupParentData(const std::shared_ptr<RenderObject>& child) override {
-        assert(child->parentData->getParengDataKind() == ParentDataKind::KEEP_ALIVE_PARENT_DATA_MIXIN);
+        assert(child->parentData->getParentDataKind() == ParentDataKind::KEEP_ALIVE_PARENT_DATA_MIXIN);
     }
 };
 

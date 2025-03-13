@@ -833,7 +833,7 @@ void RenderObject::setupParentData(const std::shared_ptr<RenderObject>& child)
     // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);
     
-    if (!dynamic_cast<ParentData*>(child->parentData.get())) {
+    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::OBJECT) {
         child->parentData = std::make_shared<ParentData>();
     }
 }

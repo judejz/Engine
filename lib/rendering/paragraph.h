@@ -79,6 +79,7 @@ public:
         return "TextParentData";
     }
 
+    ParentDataKind getParentDataKind() override { return ParentDataKind::TEXT; }
 
     std::shared_ptr<Offset> _offset;
 };
@@ -122,7 +123,7 @@ public:
     // Sets up the parent data for the given child.
     // [TODO] : 原签名: void setupParentData(RenderBox child)
     void setupParentData(const std::shared_ptr<RenderObject>& child) {
-        if (child->parentData && child->parentData->getType() == "TextParentData") {
+        if (child->parentData && child->parentData->getParentDataKind() != ParentDataKind::TEXT) {
             child->parentData = std::make_shared<TextParentData>();
         }
     }

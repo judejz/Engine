@@ -25,11 +25,8 @@ class PictureRecorder : public fml::RefCountedThreadSafe<PictureRecorder> {
 
   void set_canvas(fml::RefPtr<Canvas> canvas) { canvas_ = std::move(canvas); }
 
-  PictureRecorder();
-
  private:
-  // TODO: move from private to public for compile, need fix later
-  // PictureRecorder();
+  PictureRecorder();
 
   sk_sp<DisplayListBuilder> display_list_builder_;
 
