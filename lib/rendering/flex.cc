@@ -49,7 +49,8 @@ RenderFlex::RenderFlex(
     _textBaseline(textBaseline),
     _clipBehavior(clipBehavior) {
     for (const auto& child : children) {
-        addAll(children);
+        setupParentData(child);
+        add(child);
     }
 }
 
@@ -116,6 +117,7 @@ bool RenderFlex::debugHasNecessaryDirections() const {
         // i.e. there's more than one child
         switch (_direction) {
             case Axis::HORIZONTAL:
+                assert(_textDirection != TextDirection::UNSET && "Horizontal RenderFlex with multiple children has a null textDirection, so the layout order is undefined.");
                 break;
             case Axis::VERTICAL:
                 break;
@@ -125,6 +127,7 @@ bool RenderFlex::debugHasNecessaryDirections() const {
         _mainAxisAlignment == MainAxisAlignment::END) {
         switch (_direction) {
             case Axis::HORIZONTAL:
+                assert(_textDirection != TextDirection::UNSET && "Horizontal RenderFlex with MainAxisAlignment.start or MainAxisAlignment.end has a null textDirection, so the alignment cannot be resolved.");
                 break;
             case Axis::VERTICAL:
                 break;
@@ -136,6 +139,7 @@ bool RenderFlex::debugHasNecessaryDirections() const {
             case Axis::HORIZONTAL:
                 break;
             case Axis::VERTICAL:
+                assert(_textDirection != TextDirection::UNSET && "Vertical RenderFlex with CrossAxisAlignment.start or CrossAxisAlignment.end has a null textDirection, so the alignment cannot be resolved.");
                 break;
         }
     }
@@ -154,7 +158,7 @@ void RenderFlex::setClipBehavior(Clip value) {
 // Sets up the parent data for the given child
 // [TODO] should be void setupParentData(RenderBox child) override
 void RenderFlex::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    if (child->parentData && child->parentData->getType() == "FlexParentData") {
+    if (!child->parentData || child->parentData->getType() != "FlexParentData") {
         child->parentData = std::make_shared<FlexParentData>();
     }
 }

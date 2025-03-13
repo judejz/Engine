@@ -114,10 +114,12 @@ if (enable_unittests) {
       "binding_unittests.cc",
       "box_constraints_unittests.cc",
       "box_unittests.cc",
+      "flex_unittests.cc",
       "layers_unittests.cc",
       "selection_unittests.cc",
       "object_unittests.cc",
       "paragraph_unittests.cc",
+      "rendering_tester.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
 
