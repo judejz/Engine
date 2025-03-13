@@ -35,7 +35,8 @@ constexpr bool debugPrintMarkNeedsLayoutStacks = false;
 enum class RenderObjectKind {
     OBJECT,
     BOX,
-    VIEW
+    VIEW,
+    ABSTRACT_VIEWPORT
 };
 
 bool isRenderBox(RenderObjectKind kind);
