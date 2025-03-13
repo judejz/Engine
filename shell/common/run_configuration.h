@@ -141,6 +141,8 @@ class RunConfiguration {
   /// @param[in]  entrypoint  The entrypoint to use.
   void SetEntrypoint(std::string entrypoint);
 
+  void SetCapsulePoint(std::function<void()> point);
+
   //----------------------------------------------------------------------------
   /// @brief      Specifies the main Dart entrypoint and the library to find
   ///             that entrypoint in. By default, this is the "main" method in
@@ -171,6 +173,8 @@ class RunConfiguration {
   ///
   const std::string& GetEntrypoint() const;
 
+  std::function<void()> GetCapsulePoint() const;
+
   //----------------------------------------------------------------------------
   /// @return     The name of the library in which the main entrypoint resides.
   ///             If empty, the root library is used.
@@ -200,6 +204,7 @@ class RunConfiguration {
   std::string entrypoint_ = "main";
   std::string entrypoint_library_ = "";
   std::vector<std::string> entrypoint_args_;
+  std::function<void()> capsule_point_ = nullptr;
 
   FML_DISALLOW_COPY_AND_ASSIGN(RunConfiguration);
 };

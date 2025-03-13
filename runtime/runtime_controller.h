@@ -161,7 +161,8 @@ class RuntimeController : public PlatformConfigurationClient {
   
   [[nodiscard]] bool LaunchCapsule(
       const Settings& settings,
-      const fml::closure& create_callback);
+      const fml::closure& create_callback,
+      std::function<void()> capsule_point);
 
   //----------------------------------------------------------------------------
   /// @brief      Clone the runtime controller. Launching an isolate with a
