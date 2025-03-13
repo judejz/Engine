@@ -112,7 +112,7 @@ public:
     ///
     /// * [RenderAbstractViewport.of], which is similar to this method, but
     ///   asserts if no [RenderAbstractViewport] ancestor is found.
-    static std::optional<RenderAbstractViewport> maybeOf(std::optional<RenderObject> object);
+    static RenderAbstractViewport* maybeOf(RenderObject* object);
 
     /// Returns the [RenderAbstractViewport] that most tightly encloses the given
     /// render object.
@@ -125,7 +125,7 @@ public:
     ///
     /// * [RenderAbstractViewport.maybeOf], which is similar to this method, but
     ///   returns null if no [RenderAbstractViewport] ancestor is found.
-    static std::optional<RenderAbstractViewport> of(std::optional<RenderObject> object);
+    static RenderAbstractViewport* of(RenderObject* object);
 
     /// The default value for the cache extent of the viewport.
     ///
@@ -516,7 +516,7 @@ protected:
     /// This is the extent by which the actual area in which content can scroll
     /// is reduced. For example, an app bar that is pinned at the top will reduce
     /// the area in which content can actually scroll by the height of the app bar.
-    virtual double maxScrollObstructionExtentBefore(RenderSliver &child) = 0;
+    virtual double maxScrollObstructionExtentBefore(const RenderSliver& child) = 0;
 
     /// Converts the `parentMainAxisPosition` into the child's coordinate system.
     ///
@@ -534,7 +534,7 @@ protected:
     ///
     /// (The `parentMainAxisPosition` is not from the leading edge of the
     /// viewport, it's always the top or left edge.)
-    virtual double computeChildMainAxisPosition(RenderSliver child, double parentMainAxisPosition) = 0;
+    virtual double computeChildMainAxisPosition(const RenderSliver& child, double parentMainAxisPosition) = 0;
 
     /// The index of the first child of the viewport relative to the center child.
     ///
@@ -551,7 +551,7 @@ protected:
     /// that they should be painted.
     ///
     /// This should be the reverse order of [childrenInHitTestOrder].
-    virtual std::vector<RenderSliver> getChildrenInPaintOrder() = 0;
+    virtual std::vector<std::shared_ptr<RenderSliver>> getChildrenInPaintOrder() = 0;
 
     /// Provides an iterable that walks the children of the viewport, in the order
     /// that hit-testing should use.
@@ -675,9 +675,9 @@ public:
     bool sizedByParent() const override { return true; }
 
     // [TODO] below all override RenderViewportBase
-    // void performLayout() override;
+    void performLayout() override;
 
-    // bool getHasVisualOverflow() { return _hasVisualOverflow; }
+    bool getHasVisualOverflow() override { return _hasVisualOverflow; }
 
     // void updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry);
 
@@ -687,17 +687,17 @@ public:
 
     // double scrollOffsetOf(std::shared_ptr<RenderSliver> child, double scrollOffsetWithinChild);
 
-    // double maxScrollObstructionExtentBefore(std::shared_ptr<RenderSliver> child);
+    double maxScrollObstructionExtentBefore(const RenderSliver& child) override;
 
-    // void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
     
-    // double computeChildMainAxisPosition(std::shared_ptr<RenderSliver> child, double parentMainAxisPosition);
+    double computeChildMainAxisPosition(const RenderSliver& child, double parentMainAxisPosition) override;
 
-    // int getIndexOfFirstChild();
+    int getIndexOfFirstChild() override;
 
-    // std::string labelForChild(int index);
+    std::string labelForChild(int index) override;
 
-    // std::vector<std::shared_ptr<RenderSliver>> getChildrenInPaintOrder();
+    std::vector<std::shared_ptr<RenderSliver>> getChildrenInPaintOrder() override;
 
     // std::vector<std::shared_ptr<RenderSliver>> getChildrenInHitTestOrder();
 
