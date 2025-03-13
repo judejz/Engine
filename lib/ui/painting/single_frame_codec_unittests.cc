@@ -19,15 +19,26 @@ namespace testing {
 TEST_F(ShellTest, SingleFrameCodecAccuratelyReportsSize) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto validate_codec = [](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        handle, tonic::DartWrappable::kPeerIndex, &peer);
-    ASSERT_FALSE(Dart_IsError(result));
-  };
-  auto finish = [message_latch](Dart_NativeArguments args) {
-    message_latch->Signal();
+  auto validate_codec = [](fml::RefPtr<::keels::Codec> codec) {};
+
+  auto finish = [message_latch]() { message_latch->Signal(); };
+
+  auto createSingleFrameCodec = [validate_codec, finish]() {
+    std::vector<uint8_t> temp(4, 100);
+    std::future<fml::RefPtr<::flutter::ImmutableBuffer>> buffer =
+        ::keels::ImmutableBuffer::fromUint8List(temp);
+    fml::RefPtr<::keels::ImageDescriptor> descriptor = ImageDescriptor::initRaw(
+        buffer.get(), 1, 1, -1,
+        static_cast<int>(::keels::PixelFormat::RGBA8888));
+    fml::RefPtr<::keels::Codec> codec =
+        descriptor->instantiateCodec(std::nullopt, std::nullopt);
+    validate_codec(codec);
+    ::keels::FrameInfo info = ::keels::getNextFrame(codec.get()).get();
+    info.getImage()->dispose();
+    validate_codec(codec);
+    descriptor->dispose();
+    buffer.get()->dispose();
+    finish();
   };
 
   Settings settings = CreateSettingsForFixture();
@@ -38,14 +49,11 @@ TEST_F(ShellTest, SingleFrameCodecAccuratelyReportsSize) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidateCodec", CREATE_NATIVE_ENTRY(validate_codec));
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("createSingleFrameCodec");
+  configuration.SetCapsulePoint(createSingleFrameCodec);
 
   shell->RunEngine(std::move(configuration), [](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);

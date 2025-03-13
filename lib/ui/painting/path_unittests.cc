@@ -8,6 +8,9 @@
 
 #include "flutter/common/task_runners.h"
 #include "flutter/fml/synchronization/waitable_event.h"
+#include "flutter/lib/base/duration.h"
+#include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/runtime/dart_vm.h"
 #include "flutter/shell/common/shell_test.h"
 #include "flutter/shell/common/thread_host.h"
@@ -19,13 +22,7 @@ namespace testing {
 TEST_F(ShellTest, PathVolatilityOldPathsBecomeNonVolatile) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto native_validate_path = [message_latch](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        handle, tonic::DartWrappable::kPeerIndex, &peer);
-    EXPECT_FALSE(Dart_IsError(result));
-    CanvasPath* path = reinterpret_cast<CanvasPath*>(peer);
+  auto native_validate_path = [message_latch](fml::RefPtr<::keels::Path> path) {
     EXPECT_TRUE(path);
     EXPECT_TRUE(path->path().isVolatile());
     std::shared_ptr<VolatilePathTracker> tracker =
@@ -40,6 +37,16 @@ TEST_F(ShellTest, PathVolatilityOldPathsBecomeNonVolatile) {
     message_latch->Signal();
   };
 
+  auto createPath = [native_validate_path]() {
+    fml::RefPtr<::keels::Path> path = ::keels::Path::Create();
+    path->lineTo(10, 10);
+    native_validate_path(path);
+    ::keels::CapsuleFuture::PostTask(
+        [&path](const ::keels::Duration& duration = ::keels::Duration(100)) {
+          path->lineTo(100, 100);
+        });
+  };
+
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform
@@ -48,13 +55,14 @@ TEST_F(ShellTest, PathVolatilityOldPathsBecomeNonVolatile) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidatePath", CREATE_NATIVE_ENTRY(native_validate_path));
+  // AddNativeCallback("ValidatePath",
+  // CREATE_NATIVE_ENTRY(native_validate_path));
 
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("createPath");
+  configuration.SetCapsulePoint(createPath);
 
   shell->RunEngine(std::move(configuration), [](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -69,13 +77,7 @@ TEST_F(ShellTest, PathVolatilityGCRemovesPathFromTracker) {
   static_assert(VolatilePathTracker::kFramesOfVolatility > 1);
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto native_validate_path = [message_latch](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        handle, tonic::DartWrappable::kPeerIndex, &peer);
-    EXPECT_FALSE(Dart_IsError(result));
-    CanvasPath* path = reinterpret_cast<CanvasPath*>(peer);
+  auto native_validate_path = [message_latch](fml::RefPtr<::keels::Path> path) {
     EXPECT_TRUE(path);
     EXPECT_TRUE(path->path().isVolatile());
     std::shared_ptr<VolatilePathTracker> tracker =
@@ -98,6 +100,16 @@ TEST_F(ShellTest, PathVolatilityGCRemovesPathFromTracker) {
     message_latch->Signal();
   };
 
+  auto createPath = [native_validate_path]() {
+    fml::RefPtr<::keels::Path> path = ::keels::Path::Create();
+    path->lineTo(10, 10);
+    native_validate_path(path);
+    ::keels::CapsuleFuture::PostTask(
+        [&path](const ::keels::Duration& duration = ::keels::Duration(100)) {
+          path->lineTo(100, 100);
+        });
+  };
+
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform
@@ -106,13 +118,13 @@ TEST_F(ShellTest, PathVolatilityGCRemovesPathFromTracker) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidatePath", CREATE_NATIVE_ENTRY(native_validate_path));
+  // AddNativeCallback("ValidatePath", CREATE_NATIVE_ENTRY(native_validate_path));
 
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("createPath");
+  configuration.SetCapsulePoint(createPath);
 
   shell->RunEngine(std::move(configuration), [](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -131,13 +143,7 @@ TEST_F(ShellTest, PathVolatilityGCRemovesPathFromTracker) {
 TEST_F(ShellTest, DeterministicRenderingDisablesPathVolatility) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto native_validate_path = [message_latch](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        handle, tonic::DartWrappable::kPeerIndex, &peer);
-    EXPECT_FALSE(Dart_IsError(result));
-    CanvasPath* path = reinterpret_cast<CanvasPath*>(peer);
+  auto native_validate_path = [message_latch](fml::RefPtr<::keels::Path> path) {
     EXPECT_TRUE(path);
     EXPECT_FALSE(path->path().isVolatile());
     std::shared_ptr<VolatilePathTracker> tracker =
@@ -153,6 +159,17 @@ TEST_F(ShellTest, DeterministicRenderingDisablesPathVolatility) {
     message_latch->Signal();
   };
 
+  auto createPath = [native_validate_path]() {
+    fml::RefPtr<::keels::Path> path = ::keels::Path::Create();
+    path->lineTo(10, 10);
+    native_validate_path(path);
+    ::keels::CapsuleFuture::PostTask(
+        [&path](const ::keels::Duration& duration = ::keels::Duration(100)) {
+          path->lineTo(100, 100);
+        });
+  };
+
+
   Settings settings = CreateSettingsForFixture();
   settings.skia_deterministic_rendering_on_cpu = true;
   TaskRunners task_runners("test",                  // label
@@ -162,13 +179,13 @@ TEST_F(ShellTest, DeterministicRenderingDisablesPathVolatility) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidatePath", CREATE_NATIVE_ENTRY(native_validate_path));
+  // AddNativeCallback("ValidatePath", CREATE_NATIVE_ENTRY(native_validate_path));
 
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("createPath");
+  configuration.SetCapsulePoint(createPath);
 
   shell->RunEngine(std::move(configuration), [](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);

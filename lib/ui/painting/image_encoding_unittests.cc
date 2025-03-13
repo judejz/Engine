@@ -99,6 +99,11 @@ TEST_F(ShellTest, EncodeImageGivesExternalTypedData) {
     message_latch.Signal();
   };
 
+  auto encodeImageProducesExternalUint8List = [native_encode_image,nativeValidateExternal](){
+    auto pictureRecorder = ::keels::PictureRecorder::Create();
+    auto canvas  = ::keels::Canvas::Create();
+  }
+
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform

@@ -602,9 +602,9 @@ void decodeImageFromPixels(const Uint8List& pixels,
                            int64_t height,
                            PixelFormat format,
                            ImageDecoderCallback callback,
-                           std::optional<int64_t> rowBytes,
-                           std::optional<int64_t> targetWidth,
-                           std::optional<int64_t> targetHeight,
+                           std::optional<int64_t> rowBytes = std::nullopt,
+                           std::optional<int64_t> targetWidth = std::nullopt,
+                           std::optional<int64_t> targetHeight = std::nullopt,
                            bool allowUpscaling = true);
 
 enum class PathFillType { NONZERO, EVENODD };

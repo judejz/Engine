@@ -63,7 +63,7 @@ Paint::Paint(const std::vector<std::any>& paint_objects,
     : paint_objects_(paint_objects), paint_data_(paint_data) {}
 
 const DlPaint* Paint::paint(DlPaint& paint,
-                             const DisplayListAttributeFlags& flags) const {
+                            const DisplayListAttributeFlags& flags) const {
   if (isNull()) {
     return nullptr;
   }
@@ -211,7 +211,8 @@ void Paint::toDlPaint(DlPaint& paint) const {
     auto shader = values[kShaderIndex];
     if (shader.has_value()) {
       auto decoded = std::any_cast<std::shared_ptr<Shader>>(shader);
-      auto sampling = ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+      auto sampling =
+          ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
     }
 
     auto color_filter = values[kColorFilterIndex];
