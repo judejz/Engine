@@ -15,8 +15,6 @@ namespace flutter {
 typedef CanvasGradient
     Gradient;  // Because the C++ name doesn't match the Dart name.
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Gradient);
-
 fml::RefPtr<CanvasGradient> CanvasGradient::Create() {
   return fml::MakeRefCounted<CanvasGradient>();
 }

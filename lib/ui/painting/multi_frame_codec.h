@@ -26,7 +26,6 @@ class MultiFrameCodec : public Codec {
   int repetitionCount() const override;
 
   // |Codec|
-//   Dart_Handle getNextFrame(Dart_Handle args) override;
   void getNextFrame(
       std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
           callback) override;

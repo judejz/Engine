@@ -33,8 +33,6 @@ void pushStringAttributes(
   }
 }
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SemanticsUpdateBuilder);
-
 SemanticsUpdateBuilder::SemanticsUpdateBuilder() = default;
 
 SemanticsUpdateBuilder::~SemanticsUpdateBuilder() = default;

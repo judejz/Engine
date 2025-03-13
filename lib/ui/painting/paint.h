@@ -42,22 +42,5 @@ class PaintData {};
 
 }  // namespace flutter
 
-namespace tonic {
-
-template <>
-struct DartConverter<flutter::Paint> {
-  static flutter::Paint FromArguments(Dart_NativeArguments args,
-                                      int index,
-                                      Dart_Handle& exception);
-};
-
-template <>
-struct DartConverter<flutter::PaintData> {
-  static flutter::PaintData FromArguments(Dart_NativeArguments args,
-                                          int index,
-                                          Dart_Handle& exception);
-};
-
-}  // namespace tonic
 
 #endif  // FLUTTER_LIB_UI_PAINTING_PAINT_H_

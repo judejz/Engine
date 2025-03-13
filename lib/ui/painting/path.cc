@@ -15,8 +15,6 @@
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
 
-using tonic::ToDart;
-
 namespace {
 // Some methods in this file assert that their arguments are not null. These
 // asserts are just to improve the error messages; they should only cover
@@ -81,8 +79,6 @@ std::vector<float> encodePointList(const std::vector<keels::Offset>& points) {
 }  // namespace
 
 namespace flutter {
-
-IMPLEMENT_WRAPPERTYPEINFO(ui, CanvasPath);
 
 CanvasPath::CanvasPath()
     : path_tracker_(UIDartState::Current()->GetVolatilePathTracker()),

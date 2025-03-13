@@ -8,8 +8,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Shader);
-
 Shader::~Shader() = default;
 
 }  // namespace flutter
