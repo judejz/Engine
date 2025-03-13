@@ -376,4 +376,9 @@ std::string SliverLogicalParentData::toString() const {
     return str;
 }
 
+std::string SliverPhysicalParentData::toString() const {
+    std::string str = "paintOffset=" + std::to_string(paintOffset.dx()) + ", " + std::to_string(paintOffset.dy());
+    return str;
+}
+
 } // namespace keels
