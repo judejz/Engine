@@ -191,7 +191,7 @@ public:
 };
 
 // [TODO]
-class ViewportOffset {
+class ViewportOffset : public ChangeNotifier {
 public:
     ViewportOffset() = default;
     virtual ~ViewportOffset() = default;
