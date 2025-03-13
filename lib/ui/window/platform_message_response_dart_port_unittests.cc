@@ -67,7 +67,7 @@ TEST_F(ShellTest, PlatformMessageResponseDartPort) {
 
   ASSERT_TRUE(did_pass);
   DestroyShell(std::move(shell), task_runners);
-}
+}  // TODO: ReceivePort
 
 }  // namespace testing
 }  // namespace flutter

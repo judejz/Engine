@@ -205,29 +205,27 @@ void MultiFrameCodec::State::GetNextFrameAndInvokeCallback(
       [callback = std::move(callback), image = std::move(image),
        decode_error = std::move(decode_error), duration, trace_id]() mutable {
         InvokeNextFrameCallback(image, duration, decode_error,
-                                 std::move(callback), trace_id);
+                                std::move(callback), trace_id);
       }));
 }
 
 void MultiFrameCodec::getNextFrame(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback) {
+  FML_DLOG(WARNING) << "2222";
   static size_t trace_counter = 1;
   const size_t trace_id = trace_counter++;
 
-  auto* dart_state = UIDartState::Current();
-
-  // const auto& task_runners = dart_state->GetTaskRunners();
-  const auto& task_runners =
-      ::keels::PlatformDispatcher::instance().context()->task_runners;
+  const auto& context = ::keels::PlatformDispatcher::instance().context();
+  const auto& task_runners = context->task_runners;
 
   if (state_->frameCount_ == 0) {
     std::string decode_error("Could not provide any frame.");
     FML_LOG(ERROR) << decode_error;
     task_runners.GetUITaskRunner()->PostTask(fml::MakeCopyable(
         [trace_id, decode_error = std::move(decode_error), callback]() mutable {
-          InvokeNextFrameCallback(nullptr, 0, decode_error,
-                                   std::move(callback), trace_id);
+          InvokeNextFrameCallback(nullptr, 0, decode_error, std::move(callback),
+                                  trace_id);
         }));
     return;
   }
@@ -235,7 +233,7 @@ void MultiFrameCodec::getNextFrame(
   task_runners.GetIOTaskRunner()->PostTask(fml::MakeCopyable(
       [callback, weak_state = std::weak_ptr<MultiFrameCodec::State>(state_),
        trace_id, ui_task_runner = task_runners.GetUITaskRunner(),
-       io_manager = dart_state->GetIOManager()]() mutable {
+       io_manager = context->io_manager]() mutable {
         auto state = weak_state.lock();
         if (!state) {
           return;

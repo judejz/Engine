@@ -303,8 +303,8 @@ std::shared_ptr<ImageStreamCompleter> AssetBundleImageProvider::loadBuffer(const
 }
 
 std::future<fml::RefPtr<Codec>> AssetBundleImageProvider::loadAsync(const AssetBundleImageKey& key, SimpleDecoderCallback decode) {
-    auto buffer_future = key.bundle()->loadBuffer(key.name());
-    auto buffer = buffer_future.get();
+    auto buffer = key.bundle()->loadBuffer(key.name());
+    // auto buffer = buffer_future.get();
     return decode(buffer);
 }
 
@@ -542,8 +542,7 @@ std::shared_ptr<ImageStreamCompleter> MemoryImage::loadBuffer(const MemoryImage&
 
 std::future<fml::RefPtr<Codec>> MemoryImage::loadAsync(const MemoryImage& key, SimpleDecoderCallback decode) {
     assert(key == *this);
-    auto buffer_future = ImmutableBuffer::fromUint8List(bytes_);
-    auto buffer = buffer_future.get();
+    auto buffer = ImmutableBuffer::fromUint8List(bytes_);
     return decode(buffer);
 }
 

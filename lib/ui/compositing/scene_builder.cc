@@ -64,10 +64,10 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushOffset(
     double dy,
     const fml::RefPtr<EngineLayer>& oldLayer) {
   SkMatrix sk_matrix = SkMatrix::Translate(SafeNarrow(dx), SafeNarrow(dy));
+
   auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
   PushLayer(layer);
   auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-
   if (oldLayer && oldLayer->Layer()) {
     layer->AssignOldLayer(oldLayer->Layer().get());
   }

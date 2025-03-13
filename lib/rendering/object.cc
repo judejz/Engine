@@ -185,7 +185,7 @@ void PaintingContext::_startRecording() {
     assert(!isRecording());
     _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
     _recorder = PictureRecorder::Create();
-    _canvas = Canvas::Create(_recorder.get());
+    _canvas = Canvas::Create(_recorder);
     _containerLayer->append(_currentLayer);
 }
 

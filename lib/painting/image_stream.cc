@@ -527,7 +527,7 @@ Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
     return Error::Code::OK;
   }
 
-  ::keels::FrameInfo nf = ::keels::getNextFrame(_codec.get()).get();
+  ::keels::FrameInfo nf = ::keels::getNextFrame(_codec).get();
   _nextFrame = std::make_unique<::keels::FrameInfo>(nf.getDuration(), nf.getImage());
 
   if (_codec->frameCount() == 1) {

@@ -485,7 +485,6 @@ void ImageDecoderImpeller::Decode(fml::RefPtr<ImageDescriptor> descriptor,
                                   const ImageResult& p_result) {
   FML_DCHECK(descriptor);
   FML_DCHECK(p_result);
-
   // Wrap the result callback so that it can be invoked from any thread.
   auto raw_descriptor = descriptor.get();
   raw_descriptor->AddRef();
@@ -498,7 +497,7 @@ void ImageDecoderImpeller::Decode(fml::RefPtr<ImageDescriptor> descriptor,
       p_result(std::move(image), decode_error);
     });
   };
-
+  FML_DLOG(WARNING) << "1111";
   concurrent_task_runner_->PostTask(
       [raw_descriptor,                                            //
        context = context_.get(),                                  //

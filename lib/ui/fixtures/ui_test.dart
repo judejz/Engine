@@ -296,7 +296,7 @@ void platformMessageResponseTest() {
 
 @pragma('vm:external-name', 'CallPlatformMessageResponseDartPort')
 external void _callPlatformMessageResponseDartPort(int port);
-@pragma('vm:external-name', 'CallPlatformMessageResponseDart')
+@pragma('vm:external-name', 'createPath')
 external void _callPlatformMessageResponseDart(void Function(ByteData? result) callback);
 @pragma('vm:external-name', 'FinishCallResponse')
 external void _finishCallResponse(bool didPass);

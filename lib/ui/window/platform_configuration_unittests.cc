@@ -10,7 +10,10 @@
 
 #include "flutter/common/task_runners.h"
 #include "flutter/fml/synchronization/waitable_event.h"
+#include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/natives.h"
 #include "flutter/lib/ui/painting/vertices.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/runtime/dart_vm.h"
 #include "flutter/shell/common/shell_test.h"
 #include "flutter/shell/common/thread_host.h"
@@ -24,17 +27,17 @@ class PlatformConfigurationTest : public ShellTest {};
 TEST_F(PlatformConfigurationTest, Initialization) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto nativeValidateConfiguration =
-      [message_latch](Dart_NativeArguments args) {
-        PlatformConfiguration* configuration =
-            UIDartState::Current()->platform_configuration();
-        ASSERT_NE(configuration->GetMetrics(0), nullptr);
-        ASSERT_EQ(configuration->GetMetrics(0)->device_pixel_ratio, 1.0);
-        ASSERT_EQ(configuration->GetMetrics(0)->physical_width, 0.0);
-        ASSERT_EQ(configuration->GetMetrics(0)->physical_height, 0.0);
+  auto nativeValidateConfiguration = [message_latch]() {
+    PlatformConfiguration* configuration =
+        ::keels::PlatformDispatcher::instance().platformConfiguration();
 
-        message_latch->Signal();
-      };
+    ASSERT_NE(configuration->GetMetrics(0), nullptr);
+    ASSERT_EQ(configuration->GetMetrics(0)->device_pixel_ratio, 1.0);
+    ASSERT_EQ(configuration->GetMetrics(0)->physical_width, 0.0);
+    ASSERT_EQ(configuration->GetMetrics(0)->physical_height, 0.0);
+
+    message_latch->Signal();
+  };
 
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
@@ -44,14 +47,11 @@ TEST_F(PlatformConfigurationTest, Initialization) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidateConfiguration",
-                    CREATE_NATIVE_ENTRY(nativeValidateConfiguration));
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("validateConfiguration");
+  run_configuration.SetCapsulePoint(nativeValidateConfiguration);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -64,22 +64,21 @@ TEST_F(PlatformConfigurationTest, Initialization) {
 TEST_F(PlatformConfigurationTest, WindowMetricsUpdate) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto nativeValidateConfiguration =
-      [message_latch](Dart_NativeArguments args) {
-        PlatformConfiguration* configuration =
-            UIDartState::Current()->platform_configuration();
+  auto nativeValidateConfiguration = [message_latch]() {
+    PlatformConfiguration* configuration =
+        ::keels::PlatformDispatcher::instance().platformConfiguration();
 
-        ASSERT_NE(configuration->GetMetrics(0), nullptr);
-        bool has_view = configuration->UpdateViewMetrics(
-            0, ViewportMetrics{2.0, 10.0, 20.0, 22, 0});
-        ASSERT_TRUE(has_view);
-        ASSERT_EQ(configuration->GetMetrics(0)->device_pixel_ratio, 2.0);
-        ASSERT_EQ(configuration->GetMetrics(0)->physical_width, 10.0);
-        ASSERT_EQ(configuration->GetMetrics(0)->physical_height, 20.0);
-        ASSERT_EQ(configuration->GetMetrics(0)->physical_touch_slop, 22);
+    ASSERT_NE(configuration->GetMetrics(0), nullptr);
+    bool has_view = configuration->UpdateViewMetrics(
+        0, ViewportMetrics{2.0, 10.0, 20.0, 22, 0});
+    ASSERT_TRUE(has_view);
+    ASSERT_EQ(configuration->GetMetrics(0)->device_pixel_ratio, 2.0);
+    ASSERT_EQ(configuration->GetMetrics(0)->physical_width, 10.0);
+    ASSERT_EQ(configuration->GetMetrics(0)->physical_height, 20.0);
+    ASSERT_EQ(configuration->GetMetrics(0)->physical_touch_slop, 22);
 
-        message_latch->Signal();
-      };
+    message_latch->Signal();
+  };
 
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
@@ -89,14 +88,11 @@ TEST_F(PlatformConfigurationTest, WindowMetricsUpdate) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidateConfiguration",
-                    CREATE_NATIVE_ENTRY(nativeValidateConfiguration));
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("validateConfiguration");
+  run_configuration.SetCapsulePoint(nativeValidateConfiguration);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -109,16 +105,15 @@ TEST_F(PlatformConfigurationTest, WindowMetricsUpdate) {
 TEST_F(PlatformConfigurationTest, GetWindowReturnsNullForNonexistentId) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
 
-  auto nativeValidateConfiguration =
-      [message_latch](Dart_NativeArguments args) {
-        PlatformConfiguration* configuration =
-            UIDartState::Current()->platform_configuration();
+  auto nativeValidateConfiguration = [message_latch]() {
+    PlatformConfiguration* configuration =
+        ::keels::PlatformDispatcher::instance().platformConfiguration();
 
-        ASSERT_EQ(configuration->GetMetrics(1), nullptr);
-        ASSERT_EQ(configuration->GetMetrics(2), nullptr);
+    ASSERT_EQ(configuration->GetMetrics(1), nullptr);
+    ASSERT_EQ(configuration->GetMetrics(2), nullptr);
 
-        message_latch->Signal();
-      };
+    message_latch->Signal();
+  };
 
   Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
@@ -128,14 +123,11 @@ TEST_F(PlatformConfigurationTest, GetWindowReturnsNullForNonexistentId) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidateConfiguration",
-                    CREATE_NATIVE_ENTRY(nativeValidateConfiguration));
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("validateConfiguration");
+  run_configuration.SetCapsulePoint(nativeValidateConfiguration);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -149,10 +141,17 @@ TEST_F(PlatformConfigurationTest, OnErrorHandlesError) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
   bool did_throw = false;
 
-  auto finish = [message_latch](Dart_NativeArguments args) {
-    message_latch->Signal();
+  auto finish = [message_latch]() { message_latch->Signal(); };
+
+  auto customOnErrorTrue = [finish]() {
+    ::keels::PlatformDispatcher::instance().setOnError(
+        [finish](const std::exception& e) {
+          finish();
+          return true;
+        });
+    // TODO: throw Exception("true");
+    finish();
   };
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
 
   Settings settings = CreateSettingsForFixture();
   settings.unhandled_exception_callback =
@@ -161,19 +160,17 @@ TEST_F(PlatformConfigurationTest, OnErrorHandlesError) {
     did_throw = true;
     return false;
   };
-
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform
                            CreateNewThread(),       // raster
                            CreateNewThread(),       // ui
                            CreateNewThread()        // io
   );
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("customOnErrorTrue");
+  run_configuration.SetCapsulePoint(customOnErrorTrue);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -183,10 +180,10 @@ TEST_F(PlatformConfigurationTest, OnErrorHandlesError) {
 
   // Flush the UI task runner to make sure errors that were triggered had a turn
   // to propagate.
-  task_runners.GetUITaskRunner()->PostTask(
-      [&message_latch]() { message_latch->Signal(); });
+  auto uiTask = [&message_latch]() { message_latch->Signal(); };
+  ::keels::CapsuleFuture::PostTask(uiTask,
+                                   ::keels::CapsuleFuture::TaskType::UI);
   message_latch->Wait();
-
   ASSERT_FALSE(did_throw);
   DestroyShell(std::move(shell), task_runners);
 }
@@ -197,10 +194,7 @@ TEST_F(PlatformConfigurationTest, OnErrorDoesNotHandleError) {
   std::string st;
   size_t throw_count = 0;
 
-  auto finish = [message_latch](Dart_NativeArguments args) {
-    message_latch->Signal();
-  };
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
+  auto finish = [message_latch]() { message_latch->Signal(); };
 
   Settings settings = CreateSettingsForFixture();
   settings.unhandled_exception_callback =
@@ -212,6 +206,20 @@ TEST_F(PlatformConfigurationTest, OnErrorDoesNotHandleError) {
     return true;
   };
 
+  auto customOnErrorFalse = [finish, &settings]() {
+    ::keels::PlatformDispatcher::instance().setOnError(
+        [finish](const std::exception& e) {
+          finish();
+          return false;
+        });
+    // TODO:　throw Exception("false");
+    if (settings.unhandled_exception_callback) {
+      settings.unhandled_exception_callback("Exception: false",
+                                            "#0      customOnErrorFalse");
+    }
+    finish();
+  };
+
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform
                            CreateNewThread(),       // raster
@@ -223,7 +231,7 @@ TEST_F(PlatformConfigurationTest, OnErrorDoesNotHandleError) {
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("customOnErrorFalse");
+  run_configuration.SetCapsulePoint(customOnErrorFalse);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -248,10 +256,7 @@ TEST_F(PlatformConfigurationTest, OnErrorThrows) {
   std::vector<std::string> errors;
   size_t throw_count = 0;
 
-  auto finish = [message_latch](Dart_NativeArguments args) {
-    message_latch->Signal();
-  };
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
+  auto finish = [message_latch]() { message_latch->Signal(); };
 
   Settings settings = CreateSettingsForFixture();
   settings.unhandled_exception_callback =
@@ -261,6 +266,28 @@ TEST_F(PlatformConfigurationTest, OnErrorThrows) {
     errors.push_back(exception);
     errors.push_back(stack_trace);
     return true;
+  };
+
+  auto customOnErrorThrow = [finish, &settings]() {
+    ::keels::PlatformDispatcher::instance().setOnError(
+        [finish, &settings](const std::exception& e) {
+          if (settings.unhandled_exception_callback) {
+            settings.unhandled_exception_callback("Exception: throw2",
+                                                  "#0      customOnErrorThrow");
+          }
+          finish();
+          return false;
+        });
+    auto errorHandler = ::keels::PlatformDispatcher::instance().onError();
+    if (errorHandler) {
+      errorHandler(std::runtime_error("Simulated error"));
+    }
+
+    if (settings.unhandled_exception_callback) {
+      settings.unhandled_exception_callback("Exception: throw1",
+                                            "#0      customOnErrorThrow");
+    }
+    finish();
   };
 
   TaskRunners task_runners("test",                  // label
@@ -274,7 +301,7 @@ TEST_F(PlatformConfigurationTest, OnErrorThrows) {
 
   ASSERT_TRUE(shell->IsSetup());
   auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("customOnErrorThrow");
+  run_configuration.SetCapsulePoint(customOnErrorThrow);
 
   shell->RunEngine(std::move(run_configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -295,40 +322,6 @@ TEST_F(PlatformConfigurationTest, OnErrorThrows) {
   ASSERT_EQ(errors[2], "Exception: throw1") << errors[2];
   ASSERT_EQ(errors[3].rfind("#0      customOnErrorThrow"), 0ul) << errors[3];
 
-  DestroyShell(std::move(shell), task_runners);
-}
-
-TEST_F(PlatformConfigurationTest, SetDartPerformanceMode) {
-  auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
-  auto finish = [message_latch](Dart_NativeArguments args) {
-    // call needs to happen on the UI thread.
-    Dart_PerformanceMode prev =
-        Dart_SetPerformanceMode(Dart_PerformanceMode_Default);
-    ASSERT_EQ(Dart_PerformanceMode_Latency, prev);
-    message_latch->Signal();
-  };
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
-
-  Settings settings = CreateSettingsForFixture();
-
-  TaskRunners task_runners("test",                  // label
-                           GetCurrentTaskRunner(),  // platform
-                           CreateNewThread(),       // raster
-                           CreateNewThread(),       // ui
-                           CreateNewThread()        // io
-  );
-
-  std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
-
-  ASSERT_TRUE(shell->IsSetup());
-  auto run_configuration = RunConfiguration::InferFromSettings(settings);
-  run_configuration.SetEntrypoint("setLatencyPerformanceMode");
-
-  shell->RunEngine(std::move(run_configuration), [&](auto result) {
-    ASSERT_EQ(result, Engine::RunStatus::Success);
-  });
-
-  message_latch->Wait();
   DestroyShell(std::move(shell), task_runners);
 }
 

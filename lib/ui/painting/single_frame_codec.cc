@@ -30,6 +30,7 @@ int SingleFrameCodec::repetitionCount() const {
 void SingleFrameCodec::getNextFrame(
     std::function<void(fml::RefPtr<CanvasImage>, int, const std::string&)>
         callback) {
+  std::cout << "SingleFrameCodec:getNextFrame" << std::endl;
   if (status_ == Status::kComplete) {
     if (!cached_image_->image()) {
       return;
@@ -38,11 +39,11 @@ void SingleFrameCodec::getNextFrame(
     return;
   }
 
-  // This has to be valid because this method is called from Dart.
-  // auto dart_state = UIDartState::Current();
   auto context = ::keels::PlatformDispatcher::instance().context();
+
   pending_callbacks_.emplace_back(callback);
 
+  std::cout << "SingleFrameCodec:getNextFrame" << std::endl;
   if (status_ == Status::kInProgress) {
     // Another call to getNextFrame is in progress and will invoke the
     // pending callbacks when decoding completes.
@@ -50,6 +51,9 @@ void SingleFrameCodec::getNextFrame(
   }
 
   auto decoder = context->image_decoder;
+  if (!decoder) {
+    return;
+  }
 
   // The SingleFrameCodec must be deleted on the UI thread.  Allocate a RefPtr
   // on the heap to ensure that the SingleFrameCodec remains alive until the
@@ -61,9 +65,10 @@ void SingleFrameCodec::getNextFrame(
   decoder->Decode(
       descriptor_, target_width_, target_height_,
       [raw_codec_ref](auto image, auto decode_error) {
+        std::cout << " decoder->Decode:start" << std::endl;
         std::unique_ptr<fml::RefPtr<SingleFrameCodec>> codec_ref(raw_codec_ref);
         fml::RefPtr<SingleFrameCodec> codec(std::move(*codec_ref));
-
+        std::cout << "SingleFrameCodec:getNextFrame60" << std::endl;
         if (image) {
           auto canvas_image = fml::MakeRefCounted<CanvasImage>();
           canvas_image->set_image(std::move(image));
@@ -79,10 +84,12 @@ void SingleFrameCodec::getNextFrame(
           callback(codec->cached_image_, 0, decode_error);
         }
         codec->pending_callbacks_.clear();
+        std::cout << " decoder->Decode:finish" << std::endl;
       });
 
   descriptor_ = nullptr;
   status_ = Status::kInProgress;
+  std::cout << "SingleFrameCodec:getNextFrame:finish" << std::endl;
   return;
 }
 

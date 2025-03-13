@@ -10,6 +10,7 @@
 #include <sstream>
 #include <utility>
 #include <vector>
+#include <iostream>
 
 #include "flutter/assets/directory_asset_bundle.h"
 #include "flutter/common/constants.h"
@@ -530,8 +531,8 @@ Shell::Shell(DartVMRef vm,
 Shell::~Shell() {
   PersistentCache::GetCacheForProcess()->RemoveWorkerTaskRunner(
       task_runners_.GetIOTaskRunner());
-
-  vm_->GetServiceProtocol()->RemoveHandler(this);
+  // vm_->GetServiceProtocol()->RemoveHandler(this);
+  std::cout<<"~Shell"<<std::endl;
 
   fml::AutoResetWaitableEvent platiso_latch, ui_latch, gpu_latch,
       platform_latch, io_latch;
@@ -543,7 +544,7 @@ Shell::~Shell() {
         platiso_latch.Signal();
       }));
   platiso_latch.Wait();
-
+  std::cout<<"~Shell"<<std::endl;
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetUITaskRunner(),
       fml::MakeCopyable([this, &ui_latch]() mutable {
@@ -551,7 +552,7 @@ Shell::~Shell() {
         ui_latch.Signal();
       }));
   ui_latch.Wait();
-
+  std::cout<<"~Shell"<<std::endl;
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetRasterTaskRunner(),
       fml::MakeCopyable(
@@ -561,7 +562,7 @@ Shell::~Shell() {
             gpu_latch.Signal();
           }));
   gpu_latch.Wait();
-
+  std::cout<<"~Shell"<<std::endl;
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetIOTaskRunner(),
       fml::MakeCopyable([io_manager = std::move(io_manager_),
@@ -575,7 +576,7 @@ Shell::~Shell() {
       }));
 
   io_latch.Wait();
-
+  std::cout<<"~Shell"<<std::endl;
   // The platform view must go last because it may be holding onto platform side
   // counterparts to resources owned by subsystems running on other threads. For
   // example, the NSOpenGLContext on the Mac.
@@ -587,6 +588,7 @@ Shell::~Shell() {
         platform_latch.Signal();
       }));
   platform_latch.Wait();
+  std::cout<<"~Shell"<<std::endl;
 }
 
 std::unique_ptr<Shell> Shell::Spawn(
