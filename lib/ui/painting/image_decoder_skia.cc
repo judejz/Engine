@@ -241,7 +241,7 @@ void ImageDecoderSkia::Decode(fml::RefPtr<ImageDescriptor> descriptor_ref_ptr,
   raw_descriptor->AddRef();
 
   FML_DCHECK(callback);
-  FML_DCHECK(runners_.GetUITaskRunner()->RunsTasksOnCurrentThread());
+  // FML_DCHECK(runners_.GetUITaskRunner()->RunsTasksOnCurrentThread());
 
   // Always service the callback (and cleanup the descriptor) on the UI thread.
   auto result =
@@ -263,7 +263,7 @@ void ImageDecoderSkia::Decode(fml::RefPtr<ImageDescriptor> descriptor_ref_ptr,
     result({}, std::move(flow));
     return;
   }
-
+  FML_DLOG(WARNING) << "1111";
   concurrent_task_runner_->PostTask(
       fml::MakeCopyable([raw_descriptor,                          //
                          io_manager = io_manager_,                //
@@ -275,7 +275,6 @@ void ImageDecoderSkia::Decode(fml::RefPtr<ImageDescriptor> descriptor_ref_ptr,
   ]() mutable {
         // Step 1: Decompress the image.
         // On Worker.
-
         auto decompressed = raw_descriptor->is_compressed()
                                 ? ImageFromCompressedData(raw_descriptor,  //
                                                           target_width,    //

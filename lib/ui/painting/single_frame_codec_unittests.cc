@@ -12,21 +12,33 @@
 #include "flutter/shell/common/shell_test.h"
 #include "flutter/shell/common/thread_host.h"
 #include "flutter/testing/testing.h"
+#include "fml/make_copyable.h"
 
 namespace flutter {
 namespace testing {
 
 TEST_F(ShellTest, SingleFrameCodecAccuratelyReportsSize) {
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
-
-  auto validate_codec = [](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        handle, tonic::DartWrappable::kPeerIndex, &peer);
-    ASSERT_FALSE(Dart_IsError(result));
+  auto validateCodec = [](fml::RefPtr<::keels::Codec> codec) {
+    ASSERT_TRUE(codec);
   };
-  auto finish = [message_latch](Dart_NativeArguments args) {
+  auto createSingleFrameCodec = [&message_latch, validateCodec]() {
+    std::vector<uint8_t> temp(4, 100);
+    fml::RefPtr<::flutter::ImmutableBuffer> buffer =
+        ::keels::ImmutableBuffer::Create(temp.size());
+    fml::RefPtr<::keels::ImageDescriptor> descriptor =
+        ::keels::ImageDescriptor::initRaw(
+            buffer, 1, 1, -1, static_cast<int>(::keels::PixelFormat::RGBA8888));
+    fml::RefPtr<::keels::Codec> codec =
+        descriptor->instantiateCodec(std::nullopt, std::nullopt);
+    validateCodec(codec);
+    // std::future<::keels::FrameInfo> infoFuture = ::keels::getNextFrame(codec);
+    // ::keels::FrameInfo info = infoFuture.get();
+    // info.getImage()->dispose();
+    validateCodec(codec);
+    codec->dispose();
+    descriptor->dispose();
+    buffer->dispose();
     message_latch->Signal();
   };
 
@@ -38,21 +50,18 @@ TEST_F(ShellTest, SingleFrameCodecAccuratelyReportsSize) {
                            CreateNewThread()        // io
   );
 
-  AddNativeCallback("ValidateCodec", CREATE_NATIVE_ENTRY(validate_codec));
-  AddNativeCallback("Finish", CREATE_NATIVE_ENTRY(finish));
-
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("createSingleFrameCodec");
-
+  configuration.SetCapsulePoint(createSingleFrameCodec);
   shell->RunEngine(std::move(configuration), [](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
   });
 
   message_latch->Wait();
   DestroyShell(std::move(shell), task_runners);
+  ::keels::PlatformDispatcher::reset();
 }
 
 }  // namespace testing

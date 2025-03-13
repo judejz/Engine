@@ -36,7 +36,7 @@ fml::RefPtr<Picture> PictureRecorder::endRecording() {
   display_list_builder_ = nullptr;
 
   FML_DCHECK(display_list->has_rtree());
-  auto pic = Picture::Create(std::move(display_list));
+  fml::RefPtr<Picture> pic = Picture::Create(std::move(display_list));
 
   canvas_->Invalidate();
   canvas_ = nullptr;

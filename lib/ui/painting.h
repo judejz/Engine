@@ -479,7 +479,7 @@ static std::shared_ptr<LifeStackTrace> currentStackTrace =
     std::make_shared<LifeStackTrace>();
 
 using ImageEventCallback = std::function<void(Image&)>;
-class Image {
+class Image : public std::enable_shared_from_this<Image> {
  public:
   static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image,
                                        int64_t width,
@@ -540,7 +540,7 @@ class FrameInfo {
   FrameInfo(Duration duration, fml::RefPtr<_Image> image);
   FrameInfo(Duration duration, std::shared_ptr<Image> image);
   virtual ~FrameInfo() = default;
-  virtual std::shared_ptr<Image> getImage() const { return image; }
+  std::shared_ptr<Image> getImage() const { return image; }
   Duration getDuration() const { return duration; }
 
  private:
@@ -590,7 +590,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetHeight = 0,
     bool allowUpscaling = true);
 
-std::future<FrameInfo> getNextFrame(Codec* codec);
+std::future<FrameInfo> getNextFrame(fml::RefPtr<::keels::Codec> codec);
 
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback);
@@ -602,9 +602,9 @@ void decodeImageFromPixels(const Uint8List& pixels,
                            int64_t height,
                            PixelFormat format,
                            ImageDecoderCallback callback,
-                           std::optional<int64_t> rowBytes,
-                           std::optional<int64_t> targetWidth,
-                           std::optional<int64_t> targetHeight,
+                           std::optional<int64_t> rowBytes = std::nullopt,
+                           std::optional<int64_t> targetWidth = std::nullopt,
+                           std::optional<int64_t> targetHeight = std::nullopt,
                            bool allowUpscaling = true);
 
 enum class PathFillType { NONZERO, EVENODD };
@@ -1002,9 +1002,9 @@ class UIShadow {
   std::string toString() const;
 };
 
-class ImmutableBuffer {
+class ImmutableBuffer : public flutter::ImmutableBuffer {
  public:
-  static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromUint8List(
+  static fml::RefPtr<::flutter::ImmutableBuffer> fromUint8List(
       const std::vector<uint8_t>& list);
 
   static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromAsset(

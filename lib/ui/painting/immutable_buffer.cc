@@ -11,6 +11,7 @@
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
+#include "flutter/lib/ui/capsule_future.h"
 #include "third_party/tonic/converter/dart_converter.h"
 #include "third_party/tonic/dart_args.h"
 #include "third_party/tonic/dart_binding_macros.h"
@@ -32,9 +33,8 @@ std::string ImmutableBuffer::init(const std::vector<uint8_t>& data,
                                   std::function<void(void)> callback) {
   auto sk_data = MakeSkDataWithCopy((void*)(data.data()), data.size());
   auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-  if(callback){
-    callback();
-  }
+  // callback();
+  ::keels::CapsuleFuture::PostTask(callback);
   return "";
 }
 

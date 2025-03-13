@@ -155,58 +155,62 @@ class SemanticsFlag {
   std::string name_;
 };
 
-using NativeStringAttribute = ::flutter::NativeStringAttribute;
+enum class StringAttributeType : int32_t {
+  SPELL_OUT,
+  LOCALE,
+};
 
 class StringAttribute : public ::flutter::NativeStringAttribute {
-public:
-  explicit StringAttribute(const TextRange& range) ;
+ public:
+  explicit StringAttribute(const TextRange& range);
   virtual ~StringAttribute() = default;
 
-  TextRange getRange() const ;	
+  TextRange getRange() const;
 
   virtual std::shared_ptr<StringAttribute> copy(const TextRange& newRange) {
     return nullptr;
   }
-  
-  virtual std::string toString() {
-    return "class StringAttribute";
-  }
+
+  virtual std::string toString() { return "class StringAttribute"; }
 
   bool operator==(const StringAttribute& other) const {
     return range == other.range;
   }
 
   bool operator!=(const StringAttribute& other) const {
-      return !(*this == other);
+    return !(*this == other);
   }
 
-private:
+  int32_t start() const { return GetAttribute()->start; }
+  int32_t end() const { return GetAttribute()->end; }
+  StringAttributeType type() const {
+    return static_cast<StringAttributeType>(
+        static_cast<int32_t>(GetAttribute()->type));
+  }
+
+ private:
   TextRange range;
 };
 
-class SpellOutStringAttribute : public StringAttribute {	
-public:	
-  SpellOutStringAttribute(const TextRange& range) ;	
+class SpellOutStringAttribute : public StringAttribute {
+ public:
+  SpellOutStringAttribute(const TextRange& range);
 
-  std::shared_ptr<StringAttribute> copy(const TextRange& range) override;	
-  std::string toString() override;	
-
-
-
-};	
-
-class LocaleStringAttribute : public StringAttribute {	
-public:	
-  LocaleStringAttribute(const TextRange& range, const Locale& locale);	
-
-  // Overriding the copy method	
-  std::shared_ptr<StringAttribute> copy(const TextRange& newRange) override;	
+  std::shared_ptr<StringAttribute> copy(const TextRange& range) override;
   std::string toString() override;
-  Locale getLocale() const { return locale; }	
+};
 
-private:	
+class LocaleStringAttribute : public StringAttribute {
+ public:
+  LocaleStringAttribute(const TextRange& range, const Locale& locale);
 
-  Locale locale;	
+  // Overriding the copy method
+  std::shared_ptr<StringAttribute> copy(const TextRange& newRange) override;
+  std::string toString() override;
+  Locale getLocale() const { return locale; }
+
+ private:
+  Locale locale;
 };
 }  // namespace keels
 #endif

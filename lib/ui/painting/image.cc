@@ -47,7 +47,10 @@ std::string CanvasImage::toByteData(
 }
 
 void CanvasImage::dispose() {
-  image_.reset();
+  std::cout<<"CanvasImage::dispose"<<std::endl;
+  if (image_) {
+    image_.reset();
+  }
   disposed_ = true;
 }
 

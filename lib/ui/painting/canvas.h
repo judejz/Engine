@@ -34,7 +34,7 @@ class Canvas : public fml::RefCountedThreadSafe<Canvas>, DisplayListOpFlags {
 
  public:
   static fml::RefPtr<Canvas> Create(
-      PictureRecorder* recorder,
+      fml::RefPtr<PictureRecorder> recorder,
       const ::keels::Rect rect = ::keels::Rect::largest);
 
   ~Canvas() override;

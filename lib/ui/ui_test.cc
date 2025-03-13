@@ -65,7 +65,7 @@ TEST(UI_TEST, createPath) {
 
 TEST(UI_TEST, toByteDataWithoutGPU_toByteDataRetries) {
   auto pictureRecorder = ::keels::PictureRecorder::Create();
-  auto canvas = ::keels::Canvas::Create(pictureRecorder.get());
+  auto canvas = ::keels::Canvas::Create(pictureRecorder);
   auto paint = std::make_shared<::keels::Paint>();
   paint->setColor(std::make_shared<::keels::Color>(
       ::keels::Color::fromRGBO(255, 255, 255, 1.0)));

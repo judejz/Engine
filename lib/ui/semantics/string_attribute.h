@@ -62,13 +62,13 @@ class NativeStringAttribute
 
   //----------------------------------------------------------------------------
   /// The init method for SpellOutStringAttribute constructor
-  static void initSpellOutStringAttribute(int32_t start, int32_t end);
+   void initSpellOutStringAttribute(int32_t start, int32_t end);
 
   //----------------------------------------------------------------------------
   /// The init method for LocaleStringAttribute constructor
-  static void initLocaleStringAttribute(int32_t start,
-                                         int32_t end,
-                                         std::string locale);
+   void initLocaleStringAttribute(int32_t start,
+                                        int32_t end,
+                                        std::string locale);
 
   //----------------------------------------------------------------------------
   /// Returns the c++ representataion of StringAttribute.

@@ -459,6 +459,8 @@ class Shell final : public PlatformView::Delegate,
   static std::pair<DartVMRef, fml::RefPtr<const DartSnapshot>>
   InferVmInitDataFromSettings(Settings& settings);
 
+  Rasterizer* getRasterizerUnique() const {return rasterizer_.get();}
+
  private:
   using ServiceProtocolHandler =
       std::function<bool(const ServiceProtocol::Handler::ServiceProtocolMap&,

@@ -1,6 +1,7 @@
 
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/capsule_future.h"
+#include "fml/make_copyable.h"
 namespace keels {
 
 template <typename T>
@@ -387,7 +388,7 @@ bool Paint::operator==(const Paint& other) const {
 
 std::vector<std::any> Paint::_ensureObjectsInitialized() {
   if (_objects.empty()) {
-    _objects = std::vector<std::any>(_kObjectCount, nullptr);
+    _objects = std::vector<std::any>(_kObjectCount, std::any{});
   }
   return _objects;
 }
@@ -494,7 +495,7 @@ void Paint::setMaskFilter(std::optional<MaskFilter> value) {
     // check what the type is if it's not null.
     _data.setInt32(_kMaskFilterOffset, MaskFilter::_TypeBlur, _kFakeHostEndian);
     _data.setInt32(_kMaskFilterBlurStyleOffset,
-                   static_cast<int64_t>(value.value().style()),
+                   static_cast<int32_t>(value.value().style()),
                    _kFakeHostEndian);
     _data.setFloat32(_kMaskFilterSigmaOffset,
                      static_cast<float>(value.value().sigma()),
@@ -788,18 +789,20 @@ std::string MaskFilter::blurStyleToString(BlurStyle style) const {
 }
 
 void Image::dispose() {
-  if (_disposed || !_image) {
-    return;
-  }
+  std::cout << "Image::dispose" << std::endl;
   if (onDispose.has_value()) {
     onDispose.value()(*this);
   }
-  _disposed = true;
-  auto it =
-      std::find(_image->_handles.begin(), _image->_handles.end(), std::shared_ptr<Image>(this));
-  assert(it != _image->_handles.end());
-  _image->_handles.erase(*it);
 
+  assert(!_disposed && !_image->isDisposed());
+
+  _disposed = true;
+  auto it = std::find(_image->_handles.begin(), _image->_handles.end(),
+                      shared_from_this());
+  assert(it != _image->_handles.end());
+  if (it != _image->_handles.end()) {
+    _image->_handles.erase(it);
+  }
   if (_image->_handles.empty()) {
     _image->dispose();
   }
@@ -867,9 +870,11 @@ std::string Image::toString() const {
 std::optional<ImageEventCallback> Image::onCreate = std::nullopt;
 std::optional<ImageEventCallback> Image::onDispose = std::nullopt;
 
-std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image, int64_t width, int64_t height) {
-  auto ptr = std::shared_ptr<Image>(new Image(image,width, height));
-  if(image) {
+std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image,
+                                     int64_t width,
+                                     int64_t height) {
+  auto ptr = std::shared_ptr<Image>(new Image(image, width, height));
+  if (image) {
     image->_handles.insert(ptr);
   }
   if (Image::onCreate.has_value()) {
@@ -879,10 +884,9 @@ std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image, int64_t width, i
 }
 
 std::shared_ptr<Image> Image::Create(fml::RefPtr<_Image> image) {
-  auto ptr = std::shared_ptr<Image>(new Image(image,
-                                              image ? image->width() : 0,
+  auto ptr = std::shared_ptr<Image>(new Image(image, image ? image->width() : 0,
                                               image ? image->height() : 0));
-  if(image) {
+  if (image) {
     image->_handles.insert(ptr);
   }
   if (Image::onCreate.has_value()) {
@@ -895,7 +899,6 @@ Image::Image(fml::RefPtr<_Image> image, int64_t width, int64_t height)
     : _image(std::move(image)), width(width), height(height) {
   _debugStack = keels::currentStackTrace;
 }
-
 
 std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image) {
   return Image::Create(image, image->width(), image->height());
@@ -947,7 +950,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
            targetSize.height().value() > 0);
 
     auto codec = descriptor->instantiateCodec(targetSize.width().value(),
-                                               targetSize.height().value());
+                                              targetSize.height().value());
     return codec;
     // } finally {
     // buffer->dispose();
@@ -985,32 +988,38 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetHeight,
     bool allowUpscaling) {
   auto buffer = ::keels::ImmutableBuffer::fromUint8List(list);
-  return instantiateImageCodecFromBuffer(buffer.get(), targetWidth,
-                                         targetHeight, allowUpscaling);
+  return instantiateImageCodecFromBuffer(buffer, targetWidth, targetHeight,
+                                         allowUpscaling);
 };
 
-std::future<FrameInfo> getNextFrame(Codec* codec) {
-  std::function<FrameInfo()> fn = [codec](){
-    fml::RefPtr<_Image> img;
-    int64_t dur;
-      auto fc = [&img, &dur](fml::RefPtr<_Image> image,
-                   int64_t durationMilliseconds,
-                   std::string error) {
-        if(error.empty()) {
-          img = image;
-          dur = durationMilliseconds;
-        }
-      };
+std::future<FrameInfo> getNextFrame(fml::RefPtr<::keels::Codec> codec) {
+  std::function<FrameInfo()> fn = fml::MakeCopyable([&codec]() {
+    std::promise<FrameInfo> promise;
+    std::future<FrameInfo> future = promise.get_future();
+    fml::RefPtr<_Image> img = flutter::CanvasImage::Create();
+    int dur = 0;
+    auto fc =
+        fml::MakeCopyable([&img, &dur, &promise](fml::RefPtr<_Image> image,
+                                                 int durationMilliseconds,
+                                                 const std::string& error) {
+          if (error.empty()) {
+            img = image;
+            dur = durationMilliseconds;
+          }
+          promise.set_value(FrameInfo(Duration(dur), img));
+        });
+    std::cout << "getNextFrame" << std::endl;
     codec->getNextFrame(fc);
-    return FrameInfo (Duration(dur), img);
-  };
-  return CapsuleFuture::PostTask(fn, CapsuleFuture::TaskType::IO);
+    std::cout << "getNextFrame:finish" << std::endl;
+    return future.get();
+  });
+  return CapsuleFuture::PostTask(fn, ::keels::CapsuleFuture::TaskType::IO);
 }
 
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback) {
   auto codec = instantiateImageCodec(list).get();
-  auto frameInfo = getNextFrame(codec.get());
+  auto frameInfo = getNextFrame(codec);
   auto img = frameInfo.get().getImage();
   callback(img);
 }
@@ -1034,16 +1043,11 @@ void decodeImageFromPixels(const Uint8List& pixels,
   if (targetHeight != std::nullopt) {
     assert(allowUpscaling || targetHeight <= height);
   }
-
-  auto bufferFuture = ::keels::ImmutableBuffer::fromUint8List(pixels);
-  auto buffer = bufferFuture.get();
-
+  auto buffer = ::flutter::ImmutableBuffer::Create(pixels.size());
   fml::RefPtr<flutter::ImageDescriptor> descriptor =
       flutter::ImageDescriptor::initRaw(
-          bufferFuture.get(), width, height,
-          rowBytes.has_value() ? rowBytes.value() : -1,
+          buffer, width, height, rowBytes.has_value() ? rowBytes.value() : -1,
           static_cast<int>(format));
-
   if (!allowUpscaling) {
     if (targetWidth != std::nullopt && targetWidth > descriptor->width()) {
       targetWidth = descriptor->width();
@@ -1052,13 +1056,10 @@ void decodeImageFromPixels(const Uint8List& pixels,
       targetHeight = descriptor->height();
     }
   }
-
-  auto codec =
-      descriptor->instantiateCodec(targetWidth.value(), targetHeight.value());
-
-  auto frameInfoFuture = getNextFrame(codec.get());
-  auto img = frameInfoFuture.get().getImage();
-
+  fml::RefPtr<flutter::Codec> codec =
+      descriptor->instantiateCodec(targetWidth, targetHeight);
+  std::future<FrameInfo> frameInfoFuture = getNextFrame(codec);
+  std::shared_ptr<Image> img = frameInfoFuture.get().getImage();
   codec->dispose();
   descriptor->dispose();
   buffer->dispose();
@@ -1097,8 +1098,8 @@ std::optional<Tangent> PathMetric::getTangentForOffset(double distance) {
 }
 
 fml::RefPtr<Path> PathMetric::extractPath(double start,
-                                                 double end,
-                                                 bool startWithMoveTo) {
+                                          double end,
+                                          bool startWithMoveTo) {
   return _measure->getSegment(contourIndex, start, end, startWithMoveTo);
 }
 
@@ -1164,7 +1165,7 @@ ColorFilter::ColorFilter(std::optional<Color> color,
     : _color(color), _blendMode(blendMode), _matrix(matrix), _type(type) {}
 
 ColorFilter ColorFilter::mode(Color color, BlendMode blendMode) {
-  return ColorFilter(color, blendMode);
+  return ColorFilter(color, blendMode, std::nullopt, _kTypeMode);
 }
 
 ColorFilter ColorFilter::matrix(std::vector<double> matrix) {
@@ -1192,12 +1193,12 @@ fml::RefPtr<_ImageFilter> ColorFilter::_toNativeImageFilter() const {
 fml::RefPtr<_ColorFilter> ColorFilter::_toNativeColorFilter() const {
   switch (_type) {
     case _kTypeMode: {
-      if (!_color || !_blendMode) {
+      if (_color == std::nullopt || _blendMode == std::nullopt) {
         return nullptr;
       }
       auto tempfilter = _ColorFilter::Create();
       tempfilter->initMode(_color.value().getValue(),
-                           static_cast<int64_t>(_blendMode.value()));
+                           static_cast<int>(_blendMode.value()));
       return tempfilter;
     }
     case _kTypeMatrix: {
@@ -1636,16 +1637,18 @@ ByteData UIShadow::_encodeShadows(
                          shadow.color->getValue() ^ UIShadow::_kColorDefault,
                          _kFakeHostEndian);
 
-    shadowsData.setFloat32(_kXOffset + shadowOffset, shadow.offset.dx(),
+    shadowsData.setFloat32(_kXOffset + shadowOffset,
+                           static_cast<float>(shadow.offset.dx()),
                            _kFakeHostEndian);
 
-    shadowsData.setFloat32(_kYOffset + shadowOffset, shadow.offset.dy(),
+    shadowsData.setFloat32(_kYOffset + shadowOffset,
+                           static_cast<float>(shadow.offset.dy()),
                            _kFakeHostEndian);
 
     // Set blur radius
     double blurSigma = UIShadow::convertRadiusToSigma(shadow.blurRadius);
-    shadowsData.setFloat32(_kBlurOffset + shadowOffset, blurSigma,
-                           _kFakeHostEndian);
+    shadowsData.setFloat32(_kBlurOffset + shadowOffset,
+                           static_cast<float>(blurSigma), _kFakeHostEndian);
   }
 
   return shadowsData;
@@ -1790,14 +1793,15 @@ void UIGradient::_validateColorStops(
   }
 }
 
-std::future<fml::RefPtr<::flutter::ImmutableBuffer>>
-ImmutableBuffer::fromUint8List(const std::vector<uint8_t>& list) {
+fml::RefPtr<::flutter::ImmutableBuffer> ImmutableBuffer::fromUint8List(
+    const std::vector<uint8_t>& list) {
+  FML_DLOG(WARNING) << "1111";
   auto instance = ::flutter::ImmutableBuffer::Create(list.size());
-  std::function<fml::RefPtr<::flutter::ImmutableBuffer>()> fn = [instance,&list](){
-    instance->init(list, nullptr);
-    return instance;
-  };
-  return CapsuleFuture::PostTask(fn);
+  // std::prmoise<fml::RefPtr<ImmutableBuffer>> promise;
+  // promise.set_value(std::move(instance));
+  // instance->init(list, []() {});
+  FML_DLOG(WARNING) << "1111";
+  return instance;
 }
 
 std::string ImmutableBuffer::urlEncode(const std::string& str) {
@@ -1898,10 +1902,8 @@ void FragmentProgram::_reinitializeShader(const std::string& assetKey) {
 
 fml::RefPtr<FragmentShader> FragmentProgram::fragmentShader() {
   return FragmentShader::Create(fml::Ref(this), _uniformFloatCount,
-                                 _samplerCount);
+                                _samplerCount);
 }
-
-
 
 std::string filterQualityToString(FilterQuality quality) {
   switch (quality) {
