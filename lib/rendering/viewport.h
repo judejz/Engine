@@ -112,7 +112,7 @@ public:
     ///
     /// * [RenderAbstractViewport.of], which is similar to this method, but
     ///   asserts if no [RenderAbstractViewport] ancestor is found.
-    static std::optional<RenderAbstractViewport> maybeOf(std::optional<RenderObject> object);
+    static RenderAbstractViewport* maybeOf(RenderObject* object);
 
     /// Returns the [RenderAbstractViewport] that most tightly encloses the given
     /// render object.
@@ -125,7 +125,7 @@ public:
     ///
     /// * [RenderAbstractViewport.maybeOf], which is similar to this method, but
     ///   returns null if no [RenderAbstractViewport] ancestor is found.
-    static std::optional<RenderAbstractViewport> of(std::optional<RenderObject> object);
+    static RenderAbstractViewport* of(RenderObject* object);
 
     /// The default value for the cache extent of the viewport.
     ///
