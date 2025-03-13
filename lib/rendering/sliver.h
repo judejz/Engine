@@ -74,7 +74,28 @@ enum class GrowthDirection {
     REVERSE,
 };
 
+/// Flips the [AxisDirection] if the [GrowthDirection] is [GrowthDirection.reverse].
+///
+/// Specifically, returns `axisDirection` if `growthDirection` is
+/// [GrowthDirection.forward], otherwise returns [flipAxisDirection] applied to
+/// `axisDirection`.
+///
+/// This function is useful in [RenderSliver] subclasses that are given both an
+/// [AxisDirection] and a [GrowthDirection] and wish to compute the
+/// [AxisDirection] in which growth will occur.
 AxisDirection applyGrowthDirectionToAxisDirection(AxisDirection axisDirection, GrowthDirection growthDirection);
+
+/// Flips the [ScrollDirection] if the [GrowthDirection] is
+/// [GrowthDirection.reverse].
+///
+/// Specifically, returns `scrollDirection` if `scrollDirection` is
+/// [GrowthDirection.forward], otherwise returns [flipScrollDirection] applied
+/// to `scrollDirection`.
+///
+/// This function is useful in [RenderSliver] subclasses that are given both an
+/// [ScrollDirection] and a [GrowthDirection] and wish to compute the
+/// [ScrollDirection] in which growth will occur.
+ScrollDirection applyGrowthDirectionToScrollDirection(ScrollDirection scrollDirection, GrowthDirection growthDirection);
 
 class SliverConstraints : public Constraints {
 public:
@@ -540,7 +561,7 @@ public:
     /// If the parent is also a [RenderSliver], it must propagate this value
     /// in its own [RenderSliver.geometry] property until a viewport which adjusts
     /// its offset based on this value.
-    double scrollOffsetCorrection() const
+    std::optional<double> scrollOffsetCorrection() const
     {
         return scrollOffsetCorrection_;
     }
@@ -601,7 +622,7 @@ private:
     double maxScrollObstructionExtent_;
     double crossAxisExtent_;
     bool hasVisualOverflow_;
-    double scrollOffsetCorrection_;
+    std::optional<double> scrollOffsetCorrection_;
 };
 
 class SliverHitTestResult;
@@ -674,27 +695,23 @@ public:
                            SliverHitTest hitTest);
 };
 
-// [TODO]: HitTestEntry is not template class
-// class SliverHitTestEntry : public HitTestEntry<RenderSliver> {
-// public:
-//     /// [mainAxisPosition] 主轴方向的位置
-//     /// [crossAxisPosition] 交叉轴方向的位置
-//     SliverHitTestEntry(
-//         RenderSliver &target,
-//         double mainAxisPosition,
-//         double crossAxisPosition
-//     );
+class SliverHitTestEntry : public HitTestEntry<HitTestTarget> {
+public:
+    /// Creates a sliver hit test entry.
+    SliverHitTestEntry(std::shared_ptr<HitTestTarget> target, double mainAxisPosition, double crossAxisPosition)
+        : HitTestEntry(target), mainAxisPosition_(mainAxisPosition), crossAxisPosition_(crossAxisPosition) {}
 
-//     double mainAxisPosition() const { return mainAxisPosition_; }
+    double mainAxisPosition() const { return mainAxisPosition_; }
 
-//     double crossAxisPosition() const { return crossAxisPosition_; }
+    double crossAxisPosition() const { return crossAxisPosition_; }
 
-//     std::string toString() const override;
+    // [FIXME]: this should be a override method
+    std::string toString() const;
 
-// private:
-//     const double mainAxisPosition_;
-//     const double crossAxisPosition_;
-// };
+private:
+    const double mainAxisPosition_;
+    const double crossAxisPosition_;
+};
 
 // Abstract class representing a sliver in the render tree
 //
@@ -793,24 +810,7 @@ public:
     /// The most straight-forward way to implement hit testing for a new sliver
     /// render object is to override its [hitTestSelf] and [hitTestChildren]
     /// methods.
-    // [TODO]: SliverHitTestEntry do not support now
-    // bool hitTest(SliverHitTestResult &result, double mainAxisPosition, double crossAxisPosition) {
-    //     std::shared_ptr<const SliverConstraints> sliverConstraints =
-    //         std::static_pointer_cast<const SliverConstraints>(constraints());
-    //     if (mainAxisPosition >= 0.0 && mainAxisPosition < getGeometry()->hitTestExtent() &&
-    //         crossAxisPosition >= 0.0 && crossAxisPosition < sliverConstraints->crossAxisExtent) {
-    //         if (hitTestChildren(result, mainAxisPosition, crossAxisPosition) ||
-    //             hitTestSelf(mainAxisPosition, crossAxisPosition)) {
-    //             result.add(SliverHitTestEntry{
-    //                 *this,
-    //                 mainAxisPosition,
-    //                 crossAxisPosition
-    //             });
-    //             return true;
-    //         }
-    //     }
-    //     return false;
-    // }
+    bool hitTest(SliverHitTestResult &result, double mainAxisPosition, double crossAxisPosition);
 
     /// Computes the portion of the region from `from` to `to` that is visible,
     /// assuming that only the region from the [SliverConstraints.scrollOffset]

@@ -9,6 +9,17 @@
 
 namespace keels {
 
+ScrollDirection flipScrollDirection(ScrollDirection direction) {
+    switch (direction) {
+        case ScrollDirection::IDLE:
+            return ScrollDirection::IDLE;
+        case ScrollDirection::FORWARD:
+            return ScrollDirection::REVERSE;
+        case ScrollDirection::REVERSE:
+            return ScrollDirection::FORWARD;
+    }
+}
+
 std::string ViewportOffset::toStringAsFixed(double number, int fractionDigits) const {
     std::ostringstream oss;
     oss << std::fixed << std::setprecision(fractionDigits) << number;

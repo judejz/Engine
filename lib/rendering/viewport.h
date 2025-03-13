@@ -18,6 +18,7 @@
 #include "flutter/lib/rendering/object.h"
 #include "flutter/lib/rendering/layer.h"
 #include "flutter/lib/rendering/viewport_offset.h"
+#include "flutter/lib/painting/matrix_utils.h"
 
 namespace keels {
 
@@ -100,7 +101,7 @@ public:
 /// content, which can be controlled by a [ViewportOffset]. This interface lets
 /// the framework recognize such render objects and interact with them without
 /// having specific knowledge of all the various types of viewports.
-class RenderAbstractViewport : public RenderObject {
+class RenderAbstractViewport {
 public:
     /// Returns the [RenderAbstractViewport] that most tightly encloses the given
     /// render object.
@@ -202,14 +203,22 @@ public:
     /// The [cacheExtent], if null, defaults to [RenderAbstractViewport.defaultCacheExtent].
     ///
     /// The [cacheExtent] must be specified if [cacheExtentStyle] is not [CacheExtentStyle.pixel].
-    RenderViewportBase(
-        AxisDirection axisDirection,
-        AxisDirection crossAxisDirection,
-        ViewportOffset &offset,
-        std::optional<double> cacheExtent = std::nullopt,
-        CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
-        Clip clipBehavior = Clip::HARD_EDGE
-    );
+    RenderViewportBase(AxisDirection axisDirection,
+                       AxisDirection crossAxisDirection,
+                       std::shared_ptr<ViewportOffset> &offset,
+                       std::optional<double> cacheExtent = std::nullopt,
+                       CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
+                       Clip clipBehavior = Clip::HARD_EDGE)
+    {
+        assert(axisDirectionToAxis(getAxisDirection()) != axisDirectionToAxis(crossAxisDirection));
+        assert(cacheExtent.has_value() || cacheExtentStyle == CacheExtentStyle::PIXEL);
+        _axisDirection = axisDirection,
+        _crossAxisDirection = crossAxisDirection,
+        _offset = offset,
+        _cacheExtent = cacheExtent.has_value() ? cacheExtent.value() : RenderAbstractViewport::defaultCacheExtent;
+        _cacheExtentStyle = cacheExtentStyle;
+        _clipBehavior = clipBehavior;
+    }
 
     /// Report the semantics of this node, for example for accessibility purposes.
     ///
@@ -236,7 +245,13 @@ public:
     /// offset of zero is at the top of the viewport and increases towards the
     /// bottom of the viewport.
     AxisDirection getAxisDirection() const { return _axisDirection; }
-    void setAxisDirection(AxisDirection value);
+    void setAxisDirection(AxisDirection value) {
+        if (value == _axisDirection) {
+            return;
+        }
+        _axisDirection = value;
+        this->markNeedsLayout();
+    }
 
     /// The direction in which child should be laid out in the cross axis.
     ///
@@ -245,7 +260,13 @@ public:
     /// [TextDirection.rtl] and [AxisDirection.right] if the ambient
     /// [TextDirection] is [TextDirection.ltr].
     AxisDirection getCrossAxisDirection() const { return _crossAxisDirection; }
-    void setCrossAxisDirection(AxisDirection value);
+    void setCrossAxisDirection(AxisDirection value) {
+        if (value == _crossAxisDirection) {
+            return;
+        }
+        _crossAxisDirection = value;
+        this->markNeedsLayout();
+    }
 
     /// The axis along which the viewport scrolls.
     ///
@@ -262,7 +283,25 @@ public:
     /// scrolls the viewport, this value changes, which changes the content that
     /// is displayed.
     std::shared_ptr<ViewportOffset> getOffset() const { return _offset; }
-    void setOffset(std::unique_ptr<ViewportOffset> value);
+    void setOffset(std::shared_ptr<ViewportOffset> value) {
+        if (value == nullptr || _offset == nullptr || value == _offset) {
+            return;
+        }
+        auto listener = std::make_shared<VoidCallback>([&](){
+            this->markNeedsLayout();
+        });
+        if (this->attached()) {
+            _offset->removeListener(listener);
+        } 
+        _offset = value;
+        if (this->attached()) {
+            _offset->addListener(listener);
+        }
+        // We need to go through layout even if the new offset has the same pixels
+        // value as the old offset so that we will apply our viewport and content
+        // dimensions.
+        this->markNeedsLayout();
+    }
 
     // TODO(ianh): cacheExtent/cacheExtentStyle should be a single
     // object that specifies both the scalar value and the unit, not a
@@ -326,16 +365,40 @@ public:
     Clip getBehavior() const { return _clipBehavior; }
     void setBehavior(Clip value);
 
-    void attach(PipelineOwner* owner) override;
-    void detach() override;
+    void attach(PipelineOwner* owner) override {
+        ContainerRenderObjectMixin<RenderBox, RenderSliver, ParentDataClass>::attach();
+        auto listener = std::make_shared<VoidCallback>([&](){
+            this->markNeedsLayout();
+        });
+        _offset->addListener(listener);
+    }
+    void detach() override {
+        auto listener = std::make_shared<VoidCallback>([&](){
+            this->markNeedsLayout();
+        });
+        _offset->removeListener(listener);
+        ContainerRenderObjectMixin<RenderBox, RenderSliver, ParentDataClass>::detach();
+    }
 
-    double computeMinIntrinsicWidth(double height) override;
+    double computeMinIntrinsicWidth(double height) override {
+        assert(debugThrowIfNotCheckingIntrinsics());
+        return 0.0;
+    }
 
-    double computeMaxIntrinsicWidth(double height) override;
+    double computeMaxIntrinsicWidth(double height) override {
+        assert(debugThrowIfNotCheckingIntrinsics());
+        return 0.0;
+    }
 
-    double computeMinIntrinsicHeight(double width) override;
+    double computeMinIntrinsicHeight(double width) override {
+        assert(debugThrowIfNotCheckingIntrinsics());
+        return 0.0;
+    }
 
-    double computeMaxIntrinsicHeight(double width) override;
+    double computeMaxIntrinsicHeight(double width) override {
+        assert(debugThrowIfNotCheckingIntrinsics());
+        return 0.0;
+    }
 
     bool isRepaintBoundary() const override {
         return true;
@@ -405,7 +468,28 @@ protected:
     /// This is used by [computeMinIntrinsicWidth] et al because viewports do not
     /// generally support returning intrinsic dimensions. See the discussion at
     /// [computeMinIntrinsicWidth].
-    bool debugThrowIfNotCheckingIntrinsics();
+    bool debugThrowIfNotCheckingIntrinsics() {
+        // [TODO]: debug do not support now
+        // assert(() {
+        //     if (!RenderObject.debugCheckingIntrinsics) {
+        //         assert(this is! RenderShrinkWrappingViewport); // it has its own message
+        //         throw FlutterError.fromParts(<DiagnosticsNode>[
+        //         ErrorSummary('$runtimeType does not support returning intrinsic dimensions.'),
+        //         ErrorDescription(
+        //             'Calculating the intrinsic dimensions would require instantiating every child of '
+        //             'the viewport, which defeats the point of viewports being lazy.',
+        //         ),
+        //         ErrorHint(
+        //             'If you are merely trying to shrink-wrap the viewport in the main axis direction, '
+        //             'consider a RenderShrinkWrappingViewport render object (ShrinkWrappingViewport widget), '
+        //             'which achieves that effect without implementing the intrinsic dimension API.',
+        //         ),
+        //         ]);
+        //     }
+        //     return true;
+        // }());
+        return true;
+    }
 
     /// Determines the size and position of some of the children of the viewport.
     ///
@@ -437,30 +521,318 @@ protected:
     /// Returns the first non-zero [SliverGeometry.scrollOffsetCorrection]
     /// encountered, if any. Otherwise returns 0.0. Typical callers will call this
     /// function repeatedly until it returns 0.0.
-    double layoutChildSequence(std::optional<RenderSliver> child,
+    double layoutChildSequence(std::optional<RenderSliver> &child,
                                double scrollOffset,
                                double overlap,
                                double layoutOffset,
                                double remainingPaintExtent,
                                double mainAxisExtent,
+                               double crossAxisExtent,
                                GrowthDirection growthDirection,
                                std::function<std::optional<RenderSliver>(RenderSliver child)> advance,
                                double remainingCacheExtent,
-                               double cacheOrigin);
+                               double cacheOrigin)
+    {
+        assert(std::isfinite(scrollOffset) && scrollOffset >= 0.0);
+
+        const double initialLayoutOffset = layoutOffset;
+        const ScrollDirection adjustedUserScrollDirection = 
+            applyGrowthDirectionToScrollDirection(getOffset()->getUserScrollDirection(), growthDirection);
+
+        double maxPaintOffset = layoutOffset + overlap;
+        double precedingScrollExtent = 0.0;
+
+        while (child.has_value()) {
+            const double sliverScrollOffset = (scrollOffset <= 0.0) ? 0.0 : scrollOffset;
+            // If the scrollOffset is too small we adjust the paddedOrigin because it
+            // doesn't make sense to ask a sliver for content before its scroll
+            // offset.
+            const double correctedCacheOrigin = std::max(cacheOrigin, -sliverScrollOffset);
+            const double cacheExtentCorrection = cacheOrigin - correctedCacheOrigin;
+
+            assert(sliverScrollOffset >= std::fabs(correctedCacheOrigin));
+            assert(correctedCacheOrigin <= 0.0);
+            assert(sliverScrollOffset >= 0.0);
+            assert(cacheExtentCorrection <= 0.0);
+
+            SliverConstraints constraints(
+                getAxisDirection(),
+                growthDirection,
+                adjustedUserScrollDirection,
+                sliverScrollOffset,
+                precedingScrollExtent,
+                maxPaintOffset - layoutOffset,
+                std::max(0.0, remainingPaintExtent - layoutOffset + initialLayoutOffset),
+                crossAxisExtent,
+                getCrossAxisDirection(),
+                mainAxisExtent,
+                std::max(0.0, remainingCacheExtent + cacheExtentCorrection),
+                correctedCacheOrigin);
+
+            child.value().layout(std::make_shared<const SliverConstraints>(constraints), true); // parentUsesSize = true
+
+            const std::shared_ptr<SliverGeometry> childLayoutGeometry = child.value().getGeometry();
+            // [TODO]: debug do not support now
+            // assert(childLayoutGeometry->debugAssertIsValid());
+
+            if (childLayoutGeometry->scrollOffsetCorrection().has_value()) {
+                return childLayoutGeometry->scrollOffsetCorrection().value();
+            }
+
+            const double effectiveLayoutOffset = layoutOffset + childLayoutGeometry->paintOrigin();
+
+            // Implementation note from Dart code preserved:
+            // `effectiveLayoutOffset` becomes meaningless once we moved past the trailing edge
+            if (childLayoutGeometry->visible() || scrollOffset > 0) {
+                updateChildLayoutOffset(child, effectiveLayoutOffset, growthDirection);
+            } else {
+                updateChildLayoutOffset(child, -scrollOffset + initialLayoutOffset, growthDirection);
+            }
+
+            maxPaintOffset = std::max(effectiveLayoutOffset + childLayoutGeometry->paintExtent(), maxPaintOffset);
+            scrollOffset -= childLayoutGeometry->scrollExtent();
+            precedingScrollExtent += childLayoutGeometry->scrollExtent();
+            layoutOffset += childLayoutGeometry->layoutExtent();
+
+            if (childLayoutGeometry->cacheExtent() != 0.0) {
+                remainingCacheExtent -= childLayoutGeometry->cacheExtent() - cacheExtentCorrection;
+                cacheOrigin = std::min(correctedCacheOrigin + childLayoutGeometry->cacheExtent(), 0.0);
+            }
+
+            updateOutOfBandData(growthDirection, *childLayoutGeometry);
+            child = advance(child.value());
+        }
+
+        return 0.0;
+    }
 
     // [TODO]: debug do not support now
     // void debugPaintSize(PaintingContext& context, const Offset& offset);
 
-    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override;
+    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override {
+        const auto [mainAxisPosition, crossAxisPosition] = [this, &position]{
+            switch (getAxis()) {
+                case Axis::VERTICAL:
+                    return std::make_pair(position.dy(), position.dx());
+                case Axis::HORIZONTAL:
+                    return std::make_pair(position.dx(), position.dy());
+            }
+        }();
 
-    // [TODO]
-    // @override
-    // RevealedOffset getOffsetToReveal(
-    //     RenderObject target,
-    //     double alignment, {
-    //     Rect? rect,
-    //     Axis? axis,
-    // })
+        SliverHitTestResult sliverResult = SliverHitTestResult::wrap(result);
+        
+        for (const auto& child : getChildrenInHitTestOrder()) {
+            assert(child.getGeometry() != nullptr);
+            if (!child.getGeometry()->visible()) {
+                continue;
+            }
+
+            Matrix4 transform = Matrix4::identity();
+            applyPaintTransform(child, transform); // must be invertible
+
+            const bool isHit = result.addWithOutOfBandPosition(
+                nullptr,
+                std::make_shared<Matrix4>(transform),
+                nullptr,
+                [&, this, child](BoxHitTestResult& innerResult) {
+                    return child.hitTest(
+                        sliverResult,
+                        computeChildMainAxisPosition(*child, mainAxisPosition),
+                        crossAxisPosition);
+                }
+            );
+
+            if (isHit) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    virtual RevealedOffset getOffsetToReveal(RenderObject &target,
+                                             double alignment,
+                                             std::optional<Rect> rect = std::nullopt,
+                                             std::optional<Axis> axis = std::nullopt) override
+    {
+        // One dimensional viewport has only one axis, override if it was
+        // provided/may be mismatched.
+        axis = this->getAxis();
+
+        // Steps to convert `rect` (from a RenderBox coordinate system) to its
+        // scroll offset within this viewport (not in the exact order):
+        //
+        // 1. Pick the outermost RenderBox (between which, and the viewport, there
+        // is nothing but RenderSlivers) as an intermediate reference frame
+        // (the `pivot`), convert `rect` to that coordinate space.
+        //
+        // 2. Convert `rect` from the `pivot` coordinate space to its sliver
+        // parent's sliver coordinate system (i.e., to a scroll offset), based on
+        // the axis direction and growth direction of the parent.
+        //
+        // 3. Convert the scroll offset to its sliver parent's coordinate space
+        // using `childScrollOffset`, until we reach the viewport.
+        //
+        // 4. Make the final conversion from the outmost sliver to the viewport
+        // using `scrollOffsetOf`.
+
+        double leadingScrollOffset = 0.0;
+        // Starting at `target` and walking towards the root:
+        //  - `child` will be the last object before we reach this viewport, and
+        //  - `pivot` will be the last RenderBox before we reach this viewport.
+        RenderObject child = target;
+        std::shared_ptr<RenderBox> pivot = nullptr;
+        bool onlySlivers = std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(target)) != nullptr;
+
+        while (child.getParent() != this) {
+            assert(child.getParent() != nullptr);
+            auto parent = child.getParent();
+            if (auto box = std::static_pointer_cast<RenderBox>(std::make_shared<RenderObject>(child))) {
+                pivot = box;
+            }
+            if (auto sliverParent = std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(child))) {
+                leadingScrollOffset += sliverParent->childScrollOffset(child);
+            } else {
+                onlySlivers = false;
+                leadingScrollOffset = 0.0;
+            }
+            child = *parent;
+        }
+
+        // `rect` in the new intermediate coordinate system.
+        Rect rectLocal;
+        // Our new reference frame render object's main axis extent.
+        double pivotExtent;
+        GrowthDirection growthDirection;
+
+        // `leadingScrollOffset` is currently the scrollOffset of our new reference
+        // frame (`pivot` or `target`), within `child`.
+        if (pivot) {
+            assert(pivot->getParent() != nullptr);
+            assert(pivot->getParent() != this);
+            assert(pivot.get() != this);
+            auto pivotParent = std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(*pivot->getParent()));
+            assert(pivotParent && "Support other kinds of render objects besides slivers");
+            
+            std::shared_ptr<const SliverConstraints> sliverConstraints =
+                std::static_pointer_cast<const SliverConstraints>(pivotParent->constraints());
+            growthDirection = sliverConstraints->growthDirection;
+            assert(axis.has_value());
+            pivotExtent = (axis.value() == Axis::HORIZONTAL) 
+                ? pivot->getSize().width() 
+                : pivot->getSize().height();
+
+            if (!rect.has_value()) {
+                rect = target.getPaintBounds();
+            }
+            rectLocal = MatrixUtils::transformRect(target.getTransformTo(pivot.get()), rect.value());
+        } else if (onlySlivers) {
+            // `pivot` does not exist. We'll have to make up one from `target`, the
+            // innermost sliver.
+            auto targetSliver = std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(target));
+            std::shared_ptr<const SliverConstraints> sliverConstraints =
+                std::static_pointer_cast<const SliverConstraints>(targetSliver->constraints());
+            growthDirection = sliverConstraints->growthDirection;
+            // TODO(LongCatIsLooong): make sure this works if `targetSliver` is a
+            // persistent header, when #56413 relands.
+            pivotExtent = targetSliver->getGeometry()->scrollExtent();
+
+            if (!rect.has_value()) {
+                switch (axis.value()) {
+                    case Axis::HORIZONTAL:
+                        rect = Rect::fromLTWH(0, 0, 
+                            targetSliver->getGeometry()->scrollExtent(),
+                            sliverConstraints->crossAxisExtent);
+                        break;
+                    case Axis::VERTICAL:
+                        rect = Rect::fromLTWH(0, 0,
+                            sliverConstraints->crossAxisExtent,
+                            targetSliver->getGeometry()->scrollExtent());
+                        break;
+                }
+            }
+            rectLocal = rect.value();
+        } else {
+            assert(rect.has_value());
+            return RevealedOffset{getOffset()->getPixels(), rect.value()};
+        }
+
+        assert(child.getParent() == this);
+        assert(std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(child)) != nullptr);
+        auto sliver = std::static_pointer_cast<RenderSliver>(std::make_shared<RenderObject>(child));
+
+        // The scroll offset of `rect` within `child`.
+        switch (applyGrowthDirectionToAxisDirection(getAxisDirection(), growthDirection)) {
+            case AxisDirection::UP:    leadingScrollOffset += pivotExtent - rectLocal.bottom; break;
+            case AxisDirection::LEFT:  leadingScrollOffset += pivotExtent - rectLocal.right;  break;
+            case AxisDirection::RIGHT: leadingScrollOffset += rectLocal.left;                 break;
+            case AxisDirection::DOWN:  leadingScrollOffset += rectLocal.top;                  break;
+        }
+
+        // So far leadingScrollOffset is the scroll offset of `rect` in the `child`
+        // sliver's sliver coordinate system. The sign of this value indicates
+        // whether the `rect` protrudes the leading edge of the `child` sliver. When
+        // this value is non-negative and `child`'s `maxScrollObstructionExtent` is
+        // greater than 0, we assume `rect` can't be obstructed by the leading edge
+        // of the viewport (i.e. its pinned to the leading edge).
+        bool isPinned = sliver->getGeometry()->maxScrollObstructionExtent() > 0 
+                    && leadingScrollOffset >= 0;
+
+        // The scroll offset in the viewport to `rect`.
+        leadingScrollOffset = scrollOffsetOf(*sliver, leadingScrollOffset);
+
+        // This step assumes the viewport's layout is up-to-date, i.e., if
+        // offset.pixels is changed after the last performLayout, the new scroll
+        // position will not be accounted for.
+        Matrix4 transform = target.getTransformTo(this);
+        Rect targetRect = rect.has_value() ? MatrixUtils::transformRect(transform, rect.value()) : Rect{};
+
+        const double extentOfPinnedSlivers = maxScrollObstructionExtentBefore(*sliver);
+
+        std::shared_ptr<const SliverConstraints> sliverConstraints =
+                std::static_pointer_cast<const SliverConstraints>(sliver->constraints());
+        switch (sliverConstraints->growthDirection) {
+            case GrowthDirection::FORWARD:
+                if (isPinned && alignment <= 0) {
+                    return RevealedOffset{std::numeric_limits<double>::infinity(), targetRect};
+                }
+                leadingScrollOffset -= extentOfPinnedSlivers;
+                break;
+            case GrowthDirection::REVERSE:
+                if (isPinned && alignment >= 1) {
+                    return RevealedOffset{-std::numeric_limits<double>::infinity(), targetRect};
+                }
+                // If child's growth direction is reverse, when viewport.offset is
+                // `leadingScrollOffset`, it is positioned just outside of the leading
+                // edge of the viewport.
+                leadingScrollOffset -= (axis.value() == Axis::VERTICAL) ? 
+                    targetRect.height() : targetRect.width();
+                break;
+        }
+
+        const double mainAxisExtentDifference = (axis == Axis::HORIZONTAL) ?
+            this->getSize().width() - extentOfPinnedSlivers - rectLocal.width() :
+            this->getSize().height() - extentOfPinnedSlivers - rectLocal.height();
+
+        const double targetOffset = leadingScrollOffset - mainAxisExtentDifference * alignment;
+        const double offsetDifference = getOffset()->getPixels() - targetOffset;
+
+        switch (getAxisDirection()) {
+            case AxisDirection::UP:
+                targetRect.translate(0.0, -offsetDifference);
+                break;
+            case AxisDirection::DOWN:
+                targetRect.translate(0.0, offsetDifference);
+                break;
+            case AxisDirection::LEFT:
+                targetRect.translate(-offsetDifference, 0.0);
+                break;
+            case AxisDirection::RIGHT:
+                targetRect.translate(offsetDifference, 0.0);
+                break;
+        }
+
+        return RevealedOffset{targetOffset, targetRect};
+    }
 
     /// The offset at which the given `child` should be painted.
     ///
@@ -472,8 +844,24 @@ protected:
     ///
     ///  * [paintOffsetOf], which uses the layout offset and growth direction
     ///    computed for the child during layout.
-    // [TODO]
-    Offset computeAbsolutePaintOffset(RenderSliver &child, double layoutOffset, GrowthDirection growthDirection);
+    Offset computeAbsolutePaintOffset(RenderSliver &child, double layoutOffset, GrowthDirection growthDirection) {
+        assert(this->hasSize()); // this is only usable once we have a size
+        assert(child.getGeometry() != nullptr);
+        const AxisDirection dir = applyGrowthDirectionToAxisDirection(getAxisDirection(), growthDirection);
+
+        switch (dir) {
+            case AxisDirection::UP:
+                return Offset{0.0, this->getSize().height() - layoutOffset - child.getGeometry()->paintExtent()};
+            case AxisDirection::LEFT:
+                return Offset{this->getSize().width() - layoutOffset - child.getGeometry()->paintExtent(), 0.0};
+            case AxisDirection::RIGHT:
+                return Offset{layoutOffset, 0.0};
+            case AxisDirection::DOWN:
+                return Offset{0.0, layoutOffset};
+            default:
+                assert(false && "Unsupported AxisDirection Type");
+        }
+    }
 
     // API TO BE IMPLEMENTED BY SUBCLASSES
 
@@ -488,6 +876,21 @@ protected:
     /// clip of the contents of the viewport are known to paint entirely within
     /// the bounds of the viewport.
     virtual bool getHasVisualOverflow() = 0;
+
+    /// Called during [layoutChildSequence] for each child.
+    ///
+    /// Typically used by subclasses to update any out-of-band data, such as the
+    /// max scroll extent, for each child.
+    virtual void updateOutOfBandData(GrowthDirection growthDirection, SliverGeometry &childLayoutGeometry) = 0;
+
+    /// Called during [layoutChildSequence] to store the layout offset for the
+    /// given child.
+    ///
+    /// Different subclasses using different representations for their children's
+    /// layout offset (e.g., logical or physical coordinates). This function lets
+    /// subclasses transform the child's layout offset before storing it in the
+    /// child's parent data.
+    virtual void updateChildLayoutOffset(RenderSliver &child, double layoutOffset, GrowthDirection growthDirection) = 0;
 
     /// The offset at which the given `child` should be painted.
     ///
@@ -515,7 +918,7 @@ protected:
     ///
     /// This is the extent by which the actual area in which content can scroll
     /// is reduced. For example, an app bar that is pinned at the top will reduce
-    /// the area in which content can actually scroll by the height of the app bar.
+    /// the area in which content can actually scroll by the () of the app bar.
     virtual double maxScrollObstructionExtentBefore(RenderSliver &child) = 0;
 
     /// Converts the `parentMainAxisPosition` into the child's coordinate system.

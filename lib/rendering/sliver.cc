@@ -17,6 +17,18 @@ AxisDirection applyGrowthDirectionToAxisDirection(AxisDirection axisDirection, G
     }
 }
 
+ScrollDirection applyGrowthDirectionToScrollDirection(ScrollDirection scrollDirection, GrowthDirection growthDirection)
+{
+    switch (growthDirection) {
+        case GrowthDirection::FORWARD:
+            return scrollDirection;
+        case GrowthDirection::REVERSE:
+            return flipScrollDirection(scrollDirection);
+        default:
+            return scrollDirection;
+    }
+}
+
 SliverConstraints::SliverConstraints(AxisDirection axisDirection,
                                      GrowthDirection growthDirection,
                                      ScrollDirection userScrollDirection,
@@ -216,11 +228,6 @@ SliverGeometry SliverGeometry::copyWith(std::optional<double> scrollExtent,
 
 std::shared_ptr<SliverGeometry> SliverGeometry::zero = std::make_shared<SliverGeometry>();
 
-SliverHitTestResult::SliverHitTestResult() : HitTestResult() {}
-
-// SliverHitTestResult::SliverHitTestResult(HitTestResult* result)
-//     : HitTestResult(result) {}
-
 bool SliverHitTestResult::addWithAxisOffset(std::shared_ptr<Offset> &paintOffset,
                                             double mainAxisOffset,
                                             double crossAxisOffset,
@@ -247,6 +254,25 @@ bool SliverHitTestResult::addWithAxisOffset(std::shared_ptr<Offset> &paintOffset
 std::shared_ptr<const Constraints> RenderSliver::constraints() const
 {
     return RenderObject::constraints();
+}
+
+bool RenderSliver::hitTest(SliverHitTestResult &result, double mainAxisPosition, double crossAxisPosition)
+{
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    if (mainAxisPosition >= 0.0 && mainAxisPosition < getGeometry()->hitTestExtent() &&
+        crossAxisPosition >= 0.0 && crossAxisPosition < sliverConstraints->crossAxisExtent) {
+        if (hitTestChildren(result, mainAxisPosition, crossAxisPosition) ||
+            hitTestSelf(mainAxisPosition, crossAxisPosition)) {
+            auto sliverHitTestEntry = std::make_shared<SliverHitTestEntry>(
+                std::enable_shared_from_this<RenderObject>::shared_from_this(),
+                mainAxisPosition,
+                crossAxisPosition);
+            result.add(*sliverHitTestEntry);
+            return true;
+        }
+    }
+    return false;
 }
 
 void RenderSliver::setGeometry(std::shared_ptr<SliverGeometry> &value)
