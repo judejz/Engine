@@ -86,11 +86,6 @@ class ImmutableBuffer : public fml::RefCountedThreadSafe<ImmutableBuffer> {
   /// it.
   void dispose();
 
-  void dispose2() {
-    data_.reset();
-  }
-
-
   void setLength(int length) { _length = length; }
   int getLength() const { return _length; }
 

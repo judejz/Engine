@@ -38,7 +38,7 @@ public:
         return "AssetBundle(" + std::to_string(reinterpret_cast<uintptr_t>(this)) + ")";
     }
     virtual size_t hashCode() = 0;
-    std::future<fml::RefPtr<flutter::ImmutableBuffer>> loadBuffer(std::string key) {
+    fml::RefPtr<flutter::ImmutableBuffer> loadBuffer(std::string key) {
         auto data = load(key);
         return ImmutableBuffer::fromUint8List(data.get()->getBuffer());
     }

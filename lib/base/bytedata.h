@@ -24,11 +24,11 @@ class ByteData {
   }
 
   bool operator==(const ByteData& other) const {
-    if(buffer.size() != other.buffer.size()) {
+    if (buffer.size() != other.buffer.size()) {
       return false;
     }
-    for(size_t i = 0; i < buffer.size(); i++) {
-      if(buffer[i] != other.buffer[i]) {
+    for (size_t i = 0; i < buffer.size(); i++) {
+      if (buffer[i] != other.buffer[i]) {
         return false;
       }
     }
@@ -50,24 +50,24 @@ class ByteData {
   }
 
   void setFloat32(size_t index,
-                  int8_t value,
+                  float value,
                   Endianness endianness = Endianness::LITTLE) {
-    if (index + sizeof(int8_t) < buffer.size()) {
+    if (index + sizeof(float) < buffer.size()) {
       float storageValue = (endianness == Endianness::LITTLE)
-                               ? convertToNetworkEndianness(value)
-                               : value;
+                               ? value
+                               : convertToNetworkEndianness(value);
       std::memcpy(&buffer[index], &storageValue, sizeof(float));
     }
   }
 
   float getFloat32(size_t index,
                    Endianness endianness = Endianness::LITTLE) const {
-    if (index + sizeof(int8_t) < buffer.size()) {
+    if (index + sizeof(float) < buffer.size()) {
       float storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(float));
       return (endianness == Endianness::LITTLE)
-                 ? convertToHostEndianness(storageValue)
-                 : storageValue;
+                 ? storageValue
+                 : convertToHostEndianness(storageValue);
     }
     return -1.0f;
   }
@@ -87,8 +87,8 @@ class ByteData {
     if (index + sizeof(int32_t) < buffer.size()) {
       int32_t storageValue = 0;
       std::memcpy(&storageValue, &buffer[index], sizeof(int32_t));
-      return (endianness == Endianness::LITTLE) ? ntohl_(storageValue)
-                                                : storageValue;
+      return (endianness == Endianness::LITTLE) ? storageValue
+                                                : ntohl_(storageValue);
     }
     return -1;
   }
@@ -206,8 +206,8 @@ class ByteData {
 
   // TODO complete in future
   static ByteData view(std::shared_ptr<ByteData> buffer,
-                int64_t offsetInBytes = 0,
-                int64_t length = 0) {
+                       int64_t offsetInBytes = 0,
+                       int64_t length = 0) {
     return *buffer;
   }
 

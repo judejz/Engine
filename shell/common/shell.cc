@@ -530,9 +530,7 @@ Shell::Shell(DartVMRef vm,
 Shell::~Shell() {
   PersistentCache::GetCacheForProcess()->RemoveWorkerTaskRunner(
       task_runners_.GetIOTaskRunner());
-
   vm_->GetServiceProtocol()->RemoveHandler(this);
-
   fml::AutoResetWaitableEvent platiso_latch, ui_latch, gpu_latch,
       platform_latch, io_latch;
 
@@ -543,7 +541,6 @@ Shell::~Shell() {
         platiso_latch.Signal();
       }));
   platiso_latch.Wait();
-
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetUITaskRunner(),
       fml::MakeCopyable([this, &ui_latch]() mutable {
@@ -551,7 +548,6 @@ Shell::~Shell() {
         ui_latch.Signal();
       }));
   ui_latch.Wait();
-
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetRasterTaskRunner(),
       fml::MakeCopyable(
@@ -561,7 +557,6 @@ Shell::~Shell() {
             gpu_latch.Signal();
           }));
   gpu_latch.Wait();
-
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetIOTaskRunner(),
       fml::MakeCopyable([io_manager = std::move(io_manager_),
@@ -575,7 +570,6 @@ Shell::~Shell() {
       }));
 
   io_latch.Wait();
-
   // The platform view must go last because it may be holding onto platform side
   // counterparts to resources owned by subsystems running on other threads. For
   // example, the NSOpenGLContext on the Mac.
@@ -676,23 +670,22 @@ void Shell::RunEngine(
 
   fml::TaskRunner::RunNowOrPostTask(
       task_runners_.GetUITaskRunner(),
-      fml::MakeCopyable(
-          [run_configuration = std::move(run_configuration),
-           weak_engine = weak_engine_, result]() mutable {
-            if (!weak_engine) {
-              FML_LOG(ERROR)
-                  << "Could not launch engine with configuration - no engine.";
-              result(Engine::RunStatus::Failure);
-              return;
-            }
-            //auto run_result = weak_engine->Run(std::move(run_configuration));
-            auto run_result = weak_engine->RunCapsule(std::move(run_configuration));
-            if (run_result == flutter::Engine::RunStatus::Failure) {
-              FML_LOG(ERROR) << "Could not launch engine with configuration.";
-            }
+      fml::MakeCopyable([run_configuration = std::move(run_configuration),
+                         weak_engine = weak_engine_, result]() mutable {
+        if (!weak_engine) {
+          FML_LOG(ERROR)
+              << "Could not launch engine with configuration - no engine.";
+          result(Engine::RunStatus::Failure);
+          return;
+        }
+        // auto run_result = weak_engine->Run(std::move(run_configuration));
+        auto run_result = weak_engine->RunCapsule(std::move(run_configuration));
+        if (run_result == flutter::Engine::RunStatus::Failure) {
+          FML_LOG(ERROR) << "Could not launch engine with configuration.";
+        }
 
-            result(run_result);
-          }));
+        result(run_result);
+      }));
 }
 
 std::optional<DartErrorCode> Shell::GetUIIsolateLastError() const {

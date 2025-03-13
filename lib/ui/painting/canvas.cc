@@ -21,7 +21,7 @@
 
 namespace flutter {
 
-fml::RefPtr<Canvas> Canvas::Create(PictureRecorder* recorder,
+fml::RefPtr<Canvas> Canvas::Create(fml::RefPtr<PictureRecorder> recorder,
                                    const ::keels::Rect rect) {
   if (!recorder) {
     return nullptr;
@@ -369,7 +369,7 @@ std::string Canvas::drawImage(const CanvasImage* image,
                               const ::keels::Paint& kpaint) {
   Paint paint(kpaint.getObjects(), kpaint.getData().getBuffer().empty()
                                        ? std::nullopt
-                                       : std::optional<std::vector<uint8_t>>(
+                                       : std::make_optional<std::vector<uint8_t>>(
                                              kpaint.getData().getBuffer()));
 
   int filterQualityIndex = static_cast<int>(kpaint.getFilterQuality());
@@ -378,8 +378,9 @@ std::string Canvas::drawImage(const CanvasImage* image,
   if (!image) {
     return "Canvas.drawImage called with non-genuine Image.";
   }
-
+  FML_DLOG(WARNING) << "2222";
   auto dl_image = image->image();
+  FML_DLOG(WARNING) << "2222";
   if (!dl_image) {
     return "";
   }

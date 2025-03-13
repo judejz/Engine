@@ -9,6 +9,7 @@
 #include <utility>
 
 #include "flutter/fml/make_copyable.h"
+#include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/natives.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/canvas.h"
@@ -152,7 +153,8 @@ std::string Picture::DoRasterizeToImage(
 
         auto flutter_image = CanvasImage::Create();
         flutter_image->set_image(image);
-        auto img = ::keels::Image::Create(flutter_image, flutter_image->width(), flutter_image->height());
+        auto img = ::keels::Image::Create(flutter_image, flutter_image->width(),
+                                          flutter_image->height());
         raw_image_callback(img);
       });
 
@@ -185,6 +187,7 @@ std::string Picture::DoRasterizeToImage(
 
 std::future<std::shared_ptr<::keels::Image>> Picture::toImage(int64_t width,
                                                               int64_t height) {
+  FML_DLOG(WARNING) << "1111";
   auto promise = std::promise<std::shared_ptr<::keels::Image>>();
   auto future = promise.get_future();
   if (width <= 0 || height <= 0) {
@@ -198,6 +201,7 @@ std::future<std::shared_ptr<::keels::Image>> Picture::toImage(int64_t width,
     promise.set_value(nullptr);
     return future;
   }
+  FML_DLOG(WARNING) << "1111";
   const sk_sp<DisplayList>& display_list = display_list_;
   std::unique_ptr<LayerTree> layer_tree = nullptr;
   FML_DCHECK((display_list == nullptr) != (layer_tree == nullptr));
@@ -206,22 +210,20 @@ std::future<std::shared_ptr<::keels::Image>> Picture::toImage(int64_t width,
     promise.set_value(nullptr);
     return future;
   }
-
+  FML_DLOG(WARNING) << "1111";
   auto context = ::keels::PlatformDispatcher::instance().context();
   auto unref_queue = context->unref_queue;
-  auto ui_task_runner = context->task_runners.GetUITaskRunner();
-  auto raster_task_runner = context->task_runners.GetRasterTaskRunner();
-  auto snapshot_delegate = context->snapshot_delegate;
+  // auto ui_task_runner = context->task_runners.GetUITaskRunner();
+  // auto raster_task_runner = context->task_runners.GetRasterTaskRunner();
+  auto& snapshot_delegate = context->snapshot_delegate;
 
   auto ui_task =
-      // The static leak checker gets confused by the use of fml::MakeCopyable.
-      // NOLINTNEXTLINE(clang-analyzer-cplusplus.NewDeleteLeaks)
-      fml::MakeCopyable([unref_queue, &promise](sk_sp<DlImage> image) mutable {
+      fml::MakeCopyable([&promise, &unref_queue](sk_sp<DlImage> image) mutable {
+        std::cout << "ui_task: " << std::this_thread::get_id() << std::endl;
         if (!image) {
           promise.set_value(nullptr);
           return;
         }
-
         if (!image->isUIThreadSafe()) {
           // All images with impeller textures should already be safe.
           FML_DCHECK(image->impeller_texture() == nullptr);
@@ -231,34 +233,55 @@ std::future<std::shared_ptr<::keels::Image>> Picture::toImage(int64_t width,
 
         auto dart_image = CanvasImage::Create();
         dart_image->set_image(image);
-        auto img = ::keels::Image::Create(dart_image, dart_image->width(), dart_image->height());
+        auto img = ::keels::Image::Create(dart_image, dart_image->width(),
+                                          dart_image->height());
         promise.set_value(img);
+        FML_DLOG(WARNING) << "1111";
       });
+  FML_DLOG(WARNING) << "1111";
+  auto rasterTask = fml::MakeCopyable([&snapshot_delegate, display_list, width,
+                                       height, ui_task,
+                                       layer_tree =
+                                           std::move(layer_tree)]() mutable {
+    FML_DLOG(WARNING) << "1111";
+    SkISize picture_bounds = SkISize::Make(width, height);
+    sk_sp<DlImage> image;
+    FML_DLOG(WARNING) << "1111";
+    if (layer_tree) {
+      FML_DLOG(WARNING) << "1111";
+      FML_DCHECK(picture_bounds == layer_tree->frame_size());
+      FML_DLOG(WARNING) << "1111";
+      sk_sp<DisplayList> display_list =
+          layer_tree->Flatten(SkRect::MakeWH(width, height),
+                              snapshot_delegate->GetTextureRegistry(),
+                              snapshot_delegate->GetGrContext());
+      FML_DLOG(WARNING) << "1111";
+      image =
+          snapshot_delegate->MakeRasterSnapshot(display_list, picture_bounds);
+      FML_DLOG(WARNING) << "1111";
+    } else {
+      FML_DLOG(WARNING) << "1111";
+      if (snapshot_delegate) {
+        std::cout << "rasterTask: 2222" << std::endl;
+      }
+      image =
+          snapshot_delegate->MakeRasterSnapshot(display_list, picture_bounds);
+      std::cout << "rasterTask: 1111" << std::endl;
+      FML_DLOG(WARNING) << "1111";
+    }
+    FML_DLOG(WARNING) << "1111";
+    ::keels::CapsuleFuture::RunTask([ui_task, image]() { ui_task(image); },
+                                    ::keels::CapsuleFuture::TaskType::UI);
 
-  fml::TaskRunner::RunNowOrPostTask(
-      raster_task_runner,
-      fml::MakeCopyable([ui_task_runner, snapshot_delegate, display_list, width,
-                         height, ui_task,
-                         layer_tree = std::move(layer_tree)]() mutable {
-        auto picture_bounds = SkISize::Make(width, height);
-        sk_sp<DlImage> image;
-        if (layer_tree) {
-          FML_DCHECK(picture_bounds == layer_tree->frame_size());
-          auto display_list =
-              layer_tree->Flatten(SkRect::MakeWH(width, height),
-                                  snapshot_delegate->GetTextureRegistry(),
-                                  snapshot_delegate->GetGrContext());
-
-          image = snapshot_delegate->MakeRasterSnapshot(display_list,
-                                                        picture_bounds);
-        } else {
-          image = snapshot_delegate->MakeRasterSnapshot(display_list,
-                                                        picture_bounds);
-        }
-
-        fml::TaskRunner::RunNowOrPostTask(
-            ui_task_runner, [ui_task, image]() { ui_task(image); });
-      }));
+    // fml::TaskRunner::RunNowOrPostTask(
+    //     ui_task_runner, [ui_task, image]() { ui_task(image); });
+    FML_DLOG(WARNING) << "1111";
+  });
+  FML_DLOG(WARNING) << "1111";
+  ::keels::CapsuleFuture::RunTask(rasterTask,
+                                  ::keels::CapsuleFuture::TaskType::RASTER);
+  // fml::TaskRunner::RunNowOrPostTask(raster_task_runner, );
+  FML_DLOG(WARNING) << "1111";
   return future;
 }
 
@@ -276,7 +299,7 @@ std::shared_ptr<::keels::Image> Picture::toImageSync(int64_t width,
       std::move(snapshot_delegate), std::move(raster_task_runner),
       std::move(unref_queue));
   image->set_image(dl_image);
-  return  ::keels::Image::Create(image, image->width(), image->height());
+  return ::keels::Image::Create(image, image->width(), image->height());
 }
 
 }  // namespace flutter
