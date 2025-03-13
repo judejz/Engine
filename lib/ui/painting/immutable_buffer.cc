@@ -8,6 +8,7 @@
 
 #include "flutter/fml/file.h"
 #include "flutter/fml/make_copyable.h"
+#include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
@@ -32,9 +33,7 @@ std::string ImmutableBuffer::init(const std::vector<uint8_t>& data,
                                   std::function<void(void)> callback) {
   auto sk_data = MakeSkDataWithCopy((void*)(data.data()), data.size());
   auto buffer = fml::MakeRefCounted<ImmutableBuffer>(sk_data);
-  if(callback){
-    callback();
-  }
+  ::keels::CapsuleFuture::PostTask(callback);
   return "";
 }
 

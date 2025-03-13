@@ -465,8 +465,8 @@ void MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
   if(_nextFrame != nullptr) {
     _nextFrame->getImage()->dispose();
   }
-
-  ::keels::FrameInfo nf = ::keels::getNextFrame(_codec.get()).get();
+  
+  ::keels::FrameInfo nf = ::keels::getNextFrame(_codec).get();
   _nextFrame = std::make_unique<::keels::FrameInfo>(nf.getDuration(), nf.getImage());
 
   if (_codec->frameCount() == 1) {

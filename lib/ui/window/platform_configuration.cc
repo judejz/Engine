@@ -402,21 +402,21 @@ Dart_Handle PlatformConfigurationNativeApi::GetPersistentIsolateData() {
 }
 
 void PlatformConfigurationNativeApi::ScheduleFrame() {
-  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() == nullptr) {
     return;
   }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->ScheduleFrame();
 }
 
 void PlatformConfigurationNativeApi::EndWarmUpFrame() {
-  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() == nullptr) {
     return;
   }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->EndWarmUpFrame();
 }
 
 void PlatformConfigurationNativeApi::UpdateSemantics(SemanticsUpdate* update) {
-  if(::keels::PlatformDispatcher::instance().platformConfiguration() ==nullptr) {
+  if(::keels::PlatformDispatcher::instance().platformConfiguration() == nullptr) {
     return;
   }
   ::keels::PlatformDispatcher::instance().platformConfiguration()->client()->UpdateSemantics(update);
