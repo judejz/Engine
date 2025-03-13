@@ -290,7 +290,7 @@ std::optional<bool> startIsTopLeft(Axis direction, TextDirection textDirection, 
 ///
 ///  * [Flex], the widget equivalent.
 ///  * [Row] and [Column], direction-specific variants of [Flex].
-class RenderFlex : DebugOverflowIndicatorMixin< 
+class RenderFlex : public DebugOverflowIndicatorMixin< 
                    RenderBoxContainerDefaultsMixin<RenderBox, RenderBox, FlexParentData>> {
 public:
     /// Creates a flex render object.
@@ -308,6 +308,7 @@ public:
         std::optional<TextBaseline> textBaseline = std::nullopt,
         Clip clipBehavior = Clip::NONE
     );
+    virtual ~RenderFlex() = default;
 
     /// The direction to use as the main axis.
     Axis direction() const { return _direction; }
@@ -423,8 +424,6 @@ public:
 
     /// Sets up the parent data for the given child.
     void setupParentData(const std::shared_ptr<RenderObject>& child) override;
-
-    using RenderBox::setupParentData;
 
     bool _canComputeIntrinsics() const;
 
