@@ -97,7 +97,7 @@ TEST(UI_TEST, platformMessageResponseTest) {
 
 TEST(UI_TEST, encodeImageProducesExternalUint8List) {
   auto recorder = ::keels::PictureRecorder::Create();
-  auto canvas = ::keels::Canvas::Create(recorder.get());
+  auto canvas = ::keels::Canvas::Create(recorder);
   auto paint = std::make_shared<::keels::Paint>();
   paint->setColor(std::make_shared<::keels::Color>(255, 255, 255, 255));
   paint->setStyle(::keels::PaintingStyle::FILL);

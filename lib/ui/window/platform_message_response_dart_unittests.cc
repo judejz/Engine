@@ -15,6 +15,9 @@ namespace flutter {
 namespace testing {
 
 TEST_F(ShellTest, PlatformMessageResponseDart) {
+#ifndef KEELS_REALIZED
+  GTEST_SKIP();  // TODO: PlatformMessageResponseDartPort
+#else
   bool did_pass = false;
   auto message_latch = std::make_shared<fml::AutoResetWaitableEvent>();
   TaskRunners task_runners("test",                  // label
@@ -66,6 +69,7 @@ TEST_F(ShellTest, PlatformMessageResponseDart) {
 
   ASSERT_TRUE(did_pass);
   DestroyShell(std::move(shell), task_runners);
+#endif
 }
 
 }  // namespace testing

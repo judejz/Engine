@@ -38,8 +38,6 @@ void SingleFrameCodec::getNextFrame(
     return;
   }
 
-  // This has to be valid because this method is called from Dart.
-  // auto dart_state = UIDartState::Current();
   auto context = ::keels::PlatformDispatcher::instance().context();
   pending_callbacks_.emplace_back(callback);
 
@@ -50,6 +48,9 @@ void SingleFrameCodec::getNextFrame(
   }
 
   auto decoder = context->image_decoder;
+  if (!decoder) {
+    return;
+  }
 
   // The SingleFrameCodec must be deleted on the UI thread.  Allocate a RefPtr
   // on the heap to ensure that the SingleFrameCodec remains alive until the
@@ -63,7 +64,6 @@ void SingleFrameCodec::getNextFrame(
       [raw_codec_ref](auto image, auto decode_error) {
         std::unique_ptr<fml::RefPtr<SingleFrameCodec>> codec_ref(raw_codec_ref);
         fml::RefPtr<SingleFrameCodec> codec(std::move(*codec_ref));
-
         if (image) {
           auto canvas_image = fml::MakeRefCounted<CanvasImage>();
           canvas_image->set_image(std::move(image));
