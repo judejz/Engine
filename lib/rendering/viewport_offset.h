@@ -78,6 +78,13 @@ enum class ScrollDirection {
     REVERSE,
 };
 
+/// Returns the opposite of the given [ScrollDirection].
+///
+/// Specifically, returns [ScrollDirection.reverse] for [ScrollDirection.forward]
+/// (and vice versa) and returns [ScrollDirection.idle] for
+/// [ScrollDirection.idle].
+ScrollDirection flipScrollDirection(ScrollDirection direction);
+
 /// Which part of the content inside the viewport should be visible.
 ///
 /// The [pixels] value determines the scroll offset that the viewport uses to

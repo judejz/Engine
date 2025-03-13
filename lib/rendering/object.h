@@ -38,6 +38,7 @@ enum class RenderObjectKind {
     VIEW,
     LIST_WHEEL_VIEWPORT,
     VIEWPORT_BASE,
+    VIEWPORT,
     SINGLE_CHILD_VIEWPORT,
     TWO_DIMENSIONAL_VIEWPORT
 };
