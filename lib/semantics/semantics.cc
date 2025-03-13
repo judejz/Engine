@@ -128,6 +128,12 @@ void SemanticsNode::setRect(Rect value) {
     }
 }
 
+bool SemanticsNode::hasFlag(const SemanticsFlag& flag) {
+    // [TODO] invalid operands to binary expression
+    // return (flag & flag.index_) != 0;
+    return false;
+}
+
 void ChildSemanticsConfigurationsResultBuilder::markAsMergeUp(std::shared_ptr<SemanticsConfiguration> config) {
     _mergeUp.push_back(config);
 }
@@ -261,6 +267,44 @@ void SemanticsConfiguration::_setFlag(SemanticsFlag flag, bool value) {
     } else {
         _flags &= ~flag.index_;
     }
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::setHasImplicitScrolling(bool value) {
+    _setFlag(SemanticsFlag::hasImplicitScrolling, value);
+}
+
+void SemanticsConfiguration::setScrollPosition(const std::optional<double> value) {
+    assert(value.has_value());
+    _scrollPosition = value;
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::setScrollExtentMax(const std::optional<double> value) {
+    assert(value.has_value());
+    _scrollExtentMax = value;
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::setScrollExtentMin(const std::optional<double> value) {
+    assert(value.has_value());
+    _scrollExtentMin = value;
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::setScrollChildCount(int64_t value) {
+    if (value == _scrollChildCount) {
+        return;
+    }
+    _scrollChildCount = value;
+    _hasBeenAnnotated = true;
+}
+
+void SemanticsConfiguration::setScrollIndex(const std::optional<int64_t> value) {
+    if (value == _scrollIndex) {
+        return;
+    }
+    _scrollIndex = value;
     _hasBeenAnnotated = true;
 }
 

@@ -8,11 +8,20 @@ import("//flutter/testing/testing.gni")
 source_set("widgets") {
   sources = [
     "gesture_detector.cc",
-    "gesture_detector.h"
+    "gesture_detector.h",
+    "scroll_metrics.h",
+    "scroll_metrics.cc",
+    "scrollable.h",
+    "scrollable.cc",
+    "scroll_position.h",
+    "scroll_position.cc",
   ]
 
   public_deps = [
     "//flutter/fml",
+    "//flutter/lib/painting",
+    "//flutter/lib/rendering",
+    "//flutter/lib/semantics",
   ]
 
   cflags_cc = [ "-Wno-unused-variable" ]
