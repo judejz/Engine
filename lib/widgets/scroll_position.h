@@ -5,7 +5,7 @@
 #include <memory>
 #include <vector>
 #include "flutter/lib/rendering/proxy_box.h"
-#include "flutter/lib/rendering/viewport.h"
+#include "flutter/lib/rendering/viewport_offset.h"
 #include "flutter/lib/semantics/semantics.h"
 #include "flutter/lib/widgets/scroll_metrics.h"
 

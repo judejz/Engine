@@ -190,13 +190,6 @@ public:
     virtual ~RenderAbstractViewport() = default;
 };
 
-// [TODO]
-class ViewportOffset : public ChangeNotifier {
-public:
-    ViewportOffset() = default;
-    virtual ~ViewportOffset() = default;
-};
-
 template<typename ParentDataClass>
 class RenderViewportBase : public ContainerRenderObjectMixin<RenderBox, RenderSliver, ParentDataClass>,
                            public RenderAbstractViewport {
@@ -586,20 +579,6 @@ private:
     // [TODO]
     // void markNeedsLayout();
     // bool attached() const;
-};
-
-// [TODO]
-class SliverPhysicalParentData : public ParentData {
-    public:
-    SliverPhysicalParentData () = default;
-    virtual ~SliverPhysicalParentData () = default;
-};
-
-// [TODO]
-class SliverPhysicalContainerParentData : public SliverPhysicalParentData {
-public:
-    SliverPhysicalContainerParentData () = default;
-    virtual ~SliverPhysicalContainerParentData () = default;
 };
 
 // [TODO]
