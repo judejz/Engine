@@ -117,7 +117,7 @@ source_set("painting") {
     "//flutter/lib/ui:ui",
     "//flutter/impeller",
     "//flutter/third_party/tonic",
-    "//flutter/shell/common",
+    # "//flutter/shell/common",
     "//flutter/shell/platform/common:common_cpp_core",
   ]
 

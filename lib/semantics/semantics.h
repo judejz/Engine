@@ -99,10 +99,14 @@ public:
     Rect getRect();
     void setRect(Rect value);
 
+    bool hasFlag(SemanticsFlag flag);
+
     std::set<SemanticsTag> tags;
     std::optional<Rect> parentPaintClipRect;
     static std::shared_ptr<SemanticsConfiguration> _kEmptyConfig;
     std::shared_ptr<Key> key;
+
+    int64_t indexInParent = -1;
 
 private:
     Rect _rect;
@@ -250,6 +254,12 @@ public:
 
     void _setFlag(SemanticsFlag flag, bool value);
 
+    void setHasImplicitScrolling(const bool value);
+    void setScrollPosition(const std::optional<double>& value);
+    void setScrollExtentMax(const std::optional<double>& value);
+    void setScrollExtentMin(const std::optional<double>& value);
+    void setScrollChildCount(const int64_t value);
+    void setScrollIndex(const std::optional<int64_t>& value);
     
 private:
     bool is_semantic_boundary_ = false;
@@ -264,6 +274,11 @@ private:
     std::optional<VoidCallback> _onScrollRight;
     std::optional<VoidCallback> _onScrollUp;
     std::optional<VoidCallback> _onScrollDown;
+    std::optional<double> _scrollPosition;
+    std::optional<double> _scrollExtentMax;
+    std::optional<double> _scrollExtentMin;
+    int64_t _scrollChildCount = -1;
+    std::optional<int64_t> _scrollIndex;
     int _flags = 0;
     int _actionsAsBits = 0;
     bool _hasBeenAnnotated = false;
