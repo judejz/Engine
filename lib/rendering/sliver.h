@@ -1,5 +1,5 @@
-#ifndef SLIVER_H
-#define SLIVER_H
+#ifndef FLUTTER_LIB_RENDERING_SLIVER_H
+#define FLUTTER_LIB_RENDERING_SLIVER_H
 
 #include <string>
 #include <functional>
@@ -9,10 +9,12 @@
 #include <memory>
 #include <stack>
 #include <stdexcept>
-#include "box.h"
-#include "object.h"
-#include "viewport_offset.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/painting/basic_types.h"
+#include "flutter/lib/rendering/box.h"
+#include "flutter/lib/rendering/object.h"
+#include "flutter/lib/rendering/viewport_offset.h"
 
 namespace keels {
 
@@ -1102,5 +1104,45 @@ protected:
         }
     }
 };
+
+/// Parent data structure used by parents of slivers that position their
+/// children using absolute coordinates.
+///
+/// For example, used by [RenderViewport].
+///
+/// This data structure is optimized for fast painting, at the cost of requiring
+/// additional work during layout when the children change their offsets. It is
+/// best used by parents that expect to have few children, especially if those
+/// children will themselves be very tall relative to the parent.
+class SliverPhysicalParentData : public ParentData {
+public:
+    SliverPhysicalParentData () = default;
+    virtual ~SliverPhysicalParentData () = default;
+    /// The position of the child relative to the parent.
+    ///
+    /// This is the distance from the top left visible corner of the parent to the
+    /// top left visible corner of the sliver.
+    Offset paintOffset = Offset::zero;
+  
+    /// Apply the [paintOffset] to the given [transform].
+    ///
+    /// Used to implement [RenderObject.applyPaintTransform] by slivers that use
+    /// [SliverPhysicalParentData].
+    void applyPaintTransform(Matrix4& transform) {
+      // Hit test logic relies on this always providing an invertible matrix.
+      transform.translate(paintOffset.dx(), paintOffset.dy());
+    }
+  
+    std::string toString() const override;
+};
+
+/// Parent data for slivers that have multiple children and that position their
+/// children using absolute coordinates.
+class SliverPhysicalContainerParentData : public ContainerParentDataMixin<SliverPhysicalParentData, RenderSliver> {
+public:
+    SliverPhysicalContainerParentData() = default;
+    ~SliverPhysicalContainerParentData() = default;
+};
+
 } // namespace keels
-#endif // SLIVER_H
+#endif // FLUTTER_LIB_RENDERING_SLIVER_H
