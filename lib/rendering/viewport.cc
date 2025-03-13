@@ -8,6 +8,23 @@ namespace keels {
 const SemanticsTag RenderViewport::useTwoPaneSemantics("RenderViewport.twoPane");
 const SemanticsTag RenderViewport::excludeFromScrolling("RenderViewport.excludeFromScrolling");
 
+std::optional<RevealedOffset> RevealedOffset::clampOffset(const RevealedOffset& leadingEdgeOffset,
+                                                          const RevealedOffset& trailingEdgeOffset,
+                                                          double currentOffset)
+{
+    const bool inverted = leadingEdgeOffset.offset < trailingEdgeOffset.offset;
+    
+    const auto& smaller = inverted ? leadingEdgeOffset : trailingEdgeOffset;
+    const auto& larger = inverted ? trailingEdgeOffset : leadingEdgeOffset;
+
+    if (currentOffset > larger.offset) {
+        return larger;
+    } else if (currentOffset < smaller.offset) {
+        return smaller;
+    }
+    return std::nullopt;
+}
+
 RenderAbstractViewport* RenderAbstractViewport::maybeOf(RenderObject* object) {
     while (object != nullptr) {
         if (isAbstractViewport(object)) {
