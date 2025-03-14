@@ -191,10 +191,10 @@ class TextStyle : public Diagnosticable {
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,
-      const std::optional<TextDirection>& textDirection = std::nullopt,
+      TextDirection textDirection = TextDirection::UNSET,
       std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       const std::optional<std::string>& ellipsis = std::nullopt,
-      const std::optional<int64_t>& maxLines = std::nullopt,
+      int64_t maxLines = -1,
       const std::optional<TextHeightBehavior>& textHeightBehavior =
           std::nullopt,
       const std::optional<Locale>& locale = std::nullopt,
