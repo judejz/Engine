@@ -62,7 +62,7 @@ public:
         std::shared_ptr<AssetBundle> bundle = nullptr,
         std::optional<double> device_pixel_ratio = std::nullopt,
         std::optional<Locale> locale = std::nullopt,
-        std::optional<TextDirection> text_direction = std::nullopt,
+        TextDirection text_direction = TextDirection::UNSET,
         std::optional<Size> size = std::nullopt,
         std::optional<TargetPlatform> platform = std::nullopt);
 
@@ -70,7 +70,7 @@ public:
         std::shared_ptr<AssetBundle> bundle,
         std::optional<double> device_pixel_ratio,
         std::optional<Locale> locale,
-        std::optional<TextDirection> text_direction,
+        TextDirection text_direction,
         std::optional<Size> size,
         std::optional<TargetPlatform> platform) const;
 
@@ -83,7 +83,7 @@ public:
     std::shared_ptr<AssetBundle> bundle() const { return bundle_; }
     std::optional<double> devicePixelRatio() const { return device_pixel_ratio_; }
     std::optional<Locale> locale() const { return locale_; }
-    std::optional<TextDirection> textDirection() const { return text_direction_; }
+    TextDirection textDirection() const { return text_direction_; }
     std::optional<Size> size() const { return size_; }
     std::optional<TargetPlatform> platform() const { return platform_; }
 
@@ -91,7 +91,7 @@ private:
     std::shared_ptr<AssetBundle> bundle_;
     std::optional<double> device_pixel_ratio_;
     std::optional<Locale> locale_;
-    std::optional<TextDirection> text_direction_;
+    TextDirection text_direction_;
     std::optional<Size> size_;
     std::optional<TargetPlatform> platform_;
 };

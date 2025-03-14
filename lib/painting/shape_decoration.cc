@@ -386,7 +386,7 @@ void _ShapeDecorationPainter::paint(Canvas& canvas,
   assert(configuration.size().has_value());
   Rect rect = Rect::fromLTWH(offset.dx(), offset.dy(), configuration.size()->width(),
                              configuration.size()->height());
-  TextDirection textDirection = configuration.textDirection().value_or(TextDirection::UNSET);
+  TextDirection textDirection = configuration.textDirection();
   _precache(rect, textDirection);
   _paintShadows(canvas, rect, textDirection);
   _paintInterior(canvas, rect, textDirection);

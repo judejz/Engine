@@ -1238,7 +1238,7 @@ public:
     /// scrolling.
     static const SemanticsTag excludeFromScrolling;
 
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    void setupParentData(RenderObject& child) override;
 
     /// The relative position of the zero scroll offset.
     ///

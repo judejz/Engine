@@ -396,7 +396,7 @@ public:
 
     /// Sets up the parent data for the given child.
     /// If the child's parent data is not of type [BoxParentData], it is replaced with a new [BoxParentData].
-    virtual void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    virtual void setupParentData(RenderObject& child) override;
 
     /// Returns the minimum width that this box could be without failing to
     /// correctly paint its contents within itself, without clipping.
