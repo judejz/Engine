@@ -207,8 +207,8 @@ public:
     /// The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
     virtual std::future<void> animateTo(
         double to,
-        std::chrono::milliseconds duration,
-        const std::string& curve = "ease"
+        Duration duration,
+        Curve curve = Curves::ease
     ) = 0;
 
     /// Calls [jumpTo] if duration is null or [Duration.zero], otherwise
@@ -220,17 +220,9 @@ public:
     /// underscroll.
     std::future<void> moveTo(
         double to,
-        std::chrono::milliseconds duration = std::chrono::milliseconds::zero(),
-        const std::string& curve = "ease",
-        bool clamp = false
-    ) {
-        if (duration == std::chrono::milliseconds::zero()) {
-            jumpTo(to);
-            return std::async(std::launch::deferred, []{}); // Return an already completed future
-        } else {
-            return animateTo(to, duration, curve);
-        }
-    }
+        std::optional<Duration> duration = Duration::Zero(),
+        std::optional<Curve> curve = Curves::ease,
+        std::optional<bool> clamp = false);
 
     /// The direction in which the user is trying to change [pixels], relative to
     /// the viewport's [RenderViewportBase.axisDirection].
@@ -267,8 +259,9 @@ class _FixedViewportOffset : public ViewportOffset {
 public:
     _FixedViewportOffset(double pixels) : _pixels(pixels) {}
 
-    static std::unique_ptr<_FixedViewportOffset> zero() {
-        return std::make_unique<_FixedViewportOffset>(0.0);
+    static const _FixedViewportOffset& zero() {
+        static const _FixedViewportOffset zeroInstance(0.0);
+        return zeroInstance;
     }
 
     double getPixels() const override {
@@ -296,8 +289,8 @@ public:
 
     std::future<void> animateTo(
         double to,
-        std::chrono::milliseconds duration,
-        const std::string& curve = "ease"
+        Duration duration,
+        Curve curve = Curves::ease
     ) override {
         return std::async(std::launch::deferred, []{}); // Return an already completed future
     }
