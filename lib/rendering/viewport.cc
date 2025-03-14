@@ -10,8 +10,8 @@ const SemanticsTag RenderViewport::excludeFromScrolling = SemanticsTag("RenderVi
 
 RenderAbstractViewport* RenderAbstractViewport::maybeOf(RenderObject* object) {
     while (object != nullptr) {
-        if (object->getRenderObjectKind() == RenderObjectKind::ABSTRACT_VIEWPORT) {
-            return static_cast<RenderAbstractViewport*>(object);
+        if (object->isViewportWrapper()) {
+            return static_cast<RenderViewportWrapper*>(object)->viewport;
         }
         object = object->getParent();
     }
@@ -116,24 +116,25 @@ double RenderViewport::maxScrollObstructionExtentBefore(const RenderSliver& chil
     GrowthDirection growthDirection = sliverConstraints->growthDirection;
     
     switch (growthDirection) {
-    case GrowthDirection::FORWARD: {
-        double pinnedExtent = 0.0;
-        auto current = _center;
-        while (current.get() != &child) {
-            pinnedExtent += current->getGeometry()->maxScrollObstructionExtent();
-            current = childAfter(current);
+        case GrowthDirection::FORWARD: {
+            double pinnedExtent = 0.0;
+            auto current = _center;
+            while (current.get() != &child) {
+                pinnedExtent += current->getGeometry()->maxScrollObstructionExtent();
+                current = childAfter(current);
+            }
+            return pinnedExtent;
         }
-        return pinnedExtent;
+        case GrowthDirection::REVERSE: {
+            double pinnedExtent = 0.0;
+            auto current = childBefore(_center);
+            while (current.get() != &child) {
+                pinnedExtent += current->getGeometry()->maxScrollObstructionExtent();
+                current = childBefore(current);
+            }
+            return pinnedExtent;
+        }
     }
-    case GrowthDirection::REVERSE: {
-        double pinnedExtent = 0.0;
-        auto current = childBefore(_center);
-        while (current.get() != &child) {
-            pinnedExtent += current->getGeometry()->maxScrollObstructionExtent();
-            current = childBefore(current);
-        }
-        return pinnedExtent;
-    }}
 }
 
 void RenderViewport::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
@@ -154,10 +155,14 @@ double RenderViewport::computeChildMainAxisPosition(const RenderSliver& child, d
     );
     
     switch (effectiveDir) {
-    case AxisDirection::DOWN:  return parentMainAxisPosition - paintOffset.dy();
-    case AxisDirection::RIGHT: return parentMainAxisPosition - paintOffset.dx();
-    case AxisDirection::UP:    return child.getGeometry()->paintExtent() - (parentMainAxisPosition - paintOffset.dy());
-    case AxisDirection::LEFT:  return child.getGeometry()->paintExtent() - (parentMainAxisPosition - paintOffset.dx());
+        case AxisDirection::DOWN:
+            return parentMainAxisPosition - paintOffset.dy();
+        case AxisDirection::RIGHT:
+            return parentMainAxisPosition - paintOffset.dx();
+        case AxisDirection::UP:
+            return child.getGeometry()->paintExtent() - (parentMainAxisPosition - paintOffset.dy());
+        case AxisDirection::LEFT:
+            return child.getGeometry()->paintExtent() - (parentMainAxisPosition - paintOffset.dx());
     }
 }
 

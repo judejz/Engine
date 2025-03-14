@@ -1107,6 +1107,8 @@ public:
         Curve curve = Curves::ease
     );
 
+    virtual bool isViewportWrapper() const { return false; }
+
 protected:
     // [TODO]
     std::shared_ptr<ContainerLayer> getLayer() const {
