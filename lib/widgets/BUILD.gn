@@ -15,6 +15,10 @@ source_set("widgets") {
     "scrollable.cc",
     "scroll_position.h",
     "scroll_position.cc",
+    "scroll_physics.h",
+    "scroll_physics.cc",
+    "scroll_context.h",
+    "scroll_context.cc",
   ]
 
   public_deps = [
@@ -22,6 +26,7 @@ source_set("widgets") {
     "//flutter/lib/painting",
     "//flutter/lib/rendering",
     "//flutter/lib/semantics",
+    "//flutter/lib/physics",
   ]
 
   cflags_cc = [ "-Wno-unused-variable" ]
