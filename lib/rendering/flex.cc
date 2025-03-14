@@ -49,7 +49,8 @@ RenderFlex::RenderFlex(
     _textBaseline(textBaseline),
     _clipBehavior(clipBehavior) {
     for (const auto& child : children) {
-        setupParentData(child);
+        assert(child != nullptr);
+        setupParentData(*child);
         add(child);
     }
 }
@@ -156,10 +157,9 @@ void RenderFlex::setClipBehavior(Clip value) {
 }
 
 // Sets up the parent data for the given child
-// [TODO] should be void setupParentData(RenderBox child) override
-void RenderFlex::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::FLEX) {
-        child->parentData = std::make_shared<FlexParentData>();
+void RenderFlex::setupParentData(RenderObject& child) {
+    if (!child.parentData || child.parentData->getType() != "FlexParentData") {
+        child.parentData = std::make_shared<FlexParentData>();
     }
 }
 

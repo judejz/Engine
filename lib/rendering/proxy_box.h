@@ -40,10 +40,10 @@ public:
 
     ~RenderProxyBoxMixin() override = default;
 
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override {
+    void setupParentData(RenderObject& child) override {
         // We don't actually use the offset argument in BoxParentData, so let's avoid allocating it at all.
-        if (child->parentData == nullptr) {
-            child->parentData = std::make_shared<ParentData>();
+        if (child.parentData == nullptr) {
+            child.parentData = std::make_shared<ParentData>();
         }
     }
 
@@ -94,13 +94,16 @@ protected:
     }
 
     void performLayout() override {
-        // [TODO] constraints ?
-        // if (_child) {
-        //     _child->layout(this->constraints, true); // parentUsesSize: true
-        //     this->size = _child->size;
-        // } else {
-        //     this->size = computeSizeForNoChild(this->constraints);
-        // }
+        auto& child = this->getChild();
+        auto constrains = this->constraints();
+        if (child) {
+            child->layout(constrains, true); // parentUsesSize: true
+            this->setSize(child->getSize());
+        } else {
+            assert(constrains);
+            auto boxConstrains = std::static_pointer_cast<const BoxConstraints>(constrains);
+            this->setSize(computeSizeForNoChild(*boxConstrains));
+        }
     }
 
     virtual Size computeSizeForNoChild(const BoxConstraints& constraints) {

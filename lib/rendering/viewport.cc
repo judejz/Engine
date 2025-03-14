@@ -237,9 +237,9 @@ std::vector<std::shared_ptr<RenderSliver>> RenderViewport::getChildrenInPaintOrd
     return children;
 }
 
-void RenderViewport::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::SLIVER_PHYSICAL_CONTAINER) {
-        child->parentData = std::make_shared<SliverPhysicalContainerParentData>();
+void RenderViewport::setupParentData(RenderObject& child) {
+    if (!child.parentData || child.parentData->getParentDataKind() != ParentDataKind::SLIVER_PHYSICAL_CONTAINER) {
+        child.parentData = std::make_shared<SliverPhysicalContainerParentData>();
     }
 }
 

@@ -45,6 +45,7 @@ source_set("frontend") {
     "//flutter/lib/painting",
     "//flutter/lib/rendering",
     "//flutter/lib/ui",
+    "//flutter/lib/widgets",
     "//flutter/third_party/rapidjson",
   ]
 
