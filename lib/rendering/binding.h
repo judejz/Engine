@@ -38,7 +38,7 @@ public:
     ~_BindingPipelineManifold();
     void requestVisualUpdate() override;
     bool getSemanticsEnabled() const override;
-    void dispose();
+    void dispose() override;
     std::string toString() const override;
     void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
     void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}

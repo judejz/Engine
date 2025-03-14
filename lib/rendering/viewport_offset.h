@@ -15,6 +15,8 @@
 #include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/rendering/box.h"
 #include "flutter/lib/rendering/object.h"
+#include "flutter/lib/base/duration.h"
+#include "flutter/lib/animation/curves.h"
 
 namespace keels {
 
@@ -207,8 +209,8 @@ public:
     /// The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
     virtual std::future<void> animateTo(
         double to,
-        std::chrono::milliseconds duration,
-        const std::string& curve = "ease"
+        const Duration& duration,
+        const Curve& curve
     ) = 0;
 
     /// Calls [jumpTo] if duration is null or [Duration.zero], otherwise
@@ -218,17 +220,17 @@ public:
     /// [clamp] parameter is ignored by this stub implementation but subclasses
     /// like [ScrollPosition] handle it by adjusting [to] to prevent over or
     /// underscroll.
-    std::future<void> moveTo(
+    virtual std::future<void> moveTo(
         double to,
-        std::chrono::milliseconds duration = std::chrono::milliseconds::zero(),
-        const std::string& curve = "ease",
-        bool clamp = false
+        std::optional<Duration> duration = std::nullopt,
+        std::optional<Curve> curve = std::nullopt,
+        std::optional<bool> clamp = std::nullopt
     ) {
-        if (duration == std::chrono::milliseconds::zero()) {
+        if (duration == std::nullopt || duration == Duration::Zero()) {
             jumpTo(to);
             return std::async(std::launch::deferred, []{}); // Return an already completed future
         } else {
-            return animateTo(to, duration, curve);
+            return animateTo(to, duration.value(), curve.has_value() ? curve.value() : static_cast<Curve>(Curves::ease));
         }
     }
 
@@ -255,7 +257,7 @@ public:
     /// offset's [pixels] value to fulfill such a request.
     virtual bool getAllowImplicitScrolling() const = 0;
 
-    void debugFillDescription(std::vector<std::string>& description) const;
+    virtual void debugFillDescription(std::vector<std::string>& description) const;
 
     std::string toString() const override;
 
@@ -296,8 +298,8 @@ public:
 
     std::future<void> animateTo(
         double to,
-        std::chrono::milliseconds duration,
-        const std::string& curve = "ease"
+        const Duration& duration,
+        const Curve&
     ) override {
         return std::async(std::launch::deferred, []{}); // Return an already completed future
     }
