@@ -102,7 +102,7 @@ public:
 /// content, which can be controlled by a [ViewportOffset]. This interface lets
 /// the framework recognize such render objects and interact with them without
 /// having specific knowledge of all the various types of viewports.
-class RenderAbstractViewport : public RenderObject {
+class RenderAbstractViewport {
 public:
     /// Returns the [RenderAbstractViewport] that most tightly encloses the given
     /// render object.
@@ -189,9 +189,22 @@ public:
         std::optional<Axis> axis = std::nullopt
     ) = 0;
 
+    static bool isAbstractViewport(RenderObject* object);
+
     virtual ~RenderAbstractViewport() = default;
 
-    virtual RenderObjectKind getRenderObjectKind() const override { return RenderObjectKind::ABSTRACT_VIEWPORT; }
+    explicit RenderAbstractViewport(RenderObject& obj) : m_renderObj(obj) {}
+
+    RenderObject* getParent() const { 
+        return m_renderObj.getParent();
+    }
+
+    RenderObjectKind getRenderObjectKind() const { 
+        return m_renderObj.getRenderObjectKind();
+    }
+
+private:
+    RenderObject& m_renderObj;
 };
 
 template<typename ParentDataClass>
@@ -231,7 +244,7 @@ public:
     /// * [RenderObject.describeSemanticsConfiguration], for important
     ///   details about not mutating a [SemanticsConfiguration] out of context.
     void describeSemanticsConfiguration(SemanticsConfiguration& config) override {
-        RenderAbstractViewport::describeSemanticsConfiguration(config);
+        RenderObject::describeSemanticsConfiguration(config);
         config.addTagForChildren(SemanticsTag("RenderViewport.twoPane"));
     }
 
@@ -323,7 +336,7 @@ public:
             return;
         }
         _cacheExtent = value.value();
-        markNeedsLayout();
+        this->markNeedsLayout();
     }
 
     /// {@template flutter.rendering.RenderViewportBase.cacheExtentStyle}
@@ -352,7 +365,7 @@ public:
             return;
         }
         _cacheExtentStyle = value;
-        markNeedsLayout();
+        this->markNeedsLayout();
     }
 
     /// {@macro flutter.material.Material.clipBehavior}
@@ -368,8 +381,8 @@ public:
             return;
         }
         _clipBehavior = value;
-        markNeedsPaint();
-        markNeedsSemanticsUpdate();
+        this->markNeedsPaint();
+        this->markNeedsSemanticsUpdate();
     }
 
     void attach(PipelineOwner* owner) override;
@@ -432,7 +445,7 @@ public:
         Axis axis = getAxis();
         assert(axis != Axis{});
 
-        Rect semanticBounds = getSemanticBounds();
+        Rect semanticBounds = this->getSemanticBounds();
         if (!_calculatedCacheExtent.has_value()) {
             return semanticBounds;
         }
@@ -465,7 +478,7 @@ public:
     
         if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
             _clipRectLayer->getLayer() = context.pushClipRect(
-            needsCompositing(),
+            this->needsCompositing(),
             offset,
             Offset::zero & RenderBox::getSize(),
             [this](PaintingContext* ctx, const Offset& off) { _paintContents(ctx, off); },
