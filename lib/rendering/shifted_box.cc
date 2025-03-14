@@ -268,8 +268,7 @@ void RenderAligningShiftedBox::alignChild() {
     assert(_resolvedAlignment != nullptr);
 
     auto childParentData = std::static_pointer_cast<BoxParentData>(_child->parentData);
-    // [TODO] alongOffset in paingting/alignment.dart
-    // childParentData->offset = _resolvedAlignment->alongOffset(getSize() - _child->getSize());
+    childParentData->offset = _resolvedAlignment->alongOffset(getSize() - _child->getSize());
 }
 
 void RenderAligningShiftedBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
@@ -370,7 +369,7 @@ void RenderPositionedBox::performLayout() {
     bool shrinkWrapHeight = !std::isnan(_heightFactor) || constraints->maxHeight == std::numeric_limits<double>::infinity();
 
     if (_child) {
-        auto boxPtr = std::make_shared<const Constraints>(constraints->loosen());
+        auto boxPtr = std::make_shared<const BoxConstraints>(constraints->loosen());
         _child->layout(boxPtr, true);
         setSize(constraints->constrain(Size(
             shrinkWrapWidth ? _child->getSize().width() * (std::isnan(_widthFactor) ? 1.0 : _widthFactor) : std::numeric_limits<double>::infinity(),

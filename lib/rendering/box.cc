@@ -373,10 +373,9 @@ RenderBox::RenderBox() :
     _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
-void RenderBox::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    assert(child);
-    if (child->parentData && (child->parentData->getParentDataKind() == ParentDataKind::BOX)) {
-        child->parentData = std::make_unique<BoxParentData>();
+void RenderBox::setupParentData(RenderObject& child) {
+    if (!child.parentData || (child.parentData->getParentDataKind() != ParentDataKind::BOX)) {
+        child.parentData = std::make_unique<BoxParentData>();
     }
 }
 

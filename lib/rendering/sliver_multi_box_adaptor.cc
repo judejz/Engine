@@ -30,10 +30,9 @@ RenderSliverMultiBoxAdaptor::RenderSliverMultiBoxAdaptor(
     }());
 }
 
-void RenderSliverMultiBoxAdaptor::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    // SliverMultiBoxAdaptorParentData的类型
-    if (child->parentData && child->parentData->getParentDataKind() != ParentDataKind::SLIVER_MULTI_BOX_ADAPTOR) {
-        child->parentData = std::make_shared<SliverMultiBoxAdaptorParentData>();
+void RenderSliverMultiBoxAdaptor::setupParentData(RenderObject& child) {
+    if (!child.parentData || child.parentData->getParentDataKind() != ParentDataKind::SLIVER_MULTI_BOX_ADAPTOR) {
+        child.parentData = std::make_shared<SliverMultiBoxAdaptorParentData>();
     }
 }
 

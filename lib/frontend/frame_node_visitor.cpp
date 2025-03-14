@@ -2,6 +2,7 @@
 
 #include "core/components_ng/pattern/custom/custom_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/pipeline/base/element_register.h"
 #include "hilog/keels_log.h"
 
@@ -9,6 +10,8 @@ namespace keels {
 const std::unordered_map<std::string, FrameNodeTreeVisitor::NodeProcessor>
     FrameNodeTreeVisitor::nodeProcessors_ = {
     {"Text", &FrameNodeTreeVisitor::VisitTextNode},
+    {"Column", &FrameNodeTreeVisitor::VisitColumnNode},
+    {"Row", &FrameNodeTreeVisitor::VisitRowNode},
     // [TODO] other nodes
 };
 
@@ -66,6 +69,48 @@ void FrameNodeTreeVisitor::VisitTextNode(const RefPtr<UINode>& node)
         colorVal,
     };
     renderTreeGenerator_.CreateTextRenderNode(textAttr);
+}
+
+FlexAttributes FrameNodeTreeVisitor::VisitFlexNode(const RefPtr<UINode> &node)
+{
+    auto frameNode = AceType::DynamicCast<FrameNode>(node);
+    auto layoutProperty = frameNode->GetLayoutProperty();
+    std::optional<CalcLength> height = std::nullopt;
+    std::optional<CalcLength> width = std::nullopt;
+    auto& layoutConstraint = layoutProperty->GetCalcLayoutConstraint();
+    if (layoutConstraint && layoutConstraint->selfIdealSize) {
+        height = layoutConstraint->selfIdealSize->Height();
+        width = layoutConstraint->selfIdealSize->Width();
+    }
+    double userWidth = std::numeric_limits<double>::max();
+    double userHeight = std::numeric_limits<double>::max();
+    if (height) {
+        userHeight = height->GetDimension().Value();
+    }
+    if (width) {
+        userWidth = width->GetDimension().Value();
+    }
+    auto linearLayoutProperty = frameNode->GetLayoutProperty<LinearLayoutProperty>();
+    auto mainAxisAlign = linearLayoutProperty->GetMainAxisAlignValue(FlexAlign::CENTER);
+    return FlexAttributes {
+        .width = userWidth,
+        .height = userHeight,
+        .backgroundColor = 0, // [TODO] support later
+        .flexAlignType = static_cast<uint8_t>(mainAxisAlign),
+    };
+}
+
+void FrameNodeTreeVisitor::VisitColumnNode(const RefPtr<UINode> &node)
+{
+    auto attr = VisitFlexNode(node);
+    renderTreeGenerator_.CreateFlexRenderNode(attr);
+}
+
+void FrameNodeTreeVisitor::VisitRowNode(const RefPtr<UINode> &node)
+{
+    auto attr = VisitFlexNode(node);
+    attr.isColumn = false;
+    renderTreeGenerator_.CreateFlexRenderNode(attr);
 }
 
 void FrameNodeTreeVisitor::VisitRoot()

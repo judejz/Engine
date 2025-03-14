@@ -828,13 +828,13 @@ void RenderObject::dispose()
     }());
 }
 
-void RenderObject::setupParentData(const std::shared_ptr<RenderObject>& child)
+void RenderObject::setupParentData(RenderObject& child)
 {
     // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);
     
-    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::OBJECT) {
-        child->parentData = std::make_shared<ParentData>();
+    if (!child.parentData || child.parentData->getParentDataKind() != ParentDataKind::OBJECT) {
+        child.parentData = std::make_shared<ParentData>();
     }
 }
 
@@ -860,7 +860,7 @@ void RenderObject::adoptChild(std::shared_ptr<RenderObject> child)
         return true;
     }());
 
-    setupParentData(child);
+    setupParentData(*child);
     markNeedsLayout();
     markNeedsCompositingBitsUpdate();
     markNeedsSemanticsUpdate();

@@ -619,7 +619,7 @@ public:
     ///
     /// You can call this function to set up the parent data for child before the
     /// child is added to the parent's child list.
-    virtual void setupParentData(const std::shared_ptr<RenderObject>& child);
+    virtual void setupParentData(RenderObject& child);
 
     /// Adjust the [depth] of the given [child] to be greater than this node's own
     /// [depth].
@@ -1834,7 +1834,7 @@ public:
     }
 
     /// The render object's unique child.
-    std::shared_ptr<ChildType> getChild() { return _child; }
+    const std::shared_ptr<ChildType>& getChild() { return _child; }
 
     void setChild(std::shared_ptr<ChildType> value) {
         if (_child) {

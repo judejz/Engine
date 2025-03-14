@@ -11,7 +11,7 @@ ImageConfiguration::ImageConfiguration(
     std::shared_ptr<AssetBundle> bundle,
     std::optional<double> device_pixel_ratio,
     std::optional<Locale> locale,
-    std::optional<TextDirection> text_direction,
+    TextDirection text_direction,
     std::optional<Size> size,
     std::optional<TargetPlatform> platform)
     : bundle_(bundle),
@@ -25,14 +25,14 @@ ImageConfiguration ImageConfiguration::copyWith(
     std::shared_ptr<AssetBundle> bundle,
     std::optional<double> device_pixel_ratio,
     std::optional<Locale> locale,
-    std::optional<TextDirection> text_direction,
+    TextDirection text_direction,
     std::optional<Size> size,
     std::optional<TargetPlatform> platform) const {
     return ImageConfiguration(
         bundle ? bundle : bundle_,
         device_pixel_ratio.has_value() ? device_pixel_ratio : device_pixel_ratio_,
         locale.has_value() ? locale : locale_,
-        text_direction.has_value() ? text_direction : text_direction_,
+        text_direction != TextDirection::UNSET ? text_direction : text_direction_,
         size.has_value() ? size : size_,
         platform.has_value() ? platform : platform_);
 }
@@ -51,7 +51,7 @@ size_t ImageConfiguration::hashCode() const {
     result = 31 * result + (bundle_ ? bundle_->hashCode() : 0);
     result = 31 * result + (device_pixel_ratio_ ? std::hash<double>{}(*device_pixel_ratio_) : 0);
     result = 31 * result + (locale_ ? locale_->hashCode() : 0);
-    result = 31 * result + (text_direction_ ? std::hash<int>{}(static_cast<int>(*text_direction_)) : 0);
+    result = 31 * result + (text_direction_ != TextDirection::UNSET ? std::hash<int>{}(static_cast<int>(text_direction_)) : 0);
     result = 31 * result + (size_ ? size_->hashCode() : 0);
     result = 31 * result + (platform_ ? std::hash<int>{}(static_cast<int>(*platform_)) : 0);
     return result;
@@ -75,9 +75,9 @@ std::string ImageConfiguration::toString() const {
         oss << "locale: " << locale_->toString();
         has_args = true;
     }
-    if (text_direction_) {
+    if (text_direction_ != TextDirection::UNSET) {
         if (has_args) oss << ", ";
-        oss << "textDirection: " << (*text_direction_ == TextDirection::LTR ? "ltr" : "rtl");
+        oss << "textDirection: " << (text_direction_ == TextDirection::LTR ? "ltr" : "rtl");
         has_args = true;
     }
     if (size_) {
