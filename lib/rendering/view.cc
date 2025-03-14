@@ -1,4 +1,5 @@
-#include "view.h"
+#include "flutter/lib/painting/matrix_utils.h"
+#include "flutter/lib/rendering/view.h"
 
 namespace keels {
 
@@ -189,11 +190,10 @@ namespace keels {
         return Offset::zero & (getSize() * getConfiguration().devicePixelRatio());
     }
 
-    // [TODO]: MatrixUtils
-    // Rect RenderView::getSemanticBounds() const {
-    //     assert(_rootTransform);
-    //     return MatrixUtils::transformRect(*_rootTransform, Offset::zero & getSize());
-    // }
+    Rect RenderView::getSemanticBounds() const {
+        assert(_rootTransform);
+        return MatrixUtils::transformRect(*_rootTransform, Offset::zero & getSize());
+    }
 
     // [TODO] debug preoperties
     // void RenderView::debugFillProperties(DiagnosticPropertiesBuilder& properties) const {

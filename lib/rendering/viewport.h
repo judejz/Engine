@@ -13,6 +13,7 @@
 #include <optional>
 #include <vector>
 #include <set>
+#include "flutter/lib/painting/matrix_utils.h"
 #include "flutter/lib/rendering/sliver.h"
 #include "flutter/lib/rendering/box.h"
 #include "flutter/lib/rendering/object.h"
@@ -37,7 +38,8 @@ enum class CacheExtentStyle {
 class RevealedOffset {
 public:
     /// Instantiates a return value for [RenderAbstractViewport.getOffsetToReveal].
-    RevealedOffset(double offset, Rect rect);;
+    RevealedOffset(double offset, Rect rect);
+    RevealedOffset() = default;
     virtual ~RevealedOffset() = default;
 
     /// Offset for the viewport to reveal a specific element in the viewport.
@@ -226,9 +228,19 @@ public:
     ///
     /// * [RenderObject.describeSemanticsConfiguration], for important
     ///   details about not mutating a [SemanticsConfiguration] out of context.
-    void describeSemanticsConfiguration(SemanticsConfiguration& config) override;
+    void describeSemanticsConfiguration(SemanticsConfiguration& config) override {
+        RenderAbstractViewport::describeSemanticsConfiguration(config);
+        config.addTagForChildren(SemanticsTag("RenderViewport.twoPane"));
+    }
 
-    void visitChildrenForSemantics(RenderObjectVisitor visitor) override;
+    void visitChildrenForSemantics(RenderObjectVisitor visitor) override {
+        std::vector<RenderSliver> childrenInPaintOrder = getChildrenInPaintOrder();
+        for (RenderSliver sliver : childrenInPaintOrder) {
+            if (sliver.getGeometry()->visible() || sliver.getGeometry()->cacheExtent() > 0.0) {
+                visitor(std::make_shared<RenderSliver>(sliver));
+            }
+        }
+    }
 
     /// The direction in which the [SliverConstraints.scrollOffset] increases.
     ///
@@ -297,10 +309,20 @@ public:
     ///
     ///  * [cacheExtentStyle], which controls the units of the [cacheExtent].
 
-    double getCacheExtent() {
+    double getCacheExtent() const {
         return _cacheExtent;
     }
-    void setCacheExtent(double value);
+
+    void setCacheExtent(std::optional<double> value) {
+        value = value.value_or(RenderAbstractViewport::defaultCacheExtent);
+        assert(value.has_value());
+
+        if (value.value() == _cacheExtent) {
+            return;
+        }
+        _cacheExtent = value.value();
+        markNeedsLayout();
+    }
 
     /// {@template flutter.rendering.RenderViewportBase.cacheExtentStyle}
     /// Controls how the [cacheExtent] is interpreted.
@@ -317,14 +339,36 @@ public:
     ///
     /// Changing the [cacheExtentStyle] without also changing the [cacheExtent]
     /// is rarely the correct choice.
-    CacheExtentStyle getCacheExtentStyle() const { return _cacheExtentStyle; }
-    void setCacheExtentStyle(CacheExtentStyle value);
+    CacheExtentStyle getCacheExtentStyle() const {
+        return _cacheExtentStyle;
+    }
+
+    void setCacheExtentStyle(CacheExtentStyle value) {
+        assert(value != CacheExtentStyle{});
+
+        if (value == _cacheExtentStyle) {
+            return;
+        }
+        _cacheExtentStyle = value;
+        markNeedsLayout();
+    }
 
     /// {@macro flutter.material.Material.clipBehavior}
     ///
     /// Defaults to [Clip.hardEdge].
-    Clip getBehavior() const { return _clipBehavior; }
-    void setBehavior(Clip value);
+    Clip getClipBehavior() const {
+        return _clipBehavior;
+    }
+
+    void setClipBehavior(Clip value) {
+        assert(value != Clip{});
+        if (value == _clipBehavior) {
+            return;
+        }
+        _clipBehavior = value;
+        markNeedsPaint();
+        markNeedsSemanticsUpdate();
+    }
 
     void attach(PipelineOwner* owner) override;
     void detach() override;
@@ -341,11 +385,96 @@ public:
         return true;
     }
 
-    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override {
+        switch (_clipBehavior) {
+            case Clip::NONE:
+                return std::nullopt;
+            case Clip::HARD_EDGE:
+            case Clip::ANTI_ALIAS:
+            case Clip::ANTI_ALIAS_WITH_SAVE_LAYER:
+                break;
+        }
 
-    std::shared_ptr<Rect> describeSemanticsClip(RenderObject* child) override;
+        Rect viewportClip = Rect::fromLTRB(0, 0, RenderBox::getSize().width(), RenderBox::getSize().height());
+        std::shared_ptr<SliverConstraints> constraint = std::static_pointer_cast<SliverConstraints>(child->constraints());
+        if (constraint->overlap == 0 || !std::isfinite(constraint->viewportMainAxisExtent)) {
+            return viewportClip;
+        }
 
-    void paint(PaintingContext& context, const Offset& offset) override;
+        double left = viewportClip.left;
+        double right = viewportClip.right;
+        double top = viewportClip.top;
+        double bottom = viewportClip.bottom;
+        double startOfOverlap = constraint->viewportMainAxisExtent - constraint->remainingPaintExtent;
+        double overlapCorrection = startOfOverlap + constraint->overlap;
+
+        AxisDirection adjustedDirection = applyGrowthDirectionToAxisDirection(AxisDirection::DOWN, constraint->growthDirection);
+        switch (adjustedDirection) {
+            case AxisDirection::DOWN:
+                top += overlapCorrection;
+                break;
+            case AxisDirection::UP:
+                bottom -= overlapCorrection;
+                break;
+            case AxisDirection::RIGHT:
+                left += overlapCorrection;
+                break;
+            case AxisDirection::LEFT:
+                right -= overlapCorrection;
+                break;
+        }
+        return Rect::fromLTRB(left, top, right, bottom);
+    };
+
+    std::optional<Rect> describeSemanticsClip(RenderObject* child) override {
+        Axis axis = getAxis();
+        assert(axis != Axis{});
+
+        Rect semanticBounds = getSemanticBounds();
+        if (!_calculatedCacheExtent.has_value()) {
+            return semanticBounds;
+        }
+
+        double cacheExtent = _calculatedCacheExtent.value();
+        switch (axis) {
+            case Axis::VERTICAL:
+                return Rect::fromLTRB(
+                    semanticBounds.left,
+                    semanticBounds.top - cacheExtent,
+                    semanticBounds.right,
+                    semanticBounds.bottom + cacheExtent
+                );
+            case Axis::HORIZONTAL:
+                return Rect::fromLTRB(
+                    semanticBounds.left - cacheExtent,
+                    semanticBounds.top,
+                    semanticBounds.right + cacheExtent,
+                    semanticBounds.bottom
+                );
+            default:
+                return semanticBounds;
+        }
+    }
+
+    void paint(PaintingContext& context, const Offset& offset) override {
+        if (ContainerRenderObjectMixin<RenderBox, RenderSliver, ParentDataClass>::getFirstChild() == nullptr) {
+            return;
+        }
+    
+        if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
+            _clipRectLayer->getLayer() = context.pushClipRect(
+            needsCompositing(),
+            offset,
+            Offset::zero & RenderBox::getSize(),
+            [this](PaintingContext* ctx, const Offset& off) { _paintContents(ctx, off); },
+            getClipBehavior(),
+            _clipRectLayer->getLayer()
+            );
+        } else {
+            _clipRectLayer->setLayer(nullptr);
+            _paintContents(context, offset);
+        }
+    }
 
     void dispose() override;
 
@@ -360,7 +489,17 @@ public:
         std::optional<Rect> rect,
         Duration duration = Duration::Zero(),
         Curve curve = Curves::ease
-    ) override;
+    ) override {
+        std::shared_ptr<ViewportOffset> offset = getOffset();
+        if (!offset->getAllowImplicitScrolling()) {
+          RenderObject::showOnScreen(descendant, rect, duration, curve);
+          return;
+        }
+    
+        std::optional<Rect> newRect = RenderViewportBase::showInViewport(
+            descendant, rect, this, *offset, duration, curve);
+        RenderObject::showOnScreen(std::nullopt, newRect, duration, curve);
+    }
 
     /// Make (a portion of) the given `descendant` of the given `viewport` fully
     /// visible in the `viewport` by manipulating the provided [ViewportOffset]
@@ -393,7 +532,41 @@ public:
         RenderAbstractViewport &viewport,
         ViewportOffset &offset,
         Duration duration = Duration::Zero(),
-        Curve curve = Curves::ease);
+        Curve curve = Curves::ease) {
+        if (!descendant.has_value()) {
+            return rect;
+        }
+
+        RevealedOffset leadingEdgeOffset = viewport.getOffsetToReveal(descendant.value(), 0.0, rect);
+        RevealedOffset trailingEdgeOffset = viewport.getOffsetToReveal(descendant.value(), 1.0, rect);
+        double currentOffset = offset.getPixels();
+        RevealedOffset targetOffset;
+        if (leadingEdgeOffset.offset < trailingEdgeOffset.offset) {
+            // `descendant` is too big to be visible on screen in its entirety.
+            //  Let's align it with the edge that requires the least amount of scrolling.
+            double leadingEdgeDiff = std::abs(currentOffset - leadingEdgeOffset.offset);
+            double trailingEdgeDiff = std::abs(currentOffset - trailingEdgeOffset.offset);
+            targetOffset = leadingEdgeDiff < trailingEdgeDiff ? leadingEdgeOffset : trailingEdgeOffset;
+        } else if (currentOffset > leadingEdgeOffset.offset) {
+            // `descendant` currently starts above the leading edge and can be shown
+            // fully on screen by scrolling down (which means: moving viewport up).
+            targetOffset = leadingEdgeOffset;
+        } else if (currentOffset < trailingEdgeOffset.offset) {
+            // `descendant currently ends below the trailing edge and can be shown
+            // fully on screen by scrolling up (which means: moving viewport down)
+            targetOffset = trailingEdgeOffset;
+        } else {
+            // `descendant` is between leading and trailing edge and hence already
+            //  fully shown on screen. No action necessary.
+            Matrix4 transform = descendant.value().getTransformTo(viewport.getParent()); //std::static_cast<RenderObject*>(viewport.getParent())
+            return MatrixUtils::transformRect(transform, rect.value_or(descendant.value().getPaintBounds()));
+        }
+
+        assert(targetOffset.offset != 0); // Ensure targetOffset is valid
+
+        offset.moveTo(targetOffset.offset, duration, curve, false);
+        return targetOffset.rect;
+    }
 
     ~RenderViewportBase() override;
 
@@ -560,7 +733,13 @@ protected:
     virtual std::vector<RenderSliver> getChildrenInHitTestOrder() = 0;
 
 private:
-    void _paintContents(PaintingContext &context, Offset &offset);
+    void _paintContents(PaintingContext& context, const Offset& offset) {
+        for (RenderSliver* child : getChildrenInPaintOrder()) {
+            if (child->getGeometry() && child->getGeometry()->visible()) {
+                context.paintChild(child, offset + paintOffsetOf(child));
+            }
+        }
+    }
 
     AxisDirection _axisDirection;
     AxisDirection _crossAxisDirection;
@@ -568,6 +747,7 @@ private:
     double _cacheExtent;
     CacheExtentStyle _cacheExtentStyle;
     Clip _clipBehavior;
+    LayerHandle<ClipRectLayer>* _clipRectLayer;
 
     /// This value is set during layout based on the [CacheExtentStyle].
     ///
