@@ -949,8 +949,8 @@ public:
     ///
     /// * [RenderViewportBase.cacheExtent], used by viewports to extend their
     ///   semantics clip beyond their approximate paint clip.
-    virtual std::shared_ptr<Rect> describeSemanticsClip(RenderObject* child) {
-        return nullptr;
+    virtual std::optional<Rect> describeSemanticsClip(RenderObject* child) {
+        return std::nullopt;
     }
 
     virtual Rect getPaintBounds() const { return Rect(); }

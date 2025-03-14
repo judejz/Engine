@@ -1,5 +1,5 @@
-#ifndef RENDERING_VIEW_H
-#define RENDERING_VIEW_H
+#ifndef FLUTTER_LIB_RENDERING_VIEW_H
+#define FLUTTER_LIB_RENDERING_VIEW_H
 
 #include <string>
 #include "box.h"
@@ -213,8 +213,7 @@ public:
 
     Rect getPaintBounds() const override;
 
-    // [TODO]: MatrixUtils
-    // Rect getSemanticBounds() const override;
+    Rect getSemanticBounds() const override;
 
     // [TODO] debug preoperties
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
@@ -253,4 +252,4 @@ private:
 };
 
 } // namespace keels
-#endif // RENDERING_VIEW_H
+#endif // FLUTTER_LIB_RENDERING_VIEW_H
