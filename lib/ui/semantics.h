@@ -76,6 +76,17 @@ class SemanticsAction {
   int getIndex() const { return index; }
   std::string getName() const { return name; }
 
+  bool operator<(const SemanticsAction& other) const {
+    if (other.getIndex() != this->getIndex()) {
+      return other.getIndex() < this->getIndex();
+    }
+    return other.getName() < this->getName();
+  }
+
+  bool operator==(const SemanticsAction& other) const {
+    return other.getName() == this->getName() && other.getIndex() == this->getIndex();
+  }
+
  private:
   int index;
   std::string name;
