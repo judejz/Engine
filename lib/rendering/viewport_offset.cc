@@ -8,6 +8,18 @@
 #include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
+std::future<void> ViewportOffset::moveTo(
+    double to,
+    std::optional<Duration> duration,
+    std::optional<Curve> curve,
+    std::optional<bool> clamp) {
+    if (!duration.has_value() || duration.value() == Duration::Zero()) {
+        jumpTo(to);
+        return std::future<void>{};
+    } else {
+        return animateTo(to, duration.value(), curve.value_or(Curves::ease));
+    }
+}
 
 std::string ViewportOffset::toStringAsFixed(double number, int fractionDigits) const {
     std::ostringstream oss;
