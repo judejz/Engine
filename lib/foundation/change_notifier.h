@@ -56,9 +56,9 @@ namespace keels {
 
         void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
 
-        void dispose();
+        virtual void dispose();
 
-        void notifyListeners();
+        virtual void notifyListeners();
 
         virtual std::string toString() const override;
 
