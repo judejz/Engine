@@ -47,6 +47,9 @@ enum class ParentDataKind : uint8_t {
     SLIVER_LOGICAL,
     SLIVER_MULTI_BOX_ADAPTOR,
     KEEP_ALIVE_PARENT_DATA_MIXIN,
+    SLIVER_PHYSICAL_CONTAINER,
+    FLEX,
+    TEXT
 };
 
 class Constraints {
@@ -417,7 +420,7 @@ private:
 class ParentData {
 public:
     virtual ~ParentData() = default;
-    virtual ParentDataKind getParengDataKind() { return parentDataKind; }
+    virtual ParentDataKind getParentDataKind() { return parentDataKind; }
     virtual std::string toString() const {
         return "<none>";
     }

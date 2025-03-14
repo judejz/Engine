@@ -4,9 +4,9 @@
 #include "flutter/lib/rendering/viewport.h"
 
 namespace keels {
-const SemanticsTag RenderViewport::useTwoPaneSemantics = SemanticsTag("RenderViewport.twoPane");
 
-const SemanticsTag RenderViewport::excludeFromScrolling = SemanticsTag("RenderViewport.excludeFromScrolling");
+const SemanticsTag RenderViewport::useTwoPaneSemantics("RenderViewport.twoPane");
+const SemanticsTag RenderViewport::excludeFromScrolling("RenderViewport.excludeFromScrolling");
 
 RenderAbstractViewport* RenderAbstractViewport::maybeOf(RenderObject* object) {
     while (object != nullptr) {
@@ -200,4 +200,178 @@ std::vector<std::shared_ptr<RenderSliver>> RenderViewport::getChildrenInPaintOrd
     }
     return children;
 }
+
+void RenderViewport::setupParentData(const std::shared_ptr<RenderObject>& child) {
+    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::SLIVER_PHYSICAL_CONTAINER) {
+        child->parentData = std::make_shared<SliverPhysicalContainerParentData>();
+    }
+}
+
+void RenderViewport::updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry) {
+    switch (growthDirection) {
+        case GrowthDirection::FORWARD:
+            _maxScrollExtent += childLayoutGeometry.scrollExtent();
+            break;
+        case GrowthDirection::REVERSE:
+            _minScrollExtent -= childLayoutGeometry.scrollExtent();
+            break;
+    }
+
+    if (childLayoutGeometry.hasVisualOverflow()) {
+        _hasVisualOverflow = true;
+    }
+}
+
+void RenderViewport::updateChildLayoutOffset(const RenderSliver& child, double layoutOffset, GrowthDirection growthDirection) {
+    auto childParentData = std::static_pointer_cast<SliverPhysicalParentData>(child.parentData);
+    assert(childParentData && "Invalid parent data type");
+    childParentData->paintOffset = computeAbsolutePaintOffset(child, layoutOffset, growthDirection);
+}
+
+Offset RenderViewport::paintOffsetOf(const RenderSliver& child) {
+    auto childParentData = std::static_pointer_cast<SliverPhysicalParentData>(child.parentData);
+    return childParentData->paintOffset;
+}
+
+double RenderViewport::scrollOffsetOf(const RenderSliver& child, double scrollOffsetWithinChild) {
+    auto constraints = std::static_pointer_cast<const SliverConstraints>(child.constraints());
+    GrowthDirection growthDirection = constraints->growthDirection;
+    switch (growthDirection) {
+        case GrowthDirection::FORWARD: {
+            double scrollOffsetToChild = 0.0;
+            auto current = _center;
+            while (current.get() != &child) {
+                assert(current != nullptr);
+                scrollOffsetToChild += current->getGeometry()->scrollExtent();
+                current = childAfter(current);
+            }
+            return scrollOffsetToChild + scrollOffsetWithinChild;
+        }
+        case GrowthDirection::REVERSE: {
+            double scrollOffsetToChild = 0.0;
+            auto current = childBefore(_center);
+            while (current.get() != &child) {
+                assert(current != nullptr);
+                scrollOffsetToChild += current->getGeometry()->scrollExtent();
+                current = childBefore(current);
+            }
+            return scrollOffsetToChild - scrollOffsetWithinChild;
+        }
+    }
+}
+
+std::vector<std::shared_ptr<RenderSliver>> RenderViewport::getChildrenInHitTestOrder() {
+    std::vector<std::shared_ptr<RenderSliver>> children;
+        auto child = getFirstChild();
+        while (child != nullptr) {
+            children.push_back(child);
+            child = childAfter(child);
+        }
+        return children;
+}
+
+void RenderViewport::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    RenderViewportBase::debugFillProperties(properties);
+    properties->add(std::make_shared<DoubleProperty>("anchor", _anchor));
+}
+
+Size RenderViewport::computeDryLayout(const Constraints& constraints) {
+    // [TODO] debugCheckHasBoundedAxis in debug
+    // assert(debugCheckHasBoundedAxis(axis, constraints));
+    const BoxConstraints& boxRef = static_cast<const BoxConstraints&>(constraints);
+    return boxRef.biggest();
+}
+
+Size RenderViewport::_computeDryLayout(const BoxConstraints& constraints) {
+    return computeDryLayout(constraints);
+}
+
+std::optional<RenderSliver> RenderViewport::adaptChildBefore(std::shared_ptr<RenderSliver> child) {
+    auto result = childBefore(child);
+
+    if (result) {
+        return *result;
+    } else {
+        return std::nullopt;
+    }
+}
+
+std::optional<RenderSliver> RenderViewport::adaptChildAfter(std::shared_ptr<RenderSliver> child) {
+    auto result = childAfter(child);
+
+    if (result) {
+        return *result;
+    } else {
+        return std::nullopt;
+    }
+}
+
+double RenderViewport::_attemptLayout(double mainAxisExtent, double crossAxisExtent, double correctedOffset) {
+    assert(mainAxisExtent >= 0.0 && !std::isnan(mainAxisExtent));
+    assert(std::isfinite(crossAxisExtent) && crossAxisExtent >= 0.0);
+    assert(std::isfinite(correctedOffset));
+
+    _minScrollExtent = _maxScrollExtent = 0.0;
+    _hasVisualOverflow = false;
+
+    // centerOffset is the offset from the leading edge of the RenderViewport
+    // to the zero scroll offset (the line between the forward slivers and the
+    // reverse slivers).
+    const double centerOffset = mainAxisExtent * _anchor - correctedOffset;
+    const double reverseDirectionRemainingPaintExtent = std::clamp(centerOffset, 0.0, mainAxisExtent);
+    const double forwardDirectionRemainingPaintExtent = std::clamp(mainAxisExtent - centerOffset, 0.0, mainAxisExtent);
+
+    _calculatedCacheExtent = (getCacheExtentStyle() == CacheExtentStyle::PIXEL)
+            ? getCacheExtent()
+            : mainAxisExtent * getCacheExtent();
+
+        double fullCacheExtent = mainAxisExtent + 2 * _calculatedCacheExtent.value();
+        double centerCacheOffset = centerOffset + _calculatedCacheExtent.value();
+        double reverseDirectionRemainingCacheExtent = clampDouble(centerCacheOffset, 0.0, fullCacheExtent);
+        double forwardDirectionRemainingCacheExtent = clampDouble(fullCacheExtent - centerCacheOffset, 0.0, fullCacheExtent);
+
+    auto leadingChild = childBefore(_center);
+    if (leadingChild != nullptr) {
+        std::optional<RenderSliver> opt;
+        opt = *leadingChild;
+        const double result = layoutChildSequence(
+            opt,
+            std::max(mainAxisExtent, centerOffset) - mainAxisExtent,
+            0.0,
+            forwardDirectionRemainingPaintExtent,
+            reverseDirectionRemainingPaintExtent,
+            mainAxisExtent,
+            crossAxisExtent,
+            GrowthDirection::REVERSE,
+            [this](RenderSliver child) { 
+                auto childPtr = std::make_shared<RenderSliver>(child);
+                return this->adaptChildBefore(childPtr); 
+            },
+            reverseDirectionRemainingCacheExtent,
+            clampDouble(mainAxisExtent - centerOffset, -_calculatedCacheExtent.value(), 0.0)
+        );
+        if (result != 0.0) return -result;
+    }
+
+    std::optional<RenderSliver> temp_center;
+    temp_center = *_center;
+
+    return layoutChildSequence(
+        temp_center,
+        std::max(0.0, -centerOffset),
+        (leadingChild == nullptr) ? std::min(0.0, -centerOffset) : 0.0,
+        (centerOffset >= mainAxisExtent) ? centerOffset : reverseDirectionRemainingPaintExtent,
+        forwardDirectionRemainingPaintExtent,
+        mainAxisExtent,
+        crossAxisExtent,
+        GrowthDirection::FORWARD,
+        [this](RenderSliver child) { 
+            auto childPtr = std::make_shared<RenderSliver>(child);
+            return this->adaptChildAfter(childPtr); 
+        },
+        forwardDirectionRemainingCacheExtent,
+        clampDouble(centerOffset, -_calculatedCacheExtent.value(), 0.0)
+    );
+}
+
 } // namespace keels

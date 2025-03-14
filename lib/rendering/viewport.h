@@ -236,10 +236,10 @@ public:
     }
 
     void visitChildrenForSemantics(RenderObjectVisitor visitor) override {
-        std::vector<RenderSliver> childrenInPaintOrder = getChildrenInPaintOrder();
-        for (RenderSliver sliver : childrenInPaintOrder) {
-            if (sliver.getGeometry()->visible() || sliver.getGeometry()->cacheExtent() > 0.0) {
-                visitor(std::make_shared<RenderSliver>(sliver));
+        std::vector<std::shared_ptr<RenderSliver>> childrenInPaintOrder = getChildrenInPaintOrder();
+        for (std::shared_ptr<RenderSliver> sliver : childrenInPaintOrder) {
+            if (sliver->getGeometry()->visible() || sliver->getGeometry()->cacheExtent() > 0.0) {
+                visitor(sliver);
             }
         }
     }
@@ -372,16 +372,32 @@ public:
         markNeedsSemanticsUpdate();
     }
 
-    void attach(PipelineOwner* owner) override;
-    void detach() override;
+    void attach(PipelineOwner* owner) override {
+        // [TODO]
+    }
+    void detach() override {
+        // [TODO]
+    }
 
-    double computeMinIntrinsicWidth(double height) override;
+    double computeMinIntrinsicWidth(double height) override {
+        // [TODO]
+        return 0.0;
+    }
 
-    double computeMaxIntrinsicWidth(double height) override;
+    double computeMaxIntrinsicWidth(double height) override {
+        // [TODO]
+        return 0.0;
+    }
 
-    double computeMinIntrinsicHeight(double width) override;
+    double computeMinIntrinsicHeight(double width) override {
+        // [TODO]
+        return 0.0;
+    }
 
-    double computeMaxIntrinsicHeight(double width) override;
+    double computeMaxIntrinsicHeight(double width) override {
+        // [TODO]
+        return 0.0;
+    }
 
     bool isRepaintBoundary() const override {
         return true;
@@ -398,7 +414,8 @@ public:
         }
 
         Rect viewportClip = Rect::fromLTRB(0, 0, RenderBox::getSize().width(), RenderBox::getSize().height());
-        std::shared_ptr<SliverConstraints> constraint = std::static_pointer_cast<SliverConstraints>(child->constraints());
+        auto no_const = std::const_pointer_cast<Constraints>(child->constraints());
+        std::shared_ptr<SliverConstraints> constraint = std::static_pointer_cast<SliverConstraints>(no_const);
         if (constraint->overlap == 0 || !std::isfinite(constraint->viewportMainAxisExtent)) {
             return viewportClip;
         }
@@ -432,30 +449,32 @@ public:
         Axis axis = getAxis();
         assert(axis != Axis{});
 
-        Rect semanticBounds = getSemanticBounds();
-        if (!_calculatedCacheExtent.has_value()) {
-            return semanticBounds;
-        }
+        // [TODO] gmw
+        // Rect semanticBounds = getSemanticBounds();
+        // if (!_calculatedCacheExtent.has_value()) {
+        //     return semanticBounds;
+        // }
 
-        double cacheExtent = _calculatedCacheExtent.value();
-        switch (axis) {
-            case Axis::VERTICAL:
-                return Rect::fromLTRB(
-                    semanticBounds.left,
-                    semanticBounds.top - cacheExtent,
-                    semanticBounds.right,
-                    semanticBounds.bottom + cacheExtent
-                );
-            case Axis::HORIZONTAL:
-                return Rect::fromLTRB(
-                    semanticBounds.left - cacheExtent,
-                    semanticBounds.top,
-                    semanticBounds.right + cacheExtent,
-                    semanticBounds.bottom
-                );
-            default:
-                return semanticBounds;
-        }
+        // double cacheExtent = _calculatedCacheExtent.value();
+        // switch (axis) {
+        //     case Axis::VERTICAL:
+        //         return Rect::fromLTRB(
+        //             semanticBounds.left,
+        //             semanticBounds.top - cacheExtent,
+        //             semanticBounds.right,
+        //             semanticBounds.bottom + cacheExtent
+        //         );
+        //     case Axis::HORIZONTAL:
+        //         return Rect::fromLTRB(
+        //             semanticBounds.left - cacheExtent,
+        //             semanticBounds.top,
+        //             semanticBounds.right + cacheExtent,
+        //             semanticBounds.bottom
+        //         );
+        //     default:
+        //         return semanticBounds;
+        // }
+        return Rect();
     }
 
     void paint(PaintingContext& context, const Offset& offset) override {
@@ -463,22 +482,25 @@ public:
             return;
         }
     
-        if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
-            _clipRectLayer->getLayer() = context.pushClipRect(
-            needsCompositing(),
-            offset,
-            Offset::zero & RenderBox::getSize(),
-            [this](PaintingContext* ctx, const Offset& off) { _paintContents(ctx, off); },
-            getClipBehavior(),
-            _clipRectLayer->getLayer()
-            );
-        } else {
-            _clipRectLayer->setLayer(nullptr);
-            _paintContents(context, offset);
-        }
+        // [TODO] gmw
+        // if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
+        //     _clipRectLayer->getLayer() = context.pushClipRect(
+        //     needsCompositing(),
+        //     offset,
+        //     Offset::zero & RenderBox::getSize(),
+        //     [this](PaintingContext* ctx, const Offset& off) { _paintContents(ctx, off); },
+        //     getClipBehavior(),
+        //     _clipRectLayer->getLayer()
+        //     );
+        // } else {
+        //     _clipRectLayer->setLayer(nullptr);
+        //     _paintContents(context, offset);
+        // }
     }
 
-    void dispose() override;
+    void dispose() override {
+        // [TODO]
+    }
 
     // [TODO]: debug do not support now
     // void debugFillProperties(DiagnosticPropertiesBuilder properties);
@@ -494,13 +516,15 @@ public:
     ) override {
         std::shared_ptr<ViewportOffset> offset = getOffset();
         if (!offset->getAllowImplicitScrolling()) {
-          RenderObject::showOnScreen(descendant, rect, duration, curve);
+            // [TODO] gmw
+        //   RenderObject::showOnScreen(descendant, rect, duration, curve);
           return;
         }
-    
-        std::optional<Rect> newRect = RenderViewportBase::showInViewport(
-            descendant, rect, this, *offset, duration, curve);
-        RenderObject::showOnScreen(std::nullopt, newRect, duration, curve);
+
+        // [TODO] gmw
+        // std::optional<Rect> newRect = RenderViewportBase::showInViewport(
+        //     descendant, rect, this, *offset, duration, curve);
+        // RenderObject::showOnScreen(std::nullopt, newRect, duration, curve);
     }
 
     /// Make (a portion of) the given `descendant` of the given `viewport` fully
@@ -570,7 +594,7 @@ public:
         return targetOffset.rect;
     }
 
-    ~RenderViewportBase() override;
+    virtual ~RenderViewportBase() = default;
 
 protected:
     /// Throws an exception saying that the object does not support returning
@@ -580,7 +604,10 @@ protected:
     /// This is used by [computeMinIntrinsicWidth] et al because viewports do not
     /// generally support returning intrinsic dimensions. See the discussion at
     /// [computeMinIntrinsicWidth].
-    bool debugThrowIfNotCheckingIntrinsics();
+    bool debugThrowIfNotCheckingIntrinsics() {
+        // [TODO]
+        return true;
+    }
 
     /// Determines the size and position of some of the children of the viewport.
     ///
@@ -612,21 +639,28 @@ protected:
     /// Returns the first non-zero [SliverGeometry.scrollOffsetCorrection]
     /// encountered, if any. Otherwise returns 0.0. Typical callers will call this
     /// function repeatedly until it returns 0.0.
-    double layoutChildSequence(std::optional<RenderSliver> child,
+    double layoutChildSequence(std::optional<RenderSliver> &child,
                                double scrollOffset,
                                double overlap,
                                double layoutOffset,
                                double remainingPaintExtent,
                                double mainAxisExtent,
+                               double crossAxisExtent,
                                GrowthDirection growthDirection,
                                std::function<std::optional<RenderSliver>(RenderSliver child)> advance,
                                double remainingCacheExtent,
-                               double cacheOrigin);
+                               double cacheOrigin) {
+                                        // [TODO]
+                                        return 0.0;
+                               }
 
     // [TODO]: debug do not support now
     // void debugPaintSize(PaintingContext& context, const Offset& offset);
 
-    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override;
+    bool hitTestChildren(BoxHitTestResult& result, const Offset& position) override {
+        // [TODO]
+        return true;
+    }
 
     // [TODO]
     // @override
@@ -648,7 +682,10 @@ protected:
     ///  * [paintOffsetOf], which uses the layout offset and growth direction
     ///    computed for the child during layout.
     // [TODO]
-    Offset computeAbsolutePaintOffset(RenderSliver &child, double layoutOffset, GrowthDirection growthDirection);
+    Offset computeAbsolutePaintOffset(const RenderSliver &child, double layoutOffset, GrowthDirection growthDirection) {
+        // [TODO]
+        return Offset::zero;
+    }
 
     // API TO BE IMPLEMENTED BY SUBCLASSES
 
@@ -664,6 +701,21 @@ protected:
     /// the bounds of the viewport.
     virtual bool getHasVisualOverflow() = 0;
 
+    /// Called during [layoutChildSequence] for each child.
+    ///
+    /// Typically used by subclasses to update any out-of-band data, such as the
+    /// max scroll extent, for each child.
+    virtual void updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry) = 0;
+
+    /// Called during [layoutChildSequence] to store the layout offset for the
+    /// given child.
+    ///
+    /// Different subclasses using different representations for their children's
+    /// layout offset (e.g., logical or physical coordinates). This function lets
+    /// subclasses transform the child's layout offset before storing it in the
+    /// child's parent data.
+    virtual void updateChildLayoutOffset(const RenderSliver& child, double layoutOffset, GrowthDirection growthDirection) = 0;
+
     /// The offset at which the given `child` should be painted.
     ///
     /// The returned offset is from the top left corner of the inside of the
@@ -675,7 +727,7 @@ protected:
     ///  * [computeAbsolutePaintOffset], which computes the paint offset from an
     ///    explicit layout offset and growth direction instead of using the values
     ///    computed for the child during layout.
-    virtual Offset paintOffsetOf(RenderSliver &child) = 0;
+    virtual Offset paintOffsetOf(const RenderSliver &child) = 0;
 
     /// Returns the scroll offset within the viewport for the given
     /// `scrollOffsetWithinChild` within the given `child`.
@@ -683,7 +735,7 @@ protected:
     /// The returned value is an estimate that assumes the slivers within the
     /// viewport do not change the layout extent in response to changes in their
     /// scroll offset.
-    virtual double scrollOffsetOf(RenderSliver &child, double scrollOffsetWithinChild) = 0;
+    virtual double scrollOffsetOf(const RenderSliver &child, double scrollOffsetWithinChild) = 0;
 
     /// Returns the total scroll obstruction extent of all slivers in the viewport
     /// before [child].
@@ -691,7 +743,7 @@ protected:
     /// This is the extent by which the actual area in which content can scroll
     /// is reduced. For example, an app bar that is pinned at the top will reduce
     /// the area in which content can actually scroll by the height of the app bar.
-    virtual double maxScrollObstructionExtentBefore(const RenderSliver& child) = 0;
+    virtual double maxScrollObstructionExtentBefore(const RenderSliver &child) = 0;
 
     /// Converts the `parentMainAxisPosition` into the child's coordinate system.
     ///
@@ -732,7 +784,14 @@ protected:
     /// that hit-testing should use.
     ///
     /// This should be the reverse order of [childrenInPaintOrder].
-    virtual std::vector<RenderSliver> getChildrenInHitTestOrder() = 0;
+    virtual std::vector<std::shared_ptr<RenderSliver>> getChildrenInHitTestOrder() = 0;
+
+    /// This value is set during layout based on the [CacheExtentStyle].
+    ///
+    /// When the style is [CacheExtentStyle.viewport], it is the main axis extent
+    /// of the viewport multiplied by the requested cache extent, which is still
+    /// expressed in pixels.
+    std::optional<double> _calculatedCacheExtent;
 
 private:
     void _paintContents(PaintingContext& context, const Offset& offset) {
@@ -750,13 +809,6 @@ private:
     CacheExtentStyle _cacheExtentStyle;
     Clip _clipBehavior;
     LayerHandle<ClipRectLayer>* _clipRectLayer;
-
-    /// This value is set during layout based on the [CacheExtentStyle].
-    ///
-    /// When the style is [CacheExtentStyle.viewport], it is the main axis extent
-    /// of the viewport multiplied by the requested cache extent, which is still
-    /// expressed in pixels.
-    std::optional<double> _calculatedCacheExtent;
 
     // [TODO]
     // void markNeedsLayout();
@@ -856,18 +908,17 @@ public:
 
     bool sizedByParent() const override { return true; }
 
-    // [TODO] below all override RenderViewportBase
     void performLayout() override;
 
     bool getHasVisualOverflow() override { return _hasVisualOverflow; }
 
-    // void updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry);
+    void updateOutOfBandData(GrowthDirection growthDirection, const SliverGeometry& childLayoutGeometry) override;
 
-    // void updateChildLayoutOffset(std::shared_ptr<RenderSliver> child, double layoutOffset, GrowthDirection growthDirection);
+    void updateChildLayoutOffset(const RenderSliver& child, double layoutOffset, GrowthDirection growthDirection) override;
 
-    // Offset paintOffsetOf(std::shared_ptr<RenderSliver> child);
+    Offset paintOffsetOf(const RenderSliver& child) override;
 
-    // double scrollOffsetOf(std::shared_ptr<RenderSliver> child, double scrollOffsetWithinChild);
+    double scrollOffsetOf(const RenderSliver& child, double scrollOffsetWithinChild) override;
 
     double maxScrollObstructionExtentBefore(const RenderSliver& child) override;
 
@@ -881,9 +932,9 @@ public:
 
     std::vector<std::shared_ptr<RenderSliver>> getChildrenInPaintOrder() override;
 
-    // std::vector<std::shared_ptr<RenderSliver>> getChildrenInHitTestOrder();
+    std::vector<std::shared_ptr<RenderSliver>> getChildrenInHitTestOrder() override;
 
-    // void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 protected:
     Size computeDryLayout(const Constraints& constraints) override;
@@ -902,6 +953,9 @@ private:
     bool _hasVisualOverflow = false;
 
     double _attemptLayout(double mainAxisExtent, double crossAxisExtent, double correctedOffset);
+
+    std::optional<RenderSliver> adaptChildBefore(std::shared_ptr<RenderSliver> child);
+    std::optional<RenderSliver> adaptChildAfter(std::shared_ptr<RenderSliver> child);
 };
 
 } // namespace keels

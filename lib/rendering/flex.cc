@@ -158,7 +158,7 @@ void RenderFlex::setClipBehavior(Clip value) {
 // Sets up the parent data for the given child
 // [TODO] should be void setupParentData(RenderBox child) override
 void RenderFlex::setupParentData(const std::shared_ptr<RenderObject>& child) {
-    if (!child->parentData || child->parentData->getType() != "FlexParentData") {
+    if (!child->parentData || child->parentData->getParentDataKind() != ParentDataKind::FLEX) {
         child->parentData = std::make_shared<FlexParentData>();
     }
 }

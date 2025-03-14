@@ -226,6 +226,8 @@ public:
         return ContainerBoxParentData<RenderBox>::toString() + "; flex=" + (flex ? std::to_string(*flex) : "null") + "; fit=" + (fit ? fitToString(*fit) : "null");
     }
 
+    ParentDataKind getParentDataKind() override { return ParentDataKind::FLEX; }
+
     std::string getType() override {
         return "FlexParentData";
     }

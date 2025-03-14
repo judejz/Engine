@@ -987,7 +987,7 @@ private:
 /// when the scroll offset does.
 class SliverLogicalParentData : public ParentData {
 public:
-    ParentDataKind getParengDataKind() override { return ParentDataKind::SLIVER_LOGICAL; }
+    ParentDataKind getParentDataKind() override { return ParentDataKind::SLIVER_LOGICAL; }
     /// The position of the child relative to the zero scroll offset.
     ///
     /// The number of pixels from the zero scroll offset of the parent sliver
@@ -1001,6 +1001,11 @@ public:
     std::optional<double> layoutOffset = std::nullopt;
 
     std::string toString() const override;
+};
+
+class SliverLogicalContainerParentData : public ContainerParentDataMixin<ParentData, RenderBox> {
+    SliverLogicalContainerParentData () = default;
+    virtual ~SliverLogicalContainerParentData () = default;
 };
 
 /// Mixin for [RenderSliver] subclasses that provides some utility functions.
@@ -1142,6 +1147,8 @@ class SliverPhysicalContainerParentData : public ContainerParentDataMixin<Sliver
 public:
     SliverPhysicalContainerParentData() = default;
     ~SliverPhysicalContainerParentData() = default;
+
+    ParentDataKind getParentDataKind() override { return ParentDataKind::SLIVER_PHYSICAL_CONTAINER; }
 };
 
 } // namespace keels

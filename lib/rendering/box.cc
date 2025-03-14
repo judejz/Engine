@@ -375,7 +375,7 @@ RenderBox::RenderBox() :
 
 void RenderBox::setupParentData(const std::shared_ptr<RenderObject>& child) {
     assert(child);
-    if (child->parentData && (child->parentData->getParengDataKind() == ParentDataKind::BOX)) {
+    if (child->parentData && (child->parentData->getParentDataKind() == ParentDataKind::BOX)) {
         child->parentData = std::make_unique<BoxParentData>();
     }
 }
@@ -622,7 +622,7 @@ bool RenderBox::hitTestChildren(BoxHitTestResult& result, const Offset& position
 void RenderBox::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
     assert(child.getParent() == this);
     assert(child.parentData);
-    assert(child.parentData->getParengDataKind() == ParentDataKind::BOX);
+    assert(child.parentData->getParentDataKind() == ParentDataKind::BOX);
     BoxParentData* childParentData = static_cast<BoxParentData*>(child.parentData.get());
     assert(childParentData);
     transform.translate(childParentData->offset.dx(), childParentData->offset.dy());
