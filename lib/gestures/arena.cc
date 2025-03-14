@@ -206,7 +206,7 @@ void GestureArenaManager::_resolveInFavorOf(int pointer, _GestureArena *state,
     assert(!state->isOpen);
     auto mems = _arenas[pointer];
     _arenas.erase(pointer);
-    for (auto rejectedMember : mems->members) {
+    for (auto& rejectedMember : mems->members) {
         if (rejectedMember != member) {
             rejectedMember->rejectGesture(pointer);
         }

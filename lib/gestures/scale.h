@@ -101,7 +101,12 @@ public:
 
 class ScaleGestureRecognizer : public OneSequenceGestureRecognizer {
 public:
-    ScaleGestureRecognizer(std::string debugOwner, std::set<PointerDeviceKind> supportedDevices, AllowedButtonsFilter allowedButtonsFilter, DragStartBehavior dragStartBehavior, bool trackpadScrollCausesScale, Offset trackpadScrollToScaleFactor);
+    ScaleGestureRecognizer(std::optional<std::string> debugOwner = std::nullopt, 
+                           std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
+                           std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt,
+                           DragStartBehavior dragStartBehavior = DragStartBehavior::down,
+                           bool trackpadScrollCausesScale = false,
+                           Offset trackpadScrollToScaleFactor = kDefaultTrackpadScrollToScaleFactor);
 
     int64_t pointerCount() const;
 
@@ -116,10 +121,13 @@ public:
     bool isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event) override;
     void addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) override;
     void handleEvent(std::shared_ptr<PointerEvent>) override;
+    void acceptGesture(int pointer) override;
+    void rejectGesture(int pointer) override;
     void _dispatchOnStartCallbackIfNeeded();
+    void didStopTrackingLastPointer(int pointer) override;
 
 private:
-    _ScaleState _state;
+    _ScaleState _state = _ScaleState::ready;
     std::shared_ptr<Matrix4> _lastTransform;
     Offset _initialFocalPoint;
     std::shared_ptr<Offset> _currentFocalPoint;
@@ -138,8 +146,8 @@ private:
     std::shared_ptr<VelocityTracker> _scaleVelocityTracker;
     Offset _delta;
     std::map<int64_t, std::shared_ptr<_PointerPanZoomData>> _pointerPanZooms;
-    double _initialPanZoomScaleFactor;
-    double _initialPanZoomRotationFactor;
+    double _initialPanZoomScaleFactor = 1;
+    double _initialPanZoomRotationFactor = 0;
     std::shared_ptr<Duration> _initialEventTimestamp;
 
     double _pointerScaleFactor() const;

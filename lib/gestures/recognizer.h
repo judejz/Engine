@@ -87,7 +87,7 @@ protected:
     std::optional<std::string> debugOwner;
     std::optional<DeviceGestureSettings> gestureSettings;
     std::optional<std::set<PointerDeviceKind>> supportedDevices;
-    AllowedButtonsFilter _allowedButtonsFilter;
+    AllowedButtonsFilter _allowedButtonsFilter = _defaultButtonAcceptBehavior;
 
     std::unordered_map<int, PointerDeviceKind> _pointerToKind;
 };
@@ -115,9 +115,8 @@ public:
     virtual std::string debugDescription() const override {
         return "OneSequenceGestureRecognizer";
     }
-    std::optional<GestureArenaTeam> getTeam() const { return _team; }
-
-    void setTeam(std::optional<GestureArenaTeam> team) { _team = team; }
+    std::shared_ptr<GestureArenaTeam> getTeam() const;
+    void setTeam(const std::shared_ptr<GestureArenaTeam>& team);
 
     std::string getType() override { return "OneSequenceGestureRecognizer"; }
 
@@ -136,7 +135,8 @@ protected:
 private:
     std::map<int, std::shared_ptr<GestureArenaEntry>> _entries;
     std::set<int> _trackedPointers;
-    std::optional<GestureArenaTeam> _team{};
+    std::shared_ptr<GestureArenaTeam> _team;
+    PointerRoute _route;
 };
 
 class OffsetPair {
