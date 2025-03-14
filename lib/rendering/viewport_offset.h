@@ -15,6 +15,8 @@
 #include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/rendering/box.h"
 #include "flutter/lib/rendering/object.h"
+#include "flutter/lib/base/duration.h"
+#include "flutter/lib/animation/curves.h"
 
 namespace keels {
 
@@ -218,7 +220,7 @@ public:
     /// [clamp] parameter is ignored by this stub implementation but subclasses
     /// like [ScrollPosition] handle it by adjusting [to] to prevent over or
     /// underscroll.
-    std::future<void> moveTo(
+    virtual std::future<void> moveTo(
         double to,
         std::optional<Duration> duration,
         std::optional<Curve> curve,
@@ -247,7 +249,7 @@ public:
     /// offset's [pixels] value to fulfill such a request.
     virtual bool getAllowImplicitScrolling() const = 0;
 
-    void debugFillDescription(std::vector<std::string>& description) const;
+    virtual void debugFillDescription(std::vector<std::string>& description) const;
 
     std::string toString() const override;
 
