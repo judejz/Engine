@@ -17,6 +17,10 @@ const Offset &TapDownDetails::getLocalPosition() const {
 }
 std::optional<PointerDeviceKind> &TapDownDetails::getKind() { return kind_; }
 
+const std::optional<PointerDeviceKind> &TapDownDetails::getKind() const {
+    return kind_;
+}
+
 TapUpDetails::TapUpDetails(const Offset &globalPosition,
                            std::optional<Offset> localPosition,
                            PointerDeviceKind kind)
