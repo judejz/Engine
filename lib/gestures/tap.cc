@@ -17,6 +17,10 @@ const Offset &TapDownDetails::getLocalPosition() const {
 }
 std::optional<PointerDeviceKind> &TapDownDetails::getKind() { return kind_; }
 
+const std::optional<PointerDeviceKind> &TapDownDetails::getKind() const {
+    return kind_;
+}
+
 TapUpDetails::TapUpDetails(const Offset &globalPosition,
                            std::optional<Offset> localPosition,
                            PointerDeviceKind kind)
@@ -35,7 +39,7 @@ BaseTapGestureRecognizer::BaseTapGestureRecognizer(
     const std::string &debugOwner,
     std::optional<std::set<PointerDeviceKind>> supportedDevices,
     std::optional<AllowedButtonsFilter> allowedButtonsFilter)
-    : PrimaryPointerGestureRecognizer(kPressTimeout, std::nullopt, std::nullopt,
+    : PrimaryPointerGestureRecognizer(kPressTimeout, kTouchSlop, kTouchSlop,
                                       debugOwner, supportedDevices,
                                       allowedButtonsFilter) {}
 
@@ -212,10 +216,8 @@ void TapGestureRecognizer::handleTapDown(
     switch (down->getButtons()) {
     case kPrimaryButton: {
         if (onTapDown) {
-            invokeCallback("onTapDown", [this, details]() -> void {
-                onTapDown(details);
-                return;
-            });
+            invokeCallback("onTapDown",
+                           [this, details]() -> void { onTapDown(details); });
         }
         break;
     }
