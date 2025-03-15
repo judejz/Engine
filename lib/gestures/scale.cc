@@ -468,6 +468,7 @@ void ScaleGestureRecognizer::didStopTrackingLastPointer(int pointer) {
             break;
         case _ScaleState::ready:
             assert(false);  // We should have not seen a pointer yet
+            break;
         case _ScaleState::accepted:
             break;
         case _ScaleState::started:
