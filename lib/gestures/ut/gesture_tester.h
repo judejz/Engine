@@ -17,9 +17,10 @@ public:
     }
 
     void route(std::shared_ptr<PointerEvent> event) {
-        GestureBinding::getInstance().handleEvent(
-            event,
-            HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
+        GestureBinding::getInstance().pointerRouter.route(event);
+        // GestureBinding::getInstance().handleEvent(
+        //     event,
+        //     HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
     }
 
     void async_flushMicrotasks() {
