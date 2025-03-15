@@ -240,6 +240,7 @@ void DragGestureRecognizer::didStopTrackingLastPointer(int pointer) {
     case DragState::POSSIBLE: {
         resolve(GestureDisposition::rejected);
         checkCancel();
+        break;
     }
     case DragState::ACCEPTED: {
         checkEnd(pointer);
@@ -278,6 +279,7 @@ void DragGestureRecognizer::addPointer_(
                 : std::nullopt;
         state_ = DragState::POSSIBLE;
         checkDown();
+        break;
     }
     case DragState::POSSIBLE: {
         break;

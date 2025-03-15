@@ -29,8 +29,9 @@ class TapDownDetails {
   const Offset& getLocalPosition() const;
   /// The kind of the device that initiated the event.
   std::optional<PointerDeviceKind>& getKind();
+  const std::optional<PointerDeviceKind> &getKind() const;
 
- private:
+  private:
   const Offset globalPosition_;
   const Offset localPosition_;
   std::optional<PointerDeviceKind> kind_;
