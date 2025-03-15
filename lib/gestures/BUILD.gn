@@ -110,6 +110,7 @@ if (enable_unittests) {
       "ut/gesture_tester.h",
       "ut/gesture_scale_unittests.cc",
       "ut/gesture_team_unittests.cc",
+      "ut/gesture_tap_unittests.cc",
       "ut/lsq_solver_unittests.cc",
     ]
 

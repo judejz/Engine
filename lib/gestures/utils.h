@@ -3,11 +3,47 @@
 
 #include <chrono>
 #include <thread>
+#include <queue>
 #include <functional>
 #include <atomic>
 #include <memory>
+#include <mutex>
 namespace keels {
-    
+
+class MicrotaskQueue {
+private:
+    std::queue<std::function<void()>> queue;
+    std::mutex mtx;
+    std::condition_variable cv;
+
+public:
+    void schedule(std::function<void()> callback) {
+        std::lock_guard<std::mutex> lock(mtx);
+        queue.push(std::move(callback));
+        cv.notify_one();
+    }
+
+    void flush() {
+        std::unique_lock<std::mutex> lock(mtx);
+        while (!queue.empty()) {
+            auto callback = queue.front();
+            queue.pop();
+            lock.unlock();
+            callback();
+            lock.lock();
+        }
+    }
+
+    void scheduleMicrotask(std::function<void()> callback) {
+        MicrotaskQueue::instance().schedule(std::move(callback));
+    }
+
+    static MicrotaskQueue& instance() {
+        static MicrotaskQueue instance;
+        return instance;
+    }
+};
+
 class Timer {
 public:
     Timer() : running(false) {}
