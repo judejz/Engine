@@ -243,6 +243,10 @@ void PrimaryPointerGestureRecognizer::addAllowedPointer(
             OffsetPair(event.getLocalPosition(), event.getPosition());
         if (deadline.has_value()) {
             _timer = std::make_shared<Timer>();
+            MicrotaskQueue::instance().scheduleTimerMicrotask([this, event]() {
+                didExceedDeadlineWithEvent(
+                    std::make_shared<PointerDownEvent>(event));
+            });
         }
     }
 }
