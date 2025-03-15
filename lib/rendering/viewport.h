@@ -493,20 +493,17 @@ public:
             return;
         }
     
-        // [TODO] gmw
-        // if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
-        //     _clipRectLayer->getLayer() = context.pushClipRect(
-        //     this->needsCompositing(),
-        //     offset,
-        //     Offset::zero & RenderBox::getSize(),
-        //     [this](PaintingContext* ctx, const Offset& off) { _paintContents(ctx, off); },
-        //     getClipBehavior(),
-        //     _clipRectLayer->getLayer()
-        //     );
-        // } else {
-        //     _clipRectLayer->setLayer(nullptr);
-        //     _paintContents(context, offset);
-        // }
+        if (getHasVisualOverflow() && getClipBehavior() != Clip::NONE) {
+            _clipRectLayer.setLayer(context.pushClipRect(this->needsCompositing(),
+                                                        offset,
+                                                        Offset::zero & RenderBox::getSize(),
+                                                        [this](PaintingContext &ctx, const Offset& off) { _paintContents(ctx, off); },
+                                                        getClipBehavior(),
+                                                        _clipRectLayer.getLayer()));
+        } else {
+            _clipRectLayer.setLayer(nullptr);
+            _paintContents(context, offset);
+        }
     }
 
     void dispose() override {
@@ -527,15 +524,14 @@ public:
     ) override {
         std::shared_ptr<ViewportOffset> offset = getOffset();
         if (!offset->getAllowImplicitScrolling()) {
-            // [TODO] gmw
-        //   RenderObject::showOnScreen(descendant, rect, duration, curve);
-          return;
+            RenderObject::showOnScreen(descendant, rect, duration, curve);
+            return;
         }
 
-        // [TODO] gmw
-        // std::optional<Rect> newRect = RenderViewportBase::showInViewport(
-        //     descendant, rect, this, *offset, duration, curve);
-        // RenderObject::showOnScreen(std::nullopt, newRect, duration, curve);
+        std::optional<RenderObject> descendantOptional = std::make_optional<RenderObject>(*descendant);
+        std::optional<Rect> newRect = RenderViewportBase::showInViewport(
+            descendantOptional, rect, *this, *offset, duration, curve);
+        RenderObject::showOnScreen(nullptr, newRect, duration, curve);
     }
 
     /// Make (a portion of) the given `descendant` of the given `viewport` fully
@@ -806,9 +802,9 @@ protected:
 
 private:
     void _paintContents(PaintingContext& context, const Offset& offset) {
-        for (RenderSliver* child : getChildrenInPaintOrder()) {
+        for (auto &child : getChildrenInPaintOrder()) {
             if (child->getGeometry() && child->getGeometry()->visible()) {
-                context.paintChild(child, offset + paintOffsetOf(child));
+                context.paintChild(*child, offset + paintOffsetOf(*child));
             }
         }
     }
@@ -819,7 +815,7 @@ private:
     double _cacheExtent;
     CacheExtentStyle _cacheExtentStyle;
     Clip _clipBehavior;
-    LayerHandle<ClipRectLayer>* _clipRectLayer;
+    LayerHandle<ClipRectLayer> _clipRectLayer;
 
     // [TODO]
     // void markNeedsLayout();
