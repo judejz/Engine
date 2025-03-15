@@ -1,6 +1,7 @@
 #ifndef FLUTTER_LIB__UT_GESTURES_TESTER_H_
 #define FLUTTER_LIB__UT_GESTURES_TESTER_H_
-#include "gesture_binding.h"
+#include "flutter/lib/gestures/gesture_binding.h"
+#include "flutter/lib/gestures/utils.h"
 
 namespace keels {
 namespace testing {
@@ -17,14 +18,11 @@ public:
     }
 
     void route(std::shared_ptr<PointerEvent> event) {
-        GestureBinding::getInstance().handleEvent(
-            event,
-            HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
+        GestureBinding::getInstance().pointerRouter.route(event);
+        MicrotaskQueue::instance().flush();
     }
 
-    void async_flushMicrotasks() {
-        // TODO : Implement async method
-    }
+    void async_flushMicrotasks() { MicrotaskQueue::instance().flush(); }
 };
 } // namespace testing
 } // namespace keels
