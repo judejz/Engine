@@ -795,14 +795,18 @@ void Image::dispose() {
     onDispose.value()(*this);
   }
   _disposed = true;
+  auto image_ptr = _image;
   auto it =
-      std::find(_image->_handles.begin(), _image->_handles.end(), std::shared_ptr<Image>(this));
-  assert(it != _image->_handles.end());
-  _image->_handles.erase(*it);
+      std::find_if(_image->_handles.begin(), _image->_handles.end(), [this](const std::shared_ptr<Image>& ptr) {
+        return ptr.get() == this;
+      });
+      if (it != image_ptr->_handles.end()) {
+        image_ptr->_handles.erase(it);
+      }
 
-  if (_image->_handles.empty()) {
-    _image->dispose();
-  }
+      if (image_ptr && image_ptr->_handles.empty()) {
+        image_ptr->dispose();
+      }
 }
 
 bool Image::debugDisposed() const {
