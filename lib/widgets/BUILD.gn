@@ -7,12 +7,18 @@ import("//flutter/testing/testing.gni")
 
 source_set("widgets") {
   sources = [
+    "framework.h",
     "gesture_detector.cc",
     "gesture_detector.h",
+    "notification_listener.cc",
+    "notification_listener.h",
+    "page_storage.cc",
+    "page_storage.h",
     "scroll_metrics.h",
     "scroll_metrics.cc",
     "scrollable.h",
     "scrollable.cc",
+    "scroll_notification.h",
     "scroll_position.h",
     "scroll_position.cc",
     "scroll_physics.h",
