@@ -52,6 +52,12 @@ std::shared_ptr<OutlinedBorder> BeveledRectangleBorder::copyWith(const BorderSid
     return std::make_shared<BeveledRectangleBorder>(side, borderRadius_);
 }
 
+std::shared_ptr<OutlinedBorder> BeveledRectangleBorder::copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> borderRadius) {
+    auto sd = side.value_or(side_);
+    auto br = borderRadius.value_or(borderRadius_);
+    return std::make_shared<BeveledRectangleBorder>(sd, br);
+}
+
 fml::RefPtr<Path> BeveledRectangleBorder::getPath(const RRect& rrect) const {
     Offset centerLeft(rrect.left, rrect.center().dy());
     Offset centerRight(rrect.right, rrect.center().dy());

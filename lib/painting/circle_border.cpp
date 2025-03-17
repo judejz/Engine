@@ -47,6 +47,12 @@ std::shared_ptr<OutlinedBorder> CircleBorder::copyWith(const BorderSide& side) {
     return std::make_shared<CircleBorder>(side, eccentricity_);
 }
 
+std::shared_ptr<OutlinedBorder> CircleBorder::copyWith(std::optional<BorderSide> side, std::optional<double> eccentricity) {
+    auto sd = side.value_or(side_);
+    auto ec = eccentricity.value_or(eccentricity_);
+    return std::make_shared<CircleBorder>(sd, ec);
+}
+
 Rect CircleBorder::adjustRect(const Rect& rect) const {
     if (eccentricity_ == 0.0 || rect.width() == rect.height()) {
         return Rect::fromCircle(rect.center(), rect.shortestSide() / 2.0);

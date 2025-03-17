@@ -10,24 +10,9 @@
 #include <algorithm>
 #include <memory>
 
-#include "imageProvider.h"
+#include "flutter/lib/painting/imageProvider.h"
 
 namespace keels {
-class AssetBundle {
-public:
-    virtual ~AssetBundle() = default;
-    virtual std::future<std::vector<uint8_t>> load(const std::string& key) = 0;
-};
-
-class AssetBundleImageKey {
-public:
-    AssetBundleImageKey(std::shared_ptr<AssetBundle> bundle, const std::string& name, double scale)
-        : bundle(bundle), name(name), scale(scale) {}
-
-    std::shared_ptr<AssetBundle> bundle;
-    std::string name;
-    double scale;
-};
 
 class AssetMetadata {
 public:
