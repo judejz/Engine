@@ -102,11 +102,11 @@ public:
 class FakeEventReportingImageStreamCompleter : public ImageStreamCompleter {
 public:
     FakeEventReportingImageStreamCompleter(
-        std::function<Error(std::function<Error(const ImageChunkEvent &)>)>
+        std::function<void(std::function<void(const ImageChunkEvent &)>)>
             chunkEvents = nullptr) {
         if (chunkEvents) {
-            chunkEvents([this](const ImageChunkEvent &event) -> Error {
-                return this->reportImageChunkEvent(event);
+            chunkEvents([this](const ImageChunkEvent &event)  {
+                this->reportImageChunkEvent(event);
             });
         }
     }
@@ -164,7 +164,6 @@ TEST_F(ImageStreamCompleterTest,
     int listenerCallCount = 0;
     auto processImage = [&](const ImageInfo &image, bool synchronousCall) {
         listenerCallCount++;
-        return Error();
     };
     imageStream.addListener(ImageStreamListener(make_wrapper(processImage)));
     idle();
@@ -184,7 +183,6 @@ TEST_F(ImageStreamCompleterTest,
     ImageListener listener =
         make_wrapper([&](const ImageInfo &image, bool synchronousCall) {
             listenerCallCount++;
-            return Error();
         });
     imageStream.addListener(ImageStreamListener(listener));
     idle();
@@ -211,7 +209,6 @@ TEST_F(ImageStreamCompleterTest, DecodingDoesNotCrashWhenDisposed) {
     ImageListener listener =
         make_wrapper([&](const ImageInfo &image, bool synchronousCall) {
             listenerCallCount++;
-            return Error();
         });
     ImageStreamListener streamListener(listener);
     imageStream.addListener(streamListener);
@@ -231,31 +228,28 @@ TEST_F(ImageStreamCompleterTest,
        ChunkEventsOfBaseImageStreamCompleterAreDelivered) {
     std::vector<ImageChunkEvent> chunkEvents;
     // Use a shared_ptr and a weak_ptr to manage the lifetime of the lambda.
-    std::shared_ptr<std::function<Error(const ImageChunkEvent &)>> onChunk =
-        std::make_shared<std::function<Error(const ImageChunkEvent &)>>(
-            [&](const ImageChunkEvent &event) -> Error {
+    std::shared_ptr<std::function<void(const ImageChunkEvent &)>> onChunk =
+        std::make_shared<std::function<void(const ImageChunkEvent &)>>(
+            [&](const ImageChunkEvent &event)  {
                 chunkEvents.push_back(event);
-                return Error::Code::OK;
             });
 
     FakeEventReportingImageStreamCompleter imageStream(
         [&, weak_onChunk =
-                std::weak_ptr<std::function<Error(const ImageChunkEvent &)>>(
+                std::weak_ptr<std::function<void(const ImageChunkEvent &)>>(
                     onChunk)](
-            std::function<Error(const ImageChunkEvent &)> callback) {
+            std::function<void(const ImageChunkEvent &)> callback) {
             if (auto shared_onChunk = weak_onChunk.lock()) {
                 *shared_onChunk = callback;
             }
-            return Error::Code::OK;
         });
 
     imageStream.addListener(ImageStreamListener(
         make_wrapper([&](const ImageInfo &image,
-                         bool synchronousCall) -> Error { return Error(); }),
+                         bool synchronousCall) { }),
         make_wrapper(
-            [&](const ImageChunkEvent &event) -> Error { // onChunk lambda
+            [&](const ImageChunkEvent &event)  { // onChunk lambda
                 chunkEvents.push_back(event);
-                return Error();
             })));
 
     // Simulate adding chunk events.
@@ -277,22 +271,20 @@ TEST_F(ImageStreamCompleterTest,
        ChunkEventsOfBaseImageStreamCompleterAreNotBuffered) {
     std::vector<ImageChunkEvent> chunkEvents;
     // Use a shared_ptr and a weak_ptr to manage the lifetime of the lambda.
-    std::shared_ptr<std::function<Error(const ImageChunkEvent &)>> onChunk =
-        std::make_shared<std::function<Error(const ImageChunkEvent &)>>(
-            [&](const ImageChunkEvent &event) -> Error {
+    std::shared_ptr<std::function<void(const ImageChunkEvent &)>> onChunk =
+        std::make_shared<std::function<void(const ImageChunkEvent &)>>(
+            [&](const ImageChunkEvent &event) {
                 chunkEvents.push_back(event);
-                return Error::Code::OK;
             });
 
     FakeEventReportingImageStreamCompleter imageStream(
         [&, weak_onChunk =
-                std::weak_ptr<std::function<Error(const ImageChunkEvent &)>>(
+                std::weak_ptr<std::function<void(const ImageChunkEvent &)>>(
                     onChunk)](
-            std::function<Error(const ImageChunkEvent &)> callback) {
+            std::function<void(const ImageChunkEvent &)> callback) {
             if (auto shared_onChunk = weak_onChunk.lock()) {
                 *shared_onChunk = callback;
             }
-            return Error::Code::OK;
         });
 
     // Simulate adding chunk events *before* adding the listener.
@@ -303,11 +295,10 @@ TEST_F(ImageStreamCompleterTest,
 
     imageStream.addListener(ImageStreamListener(
         make_wrapper([&](const ImageInfo &image,
-                         bool synchronousCall) -> Error { return Error(); }),
+                         bool synchronousCall)  { }),
         make_wrapper(
-            [&](const ImageChunkEvent &event) -> Error { // onChunk lambda
+            [&](const ImageChunkEvent &event)  { // onChunk lambda
                 chunkEvents.push_back(event);
-                return Error();
             })));
 
     if (auto shared_onChunk = onChunk) {
@@ -335,33 +326,30 @@ TEST_F(ImageStreamCompleterTest,
 
     // Use a shared_ptr and a weak_ptr to manage the lifetime of the chunk event
     // handler lambda.
-    std::shared_ptr<std::function<Error(const ImageChunkEvent &)>> onChunk =
-        std::make_shared<std::function<Error(const ImageChunkEvent &)>>(
-            [&](const ImageChunkEvent &event) -> Error {
+    std::shared_ptr<std::function<void(const ImageChunkEvent &)>> onChunk =
+        std::make_shared<std::function<void(const ImageChunkEvent &)>>(
+            [&](const ImageChunkEvent &event)  {
                 chunkEvents.push_back(event);
-                return Error::Code::OK;
             });
 
     MultiFrameImageStreamCompleter imageStream(
         codecFuture, 1.0, "",
         [&, weak_onChunk =
-                std::weak_ptr<std::function<Error(const ImageChunkEvent &)>>(
+                std::weak_ptr<std::function<void(const ImageChunkEvent &)>>(
                     onChunk)](
-            std::function<Error(const ImageChunkEvent &)> callback) {
+            std::function<void(const ImageChunkEvent &)> callback) {
             // Capture the callback in the onChunk lambda.
             if (auto shared_onChunk = weak_onChunk.lock()) {
                 *shared_onChunk = callback;
             }
-            return Error::Code::OK;
         });
 
     imageStream.addListener(ImageStreamListener(
         make_wrapper([&](const ImageInfo &image,
-                         bool synchronousCall) -> Error { return Error(); }),
+                         bool synchronousCall)  { }),
         make_wrapper(
-            [&](const ImageChunkEvent &event) -> Error { // onChunk lambda
+            [&](const ImageChunkEvent &event)  { // onChunk lambda
                 chunkEvents.push_back(event);
-                return Error();
             })));
     idle();
 

@@ -73,33 +73,6 @@ private:
     std::string debugLabel_;
 };
 
-// Simple Error class (Error)
-class Error {
-public:
-  enum class Code {
-    OK,
-    INVALID_ARGUMENT,
-    STATE_ERROR,
-    // ... other error codes ...
-    UNKNOWN
-  };
-
-  Error(Code code = Code::OK, const std::string& message = "") : code_(code), message_(message) {}
-
-  Code code() const { return code_; }
-  const std::string& message() const { return message_; }
-
-  bool operator==(const Error& other) const {
-    return code_ == other.code_ && message_ == other.message_;
-  }
-  bool operator!=(const Error& other) const{
-    return !(*this == other);
-  }
-private:
-  Code code_;
-  std::string message_;
-};
-
 // Forward declarations
 class ImageChunkEvent;
 class ImageStream;
@@ -108,9 +81,9 @@ class ImageStreamCompleterHandle;
 class OneFrameImageStreamCompleter;
 class MultiFrameImageStreamCompleter;
 
-using ImageListener = FunctionWrapper<Error(const ImageInfo&, bool)>;
-using ImageChunkListener = FunctionWrapper<Error(const ImageChunkEvent&)>;
-using ImageErrorListener = FunctionWrapper<Error(Error::Code, const std::optional<std::string>&)>;
+using ImageListener = FunctionWrapper<void(const ImageInfo&, bool)>;
+using ImageChunkListener = FunctionWrapper<void(const ImageChunkEvent&)>;
+using ImageErrorListener = FunctionWrapper<void(std::string, const std::optional<std::string>&)>;
 
 // @immutable  Annotation in Dart, indicating that the class is immutable.  In C++, we simulate this with const member functions.
 class ImageStreamListener {
@@ -125,15 +98,15 @@ public:
     FunctionId chunkId() const { return onChunk_.id(); }
     FunctionId errorId() const { return onError_.id(); }
 
-    Error callImage(const ImageInfo& image, bool synchronousCall) const {
-        return onImage_(image, synchronousCall);
+    void callImage(const ImageInfo& image, bool synchronousCall) const {
+        onImage_(image, synchronousCall);
     }
 
-    Error callChunk(const ImageChunkEvent& event) const {
-        return onChunk_(event);
+    void callChunk(const ImageChunkEvent& event) const {
+        onChunk_(event);
     }
 
-    Error callError(Error::Code ec, const std::optional<std::string>& stackTrace) const {
+    void callError(std::string ec, const std::optional<std::string>& stackTrace) const {
         return onError_(ec, stackTrace);
     }
 
@@ -166,11 +139,11 @@ public:
         // assert(expectedTotalBytes == null || expectedTotalBytes >= 0);
         if (!(cumulativeBytesLoaded >= 0)) {
             //throw std::invalid_argument("cumulativeBytesLoaded must be >= 0");
-            Error(Error::Code::INVALID_ARGUMENT, "cumulativeBytesLoaded must be >= 0");
+            std::cerr << "cumulativeBytesLoaded must be >= 0" << std::endl;
         }
         if (expectedTotalBytes.has_value() && !(expectedTotalBytes.value() >= 0)) {
             //throw std::invalid_argument("expectedTotalBytes must be >= 0 if provided");
-            Error(Error::Code::INVALID_ARGUMENT, "expectedTotalBytes must be >= 0 if provided");
+            std::cerr << "expectedTotalBytes must be >= 0 if provided" << std::endl ;
         }
     }
 
@@ -283,19 +256,19 @@ public:
     virtual void addEphemeralErrorListener(ImageErrorListener listener);
 
     // ImageStreamCompleterHandle keepAlive()
-    ImageStreamCompleterHandle keepAlive();
+    std::shared_ptr<ImageStreamCompleterHandle> keepAlive();
 
     // void removeListener(ImageStreamListener listener)
     virtual void removeListener(const ImageStreamListener& listener);
 
     // void setImage(ImageInfo image)
-    Error setImage(const ImageInfo& image);
+    void setImage(const ImageInfo& image);
 
     // void reportError
-    Error reportError(const std::string& context, Error::Code ec, const std::optional<std::string>& stack = std::nullopt, bool silent = false);
+    void reportError(const std::string& context,  std::string ec, const std::optional<std::string>& stack = std::nullopt, bool silent = false);
 
     // void reportImageChunkEvent(ImageChunkEvent event)
-    Error reportImageChunkEvent(const ImageChunkEvent& event);
+    void reportImageChunkEvent(const ImageChunkEvent& event);
 
    //void addOnLastListenerRemovedCallback(VoidCallback callback)
    void addOnLastListenerRemovedCallback(std::function<void()> callback) {
@@ -342,7 +315,7 @@ public:
     //ImageInfo? _currentImage;
     std::shared_ptr<ImageInfo> _currentImage;
     //void _checkDisposed()
-    Error _checkDisposed();
+    void _checkDisposed();
     //final List<VoidCallback> _onLastListenerRemovedCallbacks = <VoidCallback>[];
     std::vector<std::function<void()>> _onLastListenerRemovedCallbacks;
     //List<ImageStreamListener> _listeners = <ImageStreamListener>[];
@@ -350,7 +323,7 @@ public:
     //List<ImageErrorListener> _ephemeralErrorListeners = <ImageErrorListener>[];
     std::vector<ImageErrorListener> _ephemeralErrorListeners;
     //FlutterErrorDetails? _currentError; // Simplified to std::optional<std::exception>
-    std::optional<Error> _currentError;
+    std::optional<std::string> _currentError;
     //bool _hadAtLeastOneListener = false;
     bool _hadAtLeastOneListener = false;
     //bool _addingInitialListeners = false;
@@ -367,7 +340,7 @@ public:
 class OneFrameImageStreamCompleter : public ImageStreamCompleter {
 public:
     // OneFrameImageStreamCompleter(Future<ImageInfo> image, { InformationCollector? informationCollector })
-    OneFrameImageStreamCompleter(std::function<Error(std::function<Error(ImageInfo)>)> getImage, std::function<Error(const std::string&)> informationCollector = nullptr);
+    OneFrameImageStreamCompleter(std::function<void(std::function<void(ImageInfo)>)> getImage, std::function<void(const std::string&)> informationCollector = nullptr);
 };
 
 // class MultiFrameImageStreamCompleter extends ImageStreamCompleter
@@ -384,8 +357,8 @@ public:
         std::future<fml::RefPtr<keels::Codec>>& codec,
         double scale,
         const std::string& debugLabel = "",
-        std::function<Error(std::function<Error(const ImageChunkEvent&)>)> chunkEvents = nullptr,
-        std::function<Error(const std::string&)> informationCollector = nullptr
+        std::function<void(std::function<void(const ImageChunkEvent&)>)> chunkEvents = nullptr,
+        std::function<void(const std::string&)> informationCollector = nullptr
     );
 
     // Destructor
@@ -409,7 +382,7 @@ private:
     double _scale;
 
     // final InformationCollector? _informationCollector;
-    std::function<Error(const std::string&)> _informationCollector;
+    std::function<void(const std::string&)> _informationCollector;
 
     // ui.FrameInfo? _nextFrame;
     std::unique_ptr<FrameInfo> _nextFrame;
@@ -434,10 +407,10 @@ private:
     bool _frameCallbackScheduled = false;
 
     // void _handleCodecReady(ui.Codec codec)
-    Error _handleCodecReady(fml::RefPtr<Codec> codec);
+    void _handleCodecReady(fml::RefPtr<Codec> codec);
 
     // void _handleAppFrame(Duration timestamp)
-    Error _handleAppFrame(::keels::Duration timestamp);
+    void _handleAppFrame(::keels::Duration timestamp);
 
     // bool _isFirstFrame()
     bool _isFirstFrame() const;
@@ -446,13 +419,13 @@ private:
     bool _hasFrameDurationPassed(::keels::Duration timestamp) const;
 
     // Future<void> _decodeNextFrameAndSchedule()
-    Error _decodeNextFrameAndSchedule();
+    void _decodeNextFrameAndSchedule();
 
     // void _scheduleAppFrame()
-    Error _scheduleAppFrame();
+    void _scheduleAppFrame();
 
     // void _emitFrame(ImageInfo imageInfo)
-    Error _emitFrame(const ImageInfo& imageInfo);
+    void _emitFrame(const ImageInfo& imageInfo);
 };
 
 } // namespace keels

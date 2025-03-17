@@ -169,7 +169,7 @@ if (enable_unittests) {
       "text_scalar_unittests.cc",
       "notched_shapes_unittests.cc",
       "image_stream_unittestes.cc",
-      #"image_cache_unittests.cc"
+      "image_cache_unittests.cc"
     ]
 
     deps = [
