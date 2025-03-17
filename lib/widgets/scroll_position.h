@@ -17,6 +17,8 @@
 #include "flutter/lib/physics/tolerance.h"
 #include "flutter/lib/physics/utils.h"
 #include "flutter/lib/painting/matrix_utils.h"
+#include "flutter/lib/widgets/notification_listener.h"
+#include "flutter/lib/widgets/scroll_notification.h"
 
 namespace keels {
 /// The policy to use when applying the `alignment` parameter of
@@ -695,6 +697,44 @@ private:
 
     ScrollPositionAlignmentPolicy _maybeFlipAlignment(ScrollPositionAlignmentPolicy alignmentPolicy);
     ScrollPositionAlignmentPolicy _applyAxisDirectionToAlignmentPolicy(ScrollPositionAlignmentPolicy alignmentPolicy);
+};
+
+/// Notification that the scrollable widget's [ScrollMetrics] have changed.
+///
+/// An object implementing this notification is created when the scroll metrics
+/// of a scrollable widget change.
+class ScrollMetricsNotification : ViewportNotificationMixin<Notification> {
+public:
+    /// Creates a notification that the scrollable widget's [ScrollMetrics] have
+    /// changed.
+    ScrollMetricsNotification(
+        const ScrollMetrics& metrics
+        // [TODO] support BuildContext
+        // const BuildContext& context
+    );
+
+    /// Description of a scrollable widget's [ScrollMetrics].
+    const ScrollMetrics& metrics;
+
+    /// The build context of the widget that fired this notification.
+    ///
+    /// This can be used to find the scrollable widget's render objects to
+    /// determine the size of the viewport, for instance.
+    // [TODO] support BuildContext
+    // const BuildContext& context;
+
+    /// Convert this notification to a [ScrollNotification].
+    ///
+    /// This allows it to be used with [ScrollNotificationPredicate]s.
+    // [TODO] support ScrollUpdateNotification
+    // ScrollUpdateNotification asScrollUpdate() const;
+
+    /// Fills the description list with debug information.
+    ///
+    /// Overrides the base class method to add metrics information.
+    void debugFillDescription(std::vector<std::string>& description) const override;
+
+    virtual ~ScrollMetricsNotification() = default;
 };
 } // namespace keels
 #endif // FLUTTER_LIB_WIDGETS_SCROLL_POSITION_H
