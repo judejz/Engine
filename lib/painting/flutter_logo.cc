@@ -73,22 +73,34 @@ std::shared_ptr<FlutterLogoDecoration> FlutterLogoDecoration::lerp(
   if (b == nullptr) {
     return std::make_shared<FlutterLogoDecoration>(
         a->textColor, a->style,
-        *static_cast<EdgeInsets*>((b->margin * t).get()), a->_position,
+        *static_cast<EdgeInsets*>((a->margin * t).get()), a->_position,
         a->_opacity * clampDouble(1.0 - t, 0.0, 1.0));
   }
   if (t == 0.0) {
-    return std::make_shared<FlutterLogoDecoration>(*a);
+    return a;
   }
   if (t == 1.0) {
-    return std::make_shared<FlutterLogoDecoration>(*b);
+    return b;
   }
+
+  std::optional<Color> textColorTmp =
+      Color::lerp(&(a->textColor), &(b->textColor), t);
+  Color textColorValue = textColorTmp.value_or(a->textColor);
+  FlutterLogoStyle styleValue = (t < 0.5) ? a->style : b->style;
+  std::shared_ptr<EdgeInsetsGeometry> marginTmp =
+      EdgeInsets::lerp(std::make_shared<EdgeInsets>(a->margin),
+                       std::make_shared<EdgeInsets>(b->margin), t);
+
+  EdgeInsets marginValue = EdgeInsets::zero;
+  if (marginTmp) {
+    marginValue = *static_cast<EdgeInsets*>(marginTmp.get());
+  }
+  double positionValue = a->_position + (b->_position - a->_position) * t;
+  double opacityValue =
+      clampDouble(a->_opacity + (b->_opacity - a->_opacity) * t, 0.0, 1.0);
+
   return std::make_shared<FlutterLogoDecoration>(
-      *Color::lerp(&(a->textColor), &(b->textColor), t),
-      (t < 0.5) ? a->style : b->style,
-      *EdgeInsets::lerp(std::make_shared<EdgeInsets>(a->margin),
-                        std::make_shared<EdgeInsets>(b->margin), t),
-      a->_position + (b->_position - a->_position) * t,
-      clampDouble(a->_opacity + (b->_opacity - a->_opacity) * t, 0.0, 1.0));
+      textColorValue, styleValue, marginValue, positionValue, opacityValue);
 }
 
 std::shared_ptr<Decoration> FlutterLogoDecoration::lerpFrom(
@@ -97,14 +109,17 @@ std::shared_ptr<Decoration> FlutterLogoDecoration::lerpFrom(
   assert(debugAssertIsValid());
   if (a == nullptr) {
     assert(a == nullptr);
-    return lerp(nullptr, shared_from_this(), t);
+    return lerp(
+        nullptr,
+        std::static_pointer_cast<FlutterLogoDecoration>(shared_from_this()), t);
   }
   if (a->getType() == DecorationType::FLUTTER_LOGO_DECORATION) {
     FlutterLogoDecoration a_flutter_logo =
         *static_cast<FlutterLogoDecoration*>(a.get());
     assert(a_flutter_logo.debugAssertIsValid());
-    return lerp(std::make_shared<FlutterLogoDecoration>(a_flutter_logo),
-                shared_from_this(), t);
+    return lerp(
+        std::make_shared<FlutterLogoDecoration>(a_flutter_logo),
+        std::static_pointer_cast<FlutterLogoDecoration>(shared_from_this()), t);
   }
   return Decoration::lerpFrom(a, t);
 }
@@ -115,14 +130,17 @@ std::shared_ptr<Decoration> FlutterLogoDecoration::lerpTo(
   assert(debugAssertIsValid());
   if (b == nullptr) {
     assert(b == nullptr);
-    return lerp(shared_from_this(), nullptr, t);
+    return lerp(
+        std::static_pointer_cast<FlutterLogoDecoration>(shared_from_this()),
+        nullptr, t);
   }
   if (b->getType() == DecorationType::FLUTTER_LOGO_DECORATION) {
     FlutterLogoDecoration b_flutter_logo =
         *static_cast<FlutterLogoDecoration*>(b.get());
     assert(b_flutter_logo.debugAssertIsValid());
-    return lerp(shared_from_this(),
-                std::make_shared<FlutterLogoDecoration>(b_flutter_logo), t);
+    return lerp(
+        std::static_pointer_cast<FlutterLogoDecoration>(shared_from_this()),
+        std::make_shared<FlutterLogoDecoration>(b_flutter_logo), t);
   }
   return Decoration::lerpTo(b, t);
 }
@@ -178,7 +196,7 @@ size_t FlutterLogoDecoration::getHashCode() const {
 
 void FlutterLogoDecoration::debugFillProperties(
     DiagnosticPropertiesBuilder& properties) {
-  // TODO FIXME  暂无方法
+  // TODO FIXME  暂无方法调用
   // Decoration::debugFillProperties(properties);
   // properties.add(ColorProperty("textColor", textColor));
   // properties.add(EnumProperty<FlutterLogoStyle>("style", style));

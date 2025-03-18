@@ -24,7 +24,7 @@ std::shared_ptr<ShapeDecoration> ShapeDecoration::fromBoxDecoration(
   switch (source.shape()) {
     case BoxShape::circle:
       if (source.border()) {
-        assert(!source.border()->isUniform());
+        assert(source.border()->isUniform());
         shape = std::make_shared<CircleBorder>(source.border()->getTop());
       } else {
         shape = std::make_shared<CircleBorder>();
@@ -105,12 +105,15 @@ std::shared_ptr<ShapeDecoration> ShapeDecoration::lerp(
           : nullptr,
         t);
 
-    lerpShadows =
-        BoxShadow::lerpList(a->shadows.value_or(std::vector<BoxShadow>()),
-                            b ? b->shadows.value_or(std::vector<BoxShadow>())
-                              : std::vector<BoxShadow>(),
-                            t);
-
+    if ((a->shadows != std::nullopt) || (b && (b->shadows != std::nullopt))) {
+      lerpShadows = BoxShadow::lerpList(
+          a->shadows.has_value() ? a->shadows.value()
+                                 : std::vector<BoxShadow>(),
+          b ? (b->shadows.has_value() ? b->shadows.value()
+                                      : std::vector<BoxShadow>())
+            : std::vector<BoxShadow>(),
+          t);
+    }
     lerpShape = ShapeBorder::lerp(a->shape, b ? b->shape : nullptr, t);
 
   } else if (b) {
@@ -126,33 +129,43 @@ std::shared_ptr<ShapeDecoration> ShapeDecoration::lerp(
             : nullptr,
         t);
 
-    lerpShadows =
-        BoxShadow::lerpList(std::vector<BoxShadow>(),
-                            b ? b->shadows.value_or(std::vector<BoxShadow>())
-                              : std::vector<BoxShadow>(),
-                            t);
-
+    if (b && (b->shadows != std::nullopt)) {
+      lerpShadows =
+          BoxShadow::lerpList(std::vector<BoxShadow>(),
+                              b ? b->shadows.value_or(std::vector<BoxShadow>())
+                                : std::vector<BoxShadow>(),
+                              t);
+    }
     lerpShape = ShapeBorder::lerp(nullptr, b->shape, t);
   }
 
   lerpImageOpt = lerpImage ? std::make_optional<DecorationImage>(*lerpImage)
                            : std::nullopt;
 
-  return std::make_shared<ShapeDecoration>(
+  auto res = std::make_shared<ShapeDecoration>(
       lerpColor, lerpImageOpt, lerpGradient, lerpShadows, lerpShape);
+  return res;
 }
 
 std::shared_ptr<Decoration> ShapeDecoration::lerpFrom(
     const std::shared_ptr<Decoration>& a,
     double t) {
+  if (a == nullptr) {
+    return lerp(nullptr,
+                std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
+                t);
+  }
   if (a->getType() == DecorationType::BOX_DECORATION) {
     BoxDecoration* boxDeco = static_cast<BoxDecoration*>(a.get());
     return lerp(ShapeDecoration::fromBoxDecoration(*boxDeco),
-                shared_from_this(), t);
-  } else if (a == nullptr || a->getType() == DecorationType::SHAPE_DECORATION) {
+                std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
+                t);
+  } else if (a->getType() == DecorationType::SHAPE_DECORATION) {
     ShapeDecoration* shapeDeco = static_cast<ShapeDecoration*>(a.get());
     std::shared_ptr<ShapeDecoration> sharedShapeDeco(shapeDeco);
-    return lerp(sharedShapeDeco, shared_from_this(), t);
+    return lerp(sharedShapeDeco,
+                std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
+                t);
   }
   return Decoration::lerpFrom(a, t);
 }
@@ -164,14 +177,19 @@ DecorationType ShapeDecoration::getType() const {
 std::shared_ptr<Decoration> ShapeDecoration::lerpTo(
     const std::shared_ptr<Decoration>& b,
     double t) {
+  if (b == nullptr) {
+    return lerp(std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
+                nullptr, t);
+  }
   if (b->getType() == DecorationType::BOX_DECORATION) {
     BoxDecoration* boxDeco = static_cast<BoxDecoration*>(b.get());
-    return lerp(shared_from_this(),
+    return lerp(std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
                 ShapeDecoration::fromBoxDecoration(*boxDeco), t);
-  } else if (b == nullptr || b->getType() == DecorationType::SHAPE_DECORATION) {
+  } else if (b->getType() == DecorationType::SHAPE_DECORATION) {
     ShapeDecoration* shapeDeco = static_cast<ShapeDecoration*>(b.get());
     std::shared_ptr<ShapeDecoration> sharedShapeDeco(shapeDeco);
-    return lerp(shared_from_this(), sharedShapeDeco, t);
+    return lerp(std::static_pointer_cast<ShapeDecoration>(shared_from_this()),
+                sharedShapeDeco, t);
   }
   return Decoration::lerpTo(b, t);
 }
@@ -258,8 +276,7 @@ bool ShapeDecoration::hitTest(const Size& size,
 std::shared_ptr<BoxPainter> ShapeDecoration::createBoxPainter(
     std::function<void()> onChanged) {
   assert(onChanged || !image.has_value());
-  return std::make_shared<_ShapeDecorationPainter>(*shared_from_this(),
-                                                   onChanged);
+  return std::make_shared<_ShapeDecorationPainter>(*this, onChanged);
 }
 
 _ShapeDecorationPainter::_ShapeDecorationPainter(
@@ -381,8 +398,7 @@ void _ShapeDecorationPainter::dispose() {
 
 void _ShapeDecorationPainter::paint(Canvas& canvas,
                                     const Offset& offset,
-                                    const ImageConfiguration& configuration)
-                                    {
+                                    const ImageConfiguration& configuration) {
   assert(configuration.size().has_value());
   Rect rect = Rect::fromLTWH(offset.dx(), offset.dy(), configuration.size()->width(),
                              configuration.size()->height());

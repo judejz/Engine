@@ -10,8 +10,6 @@
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/base/geometry.h"
 
-#define PI 3.14159265358979323846
-
 namespace keels {
     class ColorsAndStops {
     public:
@@ -717,7 +715,7 @@ namespace keels {
         SweepGradient(
             std::shared_ptr<AlignmentGeometry> center = std::make_shared<Alignment>(Alignment::center),
             double startAngle = 0.0,
-            double endAngle = PI * 2,
+            double endAngle = M_PI * 2,
             std::vector<Color> colors = {},
             std::optional<std::vector<double>> stops = std::nullopt,
             TileMode tileMode = TileMode::CLAMP,

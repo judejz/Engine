@@ -121,6 +121,9 @@ public:
     std::shared_ptr<BorderRadius> resolve(TextDirection direction) const override;
     BorderRadiusType getType() const override;
 
+    static BorderRadius circular(double radius);
+
+
 private:
     Radius topStart_;
     Radius topEnd_;
