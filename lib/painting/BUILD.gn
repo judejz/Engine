@@ -169,6 +169,10 @@ if (enable_unittests) {
       "text_scalar_unittests.cc",
       "notched_shapes_unittests.cc",
       "image_stream_unittestes.cc",
+      "flutter_logo_unittests.cc",
+      "geometry_unittests.cc",
+      "matrix_utils_unittests.cc",
+      "shape_decoration_unittests.cc",
       #"image_cache_unittests.cc"
     ]
 

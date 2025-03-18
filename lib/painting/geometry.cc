@@ -1,5 +1,6 @@
 #include "geometry.h"
 #include "flutter/lib/base/geometry.h"
+#include "flutter/lib/base/clamp.h"
 #include <algorithm>
 
 namespace keels {

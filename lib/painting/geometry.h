@@ -1,7 +1,6 @@
 #ifndef FLUTTER_LIB_PAINTING_BASIC_GEOMETRY_H
 #define FLUTTER_LIB_PAINTING_BASIC_GEOMETRY_H
 
-#include "clamp.h"
 #include "flutter/lib/base/geometry.h"
 
 namespace keels {
