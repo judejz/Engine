@@ -14,6 +14,14 @@ class LogicalKeyboardKey : public KeyboardKey {
 public:
     explicit LogicalKeyboardKey(int keyId) : keyId(keyId) {}
 
+    bool operator<(const LogicalKeyboardKey& other) const {
+        return keyId < other.keyId;
+    }
+
+    bool operator==(const LogicalKeyboardKey& other) const {
+        return keyId == other.keyId;
+    }
+
     int keyId;
 };
 

@@ -175,7 +175,7 @@ enum class ScrollPositionAlignmentPolicy {
 ///  * [ScrollNotification] and [NotificationListener], which can be used to watch
 ///    the scroll position without using a [ScrollController].
 // [TODO]
-class ScrollPosition : public ViewportOffset, public ScrollMetrics {
+class ScrollPosition : public ViewportOffset, public ScrollMetrics, public std::enable_shared_from_this<ScrollPosition> {
 public:
     ScrollPosition(
         const std::shared_ptr<ScrollPhysics>& physics,
@@ -641,6 +641,8 @@ public:
     /// Listeners added by stateful widgets should be removed in the widget's
     /// [State.dispose] method.
     std::shared_ptr<ValueNotifier<bool>> isScrollingNotifier;
+
+    std::string getType() const override;
 
 private:
     std::optional<double> _minScrollExtent;
