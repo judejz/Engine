@@ -72,10 +72,11 @@ void GestureDetector::HandlePointerDown(const flutter::PointerData& event) {
     // Handle initial touch down callbacks
     if (tracker.is_primary && on_tap_down_) {
         TapDownDetails details;
-        details.global_position_x = event.physical_x;
-        details.global_position_y = event.physical_y;
-        details.pointer_id = event.pointer_identifier;
-        details.timestamp = event.time_stamp;
+        // [TODO]
+        // details.global_position_x = event.physical_x;
+        // details.global_position_y = event.physical_y;
+        // details.pointer_id = event.pointer_identifier;
+        // details.timestamp = event.time_stamp;
         on_tap_down_(details);
     } else if (tracker.is_secondary && on_secondary_tap_down_) {
         SecondaryTapDownDetails details;
@@ -166,12 +167,13 @@ void GestureDetector::HandlePointerMove(const flutter::PointerData& event) {
         case GestureState::kLongPress: {
             if (tracker.is_primary && on_long_press_move_update_) {
                 LongPressMoveUpdateDetails details;
-                details.global_position_x = event.physical_x;
-                details.global_position_y = event.physical_y;
-                details.offset_x = event.physical_x - tracker.start_x;
-                details.offset_y = event.physical_y - tracker.start_y;
-                details.pointer_id = event.pointer_identifier;
-                details.timestamp = event.time_stamp;
+                // [TODO]
+                // details.global_position_x = event.physical_x;
+                // details.global_position_y = event.physical_y;
+                // details.offset_x = event.physical_x - tracker.start_x;
+                // details.offset_y = event.physical_y - tracker.start_y;
+                // details.pointer_id = event.pointer_identifier;
+                // details.timestamp = event.time_stamp;
                 on_long_press_move_update_(details);
             }
             break;
@@ -195,10 +197,11 @@ void GestureDetector::StartDragGesture(const flutter::PointerData& event, Gestur
     tracker.current_y = event.physical_y;
 
     DragStartDetails details;
-    details.global_position_x = tracker.start_x;
-    details.global_position_y = tracker.start_y;
-    details.pointer_id = event.pointer_identifier;
-    details.timestamp = event.time_stamp;
+    // [TODO]
+    // details.global_position_x = tracker.start_x;
+    // details.global_position_y = tracker.start_y;
+    // details.pointer_id = event.pointer_identifier;
+    // details.timestamp = event.time_stamp;
 
     if (std::abs(dx) > std::abs(dy)) {
         if (on_horizontal_drag_start_) {
@@ -230,10 +233,11 @@ void GestureDetector::HandlePointerUp(const flutter::PointerData& event) {
                 if (tracker.is_primary) {
                     if (on_tap_up_) {
                         TapUpDetails details;
-                        details.global_position_x = event.physical_x;
-                        details.global_position_y = event.physical_y;
-                        details.pointer_id = event.pointer_identifier;
-                        details.timestamp = event.time_stamp;
+                        // [TODO]
+                        // details.global_position_x = event.physical_x;
+                        // details.global_position_y = event.physical_y;
+                        // details.pointer_id = event.pointer_identifier;
+                        // details.timestamp = event.time_stamp;
                         on_tap_up_(details);
                     }
                     if (on_tap_) {
@@ -270,9 +274,10 @@ void GestureDetector::HandlePointerUp(const flutter::PointerData& event) {
                 double dy = std::abs(event.physical_y - tracker.start_y);
 
                 DragEndDetails details;
-                details.velocity_x = tracker.velocity_x;
-                details.velocity_y = tracker.velocity_y;
-                details.primary_velocity = dx > dy ? tracker.velocity_x : tracker.velocity_y;
+                // [TODO]
+                // details.velocity_x = tracker.velocity_x;
+                // details.velocity_y = tracker.velocity_y;
+                // details.primary_velocity = dx > dy ? tracker.velocity_x : tracker.velocity_y;
 
                 if (dx > dy) {
                     if (on_horizontal_drag_end_) {
@@ -294,8 +299,9 @@ void GestureDetector::HandlePointerUp(const flutter::PointerData& event) {
                 }
                 if (on_long_press_end_) {
                     LongPressEndDetails details;
-                    details.velocity_x = tracker.velocity_x;
-                    details.velocity_y = tracker.velocity_y;
+                    // [TODO]
+                    // details.velocity_x = tracker.velocity_x;
+                    // details.velocity_y = tracker.velocity_y;
                     on_long_press_end_(details);
                 }
             }
@@ -466,10 +472,11 @@ void GestureDetector::HandleLongPressTimeout(int32_t pointer_id) {
             }
             if (on_long_press_start_) {
                 LongPressStartDetails details;
-                details.global_position_x = tracker.current_x;
-                details.global_position_y = tracker.current_y;
-                details.pointer_id = pointer_id;
-                details.timestamp = fml::TimePoint::Now().ToEpochDelta().ToMicroseconds();
+                // [TODO]
+                // details.global_position_x = tracker.current_x;
+                // details.global_position_y = tracker.current_y;
+                // details.pointer_id = pointer_id;
+                // details.timestamp = fml::TimePoint::Now().ToEpochDelta().ToMicroseconds();
                 on_long_press_start_(details);
             }
         }
@@ -486,12 +493,13 @@ void GestureDetector::ProcessDragGesture(const flutter::PointerData& event, Gest
     double dy = event.physical_y - tracker.last_event_y;
 
     DragUpdateDetails details;
-    details.delta_x = dx;
-    details.delta_y = dy;
-    details.global_position_x = event.physical_x;
-    details.global_position_y = event.physical_y;
-    details.pointer_id = event.pointer_identifier;
-    details.timestamp = event.time_stamp;
+    // [TODO]
+    // details.delta_x = dx;
+    // details.delta_y = dy;
+    // details.global_position_x = event.physical_x;
+    // details.global_position_y = event.physical_y;
+    // details.pointer_id = event.pointer_identifier;
+    // details.timestamp = event.time_stamp;
 
     bool is_horizontal = std::abs(event.physical_x - tracker.start_x) >
                         std::abs(event.physical_y - tracker.start_y);
@@ -516,22 +524,24 @@ void GestureDetector::ProcessPanGesture(const flutter::PointerData& event, Gestu
         tracker.state = GestureState::kPanning;
         if (on_pan_start_) {
             DragStartDetails details;
-            details.global_position_x = event.physical_x;
-            details.global_position_y = event.physical_y;
-            details.pointer_id = event.pointer_identifier;
-            details.timestamp = event.time_stamp;
+            // [TODO]
+            // details.global_position_x = event.physical_x;
+            // details.global_position_y = event.physical_y;
+            // details.pointer_id = event.pointer_identifier;
+            // details.timestamp = event.time_stamp;
             on_pan_start_(details);
         }
     }
 
     if (tracker.state == GestureState::kPanning && on_pan_update_) {
         DragUpdateDetails details;
-        details.global_position_x = event.physical_x;
-        details.global_position_y = event.physical_y;
-        details.delta_x = event.physical_x - tracker.current_x;
-        details.delta_y = event.physical_y - tracker.current_y;
-        details.pointer_id = event.pointer_identifier;
-        details.timestamp = event.time_stamp;
+        // [TODO]
+        // details.global_position_x = event.physical_x;
+        // details.global_position_y = event.physical_y;
+        // details.delta_x = event.physical_x - tracker.current_x;
+        // details.delta_y = event.physical_y - tracker.current_y;
+        // details.pointer_id = event.pointer_identifier;
+        // details.timestamp = event.time_stamp;
         on_pan_update_(details);
     }
 }
