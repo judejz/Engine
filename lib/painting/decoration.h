@@ -20,7 +20,7 @@ enum class DecorationType {
     FLUTTER_LOGO_DECORATION,
 };
 
-class Decoration {
+class Decoration : public std::enable_shared_from_this<Decoration>{
 public:
     Decoration() = default;
     virtual ~Decoration() = default;

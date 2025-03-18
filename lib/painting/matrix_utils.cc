@@ -7,41 +7,40 @@ namespace keels {
 
     std::optional<Offset> MatrixUtils::getAsTranslation(const Matrix4& transform) {
         const std::array<std::array<double, 4>, 4>& values = transform.getStorage();
-
         if (values[0][0] == 1.0 &&
-            values[0][1] == 0.0 &&
-            values[0][2] == 0.0 &&
-            values[0][3] == 0.0 &&
             values[1][0] == 0.0 &&
-            values[1][1] == 1.0 &&
-            values[1][2] == 0.0 &&
-            values[1][3] == 0.0 &&
             values[2][0] == 0.0 &&
+            values[3][0] == 0.0 &&
+            values[0][1] == 0.0 &&
+            values[1][1] == 1.0 &&
             values[2][1] == 0.0 &&
+            values[3][1] == 0.0 &&
+            values[0][2] == 0.0 &&
+            values[1][2] == 0.0 &&
             values[2][2] == 1.0 &&
-            values[2][3] == 0.0 &&
             values[3][2] == 0.0 &&
+            values[2][3] == 0.0 &&
             values[3][3] == 1.0) {
-            return Offset(values[3][0], values[3][1]);
+            return Offset(values[0][3], values[1][3]);
         }
         return std::nullopt;
     }
 
     std::optional<double> MatrixUtils::getAsScale(const Matrix4& transform) {
         const std::array<std::array<double, 4>, 4>& values = transform.getStorage();
-        if (values[0][1] == 0.0 &&
-            values[0][2] == 0.0 &&
-            values[0][3] == 0.0 &&
-            values[1][0] == 0.0 &&
-            values[1][2] == 0.0 &&
-            values[1][3] == 0.0 &&
+        if (values[1][0] == 0.0 &&
             values[2][0] == 0.0 &&
-            values[2][1] == 0.0 &&
-            values[2][2] == 1.0 &&
-            values[2][3] == 0.0 &&
             values[3][0] == 0.0 &&
+            values[0][1] == 0.0 &&
+            values[2][1] == 0.0 &&
             values[3][1] == 0.0 &&
+            values[0][2] == 0.0 &&
+            values[1][2] == 0.0 &&
+            values[2][2] == 1.0 &&
             values[3][2] == 0.0 &&
+            values[0][3] == 0.0 &&
+            values[1][3] == 0.0 &&
+            values[2][3] == 0.0 &&
             values[3][3] == 1.0 &&
             values[0][0] == values[1][1]) {
             return values[0][0];
@@ -51,22 +50,22 @@ namespace keels {
 
     bool MatrixUtils::isIdentity(const Matrix4& transform) {
         const std::array<std::array<double, 4>, 4>& values = transform.getStorage();
-        return values[0][0] == 1.0
-            && values[0][1] == 0.0
-            && values[0][2] == 0.0
-            && values[0][3] == 0.0
-            && values[1][0] == 0.0
-            && values[1][1] == 1.0
-            && values[1][2] == 0.0
-            && values[1][3] == 0.0
-            && values[2][0] == 0.0
-            && values[2][1] == 0.0
-            && values[2][2] == 1.0
-            && values[2][3] == 0.0
-            && values[3][0] == 0.0
-            && values[3][1] == 0.0
-            && values[3][2] == 0.0
-            && values[3][3] == 1.0;
+        return values[0][0] == 1.0 &&
+            values[1][0] == 0.0 &&
+            values[2][0] == 0.0 &&
+            values[3][0] == 0.0 &&
+            values[0][1] == 0.0 &&
+            values[1][1] == 1.0 &&
+            values[2][1] == 0.0 &&
+            values[3][1] == 0.0 &&
+            values[0][2] == 0.0 &&
+            values[1][2] == 0.0 &&
+            values[2][2] == 1.0 &&
+            values[3][2] == 0.0 &&
+            values[0][3] == 0.0 &&
+            values[1][3] == 0.0 &&
+            values[2][3] == 0.0 &&
+            values[3][3] == 1.0;
     }
 
     bool MatrixUtils::matrixEquals(const Matrix4* a, const Matrix4* b) {
@@ -95,9 +94,9 @@ namespace keels {
         double x = point.dx();
         double y = point.dy();
 
-        double rx = values[0][0] * x + values[1][0] * y + values[3][0];
-        double ry = values[0][1] * x + values[1][1] * y + values[3][1];
-        double rw = values[0][3] * x + values[1][3] * y + values[3][3];
+        double rx = values[0][0] * x + values[0][1] * y + values[0][3];
+        double ry = values[1][0] * x + values[1][1] * y + values[1][3];
+        double rw = values[3][0] * x + values[3][1] * y + values[3][3];
 
         if (rw == 1.0) {
             return Offset(rx, ry);
@@ -109,9 +108,9 @@ namespace keels {
     std::array<double, 4> MatrixUtils::minMax;
 
     void MatrixUtils::accumulate(const std::array<std::array<double, 4>, 4>& m, double x, double y, bool first, bool isAffine) {
-        const double w = isAffine ? 1.0 : 1.0 / (m[0][3] * x + m[1][3] * y + m[3][3]);
-        const double tx = (m[0][0] * x + m[1][0] * y + m[3][0]) * w;
-        const double ty = (m[0][1] * x + m[1][1] * y + m[3][1]) * w;
+        const double w = isAffine ? 1.0 : 1.0 / (m[3][0] * x + m[3][1] * y + m[3][3]);
+        const double tx = (m[0][0] * x + m[0][1] * y + m[0][3]) * w;
+        const double ty = (m[1][0] * x + m[1][1] * y + m[1][3]) * w;
 
         if (first) {
             minMax[0] = minMax[2] = tx;
@@ -126,8 +125,8 @@ namespace keels {
 
     Rect MatrixUtils::safeTransformRect(const Matrix4& transform, const Rect& rect) {
         const std::array<std::array<double, 4>, 4>& storage = transform.getStorage();
-        bool isAffine = storage[0][3] == 0.0 &&
-                storage[1][3] == 0.0 &&
+        bool isAffine = storage[3][0] == 0.0 &&
+                storage[3][1] == 0.0 &&
                 storage[3][3] == 1.0;
 
         accumulate(storage, rect.left, rect.top, true, isAffine);
@@ -150,14 +149,14 @@ namespace keels {
         }
 
         double wx = storage[0][0] * w;
-        double hx = storage[1][0] * h;
-        double rx = storage[0][0] * x + storage[1][0] * y + storage[3][0];
+        double hx = storage[0][1] * h;
+        double rx = storage[0][0] * x + storage[0][1] * y + storage[0][3];
 
-        double wy = storage[0][1] * w;
+        double wy = storage[1][0] * w;
         double hy = storage[1][1] * h;
-        double ry = storage[0][1] * x + storage[1][1] * y + storage[3][1];
+        double ry = storage[1][0] * x + storage[1][1] * y + storage[1][3];
 
-        if (storage[0][3] == 0.0 && storage[1][3] == 0.0 && storage[3][3] == 1.0) {
+        if (storage[3][0] == 0.0 && storage[3][1] == 0.0 && storage[3][3] == 1.0) {
             double left  = rx;
             double right = rx;
             if (wx < 0) {
@@ -186,9 +185,9 @@ namespace keels {
 
             return Rect::fromLTRB(left, top, right, bottom);
         } else {
-            double ww = storage[0][3] * w;
-            double hw = storage[1][3] * h;
-            double rw = storage[0][3] * x + storage[1][3] * y + storage[3][3];
+            double ww = storage[3][0] * w;
+            double hw = storage[3][1] * h;
+            double rw = storage[3][0] * x + storage[3][1] * y + storage[3][3];
 
             double ulx =  rx            /  rw;
             double uly =  ry            /  rw;

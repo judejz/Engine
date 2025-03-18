@@ -104,7 +104,6 @@ public:
     bool operator!=(const EdgeInsetsGeometry& other) const override;
     EdgeType getType() const override;
     int hashCode() const override;
-    static std::shared_ptr<EdgeInsets> lerp(std::shared_ptr<EdgeInsets> a, std::shared_ptr<EdgeInsets> b, double t);
 
     EdgeInsets resolve(TextDirection direction) const override;
     std::shared_ptr<EdgeInsetsGeometry> clone() const override;
