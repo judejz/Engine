@@ -108,7 +108,7 @@ public:
     ///
     /// When calling [animateTo] in widget tests, `await`ing the returned [Future]
     /// may cause the test to hang and timeout. Instead, use [WidgetTester.pumpAndSettle].
-    std::future<void> animateTo(double offset, Duration duration, Curve curve);
+    std::future<void> animateTo(double offset, Duration& duration, Curve& curve);
 
     /// Jumps the scroll position from its current value to the given value,
     /// without animation, and without checking if the new value is in range.

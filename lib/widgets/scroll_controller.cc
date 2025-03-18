@@ -32,11 +32,7 @@ bool ScrollController::hasClients() const {
 ///
 /// Calling this is only valid when only a single position is attached.
 const std::shared_ptr<ScrollPosition>& ScrollController::getPosition() const {
-    // [TODO] infomation of assert
-    // assert(!positions_.empty(), 'ScrollController not attached to any scroll views.');
-    // assert(positions_.size() == 1, 'ScrollController attached to multiple scroll views.');
-    assert(!positions_.empty());
-    assert(positions_.size() == 1);
+    assert((positions_.size() == 1) && "ScrollController attached to multiple scroll views.");
     return positions_.front();
 }
 
@@ -48,7 +44,7 @@ double ScrollController::getOffset() const {
 }
 
 /// Animates the position from its current value to the given value.
-std::future<void> ScrollController::animateTo(double offset, Duration duration, Curve curve) {
+std::future<void> ScrollController::animateTo(double offset, Duration& duration, Curve& curve) {
     assert(!positions_.empty() && "ScrollController not attached to any scroll views.");
 
     std::vector<std::future<void>> futures;
@@ -57,7 +53,7 @@ std::future<void> ScrollController::animateTo(double offset, Duration duration, 
     }
     return std::async(std::launch::async, [futures = std::move(futures)]() {
         for (auto& future : futures) {
-            future.wait(); // 等待所有动画完成
+            future.wait(); // Wait for all animations to complete
         }
     });
 }
@@ -91,7 +87,7 @@ void ScrollController::detach(const std::shared_ptr<ScrollPosition>& position) {
 void ScrollController::dispose() {
     for (auto& position : positions_) {
     // [TODO]
-    //   position.removeListener([this]() { notifyListeners(); });
+    // position.removeListener([this]() { notifyListeners(); });
     }
     ChangeNotifier::dispose();
 }
@@ -131,7 +127,7 @@ void ScrollController::debugFillDescription(std::vector<std::string>& descriptio
     }
 }
 
-// 判断 positions_ 中是否已经存在某个 position
+// Check if a certain position already exists in positions_
 bool ScrollController::isContainsPosition(const std::shared_ptr<ScrollPosition>& position) const {
     if (!position) {
         return false;
