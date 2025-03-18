@@ -425,7 +425,7 @@ public:
     void setClipBehavior(Clip value);
 
     /// Sets up the parent data for the given child.
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    void setupParentData(RenderObject& child) override;
 
     bool _canComputeIntrinsics() const;
 

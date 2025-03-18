@@ -1,5 +1,5 @@
-#ifndef FRAME_NODE_VISITOR_H
-#define FRAME_NODE_VISITOR_H
+#ifndef FLUTTER_LIB_FRONTEND_FRAME_NODE_VISITOR_H
+#define FLUTTER_LIB_FRONTEND_FRAME_NODE_VISITOR_H
 
 #include <unordered_map>
 
@@ -18,6 +18,9 @@ private:
     void VisitFrameNode(const RefPtr<UINode>& node, int32_t depth);
     void VisitChildNodes(const RefPtr<UINode>& node, int32_t depth);
     void VisitTextNode(const RefPtr<UINode>& node);
+    void VisitColumnNode(const RefPtr<UINode>& node);
+    void VisitRowNode(const RefPtr<UINode>& node);
+    FlexAttributes VisitFlexNode(const RefPtr<UINode>& node);
     void VisitRoot();
 
     using NodeProcessor = void(FrameNodeTreeVisitor::*)(const RefPtr<UINode>&);
@@ -26,4 +29,4 @@ private:
 };
 } // namespace keels
 
-#endif // FRAME_NODE_VISITOR_H 
+#endif // FLUTTER_LIB_FRONTEND_FRAME_NODE_VISITOR_H

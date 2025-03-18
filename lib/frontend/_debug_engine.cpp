@@ -8,10 +8,14 @@ void DebugEngine() {
 
     // [NOTE] Add your own RenderObject generation logic.
 
+    generator.SetDepth(1);
+    TextAttributes textAttr{"demo", 100, 0xF00000FF};
+    generator.CreateTextRenderNode(textAttr);
+
     generator.SetDepth(0);
-    TextAttributes attr{"demo", 100, 0xF00000FF};
-    generator.CreateTextRenderNode(attr);
-    
+    FlexAttributes flexAttr{false, 380, 30, 0, 2};
+    generator.CreateFlexRenderNode(flexAttr);
+
     generator.CreateRoot();
 }
 }  // namespace flutter

@@ -529,9 +529,8 @@ void RenderDecoratedBox::paint(PaintingContext& context, const Offset& offset) {
         _painter = _decoration->createBoxPainter([this]() { markNeedsPaint(); });
     }
 
-    // [TODO] ImageConfiguration copywith in painting
-    // ImageConfiguration filledConfiguration = _configuration.copyWith(getSize());
-    ImageConfiguration filledConfiguration = _configuration;
+    ImageConfiguration filledConfiguration = _configuration.copyWith(
+        nullptr, std::nullopt, std::nullopt, TextDirection::UNSET, getSize(), std::nullopt);
 
     if (_position == DecorationPosition::background) {
         int debugSaveCount = context.getCanvas().getSaveCount();
@@ -639,7 +638,7 @@ void RenderConstrainedBox::performLayout() {
     auto constraints = this->constraints().get();
     const BoxConstraints& boxRef = static_cast<const BoxConstraints&>(*constraints);
     if (_child != nullptr) {
-        auto conPtr = std::make_shared<const Constraints>(_additionalConstraints.enforce(boxRef));
+        auto conPtr = std::make_shared<const BoxConstraints>(_additionalConstraints.enforce(boxRef));
         _child->layout(conPtr, true);
         setSize(_child->getSize());
     } else {

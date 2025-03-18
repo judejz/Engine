@@ -77,7 +77,7 @@ class ByteData {
                 Endianness endianness = Endianness::LITTLE) {
     if (index + sizeof(int32_t) <= buffer.size()) {
       int32_t storageValue =
-          (endianness == Endianness::LITTLE) ? htonl_(value) : value;
+          (endianness == Endianness::LITTLE) ? value : htonl_(value);
       std::memcpy(&buffer[index], &storageValue, sizeof(int32_t));
     }
   }
