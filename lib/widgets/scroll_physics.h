@@ -137,7 +137,7 @@ public:
     ///
     ///  * [buildParent], a utility method that's often used to define [applyTo]
     ///    methods for [ScrollPhysics] subclasses.
-    const std::shared_ptr<ScrollPhysics> applyTo(const std::shared_ptr<ScrollPhysics>& ancestor = nullptr);
+    virtual const std::shared_ptr<ScrollPhysics> applyTo(const std::shared_ptr<ScrollPhysics>& ancestor = nullptr);
 
     /// Used by [DragScrollActivity] and other user-driven activities to convert
     /// an offset in logical pixels as provided by the [DragUpdateDetails] into a

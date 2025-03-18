@@ -69,6 +69,9 @@ if (enable_unittests) {
   executable("widgets_unittests") {
     testonly = true
     configs += ["//flutter:coverage"]
+    sources = [
+      "scroll_physics_unittests.cc",
+    ]
     deps = [
       ":widgets",
       ":widgets_fixtures",
