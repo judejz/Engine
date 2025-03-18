@@ -1,4 +1,6 @@
-#pragma once
+#ifndef FLUTTER_LIB_WIDGETS_GESTURE_DETECTOR_H
+#define FLUTTER_LIB_WIDGETS_GESTURE_DETECTOR_H
+
 #include <functional>
 #include <memory>
 #include <unordered_map>
@@ -7,6 +9,8 @@
 #include "flutter/fml/message_loop.h"
 #include "flutter/fml/task_runner.h"
 #include "flutter/fml/time/time_delta.h"
+
+#include "flutter/lib/rendering/proxy_box.h"
 
 namespace keels {
 struct PointerDetails {
@@ -17,8 +21,6 @@ struct PointerDetails {
 };
 
 // Tap
-struct TapDownDetails : PointerDetails {};
-struct TapUpDetails : PointerDetails {};
 struct SecondaryTapDownDetails : PointerDetails {};
 struct SecondaryTapUpDetails : PointerDetails {};
 struct TertiaryTapDownDetails : PointerDetails {};
@@ -26,31 +28,6 @@ struct TertiaryTapUpDetails : PointerDetails {};
 
 // Double Tap
 struct DoubleTapDownDetails : PointerDetails {};
-
-// Long Press
-struct LongPressDownDetails : PointerDetails {};
-struct LongPressStartDetails : PointerDetails {};
-struct LongPressMoveUpdateDetails : PointerDetails {
-  double offset_x = 0.0;
-  double offset_y = 0.0;
-};
-struct LongPressEndDetails : PointerDetails {
-  double velocity_x = 0.0;
-  double velocity_y = 0.0;
-};
-
-// Drag
-struct DragDownDetails : PointerDetails {};
-struct DragStartDetails : PointerDetails {};
-struct DragUpdateDetails : PointerDetails {
-  double delta_x = 0.0;
-  double delta_y = 0.0;
-};
-struct DragEndDetails {
-  double velocity_x = 0.0;
-  double velocity_y = 0.0;
-  double primary_velocity = 0.0;
-};
 
 // Scale
 struct ScaleStartDetails : PointerDetails {
@@ -386,4 +363,28 @@ private:
     FML_DISALLOW_COPY_AND_ASSIGN(GestureDetector);
 };
 
+/// A base class that describes what semantics notations a [RawGestureDetector]
+/// should add to the render object [RenderSemanticsGestureHandler].
+///
+/// It is used to allow custom [GestureDetector]s to add semantics notations.
+class SemanticsGestureDelegate {
+  public:
+      /// Create a delegate of gesture semantics.
+      SemanticsGestureDelegate() = default;
+      virtual ~SemanticsGestureDelegate() = default;
+  
+      /// Assigns semantics notations to the [RenderSemanticsGestureHandler] render
+      /// object of the gesture detector.
+      ///
+      /// This method is called when the widget is created, updated, or during
+      /// [RawGestureDetectorState.replaceGestureRecognizers].
+      virtual void assignSemantics(RenderSemanticsGestureHandler* renderObject) = 0;
+  
+      /// Returns a string representation of this delegate
+      virtual std::string toString() const {
+        return "SemanticsGestureDelegate";
+      }
+  };
+
 }  // namespace keels
+#endif // FLUTTER_LIB_WIDGETS_GESTURE_DETECTOR_H
