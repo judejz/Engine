@@ -19,6 +19,8 @@ source_set("widgets") {
     "scroll_physics.cc",
     "scroll_context.h",
     "scroll_context.cc",
+    "scroll_configuration.h",
+    "scroll_configuration.cc",
   ]
 
   public_deps = [

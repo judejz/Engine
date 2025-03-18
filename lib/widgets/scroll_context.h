@@ -3,7 +3,7 @@
 
 #include <memory>
 #include <string>
-#include <unordered_set>
+#include <set>
 #include <optional>
 #include "flutter/lib/painting/basic_types.h"
 #include "flutter/lib/scheduler/ticker.h"
@@ -69,7 +69,7 @@ public:
     virtual void setCanDrag(bool value) = 0;
 
     /// Set the [SemanticsAction]s that should be expose to the semantics tree.
-    virtual void setSemanticsActions(const std::unordered_set<SemanticsAction>& actions) = 0;
+    virtual void setSemanticsActions(const std::set<SemanticsAction>& actions) = 0;
 
     /// Called by the [ScrollPosition] whenever scrolling ends to persist the
     /// provided scroll `offset` for state restoration purposes.
