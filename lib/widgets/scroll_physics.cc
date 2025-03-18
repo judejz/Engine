@@ -45,7 +45,7 @@ bool ScrollPhysics::shouldAcceptUserOffset(const ScrollMetrics& position) {
 //     return parent->recommendDeferredLoading(velocity, metrics);
 // }
 
-double ScrollPhysics::applyBoundaryConditions(const ScrollMetrics& position, double value) {
+double ScrollPhysics::applyBoundaryConditions(const ScrollMetrics* position, double value) {
     if (parent != nullptr) {
         return parent->applyBoundaryConditions(position, value);
     }

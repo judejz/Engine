@@ -642,6 +642,8 @@ public:
     /// [State.dispose] method.
     std::shared_ptr<ValueNotifier<bool>> isScrollingNotifier;
 
+    std::string getType() const override;
+
 private:
     std::optional<double> _minScrollExtent;
     std::optional<double> _maxScrollExtent;

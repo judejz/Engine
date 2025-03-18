@@ -241,7 +241,7 @@ public:
     /// other words, it disallows scrolling past the boundary, but allows
     /// scrolling back from being overscrolled, if for some reason the position
     /// ends up overscrolled.
-    double applyBoundaryConditions(const ScrollMetrics& position, double value);
+    double applyBoundaryConditions(const ScrollMetrics* position, double value);
 
     /// Describes what the scroll position should be given new viewport dimensions.
     ///
