@@ -335,6 +335,15 @@ std::string Color::getType() const {
 }
 
 bool Paint::operator==(const Paint& other) const {
+  if (_objects.empty() && other._objects.empty()) {
+    return true;
+  }
+
+  if ((!_objects.empty() && other._objects.empty()) ||
+      (_objects.empty() && !other._objects.empty())) {
+    return false;
+  }
+
   auto shader = _objects[_kShaderIndex];
   auto otherShader = other._objects[_kShaderIndex];
   if (shader.has_value() && otherShader.has_value()) {
@@ -408,8 +417,10 @@ std::shared_ptr<Color> Paint::getColor() const {
 }
 
 void Paint::setColor(std::shared_ptr<Color> value) {
-  int64_t encoded = value->getValue() ^ _kColorDefault;
-  _data.setInt32(_kColorOffset, encoded, _kFakeHostEndian);
+  if (value) {
+    int64_t encoded = value->getValue() ^ _kColorDefault;
+    _data.setInt32(_kColorOffset, encoded, _kFakeHostEndian);
+  }
 }
 
 BlendMode Paint::getBlendMode() const {

@@ -173,6 +173,8 @@ if (enable_unittests) {
       "geometry_unittests.cc",
       "matrix_utils_unittests.cc",
       "shape_decoration_unittests.cc",
+      "strut_style_unittests.cc",
+      "text_style_unittests.cc",
       "image_cache_unittests.cc"
     ]
 
