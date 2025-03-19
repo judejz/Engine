@@ -62,18 +62,18 @@ PipelineOwner& RendererBinding::getRootPipelineOwner() {
 }
 
 void RendererBinding::addRenderView(RenderView& view) {
-    int64_t viewId = view.getFlutterView().viewId;
+    int64_t viewId = view.getFlutterView() != nullptr ? view.getFlutterView()->viewId : 0;
     _viewIdToRenderView[viewId] = &view;
     view.setConfiguration(createViewConfigurationFor(view));
 }
 
 void RendererBinding::removeRenderView(RenderView& view) {
-    int64_t viewId = view.getFlutterView().viewId;
+    int64_t viewId = view.getFlutterView()->viewId;
     _viewIdToRenderView.erase(viewId);
 }
 
 std::shared_ptr<ViewConfiguration> RendererBinding::createViewConfigurationFor(RenderView& renderView) {
-    return ViewConfiguration::fromView(renderView.getFlutterView());
+    return ViewConfiguration::fromView(*renderView.getFlutterView());
 }
 
 void RendererBinding::handleMetricsChanged() {
