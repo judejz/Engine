@@ -70,6 +70,10 @@ std::string FontWeight::toString() const {
   }
 }
 
+size_t FontWeight::hashCode() {
+  return static_cast<size_t>(index);
+}
+
 FontFeature FontFeature::enable(const std::string& feature) {
   return FontFeature(feature, 1);
 }
@@ -510,18 +514,45 @@ UITextStyle::UITextStyle(
 }
 
 bool UITextStyle::operator==(const UITextStyle& other) const {
-  return _leadingDistribution == other._leadingDistribution &&
-         _fontFamily == other._fontFamily && _fontSize == other._fontSize &&
-         _letterSpacing == other._letterSpacing &&
-         _wordSpacing == other._wordSpacing && _height == other._height &&
-         _decorationThickness == other._decorationThickness &&
-         _locale == other._locale &&
-         _background.value() == other._background.value() &&
-         _foreground.value() == other._foreground.value() &&
-         _encoded == other._encoded && _shadows == other._shadows &&
-         _fontFamilyFallback == other._fontFamilyFallback &&
-         _fontFeatures == other._fontFeatures &&
-         _fontVariations == other._fontVariations;
+  bool leadingDistributionEqual =
+      (_leadingDistribution == other._leadingDistribution);
+  bool fontFamilyEqual = (_fontFamily == other._fontFamily);
+  bool fontSizeEqual =
+      (_fontSize.value_or(0.0) == other._fontSize.value_or(0.0));
+  bool letterSpacingEqual =
+      (_letterSpacing.value_or(0.0) == other._letterSpacing.value_or(0.0));
+  bool wordSpacingEqual =
+      (_wordSpacing.value_or(0.0) == other._wordSpacing.value_or(0.0));
+  bool heightEqual = (_height.value_or(0.0) == other._height.value_or(0.0));
+  bool decorationThicknessEqual = (_decorationThickness.value_or(0.0) ==
+                                   other._decorationThickness.value_or(0.0));
+  bool localeEqual = (_locale == other._locale);
+  bool backgroundEqual;
+  if (_background.has_value() && other._background.has_value()) {
+    backgroundEqual = (_background.value() == other._background.value());
+  } else {
+    backgroundEqual =
+        (!_background.has_value() && !other._background.has_value());
+  }
+  bool foregroundEqual;
+  if (_foreground.has_value() && other._foreground.has_value()) {
+    foregroundEqual = (_foreground.value() == other._foreground.value());
+  } else {
+    foregroundEqual =
+        (!_foreground.has_value() && !other._foreground.has_value());
+  }
+  bool encodedEqual = (_encoded == other._encoded);
+  bool shadowsEqual = (_shadows == other._shadows);
+  bool fontFamilyFallbackEqual =
+      (_fontFamilyFallback == other._fontFamilyFallback);
+  bool fontFeaturesEqual = (_fontFeatures == other._fontFeatures);
+  bool fontVariationsEqual = (_fontVariations == other._fontVariations);
+
+  return leadingDistributionEqual && fontFamilyEqual && fontSizeEqual &&
+         letterSpacingEqual && wordSpacingEqual && heightEqual &&
+         decorationThicknessEqual && localeEqual && backgroundEqual &&
+         foregroundEqual && encodedEqual && shadowsEqual &&
+         fontFamilyFallbackEqual && fontFeaturesEqual && fontVariationsEqual;
 }
 
 size_t UITextStyle::hashCode() {
@@ -819,11 +850,29 @@ ParagraphStyle::ParagraphStyle(
               : TextLeadingDistribution::PROPORTIONAL) {}
 
 bool ParagraphStyle::operator==(const ParagraphStyle& other) const {
-  return _fontFamily == other._fontFamily && _fontSize == other._fontSize &&
-         _height == other._height && _strutStyle == other._strutStyle &&
-         _ellipsis == other._ellipsis && _locale == other._locale &&
-         _leadingDistribution == other._leadingDistribution &&
-         _encoded == other._encoded;
+  bool fontFamilyEqual = _fontFamily == other._fontFamily;
+  bool fontSizeEqual = _fontSize == other._fontSize;
+  bool heightEqual = _height == other._height;
+  bool strutStyleEqual = _strutStyle == other._strutStyle;
+  bool ellipsisEqual = _ellipsis == other._ellipsis;
+  bool localeEqual = _locale == other._locale;
+  bool leadingDistributionEqual =
+      _leadingDistribution == other._leadingDistribution;
+  bool encodedEqual = _encoded == other._encoded;
+
+  
+  std::cout << fontFamilyEqual << std::endl;
+  std::cout << fontSizeEqual << std::endl;
+  std::cout << heightEqual << std::endl;
+  std::cout << strutStyleEqual << std::endl;
+  std::cout << ellipsisEqual << std::endl;
+  std::cout << localeEqual << std::endl;
+  std::cout << leadingDistributionEqual << std::endl;
+  std::cout << encodedEqual << std::endl;
+
+  return fontFamilyEqual && fontSizeEqual && heightEqual && strutStyleEqual &&
+         ellipsisEqual && localeEqual && leadingDistributionEqual &&
+         encodedEqual;
 }
 
 size_t ParagraphStyle::hashCode() const {
@@ -1070,7 +1119,11 @@ bool TextBox::operator==(const TextBox& other) const {
          bottom == other.bottom && direction == other.direction;
 }
 
-TextBox TextBox::fromLTRBD(double left, double top, double right, double bottom, TextDirection direction) {
+TextBox TextBox::fromLTRBD(double left,
+                           double top,
+                           double right,
+                           double bottom,
+                           TextDirection direction) {
   return TextBox(left, top, right, bottom, direction);
 }
 
@@ -1177,9 +1230,10 @@ std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded) {
     float y = encoded[position++];
     float width = encoded[position++];
     float height = encoded[position++];
-    TextDirection direction = static_cast<TextDirection>(static_cast<int>(encoded[position++]));
+    TextDirection direction =
+        static_cast<TextDirection>(static_cast<int>(encoded[position++]));
     boxes.emplace_back(TextBox(x, y, width, height, direction));
-}
+  }
   return boxes;
 }
 
