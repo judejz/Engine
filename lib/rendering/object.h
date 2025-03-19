@@ -18,6 +18,7 @@
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/foundation/timeline.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/painting/clip.h"
@@ -432,10 +433,10 @@ public:
     virtual std::string getType() {
         return "ParentData";
     }
+    virtual void detach() { }
 
 protected:
     // [NOTE]: mustCallSuper
-    virtual void detach() { }
     ParentDataKind parentDataKind = ParentDataKind::OBJECT;
 };
 
@@ -1024,7 +1025,7 @@ public:
     virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {}
 
     // // Returns a human understandable name. 
-    virtual std::string toStringShort();
+    virtual std::string toStringShort() const;
 
     /// Returns a description of the tree rooted at this node.
     /// If the prefix argument is provided, then every line in the output

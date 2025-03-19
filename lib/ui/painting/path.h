@@ -29,7 +29,7 @@ class CanvasPath : public fml::RefCountedThreadSafe<CanvasPath> {
   }
 
   static fml::RefPtr<CanvasPath> Create() {
-    return fml::MakeRefCounted<CanvasPath>(true);
+    return fml::MakeRefCounted<CanvasPath>();
   }
 
   /// Creates a copy of another [Path].
