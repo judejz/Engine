@@ -4,8 +4,11 @@
 #include <functional>
 #include <string>
 #include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/base/duration.h"
 
 namespace keels {
+using FrameCallback = std::function<void(const Duration &duration)>;
+
 class _FrameCallbackEntry {
 public:
   _FrameCallbackEntry(const FrameCallback& callback, bool rescheduling = false);
@@ -35,6 +38,7 @@ public:
 
     void scheduleFrame();
     int scheduleFrameCallback(const FrameCallback& callback, bool rescheduling = false);
+    void cancelFrameCallbackWithId(int id);
 
     bool getHasScheduledFrame() const;
     SchedulerPhase getSchedulerPhase() const;
@@ -164,6 +168,7 @@ private:
     bool _rescheduleAfterWarmUpFrame = false;
     std::list<FrameCallback> _persistentCallbacks{};
     std::list<FrameCallback> _postFrameCallbacks{};
+    int _nextFrameCallbackId = 0;
     std::map<int, _FrameCallbackEntry> _transientCallbacks{};
     std::set<int> _removedIds{};
     /// The time stamp for the frame currently being processed.

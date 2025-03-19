@@ -4,76 +4,93 @@
 namespace keels {
 // AnimationLazyListener implementation
 void AnimationLazyListener::didRegisterListener() {
-    assert(listenerCounter >= 0);
-    if (listenerCounter == 0) {
+    assert(allListenerCounter >= 0);
+    if (allListenerCounter == 0) {
         didStartListening();
     }
-    listenerCounter += 1;
+    allListenerCounter += 1;
 }
 
 void AnimationLazyListener::didUnregisterListener() {
-    assert(listenerCounter >= 1);
-    listenerCounter -= 1;
-    if (listenerCounter == 0) {
+    assert(allListenerCounter >= 1);
+    allListenerCounter -= 1;
+    if (allListenerCounter == 0) {
         didStopListening();
     }
 }
 
 bool AnimationLazyListener::isListening() const {
-    return listenerCounter > 0;
+    return allListenerCounter > 0;
 }
 
-// AnimationEagerListener implementation
-void AnimationEagerListener::didRegisterListener() {}
-
-void AnimationEagerListener::didUnregisterListener() {}
-
-void AnimationEagerListener::dispose() {}
-
-// AnimationLocalListeners implementation
-void AnimationLocalListeners::didRegisterListener() {
-    AnimationLazyListener animationLazyListener = AnimationLazyListener();
-    animationLazyListener.didRegisterListener();
-}
-
-void AnimationLocalListeners::didUnregisterListener() {
-    AnimationLazyListener animationLazyListener = AnimationLazyListener();
-    animationLazyListener.didUnregisterListener();
-}
-
-void AnimationLocalListeners::addListener(const VoidCallback& listener) {
+void AnimationLocalListeners::addListener(const std::shared_ptr<VoidCallback>& listener) {
     didRegisterListener();
-    _listeners.push_back(listener);
+    if (listenerCounter == static_cast<int64_t>(_listeners.size())) {
+        if (listenerCounter == 0) {
+            _listeners = std::vector<std::shared_ptr<VoidCallback>>(1, nullptr);
+        } else {
+            if (_listeners.capacity() < _listeners.size() * 2) {
+                _listeners.reserve(_listeners.size() * 2);
+            }
+            _listeners.resize(_listeners.size() * 2, nullptr);
+        }
+    }
+    _listeners[listenerCounter++] = listener;
 }
 
-void AnimationLocalListeners::removeListener(const VoidCallback& listener) {
-    // TODO: verify remove_if
-    auto it = std::remove_if(_listeners.begin(), _listeners.end(), [&listener](const VoidCallback &func){
-        return &func == &listener;
-    });
-    if (it != _listeners.end()) {
-        _listeners.erase(it, _listeners.end());
-        didUnregisterListener();
+void AnimationLocalListeners::removeListenerAt(int64_t index) {
+    listenerCounter -= 1;
+    if (listenerCounter * 2 <= static_cast<int64_t>(_listeners.size())) {
+        std::vector<std::shared_ptr<VoidCallback>> newListeners = std::vector<std::shared_ptr<VoidCallback>>(listenerCounter, nullptr);
+        for (int64_t i = 0; i < index; i++) {
+            newListeners[i] = _listeners[i];
+        }
+        for (int64_t i = index; i < listenerCounter; i++) {
+            newListeners[i] = _listeners[i + 1];
+        }
+        _listeners = newListeners;
+    } else {
+        for (int64_t i = index; i < listenerCounter; i++) {
+            _listeners[i] = _listeners[i + 1];
+        }
+        _listeners[listenerCounter] = nullptr;
+    }
+}
+
+void AnimationLocalListeners::removeListener(const std::shared_ptr<VoidCallback>& listener) {
+    for (int64_t i = 0; i < listenerCounter; i++) {
+        std::shared_ptr<VoidCallback> listenerAtIndex = _listeners[i];
+        if (listenerAtIndex && listener == listenerAtIndex) { // compare address
+            removeListenerAt(i);
+            didUnregisterListener();
+            break;
+        }
     }
 }
 
 void AnimationLocalListeners::clearListeners() {
     _listeners.clear();
+    listenerCounter = 0;
+}
+
+bool isListenerInVector(const std::shared_ptr<VoidCallback>& target,
+    const std::vector<std::shared_ptr<VoidCallback>>& vec)
+{
+    for (const auto& func : vec) {
+        if (&target == &func) { // compare address
+            return true;
+        }
+    }
+    return false;
 }
 
 void AnimationLocalListeners::notifyListeners() {
-    auto localListeners = _listeners; // Copy to avoid modification during iteration
-    for (const auto& listener : localListeners) {
-        // TODO: 1. find_if is not verified; 2. try_catch
+    for (const auto& listener : _listeners) {
+        // TODO: try_catch
         // try {
-            // if (std::find(_listeners.begin(), _listeners.end(), listener) != _listeners.end()) {
-            //     listener();
-            // }
-            auto it = std::find_if(_listeners.begin(), _listeners.end(), [&listener](VoidCallback& func) {
-                return &func == &listener;
-            });
-            if (it != _listeners.end()) {
-                listener();
+            if (isListenerInVector(listener, _listeners))
+            {
+                (*listener)();
             }
         // } catch (const std::exception& e) {
         //     // Handle exception (e.g., log or report)
@@ -81,50 +98,73 @@ void AnimationLocalListeners::notifyListeners() {
     }
 }
 
-// AnimationLocalStatusListeners implementation
-void AnimationLocalStatusListeners::didRegisterListener() {
-    AnimationLazyListener animationLazyListener = AnimationLazyListener();
-    animationLazyListener.didRegisterListener();
-}
-
-void AnimationLocalStatusListeners::didUnregisterListener() {
-    AnimationLazyListener animationLazyListener = AnimationLazyListener();
-    animationLazyListener.didUnregisterListener();
-}
-
-void AnimationLocalStatusListeners::addStatusListener(AnimationStatusListener listener) {
+void AnimationLocalStatusListeners::addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
     didRegisterListener();
-    _statusListeners.push_back(listener);
+    if (statusListenerCounter == static_cast<int64_t>(_statusListeners.size())) {
+        if (statusListenerCounter == 0) {
+            _statusListeners = std::vector<std::shared_ptr<AnimationStatusListener>>(1, nullptr);
+        } else {
+            if (_statusListeners.capacity() < _statusListeners.size() * 2) {
+                _statusListeners.reserve(_statusListeners.size() * 2);
+            }
+            _statusListeners.resize(_statusListeners.size() * 2, nullptr);
+        }
+    }
+    _statusListeners[statusListenerCounter++] = listener;
 }
 
-void AnimationLocalStatusListeners::removeStatusListener(AnimationStatusListener listener) {
-    // TODO: verify remove_if
-    auto it = std::remove_if(_statusListeners.begin(), _statusListeners.end(), [&listener](AnimationStatusListener& func) {
-        return &func == &listener;
-    });
-    if (it != _statusListeners.end()) {
-        _statusListeners.erase(it, _statusListeners.end());
-        didUnregisterListener();
+void AnimationLocalStatusListeners::removeStatusListenerAt(int64_t index) {
+    statusListenerCounter -= 1;
+    if (statusListenerCounter * 2 <= static_cast<int64_t>(_statusListeners.size())) {
+        std::vector<std::shared_ptr<AnimationStatusListener>> newListeners = std::vector<std::shared_ptr<AnimationStatusListener>>(statusListenerCounter, nullptr);
+        for (int64_t i = 0; i < index; i++) {
+            newListeners[i] = _statusListeners[i];
+        }
+        for (int64_t i = index; i < statusListenerCounter; i++) {
+            newListeners[i] = _statusListeners[i + 1];
+        }
+        _statusListeners = newListeners;
+    } else {
+        for (int64_t i = index; i < statusListenerCounter; i++) {
+            _statusListeners[i] = _statusListeners[i + 1];
+        }
+        _statusListeners[statusListenerCounter] = nullptr;
+    }
+}
+
+void AnimationLocalStatusListeners::removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
+    for (int64_t i = 0; i < statusListenerCounter; i++) {
+        std::shared_ptr<AnimationStatusListener> listenerAtIndex = _statusListeners[i];
+        if (listenerAtIndex && listener == listenerAtIndex) { // compare address
+            removeStatusListenerAt(i);
+            didUnregisterListener();
+            break;
+        }
     }
 }
 
 void AnimationLocalStatusListeners::clearStatusListeners() {
     _statusListeners.clear();
+    statusListenerCounter = 0;
+}
+
+bool isStatusListenerInVector(const std::shared_ptr<AnimationStatusListener>& target,
+    const std::vector<std::shared_ptr<AnimationStatusListener>>& vec)
+{
+    for (const auto& func : vec) {
+        if (&target == &func) { // compare address
+            return true;
+        }
+    }
+    return false;
 }
 
 void AnimationLocalStatusListeners::notifyStatusListeners(AnimationStatus status) {
-    auto localListeners = _statusListeners; // Copy to avoid modification during iteration
-    for (const auto& listener : localListeners) {
-        // TODO: 1. find_if is not verified; 2. try_catch
+    for (const auto& statusListener : _statusListeners) {
+        // TODO: try_catch
         // try {
-            // if (std::find(_statusListeners.begin(), _statusListeners.end(), listener) != _statusListeners.end()) {
-            //     listener(status);
-            // }
-            auto it = std::find_if(_statusListeners.begin(), _statusListeners.end(), [&listener](const AnimationStatusListener& func) {
-                return &func == &listener;
-            });
-            if (it != _statusListeners.end()) {
-                listener(status);
+            if (isStatusListenerInVector(statusListener, _statusListeners)) {
+                (*statusListener)(status);
             }
         // } catch (const std::exception& e) {
             // Handle exception (e.g., log or report)

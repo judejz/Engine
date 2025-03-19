@@ -16,8 +16,78 @@ enum class AnimationStatus {
     completed   // Animation is stopped at the end
 };
 
-/// Callback function type for listening to animation status changes.
 using AnimationStatusListener = std::function<void(AnimationStatus)>;
+
+template <typename T>
+class Animation;
+
+template <typename T>
+class AnimatedEvaluation;
+
+template <typename T>
+class ChainedEvaluation;
+
+template <typename T>
+class CallbackAnimatable;
+
+template <typename T>
+class Animatable {
+public:
+    virtual ~Animatable() = default;
+
+    virtual T transform(double t) = 0;
+
+    virtual std::string toString() const = 0;
+
+    T evaluate(Animation<double>& animation);
+
+    std::shared_ptr<Animation<T>> animate(Animation<double>& parent) {
+        return std::make_shared<AnimatedEvaluation<T>>(parent, *this);
+    }
+
+    std::shared_ptr<Animatable<T>> chain(Animatable<double>& parent) {
+        return std::make_shared<ChainedEvaluation<T>>(parent, *this);
+    }
+
+    static Animatable<T> fromCallback(std::function<T(double)> callback_) {
+        return CallbackAnimatable<T>(std::move(callback_));
+    }
+};
+
+/// A concrete subclass of `Animatable` used by `Animatable.fromCallback`.
+template<typename T>
+class CallbackAnimatable : public Animatable<T> {
+public:
+    explicit CallbackAnimatable(std::function<T(double)> callback_)
+        : callback(std::move(callback_)) {}
+
+    T transform(double t) override {
+        return callback(t);
+    }
+
+private:
+    std::function<T(double)> callback;
+};
+
+// Define _ChainedEvaluation class
+template <typename T>
+class ChainedEvaluation : public Animatable<T> {
+public:
+    ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable)
+        : parent_(parent), evaluatable_(evaluatable) {}
+
+    T transform(double t) override {
+        return evaluatable_.transform(parent_.transform(t));
+    }
+
+    std::string toString() const {
+        return parent_.toString() + "->" + evaluatable_.toString();
+    }
+
+private:
+    Animatable<double>& parent_;
+    Animatable<T>& evaluatable_;
+};
 
 /// Base class for animations of type `T`.
 template <typename T>
@@ -26,24 +96,16 @@ public:
     virtual ~Animation() = default;
 
     /// Adds a listener that is called whenever the animation's value changes.
-    void addListener(const std::shared_ptr<VoidCallback>& listener) override {
-        valueListeners_.emplace_back(listener);
-    }
+    virtual void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
 
     /// Removes a listener.
-    void removeListener(const std::shared_ptr<VoidCallback>& listener) override {
-        // [TODO]: listener comparation
-        // auto it = std::find(valueListeners_.begin(), valueListeners_.end(), listener);
-        // if (it != valueListeners_.end()) {
-        //     valueListeners_.erase(it);
-        // }
-    }
+    virtual void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}
 
     /// Adds a status listener that is called whenever the animation's status changes.
-    virtual void addStatusListener(AnimationStatusListener listener) = 0;
+    virtual void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) = 0;
 
     /// Removes a status listener.
-    virtual void removeStatusListener(AnimationStatusListener listener) = 0;
+    virtual void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) = 0;
 
     /// Gets the current status of the animation.
     virtual AnimationStatus getStatus() const = 0;
@@ -58,13 +120,16 @@ public:
     bool isCompleted() const { return getStatus() == AnimationStatus::completed; }
 
     /// Links the animation with an [Animatable] object to generate a new animation.
-    // template <typename U>
-    // std::shared_ptr<Animation<U>> drive(std::shared_ptr<Animatable<U>> child) {
-    //     return child->animate(std::dynamic_pointer_cast<Animation<double>>(shared_from_this()));
-    // }
+    template <typename U>
+    std::shared_ptr<Animation<U>> drive(std::shared_ptr<Animatable<U>> child) {
+        auto parent = std::dynamic_pointer_cast<Animation<double>>(this->shared_from_this());
+        assert(parent != nullptr);
+        return child->animate(*parent);
+        // return child->animate(*(std::dynamic_pointer_cast<Animation<double>>(this->shared_from_this())));
+    }
 
     /// Returns a string representation of the animation.
-    std::string toString() const override {
+    virtual std::string toString() const override {
         return "Animation(" + toStringDetails() + ")";
     }
 
@@ -80,9 +145,51 @@ public:
     }
 
 private:
-    std::vector<std::shared_ptr<VoidCallback>> valueListeners_;
     uint64_t nextListenerId_ = 0;  // Used to generate unique identifiers
 };
+
+// Define AnimatedEvaluation class
+template <typename T>
+class AnimatedEvaluation : public Animation<T> {
+public:
+    AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable)
+        : parent_(parent), evaluatable_(evaluatable) {}
+
+    AnimationStatus getStatus() const override {
+        return parent_.getStatus();
+    }
+
+    T getValue() const override {
+        return evaluatable_.evaluate(parent_);
+    }
+
+    std::string toString() const override {
+        return parent_.toString() + "->" + evaluatable_.toString();
+    }
+
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override {
+        parent_.addListener(listener);
+    }
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override {
+        parent_.removeListener(listener);
+    }
+
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {
+        parent_.addStatusListener(listener);
+    }
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {
+        parent_.removeStatusListener(listener);
+    }
+
+private:
+    Animation<double>& parent_;
+    Animatable<T>& evaluatable_;
+};
+
+template <typename T>
+T Animatable<T>::evaluate(Animation<double>& animation) {
+    return transform(animation.getValue());
+}
 
 /// An animation implementation that delegates to [ValueListenable].
 template <typename T>
@@ -91,19 +198,23 @@ public:
     ValueListenableDelegateAnimation(
         std::shared_ptr<ValueListenable<T>> listenable,
         std::function<T(T)> transformer = nullptr
-    ) : listenable_(listenable), transformer_(transformer) {
-        listenable_->addListener([this]() { this->notifyListeners(); });
+    ) : listenable_(listenable), transformer_(transformer) {}
+
+    ~ValueListenableDelegateAnimation() override {}
+
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override {
+        listenable_->addListener(listener);
     }
 
-    ~ValueListenableDelegateAnimation() override {
-        listenable_->removeListener([this]() { this->notifyListeners(); });
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override {
+        listenable_->removeListener(listener);
     }
 
-    void addStatusListener(AnimationStatusListener listener) override {
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {
         // Status does not change, so no need to handle.
-    }
+    } 
 
-    void removeStatusListener(AnimationStatusListener listener) override {
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {
         // Status does not change, so no need to handle.
     }
 
@@ -118,6 +229,10 @@ public:
 private:
     std::shared_ptr<ValueListenable<T>> listenable_;
     std::function<T(T)> transformer_;
+    std::vector<std::shared_ptr<VoidCallback>> valueListeners_;
+    int64_t valueListenerCounter = 0;
 };
+
+template class Animation<double>;
 }  // namespace keels
 #endif // ANIMATION_H

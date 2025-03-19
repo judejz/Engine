@@ -8,6 +8,8 @@
 #include <iostream>
 #include <cassert>
 #include <cstdint>
+#include <type_traits>
+#include <utility>
 
 #include "animation.h"
 #include "flutter/lib/base/geometry.h"
@@ -15,84 +17,74 @@
 
 namespace keels {
 
+// check + - * operator
+template <typename T, typename = void>
+struct has_addition : std::false_type {};
+
 template <typename T>
-class Animatable {
-public:
-    virtual ~Animatable() = default;
+struct has_addition<T, std::void_t<decltype(std::declval<T>() + std::declval<T>())>> 
+    : std::true_type {};
 
-    virtual T transform(double t) = 0;
+template <typename T, typename = void>
+struct has_subtraction : std::false_type {};
 
-    virtual std::string toString() const = 0;
-
-    T evaluate(Animation<double>& animation);
-
-    std::shared_ptr<Animation<T>> animate(Animation<double>& parent);
-
-    std::shared_ptr<Animatable<T>> chain(Animatable<double>& parent);
-
-    static Animatable<T> fromCallback(std::function<T(double)> callback_);
-};
-
-/// A concrete subclass of `Animatable` used by `Animatable.fromCallback`.
-template<typename T>
-class CallbackAnimatable : public Animatable<T> {
-public:
-    explicit CallbackAnimatable(std::function<T(double)> callback_)
-        : callback(std::move(callback_)) {}
-
-    T transform(double t) override {
-        return callback(t);
-    }
-
-private:
-    std::function<T(double)> callback;
-};
-
-// Define AnimatedEvaluation class
 template <typename T>
-class AnimatedEvaluation : public Animation<T> {
-public:
-    AnimatedEvaluation(Animation<double>& parent, Animatable<T>& evaluatable);
+struct has_subtraction<T, std::void_t<decltype(std::declval<T>() - std::declval<T>())>> 
+    : std::true_type {};
 
-    AnimationStatus getStatus() const override;
+template <typename T, typename = void>
+struct has_multiplication : std::false_type {};
 
-    T getValue() const override;
-
-    std::string toString() const override;
-
-    void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
-    void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
-
-private:
-    Animation<double>& parent_;
-    Animatable<T>& evaluatable_;
-};
-
-// Define _ChainedEvaluation class
 template <typename T>
-class ChainedEvaluation : public Animatable<T> {
-public:
-    ChainedEvaluation(Animatable<double>& parent, Animatable<T>& evaluatable);
+struct has_multiplication<T, std::void_t<decltype(std::declval<T>() * std::declval<T>())>> 
+    : std::true_type {};
 
-    T transform(double t) override;
-
-    std::string toString() const override;
-
-private:
-    Animatable<double>& parent_;
-    Animatable<T>& evaluatable_;
-};
+template <typename T>
+struct has_arithmetic_operators 
+    : std::integral_constant<bool,
+        has_addition<T>::value &&
+        has_subtraction<T>::value &&
+        has_multiplication<T>::value> {};
 
 // Define Tween class
 template <typename T>
 class Tween : public Animatable<T> {
 public:
-    Tween(T begin, T end);
+    Tween(T begin, T end): begin_(begin), end_(end) {}
 
-    T transform(double t) override;
+    T transform(double t) override {
+        if (t == 0.0) {
+            return begin_;
+        }
+        if (t == 1.0) {
+            return end_;
+        }
+        return lerp(t);
+    }
 
-    virtual T lerp(double t) = 0;
+    virtual T lerp(double t) {
+        if constexpr (has_arithmetic_operators<T>::value) {
+            // support operator +-*/
+            return begin_ + (end_ - begin_) * t;
+        } else {
+            // TODO: check conditions where type do not support +-*
+            // method 1
+            return T();
+
+            // method 2: build_error
+            // static_assert(has_arithmetic_operators<T>::value,
+            //     "Type T must support +, -, * operators");
+            
+            // method 3: runtime_error
+            // throw std::runtime_error("Arithmetic operators not supported");
+        }
+    }
     
+    virtual std::string toString() const override { return "Tween"; }
+
+    T getBegin() { return begin_; }
+    T getEnd() { return end_; }
+
 protected:
     T begin_;
     T end_;
@@ -102,9 +94,11 @@ protected:
 template <typename T>
 class ReverseTween : public Tween<T> {
 public:
-    ReverseTween(Tween<T>& parent);
+    ReverseTween(Tween<T>& parent): Tween<T>(parent.getEnd(), parent.getBegin()), parent_(parent) {}
 
-    T lerp(double t) override;
+    T lerp(double t) override { return parent_.lerp(1.0 - t); }
+
+    std::string toString() const override { return "ReverseTween"; }
 
 private:
     Tween<T>& parent_;
@@ -116,6 +110,8 @@ public:
     ColorTween(Color begin, Color end);
 
     Color lerp(double t) override;
+
+    std::string toString() const override;
 };
 
 // Define SizeTween class
@@ -124,6 +120,8 @@ public:
     SizeTween(Size begin, Size end);
 
     Size lerp(double t) override;
+
+    std::string toString() const override;
 };
 
 // Define RectTween class
@@ -132,6 +130,8 @@ public:
     RectTween(Rect begin, Rect end);
 
     Rect lerp(double t) override;
+
+    std::string toString() const override;
 };
 
 // Define IntTween class
@@ -140,6 +140,8 @@ public:
     IntTween(int64_t begin, int64_t end);
 
     int64_t lerp(double t) override;
+
+    std::string toString() const override;
 };
 
 // Define StepTween class
@@ -148,15 +150,19 @@ public:
     StepTween(int64_t begin, int64_t end);
 
     int64_t lerp(double t) override;
+
+    std::string toString() const override;
 };
 
 // Define ConstantTween class
 template <typename T>
 class ConstantTween : public Tween<T> {
 public:
-    ConstantTween(T value);
+    ConstantTween(T value): Tween<T>(value, value) {}
 
-    T lerp(double t) override;
+    T lerp(double t) override { return this->getBegin();}
+
+    std::string toString() const override { return "ConstantTween"; }
 };
 
 // Define CurveTween class
@@ -165,6 +171,8 @@ public:
     CurveTween(std::function<double(double)> curve);
 
     double transform(double t) override;
+
+    std::string toString() const override;
 
 private:
     std::function<double(double)> curve_;
