@@ -130,7 +130,7 @@ public:
     std::shared_ptr<const Constraints> constraints() const override;
 
     /// The [FlutterView] into which this [RenderView] will render.
-    const FlutterView& getFlutterView() { return *_view; }
+    const FlutterView& getFlutterView();
 
     /// Whether Flutter should automatically compute the desired system UI.
     ///

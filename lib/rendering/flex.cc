@@ -780,7 +780,7 @@ std::optional<Rect> RenderFlex::describeApproximatePaintClip(RenderObject* child
     return std::nullopt;
 }
 
-std::string RenderFlex::toStringShort() {
+std::string RenderFlex::toStringShort() const {
     std::string header = RenderBox::toStringShort();
     
     if (!kReleaseMode) {

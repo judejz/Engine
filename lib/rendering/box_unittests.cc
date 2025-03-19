@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <cmath>
 #include "flutter/lib/rendering/proxy_box.h"
+#include "flutter/lib/rendering/flex.h"
 #include "flutter/lib/painting/gradient.h"
 #include "flutter/lib/painting/box_decoration.h"
 #include "flutter/lib/painting/matrix_utils.h"
@@ -70,52 +71,109 @@ public:
     }
 };
 
+BoxConstraints unconstrainedTransform(const BoxConstraints& constraints) {
+    return BoxConstraints(); // return unconstraint BoxConstraints
+}
+
+bool areEqual(const BaselineOffset& a, const BaselineOffset& b) {
+    // both are noBaseline
+    if (!a.offset_.has_value() && !b.offset_.has_value()) return true;
+
+    // one is noBaseline，the other not
+    if (!a.offset_.has_value() || !b.offset_.has_value()) return false;
+
+    return a.offset_.value() == b.offset_.value();
+}
+
 // should size to render view
 // [TODO]
-// TEST(BoxTest, SizeToRenderViewBoxTest) {
-//     auto greenColor = std::make_shared<Color>(0xFF00FF00);
-//     std::vector<Color> gradientColors = {
-//         Color(0xFFFFD700), // yellow
-//         Color(0xFF0000FF) // blue
-//     };
-//     std::optional<std::vector<double>> stops = std::nullopt;
-//     auto center = std::make_shared<Alignment>(Alignment::topLeft);
-//     auto gradient = std::make_shared<RadialGradient>(
-//         center, 1.8, gradientColors
-//     );
-//     std::vector<BoxShadow> boxShadows = {
-//         BoxShadow(
-//             Color(0x33000000), // _kKeyUmbraOpacity
-//             Offset(0.0, 3.0),
-//             3.0,
-//             -2.0
-//         ),
-//         BoxShadow(
-//             Color(0x24000000), // _kKeyPenumbraOpacity
-//             Offset(0.0, 3.0),
-//             4.0
-//         ),
-//         BoxShadow(
-//             Color(0x1F000000), // _kAmbientShadowOpacity
-//             Offset(0.0, 1.0),
-//             8.0
-//         )
-//     };
+TEST(BoxTest, SizeToRenderViewBoxTest) {
+    // TestRenderingFlutterBinding& binding = TestRenderingFlutterBinding::ensureInitialized();
+    // std::shared_ptr<_ViewConfiguration> viewConfiguration = std::make_shared<_ViewConfiguration>();
+    // // MOCK
+    // binding.getPlatformDispatcher()._addView(0, viewConfiguration);
+    // auto greenColor = std::make_shared<Color>(0xFF00FF00);
+    // std::vector<Color> gradientColors = {
+    //     Color(0xFFFFD700), // yellow
+    //     Color(0xFF0000FF) // blue
+    // };
+    // std::optional<std::vector<double>> stops = std::nullopt;
+    // auto center = std::make_shared<Alignment>(Alignment::topLeft);
+    // auto gradient = std::make_shared<RadialGradient>(
+    //     center, 1.8, gradientColors
+    // );
+    // std::vector<BoxShadow> boxShadows = {
+    //     BoxShadow(
+    //         Color(0x33000000), // _kKeyUmbraOpacity
+    //         Offset(0.0, 3.0),
+    //         3.0,
+    //         -2.0
+    //     ),
+    //     BoxShadow(
+    //         Color(0x24000000), // _kKeyPenumbraOpacity
+    //         Offset(0.0, 3.0),
+    //         4.0
+    //     ),
+    //     BoxShadow(
+    //         Color(0x1F000000), // _kAmbientShadowOpacity
+    //         Offset(0.0, 1.0),
+    //         8.0
+    //     )
+    // };
 
-//     auto decoration = std::make_shared<BoxDecoration> (
-//         greenColor, nullptr, nullptr, nullptr, boxShadows
-//     );
+    // auto decoration = std::make_shared<BoxDecoration> (
+    //     greenColor, nullptr, nullptr, nullptr, boxShadows
+    // );
 
-//     auto root = std::make_shared<RenderDecoratedBox>(decoration);
+    // auto root = std::make_shared<RenderDecoratedBox>(decoration);
 
-//     // layout(root);
-//     // EXPECT_EQ(root->getSize().width(), 800);
-//     // EXPECT_EQ(root->getSize().height(), 600);
-// }
+    // layout(root);
+    // EXPECT_EQ(root->getSize().width(), 800);
+    // EXPECT_EQ(root->getSize().height(), 600);
+}
 
 // Flex and padding
 TEST(BoxTest, FlexAndPaddingTest) {
-    // [TODO] needs RenderFlex
+    auto size = std::make_shared<RenderConstrainedBox>(
+        nullptr,
+        BoxConstraints().tighten(std::nullopt, 100.0)
+    );
+
+    auto inner = std::make_shared<RenderDecoratedBox>(
+        std::make_shared<BoxDecoration>(std::make_shared<Color>(0xFF00FF00)),
+        size
+    );
+
+    auto padding = std::make_shared<RenderPadding>(
+        EdgeInsets::all(50.0),
+        inner
+    );
+
+    auto flex = std::make_shared<RenderFlex>(
+        std::vector<std::shared_ptr<RenderBox>>{padding},
+        Axis::VERTICAL,
+        MainAxisSize::MAX,
+        MainAxisAlignment::START,
+        CrossAxisAlignment::STRETCH
+    );
+
+    auto outer = std::make_shared<RenderDecoratedBox>(
+        std::make_shared<BoxDecoration>(std::make_shared<Color>(0xFF0000FF)),
+        flex
+    );
+
+    // layout(outer);
+    // EXPECT_EQ(size->getSize().width(), 700.0);
+    // EXPECT_EQ(size->getSize().height(), 100.0);
+    // EXPECT_EQ(inner->getSize().width(), 700.0);
+    // EXPECT_EQ(inner->getSize().height(), 100.0);
+    // EXPECT_EQ(padding->getSize().width(), 800.0);
+    // EXPECT_EQ(padding->getSize().height(), 200.0);
+    // EXPECT_EQ(flex->getSize().width(), 800.0);
+    // EXPECT_EQ(flex->getSize().height(), 600.0);
+    // EXPECT_EQ(outer->getSize().width(), 800.0);
+    // EXPECT_EQ(outer->getSize().height(), 600.0);
+
 }
 
 // should not have a 0 sized colored Box
@@ -124,23 +182,20 @@ TEST(BoxTest, SizedColoredBoxTest) {
         std::make_shared<BoxDecoration>()
     );
 
-    // 创建 RenderPadding
     auto paddingBox = std::make_shared<RenderPadding>(
         EdgeInsets(10.0),
         coloredBox
     );
 
-    // 创建根节点 RenderDecoratedBox
     auto root = std::make_shared<RenderDecoratedBox>(
         std::make_shared<BoxDecoration>(),
         paddingBox
     );
 
-    // [TODO] layout problem
     // layout(root);
 
-    // ASSERT_EQ(coloredBox->getSize().width(), 780.0);
-    // ASSERT_EQ(coloredBox->getSize().height(), 580.0);
+    // EXPECT_EQ(coloredBox->getSize().width(), 780.0);
+    // EXPECT_EQ(coloredBox->getSize().height(), 580.0);
 }
 
 // reparenting should clear position
@@ -154,11 +209,10 @@ TEST(BoxTest, ReparentingTest) {
         coloredBox
     );
 
-    // [TODO] layout
     // layout(paddedBox);
 
     // auto parentData = std::static_pointer_cast<BoxParentData>(coloredBox->parentData);
-    // ASSERT_NE(parentData->offset.dx(), 0.0);
+    // EXPECT_NE(parentData->offset.dx(), 0.0);
     // paddedBox->setChild(nullptr);
 
     // auto constrainedBox = std::make_shared<RenderConstrainedBox>(
@@ -166,10 +220,9 @@ TEST(BoxTest, ReparentingTest) {
     //     BoxConstraints()
     // );
 
-    // [TODO] layout
     // layout(constrainedBox);
-    // [TODO]
-    // expect(coloredBox.parentData?.runtimeType, ParentData);
+    // EXPECT_EQ(coloredBox->parentData, nullptr);
+    // EXPECT_EQ(coloredBox->parentData->getParentDataKind(), ParentDataKind::OBJECT);
 }
 
 // addWithOutOfBandPosition
@@ -182,7 +235,7 @@ TEST(BoxTest, AddWithOutOfBandPositionTest) {
         nullptr, // paintTransform
         nullptr, // rawTransform
         [&ran](BoxHitTestResult& result) {
-            EXPECT_NE(&result, nullptr); // 隐式检查非空，实际可能不需要
+            EXPECT_NE(&result, nullptr);
             ran = true;
             return true;
         }
@@ -271,8 +324,7 @@ TEST(BoxTest, AddWithRawTransformTest) {
     );
     EXPECT_TRUE(isHit);
     EXPECT_TRUE(positions.size() == 1);
-    // [TODO] wrong
-    // EXPECT_EQ(positions[0], Offset(20, 30));
+    EXPECT_EQ(positions[0], Offset(20, 30));
     positions.clear();
 
     const Offset position = Offset(3, 4);
@@ -320,8 +372,7 @@ TEST(BoxTest, AddWithRawTransformTest) {
     );
     EXPECT_TRUE(isHit);
     EXPECT_TRUE(positions.size() == 1);
-    // [TODO] wrong
-    // EXPECT_EQ(positions[0], Offset(23, 34)); // 3+20=23, 4+30=34
+    EXPECT_EQ(positions[0], Offset(23, 34)); // 3+20=23, 4+30=34
     positions.clear();
 }
 
@@ -438,8 +489,7 @@ TEST(BoxTest, AddWithPaintTransformTest) {
     );
     EXPECT_TRUE(isHit);
     EXPECT_TRUE(positions.size() == 1);
-    // [TODO] wrong
-    // EXPECT_EQ(positions[0], Offset(-20.0, -30.0));
+    EXPECT_EQ(positions[0], Offset(-20.0, -30.0));
     positions.clear();
 
     // test 3: transform is nullptr, position is (3, 4), return false
@@ -455,8 +505,7 @@ TEST(BoxTest, AddWithPaintTransformTest) {
     );
     ASSERT_FALSE(isHit);
     EXPECT_TRUE(positions.size() == 1);
-    // [TODO] wrong
-    // EXPECT_EQ(positions[0], position);
+    EXPECT_EQ(positions[0], position);
     positions.clear();
 
     // test 4: transform identity, position is (3, 4)
@@ -488,8 +537,7 @@ TEST(BoxTest, AddWithPaintTransformTest) {
     );
     EXPECT_TRUE(isHit);
     EXPECT_TRUE(positions.size() == 1);
-    // [TODO] wrong
-    // EXPECT_EQ(positions[0], position - Offset(20.0, 30.0));
+    EXPECT_EQ(positions[0], position - Offset(20.0, 30.0));
     positions.clear();
 
     // test 6: transform invert, position is (3, 4)
@@ -540,4 +588,185 @@ TEST(BoxTest, BoxHitTestResultTest) {
     EXPECT_TRUE(wrapping.path().size() == 3);
     EXPECT_EQ(wrapped->path().back(), *entry3);
     EXPECT_EQ(entry3->transform(), *transform);
+}
+
+// localToGlobal with ancestor
+TEST(BoxTest, LocalToGlobalTest) {
+    auto innerConstrained = std::make_shared<RenderConstrainedBox>(nullptr, BoxConstraints::tightFor(50, 50));
+    auto innerCenter = std::make_shared<RenderPositionedBox>(innerConstrained);
+    auto outerConstrained = std::make_shared<RenderConstrainedBox>(innerCenter, BoxConstraints::tightFor(100, 100));
+    auto outerCentered = std::make_shared<RenderPositionedBox>(outerConstrained);
+
+    // layout(outerCentered);
+
+    // Offset result = innerConstrained->localToGlobal(Offset::zero, outerConstrained.get());
+    // EXPECT_EQ(result.dy(), 25.0);
+}
+
+// UnconstrainedBox expands to fit children
+TEST(BoxTest, UnconstrainedBoxTest) {
+    // auto unconstrained = std::make_shared<RenderConstraintsTransformBox>(
+    //     Alignment::center,
+    //     TextDirection::LTR,
+    //     // [TODO] add ConstraintsTransformBox
+    //     BoxConstraints::constrainHeight(),
+    //     std::make_shared<RenderConstrainedBox>(
+    //         nullptr,
+    //         BoxConstraints::tightFor(200.0, 200.0)
+    //     ),
+        
+    // );
+
+    // layout(
+    //     unconstrained,
+    //     BoxConstraints(200.0, 200.0, 200.0, 200.0)
+    // );
+
+    // // update constraintsTransform
+    // unconstrained->setConstraintsTransform(ConstraintsTransformBox::unconstrained);
+    // TestRenderingFlutterBinding::instance().reassembleApplication();
+
+}
+
+// UnconstrainedBox handles vertical overflow
+TEST(BoxTest, HandleVerticalOverflowTest) {
+    auto unconstrained = std::make_shared<RenderConstraintsTransformBox>(
+        Alignment::center,
+        TextDirection::LTR,
+        // [TODO] add ConstraintsTransformBox
+        unconstrainedTransform,
+        std::make_shared<RenderConstrainedBox>(
+            nullptr,
+            BoxConstraints::tightFor(std::nullopt, 200.0)
+        )
+    );
+
+    const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
+    // layout(unconstrained, viewport);
+    // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
+    // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
+    // EXPECT_EQ(unconstrained->getMinIntrinsicWidth(100.0), 200.0);
+    // EXPECT_EQ(unconstrained->getMaxIntrinsicWidth(100.0), 200.0);
+}
+
+// UnconstrainedBox handles horizontal overflow
+TEST(BoxTest, HandleHorizontalOverflowTest) {
+    auto unconstrained = std::make_shared<RenderConstraintsTransformBox>(
+        Alignment::center,
+        TextDirection::LTR,
+        // [TODO] add ConstraintsTransformBox
+        unconstrainedTransform,
+        std::make_shared<RenderConstrainedBox>(
+            nullptr,
+            BoxConstraints::tightFor(200.0)
+        )
+    );
+
+    const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
+    // layout(unconstrained, viewport);
+    // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
+    // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
+    // EXPECT_EQ(unconstrained->getMinIntrinsicWidth(100.0), 200.0);
+    // EXPECT_EQ(unconstrained->getMaxIntrinsicWidth(100.0), 200.0);
+}
+
+// UnconstrainedBox.toStringDeep returns useful information
+TEST(BoxTest, UnconstrainedBoxToStringDeepTest) {
+    auto unconstrained = std::make_shared<RenderConstraintsTransformBox>(
+        Alignment::center,
+        TextDirection::LTR,
+        // [TODO] add ConstraintsTransformBox
+        unconstrainedTransform
+    );
+    EXPECT_EQ(unconstrained->getAlignment(), Alignment::center);
+    EXPECT_EQ(unconstrained->getTextDirection(), TextDirection::LTR);
+    // [TODO] hasAGoodToStringDeep
+    // expect(unconstrained, hasAGoodToStringDeep);
+}
+
+// clipBehavior is respected
+TEST(BoxTest, ClipBehaviorTest) {
+    const BoxConstraints viewport(0.0, 100.0, 0.0, 100.0);
+    TestClipPaintingContext context;
+
+    bool hadErrors = false;
+    auto expectOverflowedErrors = [&hadErrors]() {
+        absorbOverflowedErrors();
+        hadErrors = true;
+    };
+
+    std::vector<std::optional<Clip>> clips = {
+        std::nullopt,
+        Clip::NONE,
+        Clip::HARD_EDGE,
+        Clip::ANTI_ALIAS,
+        Clip::ANTI_ALIAS_WITH_SAVE_LAYER
+    };
+
+    for (const auto& clip : clips) {
+        std::shared_ptr<RenderConstraintsTransformBox> box;
+        if (clip.has_value()) {
+            box = std::make_shared<RenderConstraintsTransformBox>(
+                Alignment::center,
+                TextDirection::LTR,
+                // [TODO] add ConstraintsTransformBox
+                unconstrainedTransform,
+                std::make_shared<RenderConstrainedBox>(
+                    nullptr,
+                    BoxConstraints::tightFor(200.0, 200.0)
+                ),
+                clip.value()
+            );
+        } else {
+            box = std::make_shared<RenderConstraintsTransformBox>(
+                Alignment::center,
+                TextDirection::LTR,
+                // [TODO] add ConstraintsTransformBox
+                unconstrainedTransform,
+                std::make_shared<RenderConstrainedBox>(
+                    nullptr,
+                    BoxConstraints::tightFor(200.0, 200.0)
+                )
+            );
+        }
+
+        // layout(box, viewport, Alignment::center, EnginePhase::composite, expectOverflowedErrors);
+
+        // if (!clip.has_value() || clip.value() == Clip::NONE) {
+        //     EXPECT_TRUE(hadErrors);
+        // } else {
+        //     EXPECT_FALSE(hadErrors);
+        // }
+        // hadErrors = false;
+        // context.paintChild(box, Offset::zero);
+
+        // EXPECT_EQ(context.clipBehavior, clip.value_or(Clip::NONE));
+    }
+}
+
+// minOf test
+TEST(BoxTest, MinofTest) {
+    // Test noBaseline.minOf(noBaseline)
+    EXPECT_TRUE(areEqual(BaselineOffset::noBaseline.minOf(BaselineOffset::noBaseline), BaselineOffset::noBaseline));
+
+    // Test noBaseline.minOf(BaselineOffset(1))
+    EXPECT_TRUE(areEqual(BaselineOffset::noBaseline.minOf(BaselineOffset(1)), BaselineOffset(1)));
+
+    // Test BaselineOffset(1).minOf(noBaseline)
+    EXPECT_TRUE(areEqual(BaselineOffset(1).minOf(BaselineOffset::noBaseline), BaselineOffset(1)));
+
+    // Test BaselineOffset(2).minOf(BaselineOffset(1))
+    EXPECT_TRUE(areEqual(BaselineOffset(2).minOf(BaselineOffset(1)), BaselineOffset(1)));
+
+    // Test BaselineOffset(1).minOf(BaselineOffset(2))
+    EXPECT_TRUE(areEqual(BaselineOffset(1).minOf(BaselineOffset(2)), BaselineOffset(1)));
+}
+
+// '+' test
+TEST(BoxTest, AdditionTest) {
+    // Test noBaseline + 2
+    EXPECT_TRUE(areEqual(BaselineOffset::noBaseline + 2, BaselineOffset::noBaseline));
+
+    // Test BaselineOffset(1) + 2
+    EXPECT_TRUE(areEqual(BaselineOffset(1) + 2, BaselineOffset(3)));
 }

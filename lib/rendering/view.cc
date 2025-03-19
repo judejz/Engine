@@ -81,6 +81,14 @@ namespace keels {
         return getConfiguration().logicalConstraints();
     }
 
+    const FlutterView& RenderView::getFlutterView() {
+        if (_view == nullptr) {
+            int a = 0;
+            int b = 0;
+        }
+        return *_view;
+    }
+
     void RenderView::prepareInitialFrame() {
         assert(_owner);
         assert(!_rootTransform);
