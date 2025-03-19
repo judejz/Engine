@@ -6,11 +6,13 @@
 
 namespace keels {
 
-void BaseTapAndDragGestureRecognizer::_trackTap(const PointerDownEvent& event) {
-    _down = std::make_shared<PointerDownEvent>(event);
-    _previousButtons = event.getButtons();
-    _lastTapOffset = event.getPosition();
-    _originPosition = OffsetPair{event.getLocalPosition(), event.getPosition()};
+void BaseTapAndDragGestureRecognizer::_trackTap(
+    std::shared_ptr<PointerDownEvent> event) {
+    _down = event;
+    _previousButtons = event->getButtons();
+    _lastTapOffset = event->getPosition();
+    _originPosition =
+        OffsetPair{event->getLocalPosition(), event->getPosition()};
     if (onTapTrackStart) {
         onTapTrackStart();
     }
@@ -29,10 +31,11 @@ bool BaseTapAndDragGestureRecognizer::_isWithinConsecutiveTapTolerance(const Off
     return difference.distance() <= kDoubleTapSlop;
 }
 
-bool BaseTapAndDragGestureRecognizer::_representsSameSeries(const PointerDownEvent& event) const {
-    // return _consecutiveTapTimer && 
-    return _isWithinConsecutiveTapTolerance(event.getPosition()) &&
-           _hasSameButton(event.getButtons());
+bool BaseTapAndDragGestureRecognizer::_representsSameSeries(
+    std::shared_ptr<PointerDownEvent> event) const {
+    // return _consecutiveTapTimer &&
+    return _isWithinConsecutiveTapTolerance(event->getPosition()) &&
+           _hasSameButton(event->getButtons());
 }
 
 void BaseTapAndDragGestureRecognizer::_consecutiveTapTimerStart() {
@@ -81,18 +84,20 @@ BaseTapAndDragGestureRecognizer::~BaseTapAndDragGestureRecognizer() {
     dispose();
 }
 
-bool BaseTapAndDragGestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
+bool BaseTapAndDragGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (!_primaryPointer.has_value()) {
-        switch (event.getButtons()) {
-            case kPrimaryButton:
-                if (!onTapDown && !onDragStart && !onDragUpdate && !onDragEnd && !onTapUp && !onCancel) {
-                    return false;
-                }
+        switch (event->getButtons()) {
+        case kPrimaryButton:
+            if (!onTapDown && !onDragStart && !onDragUpdate && !onDragEnd &&
+                !onTapUp && !onCancel) {
+                return false;
+            }
             default:
                 return false;
-        }
+            }
     } else {
-        if (event.getPointer() != _primaryPointer.value()) {
+        if (event->getPointer() != _primaryPointer.value()) {
             return false;
         }
     }
@@ -100,7 +105,8 @@ bool BaseTapAndDragGestureRecognizer::isPointerAllowed(const PointerDownEvent& e
     return OneSequenceGestureRecognizer::isPointerAllowed(event);
 }
 
-void BaseTapAndDragGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
+void BaseTapAndDragGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (_dragState == DragState::ready) {
         if (maxConsecutiveTap().has_value() && 
             _consecutiveTapCount >= maxConsecutiveTap().value()) 
@@ -117,17 +123,19 @@ void BaseTapAndDragGestureRecognizer::addAllowedPointer(const PointerDownEvent& 
         _consecutiveTapTimerStop();
         _trackTap(event);
 
-        _primaryPointer = event.getPointer();
+        _primaryPointer = event->getPointer();
         _globalDistanceMoved = 0.0;
         _globalDistanceMovedAllAxes = 0.0;
         _dragState = DragState::possible;
-        _initialPosition = OffsetPair{event.getPosition(), event.getLocalPosition()};
+        _initialPosition =
+            OffsetPair{event->getPosition(), event->getLocalPosition()};
         // _deadlineTimer = std::make_unique<Timer>(_deadline, [this, event] { _didExceedDeadlineWithEvent(event); });
     }
 }
 
-void BaseTapAndDragGestureRecognizer::handleNonAllowedPointer(const PointerDownEvent& event) {
-    if (event.getButtons() != kPrimaryButton) {
+void BaseTapAndDragGestureRecognizer::handleNonAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    if (event->getButtons() != kPrimaryButton) {
         if (!_wonArenaForPrimaryPointer) {
             OneSequenceGestureRecognizer::handleNonAllowedPointer(event);
         }
@@ -153,7 +161,7 @@ void BaseTapAndDragGestureRecognizer::acceptGesture(int pointer) {
     _acceptedActivePointers.insert(pointer);
 
     if (currentDown()) {
-        _checkTapDown(*currentDown());
+        _checkTapDown(currentDown());
     }
 
     _wonArenaForPrimaryPointer = true;
@@ -161,11 +169,11 @@ void BaseTapAndDragGestureRecognizer::acceptGesture(int pointer) {
     if (_start) {
         assert(_dragState == DragState::accepted);
         assert(!currentUp());
-        _acceptDrag(*_start);
+        _acceptDrag(_start);
     }
 
     if (currentUp()) {
-        _checkTapUp(*currentUp());
+        _checkTapUp(currentUp());
     }
 }
 
@@ -184,7 +192,7 @@ void BaseTapAndDragGestureRecognizer::didStopTrackingLastPointer(int pointer) {
                             resolvePointer(pointer, GestureDisposition::rejected);
                         }
                         _dragState = DragState::accepted;
-                        _acceptDrag(*currentDown());
+                        _acceptDrag(currentDown());
                         _checkDragEnd();
                     }
                 } else {
@@ -193,7 +201,7 @@ void BaseTapAndDragGestureRecognizer::didStopTrackingLastPointer(int pointer) {
                 }
             } else {
                 if (currentUp()) {
-                    _checkTapUp(*currentUp());
+                    _checkTapUp(currentUp());
                 }
             }
             break;
@@ -216,7 +224,8 @@ void BaseTapAndDragGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> 
     switch (event->getType()) {
     case PointerEventType::kPointerMove: {
         const double computedSlop = computeHitSlop(event->getKind(), gestureSettings);
-        const bool isSlopPastTolerance = _getGlobalDistance(*event, _originPosition) > computedSlop;
+        const bool isSlopPastTolerance =
+            _getGlobalDistance(event, _originPosition) > computedSlop;
 
         if (isSlopPastTolerance) {
             _consecutiveTapTimerStop();
@@ -245,18 +254,19 @@ void BaseTapAndDragGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> 
     {
     case PointerEventType::kPointerMove: {
         const double computedSlop = computeHitSlop(event->getKind(), DeviceGestureSettings(kPanSlop));
-        _pastSlopTolerance = _pastSlopTolerance || 
-            _getGlobalDistance(*event, _initialPosition) > computedSlop;
+        _pastSlopTolerance =
+            _pastSlopTolerance ||
+            _getGlobalDistance(event, _initialPosition) > computedSlop;
 
         if (_dragState == DragState::accepted) {
-            _checkDragUpdate(*event);
+            _checkDragUpdate(event);
         } else if (_dragState == DragState::possible) {
             if (!_start) {
-                _checkDrag(*static_cast<PointerMoveEvent*>(event.get()));
+                _checkDrag(std::static_pointer_cast<PointerMoveEvent>(event));
             }
 
             if (_start) {
-                _acceptDrag(*_start);
+                _acceptDrag(_start);
             }
         }
         break;
@@ -298,50 +308,51 @@ void BaseTapAndDragGestureRecognizer::dispose() {
     OneSequenceGestureRecognizer::dispose();
 }
 
-void BaseTapAndDragGestureRecognizer::_acceptDrag(const PointerEvent& event) {
+void BaseTapAndDragGestureRecognizer::_acceptDrag(
+    std::shared_ptr<PointerEvent> event) {
     if (!_wonArenaForPrimaryPointer) {
         return;
     }
     if (dragStartBehavior == DragStartBehavior::start) {
-        _initialPosition = _initialPosition + OffsetPair{event.getDelta(), event.getLocalDelta()};
+        _initialPosition =
+            _initialPosition +
+            OffsetPair{event->getDelta(), event->getLocalDelta()};
     }
     _checkDragStart(event);
-    if (event.getLocalDelta() != Offset::zero) {
-        const Offset correctedLocalPosition = _initialPosition.local + event.getLocalDelta();
-        const Offset globalUpdateDelta = PointerEvent::transformDeltaViaPositions(
-            event.getTransform().get(),
-            Offset::zero,
-            correctedLocalPosition,
-            event.getLocalDelta()
-        );
-        const OffsetPair updateDelta{event.getLocalDelta(), globalUpdateDelta};
+    if (event->getLocalDelta() != Offset::zero) {
+        const Offset correctedLocalPosition =
+            _initialPosition.local + event->getLocalDelta();
+        const Offset globalUpdateDelta =
+            PointerEvent::transformDeltaViaPositions(
+                event->getTransform().get(), Offset::zero,
+                correctedLocalPosition, event->getLocalDelta());
+        const OffsetPair updateDelta{event->getLocalDelta(), globalUpdateDelta};
         _correctedPosition = _initialPosition + updateDelta;
         _checkDragUpdate(event);
         _correctedPosition.reset();
     }
 }
 
-void BaseTapAndDragGestureRecognizer::_checkDragUpdate(const PointerEvent& event) {
-    const Offset globalPosition = _correctedPosition.has_value() 
-        ? _correctedPosition->global 
-        : event.getPosition();
-    
+void BaseTapAndDragGestureRecognizer::_checkDragUpdate(
+    std::shared_ptr<PointerEvent> event) {
+    const Offset globalPosition = _correctedPosition.has_value()
+                                      ? _correctedPosition->global
+                                      : event->getPosition();
+
     const TapDragUpdateDetails details{
-        event.getTimeStamp(),
-        event.getLocalDelta(),
-        getPrimaryValue(event.getLocalDelta()),
-        OneSequenceGestureRecognizer::getKindForPointer(event.getPointer()),
+        event->getTimeStamp(),
+        event->getLocalDelta(),
+        getPrimaryValue(event->getLocalDelta()),
+        OneSequenceGestureRecognizer::getKindForPointer(event->getPointer()),
         globalPosition,
-        _correctedPosition.has_value() 
-            ? _correctedPosition->local 
-            : event.getLocalPosition(),
+        _correctedPosition.has_value() ? _correctedPosition->local
+                                       : event->getLocalPosition(),
         globalPosition - _initialPosition.global,
-        _correctedPosition.has_value() 
-            ? _correctedPosition->local 
-            : event.getLocalPosition() - _initialPosition.local,
-        consecutiveTapCount()
-    };
-    
+        _correctedPosition.has_value()
+            ? _correctedPosition->local
+            : event->getLocalPosition() - _initialPosition.local,
+        consecutiveTapCount()};
+
     if (dragUpdateThrottleFrequency.has_value()) {
         _lastDragUpdateDetails = std::make_unique<TapDragUpdateDetails>(details);
         // if (!_dragUpdateThrottleTimer) {
@@ -357,31 +368,31 @@ void BaseTapAndDragGestureRecognizer::_checkDragUpdate(const PointerEvent& event
     }
 }
 
-void BaseTapAndDragGestureRecognizer::_checkDrag(const PointerMoveEvent& event) {
-    const Offset movedLocally = computeDelta(event.getLocalDelta());
-    
+void BaseTapAndDragGestureRecognizer::_checkDrag(
+    std::shared_ptr<PointerMoveEvent> event) {
+    const Offset movedLocally = computeDelta(event->getLocalDelta());
+
     // FIXME: Optimize matrix operations
     const Offset globalDelta = PointerEvent::transformDeltaViaPositions(
-        event.getTransform().get(),
-        Offset::zero,
-        event.getLocalPosition(),
-        movedLocally
-    );
-    
-    _globalDistanceMoved += globalDelta.distance() * getPrimaryValue(movedLocally) * 1;
-    _globalDistanceMovedAllAxes += PointerEvent::transformDeltaViaPositions(
-        event.getTransform().get(),
-        Offset::zero,
-        event.getLocalPosition(),
-        event.getLocalDelta()
-    ).distance() * 1;
+        event->getTransform().get(), Offset::zero, event->getLocalPosition(),
+        movedLocally);
 
-    const bool sufficientDistance = hasSufficientDrag(event) ||
-        (_wonArenaForPrimaryPointer && 
-         std::abs(_globalDistanceMovedAllAxes) > computePanSlop(event.getKind(), DeviceGestureSettings(kPanSlop)));
+    _globalDistanceMoved += globalDelta.distance() * getPrimaryValue(movedLocally) * 1;
+    _globalDistanceMovedAllAxes +=
+        PointerEvent::transformDeltaViaPositions(
+            event->getTransform().get(), Offset::zero,
+            event->getLocalPosition(), event->getLocalDelta())
+            .distance() *
+        1;
+
+    const bool sufficientDistance =
+        hasSufficientDrag(event) ||
+        (_wonArenaForPrimaryPointer &&
+         std::abs(_globalDistanceMovedAllAxes) >
+             computePanSlop(event->getKind(), DeviceGestureSettings(kPanSlop)));
 
     if (sufficientDistance) {
-        _start = std::make_shared<PointerMoveEvent>(event);
+        _start = event;
         _dragState = DragState::accepted;
         if (!_wonArenaForPrimaryPointer) {
             resolve(GestureDisposition::accepted);
@@ -389,17 +400,16 @@ void BaseTapAndDragGestureRecognizer::_checkDrag(const PointerMoveEvent& event) 
     }
 }
 
-void BaseTapAndDragGestureRecognizer::_checkTapDown(const PointerDownEvent& event) {
+void BaseTapAndDragGestureRecognizer::_checkTapDown(
+    std::shared_ptr<PointerDownEvent> event) {
     if (_sentTapDown) {
         return;
     }
 
     const TapDragDownDetails details{
-        event.getPosition(),
-        event.getLocalPosition(),
-        OneSequenceGestureRecognizer::getKindForPointer(event.getPointer()),
-        consecutiveTapCount()
-    };
+        event->getPosition(), event->getLocalPosition(),
+        OneSequenceGestureRecognizer::getKindForPointer(event->getPointer()),
+        consecutiveTapCount()};
 
     if (onTapDown) {
         invokeCallback("onTapDown", 
@@ -412,17 +422,15 @@ void BaseTapAndDragGestureRecognizer::_checkTapDown(const PointerDownEvent& even
     _sentTapDown = true;
 }
 
-void BaseTapAndDragGestureRecognizer::_checkTapUp(const PointerUpEvent& event) {
+void BaseTapAndDragGestureRecognizer::_checkTapUp(
+    std::shared_ptr<PointerUpEvent> event) {
     if (!_wonArenaForPrimaryPointer) {
         return;
     }
 
-    const TapDragUpDetails details{
-        event.getKind(),
-        event.getPosition(),
-        event.getLocalPosition(),
-        consecutiveTapCount()
-    };
+    const TapDragUpDetails details{event->getKind(), event->getPosition(),
+                                   event->getLocalPosition(),
+                                   consecutiveTapCount()};
 
     if (onTapUp) {
         invokeCallback("onTapUp", 
@@ -433,20 +441,20 @@ void BaseTapAndDragGestureRecognizer::_checkTapUp(const PointerUpEvent& event) {
     }
 
     _resetTaps();
-    if (!_acceptedActivePointers.erase(event.getPointer())) {
-        resolvePointer(event.getPointer(), GestureDisposition::rejected);
+    if (!_acceptedActivePointers.erase(event->getPointer())) {
+        resolvePointer(event->getPointer(), GestureDisposition::rejected);
     }
 }
 
-void BaseTapAndDragGestureRecognizer::_checkDragStart(const PointerEvent& event) {
+void BaseTapAndDragGestureRecognizer::_checkDragStart(
+    std::shared_ptr<PointerEvent> event) {
     if (onDragStart) {
         const TapDragStartDetails details{
-            event.getTimeStamp(),
-            _initialPosition.global,
+            event->getTimeStamp(), _initialPosition.global,
             _initialPosition.local,
-            OneSequenceGestureRecognizer::getKindForPointer(event.getPointer()),
-            consecutiveTapCount()
-        };
+            OneSequenceGestureRecognizer::getKindForPointer(
+                event->getPointer()),
+            consecutiveTapCount()};
         invokeCallback("onDragStart", 
             [this, details] { onDragStart(details); }, 
             []() -> std::string {
@@ -502,13 +510,14 @@ void BaseTapAndDragGestureRecognizer::_checkCancel() {
     _resetTaps();
 }
 
-void BaseTapAndDragGestureRecognizer::_didExceedDeadlineWithEvent(const PointerDownEvent& event) {
+void BaseTapAndDragGestureRecognizer::_didExceedDeadlineWithEvent(
+    std::shared_ptr<PointerDownEvent> event) {
     _didExceedDeadline();
 }
 
 void BaseTapAndDragGestureRecognizer::_didExceedDeadline() {
     if (currentDown()) {
-        _checkTapDown(*currentDown());
+        _checkTapDown(currentDown());
 
         // FIXME: consecutive taps may affect performance
         if (consecutiveTapCount() > 1) {
@@ -549,9 +558,14 @@ void BaseTapAndDragGestureRecognizer::_resetDragUpdateThrottle() {
 }
 
 //====================== TapAndHorizontalDragRecognizer ======================//
-bool TapAndHorizontalDragRecognizer::hasSufficientDrag(const PointerEvent& event) const {
-    const double move_x = std::abs(event.getDelta().dx());
-    return move_x > computeHitSlop(event.getKind(), DeviceGestureSettings(kTouchSlop)); // TODO: check: Threshold = kTouchSlop?
+bool TapAndHorizontalDragRecognizer::hasSufficientDrag(
+    std::shared_ptr<PointerEvent> event) const {
+    const double move_x = std::abs(event->getDelta().dx());
+    return move_x >
+           computeHitSlop(
+               event->getKind(),
+               DeviceGestureSettings(
+                   kTouchSlop)); // TODO: check: Threshold = kTouchSlop?
 }
 
 Offset TapAndHorizontalDragRecognizer::computeDelta(const Offset& delta) const {
@@ -563,8 +577,12 @@ double TapAndHorizontalDragRecognizer::getPrimaryValue(const Offset& value) cons
 }
 
 //====================== TapAndPanGestureRecognizer ======================//
-bool TapAndPanGestureRecognizer::hasSufficientDrag(const PointerEvent& event) const {
-    return event.getDelta().distance() > computePanSlop(event.getKind(), DeviceGestureSettings(kPanSlop)); // TODO: check: Threshold = kPanSlop?
+bool TapAndPanGestureRecognizer::hasSufficientDrag(
+    std::shared_ptr<PointerEvent> event) const {
+    return event->getDelta().distance() >
+           computePanSlop(event->getKind(),
+                          DeviceGestureSettings(
+                              kPanSlop)); // TODO: check: Threshold = kPanSlop?
     return true;
 }
 

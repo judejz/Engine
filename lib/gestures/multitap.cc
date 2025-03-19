@@ -52,8 +52,8 @@ bool _TapTracker::hasElapsedMinTime() const {
     return _doubleTapMinTimeCountdown->timeout();
 }
 
-bool _TapTracker::hasSameButton(const PointerDownEvent& event) const {
-    return event.getButtons() == initialButtons;
+bool _TapTracker::hasSameButton(std::shared_ptr<PointerDownEvent> event) const {
+    return event->getButtons() == initialButtons;
 }
 
 // Implementation of DoubleTapGestureRecognizer class
@@ -66,7 +66,8 @@ DoubleTapGestureRecognizer::DoubleTapGestureRecognizer(std::optional<std::string
         allowedButtonsFilter.value_or(_defaultButtonAcceptBehavior)
     ){}
 
-bool DoubleTapGestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
+bool DoubleTapGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (!_firstTap) {
         if (onDoubleTapDown == nullptr &&
             onDoubleTap == nullptr &&
@@ -82,24 +83,25 @@ bool DoubleTapGestureRecognizer::isPointerAllowed(const PointerDownEvent& event)
     return isPointerAllowed;
 }
 
-void DoubleTapGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
+void DoubleTapGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (_firstTap) {
-        if (!_firstTap->isWithinGlobalTolerance(std::make_shared<PointerDownEvent>(event), kDoubleTapTouchSlop)) {
+        if (!_firstTap->isWithinGlobalTolerance(event, kDoubleTapTouchSlop)) {
             return;
-        } else if (!_firstTap->hasElapsedMinTime() || !_firstTap->hasSameButton(event)) {
+        } else if (!_firstTap->hasElapsedMinTime() ||
+                   !_firstTap->hasSameButton(event)) {
             _reset();
-            return _trackTap(std::make_shared<PointerDownEvent>(event));
+            return _trackTap(event);
         } else if (onDoubleTapDown) {
-            const TapDownDetails details = TapDownDetails(
-                event.getPosition(),
-                event.getLocalPosition(),
-                getKindForPointer(event.getPointer()));
+            const TapDownDetails details =
+                TapDownDetails(event->getPosition(), event->getLocalPosition(),
+                               getKindForPointer(event->getPointer()));
             invokeCallback("onDoubleTapDown", std::function<void()>([this, details]() { 
                 onDoubleTapDown(details); 
             }));
         }
     }
-    _trackTap(std::make_shared<PointerDownEvent>(event));
+    _trackTap(event);
 }
 
 void DoubleTapGestureRecognizer::acceptGesture(int pointer) {}
@@ -337,19 +339,19 @@ MultiTapGestureRecognizer::MultiTapGestureRecognizer(Duration longTapDelay,
                                                     std::optional<AllowedButtonsFilter> allowedButtonsFilter)
     : longTapDelay(longTapDelay) {}
 
-void MultiTapGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    assert(_gestureMap.count(event.getPointer()) == 0);
-    _gestureMap[event.getPointer()] = std::make_shared<_TapGesture>(
-        std::make_shared<MultiTapGestureRecognizer>(*this),
-        std::make_shared<PointerDownEvent>(event),
-        longTapDelay,
+void MultiTapGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    assert(_gestureMap.count(event->getPointer()) == 0);
+    _gestureMap[event->getPointer()] = std::make_shared<_TapGesture>(
+        std::make_shared<MultiTapGestureRecognizer>(*this), event, longTapDelay,
         std::make_shared<DeviceGestureSettings>(gestureSettings.value()));
     if (onTapDown != nullptr) {
         invokeCallback("onTapDown", std::function<void()>([this, event]() {
-            auto tapDownDetails = TapDownDetails(
-                event.getPosition(), event.getLocalPosition(), event.getKind());
-            onTapDown(event.getPointer(), tapDownDetails);
-        }));
+                           auto tapDownDetails = TapDownDetails(
+                               event->getPosition(), event->getLocalPosition(),
+                               event->getKind());
+                           onTapDown(event->getPointer(), tapDownDetails);
+                       }));
     }
 }
 
@@ -429,7 +431,8 @@ bool SerialTapGestureRecognizer::isTrackingPointer() const {
     return _pendingTap != nullptr;
 }
 
-bool SerialTapGestureRecognizer::isPointerAllowed(const PointerDownEvent& event) {
+bool SerialTapGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (onSerialTapDown == nullptr &&
         onSerialTapCancel == nullptr &&
         onSerialTapUp == nullptr) {
@@ -438,8 +441,9 @@ bool SerialTapGestureRecognizer::isPointerAllowed(const PointerDownEvent& event)
     return GestureRecognizer::isPointerAllowed(event);
 }
 
-void SerialTapGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    auto sharedEvent = std::make_shared<PointerDownEvent>(event);
+void SerialTapGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    auto sharedEvent = event;
     if ((!_completedTaps.empty() 
         && !_representsSameSeries(_completedTaps.back(), sharedEvent))
         || _pendingTap != nullptr) {
@@ -468,10 +472,11 @@ std::string SerialTapGestureRecognizer::debugDescription() const {
     return "serial tap";
 }
 
-bool SerialTapGestureRecognizer::_representsSameSeries(const std::shared_ptr<_TapTracker>& tap, const std::shared_ptr<PointerDownEvent>& event) {
-    return tap->hasElapsedMinTime()
-        && tap->hasSameButton(*event)
-        && tap->isWithinGlobalTolerance(event, kDoubleTapSlop);
+bool SerialTapGestureRecognizer::_representsSameSeries(
+    const std::shared_ptr<_TapTracker> &tap,
+    std::shared_ptr<PointerDownEvent> &event) {
+    return tap->hasElapsedMinTime() && tap->hasSameButton(event) &&
+           tap->isWithinGlobalTolerance(event, kDoubleTapSlop);
 }
 
 void SerialTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEvent>& event) {

@@ -60,7 +60,7 @@ public:
     );
 
     // Overridden methods
-    void addAllowedPointer(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     void handleEvent(std::shared_ptr<PointerEvent> event) override;
     void acceptGesture(int pointer) override;
     void rejectGesture(int pointer) override;

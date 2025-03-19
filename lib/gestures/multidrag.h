@@ -53,7 +53,7 @@ public:
   // Resolve this pointer's entry in the [GestureArenaManager] with the given disposition.
   virtual void resolve(GestureDisposition disposition);
 
-  void _move(const PointerMoveEvent& event);
+  void _move(std::shared_ptr<PointerMoveEvent> event);
 
   // Override this to call resolve() if the drag should be accepted or rejected.
   // This is called when a pointer movement is received, but only if the gesture
@@ -126,11 +126,13 @@ public:
   // [Drag] object returned by this callback.
   GestureMultiDragStartCallback onStart;
 
-  virtual void addAllowedPointer(const PointerDownEvent& event) override;
+  virtual void
+  addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
 
   // Subclasses should override this method to create per-pointer state
   // objects to track the pointer associated with the given event.
-  virtual std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) = 0;
+  virtual std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent> event) = 0;
 
   virtual void acceptGesture(int pointer) override;
 
@@ -187,7 +189,8 @@ class ImmediateMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
                                       std::optional<AllowedButtonsFilter> allowedButtonsFilter);
   ~ImmediateMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent> event) override;
   std::string debugDescription() const override;
 };
 
@@ -228,7 +231,8 @@ class HorizontalMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
                                       std::optional<AllowedButtonsFilter> allowedButtonsFilter);
   ~HorizontalMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent> event) override;
   std::string debugDescription() const override;
 };
 
@@ -270,7 +274,8 @@ class VerticalMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
     std::optional<AllowedButtonsFilter> allowedButtonsFilter);
   ~VerticalMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent> event) override;
   std::string debugDescription() const override;
 };
 
@@ -332,7 +337,8 @@ class DelayedMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
   // to be recognized.
   Duration delay;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent> event) override;
   std::string debugDescription() const override;
 };
 }  // namespace keels

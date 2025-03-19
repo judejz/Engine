@@ -17,8 +17,8 @@ LongPressGestureRecognizer::LongPressGestureRecognizer(
           })) {}
 
 bool LongPressGestureRecognizer::isPointerAllowed(
-    const PointerDownEvent &event) {
-    switch (event.getButtons()) {
+    std::shared_ptr<PointerDownEvent> &event) {
+    switch (event->getButtons()) {
     case kPrimaryButton:
         if (!onLongPressDown && !onLongPressCancel && !onLongPressStart &&
             !onLongPress && !onLongPressMoveUpdate && !onLongPressEnd &&
@@ -71,7 +71,7 @@ void LongPressGestureRecognizer::handlePrimaryPointer(
 
     if (event->getType() == PointerEventType::kPointerUp) {
         if (_longPressAccepted) {
-            _checkLongPressEnd(*event);
+            _checkLongPressEnd(event);
         } else {
             resolve(GestureDisposition::rejected);
         }
@@ -82,23 +82,24 @@ void LongPressGestureRecognizer::handlePrimaryPointer(
     } else if (event->getType() == PointerEventType::kPointerDown) {
         _longPressOrigin = OffsetPair::fromEventPosition(event);
         _initialButtons = event->getButtons();
-        _checkLongPressDown(static_cast<const PointerDownEvent &>(*event));
+        auto downEvent = std::static_pointer_cast<PointerDownEvent>(event);
+        _checkLongPressDown(downEvent);
     } else if (event->getType() == PointerEventType::kPointerMove) {
         if (event->getButtons() != _initialButtons && !_longPressAccepted) {
             resolve(GestureDisposition::rejected);
             stopTrackingPointer(_primaryPointer.value());
         } else if (_longPressAccepted) {
-            _checkLongPressMoveUpdate(*event);
+            _checkLongPressMoveUpdate(event);
         }
     }
 }
 
 void LongPressGestureRecognizer::_checkLongPressDown(
-    const PointerDownEvent &event) {
+    std::shared_ptr<PointerDownEvent> &event) {
     assert(_longPressOrigin.has_value());
     LongPressDownDetails details(_longPressOrigin->global,
                                  _longPressOrigin->local,
-                                 getKindForPointer(event.getPointer()));
+                                 getKindForPointer(event->getPointer()));
     switch (_initialButtons.value()) {
     case kPrimaryButton:
         if (onLongPressDown) {
@@ -182,11 +183,11 @@ void LongPressGestureRecognizer::_checkLongPressStart() {
 }
 
 void LongPressGestureRecognizer::_checkLongPressMoveUpdate(
-    const PointerEvent &event) {
+    std::shared_ptr<PointerEvent> &event) {
     LongPressMoveUpdateDetails details(
-        event.getPosition(), event.getLocalPosition(),
-        event.getPosition() - _longPressOrigin->global,
-        event.getLocalPosition() - _longPressOrigin->local);
+        event->getPosition(), event->getLocalPosition(),
+        event->getPosition() - _longPressOrigin->global,
+        event->getLocalPosition() - _longPressOrigin->local);
     switch (_initialButtons.value()) {
     case kPrimaryButton:
         if (onLongPressMoveUpdate) {
@@ -208,11 +209,12 @@ void LongPressGestureRecognizer::_checkLongPressMoveUpdate(
     }
 }
 
-void LongPressGestureRecognizer::_checkLongPressEnd(const PointerEvent &event) {
+void LongPressGestureRecognizer::_checkLongPressEnd(
+    std::shared_ptr<PointerEvent> &event) {
     auto estimate = _velocityTracker->getVelocityEstimate();
     Velocity velocity =
         estimate ? Velocity(estimate->pixelsPerSecond) : Velocity::zero;
-    LongPressEndDetails details(event.getPosition(), event.getLocalPosition(),
+    LongPressEndDetails details(event->getPosition(), event->getLocalPosition(),
                                 velocity);
 
     _velocityTracker.reset();

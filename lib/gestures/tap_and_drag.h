@@ -9,14 +9,12 @@
 
 namespace keels {
 
-double _getGlobalDistance(
-    const PointerEvent& event, 
-    const std::optional<OffsetPair>& origin
-) {
+double _getGlobalDistance(std::shared_ptr<PointerEvent> event,
+                          const std::optional<OffsetPair> &origin) {
     if (!origin.has_value()) {
         return 0.0;
     }
-    return (event.getPosition() - origin->global).distance();
+    return (event->getPosition() - origin->global).distance();
 }
 
 // The possible states of a [BaseTapAndDragGestureRecognizer].
@@ -232,14 +230,16 @@ public:
     std::string debugDescription() const override { return "tap_and_drag"; }
 
 protected:
-    virtual bool hasSufficientDrag(const PointerEvent& event) const = 0;
+    virtual bool
+    hasSufficientDrag(std::shared_ptr<PointerEvent> event) const = 0;
     virtual Offset computeDelta(const Offset& delta) const = 0;
     virtual double getPrimaryValue(const Offset& value) const = 0;
 
-    void addAllowedPointer(const PointerDownEvent& event) override;
-    bool isPointerAllowed(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     void handleEvent(std::shared_ptr<PointerEvent> event) override;
-    void handleNonAllowedPointer(const PointerDownEvent& event) override;
+    void
+    handleNonAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     void resolve(const GestureDisposition& disposition) override;
     void resolvePointer(int pointer, GestureDisposition disposition) override;
     void acceptGesture(int pointer) override;
@@ -247,10 +247,10 @@ protected:
     void didStopTrackingLastPointer(int pointer) override;
     void dispose() override;
 
-    void _trackTap(const PointerDownEvent& event);
+    void _trackTap(std::shared_ptr<PointerDownEvent> event);
     bool _hasSameButton(int64_t buttons) const;
     bool _isWithinConsecutiveTapTolerance(const Offset& secondTapOffset) const;
-    bool _representsSameSeries(const PointerDownEvent& event) const;
+    bool _representsSameSeries(std::shared_ptr<PointerDownEvent> event) const;
     void _consecutiveTapTimerStart();
     void _consecutiveTapTimerStop();
     void _consecutiveTapTimerTimeout();
@@ -271,15 +271,15 @@ private:
 
     enum class DragState { ready, possible, accepted };
 
-    void _acceptDrag(const PointerEvent& event);
-    void _checkDrag(const PointerMoveEvent& event);
-    void _checkTapDown(const PointerDownEvent& event);
-    void _checkTapUp(const PointerUpEvent& event);
-    void _checkDragStart(const PointerEvent& event);
-    void _checkDragUpdate(const PointerEvent& event);
+    void _acceptDrag(std::shared_ptr<PointerEvent> event);
+    void _checkDrag(std::shared_ptr<PointerMoveEvent> event);
+    void _checkTapDown(std::shared_ptr<PointerDownEvent> event);
+    void _checkTapUp(std::shared_ptr<PointerUpEvent> event);
+    void _checkDragStart(std::shared_ptr<PointerEvent> event);
+    void _checkDragUpdate(std::shared_ptr<PointerEvent> event);
     void _checkDragEnd();
     void _checkCancel();
-    void _didExceedDeadlineWithEvent(const PointerDownEvent& event);
+    void _didExceedDeadlineWithEvent(std::shared_ptr<PointerDownEvent> event);
     void _didExceedDeadline();
     void _giveUpPointer(int64_t pointer);
     void _resetTaps();
@@ -318,7 +318,7 @@ public:
     ) : BaseTapAndDragGestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter) {}
 
 protected:
-    bool hasSufficientDrag(const PointerEvent& event) const override;
+    bool hasSufficientDrag(std::shared_ptr<PointerEvent> event) const override;
     Offset computeDelta(const Offset& delta) const override;
     double getPrimaryValue(const Offset& value) const override;
 };
@@ -333,7 +333,7 @@ public:
     ) : BaseTapAndDragGestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter) {}
 
 protected:
-    bool hasSufficientDrag(const PointerEvent& event) const override;
+    bool hasSufficientDrag(std::shared_ptr<PointerEvent> event) const override;
     Offset computeDelta(const Offset& delta) const override;
     double getPrimaryValue(const Offset& value) const override;
 };

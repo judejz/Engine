@@ -35,7 +35,8 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
 
 void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     if (event && event->getType() == PointerEventType::kPointerDown && recognizer_) {
-        const PointerDownEvent& downEvent = static_cast<const PointerDownEvent&>(*event);
+        std::shared_ptr<PointerDownEvent> downEvent =
+            std::static_pointer_cast<PointerDownEvent>(event);
         recognizer_->addPointer(downEvent);
     }
 }
