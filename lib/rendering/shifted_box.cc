@@ -451,4 +451,104 @@ void RenderPositionedBox::debugFillProperties(const std::shared_ptr<DiagnosticPr
     ));
 }
 
+RenderConstraintsTransformBox::RenderConstraintsTransformBox(
+    Alignment alignment,
+    TextDirection textDirection,
+    BoxConstraintsTransform constraintsTransform,
+    std::shared_ptr<RenderBox> child,
+    Clip clipBehavior
+) : _constraintsTransform(std::move(constraintsTransform)),
+    _clipBehavior(clipBehavior),
+    _overflowContainerRect(Rect::zero),
+    _overflowChildRect(Rect::zero),
+    _isOverflowing(false),
+    _clipRectLayer() {
+        _alignment = alignment;
+        _textDirection = textDirection;
+        _resolvedAlignment = nullptr;
+    }
+
+void RenderConstraintsTransformBox::performLayout() {
+    auto constraints = std::static_pointer_cast<const BoxConstraints>(this->constraints());
+    auto child = this->getChild();
+    if (child) {
+        BoxConstraints childConstraints = _constraintsTransform(*constraints);
+        assert(childConstraints.isNormalized());
+        _childConstraints = childConstraints;
+        child->layout(std::make_shared<BoxConstraints>(childConstraints), true);
+        _size = constraints->constrain(child->getSize());
+        alignChild();
+        auto childParentData = std::static_pointer_cast<const BoxParentData>(child->parentData);
+        _overflowContainerRect = Offset::zero & _size.value();
+        _overflowChildRect = childParentData->offset & child->getSize();
+    } else {
+        _size = constraints->smallest();
+        _overflowContainerRect = Rect::zero;
+        _overflowChildRect = Rect::zero;
+    }
+    _isOverflowing = RelativeRect::fromRect(_overflowContainerRect, _overflowChildRect).hasInsets();
+}
+
+void RenderConstraintsTransformBox::paint(PaintingContext& context, const Offset& offset) {
+    if (!_child || _size->isEmpty()) {
+        return;
+    }
+
+    if (!_isOverflowing) {
+        RenderAligningShiftedBox::paint(context, offset);
+        return;
+    }
+
+    _clipRectLayer.setLayer(context.pushClipRect(
+        needsCompositing(),
+        offset,
+        Offset::zero & _size.value(),
+        [this](PaintingContext& ctx, const Offset& off) {
+            RenderAligningShiftedBox::paint(ctx, off);
+        },
+        _clipBehavior,
+        _clipRectLayer.getLayer()
+    ));
+
+    if (_clipBehavior == Clip::NONE) {
+        DebugOverflowIndicatorMixin::paintOverflowIndicator(
+            context, offset, _overflowContainerRect, _overflowChildRect
+        );
+    }
+}
+
+void RenderConstraintsTransformBox::dispose() {
+    _clipRectLayer.getLayer()->setClipRect(std::nullopt);
+    RenderAligningShiftedBox::dispose();
+}
+
+std::optional<Rect> RenderConstraintsTransformBox::describeApproximatePaintClip(RenderObject* child) const {
+    switch (_clipBehavior) {
+        case Clip::NONE:
+            return std::nullopt;
+        case Clip::HARD_EDGE:
+        case Clip::ANTI_ALIAS:
+        case Clip::ANTI_ALIAS_WITH_SAVE_LAYER:
+            return _isOverflowing ? std::make_optional(Offset::zero & getSize()) : std::nullopt;
+    }
+}
+
+std::string RenderConstraintsTransformBox::toStringShort() const {
+    std::string header = RenderAligningShiftedBox::toStringShort();
+    if (!kReleaseMode && _isOverflowing) {
+        header += " OVERFLOWING";
+    }
+    return header;
+}
+
+void RenderConstraintsTransformBox::debugFillProperties(
+    const std::shared_ptr<DiagnosticPropertiesBuilder>& builder
+) {
+    RenderAligningShiftedBox::debugFillProperties(builder);
+    // builder->add(DiagnosticsProperty<BoxConstraintsTransform>(
+    //     "constraintsTransform", _constraintsTransform
+    // ));
+    // builder->add(DiagnosticsProperty<Clip>("clipBehavior", _clipBehavior));
+}
+
 }
