@@ -65,7 +65,7 @@ public:
     using RendererBinding::addRenderView;
 
     std::shared_ptr<RenderView> getRenderView() const;
-    std::shared_ptr<PipelineOwner> getPipelineOwner() const;
+    PipelineOwner& getPipelineOwner();
     std::shared_ptr<RenderView> initRenderView(std::shared_ptr<FlutterView> view);
     std::shared_ptr<PipelineOwner> createRootPipelineOwner();
     static TestRenderingFlutterBinding& ensureInitialized(std::function<void()> onErrors = nullptr);
@@ -87,7 +87,7 @@ private:
     std::shared_ptr<RenderView> _renderView;
     // std::vector<std::shared_ptr<FlutterErrorDetails>> _errors;
     std::function<void()> onErrors_;
-    std::shared_ptr<PipelineOwner> rootPipelineOwner;
+    PipelineOwner rootPipelineOwner;
     // [TODO] used in drawFrame()
     EnginePhase _phase = EnginePhase::composite;
 };
