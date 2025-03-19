@@ -44,7 +44,7 @@ double ScrollController::getOffset() const {
 }
 
 /// Animates the position from its current value to the given value.
-std::future<void> ScrollController::animateTo(double offset, Duration& duration, Curve& curve) {
+std::future<void> ScrollController::animateTo(double offset, const Duration& duration, const Curve& curve) {
     assert(!positions_.empty() && "ScrollController not attached to any scroll views.");
 
     std::vector<std::future<void>> futures;
