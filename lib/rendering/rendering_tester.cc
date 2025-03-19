@@ -3,7 +3,7 @@
 namespace keels {
     
 TestDefaultBinaryMessengerBinding& TestDefaultBinaryMessengerBinding::getInstance() {
-    static std::unique_ptr<TestDefaultBinaryMessengerBinding> instance = nullptr;
+    static std::unique_ptr<TestDefaultBinaryMessengerBinding> instance;
     if (!instance) {
         instance = std::make_unique<TestDefaultBinaryMessengerBinding>();
         instance->initInstances();
@@ -57,14 +57,14 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::sha
     return renderView;
 }
 
-std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::createRootPipelineOwner() {
-    // return std::make_shared<PipelineOwner>(
-    //     nullptr,
-    //     [this]() { getRenderView()->scheduleInitialSemantics(); },
-    //     [this](flutter::SemanticsUpdate& update) { getRenderView()->updateSemantics(update); },
-    //     [this]() { getRenderView()->clearSemantics(); }
-    // );
-    return std::make_shared<PipelineOwner>();
+std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::createRootPipelineOwner() {	
+    // return std::make_shared<PipelineOwner>(	
+    //     nullptr,	
+    //     [this]() { getRenderView()->scheduleInitialSemantics(); },	
+    //     [this](flutter::SemanticsUpdate& update) { getRenderView()->updateSemantics(update); },	
+    //     [this]() { getRenderView()->clearSemantics(); }	
+    // );	
+    return std::make_shared<PipelineOwner>();	
 }
 
 TestRenderingFlutterBinding& TestRenderingFlutterBinding::ensureInitialized(std::function<void()> onErrors) {
@@ -175,7 +175,7 @@ void TestRenderingFlutterBinding::drawFrame() {
 }
 
 void pumpFrame(EnginePhase phase,std::function<void()> onErrors) {
-    assert(TestRenderingFlutterBinding::getInstance().getRenderView()->getChild() != nullptr); // 确保已经调用了 layout
+    assert(TestRenderingFlutterBinding::getInstance().getRenderView()->getChild() != nullptr);
 
     if (onErrors) {
         TestRenderingFlutterBinding::getInstance().setOnErrors(onErrors);
@@ -194,8 +194,7 @@ void layout(
     std::function<void()> onErrors
 ) {
     assert(box->getParent() == nullptr);
-    auto& instance = TestRenderingFlutterBinding::getInstance();
-    instance.setOnErrors(onErrors);
+    auto& instance = TestRenderingFlutterBinding::getInstance(onErrors);
 
     instance.getRenderView()->setChild(nullptr);
 

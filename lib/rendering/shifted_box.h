@@ -10,8 +10,11 @@
 #include "box.h"
 #include "flutter/lib/ui/text_glyphinfo.h"
 #include "flutter/lib/painting/edge_insets.h"
+#include "flutter/lib/rendering/debug_overflow_indicator.h"
 
 namespace keels {
+
+using BoxConstraintsTransform = std::function<BoxConstraints(const BoxConstraints&)>;
 
 /// Abstract class for one-child-layout render boxes that provide control over
 /// the child's position.
@@ -106,8 +109,6 @@ public:
 protected:
     void _resolve();
     void _markNeedResolution();
-
-private:
     Alignment _alignment;
     TextDirection _textDirection;
     std::unique_ptr<Alignment> _resolvedAlignment;
@@ -155,6 +156,130 @@ private:
     double _widthFactor;
     double _heightFactor;
     bool debugPaintSizeHelper(PaintingContext& context, const Offset& offset);
+};
+
+/// A [RenderBox] that applies an arbitrary transform to its constraints,
+/// and sizes its child using the resulting [BoxConstraints], optionally
+/// clipping, or treating the overflow as an error.
+///
+/// This [RenderBox] sizes its child using a [BoxConstraints] created by
+/// applying [constraintsTransform] to this [RenderBox]'s own [constraints].
+/// This box will then attempt to adopt the same size, within the limits of its
+/// own constraints. If it ends up with a different size, it will align the
+/// child based on [alignment]. If the box cannot expand enough to accommodate
+/// the entire child, the child will be clipped if [clipBehavior] is not
+/// [Clip.none].
+///
+/// In debug mode, if [clipBehavior] is [Clip.none] and the child overflows the
+/// container, a warning will be printed on the console, and black and yellow
+/// striped areas will appear where the overflow occurs.
+///
+/// When [child] is null, this [RenderBox] takes the smallest possible size and
+/// never overflows.
+///
+/// This [RenderBox] can be used to ensure some of [child]'s natural dimensions
+/// are honored, and get an early warning during development otherwise. For
+/// instance, if [child] requires a minimum height to fully display its content,
+/// [constraintsTransform] can be set to a function that removes the `maxHeight`
+/// constraint from the incoming [BoxConstraints], so that if the parent
+/// [RenderObject] fails to provide enough vertical space, a warning will be
+/// displayed in debug mode, while still allowing [child] to grow vertically.
+///
+/// See also:
+///
+///  * [ConstraintsTransformBox], the widget that makes use of this
+///    [RenderObject] and exposes the same functionality.
+///  * [RenderConstrainedBox], which renders a box which imposes constraints
+///    on its child.
+///  * [RenderConstrainedOverflowBox], which renders a box that imposes different
+///    constraints on its child than it gets from its parent, possibly allowing
+///    the child to overflow the parent.
+///  * [RenderConstraintsTransformBox] for a render object that applies an
+///    arbitrary transform to its constraints before sizing its child using
+///    the new constraints, treating any overflow as error.
+class RenderConstraintsTransformBox : public DebugOverflowIndicatorMixin<RenderAligningShiftedBox> {
+public:
+    /// Creates a [RenderBox] that sizes itself to the child and modifies the
+    /// [constraints] before passing it down to that child.
+    RenderConstraintsTransformBox(
+        Alignment alignment,
+        TextDirection textDirection,
+        BoxConstraintsTransform constraintsTransform,
+        std::shared_ptr<RenderBox> child = nullptr,
+        Clip clipBehavior = Clip::NONE
+    );
+
+    BoxConstraintsTransform getConstraintsTransform() const { return _constraintsTransform; }
+
+    void setConstraintsTransform(BoxConstraintsTransform value) {
+        // if (_constraintsTransform.target<BoxConstraintsTransform::result_type>() == value.target<BoxConstraintsTransform::result_type>()) {
+        //     return;
+        // }
+
+        _constraintsTransform = std::move(value);
+
+        // The RenderObject only needs layout if the new transform maps the current
+        // `constraints` to a different value, or the render object has never been
+        // laid out before.
+        auto boxCons = std::static_pointer_cast<const BoxConstraints>(constraints());
+        bool needsLayout = !_childConstraints.has_value() || _childConstraints.value() != _constraintsTransform(*boxCons);
+        if (needsLayout) {
+            markNeedsLayout();
+        }
+    }
+
+    Clip getClipBehavior() const { return _clipBehavior; }
+
+    void setClipBehavior(Clip value) {
+        if (value != _clipBehavior) {
+            _clipBehavior = value;
+            markNeedsPaint();
+            markNeedsSemanticsUpdate();
+        }
+    }
+
+    double computeMinIntrinsicHeight(double width) override {
+        return RenderShiftedBox::computeMinIntrinsicHeight(
+            _constraintsTransform(BoxConstraints(0.0, width)).maxWidth
+        );
+    }
+    double computeMaxIntrinsicHeight(double width) override {
+        return RenderShiftedBox::computeMaxIntrinsicHeight(
+            _constraintsTransform(BoxConstraints(0.0, width)).maxWidth
+        );
+    }
+    double computeMinIntrinsicWidth(double height) override {
+        return RenderShiftedBox::computeMinIntrinsicWidth(
+            _constraintsTransform(BoxConstraints(0.0, 
+            std::numeric_limits<double>::infinity(), 0.0, height)).maxHeight
+        );
+    }
+    double computeMaxIntrinsicWidth(double height) override {
+        return RenderShiftedBox::computeMaxIntrinsicWidth(
+            _constraintsTransform(BoxConstraints(0.0, 
+            std::numeric_limits<double>::infinity(), 0.0, height)).maxHeight
+        );
+    }
+
+    void performLayout() override;
+    void paint(PaintingContext& context, const Offset& offset) override;
+    void dispose() override;
+    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+    std::string toStringShort() const override;
+
+protected:
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& builder) override;
+
+private:
+    BoxConstraintsTransform _constraintsTransform;
+    Clip _clipBehavior;
+    Rect _overflowContainerRect;
+    Rect _overflowChildRect;
+    bool _isOverflowing = false;
+    std::optional<BoxConstraints> _childConstraints;
+    LayerHandle<ClipRectLayer> _clipRectLayer;
+
+    void updateOverflow();
 };
 
 }
