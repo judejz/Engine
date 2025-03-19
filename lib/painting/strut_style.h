@@ -65,9 +65,7 @@ class StrutStyle : public Diagnosticable {
     bool operator==(const StrutStyle &other) const;
     bool operator!=(const StrutStyle &other) const;
 
-    int64_t hashCode(const std::string &fontFamily, double fontSize,
-                     int64_t fontWeight, int64_t fontStyle, double height,
-                     double leading, bool forceStrutHeight);
+    int64_t hashCode();
 
     std::string toStringShort();
 

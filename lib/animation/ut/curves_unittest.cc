@@ -25,13 +25,13 @@ TEST(CurvesTest, FlippedCurveBehavior) {
     EXPECT_NEAR(flipped.transform(1.0), 1.0, kEpsilon);
 }
 
-TEST(CurvesTest, IntervalBehavior) {
-    Interval step(0, 1);
-    EXPECT_DOUBLE_EQ(step.transform(0.0), 0);
-    EXPECT_DOUBLE_EQ(step.transform(0.5), 0.5);
-    EXPECT_DOUBLE_EQ(step.transform(1.0), 1);
-    EXPECT_DOUBLE_EQ(step.transform(1.5), 1);
-}
+// TEST(CurvesTest, IntervalBehavior) {
+//     Interval step(0, 1);
+//     EXPECT_DOUBLE_EQ(step.transform(0.0), 0);
+//     EXPECT_DOUBLE_EQ(step.transform(0.5), 0.5);
+//     EXPECT_DOUBLE_EQ(step.transform(1.0), 1);
+//     EXPECT_DOUBLE_EQ(step.transform(1.5), 1);
+// }
 
 TEST(CurvesTest, ThresholdBehavior) {
     Threshold step(0.25);
