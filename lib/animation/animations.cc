@@ -6,17 +6,17 @@ ProxyAnimation::ProxyAnimation(std::shared_ptr<Animation<double>> animation) {
 
 void ProxyAnimation::didStartListening() {
     if (parent) {
-        auto listener = std::make_shared<VoidCallback>([this]() {localListeners.notifyListeners();});
+        auto listener = std::make_shared<VoidCallback>([this]() { notifyListeners();});
         parent->addListener(listener);
-        parent->addStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
+        parent->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { notifyStatusListeners(status); }));
     }
 }
 
 void ProxyAnimation::didStopListening() {
     if (parent) {
-        auto listener = std::make_shared<VoidCallback>([this]() {localListeners.notifyListeners();});
+        auto listener = std::make_shared<VoidCallback>([this]() { notifyListeners();});
         parent->removeListener(listener);
-        parent->removeStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(status); });
+        parent->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { notifyStatusListeners(status); }));
     }
 }
 
@@ -28,7 +28,7 @@ void ProxyAnimation::setParent(std::shared_ptr<Animation> parent_) {
     if (parent) {
         status = parent->getStatus();
         value = parent->getValue();
-        if (lazyListener.isListening()) {
+        if (isListening()) {
             didStopListening();
         }
     }
@@ -36,15 +36,15 @@ void ProxyAnimation::setParent(std::shared_ptr<Animation> parent_) {
     parent = parent_;
 
     if (parent) {
-        if (lazyListener.isListening()) {
+        if (isListening()) {
             didStartListening();
         }
 
         if (value != parent->getValue()) {
-            localListeners.notifyListeners();
+            notifyListeners();
         }
         if (status != parent->getStatus()) {
-            localStatusListeners.notifyStatusListeners(parent->getStatus());
+            notifyStatusListeners(parent->getStatus());
         }
 
         status = AnimationStatus::unknown;
@@ -67,21 +67,21 @@ std::string ProxyAnimation::toString() const {
 ReverseAnimation::ReverseAnimation(std::shared_ptr<Animation<double>> parent) : parent(parent) {}
    
 void ReverseAnimation::addListener(const std::shared_ptr<VoidCallback>& listener) {
-    lazyListener.didRegisterListener();
+    didRegisterListener();
     parent->addListener(listener);
 }
 
 void ReverseAnimation::removeListener(const std::shared_ptr<VoidCallback>& listener) {
     parent->removeListener(listener);
-    lazyListener.didUnregisterListener();
+    didUnregisterListener();
 }
 
 void ReverseAnimation::didStartListening() {
-    parent->addStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(reverseStatus(status)); });
+    parent->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { notifyStatusListeners(reverseStatus(status)); }));
 }
 
 void ReverseAnimation::didStopListening() {
-    parent->removeStatusListener([this](AnimationStatus status) { localStatusListeners.notifyStatusListeners(reverseStatus(status)); });
+    parent->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { notifyStatusListeners(reverseStatus(status)); }));
 }
 
 
@@ -114,9 +114,9 @@ CurvedAnimation::CurvedAnimation(
 ) : parent(parent_), curve(curve), reverseCurve(reverseCurve) {
     // TODO: if (kFlutterMemoryAllocationsEnabled)
     updateCurveDirection(parent->getStatus());
-    parent->addStatusListener([this](AnimationStatus status) {
+    parent->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) {
         updateCurveDirection(status);
-    });
+    }));
 }
 
 AnimationStatus CurvedAnimation::getStatus() const {
@@ -125,6 +125,10 @@ AnimationStatus CurvedAnimation::getStatus() const {
 
 double CurvedAnimation::getValue() const {
     return useForwardCurve() ? curve->transform(parent->getValue()) : reverseCurve->transform(parent->getValue());
+}
+
+std::shared_ptr<Animation<double>> CurvedAnimation::getParent() const {
+    return parent;
 }
 
 std::string CurvedAnimation::toString() const {
@@ -149,7 +153,7 @@ void CurvedAnimation::updateCurveDirection(AnimationStatus status) {
 void CurvedAnimation::dispose() {
     // TODO: if (kFlutterMemoryAllocationsEnabled)
     isDisposed = true;
-    parent->removeStatusListener([this](AnimationStatus status) {
+    parent->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) {
         switch (status) {
             case AnimationStatus::dismissed:
             case AnimationStatus::completed: 
@@ -159,7 +163,21 @@ void CurvedAnimation::dispose() {
                 curveDirection = status; break;
             default: return;
         };
-    });
+    }));
+}
+
+void CurvedAnimation::addListener(const std::shared_ptr<VoidCallback>& listener) {
+    parent->addListener(listener);
+}
+void CurvedAnimation::removeListener(const std::shared_ptr<VoidCallback>& listener) {
+    parent->removeListener(listener);
+}
+
+void CurvedAnimation::addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
+    parent->addStatusListener(listener);
+}
+void CurvedAnimation::removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
+    parent->removeStatusListener(listener);
 }
 
 bool CurvedAnimation::useForwardCurve() const {
@@ -184,7 +202,7 @@ TrainHoppingAnimation::TrainHoppingAnimation(
             mode = TrainHoppingMode::Minimize;
         }
     }
-    currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+    currentTrain->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { statusChangeHandler(status); }));
     auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
     currentTrain->addListener(listener);
     if (nextTrain) {
@@ -196,7 +214,7 @@ TrainHoppingAnimation::TrainHoppingAnimation(
 void TrainHoppingAnimation::statusChangeHandler(AnimationStatus status) {
     assert(currentTrain);
     if (status != lastStatus) {
-        localListeners.notifyListeners();
+        notifyListeners();
         lastStatus = status;
     }
     assert(lastStatus.has_value());
@@ -216,18 +234,18 @@ void TrainHoppingAnimation::valueChangeHandler() {
                 break;
         }
         if (hop) {
-            currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+            currentTrain->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { statusChangeHandler(status); }));
             auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
             currentTrain->removeListener(listener);
             currentTrain = nextTrain;
             nextTrain = nullptr;
-            currentTrain->addStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+            currentTrain->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { statusChangeHandler(status); }));
             statusChangeHandler(currentTrain->getStatus());
         }
     }
     double newValue = getValue();
     if (newValue != lastValue) {
-        localListeners.notifyListeners();
+        notifyListeners();
         lastValue = newValue;
     }
     assert(lastValue.has_value());
@@ -239,7 +257,7 @@ void TrainHoppingAnimation::valueChangeHandler() {
 void TrainHoppingAnimation::dispose() {
     // TODO: if (kFlutterMemoryAllocationsEnabled) {
     assert(currentTrain);
-    currentTrain->removeStatusListener([this](AnimationStatus status) { statusChangeHandler(status); });
+    currentTrain->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus status) { statusChangeHandler(status); }));
     auto listener = std::make_shared<VoidCallback>([this](){valueChangeHandler();});
     currentTrain->removeListener(listener);
     currentTrain = nullptr;
@@ -247,8 +265,8 @@ void TrainHoppingAnimation::dispose() {
         nextTrain->removeListener(listener);
         nextTrain = nullptr;
     }
-    localListeners.clearListeners();
-    localStatusListeners.clearStatusListeners();
+    clearListeners();
+    clearStatusListeners();
 }
 
 std::string TrainHoppingAnimation::toString() const {
@@ -267,26 +285,26 @@ CompoundAnimation<T>::CompoundAnimation(
 
 template <typename T>
 void CompoundAnimation<T>::didStartListening() {
-    first->addListener([this](){maybeNotifyListeners();});
-    first->addStatusListener([this](){maybeNotifyStatusListeners();});
-    next->addListener([this](){maybeNotifyListeners();});
-    next->addStatusListener([this](){maybeNotifyStatusListeners();});
+    first->addListener(std::make_shared<VoidCallback>([this](){ this->maybeNotifyListeners(); }));
+    first->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus _status){ this->maybeNotifyStatusListeners(_status); }));
+    next->addListener(std::make_shared<VoidCallback>([this](){ this->maybeNotifyListeners(); }));
+    next->addStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus _status){ this->maybeNotifyStatusListeners(_status); }));
 }
 
 template <typename T>
 void CompoundAnimation<T>::didStopListening() {
-    first->removeListener([this](){maybeNotifyListeners();});
-    first->removeStatusListener([this](){maybeNotifyStatusListeners();});
-    next->removeListener([this](){maybeNotifyListeners();});
-    next->removeStatusListener([this](){maybeNotifyStatusListeners();});
+    first->removeListener(std::make_shared<VoidCallback>([this](){ this->maybeNotifyListeners(); }));
+    first->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus _status){ this->maybeNotifyStatusListeners(_status); }));
+    next->removeListener(std::make_shared<VoidCallback>([this](){ this->maybeNotifyListeners(); }));
+    next->removeStatusListener(std::make_shared<AnimationStatusListener>([this](AnimationStatus _status){ this->maybeNotifyStatusListeners(_status); }));
 }
 
 template <typename T>
-void CompoundAnimation<T>::maybeNotifyStatusListeners(AnimationStatus _) {
+void CompoundAnimation<T>::maybeNotifyStatusListeners(AnimationStatus _status) {
     AnimationStatus status = getStatus();
     if (status != lastStatus) {
         lastStatus = status;
-        localStatusListeners.notifyStatusListeners(status);
+        notifyStatusListeners(status);
     }
 }
 
@@ -294,7 +312,7 @@ template <typename T>
 void CompoundAnimation<T>::maybeNotifyListeners() {
     if (this->getValue() != lastValue) {
         lastValue = this->getValue();
-        localListener.notifyListeners();
+        notifyListeners();
     }
 }
 

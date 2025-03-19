@@ -3,7 +3,7 @@
 # Configuration parameters
 TARGET_DIR="."  # Default current directory
 EXIT_CODE=0
-TESTS=("painting_unittests" "rendering_unittests" "gestures_unittests" "foundation_unittests" "ui_test")
+TESTS=("painting_unittests" "rendering_unittests" "gestures_unittests" "foundation_unittests" "ui_test" "animation_unittests")
 TOTAL_PASS=0
 TOTAL_TESTS=0
 

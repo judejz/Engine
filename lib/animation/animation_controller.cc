@@ -6,10 +6,10 @@
 namespace keels {
 
 AnimationController::AnimationController(
+    TickerProvider& vsync,
     double lowerBound_,
     double upperBound_,
-    TickerProvider& vsync,
-    double initialValue_,
+    std::optional<double> initialValue_,
     const Duration& duration_,
     const Duration& reverseDuration_,
     AnimationBehavior behavior_
@@ -19,9 +19,9 @@ AnimationController::AnimationController(
     direction(AnimationDirection::Forward),
     duration(duration_),
     reverseDuration(reverseDuration_),
-    ticker(vsync.createTicker([this](const std::chrono::milliseconds& milliseconds) { this->tick(Duration(milliseconds)); }))
+    ticker(vsync.createTicker([this](const Duration& tickerDuration) { this->tick(tickerDuration); }))
 {
-    internalSetValue(initialValue_);
+    internalSetValue(initialValue_.has_value() ? initialValue_.value() : lowerBound_);
 }
 
 AnimationController::AnimationController(
@@ -36,7 +36,7 @@ AnimationController::AnimationController(
     direction(AnimationDirection::Forward),
     duration(duration_),
     reverseDuration(reverseDuration_),
-    ticker(vsync.createTicker([this](const std::chrono::milliseconds& milliseconds) { this->tick(Duration(milliseconds)); }))
+    ticker(vsync.createTicker([this](const Duration& tickerDuration) { this->tick(tickerDuration); }))
 {
     internalSetValue(initialValue_);
 }
@@ -53,6 +53,40 @@ AnimationStatus AnimationController::getStatus() const {
     return status;
 }
 
+bool AnimationController::isAnimating() const {
+    return !ticker && ticker->isActive();
+}
+
+double AnimationController::getVelocity() const {
+    if (!isAnimating() || !lastElapsedDuration.has_value()) {
+      return 0.0;
+    }
+    return simulation->dx((double)lastElapsedDuration.value().inMicroseconds() / (double)1e6 );
+}
+
+void AnimationController::addListener(const std::shared_ptr<VoidCallback>& listener) {
+    AnimationLocalListeners::addListener(listener);
+}
+
+void AnimationController::removeListener(const std::shared_ptr<VoidCallback>& listener) {
+    AnimationLocalListeners::removeListener(listener);
+}
+
+void AnimationController::addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
+    AnimationLocalListeners::addStatusListener(listener);
+}
+
+void AnimationController::removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) {
+    AnimationLocalListeners::removeStatusListener(listener);
+}
+
+void AnimationController::setValue(double newValue) {
+    stop();
+    internalSetValue(newValue);
+    notifyListeners();
+    checkStatusChanged();
+}
+
 void AnimationController::setDuration(const Duration& duration) {
     this->duration = duration;
 }
@@ -62,7 +96,7 @@ void AnimationController::setReverseDuration(const Duration& duration) {
 }
 
 void AnimationController::internalSetValue(double newValue) {
-    value = std::clamp(newValue, lowerBound, upperBound);
+    value = clampDouble(newValue, lowerBound, upperBound);
     if (value == lowerBound) {
         status = AnimationStatus::dismissed;
     } else if (value == upperBound) {
@@ -75,7 +109,7 @@ void AnimationController::internalSetValue(double newValue) {
 void AnimationController::checkStatusChanged() {
     if (lastReportedStatus != status) {
         lastReportedStatus = status;
-            localStatusListeners.notifyStatusListeners(status);
+            notifyStatusListeners(status);
     }
 }
 
@@ -87,65 +121,72 @@ void AnimationController::directionSetter(AnimationDirection direction_) {
 
 void AnimationController::tick(Duration elapsed) {
     if (!simulation) return;
-    
-    double newValue = simulation->x(elapsed.inMicroseconds());
-    newValue = std::clamp(newValue, lowerBound, upperBound);
+    double elapsedInSeconds = (double)elapsed.inMicroseconds() / (double)1e6;
+    lastElapsedDuration = elapsed;
+    value = clampDouble(simulation->x(elapsedInSeconds), lowerBound, upperBound);
 
-    if (simulation->isDone(elapsed.inMicroseconds())) {
+    if (simulation->isDone(elapsedInSeconds)) {
         status = (direction == AnimationDirection::Forward) ? 
                  AnimationStatus::completed : 
                  AnimationStatus::dismissed;
         stop(false);
     }
-    localListeners.notifyListeners();
+    notifyListeners();
     checkStatusChanged();
 }
 
+/// TODO:: resync needed by rendering module
+// void AnimationController::resync(TickerProvider vsync) {
+//     auto oldTicker = std::move(ticker);
+//     // ticker = vsync.createTicker(tick);
+//     ticker = vsync.createTicker([this](const Duration& duration) 
+//         { this->tick(Duration(milliseconds)); });
+//     ticker->absorbTicker(*oldTicker);
+// }
+
 void AnimationController::stop(bool canceled) {
-    ticker->Stop(canceled);
+    lastElapsedDuration = std::nullopt;
     simulation.reset();
+    ticker->Stop(canceled);
 }
 
 void AnimationController::reset() {
-    stop();
-    internalSetValue(lowerBound);
-    localListeners.notifyListeners();
-    checkStatusChanged();
+    setValue(lowerBound);
 }
 
 void AnimationController::dispose() {
-    stop();
-    simulation.reset();
-    localListeners.clearListeners();
-    localStatusListeners.clearStatusListeners();
+    ticker->dispose();
+    // simulation.reset();
+    clearListeners();
+    clearStatusListeners();
 }
 
-TickerFuture AnimationController::forward(double from) {
+std::shared_ptr<TickerFuture> AnimationController::forward(double from) {
     assert(duration.inMicroseconds() > 0 && "Duration must be set before calling forward()");
     assert(ticker && "AnimationController.forward() called after dispose()");
 
     direction = AnimationDirection::Forward;
     if (!std::isnan(from)) {
-        internalSetValue(from);
+        setValue(from);
     }
-    return animateToInternal(upperBound, duration, Linear());
+    return animateToInternal(upperBound, std::nullopt, Linear());
 }
 
-TickerFuture AnimationController::reverse(double from) {
+std::shared_ptr<TickerFuture> AnimationController::reverse(double from) {
     assert((duration.inMicroseconds() > 0 || reverseDuration.inMicroseconds() > 0) && 
            "Duration or reverseDuration must be set before calling reverse()");
     assert(ticker && "AnimationController.reverse() called after dispose()");
 
     direction = AnimationDirection::Reverse;
     if (!std::isnan(from)) {
-        internalSetValue(from);
+        setValue(from);
     }
-    return animateToInternal(lowerBound, 
-        reverseDuration.inMicroseconds() > 0 ? reverseDuration : duration, Linear());
+    return animateToInternal(lowerBound, std::nullopt, Linear());
 }
 
-TickerFuture AnimationController::animateTo(double target, const Duration& duration_, const Curve& curve) {
-    assert((duration.inMicroseconds() > 0 || duration_.inMicroseconds() > 0) && 
+std::shared_ptr<TickerFuture> AnimationController::animateTo(double target, const std::optional<Duration>& duration_, const Curve& curve) {
+    assert((duration.inMicroseconds() > 0 
+            || (duration_.has_value() && duration_.value().inMicroseconds() > 0)) && 
            "Duration must be set before calling animateTo()");
     assert(ticker && "AnimationController.animateTo() called after dispose()");
 
@@ -153,8 +194,9 @@ TickerFuture AnimationController::animateTo(double target, const Duration& durat
     return animateToInternal(target, duration_, curve);
 }
 
-TickerFuture AnimationController::animateBack(double target, const Duration& duration_, const Curve& curve) {
-    assert((duration.inMicroseconds() > 0 || reverseDuration.inMicroseconds() > 0 || duration_.inMicroseconds() > 0) && 
+std::shared_ptr<TickerFuture> AnimationController::animateBack(double target, const std::optional<Duration>& duration_, const Curve& curve) {
+    assert((duration.inMicroseconds() > 0 || reverseDuration.inMicroseconds() > 0
+            || (duration_.has_value() && duration_.value().inMicroseconds() > 0)) && 
            "Duration or reverseDuration must be set before calling animateBack()");
     assert(ticker && "AnimationController.animateBack() called after dispose()");
 
@@ -162,7 +204,7 @@ TickerFuture AnimationController::animateBack(double target, const Duration& dur
     return animateToInternal(target, duration_, curve);
 }
 
-TickerFuture AnimationController::repeat(double min_, double max_, bool reverse, const Duration& period) {
+std::shared_ptr<TickerFuture> AnimationController::repeat(double min_, double max_, bool reverse, const Duration& period) {
     double min, max;
     if (std::isnan(min_)) min = lowerBound;
     else min = min_;
@@ -183,16 +225,27 @@ TickerFuture AnimationController::repeat(double min_, double max_, bool reverse,
     ));
 }
 
-TickerFuture AnimationController::fling(double velocity, const SpringDescription& springDescription_, AnimationBehavior animationBehavior) {
+std::shared_ptr<TickerFuture> AnimationController::fling(double velocity, const SpringDescription& springDescription_, std::optional<AnimationBehavior> animationBehavior) {
     direction = velocity < 0.0 ? AnimationDirection::Reverse : AnimationDirection::Forward;
     double target = velocity < 0.0 ? lowerBound - kFlingTolerance.getDistance()
                                    : upperBound + kFlingTolerance.getDistance();
+    
+    AnimationBehavior currentBehavior = animationBehavior.has_value() ? animationBehavior.value() : behavior;
     // Todo: SemanticsBinding
-    // double scale = (animationBehavior == AnimationBehavior::Normal && SemanticsBinding::instance().disableAnimations()) 
-    //                ? 200.0 : 1.0;
-
-    double scale = (animationBehavior == AnimationBehavior::Normal) 
+    // double scale = [&] {  
+    //     if (behavior == AnimationBehavior::Normal &&  
+    //         SemanticsBinding::instance().disableAnimations) {  
+    //         return 200.0;  
+    //     } else if (behavior == AnimationBehavior::Normal ||  
+    //                 behavior == AnimationBehavior::Preserve) {  
+    //         return 1.0;  
+    //     }
+    //     assert(false);  
+    //     return 0.0;  
+    //     }()
+    double scale = (currentBehavior == AnimationBehavior::Normal) 
                    ? 200.0 : 1.0;
+    
     SpringDescription springDescription = springDescription_;
     auto simulation = std::make_unique<SpringSimulation>(
         springDescription, value, target, velocity * scale
@@ -206,7 +259,7 @@ TickerFuture AnimationController::fling(double velocity, const SpringDescription
     return startSimulation(std::move(simulation));
 }
 
-TickerFuture AnimationController::animateWith(std::unique_ptr<Simulation> simulation) {
+std::shared_ptr<TickerFuture> AnimationController::animateWith(std::unique_ptr<Simulation> simulation) {
     assert(ticker && "AnimationController.animateWith() called after dispose()");
     stop();
     direction = AnimationDirection::Forward;
@@ -214,68 +267,76 @@ TickerFuture AnimationController::animateWith(std::unique_ptr<Simulation> simula
 }
 
 
-TickerFuture AnimationController::animateToInternal(double target, const Duration& duration_, const Curve& curve) {
+std::shared_ptr<TickerFuture> AnimationController::animateToInternal(double target, const std::optional<Duration>& duration_, const Curve& curve) {
     // TODO: SemanticsBinding
     // double scale = (behavior == AnimationBehavior::Normal && SemanticsBinding::instance().disableAnimations())
     //                ? 0.05 : 1.0;
-
     double scale = (behavior == AnimationBehavior::Normal)
                    ? 0.05 : 1.0;
 
-    Duration duration = duration_;
-    if (duration.inMicroseconds() == 0) {
-        duration = (direction == AnimationDirection::Reverse && reverseDuration.inMicroseconds() > 0)
-                   ? reverseDuration : duration;
+    std::optional<Duration> simulationDuration = duration_;
+    if (simulationDuration == std::nullopt) {
+        assert(!(duration == Duration::Zero() && direction == AnimationDirection::Forward));
+        assert(!(duration == Duration::Zero() && direction == AnimationDirection::Reverse && reverseDuration == Duration::Zero()));
+        double range = upperBound - lowerBound;
+        double remainingFraction = std::isfinite(range) ? std::abs(target - value) / range : 1.0;
+        Duration directionDuration =
+            direction == AnimationDirection::Reverse && reverseDuration != Duration::Zero()
+            ? reverseDuration
+            : duration;
+        simulationDuration = Duration((int64_t)(directionDuration.inMicroseconds() * remainingFraction));
     }
-
-    if (target == value) {
-        stop();
-        status = (direction == AnimationDirection::Forward) ? AnimationStatus::completed : AnimationStatus::dismissed;
-        checkStatusChanged();
-        ticker->future_->Complete();
-        return *(ticker->future_);
+    else if(target == value){
+        simulationDuration = Duration::Zero();
     }
 
     stop();
-    if (duration.inMicroseconds() == 0) {
-        internalSetValue(target);
-        localListeners.notifyListeners();
+    if (simulationDuration.value().inMicroseconds() == 0) {
+        if (value != target) {
+            value = clampDouble(target, lowerBound, upperBound);
+            notifyListeners();
+        }
+        status = (direction == AnimationDirection::Forward) ? AnimationStatus::completed : AnimationStatus::dismissed;
         checkStatusChanged();
-        ticker->future_->Complete();
-        return *(ticker->future_);
+        auto ret = std::make_shared<TickerFuture>();
+        ret->Complete();
+        return ret;
     }
 
+    assert(simulationDuration.value().inMicroseconds() > 0);
+    assert(!isAnimating());
     return startSimulation(std::make_unique<InterpolationSimulation>(
-        value, target, duration, curve, scale
+        value, target, simulationDuration.value(), curve, scale
     ));
 }
 
-TickerFuture AnimationController::startSimulation(std::unique_ptr<Simulation> simulation) {
-    this->simulation = std::move(simulation);
-    value = std::clamp(simulation->x(0.0), lowerBound, upperBound);
-    TickerFuture future_ = ticker->Start();
+std::shared_ptr<TickerFuture> AnimationController::startSimulation(std::unique_ptr<Simulation> simulation_) {
+    simulation = std::move(simulation_);
+    lastElapsedDuration = Duration::Zero();
+    value = clampDouble(simulation->x(0.0), lowerBound, upperBound);
+    auto future_ = ticker->Start();
     status = (direction == AnimationDirection::Forward) ? AnimationStatus::forward : AnimationStatus::reverse;
     checkStatusChanged();
     return future_;
 }
 
 InterpolationSimulation::InterpolationSimulation(
-    double begin, 
-    double end,
-    const Duration& duration,
-    const Curve& curve,
-    double scale)
+    double begin_, 
+    double end_,
+    const Duration& duration_,
+    const Curve& curve_,
+    double scale_)
     : Simulation(),
-      durationInSeconds((duration.inMicroseconds() * scale) / 1e6),
-      begin(begin),
-      end(end),
-      curve(curve)
+      durationInSeconds(((double)(duration_.inMicroseconds()) * scale_) / (double)1e6),
+      begin(begin_),
+      end(end_),
+      curve(curve_)
 {
-    assert(duration.inMicroseconds() > 0 && "Duration must be positive");
+    assert(duration_.inMicroseconds() > 0 && "Duration must be positive");
 }
 
 double InterpolationSimulation::x(double timeInSeconds) {
-    const double t = std::clamp(timeInSeconds / durationInSeconds, 0.0, 1.0);
+    const double t = clampDouble(timeInSeconds / durationInSeconds, 0.0, 1.0);
     
     if (t <= 0.0) {
         return begin;
