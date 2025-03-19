@@ -23,6 +23,8 @@ source_set("widgets") {
     "scroll_configuration.cc",
     "scroll_controller.h",
     "scroll_controller.cc",
+    "scroll_activity.h",
+    "scroll_activity.cc",
   ]
 
   public_deps = [
