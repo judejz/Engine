@@ -122,6 +122,21 @@ enum class TextOverflow {
   VISIBLE,
 };
 
+inline std::string textOverflowToString(TextOverflow overflow) {
+  switch (overflow) {
+    case TextOverflow::CLIP:
+      return "CLIP";
+    case TextOverflow::FADE:
+      return "FADE";
+    case TextOverflow::ELLIPSIS:
+      return "ELLIPSIS";
+    case TextOverflow::VISIBLE:
+      return "VISIBLE";
+    default:
+      return "UNKNOWN";
+  }
+}
+
 enum class TextWidthBasis {
   /// multiline text will take up the full width given by the parent. For single
   /// line text, only the minimum amount of width needed to contain the text
