@@ -11,6 +11,7 @@
 #include "flutter/lib/widgets/scroll_context.h"
 #include "flutter/lib/widgets/scroll_physics.h"
 #include "flutter/lib/widgets/scroll_position.h"
+#include "flutter/lib/widgets/scroll_position_with_single_context.h"
 
 namespace keels {
 /// Controls a scrollable widget.
@@ -108,7 +109,7 @@ public:
     ///
     /// When calling [animateTo] in widget tests, `await`ing the returned [Future]
     /// may cause the test to hang and timeout. Instead, use [WidgetTester.pumpAndSettle].
-    std::future<void> animateTo(double offset, Duration& duration, Curve& curve);
+    std::future<void> animateTo(double offset, const Duration& duration, const Curve& curve);
 
     /// Jumps the scroll position from its current value to the given value,
     /// without animation, and without checking if the new value is in range.
@@ -143,20 +144,10 @@ public:
     /// overrides this function to return a page-oriented scroll position
     /// subclass that keeps the same page visible when the scrollable widget resizes.
     // [TODO] need to support ScrollPositionWithSingleContext
-    // std::shared_ptr<ScrollPosition> createScrollPosition(
-    //     std::shared_ptr<ScrollPhysics> physics,
-    //     std::shared_ptr<ScrollContext> context,
-    //     std::shared_ptr<ScrollPosition> oldPosition = nullptr
-    // ) {
-    //     return std::make_shared<ScrollPositionWithSingleContext>(
-    //         physics,
-    //         context,
-    //         initialScrollOffset_,
-    //         keepScrollOffset_,
-    //         oldPosition,
-    //         debugLabel_
-    //     );
-    // }
+    std::shared_ptr<ScrollPosition> createScrollPosition(
+        std::shared_ptr<ScrollPhysics> physics,
+        std::shared_ptr<ScrollContext> context,
+        std::shared_ptr<ScrollPosition> oldPosition = nullptr);
 
     std::string toString() const override;
 
