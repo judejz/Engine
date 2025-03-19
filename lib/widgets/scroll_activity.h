@@ -8,6 +8,7 @@
 #include "flutter/lib/foundation/diagnostics.h"
 #include "flutter/lib/painting/basic_types.h"
 #include "flutter/lib/widgets/scroll_metrics.h"
+#include "flutter/lib/animation/animation_controller.h"
 
 namespace keels {
 /// A backend for a [ScrollActivity].
@@ -131,8 +132,57 @@ public:
 
     virtual std::string toString() const;
 
+    bool _isDisposed = false;
+
 private:
     ScrollActivityDelegate* _delegate;
 };
+
+/// An activity that animates a scroll view based on animation parameters.
+///
+/// For example, a [DrivenScrollActivity] is used to implement
+/// [ScrollController.animateTo].
+///
+/// See also:
+///
+///  * [BallisticScrollActivity], which animates a scroll view based on a
+///    physics [Simulation].
+class DrivenScrollActivity : public ScrollActivity {
+public:
+    /// Creates an activity that animates a scroll view based on animation
+    /// parameters.
+    DrivenScrollActivity(
+        ScrollActivityDelegate* delegate,
+        double from,
+        double to,
+        const Duration& duration,
+        const Curve& curve,
+        TickerProvider& vsync
+    );
+
+    /// A [Future] that completes when the activity stops.
+    ///
+    /// For example, this [Future] will complete if the animation reaches the end
+    /// or if the user interacts with the scroll view in way that causes the
+    /// animation to stop before it reaches the end.
+    std::future<void> getDone();
+
+    // [TODO] need to support BuildContext
+    // void dispatchOverscrollNotification(ScrollMetrics metrics, BuildContext* context, double overscroll) override;
+    
+    bool getShouldIgnorePointer() const override;
+    bool getIsScrolling() const override;
+    double getVelocity() const override;
+    void dispose() override;
+    std::string toString() const override;
+
+private:
+    void _tick();
+    void _end();
+
+    std::promise<void> _completer;
+    std::shared_ptr<AnimationController> _controller;
+};
+
 } // namespace keels
 #endif // FLUTTER_LIB_WIDGETS_SCROLL_ACTIVITY_H
