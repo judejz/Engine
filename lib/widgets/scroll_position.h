@@ -230,7 +230,7 @@ public:
     /// Overrides of this method might also need to update the delegates of
     /// absorbed scroll activities if they use themselves as a
     /// [ScrollActivityDelegate].
-    void absorb(const std::shared_ptr<ScrollPosition>& other);
+    virtual void absorb(const std::shared_ptr<ScrollPosition>& other);
 
     double getDevicePixelRatio() const override;
 
@@ -436,7 +436,7 @@ public:
     ///  * [applyContentDimensions], which is called after new
     ///    viewport dimensions are established, and also if new content dimensions
     ///    are established, and which calls [ScrollPosition.applyNewDimensions].
-    void applyNewDimensions();
+    virtual void applyNewDimensions();
 
     /// Animates the position such that the given object is as visible as possible
     /// by just scrolling this position.
@@ -487,11 +487,7 @@ public:
     /// animation, use [jumpTo].
     ///
     /// The animation is typically handled by an [DrivenScrollActivity].
-    std::future<void> animateTo(
-        double to,
-        Duration duration,
-        Curve curve
-    ) override = 0;
+    std::future<void> animateTo(double to, const Duration& duration, const Curve& curve) override = 0;
 
     /// Jumps the scroll position from its current value to the given value,
     /// without animation, and without checking if the new value is in range.
@@ -561,7 +557,7 @@ public:
     /// cases where the new activity is obtained from another method, and that
     /// method might return null, since it means the caller does not have to
     /// explicitly null-check the argument.
-    void beginActivity(std::shared_ptr<ScrollActivity> newActivity = nullptr);
+    virtual void beginActivity(std::shared_ptr<ScrollActivity> newActivity = nullptr);
 
     // NOTIFICATION DISPATCH
 

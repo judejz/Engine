@@ -44,7 +44,7 @@ double ScrollController::getOffset() const {
 }
 
 /// Animates the position from its current value to the given value.
-std::future<void> ScrollController::animateTo(double offset, Duration& duration, Curve& curve) {
+std::future<void> ScrollController::animateTo(double offset, const Duration& duration, const Curve& curve) {
     assert(!positions_.empty() && "ScrollController not attached to any scroll views.");
 
     std::vector<std::future<void>> futures;
@@ -90,6 +90,21 @@ void ScrollController::dispose() {
     // position.removeListener([this]() { notifyListeners(); });
     }
     ChangeNotifier::dispose();
+}
+
+// Creates a [ScrollPosition] for use by a [Scrollable] widget.
+std::shared_ptr<ScrollPosition> ScrollController::createScrollPosition(
+    std::shared_ptr<ScrollPhysics> physics,
+    std::shared_ptr<ScrollContext> context,
+    std::shared_ptr<ScrollPosition> oldPosition) {
+    return std::make_shared<ScrollPositionWithSingleContext>(
+        physics,
+        context,
+        initialScrollOffset_,
+        keepScrollOffset_,
+        oldPosition,
+        debugLabel_
+    );
 }
 
 std::string ScrollController::toString() const {
