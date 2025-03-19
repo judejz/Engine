@@ -25,6 +25,8 @@ source_set("widgets") {
     "scroll_controller.cc",
     "scroll_position_with_single_context.h",
     "scroll_position_with_single_context.cc",
+    "scroll_activity.h",
+    "scroll_activity.cc",
   ]
 
   public_deps = [
