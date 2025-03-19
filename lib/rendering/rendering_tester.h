@@ -65,7 +65,7 @@ public:
     using RendererBinding::addRenderView;
 
     std::shared_ptr<RenderView> getRenderView() const;
-    std::shared_ptr<PipelineOwner> getPipelineOwner() const;
+    std::shared_ptr<PipelineOwner> getPipelineOwner();
     std::shared_ptr<RenderView> initRenderView(std::shared_ptr<FlutterView> view);
     std::shared_ptr<PipelineOwner> createRootPipelineOwner();
     static TestRenderingFlutterBinding& ensureInitialized(std::function<void()> onErrors = nullptr);

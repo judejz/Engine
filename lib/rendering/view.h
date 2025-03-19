@@ -9,6 +9,7 @@
 #include "flutter/lib/ui/compositing/scene_builder.h"
 #include "flutter/lib/ui/compositing.h"
 #include "flutter/lib/ui/window.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
 
@@ -130,7 +131,12 @@ public:
     std::shared_ptr<const Constraints> constraints() const override;
 
     /// The [FlutterView] into which this [RenderView] will render.
-    const FlutterView& getFlutterView() { return *_view; }
+    std::shared_ptr<FlutterView>& getFlutterView() {
+        if (_view == nullptr) {
+            _view = std::make_shared<FlutterView>(0, PlatformDispatcher::instance(), std::make_shared<_ViewConfiguration>());
+        }
+        return _view;
+    }
 
     /// Whether Flutter should automatically compute the desired system UI.
     ///

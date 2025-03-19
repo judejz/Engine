@@ -392,6 +392,115 @@ Size RenderSliver::getAbsoluteSize() const
     }
 }
 
+RenderSliverSingleBoxAdapter::RenderSliverSingleBoxAdapter(std::shared_ptr<RenderBox>& child) {
+    this->setChild(child);
+}
+
+void RenderSliverSingleBoxAdapter::setupParentData(RenderObject& child) {
+    if (!child.parentData || (child.parentData->getParentDataKind() != ParentDataKind::SLIVER_PHYSICAL)) {
+        child.parentData = std::make_shared<SliverPhysicalParentData>();
+    }
+}
+
+void RenderSliverSingleBoxAdapter::setChildParentData(RenderObject& child, 
+                                                      const SliverConstraints& constraints,
+                                                      const SliverGeometry& geometry) {
+    auto childParentData = std::static_pointer_cast<SliverPhysicalParentData>(child.parentData);
+    
+    const AxisDirection resolvedDirection = applyGrowthDirectionToAxisDirection(
+        constraints.axisDirection, constraints.growthDirection);
+    
+    switch (resolvedDirection) {
+        case AxisDirection::UP:
+            childParentData->paintOffset = Offset(
+                0.0,
+                geometry.paintExtent() + constraints.scrollOffset - geometry.scrollExtent());
+            break;
+        case AxisDirection::LEFT:
+            childParentData->paintOffset = Offset(
+                geometry.paintExtent() + constraints.scrollOffset - geometry.scrollExtent(),
+                0.0);
+            break;
+        case AxisDirection::RIGHT:
+            childParentData->paintOffset = Offset(
+                -constraints.scrollOffset,
+                0.0);
+            break;
+        case AxisDirection::DOWN:
+            childParentData->paintOffset = Offset(
+                0.0,
+                -constraints.scrollOffset);
+            break;
+    }
+}
+
+bool RenderSliverSingleBoxAdapter::hitTestChildren(SliverHitTestResult& result, double mainAxisPosition, double crossAxisPosition) {
+    assert(getGeometry() != nullptr && getGeometry()->hitTestExtent() > 0.0);
+    if (getChild() != nullptr) {
+        auto wrapResult = BoxHitTestResult::wrap(result);
+        return this->hitTestBoxChild(wrapResult, *getChild(), mainAxisPosition, crossAxisPosition);
+    }
+    return false;
+}
+
+double RenderSliverSingleBoxAdapter::childMainAxisPosition(const std::shared_ptr<RenderObject>& child) {
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    return -sliverConstraints->scrollOffset;
+}
+
+void RenderSliverSingleBoxAdapter::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+    assert(child == *(this->getChild()));
+    auto childParentData = std::static_pointer_cast<SliverPhysicalParentData>(child.parentData);
+    childParentData->applyPaintTransform(transform);
+}
+
+void RenderSliverSingleBoxAdapter::paint(PaintingContext& context, const Offset& offset) {
+    if (getChild() != nullptr && getGeometry() != nullptr && getGeometry()->visible()) {
+        auto childParentData = std::static_pointer_cast<SliverPhysicalParentData>(getChild()->parentData);
+        context.paintChild(*getChild(), offset + childParentData->paintOffset);
+    }
+}
+
+RenderSliverToBoxAdapter::RenderSliverToBoxAdapter(std::shared_ptr<RenderBox>& child)
+    : RenderSliverSingleBoxAdapter(child) {}
+
+void RenderSliverToBoxAdapter::performLayout() {
+    if (!getChild()) {
+        setGeometry(SliverGeometry::zero);
+        return;
+    }
+
+    std::shared_ptr<const SliverConstraints> sliverConstraints =
+        std::static_pointer_cast<const SliverConstraints>(constraints());
+    getChild()->layout(std::make_shared<const Constraints>(sliverConstraints->asBoxConstraints()), true);
+
+    const double childExtent = (sliverConstraints->getAxis() == Axis::HORIZONTAL) ?
+        getChild()->getSize().width() : getChild()->getSize().height();
+
+    const double paintedChildSize = calculatePaintOffset(*sliverConstraints, 0.0, childExtent);
+    const double cacheExtent = calculateCacheOffset(*sliverConstraints, 0.0, childExtent);
+
+    assert(std::isfinite(paintedChildSize));
+    assert(paintedChildSize >= 0.0);
+
+    SliverGeometry geometry(
+        std::nullopt,
+        paintedChildSize,
+        std::nullopt,
+        cacheExtent,
+        childExtent,
+        paintedChildSize,
+        childExtent,
+        0.0,
+        0.0,
+        childExtent > sliverConstraints->remainingPaintExtent || sliverConstraints->scrollOffset > 0.0);
+    
+    auto geometryPtr = std::make_shared<SliverGeometry>(geometry);
+    setGeometry(geometryPtr);
+    setChildParentData(*getChild(), *sliverConstraints, geometry);
+}
+
 std::string SliverLogicalParentData::toString() const {
     std::string str = "layoutOffset=";
     if (!layoutOffset.has_value()) {

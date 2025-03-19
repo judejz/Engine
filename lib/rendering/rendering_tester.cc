@@ -42,14 +42,17 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::getRenderView() const {
     return _renderView;
 }
 
-std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::getPipelineOwner() const {
+std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::getPipelineOwner() {
+    if (rootPipelineOwner == nullptr) {
+        return std::make_shared<PipelineOwner>();
+    }
     return rootPipelineOwner;
 }
 
 std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::shared_ptr<FlutterView> view) {
     auto renderView = std::make_shared<RenderView>(nullptr, nullptr, view);
-    rootPipelineOwner->setRootNode(renderView);
-    addRenderView(*renderView.get());
+    getPipelineOwner()->setRootNode(renderView);
+    addRenderView(*renderView);
     renderView->prepareInitialFrame();
     return renderView;
 }
@@ -66,7 +69,7 @@ std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::createRootPipelineOw
 
 TestRenderingFlutterBinding& TestRenderingFlutterBinding::ensureInitialized(std::function<void()> onErrors) {
     // [TODO] _instance = new TestRenderingFlutterBinding(onErrors);
-    auto& instance = getInstance();
+    auto& instance = getInstance(onErrors);
     // instance.
     return instance;
 }
