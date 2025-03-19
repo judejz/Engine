@@ -24,6 +24,17 @@ namespace keels {
 
 enum class FontStyle : int32_t { NORMAL, ITALIC };
 
+inline std::string fontStyleToString(FontStyle style) {
+  switch (style) {
+    case FontStyle::NORMAL:
+      return "NORMAL";
+    case FontStyle::ITALIC:
+      return "ITALIC";
+    default:
+      return "UNKNOWN";
+  }
+}
+
 class FontWeight {
  public:
   FontWeight(int index, int value) : index(index), value(value) {}
@@ -73,6 +84,8 @@ class FontWeight {
   bool operator!=(const FontWeight& other) const;
 
   std::string toString() const;
+
+  size_t hashCode();
 
  private:
   int index;  // The encoded integer value of this font weight.
@@ -187,6 +200,17 @@ enum class TextBaseline {
   IDEOGRAPHIC  // The horizontal line used to align ideographic characters.
 };
 
+inline std::string textBaselineToString(TextBaseline baseline) {
+  switch (baseline) {
+    case TextBaseline::ALPHABETIC:
+      return "ALPHABETIC";
+    case TextBaseline::IDEOGRAPHIC:
+      return "IDEOGRAPHIC";
+    default:
+      return "Unknown";
+  }
+}
+
 class TextDecoration {
  public:
   explicit TextDecoration(int mask);
@@ -226,10 +250,40 @@ enum class TextDecorationStyle {
   WAVY      // Draw a sinusoidal line
 };
 
+inline std::string textDecorationStyleToString(TextDecorationStyle style) {
+  switch (style) {
+    case TextDecorationStyle::SOLID:
+      return "SOLID";
+    case TextDecorationStyle::DOUBLE_:
+      return "DOUBLE_";
+    case TextDecorationStyle::DOTTED:
+      return "DOTTED";
+    case TextDecorationStyle::DASHED:
+      return "DASHED";
+    case TextDecorationStyle::WAVY:
+      return "WAVY";
+    default:
+      return "UNKNOWN";
+  }
+}
+
 enum class TextLeadingDistribution {
+  UNSET,
   PROPORTIONAL,  // Distributes leading proportionally above and below the text
   EVEN           // Distributes leading evenly above and below the text
 };
+
+inline std::string textLeadingDistributionToString(
+    TextLeadingDistribution distribution) {
+  switch (distribution) {
+    case TextLeadingDistribution::EVEN:
+      return "EVEN";
+    case TextLeadingDistribution::PROPORTIONAL:
+      return "PROPORTIONAL";
+    default:
+      return "UNSET";
+  }
+}
 
 class TextHeightBehavior {
  public:
@@ -467,7 +521,7 @@ class TextPosition {
 
   bool operator==(const TextPosition& other) const;
   bool operator!=(const TextPosition& other) const;
-  
+
   size_t hashCode() const;
   std::string toString() const;
 
