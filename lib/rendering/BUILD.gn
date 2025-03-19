@@ -120,6 +120,7 @@ if (enable_unittests) {
       "object_unittests.cc",
       "paragraph_unittests.cc",
       "rendering_tester.cc",
+      "sliver_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
 
