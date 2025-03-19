@@ -2,10 +2,12 @@
 #define FLUTTER_LIB_WIDGETS_SCROLL_ACTIVITY_H
 
 #include <memory>
+#include <new>
+#include <optional>
 #include <string>
 #include <unordered_set>
-#include <optional>
 #include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/gestures/drag.h"
 #include "flutter/lib/painting/basic_types.h"
 #include "flutter/lib/widgets/scroll_metrics.h"
 #include "flutter/lib/animation/animation_controller.h"
@@ -128,7 +130,7 @@ public:
     virtual double getVelocity() const = 0;
 
     /// Called when the scroll view stops performing this activity.
-    virtual void dispose() { }
+    virtual void dispose() {};
 
     virtual std::string toString() const;
 
@@ -136,6 +138,213 @@ public:
 
 private:
     ScrollActivityDelegate* _delegate;
+};
+
+/// Interface for holding a [Scrollable] stationary.
+///
+/// An object that implements this interface is returned by
+/// [ScrollPosition.hold]. It holds the scrollable stationary until an activity
+/// is started or the [cancel] method is called.
+class ScrollHoldController {
+public:
+    /// Release the [Scrollable], potentially letting it go ballistic if
+    /// necessary.
+    virtual void cancel() = 0;
+
+    /// Virtual destructor to ensure proper cleanup of derived classes
+    virtual ~ScrollHoldController() = default;
+};
+
+/// A scroll activity that does nothing but can be released to resume
+/// normal idle behavior.
+///
+/// This is used while the user is touching the [Scrollable] but before the
+/// touch has become a [Drag].
+///
+/// For the purposes of [ScrollNotification]s, this activity does not constitute
+/// scrolling, and does not prevent the user from interacting with the contents
+/// of the [Scrollable] (unlike when a drag has begun or there is a scroll
+/// animation underway).
+class HoldScrollActivity : public ScrollActivity, public ScrollHoldController {
+public:
+    /// Creates a scroll activity that does nothing.
+    HoldScrollActivity(
+        ScrollActivityDelegate* delegate,
+        std::optional<std::function<void()>> onHoldCanceled
+    ) : ScrollActivity(delegate),
+        _onHoldCanceled(std::move(onHoldCanceled)) {}
+
+    /// Called when [dispose] is called.
+    std::optional<std::function<void()>> _onHoldCanceled;
+
+    bool getShouldIgnorePointer() const override { return false; }
+
+    bool getIsScrolling() const override { return false; }
+
+    double getVelocity() const override { return 0.0; }
+
+    void cancel() override {
+        getDelegate()->goBallistic(0.0);
+    }
+
+    void dispose() override {
+        if (_onHoldCanceled) {
+            (*_onHoldCanceled)();
+        }
+        ScrollActivity::dispose();
+    }
+};
+
+class DragDetails {
+public:
+    enum class Type { START, UPDATE, END } type;
+    
+    union {
+        DragStartDetails start;
+        DragUpdateDetails update;
+        DragEndDetails end;
+    };
+
+    DragDetails(const DragStartDetails& d) 
+        : type(Type::START), start(d) {}
+    
+    DragDetails(const DragUpdateDetails& d)
+        : type(Type::UPDATE), update(d) {}
+    
+    DragDetails(const DragEndDetails& d)
+        : type(Type::END), end(d) {}
+    
+    ~DragDetails() {
+        switch(type) {
+            case Type::START: start.~DragStartDetails(); break;
+            case Type::UPDATE: update.~DragUpdateDetails(); break;
+            case Type::END: end.~DragEndDetails(); break;
+        }
+    }
+
+    DragDetails& operator=(DragDetails&& other) noexcept {
+        if (this != &other) {
+            this->~DragDetails();
+            switch (other.type) {
+                case Type::START:
+                    new(this) DragDetails(other.start);
+                    break;
+                case Type::UPDATE:
+                    new(this) DragDetails(other.update);
+                    break;
+                case Type::END:
+                    new(this) DragDetails(other.end);
+                    break;
+            }
+        }
+        return *this;
+    }
+    
+    DragDetails& operator=(const DragDetails&) = delete;
+};
+
+/// Scrolls a scroll view as the user drags their finger across the screen.
+///
+/// See also:
+///
+///  * [DragScrollActivity], which is the activity the scroll view performs
+///    while a drag is underway.
+class ScrollDragController : public Drag,
+                             public std::enable_shared_from_this<ScrollDragController> {
+public:
+    /// Creates an object that scrolls a scroll view as the user drags their
+    /// finger across the screen.
+    ScrollDragController(
+        ScrollActivityDelegate& delegate,
+        const DragStartDetails& details,
+        std::function<void()> onDragCanceled = nullptr,
+        std::optional<double> carriedVelocity = std::nullopt,
+        std::optional<double> motionStartDistanceThreshold = std::nullopt
+    );
+
+    ScrollActivityDelegate& getDelegate() const { return _delegate; }
+    
+    void updateDelegate(ScrollActivityDelegate& value);
+
+    void update(const DragUpdateDetails& details) override;
+
+    void end(const DragEndDetails& details) override;
+
+    void cancel() override {_delegate.goBallistic(0.0);}
+
+    /// Called by the delegate when it is no longer sending events to this object.
+    void dispose();
+
+    std::string toString() const {return describeIdentity(shared_from_this());}
+
+private:
+    /// Determines whether to lose the existing incoming velocity when starting
+    /// the drag.
+    void _maybeLoseMomentum(double offset, std::optional<Duration> timestamp);
+
+    /// If a motion start threshold exists, determine whether the threshold needs
+    /// to be broken to scroll. Also possibly apply an offset adjustment when
+    /// threshold is first broken.
+    ///
+    /// Returns `0.0` when stationary or within threshold. Returns `offset`
+    /// transparently when already in motion.
+    double _adjustForScrollStartThreshold(double offset, std::optional<Duration> timestamp);
+
+    /// The object that will actuate the scroll view as the user drags.
+    ScrollActivityDelegate& _delegate;
+
+    const std::function<void()> _onDragCanceled;
+
+    /// Velocity that was present from a previous [ScrollActivity] when this drag
+    /// began.
+    const std::optional<double> _carriedVelocity;
+
+    /// Amount of pixels in either direction the drag has to move by to start
+    /// scroll movement again after each time scrolling came to a stop.
+    const std::optional<double> _motionStartDistanceThreshold;
+
+    /// The most recently observed [DragStartDetails], [DragUpdateDetails], or
+    /// [DragEndDetails] object.
+    std::shared_ptr<DragDetails> _lastDetails;
+
+    std::optional<Duration> _lastNonStationaryTimestamp;
+
+    bool _retainMomentum;
+
+    /// Null if already in motion or has no [motionStartDistanceThreshold].
+    std::optional<double> _offsetSinceLastStop;
+
+    /// The type of input device driving the drag.
+    const PointerDeviceKind _kind;
+
+    std::optional<DragEndDetails> _endDetails;
+
+    /// Called when [dispose] is called.
+    std::function<void()> onDragCanceled;
+
+    /// Maximum amount of time interval the drag can have consecutive stationary
+    /// pointer update events before losing the momentum carried from a previous
+    /// scroll activity.
+    static const Duration MOMENTUM_RETAIN_STATIONARY_DURATION_THRESHOLD;
+
+    /// The minimum amount of velocity needed to apply the [carriedVelocity] at
+    /// the end of a drag. Expressed as a factor. For example with a
+    /// [carriedVelocity] of 2000, we will need a velocity of at least 1000 to
+    /// apply the [carriedVelocity] as well. If the velocity does not meet the
+    /// threshold, the [carriedVelocity] is lost. Decided by fair eyeballing
+    /// with the scroll_overlay platform test.
+    static constexpr double MOMENTUM_RETAIN_VELOCITY_THRESHOLD_FACTOR = 0.5;
+
+    /// Maximum amount of time interval the drag can have consecutive stationary
+    /// pointer update events before needing to break the
+    /// [motionStartDistanceThreshold] to start motion again.
+    static const Duration MOTION_STOPPED_DURATION_THRESHOLD;
+
+    /// The drag distance past which, a [motionStartDistanceThreshold] breaking
+    /// drag is considered a deliberate fling.
+    static constexpr double BIG_THRESHOLD_BREAK_DISTANCE = 24.0;
+
+    bool _reversed() const;
 };
 
 /// An activity that animates a scroll view based on animation parameters.
@@ -182,7 +391,7 @@ private:
 
     std::promise<void> _completer;
     std::shared_ptr<AnimationController> _controller;
-};
+}
 
 } // namespace keels
 #endif // FLUTTER_LIB_WIDGETS_SCROLL_ACTIVITY_H
