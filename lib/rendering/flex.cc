@@ -766,7 +766,7 @@ void RenderFlex::dispose() {
     RenderBox::dispose();
 }
 
-std::optional<Rect> RenderFlex::describeApproximatePaintClip(RenderObject* child) const {
+std::optional<Rect> RenderFlex::describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const {
     switch (_clipBehavior) {
     case Clip::NONE:
         return std::nullopt;
@@ -780,7 +780,7 @@ std::optional<Rect> RenderFlex::describeApproximatePaintClip(RenderObject* child
     return std::nullopt;
 }
 
-std::string RenderFlex::toStringShort() {
+std::string RenderFlex::toStringShort() const {
     std::string header = RenderBox::toStringShort();
     
     if (!kReleaseMode) {
