@@ -32,11 +32,11 @@ class ScrollPositionWithSingleContext : public ScrollPosition,
                                         public ScrollActivityDelegate  {
 public:
     ScrollPositionWithSingleContext(
-        std::shared_ptr<ScrollPhysics> physics,
-        std::shared_ptr<ScrollContext> context,
+        const std::shared_ptr<ScrollPhysics>& physics,
+        const std::shared_ptr<ScrollContext>& context,
         double initialPixels = 0.0,
         bool keepScrollOffset = true,
-        std::shared_ptr<ScrollPosition> oldPosition = nullptr,
+        const std::shared_ptr<ScrollPosition>& oldPosition = nullptr,
         const std::string& debugLabel = ""
     );
     ~ScrollPositionWithSingleContext() = default;
@@ -53,7 +53,7 @@ public:
 
     void applyNewDimensions() override;
 
-    void beginActivity(std::shared_ptr<ScrollActivity> newActivity) override;
+    void beginActivity(const std::shared_ptr<ScrollActivity>& newActivity) override;
 
     void applyUserOffset(double delta) override;
 

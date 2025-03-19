@@ -144,9 +144,9 @@ public:
     /// overrides this function to return a page-oriented scroll position
     /// subclass that keeps the same page visible when the scrollable widget resizes.
     std::shared_ptr<ScrollPosition> createScrollPosition(
-        std::shared_ptr<ScrollPhysics> physics,
-        std::shared_ptr<ScrollContext> context,
-        std::shared_ptr<ScrollPosition> oldPosition = nullptr);
+        const std::shared_ptr<ScrollPhysics>& physics,
+        const std::shared_ptr<ScrollContext>& context,
+        const std::shared_ptr<ScrollPosition>& oldPosition = nullptr);
 
     std::string toString() const override;
 

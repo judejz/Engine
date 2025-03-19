@@ -94,9 +94,9 @@ void ScrollController::dispose() {
 
 // Creates a [ScrollPosition] for use by a [Scrollable] widget.
 std::shared_ptr<ScrollPosition> ScrollController::createScrollPosition(
-    std::shared_ptr<ScrollPhysics> physics,
-    std::shared_ptr<ScrollContext> context,
-    std::shared_ptr<ScrollPosition> oldPosition) {
+    const std::shared_ptr<ScrollPhysics>& physics,
+    const std::shared_ptr<ScrollContext>& context,
+    const std::shared_ptr<ScrollPosition>& oldPosition) {
     return std::make_shared<ScrollPositionWithSingleContext>(
         physics,
         context,

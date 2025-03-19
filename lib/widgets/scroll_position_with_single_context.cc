@@ -3,11 +3,11 @@
 
 namespace keels {
 ScrollPositionWithSingleContext::ScrollPositionWithSingleContext(
-    std::shared_ptr<ScrollPhysics> physics,
-    std::shared_ptr<ScrollContext> context,
+    const std::shared_ptr<ScrollPhysics>& physics,
+    const std::shared_ptr<ScrollContext>& context,
     double initialPixels,
     bool keepScrollOffset,
-    std::shared_ptr<ScrollPosition> oldPosition,
+    const std::shared_ptr<ScrollPosition>& oldPosition,
     const std::string& debugLabel
 ) : ScrollPosition(physics, context, keepScrollOffset, oldPosition, debugLabel),
     physics(physics),
@@ -15,7 +15,7 @@ ScrollPositionWithSingleContext::ScrollPositionWithSingleContext(
     if (!ScrollPosition::hasPixels()) {
         ScrollPosition::correctPixels(initialPixels);
     }
-    std::shared_ptr<ScrollActivity> activity = ScrollPosition::getActivity();
+    const std::shared_ptr<ScrollActivity>& activity = ScrollPosition::getActivity();
     if (activity == nullptr) {
         goIdle();
     }
@@ -65,9 +65,9 @@ void ScrollPositionWithSingleContext::applyNewDimensions() {
     context->setCanDrag(physics->shouldAcceptUserOffset(*this));
 }
 
-void ScrollPositionWithSingleContext::beginActivity(std::shared_ptr<ScrollActivity> newActivity) {
+void ScrollPositionWithSingleContext::beginActivity(const std::shared_ptr<ScrollActivity>& newActivity) {
     _heldPreviousVelocity = 0.0;
-    if (newActivity == nullptr) {
+    if (!newActivity) {
       return;
     }
     assert(newActivity->getDelegate() == this);

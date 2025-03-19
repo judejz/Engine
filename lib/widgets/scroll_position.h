@@ -548,7 +548,7 @@ public:
     /// position is idle, check the [isScrollingNotifier].
     ///
     /// Call [beginActivity] to change the current activity.
-    std::shared_ptr<ScrollActivity> getActivity() const;
+    const std::shared_ptr<ScrollActivity>& getActivity() const;
 
     /// Change the current [activity], disposing of the old one and
     /// sending scroll notifications as necessary.
@@ -557,7 +557,7 @@ public:
     /// cases where the new activity is obtained from another method, and that
     /// method might return null, since it means the caller does not have to
     /// explicitly null-check the argument.
-    virtual void beginActivity(std::shared_ptr<ScrollActivity> newActivity = nullptr);
+    virtual void beginActivity(const std::shared_ptr<ScrollActivity>& newActivity = nullptr);
 
     // NOTIFICATION DISPATCH
 
