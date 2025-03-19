@@ -392,12 +392,12 @@ bool ScrollPosition::getAllowImplicitScrolling() const {
     return physics->getAllowImplicitScrolling();
 }
 
-std::shared_ptr<ScrollActivity> ScrollPosition::getActivity() const {
+const std::shared_ptr<ScrollActivity>& ScrollPosition::getActivity() const {
     return _activity;
 }
 
-void ScrollPosition::beginActivity(std::shared_ptr<ScrollActivity> newActivity) {
-    if (newActivity == nullptr) {
+void ScrollPosition::beginActivity(const std::shared_ptr<ScrollActivity>& newActivity) {
+    if (!newActivity) {
         return;
     }
     bool wasScrolling, oldIgnorePointer;
