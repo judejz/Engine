@@ -13,7 +13,7 @@ public:
         AllowedButtonsFilter allowed_buttons_filter = nullptr
     ) : OneSequenceGestureRecognizer(std::nullopt, supported_devices, allowed_buttons_filter) {}
 
-    void addAllowedPointer(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     std::string debugDescription() const override;
     
 protected:

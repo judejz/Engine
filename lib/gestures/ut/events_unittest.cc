@@ -177,155 +177,157 @@ TEST_F(EventsTest, FromMouseEvent) {
   auto hours = std::chrono::hours(24);
   auto oneDay =
       std::chrono::duration_cast<std::chrono::milliseconds>(hours).count();
-  PointerHoverEvent hover = PointerHoverEvent(
-      0,                           // viewId
-      0,                           // embedderId
-      Duration(oneDay),            // timeStamp: Duration(days: 1)
-      0,                           // pointer
-      PointerDeviceKind::UNKNOWN,  // kind: PointerDeviceKind.Unknown
-      10,                          // device: 10
-      Offset(101.0, 202.0),        // position: Offset(101.0, 202.0)
-      Offset::zero,                // delta: 默认值
-      7,                           // buttons: 7
-      true,                        // obscured: true
-      1.1,                         // pressureMin: 1.1
-      2.1,                         // pressureMax: 2.1
-      11,                          // distance: 11
-      110,                         // distanceMax: 110
-      11,                          // size: 11
-      11,                          // radiusMajor: 11
-      9,                           // radiusMinor: 9
-      1.1,                         // radiusMin: 1.1
-      22,                          // radiusMax: 22
-      1.1,                         // orientation: 1.1
-      1.1,                         // tilt: 1.1
-      true                         // synthesized: true
-  );
+  std::shared_ptr<PointerHoverEvent> hover =
+      std::make_shared<PointerHoverEvent>(
+          0,                          // viewId
+          0,                          // embedderId
+          Duration(oneDay),           // timeStamp: Duration(days: 1)
+          0,                          // pointer
+          PointerDeviceKind::UNKNOWN, // kind: PointerDeviceKind.Unknown
+          10,                         // device: 10
+          Offset(101.0, 202.0),       // position: Offset(101.0, 202.0)
+          Offset::zero,               // delta: 默认值
+          7,                          // buttons: 7
+          true,                       // obscured: true
+          1.1,                        // pressureMin: 1.1
+          2.1,                        // pressureMax: 2.1
+          11,                         // distance: 11
+          110,                        // distanceMax: 110
+          11,                         // size: 11
+          11,                         // radiusMajor: 11
+          9,                          // radiusMinor: 9
+          1.1,                        // radiusMin: 1.1
+          22,                         // radiusMax: 22
+          1.1,                        // orientation: 1.1
+          1.1,                        // tilt: 1.1
+          true                        // synthesized: true
+      );
 
-  PointerMoveEvent move = PointerMoveEvent(0,                 // viewId
-                                           0,                 // embedderId
-                                           Duration(oneDay),  // timeStamp
-                                           0,                 // pointer
-                                           PointerDeviceKind::UNKNOWN,  // kind
-                                           10,                    // device
-                                           Offset(101.0, 202.0),  // position
-                                           Offset::zero,          // delta
-                                           7,                     // buttons
-                                           true,                  // obscured
-                                           1.0,                   // pressure
-                                           1.1,                   // pressureMin
-                                           2.1,                   // pressureMax
-                                           110,                   // distanceMax
-                                           11,                    // size
-                                           11,                    // radiusMajor
-                                           9,                     // radiusMinor
-                                           1.1,                   // radiusMin
-                                           22,                    // radiusMax
-                                           1.1,                   // orientation
-                                           1.1,                   // tilt
-                                           0,    // platformData
-                                           true  // synthesized
-  );
+  std::shared_ptr<PointerMoveEvent> move =
+      std::make_shared<PointerMoveEvent>(0,                // viewId
+                                         0,                // embedderId
+                                         Duration(oneDay), // timeStamp
+                                         0,                // pointer
+                                         PointerDeviceKind::UNKNOWN, // kind
+                                         10,                         // device
+                                         Offset(101.0, 202.0),       // position
+                                         Offset::zero,               // delta
+                                         7,                          // buttons
+                                         true,                       // obscured
+                                         1.0,                        // pressure
+                                         1.1, // pressureMin
+                                         2.1, // pressureMax
+                                         110, // distanceMax
+                                         11,  // size
+                                         11,  // radiusMajor
+                                         9,   // radiusMinor
+                                         1.1, // radiusMin
+                                         22,  // radiusMax
+                                         1.1, // orientation
+                                         1.1, // tilt
+                                         0,   // platformData
+                                         true // synthesized
+      );
 
   // PointerEnterEvent.fromMouseEvent(hover)
   std::shared_ptr<PointerEvent> event = PointerEnterEvent::fromMouseEvent(hover);
   PointerEnterEvent empty = PointerEnterEvent();
-  EXPECT_EQ(event->getTimeStamp(), hover.getTimeStamp());
+  EXPECT_EQ(event->getTimeStamp(), hover->getTimeStamp());
   EXPECT_EQ(event->getPointer(), empty.getPointer());
-  EXPECT_EQ(event->getKind(), hover.getKind());
-  EXPECT_EQ(event->getDevice(), hover.getDevice());
-  EXPECT_EQ(event->getPosition(), hover.getPosition());
-  EXPECT_EQ(event->getButtons(), hover.getButtons());
+  EXPECT_EQ(event->getKind(), hover->getKind());
+  EXPECT_EQ(event->getDevice(), hover->getDevice());
+  EXPECT_EQ(event->getPosition(), hover->getPosition());
+  EXPECT_EQ(event->getButtons(), hover->getButtons());
   EXPECT_EQ(event->isDown(), empty.isDown());
-  EXPECT_EQ(event->isObscured(), hover.isObscured());
+  EXPECT_EQ(event->isObscured(), hover->isObscured());
   EXPECT_EQ(event->getPressure(), empty.getPressure());
-  EXPECT_EQ(event->getPressureMin(), hover.getPressureMin());
-  EXPECT_EQ(event->getPressureMax(), hover.getPressureMax());
-  EXPECT_EQ(event->getDistance(), hover.getDistance());
-  EXPECT_EQ(event->getDistanceMax(), hover.getDistanceMax());
-  EXPECT_EQ(event->getSize(), hover.getSize());
-  EXPECT_EQ(event->getRadiusMajor(), hover.getRadiusMajor());
-  EXPECT_EQ(event->getRadiusMinor(), hover.getRadiusMinor());
-  EXPECT_EQ(event->getRadiusMin(), hover.getRadiusMin());
-  EXPECT_EQ(event->getRadiusMax(), hover.getRadiusMax());
-  EXPECT_EQ(event->getOrientation(), hover.getOrientation());
-  EXPECT_EQ(event->getTilt(), hover.getTilt());
-  EXPECT_EQ(event->isSynthesized(), hover.isSynthesized());
-  
+  EXPECT_EQ(event->getPressureMin(), hover->getPressureMin());
+  EXPECT_EQ(event->getPressureMax(), hover->getPressureMax());
+  EXPECT_EQ(event->getDistance(), hover->getDistance());
+  EXPECT_EQ(event->getDistanceMax(), hover->getDistanceMax());
+  EXPECT_EQ(event->getSize(), hover->getSize());
+  EXPECT_EQ(event->getRadiusMajor(), hover->getRadiusMajor());
+  EXPECT_EQ(event->getRadiusMinor(), hover->getRadiusMinor());
+  EXPECT_EQ(event->getRadiusMin(), hover->getRadiusMin());
+  EXPECT_EQ(event->getRadiusMax(), hover->getRadiusMax());
+  EXPECT_EQ(event->getOrientation(), hover->getOrientation());
+  EXPECT_EQ(event->getTilt(), hover->getTilt());
+  EXPECT_EQ(event->isSynthesized(), hover->isSynthesized());
+
   // PointerExitEvent.fromMouseEvent(hover)
   std::shared_ptr<PointerEvent> event_1 = PointerExitEvent::fromMouseEvent(hover);
   PointerExitEvent empty_1 = PointerExitEvent();
-  EXPECT_EQ(event_1->getTimeStamp(), hover.getTimeStamp());
+  EXPECT_EQ(event_1->getTimeStamp(), hover->getTimeStamp());
   EXPECT_EQ(event_1->getPointer(), empty_1.getPointer());
-  EXPECT_EQ(event_1->getKind(), hover.getKind());
-  EXPECT_EQ(event_1->getDevice(), hover.getDevice());
-  EXPECT_EQ(event_1->getPosition(), hover.getPosition());
-  EXPECT_EQ(event_1->getButtons(), hover.getButtons());
+  EXPECT_EQ(event_1->getKind(), hover->getKind());
+  EXPECT_EQ(event_1->getDevice(), hover->getDevice());
+  EXPECT_EQ(event_1->getPosition(), hover->getPosition());
+  EXPECT_EQ(event_1->getButtons(), hover->getButtons());
   EXPECT_EQ(event_1->isDown(), empty_1.isDown());
-  EXPECT_EQ(event_1->isObscured(), hover.isObscured());
+  EXPECT_EQ(event_1->isObscured(), hover->isObscured());
   EXPECT_EQ(event_1->getPressure(), empty_1.getPressure());
-  EXPECT_EQ(event_1->getPressureMin(), hover.getPressureMin());
-  EXPECT_EQ(event_1->getPressureMax(), hover.getPressureMax());
-  EXPECT_EQ(event_1->getDistance(), hover.getDistance());
-  EXPECT_EQ(event_1->getDistanceMax(), hover.getDistanceMax());
-  EXPECT_EQ(event_1->getSize(), hover.getSize());
-  EXPECT_EQ(event_1->getRadiusMajor(), hover.getRadiusMajor());
-  EXPECT_EQ(event_1->getRadiusMinor(), hover.getRadiusMinor());
-  EXPECT_EQ(event_1->getRadiusMin(), hover.getRadiusMin());
-  EXPECT_EQ(event_1->getRadiusMax(), hover.getRadiusMax());
-  EXPECT_EQ(event_1->getOrientation(), hover.getOrientation());
-  EXPECT_EQ(event_1->getTilt(), hover.getTilt());
-  EXPECT_EQ(event_1->isSynthesized(), hover.isSynthesized());
+  EXPECT_EQ(event_1->getPressureMin(), hover->getPressureMin());
+  EXPECT_EQ(event_1->getPressureMax(), hover->getPressureMax());
+  EXPECT_EQ(event_1->getDistance(), hover->getDistance());
+  EXPECT_EQ(event_1->getDistanceMax(), hover->getDistanceMax());
+  EXPECT_EQ(event_1->getSize(), hover->getSize());
+  EXPECT_EQ(event_1->getRadiusMajor(), hover->getRadiusMajor());
+  EXPECT_EQ(event_1->getRadiusMinor(), hover->getRadiusMinor());
+  EXPECT_EQ(event_1->getRadiusMin(), hover->getRadiusMin());
+  EXPECT_EQ(event_1->getRadiusMax(), hover->getRadiusMax());
+  EXPECT_EQ(event_1->getOrientation(), hover->getOrientation());
+  EXPECT_EQ(event_1->getTilt(), hover->getTilt());
+  EXPECT_EQ(event_1->isSynthesized(), hover->isSynthesized());
 
   // PointerEnterEvent.fromMouseEvent(move)
   std::shared_ptr<PointerEvent> event_2 = PointerEnterEvent::fromMouseEvent(move);
   PointerEnterEvent empty_2 = PointerEnterEvent();
-  EXPECT_EQ(event_2->getTimeStamp(), move.getTimeStamp());
+  EXPECT_EQ(event_2->getTimeStamp(), move->getTimeStamp());
   EXPECT_EQ(event_2->getPointer(), empty_2.getPointer());
-  EXPECT_EQ(event_2->getKind(), move.getKind());
-  EXPECT_EQ(event_2->getDevice(), move.getDevice());
-  EXPECT_EQ(event_2->getPosition(), move.getPosition());
-  EXPECT_EQ(event_2->getButtons(), move.getButtons());
-  EXPECT_EQ(event_2->isDown(), move.isDown());
-  EXPECT_EQ(event_2->isObscured(), move.isObscured());
+  EXPECT_EQ(event_2->getKind(), move->getKind());
+  EXPECT_EQ(event_2->getDevice(), move->getDevice());
+  EXPECT_EQ(event_2->getPosition(), move->getPosition());
+  EXPECT_EQ(event_2->getButtons(), move->getButtons());
+  EXPECT_EQ(event_2->isDown(), move->isDown());
+  EXPECT_EQ(event_2->isObscured(), move->isObscured());
   EXPECT_EQ(event_2->getPressure(), empty_2.getPressure());
-  EXPECT_EQ(event_2->getPressureMin(), move.getPressureMin());
-  EXPECT_EQ(event_2->getPressureMax(), move.getPressureMax());
-  EXPECT_EQ(event_2->getDistance(), move.getDistance());
-  EXPECT_EQ(event_2->getDistanceMax(), move.getDistanceMax());
-  EXPECT_EQ(event_2->getSize(), move.getSize());
-  EXPECT_EQ(event_2->getRadiusMajor(), move.getRadiusMajor());
-  EXPECT_EQ(event_2->getRadiusMinor(), move.getRadiusMinor());
-  EXPECT_EQ(event_2->getRadiusMin(), move.getRadiusMin());
-  EXPECT_EQ(event_2->getRadiusMax(), move.getRadiusMax());
-  EXPECT_EQ(event_2->getOrientation(), move.getOrientation());
-  EXPECT_EQ(event_2->getTilt(), move.getTilt());
-  EXPECT_EQ(event_2->isSynthesized(), move.isSynthesized());
+  EXPECT_EQ(event_2->getPressureMin(), move->getPressureMin());
+  EXPECT_EQ(event_2->getPressureMax(), move->getPressureMax());
+  EXPECT_EQ(event_2->getDistance(), move->getDistance());
+  EXPECT_EQ(event_2->getDistanceMax(), move->getDistanceMax());
+  EXPECT_EQ(event_2->getSize(), move->getSize());
+  EXPECT_EQ(event_2->getRadiusMajor(), move->getRadiusMajor());
+  EXPECT_EQ(event_2->getRadiusMinor(), move->getRadiusMinor());
+  EXPECT_EQ(event_2->getRadiusMin(), move->getRadiusMin());
+  EXPECT_EQ(event_2->getRadiusMax(), move->getRadiusMax());
+  EXPECT_EQ(event_2->getOrientation(), move->getOrientation());
+  EXPECT_EQ(event_2->getTilt(), move->getTilt());
+  EXPECT_EQ(event_2->isSynthesized(), move->isSynthesized());
 
   // PointerExitEvent.fromMouseEvent(move)
   std::shared_ptr<PointerEvent> event_3 = PointerExitEvent::fromMouseEvent(move);
   PointerExitEvent empty_3 = PointerExitEvent();
-  EXPECT_EQ(event_3->getTimeStamp(), move.getTimeStamp());
+  EXPECT_EQ(event_3->getTimeStamp(), move->getTimeStamp());
   EXPECT_EQ(event_3->getPointer(), empty_3.getPointer());
-  EXPECT_EQ(event_3->getKind(), move.getKind());
-  EXPECT_EQ(event_3->getDevice(), move.getDevice());
-  EXPECT_EQ(event_3->getPosition(), move.getPosition());
-  EXPECT_EQ(event_3->getButtons(), move.getButtons());
-  EXPECT_EQ(event_3->isDown(), move.isDown());
-  EXPECT_EQ(event_3->isObscured(), move.isObscured());
+  EXPECT_EQ(event_3->getKind(), move->getKind());
+  EXPECT_EQ(event_3->getDevice(), move->getDevice());
+  EXPECT_EQ(event_3->getPosition(), move->getPosition());
+  EXPECT_EQ(event_3->getButtons(), move->getButtons());
+  EXPECT_EQ(event_3->isDown(), move->isDown());
+  EXPECT_EQ(event_3->isObscured(), move->isObscured());
   EXPECT_EQ(event_3->getPressure(), empty_3.getPressure());
-  EXPECT_EQ(event_3->getPressureMin(), move.getPressureMin());
-  EXPECT_EQ(event_3->getPressureMax(), move.getPressureMax());
-  EXPECT_EQ(event_3->getDistance(), move.getDistance());
-  EXPECT_EQ(event_3->getDistanceMax(), move.getDistanceMax());
-  EXPECT_EQ(event_3->getSize(), move.getSize());
-  EXPECT_EQ(event_3->getRadiusMajor(), move.getRadiusMajor());
-  EXPECT_EQ(event_3->getRadiusMinor(), move.getRadiusMinor());
-  EXPECT_EQ(event_3->getRadiusMin(), move.getRadiusMin());
-  EXPECT_EQ(event_3->getRadiusMax(), move.getRadiusMax());
-  EXPECT_EQ(event_3->getOrientation(), move.getOrientation());
-  EXPECT_EQ(event_3->getTilt(), move.getTilt());
-  EXPECT_EQ(event_3->isSynthesized(), move.isSynthesized());
+  EXPECT_EQ(event_3->getPressureMin(), move->getPressureMin());
+  EXPECT_EQ(event_3->getPressureMax(), move->getPressureMax());
+  EXPECT_EQ(event_3->getDistance(), move->getDistance());
+  EXPECT_EQ(event_3->getDistanceMax(), move->getDistanceMax());
+  EXPECT_EQ(event_3->getSize(), move->getSize());
+  EXPECT_EQ(event_3->getRadiusMajor(), move->getRadiusMajor());
+  EXPECT_EQ(event_3->getRadiusMinor(), move->getRadiusMinor());
+  EXPECT_EQ(event_3->getRadiusMin(), move->getRadiusMin());
+  EXPECT_EQ(event_3->getRadiusMax(), move->getRadiusMax());
+  EXPECT_EQ(event_3->getOrientation(), move->getOrientation());
+  EXPECT_EQ(event_3->getTilt(), move->getTilt());
+  EXPECT_EQ(event_3->isSynthesized(), move->isSynthesized());
 }
 
 TEST_F(EventsTest, CopyWith) {
