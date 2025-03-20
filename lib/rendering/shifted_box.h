@@ -264,7 +264,7 @@ public:
     void performLayout() override;
     void paint(PaintingContext& context, const Offset& offset) override;
     void dispose() override;
-    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+    std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const override;
     std::string toStringShort() const override;
 
 protected:

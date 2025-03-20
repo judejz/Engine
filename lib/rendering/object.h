@@ -929,7 +929,7 @@ public:
     /// that same behavior when describing this value. For example, if passing
     /// [Clip.none] to [PaintingContext.pushClipRect] as the `clipBehavior`, then
     /// the implementation of this method must return null.
-    virtual std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const {
+    virtual std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const {
         return std::nullopt;
     }
 

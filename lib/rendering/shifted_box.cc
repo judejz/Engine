@@ -522,7 +522,7 @@ void RenderConstraintsTransformBox::dispose() {
     RenderAligningShiftedBox::dispose();
 }
 
-std::optional<Rect> RenderConstraintsTransformBox::describeApproximatePaintClip(RenderObject* child) const {
+std::optional<Rect> RenderConstraintsTransformBox::describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const {
     switch (_clipBehavior) {
         case Clip::NONE:
             return std::nullopt;
