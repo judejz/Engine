@@ -639,7 +639,6 @@ void PipelineOwner::flushSemantics() {
 std::vector<std::shared_ptr<DiagnosticsNode>> PipelineOwner::debugDescribeChildren() {
     std::vector<std::shared_ptr<DiagnosticsNode>> nodes;
     for (auto child : _children) {
-        // [TODO] toDiagnosticsNode in DiagnosticableTreeMixin
         nodes.push_back(child->toDiagnosticsNode());
     }
     return nodes;
@@ -1237,7 +1236,6 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     _needsLayout = false;
     markNeedsPaint();
 
-    // [TODO]: debug do not support now
     if (!kReleaseMode && debugProfileLayoutsEnabled) {
         FlutterTimeline::finishSync();
     }
@@ -1681,7 +1679,6 @@ void RenderObject::_updateSemantics() {
     }
 
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
         FlutterTimeline::startSync("Semantics.GetFragment");
     }
 
@@ -1695,12 +1692,10 @@ void RenderObject::_updateSemantics() {
         false
     );
 
-    // [TODO]: debug do not support now
     if (!kReleaseMode) {
       FlutterTimeline::finishSync();
     }
 
-    // [TODO]:  fragment is not defined
     auto* interestingFragment = static_cast<_InterestingSemanticsFragment*>(fragment.get());
     assert(interestingFragment != nullptr && "Fragment must be interesting type");
 
@@ -1721,7 +1716,6 @@ void RenderObject::_updateSemantics() {
     //     siblingNodes
     // );
 
-    // [TODO]: debug do not support now
     if (!kReleaseMode) {
       FlutterTimeline::finishSync();
     }
