@@ -1,4 +1,3 @@
-#include "box.h"
 #include <gtest/gtest.h>
 #include <cstdint>
 #include <string>
@@ -6,13 +5,15 @@
 #include <memory>
 #include <stdexcept>
 #include <cmath>
-#include "flutter/lib/rendering/proxy_box.h"
-#include "flutter/lib/rendering/flex.h"
+
+#include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/painting/gradient.h"
 #include "flutter/lib/painting/box_decoration.h"
 #include "flutter/lib/painting/matrix_utils.h"
+#include "flutter/lib/rendering/box.h"
+#include "flutter/lib/rendering/flex.h"
+#include "flutter/lib/rendering/proxy_box.h"
 #include "flutter/lib/rendering/rendering_tester.h"
-#include "flutter/lib/gestures/hit_test.h"
 
 
 using namespace keels;
@@ -86,7 +87,6 @@ bool areEqual(const BaselineOffset& a, const BaselineOffset& b) {
 }
 
 // should size to render view
-// [TODO]
 TEST(BoxTest, SizeToRenderViewBoxTest) {
     // TestRenderingFlutterBinding& binding = TestRenderingFlutterBinding::ensureInitialized();
     // std::shared_ptr<_ViewConfiguration> viewConfiguration = std::make_shared<_ViewConfiguration>();
@@ -127,6 +127,7 @@ TEST(BoxTest, SizeToRenderViewBoxTest) {
 
     // auto root = std::make_shared<RenderDecoratedBox>(decoration);
 
+    // [TODO] layout problem
     // layout(root);
     // EXPECT_EQ(root->getSize().width(), 800);
     // EXPECT_EQ(root->getSize().height(), 600);
@@ -162,6 +163,7 @@ TEST(BoxTest, FlexAndPaddingTest) {
         flex
     );
 
+    // [TODO] layout problem
     // layout(outer);
     // EXPECT_EQ(size->getSize().width(), 700.0);
     // EXPECT_EQ(size->getSize().height(), 100.0);
@@ -192,6 +194,7 @@ TEST(BoxTest, SizedColoredBoxTest) {
         paddingBox
     );
 
+    // [TODO] layout problem
     // layout(root);
 
     // EXPECT_EQ(coloredBox->getSize().width(), 780.0);
@@ -209,6 +212,7 @@ TEST(BoxTest, ReparentingTest) {
         coloredBox
     );
 
+    // [TODO] layout problem
     // layout(paddedBox);
 
     // auto parentData = std::static_pointer_cast<BoxParentData>(coloredBox->parentData);
@@ -220,6 +224,7 @@ TEST(BoxTest, ReparentingTest) {
     //     BoxConstraints()
     // );
 
+    // [TODO] layout problem
     // layout(constrainedBox);
     // EXPECT_EQ(coloredBox->parentData, nullptr);
     // EXPECT_EQ(coloredBox->parentData->getParentDataKind(), ParentDataKind::OBJECT);
@@ -597,6 +602,7 @@ TEST(BoxTest, LocalToGlobalTest) {
     auto outerConstrained = std::make_shared<RenderConstrainedBox>(innerCenter, BoxConstraints::tightFor(100, 100));
     auto outerCentered = std::make_shared<RenderPositionedBox>(outerConstrained);
 
+    // [TODO] layout problem
     // layout(outerCentered);
 
     // Offset result = innerConstrained->localToGlobal(Offset::zero, outerConstrained.get());
@@ -617,6 +623,7 @@ TEST(BoxTest, UnconstrainedBoxTest) {
         
     // );
 
+    // [TODO] layout problem
     // layout(
     //     unconstrained,
     //     BoxConstraints(200.0, 200.0, 200.0, 200.0)
@@ -642,6 +649,8 @@ TEST(BoxTest, HandleVerticalOverflowTest) {
     );
 
     const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
+
+    // [TODO] layout problem
     // layout(unconstrained, viewport);
     // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
     // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
@@ -663,6 +672,8 @@ TEST(BoxTest, HandleHorizontalOverflowTest) {
     );
 
     const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
+
+    // [TODO] layout problem
     // layout(unconstrained, viewport);
     // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
     // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
@@ -730,6 +741,7 @@ TEST(BoxTest, ClipBehaviorTest) {
             );
         }
 
+        // [TODO] layout problem
         // layout(box, viewport, Alignment::center, EnginePhase::composite, expectOverflowedErrors);
 
         // if (!clip.has_value() || clip.value() == Clip::NONE) {
@@ -746,27 +758,15 @@ TEST(BoxTest, ClipBehaviorTest) {
 
 // minOf test
 TEST(BoxTest, MinofTest) {
-    // Test noBaseline.minOf(noBaseline)
     EXPECT_TRUE(areEqual(BaselineOffset::noBaseline.minOf(BaselineOffset::noBaseline), BaselineOffset::noBaseline));
-
-    // Test noBaseline.minOf(BaselineOffset(1))
     EXPECT_TRUE(areEqual(BaselineOffset::noBaseline.minOf(BaselineOffset(1)), BaselineOffset(1)));
-
-    // Test BaselineOffset(1).minOf(noBaseline)
     EXPECT_TRUE(areEqual(BaselineOffset(1).minOf(BaselineOffset::noBaseline), BaselineOffset(1)));
-
-    // Test BaselineOffset(2).minOf(BaselineOffset(1))
     EXPECT_TRUE(areEqual(BaselineOffset(2).minOf(BaselineOffset(1)), BaselineOffset(1)));
-
-    // Test BaselineOffset(1).minOf(BaselineOffset(2))
     EXPECT_TRUE(areEqual(BaselineOffset(1).minOf(BaselineOffset(2)), BaselineOffset(1)));
 }
 
 // '+' test
 TEST(BoxTest, AdditionTest) {
-    // Test noBaseline + 2
     EXPECT_TRUE(areEqual(BaselineOffset::noBaseline + 2, BaselineOffset::noBaseline));
-
-    // Test BaselineOffset(1) + 2
     EXPECT_TRUE(areEqual(BaselineOffset(1) + 2, BaselineOffset(3)));
 }
