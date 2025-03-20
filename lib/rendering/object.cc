@@ -1702,7 +1702,6 @@ void RenderObject::_updateSemantics() {
     std::vector<SemanticsNode*> result;
     std::vector<SemanticsNode*> siblingNodes;
 
-    // [TODO]: debug do not support now
     if (!kReleaseMode) {
       FlutterTimeline::startSync("Semantics.compileChildren");
     }
