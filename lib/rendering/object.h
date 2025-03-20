@@ -48,6 +48,7 @@ bool isRenderBox(RenderObjectKind kind);
 enum class ParentDataKind : uint8_t {
     OBJECT,
     BOX,
+    SLIVER_GRID,
     SLIVER_LOGICAL,
     SLIVER_MULTI_BOX_ADAPTOR,
     SLIVER_PHYSICAL,
