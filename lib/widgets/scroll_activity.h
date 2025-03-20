@@ -139,6 +139,23 @@ private:
     ScrollActivityDelegate* _delegate;
 };
 
+/// A scroll activity that does nothing.
+///
+/// When a scroll view is not scrolling, it is performing the idle activity.
+///
+/// If the [Scrollable] changes dimensions, this activity triggers a ballistic
+/// activity to restore the view.
+class IdleScrollActivity : public ScrollActivity {
+    public:
+        /// Creates a scroll activity that does nothing.
+        explicit IdleScrollActivity(ScrollActivityDelegate* delegate) : ScrollActivity(delegate) {}
+      
+        void applyNewDimensions() override;
+        bool getShouldIgnorePointer() const override;
+        bool getIsScrolling() const override;
+        double getVelocity() const override;
+};
+
 /// Interface for holding a [Scrollable] stationary.
 ///
 /// An object that implements this interface is returned by
@@ -392,5 +409,45 @@ private:
     std::shared_ptr<AnimationController> _controller;
 };
 
+/// An activity that animates a scroll view based on a physics [Simulation].
+///
+/// A [BallisticScrollActivity] is typically used when the user lifts their
+/// finger off the screen to continue the scrolling gesture with the current velocity.
+///
+/// [BallisticScrollActivity] is also used to restore a scroll view to a valid
+/// scroll offset when the geometry of the scroll view changes. In these
+/// situations, the [Simulation] typically starts with a zero velocity.
+///
+/// See also:
+///
+///  * [DrivenScrollActivity], which animates a scroll view based on a set of
+///    animation parameters.
+class BallisticScrollActivity : public ScrollActivity {
+public:
+    /// Creates an activity that animates a scroll view based on a [simulation].
+    BallisticScrollActivity(
+        ScrollActivityDelegate* delegate,
+        Simulation& simulation,
+        TickerProvider& vsync,
+        bool shouldIgnorePointer);
+
+    void resetActivity() override;
+    void applyNewDimensions() override;
+    bool getShouldIgnorePointer() const override;
+    bool getIsScrolling() const override;
+    double getVelocity() const override;
+    void dispose() override;
+    std::string toString() const override;
+
+protected:
+    bool applyMoveTo(double value);
+
+private:
+    bool _shouldIgnorePointer;
+    std::shared_ptr<AnimationController> _controller;
+
+    void _tick();
+    void _end();
+};
 } // namespace keels
 #endif // FLUTTER_LIB_WIDGETS_SCROLL_ACTIVITY_H
