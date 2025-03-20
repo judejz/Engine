@@ -1,3 +1,4 @@
+#include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/widgets/scroll_activity.h"
 
 namespace keels {
@@ -8,6 +9,22 @@ void ScrollActivity::updateDelegate(ScrollActivityDelegate* value) {
 
 std::string ScrollActivity::toString() const {
     return describeIdentity(shared_from_this());
+}
+
+void IdleScrollActivity::applyNewDimensions() {
+    getDelegate()->goBallistic(0.0);
+}
+
+bool IdleScrollActivity::getShouldIgnorePointer() const {
+    return false;
+}
+
+bool IdleScrollActivity::getIsScrolling() const {
+    return false;
+}
+
+double IdleScrollActivity::getVelocity() const {
+    return 0.0;
 }
 
 DrivenScrollActivity::DrivenScrollActivity(
@@ -83,5 +100,67 @@ void DrivenScrollActivity::dispose() {
 std::string DrivenScrollActivity::toString() const {
     // return describeIdentity(shared_from_this()) + "(" + _controller->toString() + ")";
     return describeIdentity(shared_from_this()) + "(AnimationController)";
+}
+
+BallisticScrollActivity::BallisticScrollActivity(
+    ScrollActivityDelegate* delegate,
+    Simulation* simulation,
+    TickerProvider* vsync,
+    bool shouldIgnorePointer
+) : ScrollActivity(delegate),
+    _delegate(delegate),
+    _shouldIgnorePointer(shouldIgnorePointer) {
+    // [TODO]
+}
+
+void BallisticScrollActivity::resetActivity() {
+    _delegate->goBallistic(getVelocity());
+}
+
+void BallisticScrollActivity::applyNewDimensions() {
+    _delegate->goBallistic(getVelocity());
+}
+
+bool BallisticScrollActivity::getShouldIgnorePointer() const {
+    return _shouldIgnorePointer;
+}
+
+bool BallisticScrollActivity::getIsScrolling() const {
+    return true;
+}
+
+double BallisticScrollActivity::getVelocity() const {
+    return _controller->getVelocity();
+}
+
+void BallisticScrollActivity::dispose() {
+    _controller->dispose();
+    ScrollActivity::dispose();
+}
+
+std::string BallisticScrollActivity::toString() const {
+    // return '${describeIdentity(this)}($_controller)';
+    return describeIdentity(shared_from_this()) + "AnimationController";
+}
+
+/// Move the position to the given location.
+///
+/// If the new position was fully applied, returns true. If there was any
+/// overflow, returns false.
+///
+/// The default implementation calls [ScrollActivityDelegate.setPixels]
+/// and returns true if the overflow was zero.
+bool BallisticScrollActivity::applyMoveTo(double value) {
+    return std::abs(_delegate->setPixels(value)) < precisionErrorTolerance;
+}
+
+void BallisticScrollActivity::_tick() {
+    if (!applyMoveTo(_controller->getValue())) {
+        _delegate->goIdle();
+    }
+}
+
+void BallisticScrollActivity::_end() {
+    _delegate->goBallistic(0.0);
 }
 } // namespace keels
