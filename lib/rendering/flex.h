@@ -454,9 +454,9 @@ public:
 
     void dispose() override;
 
-    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+    std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const override;
 
-    std::string toStringShort() override;
+    std::string toStringShort() const override;
 
     // [TODO] uncomment below
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
