@@ -38,7 +38,8 @@ ScrollDragController::ScrollDragController(
     std::function<void()> onDragCanceled,
     std::optional<double> carriedVelocity,
     std::optional<double> motionStartDistanceThreshold
-) : _delegate(delegate),
+) : _kind(details.getKind().value_or(PointerDeviceKind::UNKNOWN)),
+    _delegate(delegate),
     _onDragCanceled(std::move(onDragCanceled)),
     _carriedVelocity(carriedVelocity),
     _motionStartDistanceThreshold(motionStartDistanceThreshold),
@@ -47,8 +48,7 @@ ScrollDragController::ScrollDragController(
     _retainMomentum(carriedVelocity.has_value() && *carriedVelocity != 0.0),
     _offsetSinceLastStop(motionStartDistanceThreshold.has_value() 
         ? std::optional<double>(0.0) 
-        : std::nullopt),
-    _kind(details.getKind().value_or(PointerDeviceKind::UNKNOWN))
+        : std::nullopt)
 {
     // FIXME: Timestamp conversion may lose precision
     // No direct equivalent for Dart's memory tracking in C++
@@ -190,6 +190,64 @@ void ScrollDragController::dispose() {
     if (onDragCanceled) {
         onDragCanceled();
     }
+}
+
+DragScrollActivity::DragScrollActivity(
+    ScrollActivityDelegate* delegate,
+    std::shared_ptr<ScrollDragController> controller
+) : ScrollActivity(delegate), _controller(std::move(controller)) {}
+
+// [TODO] need to support BuildContext
+// void DragScrollActivity::dispatchScrollStartNotification(ScrollMetrics metrics, BuildContext* context) {
+//     auto lastDetails = _controller->lastDetails();
+//     assert(lastDetails && dynamic_cast<DragStartDetails*>(lastDetails.get()));
+//     ScrollStartNotification(metrics, context, std::dynamic_pointer_cast<DragStartDetails>(lastDetails)).dispatch(context);
+// }
+
+// [TODO] need to support BuildContext
+// void DragScrollActivity::dispatchScrollUpdateNotification(ScrollMetrics metrics, BuildContext* context, double scrollDelta) {
+//     auto lastDetails = _controller->lastDetails();
+//     assert(lastDetails && dynamic_cast<DragUpdateDetails*>(lastDetails.get()));
+//     ScrollUpdateNotification(metrics, context, scrollDelta, std::dynamic_pointer_cast<DragUpdateDetails>(lastDetails)).dispatch(context);
+// }
+
+// [TODO] need to support BuildContext
+// void DragScrollActivity::dispatchOverscrollNotification(ScrollMetrics metrics, BuildContext* context, double overscroll) {
+//     auto lastDetails = _controller->lastDetails();
+//     assert(lastDetails && dynamic_cast<DragUpdateDetails*>(lastDetails.get()));
+//     OverscrollNotification(metrics, context, overscroll, std::dynamic_pointer_cast<DragUpdateDetails>(lastDetails)).dispatch(context);
+// }
+
+// [TODO] need to support BuildContext
+// void DragScrollActivity::dispatchScrollEndNotification(ScrollMetrics metrics, BuildContext* context) {
+//     // We might not have DragEndDetails yet if we're being called from beginActivity.
+//     auto lastDetails = _controller->lastDetails();
+//     ScrollEndNotification(
+//         metrics,
+//         context,
+//         (lastDetails && dynamic_cast<DragEndDetails*>(lastDetails.get())) ? std::dynamic_pointer_cast<DragEndDetails>(lastDetails) : nullptr
+//     ).dispatch(context);
+// }
+
+bool DragScrollActivity::getShouldIgnorePointer() const {
+    return _controller && _controller->_kind != PointerDeviceKind::TRACKPAD;
+}
+
+bool DragScrollActivity::getIsScrolling() const {
+    return true;
+}
+
+double DragScrollActivity::getVelocity() const {
+    return 0.0;
+}
+
+void DragScrollActivity::dispose() {
+    _controller = nullptr;
+    ScrollActivity::dispose();
+}
+
+std::string DragScrollActivity::toString() const {
+    return describeIdentity(shared_from_this()) + "(" + (_controller ? _controller->toString() : "null") + ")";
 }
 
 DrivenScrollActivity::DrivenScrollActivity(
