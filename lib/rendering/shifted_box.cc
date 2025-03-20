@@ -457,15 +457,12 @@ RenderConstraintsTransformBox::RenderConstraintsTransformBox(
     BoxConstraintsTransform constraintsTransform,
     std::shared_ptr<RenderBox> child,
     Clip clipBehavior
-) : 
-// DebugOverflowIndicatorMixin<RenderAligningShiftedBox>(alignment, textDirection, child),
-    _constraintsTransform(std::move(constraintsTransform)),
+) : _constraintsTransform(std::move(constraintsTransform)),
     _clipBehavior(clipBehavior),
     _overflowContainerRect(Rect::zero),
     _overflowChildRect(Rect::zero),
     _isOverflowing(false),
     _clipRectLayer() {
-        // [TODO] to use RenderAligningShiftedBox
         _alignment = alignment;
         _textDirection = textDirection;
         _resolvedAlignment = nullptr;

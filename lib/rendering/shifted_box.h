@@ -109,8 +109,6 @@ public:
 protected:
     void _resolve();
     void _markNeedResolution();
-
-// private:
     Alignment _alignment;
     TextDirection _textDirection;
     std::unique_ptr<Alignment> _resolvedAlignment;

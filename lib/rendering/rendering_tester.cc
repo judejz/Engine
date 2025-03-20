@@ -57,14 +57,14 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::sha
     return renderView;
 }
 
-PipelineOwner TestRenderingFlutterBinding::createRootPipelineOwner() {
-    // return std::make_shared<PipelineOwner>(
-    //     nullptr,
-    //     [this]() { getRenderView()->scheduleInitialSemantics(); },
-    //     [this](flutter::SemanticsUpdate& update) { getRenderView()->updateSemantics(update); },
-    //     [this]() { getRenderView()->clearSemantics(); }
-    // );
-    return PipelineOwner();
+std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::createRootPipelineOwner() {	
+    // return std::make_shared<PipelineOwner>(	
+    //     nullptr,	
+    //     [this]() { getRenderView()->scheduleInitialSemantics(); },	
+    //     [this](flutter::SemanticsUpdate& update) { getRenderView()->updateSemantics(update); },	
+    //     [this]() { getRenderView()->clearSemantics(); }	
+    // );	
+    return std::make_shared<PipelineOwner>();	
 }
 
 TestRenderingFlutterBinding& TestRenderingFlutterBinding::ensureInitialized(std::function<void()> onErrors) {
