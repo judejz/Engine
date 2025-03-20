@@ -276,6 +276,9 @@ public:
 
     std::string toString() const {return describeIdentity(shared_from_this());}
 
+    /// The type of input device driving the drag.
+    const PointerDeviceKind _kind;
+
 private:
     /// Determines whether to lose the existing incoming velocity when starting
     /// the drag.
@@ -313,9 +316,6 @@ private:
     /// Null if already in motion or has no [motionStartDistanceThreshold].
     std::optional<double> _offsetSinceLastStop;
 
-    /// The type of input device driving the drag.
-    const PointerDeviceKind _kind;
-
     std::optional<DragEndDetails> _endDetails;
 
     /// Called when [dispose] is called.
@@ -344,6 +344,45 @@ private:
     static constexpr double BIG_THRESHOLD_BREAK_DISTANCE = 24.0;
 
     bool _reversed() const;
+};
+
+/// The activity a scroll view performs when the user drags their finger
+/// across the screen.
+///
+/// See also:
+///
+///  * [ScrollDragController], which listens to the [Drag] and actually scrolls
+///    the scroll view.
+class DragScrollActivity : public ScrollActivity {
+public:
+    /// Creates an activity for when the user drags their finger across the
+    /// screen.
+    DragScrollActivity(
+        ScrollActivityDelegate* delegate,
+        std::shared_ptr<ScrollDragController> controller
+    );
+
+    // [TODO] need to support BuildContext
+    // void dispatchScrollStartNotification(ScrollMetrics metrics, BuildContext* context) override;
+
+    // [TODO] need to support BuildContext
+    // void dispatchScrollUpdateNotification(ScrollMetrics metrics, BuildContext* context, double scrollDelta) override;
+    
+    // [TODO] need to support BuildContext
+    // void dispatchOverscrollNotification(ScrollMetrics metrics, BuildContext* context, double overscroll) override;
+    
+    // [TODO] need to support BuildContext
+    // void dispatchScrollEndNotification(ScrollMetrics metrics, BuildContext* context) override;
+
+    bool getShouldIgnorePointer() const override;
+    bool getIsScrolling() const override;
+    double getVelocity() const override;
+
+    void dispose() override;
+    std::string toString() const override;
+
+private:
+    std::shared_ptr<ScrollDragController> _controller;
 };
 
 /// An activity that animates a scroll view based on animation parameters.
