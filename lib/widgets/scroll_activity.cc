@@ -1,3 +1,4 @@
+#include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/widgets/scroll_activity.h"
 #include "flutter/lib/foundation/memory_allocations.h"
 
@@ -13,6 +14,22 @@ void ScrollActivity::updateDelegate(ScrollActivityDelegate* value) {
 
 std::string ScrollActivity::toString() const {
     return describeIdentity(shared_from_this());
+}
+
+void IdleScrollActivity::applyNewDimensions() {
+    getDelegate()->goBallistic(0.0);
+}
+
+bool IdleScrollActivity::getShouldIgnorePointer() const {
+    return false;
+}
+
+bool IdleScrollActivity::getIsScrolling() const {
+    return false;
+}
+
+double IdleScrollActivity::getVelocity() const {
+    return 0.0;
 }
 
 ScrollDragController::ScrollDragController(
@@ -248,5 +265,82 @@ void DrivenScrollActivity::dispose() {
 std::string DrivenScrollActivity::toString() const {
     // return describeIdentity(shared_from_this()) + "(" + _controller->toString() + ")";
     return describeIdentity(shared_from_this()) + "(AnimationController)";
+}
+
+BallisticScrollActivity::BallisticScrollActivity(
+    ScrollActivityDelegate* delegate,
+    Simulation& simulation,
+    TickerProvider& vsync,
+    bool shouldIgnorePointer
+) : ScrollActivity(delegate),
+    _shouldIgnorePointer(shouldIgnorePointer) {
+    // [TODO] : There is no "unbounded" method in AnimationController.
+    _controller = std::make_shared<AnimationController>(
+        vsync,
+        0.0,   // double lowerBound
+        100.0, // double upperBound
+        std::nullopt,  // std::optional<double> initialValue 
+        Duration::Zero(),  // const Duration& duration
+        Duration::Zero(),  // const Duration& reverseDuration
+        AnimationBehavior::Normal  // AnimationBehavior behavior
+    );
+
+    auto listenerTick = std::make_shared<VoidCallback>([this]() {_tick();});
+    _controller->addListener(listenerTick);
+    // [TODO] : There is no "whenComplete" method in TickerFuture
+    // auto tickerFuture = _controller->animateWith(std::make_unique<Simulation>(simulation));
+    // auto listenerEnd = std::make_shared<VoidCallback>([this]() {_end();});
+    // tickerFuture->whenComplete(listenerEnd);
+}
+
+void BallisticScrollActivity::resetActivity() {
+    getDelegate()->goBallistic(getVelocity());
+}
+
+void BallisticScrollActivity::applyNewDimensions() {
+    getDelegate()->goBallistic(getVelocity());
+}
+
+bool BallisticScrollActivity::getShouldIgnorePointer() const {
+    return _shouldIgnorePointer;
+}
+
+bool BallisticScrollActivity::getIsScrolling() const {
+    return true;
+}
+
+double BallisticScrollActivity::getVelocity() const {
+    return _controller->getVelocity();
+}
+
+void BallisticScrollActivity::dispose() {
+    _controller->dispose();
+    ScrollActivity::dispose();
+}
+
+std::string BallisticScrollActivity::toString() const {
+    // return '${describeIdentity(this)}($_controller)';
+    return describeIdentity(shared_from_this()) + "AnimationController";
+}
+
+/// Move the position to the given location.
+///
+/// If the new position was fully applied, returns true. If there was any
+/// overflow, returns false.
+///
+/// The default implementation calls [ScrollActivityDelegate.setPixels]
+/// and returns true if the overflow was zero.
+bool BallisticScrollActivity::applyMoveTo(double value) {
+    return std::abs(getDelegate()->setPixels(value)) < precisionErrorTolerance;
+}
+
+void BallisticScrollActivity::_tick() {
+    if (!applyMoveTo(_controller->getValue())) {
+        getDelegate()->goIdle();
+    }
+}
+
+void BallisticScrollActivity::_end() {
+    getDelegate()->goBallistic(0.0);
 }
 } // namespace keels
