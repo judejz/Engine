@@ -716,7 +716,7 @@ protected:
     /// Returns the first non-zero [SliverGeometry.scrollOffsetCorrection]
     /// encountered, if any. Otherwise returns 0.0. Typical callers will call this
     /// function repeatedly until it returns 0.0.
-    double layoutChildSequence(std::optional<RenderSliver> &child,
+    double layoutChildSequence(std::shared_ptr<RenderSliver> &child,
                                double scrollOffset,
                                double overlap,
                                double layoutOffset,
@@ -724,7 +724,7 @@ protected:
                                double mainAxisExtent,
                                double crossAxisExtent,
                                GrowthDirection growthDirection,
-                               std::function<std::optional<RenderSliver>(RenderSliver child)> advance,
+                               std::function<std::shared_ptr<RenderSliver>(RenderSliver child)> advance,
                                double remainingCacheExtent,
                                double cacheOrigin)
     {
@@ -737,7 +737,7 @@ protected:
         double maxPaintOffset = layoutOffset + overlap;
         double precedingScrollExtent = 0.0;
 
-        while (child.has_value()) {
+        while (child != nullptr) {
             const double sliverScrollOffset = (scrollOffset <= 0.0) ? 0.0 : scrollOffset;
             // If the scrollOffset is too small we adjust the paddedOrigin because it
             // doesn't make sense to ask a sliver for content before its scroll
@@ -764,9 +764,15 @@ protected:
                 std::max(0.0, remainingCacheExtent + cacheExtentCorrection),
                 correctedCacheOrigin);
 
-            child.value().layout(std::make_shared<const SliverConstraints>(constraints), true); // parentUsesSize = true
+            if (child->getRenderObjectKind() == RenderObjectKind::SLIVER_TO_BOXADAPTER) {
+                std::cout << "is SLIVER_TO_BOXADAPTER" << std::endl;
+            }
 
-            const std::shared_ptr<SliverGeometry> childLayoutGeometry = child.value().getGeometry();
+            auto sliverConstraints = std::make_shared<const SliverConstraints>(constraints);
+
+            child->layout(sliverConstraints, true); // parentUsesSize = true
+
+            const std::shared_ptr<SliverGeometry> childLayoutGeometry = child->getGeometry();
             // [TODO]: debug do not support now
             // assert(childLayoutGeometry->debugAssertIsValid());
 
@@ -779,9 +785,9 @@ protected:
             // Implementation note from Dart code preserved:
             // `effectiveLayoutOffset` becomes meaningless once we moved past the trailing edge
             if (childLayoutGeometry->visible() || scrollOffset > 0) {
-                updateChildLayoutOffset(child.value(), effectiveLayoutOffset, growthDirection);
+                updateChildLayoutOffset(*child, effectiveLayoutOffset, growthDirection);
             } else {
-                updateChildLayoutOffset(child.value(), -scrollOffset + initialLayoutOffset, growthDirection);
+                updateChildLayoutOffset(*child, -scrollOffset + initialLayoutOffset, growthDirection);
             }
 
             maxPaintOffset = std::max(effectiveLayoutOffset + childLayoutGeometry->paintExtent(), maxPaintOffset);
@@ -795,7 +801,7 @@ protected:
             }
 
             updateOutOfBandData(growthDirection, *childLayoutGeometry);
-            child = advance(child.value());
+            child = advance(*child);
         }
 
         return 0.0;

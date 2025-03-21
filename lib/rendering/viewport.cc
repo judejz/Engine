@@ -117,7 +117,7 @@ void RenderViewport::performLayout() {
     int count = 0;
     do {
         // [TODO] support _attemptLayout
-        // correction = _attemptLayout(mainAxisExtent, crossAxisExtent, getOffset()->getPixels() + centerOffsetAdjustment);
+        correction = _attemptLayout(mainAxisExtent, crossAxisExtent, getOffset()->getPixels() + centerOffsetAdjustment);
         correction = 0.0;
         if (correction != 0.0) {
             getOffset()->correctBy(correction);
@@ -368,10 +368,8 @@ double RenderViewport::_attemptLayout(double mainAxisExtent, double crossAxisExt
 
     auto leadingChild = childBefore(_center);
     if (leadingChild != nullptr) {
-        std::optional<RenderSliver> opt;
-        opt = *leadingChild;
         const double result = layoutChildSequence(
-            opt,
+            leadingChild,
             std::max(mainAxisExtent, centerOffset) - mainAxisExtent,
             0.0,
             forwardDirectionRemainingPaintExtent,
@@ -381,7 +379,7 @@ double RenderViewport::_attemptLayout(double mainAxisExtent, double crossAxisExt
             GrowthDirection::REVERSE,
             [this](RenderSliver child) { 
                 auto childPtr = std::make_shared<RenderSliver>(child);
-                return this->adaptChildBefore(childPtr); 
+                return this->adaptChildBefore(childPtr).has_value() ? std::make_shared<RenderSliver>(this->adaptChildBefore(childPtr).value()) : nullptr; 
             },
             reverseDirectionRemainingCacheExtent,
             clampDouble(mainAxisExtent - centerOffset, -_calculatedCacheExtent.value(), 0.0)
@@ -389,11 +387,10 @@ double RenderViewport::_attemptLayout(double mainAxisExtent, double crossAxisExt
         if (result != 0.0) return -result;
     }
 
-    std::optional<RenderSliver> temp_center;
-    temp_center = *_center;
+    auto tempCenter = getCenter();
 
     return layoutChildSequence(
-        temp_center,
+        tempCenter,
         std::max(0.0, -centerOffset),
         (leadingChild == nullptr) ? std::min(0.0, -centerOffset) : 0.0,
         (centerOffset >= mainAxisExtent) ? centerOffset : reverseDirectionRemainingPaintExtent,
@@ -403,7 +400,7 @@ double RenderViewport::_attemptLayout(double mainAxisExtent, double crossAxisExt
         GrowthDirection::FORWARD,
         [this](RenderSliver child) { 
             auto childPtr = std::make_shared<RenderSliver>(child);
-            return this->adaptChildAfter(childPtr); 
+            return this->adaptChildAfter(childPtr).has_value() ? std::make_shared<RenderSliver>(this->adaptChildAfter(childPtr).value()) : nullptr;
         },
         forwardDirectionRemainingCacheExtent,
         clampDouble(centerOffset, -_calculatedCacheExtent.value(), 0.0)

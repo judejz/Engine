@@ -594,6 +594,8 @@ void RenderBox::performLayout() {
     // [TODO]: debug info and throw exception
     // assert(!sizedByParent);
     // throw FlutterError("RenderBox did not implement performLayout().");
+    int a = 1;
+    std::cout<< a << std::endl;
 }
 
 bool RenderBox::hitTest(BoxHitTestResult& result, const Offset& position) {
