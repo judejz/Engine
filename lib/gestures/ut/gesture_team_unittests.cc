@@ -22,8 +22,8 @@ namespace {
 class PassiveGestureRecognizer : public OneSequenceGestureRecognizer {
 public:
     PassiveGestureRecognizer() = default;
-    void addPointer(const PointerDownEvent& event) {
-        startTrackingPointer(event.getPointer());
+    void addPointer(std::shared_ptr<PointerDownEvent> &event) {
+        startTrackingPointer(event->getPointer());
     }
     void didStopTrackingLastPointer(int pointer) {
         resolve(GestureDisposition::rejected);
@@ -83,9 +83,9 @@ TEST_F(GestureTeamTest, GestureArenaTeamRejectionTest) {
         if (h->velocityTrackerBuilder == nullptr) {
             std::cout << "h->velocityTrackerBuilder == nullptr" << std::endl;
         }
-        h->addPointer(*down);
-        v->addPointer(*down);
-        tap->addPointer(*down);
+        h->addPointer(down);
+        v->addPointer(down);
+        tap->addPointer(down);
         EXPECT_TRUE(log.empty());
         tester.closeArena(5);
         EXPECT_TRUE(log.empty());
@@ -145,10 +145,10 @@ TEST_F(GestureTeamTest, GestureArenaTeamCaptainTest) {
         auto down = std::make_shared<PointerDownEvent>(
             pointer.down(std::make_shared<Offset>(origin))
         );
-        captain->addPointer(*down);
-        h->addPointer(*down);
-        v->addPointer(*down);
-        tap->addPointer(*down);
+        captain->addPointer(down);
+        h->addPointer(down);
+        v->addPointer(down);
+        tap->addPointer(down);
         EXPECT_TRUE(log.empty());
         tester.closeArena(5);
         EXPECT_TRUE(log.empty());

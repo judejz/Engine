@@ -46,8 +46,9 @@ public:
 
     virtual ~GestureRecognizer();
     static bool _defaultButtonAcceptBehavior(int buttons);
-    virtual void addPointerPanZoom(const PointerPanZoomStartEvent &event);
-    virtual void addPointer(const PointerDownEvent &event);
+    virtual void
+    addPointerPanZoom(std::shared_ptr<PointerPanZoomStartEvent> &event);
+    virtual void addPointer(std::shared_ptr<PointerDownEvent> &event);
 
     virtual void dispose();
     virtual std::string debugDescription() const;
@@ -58,14 +59,16 @@ public:
 
 protected:
     virtual void
-    addAllowedPointerPanZoom(const PointerPanZoomStartEvent &event);
-    virtual void addAllowedPointer(const PointerDownEvent &event);
-    virtual void handleNonAllowedPointer(const PointerDownEvent &event);
+    addAllowedPointerPanZoom(std::shared_ptr<PointerPanZoomStartEvent> &event);
+    virtual void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event);
     virtual void
-    handleNonAllowedPointerPanZoom(const PointerPanZoomStartEvent &event);
+    handleNonAllowedPointer(std::shared_ptr<PointerDownEvent> &event);
+    virtual void handleNonAllowedPointerPanZoom(
+        std::shared_ptr<PointerPanZoomStartEvent> &event);
 
-    virtual bool isPointerAllowed(const PointerDownEvent &event);
-    virtual bool isPointerPanZoomAllowed(const PointerPanZoomStartEvent &event);
+    virtual bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event);
+    virtual bool
+    isPointerPanZoomAllowed(std::shared_ptr<PointerPanZoomStartEvent> &event);
 
     PointerDeviceKind getKindForPointer(int pointer) const;
 
@@ -104,10 +107,11 @@ public:
             std::nullopt);
 
     virtual ~OneSequenceGestureRecognizer();
-    virtual void addAllowedPointer(const PointerDownEvent &event) override;
+    virtual void
+    addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     virtual void handleEvent(std::shared_ptr<PointerEvent> event) = 0;
     virtual void
-    handleNonAllowedPointer(const PointerDownEvent &event) override;
+    handleNonAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     virtual void acceptGesture(int pointer) override;
     virtual void rejectGesture(int pointer) override;
     virtual void didStopTrackingLastPointer(int pointer) = 0;
@@ -172,10 +176,11 @@ public:
     virtual ~PrimaryPointerGestureRecognizer();
     virtual void acceptGesture(int pointer) override;
     virtual void rejectGesture(int pointer) override;
-    virtual void addAllowedPointer(const PointerDownEvent &event) override;
+    virtual void
+    addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     virtual void handleEvent(std::shared_ptr<PointerEvent> event) override;
     virtual void
-    handleNonAllowedPointer(const PointerDownEvent &event) override;
+    handleNonAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     virtual void handlePrimaryPointer(std::shared_ptr<PointerEvent> event) = 0;
     virtual void didExceedDeadline();
     virtual void
@@ -192,7 +197,7 @@ public:
     std::optional<OffsetPair> getInitialPosition() { return _initialPosition; }
 
 protected:
-    virtual double _getGlobalDistance(const PointerEvent &event);
+    virtual double _getGlobalDistance(std::shared_ptr<PointerEvent> &event);
     virtual void _stopTimer();
     std::optional<OffsetPair> _initialPosition{};
     std::optional<int64_t> _primaryPointer{};

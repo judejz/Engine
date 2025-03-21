@@ -74,27 +74,28 @@ TEST_F(MonoDragTest, acceptGestureToleratesANullLastPendingEventTimestamp) {
     auto hours = std::chrono::hours(24 * 10); // 10 day
     auto tenDay =
         std::chrono::duration_cast<std::chrono::milliseconds>(hours).count();
-    PointerDownEvent event = PointerDownEvent(0,                // viewId
-                                              0,                // embedderId
-                                              Duration(tenDay), // timeStamp
-                                              0,                // pointer
-                                              PointerDeviceKind::TOUCH, // kind
-                                              0,              // device
-                                              Offset::zero,   // position
-                                              kPrimaryButton, // buttons
-                                              true,           // obscured
-                                              1.0,            // pressure
-                                              1.0,            // pressureMin
-                                              1.0,            // pressureMax
-                                              0.0,            // distanceMax
-                                              0.0,            // size
-                                              0.0,            // radiusMajor
-                                              0.0,            // radiusMinor
-                                              0.0,            // radiusMin
-                                              0.0,            // radiusMax
-                                              0.0,            // orientation
-                                              0.0             // tilt
-    );
+    std::shared_ptr<PointerDownEvent> event =
+        std::make_shared<PointerDownEvent>(0,                // viewId
+                                           0,                // embedderId
+                                           Duration(tenDay), // timeStamp
+                                           0,                // pointer
+                                           PointerDeviceKind::TOUCH, // kind
+                                           0,                        // device
+                                           Offset::zero,             // position
+                                           kPrimaryButton,           // buttons
+                                           true,                     // obscured
+                                           1.0,                      // pressure
+                                           1.0, // pressureMin
+                                           1.0, // pressureMax
+                                           0.0, // distanceMax
+                                           0.0, // size
+                                           0.0, // radiusMajor
+                                           0.0, // radiusMinor
+                                           0.0, // radiusMin
+                                           0.0, // radiusMax
+                                           0.0, // orientation
+                                           0.0  // tilt
+        );
 
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
     recognizer.addAllowedPointer(event);
@@ -102,16 +103,16 @@ TEST_F(MonoDragTest, acceptGestureToleratesANullLastPendingEventTimestamp) {
 #ifndef NDEBUG
     EXPECT_EQ(
         recognizer.debugLastPendingEventTimestamp().value().inMicroseconds(),
-        event.getTimeStamp().inMicroseconds());
+        event->getTimeStamp().inMicroseconds());
 #endif
 
-    recognizer.acceptGesture(event.getPointer());
+    recognizer.acceptGesture(event->getPointer());
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
 
-    recognizer.rejectGesture(event.getPointer());
+    recognizer.rejectGesture(event->getPointer());
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
 
-    recognizer.acceptGesture(event.getPointer());
+    recognizer.acceptGesture(event->getPointer());
     EXPECT_EQ(recognizer.debugLastPendingEventTimestamp(), std::nullopt);
 }
 
@@ -132,10 +133,10 @@ TEST_F(
     std::shared_ptr<PointerUpEvent> up91 =
         createSimulatedPointerUpEvent(91, 20.0, 20.0);
 
-    v.addPointer(*down90);
+    v.addPointer(down90);
     GestureBinding::getInstance().gestureArena.close(down90->getPointer());
-    h.addPointer(*down91);
-    v.addPointer(*down91);
+    h.addPointer(down91);
+    v.addPointer(down91);
     GestureBinding::getInstance().gestureArena.close(down91->getPointer());
 
     GestureBinding::getInstance().handleEvent(
@@ -169,7 +170,7 @@ TEST_F(
     // auto down1 = createSimulatedPointerDownEvent(6, 10.0f, 10.0f);
     // auto up1 = createSimulatedPointerUpEvent(6, 10.0f, 10.0f);
 
-    // verticalDrag.addPointer(*down1);
+    // verticalDrag.addPointer(down1);
     // GestureBinding::getInstance().gestureArena.close(down1->getPointer());
     // GestureBinding::getInstance().handleEvent(
     //     down1,
@@ -204,12 +205,12 @@ TEST_F(
         dragCallbacks.push_back("onEnd");
     };
 
-    const std::shared_ptr<PointerDownEvent> down1 =
+    std::shared_ptr<PointerDownEvent> down1 =
         createSimulatedPointerDownEvent(6, 10.0, 10.0);
-    const std::shared_ptr<PointerUpEvent> up1 =
+    std::shared_ptr<PointerUpEvent> up1 =
         createSimulatedPointerUpEvent(6, 10.0, 10.0);
 
-    verticalDrag.addPointer(*down1);
+    verticalDrag.addPointer(down1);
     GestureTester tester;
     tester.closeArena(down1->getPointer());
     tester.route(down1);

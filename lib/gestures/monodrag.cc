@@ -37,32 +37,34 @@ VelocityTracker DragGestureRecognizer::defaultBuilder(
 }
 
 // public functions
-void DragGestureRecognizer::addAllowedPointer(const PointerDownEvent &event) {
+void DragGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointer(event);
     if (state_ == DragState::READY) {
-        initialButtons_ = event.getButtons();
+        initialButtons_ = event->getButtons();
     }
-    addPointer_(std::make_shared<PointerDownEvent>(event));
+    addPointer_(event);
 }
 
 void DragGestureRecognizer::addAllowedPointerPanZoom(
-    const PointerPanZoomStartEvent &event) {
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointerPanZoom(event);
-    startTrackingPointer(event.getPointer(), event.getTransform());
+    startTrackingPointer(event->getPointer(), event->getTransform());
     if (state_ == DragState::READY) {
-        initialButtons_ = event.getButtons();
+        initialButtons_ = event->getButtons();
     }
-    addPointer_(std::make_shared<PointerPanZoomStartEvent>(event));
+    addPointer_(event);
 }
 
-bool DragGestureRecognizer::isPointerAllowed(const PointerDownEvent &event) {
+bool DragGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (!initialButtons_.has_value()) {
         if (onDown == nullptr && onStart == nullptr && onUpdate == nullptr &&
             onEnd == nullptr && onCancel == nullptr) {
             return false;
         }
     } else {
-        if (event.getButtons() != initialButtons_.value()) {
+        if (event->getButtons() != initialButtons_.value()) {
             return false;
         }
     }
@@ -289,8 +291,9 @@ void DragGestureRecognizer::addPointer_(
     }
 }
 
-void DragGestureRecognizer::addPointer(const PointerDownEvent &event) {
-    _pointerToKind[event.getPointer()] = event.getKind();
+void DragGestureRecognizer::addPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    _pointerToKind[event->getPointer()] = event->getKind();
     if (isPointerAllowed(event)) {
         addAllowedPointer(event);
     } else {

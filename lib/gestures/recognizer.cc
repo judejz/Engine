@@ -26,8 +26,8 @@ bool GestureRecognizer::_defaultButtonAcceptBehavior(int buttons) {
 }
 
 void GestureRecognizer::addPointerPanZoom(
-    const PointerPanZoomStartEvent &event) {
-    _pointerToKind[event.getPointer()] = event.getKind();
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {
+    _pointerToKind[event->getPointer()] = event->getKind();
     if (isPointerPanZoomAllowed(event)) {
         addAllowedPointerPanZoom(event);
     } else {
@@ -35,8 +35,8 @@ void GestureRecognizer::addPointerPanZoom(
     }
 }
 
-void GestureRecognizer::addPointer(const PointerDownEvent &event) {
-    _pointerToKind[event.getPointer()] = event.getKind();
+void GestureRecognizer::addPointer(std::shared_ptr<PointerDownEvent> &event) {
+    _pointerToKind[event->getPointer()] = event->getKind();
     if (isPointerAllowed(event)) {
         addAllowedPointer(event);
     } else {
@@ -53,26 +53,28 @@ std::string GestureRecognizer::debugDescription() const {
 }
 
 void GestureRecognizer::addAllowedPointerPanZoom(
-    const PointerPanZoomStartEvent &event) {}
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {}
 
-void GestureRecognizer::addAllowedPointer(const PointerDownEvent &event) {}
+void GestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {}
 
-void GestureRecognizer::handleNonAllowedPointer(const PointerDownEvent &event) {
-}
+void GestureRecognizer::handleNonAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {}
 
 void GestureRecognizer::handleNonAllowedPointerPanZoom(
-    const PointerPanZoomStartEvent &event) {}
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {}
 
-bool GestureRecognizer::isPointerAllowed(const PointerDownEvent &event) {
+bool GestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     return (!supportedDevices.has_value() ||
-            supportedDevices.value().count(event.getKind()) > 0) &&
-           _allowedButtonsFilter(event.getButtons());
+            supportedDevices.value().count(event->getKind()) > 0) &&
+           _allowedButtonsFilter(event->getButtons());
 }
 
 bool GestureRecognizer::isPointerPanZoomAllowed(
-    const PointerPanZoomStartEvent &event) {
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {
     return (!supportedDevices.has_value() ||
-            supportedDevices.value().count(event.getKind()) > 0);
+            supportedDevices.value().count(event->getKind()) > 0);
 }
 
 PointerDeviceKind GestureRecognizer::getKindForPointer(int pointer) const {
@@ -95,26 +97,29 @@ OneSequenceGestureRecognizer::OneSequenceGestureRecognizer(
     std::optional<std::set<PointerDeviceKind>> supportedDevices,
     std::optional<AllowedButtonsFilter> allowedButtonsFilter)
     : GestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter),
-    _route([this](std::shared_ptr<PointerEvent> event) { 
-        this->handleEvent(event); 
-    }) {}
+      _route([this](std::shared_ptr<PointerEvent> event) {
+          this->handleEvent(event);
+      }) {}
 
 OneSequenceGestureRecognizer::~OneSequenceGestureRecognizer() {}
 
 void OneSequenceGestureRecognizer::addAllowedPointer(
-    const PointerDownEvent &event) {
-    startTrackingPointer(event.getPointer(), event.getTransform());
+    std::shared_ptr<PointerDownEvent> &event) {
+    startTrackingPointer(event->getPointer(), event->getTransform());
 }
 
-std::shared_ptr<GestureArenaTeam> OneSequenceGestureRecognizer::getTeam() const {
+std::shared_ptr<GestureArenaTeam>
+OneSequenceGestureRecognizer::getTeam() const {
     return _team;
 }
 
-void OneSequenceGestureRecognizer::setTeam(const std::shared_ptr<GestureArenaTeam>& team) {
+void OneSequenceGestureRecognizer::setTeam(
+    const std::shared_ptr<GestureArenaTeam> &team) {
     _team = team;
 }
 
-void OneSequenceGestureRecognizer::handleNonAllowedPointer(const PointerDownEvent& event) {
+void OneSequenceGestureRecognizer::handleNonAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     resolve(GestureDisposition::rejected);
 }
 
@@ -125,7 +130,8 @@ void OneSequenceGestureRecognizer::rejectGesture(int pointer) {}
 void OneSequenceGestureRecognizer::dispose() {
     resolve(GestureDisposition::rejected);
     for (int pointer : _trackedPointers) {
-        GestureBinding::getInstance().pointerRouter.removeRoute(pointer, _route);
+        GestureBinding::getInstance().pointerRouter.removeRoute(pointer,
+                                                                _route);
     }
     _trackedPointers.clear();
     assert(_entries.empty());
@@ -167,8 +173,10 @@ void OneSequenceGestureRecognizer::resolvePointer(
 
 void OneSequenceGestureRecognizer::startTrackingPointer(
     int pointer, std::shared_ptr<Matrix4> transform) {
-    // PointerRoute route([this](std::shared_ptr<PointerEvent> event) { handleEvent(event); });
-    GestureBinding::getInstance().pointerRouter.addRoute(pointer, _route, transform);
+    // PointerRoute route([this](std::shared_ptr<PointerEvent> event) {
+    // handleEvent(event); });
+    GestureBinding::getInstance().pointerRouter.addRoute(pointer, _route,
+                                                         transform);
     _trackedPointers.insert(pointer);
     _entries[pointer] = _addPointerToArena(pointer);
 }
@@ -177,8 +185,9 @@ void OneSequenceGestureRecognizer::stopTrackingPointer(int pointer) {
     if (_trackedPointers.count(pointer) == 0) {
         return;
     }
-    // PointerRoute route([this](std::shared_ptr<PointerEvent> event) { handleEvent(event); });
-    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, _route); 
+    // PointerRoute route([this](std::shared_ptr<PointerEvent> event) {
+    // handleEvent(event); });
+    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, _route);
     _trackedPointers.erase(pointer);
     if (_trackedPointers.empty()) {
         didStopTrackingLastPointer(pointer);
@@ -234,15 +243,23 @@ void PrimaryPointerGestureRecognizer::rejectGesture(int pointer) {
 }
 
 void PrimaryPointerGestureRecognizer::addAllowedPointer(
-    const PointerDownEvent &event) {
+    std::shared_ptr<PointerDownEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointer(event);
     if (_state == GestureRecognizerState::ready) {
         _state = GestureRecognizerState::possible;
-        _primaryPointer = event.getPointer();
+        _primaryPointer = event->getPointer();
         _initialPosition =
-            OffsetPair(event.getLocalPosition(), event.getPosition());
+            OffsetPair(event->getLocalPosition(), event->getPosition());
         if (deadline.has_value()) {
             _timer = std::make_shared<Timer>();
+            // MicrotaskQueue::instance().scheduleTimerMicrotask(
+            //     [this, event]() { this->didExceedDeadlineWithEvent(event);
+            //     });
+            // std::thread([this, event] {
+            //     std::this_thread::sleep_for(std::chrono::milliseconds(
+            //         deadline.value().inMilliseconds()));
+            //     this->didExceedDeadlineWithEvent(event);
+            // }).detach();
         }
     }
 }
@@ -258,10 +275,10 @@ void PrimaryPointerGestureRecognizer::handleEvent(
         event->getPointer() == _primaryPointer.value()) {
         bool isPreAcceptSlopPastTolerance =
             !_gestureAccepted && preAcceptSlopTolerance.has_value() &&
-            _getGlobalDistance(*event) > preAcceptSlopTolerance.value();
+            _getGlobalDistance(event) > preAcceptSlopTolerance.value();
         bool isPostAcceptSlopPastTolerance =
             _gestureAccepted && postAcceptSlopTolerance.has_value() &&
-            _getGlobalDistance(*event) > postAcceptSlopTolerance.value();
+            _getGlobalDistance(event) > postAcceptSlopTolerance.value();
         if ((event->getType() == PointerEventType::kPointerMove ||
              event->getType() == PointerEventType::kTransPointerMove) &&
             (isPreAcceptSlopPastTolerance || isPostAcceptSlopPastTolerance)) {
@@ -275,7 +292,7 @@ void PrimaryPointerGestureRecognizer::handleEvent(
 }
 
 void PrimaryPointerGestureRecognizer::handleNonAllowedPointer(
-    const PointerDownEvent &event) {
+    std::shared_ptr<PointerDownEvent> &event) {
     if (!_gestureAccepted) {
         OneSequenceGestureRecognizer::handleNonAllowedPointer(event);
     }
@@ -303,13 +320,13 @@ void PrimaryPointerGestureRecognizer::dispose() {
     OneSequenceGestureRecognizer::dispose();
 }
 
-double
-PrimaryPointerGestureRecognizer::_getGlobalDistance(const PointerEvent &event) {
+double PrimaryPointerGestureRecognizer::_getGlobalDistance(
+    std::shared_ptr<PointerEvent> &event) {
     if (!_initialPosition.has_value()) {
         std::cerr << "Warning: _initialPosition is not set." << std::endl;
         return 0.0;
     }
-    Offset offset = event.getPosition() - _initialPosition.value().global;
+    Offset offset = event->getPosition() - _initialPosition.value().global;
     return offset.distance();
 }
 

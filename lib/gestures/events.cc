@@ -2144,19 +2144,19 @@ void PointerEnterEvent::setIsFromMouseEvent(bool isFromMouseEvent) {
     isFromMouseEvent_ = isFromMouseEvent;
 }
 
-std::shared_ptr<PointerEvent> PointerEnterEvent::fromMouseEvent(
-    const PointerEvent& event) {
-   auto pe = std::make_shared<PointerEnterEvent>(
-             event.getViewId(), event.getEmbedderId(), event.getTimeStamp(),
-             event.getPointer(), event.getKind(), event.getDevice(),
-             event.getPosition(), event.getDelta(), event.getButtons(),
-             event.isDown(), event.isObscured(), event.getPressureMin(),
-             event.getPressureMax(), event.getDistance(),
-             event.getDistanceMax(), event.getSize(), event.getRadiusMajor(),
-             event.getRadiusMinor(), event.getRadiusMin(), event.getRadiusMax(),
-             event.getOrientation(), event.getTilt(), event.isSynthesized());
+std::shared_ptr<PointerEvent>
+PointerEnterEvent::fromMouseEvent(std::shared_ptr<PointerEvent> event) {
+    auto pe = std::make_shared<PointerEnterEvent>(
+        event->getViewId(), event->getEmbedderId(), event->getTimeStamp(),
+        event->getPointer(), event->getKind(), event->getDevice(),
+        event->getPosition(), event->getDelta(), event->getButtons(),
+        event->isDown(), event->isObscured(), event->getPressureMin(),
+        event->getPressureMax(), event->getDistance(), event->getDistanceMax(),
+        event->getSize(), event->getRadiusMajor(), event->getRadiusMinor(),
+        event->getRadiusMin(), event->getRadiusMax(), event->getOrientation(),
+        event->getTilt(), event->isSynthesized());
     pe->setIsFromMouseEvent(true);
-    return pe->transformed(event.getTransform());
+    return pe->transformed(event->getTransform());
 }
 
 class TransformedPointerExitEvent : public PointerExitEvent {
@@ -2318,18 +2318,19 @@ std::shared_ptr<PointerEvent> PointerExitEvent::copyWith(
         ->transformed(transform_);
 }
 
-std::shared_ptr<PointerEvent> PointerExitEvent::fromMouseEvent(const PointerEvent& event) {
-  auto pe =  std::make_shared<PointerExitEvent>(
-             event.getViewId(), event.getEmbedderId(), event.getTimeStamp(),
-             event.getPointer(), event.getKind(), event.getDevice(),
-             event.getPosition(), event.getDelta(), event.getButtons(),
-             event.isDown(), event.isObscured(), event.getPressureMin(),
-             event.getPressureMax(), event.getDistance(),
-             event.getDistanceMax(), event.getSize(), event.getRadiusMajor(),
-             event.getRadiusMinor(), event.getRadiusMin(), event.getRadiusMax(),
-             event.getOrientation(), event.getTilt(), event.isSynthesized());
+std::shared_ptr<PointerEvent>
+PointerExitEvent::fromMouseEvent(std::shared_ptr<PointerEvent> event) {
+    auto pe = std::make_shared<PointerExitEvent>(
+        event->getViewId(), event->getEmbedderId(), event->getTimeStamp(),
+        event->getPointer(), event->getKind(), event->getDevice(),
+        event->getPosition(), event->getDelta(), event->getButtons(),
+        event->isDown(), event->isObscured(), event->getPressureMin(),
+        event->getPressureMax(), event->getDistance(), event->getDistanceMax(),
+        event->getSize(), event->getRadiusMajor(), event->getRadiusMinor(),
+        event->getRadiusMin(), event->getRadiusMax(), event->getOrientation(),
+        event->getTilt(), event->isSynthesized());
     pe->setIsFromMouseEvent(true);
-    return pe->transformed(event.getTransform());
+    return pe->transformed(event->getTransform());
 }
 
 bool PointerEvent::operator==(const PointerEvent& other) const {

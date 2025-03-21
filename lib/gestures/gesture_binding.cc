@@ -137,7 +137,8 @@ void GestureBinding::cancelPointer(int pointer) {
         // scheduleMicrotask(_flushPointerEventQueue);
         _flushPointerEventQueue();
     }
-    _pendingPointerEvents.push_front(std::make_shared<PointerCancelEvent>(pointer));
+    _pendingPointerEvents.push_front(
+        std::make_shared<PointerCancelEvent>(0, 0, Duration::Zero(), pointer));
 }
 
 std::optional<double> GestureBinding::_devicePixelRatioForView(int32_t viewId) {
