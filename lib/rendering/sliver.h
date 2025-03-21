@@ -383,7 +383,7 @@ public:
                    double maxScrollObstructionExtent = 0.0,
                    double crossAxisExtent = 0.0,
                    bool hasVisualOverflow = false,
-                   double scrollOffsetCorrection = 0.0);
+                   std::optional<double> scrollOffsetCorrection = std::nullopt);
 
     SliverGeometry() = default;
 
@@ -1205,6 +1205,10 @@ public:
     virtual ~RenderSliverToBoxAdapter() = default;
     
     void performLayout() override;
+
+    RenderObjectKind getRenderObjectKind() const override {
+        return RenderObjectKind::SLIVER_TO_BOXADAPTER;
+    }
 };
 
 } // namespace keels

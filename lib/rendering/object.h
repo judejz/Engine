@@ -41,6 +41,7 @@ enum class RenderObjectKind {
     VIEWPORT_BASE,
     VIEWPORT,
     SINGLE_CHILD_VIEWPORT,
+    SLIVER_TO_BOXADAPTER,
     TWO_DIMENSIONAL_VIEWPORT
 };
 
@@ -1116,6 +1117,10 @@ public:
         Duration duration = Duration::Zero(),
         Curve curve = Curves::ease
     );
+
+    bool getNeedsLayout() const {
+        return _needsLayout;
+    }
 
 protected:
     // [TODO]

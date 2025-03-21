@@ -106,6 +106,9 @@ namespace keels {
         assert(_rootTransform);
         auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
         bool sizedByChild = !curConstraint->isTight();
+        if (_child->getRenderObjectKind() == RenderObjectKind::VIEWPORT) {
+            std::cout<< "is viewport" << std::endl;
+        }
         if (_child) {
             _child->layout(curConstraint, sizedByChild);
         }
