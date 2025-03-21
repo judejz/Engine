@@ -42,16 +42,9 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::getRenderView() const {
     return _renderView;
 }
 
-std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::getPipelineOwner() const {
-    if (rootPipelineOwner == nullptr) {
-        return std::make_shared<PipelineOwner>();
-    }
-    return rootPipelineOwner;
-}
-
 std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::shared_ptr<FlutterView> view) {
     auto renderView = std::make_shared<RenderView>(nullptr, nullptr, view);
-    getPipelineOwner()->setRootNode(renderView);
+    getRootPipelineOwner().setRootNode(renderView);
     addRenderView(*renderView);
     renderView->prepareInitialFrame();
     return renderView;
@@ -125,14 +118,13 @@ void TestRenderingFlutterBinding::pumpCompleteFrame() {
 
 // [TODO] FlutterErrorDetails in foundation
 void TestRenderingFlutterBinding::drawFrame() {
-    // if (phase == EnginePhase::build) {
-    //     throw std::runtime_error("Build phase not supported");
-    // }
-
-    // auto oldHandler = FlutterError::onError;
-    // FlutterError::onError = [this](const FlutterErrorDetails& details) {
-    //     _errors.push_back(details);
-    // };
+    assert(_phase != EnginePhase::BUILD && "rendering_tester does not support testing the build phase; use flutter_test instead");
+    
+    // [TODO]: try-catch
+    getRootPipelineOwner().flushLayout();
+    if (_phase == EnginePhase::LAYOUT) {
+        return;
+    }
 
     // try {
     //     rootPipelineOwner->flushLayout();

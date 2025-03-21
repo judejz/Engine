@@ -187,7 +187,7 @@ SliverGeometry::SliverGeometry(std::optional<double> layoutExtent,
                                double maxScrollObstructionExtent,
                                double crossAxisExtent,
                                bool hasVisualOverflow,
-                               double scrollOffsetCorrection)
+                               std::optional<double> scrollOffsetCorrection)
     : layoutExtent_(layoutExtent.value_or(paintExtent)),
       hitTestExtent_(hitTestExtent.value_or(paintExtent)),
       visible_(visible.value_or(paintExtent > 0.0)),
@@ -201,7 +201,7 @@ SliverGeometry::SliverGeometry(std::optional<double> layoutExtent,
       hasVisualOverflow_(hasVisualOverflow),
       scrollOffsetCorrection_(scrollOffsetCorrection)
 {
-    assert(scrollOffsetCorrection != 0.0);
+    assert(!scrollOffsetCorrection.has_value() || scrollOffsetCorrection.value() != 0.0);
 }
 
 SliverGeometry SliverGeometry::copyWith(std::optional<double> scrollExtent,
@@ -471,9 +471,13 @@ void RenderSliverToBoxAdapter::performLayout() {
         return;
     }
 
+    auto constraintsPtr = this->constraints();
+
     std::shared_ptr<const SliverConstraints> sliverConstraints =
-        std::static_pointer_cast<const SliverConstraints>(constraints());
-    getChild()->layout(std::make_shared<const Constraints>(sliverConstraints->asBoxConstraints()), true);
+        std::static_pointer_cast<const SliverConstraints>(constraintsPtr);
+
+    auto boxConstraints = std::make_shared<const BoxConstraints>(sliverConstraints->asBoxConstraints());
+    getChild()->layout(boxConstraints, true);
 
     const double childExtent = (sliverConstraints->getAxis() == Axis::HORIZONTAL) ?
         getChild()->getSize().width() : getChild()->getSize().height();
