@@ -55,6 +55,10 @@ public:
     /// The extent of the child in the non-scrolling axis.
     const double crossAxisExtent;
 
+    /// The scroll offset of the trailing edge of the child relative to the
+    /// leading edge of the parent.
+    double getTrailingScrollOffset();
+
     /// Returns a tight [BoxConstraints] that forces the child to have the
     /// required size, given a [SliverConstraints].
     BoxConstraints getBoxConstraints(const SliverConstraints& constraints) const;
@@ -156,6 +160,8 @@ public:
     /// `oldDelegate` and return true if the fields are such that the layout would
     /// be different.
     virtual bool shouldRelayout(const SliverGridDelegate& oldDelegate) = 0;
+
+    virtual std::string getType() const;
 };
 
 /// Parent data structure used by [RenderSliverGrid].
@@ -176,5 +182,41 @@ public:
     std::optional<double> crossAxisOffset = std::nullopt;
 };
 
+/// A sliver that places multiple box children in a two-dimensional arrangement.
+///
+/// RenderSliverGrid places its children in arbitrary positions determined by
+/// gridDelegate. Each child is forced to have the size specified by the
+/// gridDelegate.
+///
+/// See also:
+///
+///  * RenderSliverList, which places its children in a linear array.
+///  * RenderSliverFixedExtentList, which places its children in a linear
+///    array with a fixed extent in the main axis.
+class RenderSliverGrid : public RenderSliverMultiBoxAdaptor {
+public:
+    /// Creates a sliver that contains multiple box children whose size and
+    /// position are determined by a delegate.
+    RenderSliverGrid(
+        const std::shared_ptr<RenderSliverBoxChildManager>& childManager,
+        const std::shared_ptr<SliverGridDelegate>& gridDelegate
+    );
+
+    /// The delegate that controls the size and position of the children.
+    const std::shared_ptr<SliverGridDelegate>& getGridDelegate() const;
+    void setGridDelegate(std::shared_ptr<SliverGridDelegate>& value);
+
+    /// Override from RenderSliverMultiBoxAdaptor.
+    double childCrossAxisPosition(const RenderObject &child) const override;
+
+    /// Override from RenderObject.
+    void setupParentData(RenderObject& child) override;
+
+    /// Override from RenderSliver.
+    void performLayout() override;
+
+private:
+    std::shared_ptr<SliverGridDelegate> _gridDelegate;
+};
 } // namespace keels
 #endif // FLUTTER_LIB_RENDERING_SLIVER_GRID_H
