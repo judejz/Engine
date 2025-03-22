@@ -60,10 +60,10 @@ std::string StackParentData::toString() const {
 }
 
 void RenderStack::setupParentData(RenderObject& child) {
-    // [TODO]
-    // if (!dynamic_cast<StackParentData*>(child.parentData.get())) {
-    //     child.parentData = std::make_shared<StackParentData>();
-    // }
+    std::shared_ptr<StackParentData> childParentData = std::static_pointer_cast<StackParentData>(child.parentData);
+    if(childParentData != nullptr) {
+        child.parentData = std::make_shared<StackParentData>();
+    }
 }
 
 const std::shared_ptr<AlignmentGeometry>& RenderStack::getAlignment() const {
@@ -160,54 +160,55 @@ std::optional<double> RenderStack::computeDistanceToActualBaseline(TextBaseline 
 
 /// Lays out the positioned `child` according to `alignment` within a Stack of `size`.
 bool RenderStack::layoutPositionedChild(RenderBox& child, StackParentData& childParentData, Size size, Alignment alignment) {
-    // assert(childParentData.isPositioned);
-    // assert(child.parentData == childParentData);
+    assert(childParentData.isPositioned());
+    assert(child.parentData.get() == &childParentData);
 
     bool hasVisualOverflow = false;
-    // [TODO]
-    // BoxConstraints childConstraints = const BoxConstraints();
+    BoxConstraints childConstraints = BoxConstraints();
 
-    // if (childParentData.left != null && childParentData.right != null) {
-    //   childConstraints = childConstraints.tighten(width: size.width - childParentData.right! - childParentData.left!);
-    // } else if (childParentData.width != null) {
-    //   childConstraints = childConstraints.tighten(width: childParentData.width);
-    // }
+    if (childParentData.left.has_value() && childParentData.right.has_value()) {
+        double width = size.width() - childParentData.right.value() - childParentData.left.value();
+        childConstraints = childConstraints.tighten(std::make_optional(width), std::nullopt);
+    } else if (childParentData.width.has_value()) {
+        childConstraints = childConstraints.tighten(childParentData.width, std::nullopt);
+    }
 
-    // if (childParentData.top != null && childParentData.bottom != null) {
-    //   childConstraints = childConstraints.tighten(height: size.height - childParentData.bottom! - childParentData.top!);
-    // } else if (childParentData.height != null) {
-    //   childConstraints = childConstraints.tighten(height: childParentData.height);
-    // }
+    if (childParentData.top.has_value() && childParentData.bottom.has_value()) {
+        double height = size.height() - childParentData.bottom.value() - childParentData.top.value();
+        childConstraints = childConstraints.tighten(std::nullopt, std::make_optional(height));
+    } else if (childParentData.height.has_value()) {
+        childConstraints = childConstraints.tighten(std::nullopt, childParentData.height);
+    }
 
-    // child.layout(childConstraints, parentUsesSize: true);
+    child.layout(std::make_shared<const Constraints>(childConstraints), true);
 
-    // final double x;
-    // if (childParentData.left != null) {
-    //   x = childParentData.left!;
-    // } else if (childParentData.right != null) {
-    //   x = size.width - childParentData.right! - child.size.width;
-    // } else {
-    //   x = alignment.alongOffset(size - child.size as Offset).dx;
-    // }
+    double x;
+    if (childParentData.left.has_value()) {
+        x = childParentData.left.value();
+    } else if (childParentData.right.has_value()) {
+        x = size.width() - childParentData.right.value() - child.getSize().width();
+    } else {
+        x = alignment.alongOffset(size - child.getSize()).dx();
+    }
 
-    // if (x < 0.0 || x + child.size.width > size.width) {
-    //   hasVisualOverflow = true;
-    // }
+    if (x < 0.0 || x + child.getSize().width() > size.width()) {
+        hasVisualOverflow = true;
+    }
 
-    // final double y;
-    // if (childParentData.top != null) {
-    //   y = childParentData.top!;
-    // } else if (childParentData.bottom != null) {
-    //   y = size.height - childParentData.bottom! - child.size.height;
-    // } else {
-    //   y = alignment.alongOffset(size - child.size as Offset).dy;
-    // }
+    double y;
+    if (childParentData.top.has_value()) {
+        y = childParentData.top.value();
+    } else if (childParentData.bottom.has_value()) {
+        y = size.height() - childParentData.bottom.value() - child.getSize().height();
+    } else {
+        y = alignment.alongOffset(size - child.getSize()).dy();
+    }
 
-    // if (y < 0.0 || y + child.size.height > size.height) {
-    //   hasVisualOverflow = true;
-    // }
+    if (y < 0.0 || y + child.getSize().height() > size.height()) {
+        hasVisualOverflow = true;
+    }
 
-    // childParentData.offset = Offset(x, y);
+    childParentData.offset = Offset(x, y);
 
     return hasVisualOverflow;
 }
@@ -218,26 +219,24 @@ Size RenderStack::computeDryLayout(const Constraints& constraints) {
 }
 
 void RenderStack::performLayout() {
-    // [TODO]
-    // std::shared_ptr<const Constraints> constraintsPtr = this->constraints();
-    // // std::shared_ptr<const BoxConstraints> boxConstraints = std::static_pointer_cast<const BoxConstraints>(constraintsPtr);
-    // _hasVisualOverflow = false;
-    // Size size = _computeSize(*constraintsPtr, ChildLayoutHelper::layoutChild);
+    _hasVisualOverflow = false;
+    BoxConstraints constraints = BoxConstraints();
+    Size size = _computeSize(constraints, ChildLayoutHelper::layoutChild);
 
-    // assert(_resolvedAlignment != std::nullopt);
-    // std::shared_ptr<RenderBox> child = getFirstChild();
-    // while (child) {
-    //     std::shared_ptr<StackParentData> childParentData = std::static_pointer_cast<StackParentData>(child->parentData);
-    //     assert(childParentData != nullptr);
-    //     if (!childParentData->isPositioned()) {
-    //         // childParentData->offset = _resolvedAlignment.value().alongOffset(size - child->getSize());
-    //     } else {
-    //         // _hasVisualOverflow = layoutPositionedChild(child, childParentData, size, _resolvedAlignment!) || _hasVisualOverflow;
-    //     }
+    assert(_resolvedAlignment != std::nullopt);
+    std::shared_ptr<RenderBox> child = getFirstChild();
+    while (child) {
+        std::shared_ptr<StackParentData> childParentData = std::static_pointer_cast<StackParentData>(child->parentData);
+        assert(childParentData != nullptr);
+        if (!childParentData->isPositioned()) {
+            childParentData->offset = _resolvedAlignment.value().alongOffset(size - child->getSize());
+        } else {
+            _hasVisualOverflow = layoutPositionedChild(*child, *childParentData, size, _resolvedAlignment.value()) || _hasVisualOverflow;
+        }
 
-    //     assert(child->parentData == childParentData);
-    //     child = childParentData->nextSibling;
-    // }
+        assert(child->parentData == childParentData);
+        child = childParentData->nextSibling;
+    }
 }
 
 bool RenderStack::hitTestChildren(BoxHitTestResult& result, const Offset& position) {

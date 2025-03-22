@@ -343,11 +343,9 @@ public:
         StackFit fit = StackFit::LOOSE,
         Clip clipBehavior = Clip::HARD_EDGE
     ) : _alignment(alignment), _textDirection(textDirection), _fit(fit), _clipBehavior(clipBehavior) {
-        // [TODO]
-        // ContainerRenderObjectMixin<RenderBox, RenderBox, StackParentData>::addAll(children);
+        addAll(children);
     }
 
-    // [TODO] RenderObject is RenderBox
     void setupParentData(RenderObject& child) override;
 
     /// How to align the non-positioned or partially-positioned children in the stack.
