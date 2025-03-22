@@ -10,7 +10,7 @@ namespace keels {
 void ImageStream::setCompleter(std::shared_ptr<ImageStreamCompleter> value) {
   // assert(_completer == null);
   if (!(_completer == nullptr)) {
-        Error(Error::Code::STATE_ERROR, "_completer is not null");
+      std::cerr << "_completer is not null" << std::endl;
   }
   _completer = value;
   if (_listeners.has_value()) {
@@ -43,7 +43,7 @@ void ImageStream::removeListener(const ImageStreamListener& listener) {
   // assert(_listeners != null);
   if (!(_listeners.has_value()))
   {
-    Error(Error::Code::STATE_ERROR, "_listener is null");
+    std::cerr << "_listener is null" << std::endl;
   }
   auto& listeners_vec = _listeners.value();
   for (size_t i = 0; i < listeners_vec.size(); ++i) {
@@ -56,7 +56,7 @@ void ImageStream::removeListener(const ImageStreamListener& listener) {
 
 // ImageStreamCompleterHandle
 
-ImageStreamCompleterHandle::ImageStreamCompleterHandle(ImageStreamCompleter* completer) : _completer(completer)
+ImageStreamCompleterHandle::ImageStreamCompleterHandle(std::shared_ptr<ImageStreamCompleter> completer) : _completer(completer)
 {
     //ImageStreamCompleter this._completer
     _completer->_keepAliveHandles += 1;
@@ -81,14 +81,17 @@ void ImageStreamCompleterHandle::dispose() {
   // assert(_completer != null);
   // assert(_completer!._keepAliveHandles > 0);
   // assert(!_completer!._disposed);
-    if (!(_completer != nullptr)) {
-        Error(Error::Code::STATE_ERROR, "_completer is null");
+    if (_completer == nullptr) {
+      std::cerr << "_completer is null" << std::endl;
+      return;
     }
     if (!(_completer->_keepAliveHandles > 0)) {
-        Error(Error::Code::STATE_ERROR, "_completer->_keepAliveHandles is not > 0");
+        std::cerr <<  "_completer->_keepAliveHandles is not > 0" << std::endl;
+        return;
     }
     if (!(!_completer->_disposed)) {
-        Error(Error::Code::STATE_ERROR, "_completer->_disposed is true");
+      std::cerr <<  "_completer->_disposed is true" << std::endl;
+      return;
     }
   _completer->_keepAliveHandles -= 1;
   _completer->_maybeDispose();
@@ -102,33 +105,25 @@ void ImageStreamCompleterHandle::dispose() {
 
 void ImageStreamCompleter::addListener(const ImageStreamListener& listener) {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK)
-    {
-        return;
-    }
+  _checkDisposed();
   _hadAtLeastOneListener = true;
   _listeners.push_back(listener);
   if (_currentImage) {
     //try {
       //listener.onImage(_currentImage!.clone(), !_addingInitialListeners);
-      auto err = listener.onImage_(*(_currentImage->clone()), !_addingInitialListeners);
+     listener.onImage_(*(_currentImage->clone()), !_addingInitialListeners);
     //} catch (exception, stack) {
-    if (err != Error::Code::OK) {
       //reportError(
       //  context: ErrorDescription('by a synchronously-called image listener'),
       //  exception: exception,
       //  stack: stack,
       //);
-        reportError("by a synchronously-called image listener", err.code(), std::nullopt);
-    }
   }
   if (_currentError.has_value() && listener.onError_.getCallback() != nullptr) {
     //try {
       //listener.onError!(_currentError!.exception, _currentError!.stack);
-      auto err = listener.onError_(_currentError.value().code(), std::nullopt); // Assuming no stack trace
+    listener.onError_(_currentError.value(), std::nullopt);
     //} catch (newException, newStack) {
-    if (err != Error::Code::OK) {
       //if (newException != _currentError!.exception) {
         //FlutterError.reportError(
         //  FlutterErrorDetails(
@@ -139,24 +134,17 @@ void ImageStreamCompleter::addListener(const ImageStreamListener& listener) {
         //  ),
         //);
       //}
-        reportError("by a synchronously-called image error listener", err.code(), std::nullopt);
-    }
   }
 }
 
 void ImageStreamCompleter::addEphemeralErrorListener(ImageErrorListener listener) {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK)
-    {
-        return;
-    }
+    _checkDisposed();
   if (_currentError.has_value()) {
     //try {
       //listener(_currentError!.exception, _currentError!.stack);
-      auto err = listener(_currentError.value().code(), std::nullopt);  // Assuming no stack trace
+      listener(_currentError.value(), std::nullopt);  // Assuming no stack trace
     //} catch (newException, newStack) {
-    if (err != Error::Code::OK) {
       //if (newException != _currentError!.exception) {
         //FlutterError.reportError(
         //  FlutterErrorDetails(
@@ -167,30 +155,20 @@ void ImageStreamCompleter::addEphemeralErrorListener(ImageErrorListener listener
         //  ),
         //);
       //}
-        reportError("by a synchronously-called image error listener", err.code(), std::nullopt);
-    }
   } else if (!_currentImage) {
     _ephemeralErrorListeners.push_back(listener);
   }
 }
 
-ImageStreamCompleterHandle ImageStreamCompleter::keepAlive() {
+std::shared_ptr<ImageStreamCompleterHandle> ImageStreamCompleter::keepAlive() {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK)
-    {
-        return ImageStreamCompleterHandle(nullptr);
-    }
-  return ImageStreamCompleterHandle(this);
+  _checkDisposed();
+  return   std::make_shared<ImageStreamCompleterHandle>(shared_from_this());
 }
 
 void ImageStreamCompleter::removeListener(const ImageStreamListener& listener) {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK)
-    {
-        return;
-    }
+  _checkDisposed();
   for (size_t i = 0; i < _listeners.size(); ++i) {
     if (_listeners[i] == listener) {
       _listeners.erase(_listeners.begin() + i);
@@ -216,11 +194,11 @@ void ImageStreamCompleter::_maybeDispose() {
   if (_currentImage) {
     _currentImage->dispose();
   }
-  _currentImage = nullptr;
+  _currentImage.reset();
   _disposed = true;
 }
 
-Error ImageStreamCompleter::_checkDisposed() {
+void ImageStreamCompleter::_checkDisposed() {
   if (_disposed) {
     //throw StateError(
     //  'Stream has been disposed.\n'
@@ -231,51 +209,42 @@ Error ImageStreamCompleter::_checkDisposed() {
     //  'or create an ImageStreamCompleterHandle from the keepAlive '
     //  'method, or create a new stream for the image.',
     //);
-    return Error(Error::Code::STATE_ERROR,
-            "Stream has been disposed. An ImageStream is considered" 
-            "disposed once at least one listener has been added and "
-            "subsequently all listeners have been removed and no handles are outstanding"
-            " from the keepAlive method. To resolve this error, maintain at "
-            "least one listener on the stream, or create an ImageStreamCompleterHandle "
-            "from the keepAlive method, or create a new stream for the image.");
+    std::cerr << "Stream has been disposed. An ImageStream is considered" <<
+            "disposed once at least one listener has been added and "<<
+            "subsequently all listeners have been removed and no handles are outstanding" <<
+            " from the keepAlive method. To resolve this error, maintain at " <<
+            "least one listener on the stream, or create an ImageStreamCompleterHandle " <<
+            "from the keepAlive method, or create a new stream for the image." << std::endl;
   }
-  return Error::Code::OK;
 }
 
-Error ImageStreamCompleter::setImage(const ImageInfo& image) {
+void ImageStreamCompleter::setImage(const ImageInfo& image) {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK) {
-        return check_disposed_err;
-    }
+   _checkDisposed();
     if (_currentImage) {
         _currentImage->dispose();
     }
     _currentImage = image.clone();
     _ephemeralErrorListeners.clear();
     if (_listeners.empty()) {
-        return Error::Code::OK;
+        return;
     }
     std::vector<ImageStreamListener> localListeners = _listeners;
     for (const auto& listener : localListeners) {
         //try {
         //listener.onImage(image.clone(), false);
-        auto err = listener.onImage_(*(image.clone()), false);
+      listener.onImage_(*(image.clone()), false);
         //} catch (exception, stack) {
-        if (err != Error::Code::OK) {
         //reportError(
         //  context: ErrorDescription('by an image listener'),
         //  exception: exception,
         //  stack: stack,
         //);
-            reportError("by an image listener", err.code(), std::nullopt);
-        }
     }
-    return Error::Code::OK;
 }
 
 //@pragma('vm:notify-debugger-on-exception')
-Error ImageStreamCompleter::reportError(const std::string& context, Error::Code ec, const std::optional<std::string>& stack, bool silent)
+void ImageStreamCompleter::reportError(const std::string& context, std::string ec, const std::optional<std::string>& stack, bool silent)
 {
     _currentError = ec;
     std::vector<ImageErrorListener> localErrorListeners;
@@ -292,14 +261,9 @@ Error ImageStreamCompleter::reportError(const std::string& context, Error::Code 
         //try {
             //errorListener(exception, stack);
             //handled = true;
-          auto err = errorListener(ec, stack);
-          if (err == Error::Code::OK)
-          {
-            handled = true;
-          }
+          errorListener(ec, stack);
+          handled = true;
         //} catch (newException, newStack) {
-        if (err != Error::Code::OK)
-        {
             //if (newException != exception) {
                 //FlutterError.reportError(
                 //    FlutterErrorDetails(
@@ -310,29 +274,22 @@ Error ImageStreamCompleter::reportError(const std::string& context, Error::Code 
                 //    ),
                 //);
             //}
-            reportError("when reporting an error to an image listener", err.code(), std::nullopt);
-        }
     }
 
     if (!handled) {
         //FlutterError.reportError(_currentError!);
         // For simplicity, we'll just print the error to stderr.
         // In a real application, you might want to log the error or handle it in some other way.
-        std::cerr << "Unhandled image error: " << context << ": " << std::to_string(static_cast<int>(ec)) << std::endl;
+        std::cerr << "Unhandled image error: " << context << ": " << ec << std::endl;
         if (stack) {
             std::cerr << "Stack trace: " << stack.value() << std::endl;
         }
     }
-    return Error::Code::OK;
 }
 
-Error ImageStreamCompleter::reportImageChunkEvent(const ImageChunkEvent& event) {
+void ImageStreamCompleter::reportImageChunkEvent(const ImageChunkEvent& event) {
     //_checkDisposed();
-    auto check_disposed_err = _checkDisposed();
-    if (check_disposed_err != Error::Code::OK)
-    {
-        return check_disposed_err;
-    }
+    _checkDisposed();
   if (hasListeners()) {
     std::vector<ImageChunkListener> localListeners;
         for (const auto& listener : _listeners) {
@@ -345,14 +302,13 @@ Error ImageStreamCompleter::reportImageChunkEvent(const ImageChunkEvent& event) 
       listener(event);
     }
   }
-    return Error::Code::OK;
 }
 
 // OneFrameImageStreamCompleter
 
 OneFrameImageStreamCompleter::OneFrameImageStreamCompleter(
-  std::function<Error(std::function<Error(ImageInfo)>)> getImage,
-  std::function<Error(const std::string&)> informationCollector
+  std::function<void(std::function<void(ImageInfo)>)> getImage,
+  std::function<void(const std::string&)> informationCollector
 ) {
   // image.then<void>(setImage, onError: (Object error, StackTrace stack) {
   //   reportError(
@@ -365,8 +321,8 @@ OneFrameImageStreamCompleter::OneFrameImageStreamCompleter(
   // });
 
   // Using lambda expressions to simulate Future.then and onError
-  getImage([this, informationCollector](ImageInfo image) ->Error {
-    return setImage(image);
+  getImage([this, informationCollector](ImageInfo image)  {
+      setImage(image);
   });
   //, [this, informationCollector](const std::exception& error, const std::optional<std::string>& stack) {
   //  reportError(
@@ -383,8 +339,8 @@ MultiFrameImageStreamCompleter::MultiFrameImageStreamCompleter(
   std::future<fml::RefPtr<::keels::Codec>>& codec,
   double scale,
   const std::string& debugLabel,
-  std::function<Error(std::function<Error(const ImageChunkEvent&)>)> chunkEvents,
-  std::function<Error(const std::string&)> informationCollector
+  std::function<void(std::function<void(const ImageChunkEvent&)>)> chunkEvents,
+  std::function<void(const std::string&)> informationCollector
 ) : _scale(scale), _informationCollector(informationCollector) {
   this->debugLabel = debugLabel;
 
@@ -410,8 +366,8 @@ MultiFrameImageStreamCompleter::MultiFrameImageStreamCompleter(
     if (chunkEvents)
     {
         _chunkSubscription = [this, chunkEvents]() -> void {
-            chunkEvents([this](const ImageChunkEvent& event) -> Error {
-                return this->reportImageChunkEvent(event);
+            chunkEvents([this](const ImageChunkEvent& event)  {
+                this->reportImageChunkEvent(event);
                 });
         };
     }
@@ -426,27 +382,24 @@ MultiFrameImageStreamCompleter::~MultiFrameImageStreamCompleter() {
 }
 
 //void _handleCodecReady(ui.Codec codec)
-Error MultiFrameImageStreamCompleter::_handleCodecReady(fml::RefPtr<Codec> codec) {
+void MultiFrameImageStreamCompleter::_handleCodecReady(fml::RefPtr<Codec> codec) {
   _codec = codec;
-  // assert(_codec != null);
-    if (!_codec) {
-        return Error(Error::Code::STATE_ERROR, "_codec is null");
-    }
+  assert(_codec);
   if (hasListeners()) {
     _decodeNextFrameAndSchedule();
   }
-  return Error::Code::OK;
 }
 
 //void _handleAppFrame(Duration timestamp)
-Error MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestamp) {
+void MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestamp) {
   _frameCallbackScheduled = false;
   if (!hasListeners()) {
-    return Error::Code::OK;
+    return;
   }
   // assert(_nextFrame != null);
   if (!(_nextFrame != nullptr)) {
-        return Error(Error::Code::STATE_ERROR, "_nextFrame is null");
+        std::cerr << "_nextFrame is null" << std::endl;
+        return;
     }
 
   if (_isFirstFrame() || _hasFrameDurationPassed(timestamp)) {
@@ -455,15 +408,7 @@ Error MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestam
     //  scale: _scale,
     //  debugLabel: debugLabel,
     //));
-      auto err = _emitFrame(ImageInfo(
-          _nextFrame->getImage(),
-          _scale,
-          debugLabel
-      ));
-      if (err != Error::Code::OK)
-      {
-          return err;
-      }
+    _emitFrame(ImageInfo( _nextFrame->getImage(), _scale, debugLabel));
     _shownTimestamp = timestamp;
     _frameDuration = _nextFrame->getDuration();
     _nextFrame->getImage()->dispose();
@@ -472,7 +417,6 @@ Error MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestam
     if (_codec->repetitionCount() == -1 || completedCycles <= _codec->repetitionCount()) {
       _decodeNextFrameAndSchedule();
     }
-    return Error::Code::OK;
   }
 
   auto ms =  _frameDuration.value() - (timestamp - _shownTimestamp);
@@ -484,7 +428,6 @@ Error MultiFrameImageStreamCompleter::_handleAppFrame(::keels::Duration timestam
     }
     _scheduleAppFrame();
   });
-    return Error::Code::OK;
 }
 
 bool MultiFrameImageStreamCompleter::_isFirstFrame() const {
@@ -518,13 +461,9 @@ void MultiFrameImageStreamCompleter::_maybeDispose() {
     }
 }
 
-Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
+void MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
   if(_nextFrame != nullptr) {
     _nextFrame->getImage()->dispose();
-  }
-
-  if(!_codec) {
-    return Error::Code::OK;
   }
 
   ::keels::FrameInfo nf = ::keels::getNextFrame(_codec.get()).get();
@@ -532,27 +471,23 @@ Error MultiFrameImageStreamCompleter::_decodeNextFrameAndSchedule() {
 
   if (_codec->frameCount() == 1) {
     if (!hasListeners()) {
-      return Error::Code::OK;
+      return;
     }
-     auto err = _emitFrame(ImageInfo(
+      _emitFrame(ImageInfo(
       _nextFrame->getImage()->clone(),
       _scale,
       debugLabel
     ));
-    if (err != Error::Code::OK) {
-        return err;
-    }
     _nextFrame->getImage()->dispose();
     _nextFrame = nullptr;
-    return Error::Code::OK;
+    return;
   }
   _scheduleAppFrame();
-    return Error::Code::OK;
 }
 
-Error MultiFrameImageStreamCompleter::_scheduleAppFrame() {
+void MultiFrameImageStreamCompleter::_scheduleAppFrame() {
   if (_frameCallbackScheduled) {
-    return Error::Code::OK;
+    return;
   }
   _frameCallbackScheduled = true;
   //SchedulerBinding.instance.scheduleFrameCallback(_handleAppFrame);
@@ -560,20 +495,14 @@ Error MultiFrameImageStreamCompleter::_scheduleAppFrame() {
     // Note: Simplified, should be handled according to Flutter's scheduling mechanism in reality
     auto time_span = std::chrono::steady_clock::now().time_since_epoch();
     _handleAppFrame(::keels::Duration(std::chrono::duration_cast<std::chrono::milliseconds>(time_span)));
-    return Error::Code::OK;
 }
 
 bool MultiFrameImageStreamCompleter::_hasFrameDurationPassed(::keels::Duration timestamp) const {
     return (timestamp - _shownTimestamp) >= _frameDuration.value();
 }
 
-Error MultiFrameImageStreamCompleter::_emitFrame(const ImageInfo& imageInfo) {
-  auto err = setImage(imageInfo);
-  if (err != Error::Code::OK)
-  {
-      return err;
-  }
+void MultiFrameImageStreamCompleter::_emitFrame(const ImageInfo& imageInfo) {
+  setImage(imageInfo);
   _framesEmitted += 1;
-  return Error::Code::OK;
 }
 } // namespace keels
