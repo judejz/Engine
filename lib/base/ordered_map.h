@@ -44,6 +44,9 @@ public:
     }
 
     bool hasKey(const Key& key) const {
+        if (!data_.empty()) {
+            auto tmp = data_.begin()->first;
+        }
         return data_.find(key) != data_.end();
     }
 

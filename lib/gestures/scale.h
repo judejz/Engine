@@ -38,7 +38,7 @@ public:
     std::string toString() const;
 
 private:
-    std::shared_ptr<ScaleGestureRecognizer> parent;
+    const std::shared_ptr<ScaleGestureRecognizer> parent;
     Offset _position;
     Offset _pan;
     double _scale;

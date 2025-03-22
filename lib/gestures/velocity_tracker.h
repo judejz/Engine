@@ -33,7 +33,7 @@ class Velocity {
 public:
     Velocity(const Offset& pixelsPerSecond);
     static const Velocity zero;
-    const Offset pixelsPerSecond;
+    Offset pixelsPerSecond;
     Velocity operator-() const;
     Velocity operator-(const Velocity& other) const;
     Velocity operator+(const Velocity& other) const;

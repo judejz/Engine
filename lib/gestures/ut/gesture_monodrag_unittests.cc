@@ -314,7 +314,7 @@ protected:
 
 TEST_F(MonoDragTest_2, PrimaryButtonWorks) {
     GTEST_SKIP() << "need to be fixed!";
-    // std::shared_ptr<PointerDownEvent> down1 =
+    // const std::shared_ptr<PointerDownEvent> down1 =
     //     createSimulatedPointerDownEvent(6, 10.0, 10.0);
     // primaryRecognizer.addPointer(down1);
     // secondaryRecognizer.addPointer(down1);
@@ -328,7 +328,7 @@ TEST_F(MonoDragTest_2, PrimaryButtonWorks) {
 
 TEST_F(MonoDragTest_2, SecondaryButtonWorks) {
     GTEST_SKIP() << "need to be fixed!";
-    // std::shared_ptr<PointerDownEvent> down1 =
+    // const std::shared_ptr<PointerDownEvent> down1 =
     //     createSimulatedPointerDownEventWithButtons(6, 10.0, 10.0,
     //                                                kSecondaryMouseButton);
 

@@ -45,9 +45,9 @@ public:
     _TapTracker(const std::shared_ptr<PointerDownEvent>& event,
                 std::shared_ptr<GestureArenaEntry> entry,
                 Duration doubleTapMinTime,
-                const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                const std::optional<DeviceGestureSettings>& gestureSettings);
     virtual ~_TapTracker() = default;
-    std::shared_ptr<DeviceGestureSettings> gestureSettings;
+    std::optional<DeviceGestureSettings> gestureSettings;
     int64_t pointer;
     std::shared_ptr<GestureArenaEntry> entry;
     Offset _initialGlobalPosition;
@@ -105,6 +105,7 @@ private:
     std::unique_ptr<Timer> _doubleTapTimer;
     std::shared_ptr<_TapTracker> _firstTap;
     std::unordered_map<int64_t, std::shared_ptr<_TapTracker>> _trackers;
+    PointerRoute _route;
 };
 
 // 多点击手势类
@@ -113,7 +114,7 @@ public:
     _TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer,
                 const std::shared_ptr<PointerEvent>& event,
                 Duration longTapDelay,
-                const std::shared_ptr<DeviceGestureSettings> gestureSettings);
+                const std::optional<DeviceGestureSettings> gestureSettings);
     virtual ~_TapGesture() = default;
     void handleEvent(const std::shared_ptr<PointerEvent>& event);
     void stopTrackingPointer(const PointerRoute& route) override;
@@ -129,9 +130,10 @@ private:
     std::unique_ptr<Timer> _timer;
     OffsetPair _lastPosition;
     std::unique_ptr<OffsetPair> _finalPosition;
+    PointerRoute _route;
 };
 
-class MultiTapGestureRecognizer : public GestureRecognizer {
+class MultiTapGestureRecognizer : public GestureRecognizer, public std::enable_shared_from_this<MultiTapGestureRecognizer> {
 public:
     MultiTapGestureRecognizer(
         Duration longTapDelay = Duration::Zero(),
@@ -203,6 +205,7 @@ private:
     std::vector<std::shared_ptr<_TapTracker>> _completedTaps;
     std::unordered_map<int64_t, GestureDisposition> _gestureResolutions;
     std::shared_ptr<_TapTracker> _pendingTap;
+    PointerRoute _route;
 };
 
 class SerialTapCancelDetails {

@@ -184,7 +184,7 @@ class DragEndDetails {
   /// The velocity the pointer was moving when it stopped contacting the screen.
   ///
   /// Defaults to zero if not specified in the constructor.
-  const Velocity& getVelocity() const;
+  Velocity getVelocity() const;
   /// The velocity the pointer was moving along the primary axis when it stopped
   /// contacting the screen, in logical pixels per second.
   ///
