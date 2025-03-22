@@ -47,7 +47,7 @@ public:
     virtual ~GestureRecognizer();
     static bool _defaultButtonAcceptBehavior(int buttons);
     virtual void
-    addPointerPanZoom(std::shared_ptr<PointerPanZoomStartEvent> &event);
+    addPointerPanZoom(std::shared_ptr<PointerPanZoomStartEvent> event);
     virtual void addPointer(std::shared_ptr<PointerDownEvent> &event);
 
     virtual void dispose();

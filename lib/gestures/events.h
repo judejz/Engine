@@ -1246,7 +1246,12 @@ public:
                         synthesized,
                         nullptr,  // transform
                         nullptr   // original
-        ) {}
+        ) {
+            pan_ = pan;
+            panDelta_ = panDelta;
+            scale_ = scale;
+            rotation_ = rotation;
+        }
 
     virtual ~PointerPanZoomUpdateEvent() = default;
 

@@ -26,7 +26,7 @@ bool GestureRecognizer::_defaultButtonAcceptBehavior(int buttons) {
 }
 
 void GestureRecognizer::addPointerPanZoom(
-    std::shared_ptr<PointerPanZoomStartEvent> &event) {
+    std::shared_ptr<PointerPanZoomStartEvent> event) {
     _pointerToKind[event->getPointer()] = event->getKind();
     if (isPointerPanZoomAllowed(event)) {
         addAllowedPointerPanZoom(event);
