@@ -49,7 +49,7 @@ template<typename T>
 using KeyAndErrorHandlerCallback = std::function<void(const T&, ImageErrorListener)>;
 
 template<typename T>
-using AsyncKeyErrorHandler = std::function<std::future<void>(const T*, Error::Code, const std::string&)>;
+using AsyncKeyErrorHandler = std::function<std::future<void>(const T*, const std::string&, std::optional<std::string>)>;
 
 using DecodeCB = std::function<std::future<fml::RefPtr<Codec>>(fml::RefPtr<flutter::ImmutableBuffer>, std::optional<TargetImageSizeCallback>)>;
 using DecoderBufferCallback = std::function<std::future<fml::RefPtr<Codec>>(fml::RefPtr<flutter::ImmutableBuffer>, std::optional<int>, std::optional<int>, bool)>;

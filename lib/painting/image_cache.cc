@@ -195,18 +195,25 @@ std::shared_ptr<ImageStreamCompleter> ImageCache::putIfAbsent(const std::string&
     //         return nullptr;
     //     }
     // }
+    result = loader();
+
+    if (!result) {
+        if (onError) {
+            onError("ImageStreamCompleter loader returned null", nullptr);
+        }
+        return nullptr;
+    }
+
+    _trackLiveImage(key, result, {});
     if (!kReleaseMode) {
         // debugTimelineTask->start("listener");
     }
     bool listenedOnce = false;
     bool trackPendingImage = _maximumSize > 0 && _maximumSizeBytes > 0;
     std::shared_ptr<_PendingImage> pendingImage;
-    auto listener = [this, &key, &result, &trackPendingImage, &debugTimelineTask, &listenedOnce, &pendingImage](std::shared_ptr<ImageInfo> info, bool syncCall) {
+    auto listener = [&](const ImageInfo & info, bool syncCall) {
         std::optional<int64_t> sizeBytes = std::nullopt;
-        if (info != nullptr) {
-            sizeBytes = info->sizeBytes();
-            info.reset(); // Assuming info is a smart pointer
-        }
+        sizeBytes = info.sizeBytes();
         auto image = std::make_shared<_CachedImage>(result, sizeBytes);
         _trackLiveImage(key, result, sizeBytes);
         if (trackPendingImage) {
@@ -224,7 +231,7 @@ std::shared_ptr<ImageStreamCompleter> ImageCache::putIfAbsent(const std::string&
         }
         listenedOnce = true;
     };
-    auto streamListener = std::make_shared<ImageStreamListener>(); // Assuming ImageStreamListener is a smart pointer
+    auto streamListener = std::make_shared<ImageStreamListener>(make_wrapper(listener)); // Assuming ImageStreamListener is a smart pointer
     pendingImage = std::make_shared<_PendingImage>(result, streamListener);
     if (trackPendingImage) {
         _pendingImages[key] = pendingImage;
@@ -313,7 +320,7 @@ bool ImageCacheStatus::untracked() const {
 
 // _CachedImageBase methods
 _CachedImageBase::_CachedImageBase(std::shared_ptr<ImageStreamCompleter> completer, const std::optional<int64_t> &sizeBytes)
-    : completer_(completer), sizeBytes_(sizeBytes),  handle(nullptr) {
+    : completer_(completer), sizeBytes_(sizeBytes),  handle(completer->keepAlive()) {
     // Placeholder for FlutterMemoryAllocations implementation
     // if (kFlutterMemoryAllocationsEnabled) {
     //     FlutterMemoryAllocations::instance().dispatchObjectCreated(
@@ -329,7 +336,7 @@ _CachedImageBase::~_CachedImageBase() {
 }
 
 void _CachedImageBase::dispose() {
-    assert(handle != nullptr);
+    assert(handle);
     // Placeholder for FlutterMemoryAllocations implementation
     // if (kFlutterMemoryAllocationsEnabled) {
     //     FlutterMemoryAllocations::instance().dispatchObjectDisposed(this);
@@ -337,7 +344,8 @@ void _CachedImageBase::dispose() {
     // Give any interested parties a chance to listen to the stream before we
     // potentially dispose it.
     SchedulerBinding::getInstance().addPostFrameCallback([this](const Duration& timeStamp) {
-        assert(handle != nullptr);
+        assert(handle);
+        handle->dispose();
         handle.reset();
     }, "CachedImage.disposeHandle");
 }
