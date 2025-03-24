@@ -502,9 +502,6 @@ private:
 
     // The last composited layer in this layer's child list.
     std::shared_ptr<RenderBox> _lastChild;
-
-    /// Marks this render box as needing layout.
-    void markNeedsLayout() override;
 };
     
 } // namespace keels
