@@ -861,13 +861,4 @@ std::string RenderFlex::toStringShort() const {
 //         );
 //     }
 // }
-
-void RenderFlex::markNeedsLayout() {
-    if (_layoutCacheStorage->clear() && RenderBox::getParent()) {
-        RenderBox::markParentNeedsLayout();
-        return;
-    }
-    RenderBox::markNeedsLayout();
-}
-
 } // namespace keels
