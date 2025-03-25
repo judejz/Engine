@@ -138,8 +138,7 @@ TEST_F(
     h.addPointer(down91);
     v.addPointer(down91);
     GestureBinding::getInstance().gestureArena.close(down91->getPointer());
-    GestureTester tester;
-    tester.async_flushMicrotasks();
+    FakeAsync::getInstance().flushMicrotasks();
 
     GestureBinding::getInstance().handleEvent(
         up90,
