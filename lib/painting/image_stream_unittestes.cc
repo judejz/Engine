@@ -192,6 +192,7 @@ TEST_F(ImageStreamCompleterTest,
     idle();
     EXPECT_EQ(mockCodec->numFramesAsked, 1);
     EXPECT_EQ(listenerCallCount, 1);
+    mockCodec = nullptr;
 }
 
 TEST_F(ImageStreamCompleterTest, DecodingDoesNotCrashWhenDisposed) {

@@ -63,7 +63,7 @@ Paint::Paint(const std::vector<std::any>& paint_objects,
     : paint_objects_(paint_objects), paint_data_(paint_data) {}
 
 const DlPaint* Paint::paint(DlPaint& paint,
-                             const DisplayListAttributeFlags& flags) const {
+                            const DisplayListAttributeFlags& flags) const {
   if (isNull()) {
     return nullptr;
   }
@@ -192,34 +192,29 @@ void Paint::toDlPaint(DlPaint& paint) const {
     return;
   }
   FML_DCHECK(paint == DlPaint());
-
   if (!paint_data_.has_value()) {
     return;
   }
-
   auto byte_data = paint_data_.value();
   FML_CHECK(byte_data.size() == kDataByteCount);
-
   const uint32_t* uint_data = (const uint32_t*)(byte_data.data());
   const float* float_data = (const float*)(byte_data.data());
-
   auto& values = paint_objects_;
   if (!paint_objects_.empty()) {
     int length = paint_objects_.size();
     FML_CHECK(length == kObjectCount);
-
     auto shader = values[kShaderIndex];
     if (shader.has_value()) {
       auto decoded = std::any_cast<std::shared_ptr<Shader>>(shader);
-      auto sampling = ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+      auto sampling =
+          ImageFilter::SamplingFromIndex(uint_data[kFilterQualityIndex]);
+      paint.setColorSource(decoded->shader(sampling));
     }
-
     auto color_filter = values[kColorFilterIndex];
     if (color_filter.has_value()) {
       auto decoded = std::any_cast<fml::RefPtr<ColorFilter>>(color_filter);
       paint.setColorFilter(decoded->filter());
     }
-
     auto image_filter = values[kImageFilterIndex];
     if (image_filter.has_value()) {
       auto decoded = std::any_cast<fml::RefPtr<ImageFilter>>(image_filter);

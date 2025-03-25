@@ -81,13 +81,6 @@ std::vector<float> encodePointList(const std::vector<keels::Offset>& points) {
 namespace flutter {
 
 CanvasPath::CanvasPath()
-    : path_tracker_(UIDartState::Current()->GetVolatilePathTracker()),
-      tracked_path_(std::make_shared<VolatilePathTracker::TrackedPath>()) {
-  FML_DCHECK(path_tracker_);
-  resetVolatility();
-}
-
-CanvasPath::CanvasPath(bool)
     : path_tracker_(::keels::PlatformDispatcher::instance()
                         .context()
                         ->volatile_path_tracker),
@@ -334,9 +327,9 @@ void CanvasPath::extendWithPath(
 }
 
 void CanvasPath::extendWithPathAndMatrix(CanvasPath* path,
-                                          double dx,
-                                          double dy,
-                                          const std::vector<double>& matrix) {
+                                         double dx,
+                                         double dy,
+                                         const std::vector<double>& matrix) {
   SkMatrix skMatrix = ToSkMatrix(matrix);
   skMatrix.setTranslateX(skMatrix.getTranslateX() + SafeNarrow(dx));
   skMatrix.setTranslateY(skMatrix.getTranslateY() + SafeNarrow(dy));

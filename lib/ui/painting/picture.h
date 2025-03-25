@@ -23,6 +23,7 @@ class Picture : public fml::RefCountedThreadSafe<Picture> {
   FML_FRIEND_MAKE_REF_COUNTED(Picture);
 
  public:
+  Picture() {}
   ~Picture() override;
 
   static std::function<void(const Picture&)> onCreate;
