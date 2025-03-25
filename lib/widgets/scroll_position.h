@@ -539,7 +539,7 @@ public:
     /// The `onDragCanceled` argument will be invoked if the drag is ended
     /// prematurely (e.g. from another activity taking over). See
     /// [ScrollDragController.onDragCanceled] for details.
-    std::shared_ptr<Drag> drag(DragStartDetails details, VoidCallback dragCancelCallback);
+    virtual std::shared_ptr<Drag> drag(DragStartDetails details, VoidCallback dragCancelCallback) = 0;
 
     /// The currently operative [ScrollActivity].
     ///
@@ -665,7 +665,6 @@ private:
     double _viewportDimension = -1;
     bool _haveDimensions = false;
     AxisDirection _axisDirection;
-    double _devicePixelRatio;
     bool _didChangeViewportDimensionOrReceiveCorrection;
     bool _pendingDimensions = false;
     std::shared_ptr<ScrollMetrics> _lastMetrics;

@@ -81,8 +81,7 @@ public:
     // [TODO] depend on ScrollHoldController
     // ScrollHoldController hold(VoidCallback holdCancelCallback) override;
 
-    // [TODO] depend on ScrollDragController
-    // Drag drag(DragStartDetails details, VoidCallback dragCancelCallback) override;
+    std::shared_ptr<Drag> drag(DragStartDetails details, VoidCallback dragCancelCallback) override;
 
     void dispose() override;
 
@@ -98,8 +97,7 @@ private:
     std::shared_ptr<ScrollPhysics> physics;
     std::shared_ptr<ScrollContext> context;
     double _heldPreviousVelocity = 0.0;
-    // [TODO] depend on ScrollDragController
-    // std::shared_ptr<ScrollDragController> _currentDrag;
+    std::shared_ptr<ScrollDragController> _currentDrag;
     ScrollDirection _userScrollDirection = ScrollDirection::IDLE;
 };
 } // namespace keels
