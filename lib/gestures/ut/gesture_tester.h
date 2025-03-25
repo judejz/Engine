@@ -19,13 +19,11 @@ public:
 
     void route(std::shared_ptr<PointerEvent> event) {
         GestureBinding::getInstance().pointerRouter.route(event);
-        MicrotaskQueue::instance().flush();
+        FakeAsync::getInstance().flushMicrotasks();
     }
 
-    void async_flushMicrotasks() {
-        MicrotaskQueue::instance().flush();
-        // MicrotaskQueue::instance().flush_timer();
-        // MicrotaskQueue::instance().flush();
+    void elapse(Duration duration) {
+        FakeAsync::getInstance().elapse(duration);
     }
 };
 } // namespace testing
