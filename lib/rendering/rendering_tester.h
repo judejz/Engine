@@ -44,14 +44,37 @@ public:
 };
 
 // [TODO] from flutter_test
-enum class EnginePhase {
-    build,
-    layout,
-    compositingBits,
-    paint,
-    composite,
-    flushSemantics,
-    sendSemanticsUpdate
+/// Phases that can be reached by [WidgetTester.pumpWidget] and
+/// [TestWidgetsFlutterBinding.pump].
+///
+/// See [WidgetsBinding.drawFrame] for a more detailed description of some of
+/// these phases.
+enum EnginePhase {
+  /// The build phase in the widgets library. See [BuildOwner.buildScope].
+  BUILD,
+
+  /// The layout phase in the rendering library. See [PipelineOwner.flushLayout].
+  LAYOUT,
+
+  /// The compositing bits update phase in the rendering library. See
+  /// [PipelineOwner.flushCompositingBits].
+  COMPOSITINGBITS,
+
+  /// The paint phase in the rendering library. See [PipelineOwner.flushPaint].
+  PAINT,
+
+  /// The compositing phase in the rendering library. See
+  /// [RenderView.compositeFrame]. This is the phase in which data is sent to
+  /// the GPU. If semantics are not enabled, then this is the last phase.
+  COMPOSITE,
+
+  /// The semantics building phase in the rendering library. See
+  /// [PipelineOwner.flushSemantics].
+  FLUSHSEMANTICS,
+
+  /// The final phase in the rendering library, wherein semantics information is
+  /// sent to the embedder. See [SemanticsOwner.sendSemanticsUpdate].
+  SENDSEMANTICSUPDATE,
 };
 
 class TestRenderingFlutterBinding : public TestDefaultBinaryMessengerBinding,
@@ -65,7 +88,6 @@ public:
     using RendererBinding::addRenderView;
 
     std::shared_ptr<RenderView> getRenderView() const;
-    std::shared_ptr<PipelineOwner> getPipelineOwner() const;
     std::shared_ptr<RenderView> initRenderView(std::shared_ptr<FlutterView> view);
     std::shared_ptr<PipelineOwner> createRootPipelineOwner();
     static TestRenderingFlutterBinding& ensureInitialized(std::function<void()> onErrors = nullptr);
@@ -89,13 +111,13 @@ private:
     std::function<void()> onErrors_;
     std::shared_ptr<PipelineOwner> rootPipelineOwner;
     // [TODO] used in drawFrame()
-    EnginePhase _phase = EnginePhase::composite;
+    EnginePhase _phase = EnginePhase::COMPOSITE;
 };
 
 /// Pumps a single frame.
 ///
 /// If `onErrors` is not null, it is set as [TestRenderingFlutterBinding.onError].
-void pumpFrame(EnginePhase phase = EnginePhase::layout, std::function<void()> onErrors = nullptr);
+void pumpFrame(EnginePhase phase = EnginePhase::LAYOUT, std::function<void()> onErrors = nullptr);
 
 /// Place the box in the render tree, at the given size and with the given
 /// alignment on the screen.
@@ -115,7 +137,7 @@ void layout(
     std::shared_ptr<RenderBox> box,
     std::optional<BoxConstraints> constraints = std::nullopt,
     Alignment alignment = Alignment::center,
-    EnginePhase phase = EnginePhase::layout,
+    EnginePhase phase = EnginePhase::LAYOUT,
     std::function<void()> onErrors = nullptr
 );
 
@@ -168,7 +190,7 @@ public:
     bool sizedByParent() const override { return true; }
 
     void performResize() override {
-        auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
+        auto curConstraint = std::static_pointer_cast<const BoxConstraints>(this->constraints());
         _size = curConstraint->constrain(fixed_size_);
     }
 

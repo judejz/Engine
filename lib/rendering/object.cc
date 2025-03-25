@@ -453,21 +453,32 @@ void PipelineOwner::flushLayout() {
     // TODO try catch
     // try {
         while (!_nodesNeedingLayout.empty()) {
+            assert(!_shouldMergeDirtyNodes);
             std::vector<RenderObject*> dirtyNodes;
             std::swap(dirtyNodes, _nodesNeedingLayout);
             std::sort(dirtyNodes.begin(), dirtyNodes.end(), compareRenderObjectDepth);
 
             for (size_t i = 0; i < dirtyNodes.size(); ++i) {
                 if (_shouldMergeDirtyNodes) {
-                    _mergeDirtyNodes();
-                    break;
+                    _shouldMergeDirtyNodes = false;
+                    if (!_nodesNeedingLayout.empty()) {
+                        _nodesNeedingLayout.insert(
+                            _nodesNeedingLayout.end(),
+                            dirtyNodes.begin() + i,
+                            dirtyNodes.end());
+                        break;
+                    }
                 }
 
                 RenderObject* node = dirtyNodes[i];
-                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
+                if (node->getNeedsLayout() && node->getOwner() == this) {
                     node->_layoutWithoutResize();
                 }
             }
+
+            // No need to merge dirty nodes generated from processing the last
+            // relayout boundary back.
+            _shouldMergeDirtyNodes = false;
         }
 
         // manage child layout
@@ -1185,6 +1196,8 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     }
     _relayoutBoundary = relayoutBoundary;
 
+    assert(!_debugMutationsLocked);
+    assert(!_doingThisLayoutWithCallback);
     assert([&]() {
         _debugMutationsLocked = true;
         // [TODO]: debug do not support now
