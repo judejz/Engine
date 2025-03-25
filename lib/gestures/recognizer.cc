@@ -251,15 +251,9 @@ void PrimaryPointerGestureRecognizer::addAllowedPointer(
         _initialPosition =
             OffsetPair(event->getLocalPosition(), event->getPosition());
         if (deadline.has_value()) {
-            _timer = std::make_shared<Timer>();
-            // MicrotaskQueue::instance().scheduleTimerMicrotask(
-            //     [this, event]() { this->didExceedDeadlineWithEvent(event);
-            //     });
-            // std::thread([this, event] {
-            //     std::this_thread::sleep_for(std::chrono::milliseconds(
-            //         deadline.value().inMilliseconds()));
-            //     this->didExceedDeadlineWithEvent(event);
-            // }).detach();
+            _timer = FakeAsync::getInstance().scheduleTimer(
+                deadline.value(),
+                [this, event]() { this->didExceedDeadlineWithEvent(event); });
         }
     }
 }
@@ -332,7 +326,7 @@ double PrimaryPointerGestureRecognizer::_getGlobalDistance(
 
 void PrimaryPointerGestureRecognizer::_stopTimer() {
     if (_timer) {
-        _timer->stop();
+        _timer->cancel();
         _timer = nullptr;
     }
 }

@@ -394,8 +394,8 @@ _DelayedPointerState::_DelayedPointerState(const Offset& initialPosition,
                                            const PointerDeviceKind& kind,
                                            const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
     : MultiDragPointerState(initialPosition, kind, gestureSettings) {
-    // TODO Timer needs to be created on the platform thread.
-    _timer = std::make_unique<Timer>();
+    _timer = FakeAsync::getInstance().scheduleTimer(
+        delay, [this]() { this->_delayPassed(); });
 }
 
 void _DelayedPointerState::_delayPassed() {
@@ -413,11 +413,10 @@ void _DelayedPointerState::_delayPassed() {
 }
 
 void _DelayedPointerState::_ensureTimerStopped() {
-    // TODO Timer needs to be stopped on the platform thread.
-    // if (_timer) {
-    //     _timer->cancel();
-    //     _timer = nullptr;
-    // }
+    if (_timer) {
+        _timer->cancel();
+        _timer = nullptr;
+    }
 }
 
 void _DelayedPointerState::accepted(GestureMultiDragStartCallback starter) {
@@ -434,8 +433,9 @@ void _DelayedPointerState::checkForResolutionAfterMove() {
         // If we've been accepted by the gesture arena but the pointer moves too
         // much before the timer fires, we end up a state where the timer is
         // stopped but we keep getting calls to this function because we never
-        // actually started the drag. In this case, _starter will be non-null
-        // because we're essentially waiting forever to start the drag.
+        // actually started the drag. In this case, _starter will be
+        // non-null because we're essentially waiting forever to start
+        // the drag.
         assert(_starter);
         return;
     }

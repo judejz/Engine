@@ -235,15 +235,14 @@ void DoubleTapGestureRecognizer::_freezeTracker(const std::shared_ptr<_TapTracke
 
 void DoubleTapGestureRecognizer::_startDoubleTapTimer() {
     if (!_doubleTapTimer) {
-        // TODO create timer
-        // Timer(kDoubleTapTimeout, _reset);
+        _doubleTapTimer = FakeAsync::getInstance().scheduleTimer(
+            kDoubleTapTimeout, [this]() { this->_reset(); });
     }
 }
 
 void DoubleTapGestureRecognizer::_stopDoubleTapTimer() {
     if (_doubleTapTimer) {
-        // TODO cancel timer
-        // _doubleTapTimer->cancel();
+        _doubleTapTimer->cancel();
         _doubleTapTimer = nullptr;
     }
 }
@@ -280,7 +279,7 @@ _TapGesture::_TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecog
     startTrackingPointer(route, event->getTransform());
     if (longTapDelay > Duration::Zero()) {
         // TODO Timer need to be implemented
-        _timer = std::make_unique<Timer>();
+        // _timer = std::make_unique<Timer>();
     }
 }
 
@@ -303,8 +302,8 @@ void _TapGesture::handleEvent(const std::shared_ptr<PointerEvent>& event) {
 }
 
 void _TapGesture::stopTrackingPointer(const PointerRoute& route) {
-    _timer.reset();
-    _TapTracker::stopTrackingPointer(route);
+    // _timer.reset();
+    // _TapTracker::stopTrackingPointer(route);
 }
 
 void _TapGesture::accept() {
@@ -570,18 +569,18 @@ void SerialTapGestureRecognizer::_stopTrackingPointer(const std::shared_ptr<_Tap
 }
 
 void SerialTapGestureRecognizer::_startSerialTapTimer() {
-    if (!_serialTapTimer) {
-       // TODO Timer need to be implemented
-       // _serialTapTimer ??= Timer(kDoubleTapTimeout, _reset);
-    }
+    // if (!_serialTapTimer) {
+    //    // TODO Timer need to be implemented
+    //    // _serialTapTimer ??= Timer(kDoubleTapTimeout, _reset);
+    // }
 }
 
 void SerialTapGestureRecognizer::_stopSerialTapTimer() {
-    if (_serialTapTimer) {
-        // TODO cancel timer
-        // _serialTapTimer->cancel();
-        _serialTapTimer = nullptr;
-    }
+    // if (_serialTapTimer) {
+    //     // TODO cancel timer
+    //     // _serialTapTimer->cancel();
+    //     _serialTapTimer = nullptr;
+    // }
 }
 
 void SerialTapGestureRecognizer::_checkUp(const std::shared_ptr<PointerUpEvent>& event, const std::shared_ptr<_TapTracker>& tracker) {

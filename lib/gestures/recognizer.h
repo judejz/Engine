@@ -207,7 +207,7 @@ protected:
 
 private:
     bool _gestureAccepted = false;
-    std::shared_ptr<Timer> _timer;
+    std::shared_ptr<FakeTimer> _timer;
 };
 } // namespace keels
 #endif // FLUTTER_LIB_GESTURES_RECOGNIZER_H_

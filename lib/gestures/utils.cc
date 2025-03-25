@@ -94,11 +94,13 @@ void FakeAsync::scheduleMicrotask(std::function<void()> microtask) {
     _microtasks.push(microtask);
 }
 
-void FakeAsync::scheduleTimer(Duration duration, std::function<void()> callback,
-                              bool isPeriodic) {
+std::shared_ptr<FakeTimer>
+FakeAsync::scheduleTimer(Duration duration, std::function<void()> callback,
+                         bool isPeriodic) {
     auto timer =
         std::make_shared<FakeTimer>(duration, callback, isPeriodic, _elapsed);
     _timers.insert(timer);
+    return timer;
 }
 
 void FakeAsync::fireTimersWhile(

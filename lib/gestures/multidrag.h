@@ -294,8 +294,8 @@ class _DelayedPointerState : public MultiDragPointerState {
   void dispose() override;
 
  private:
-  std::unique_ptr<Timer> _timer;
-  GestureMultiDragStartCallback _starter;
+     std::shared_ptr<FakeTimer> _timer;
+     GestureMultiDragStartCallback _starter;
 };
 
 // Recognizes movement both horizontally and vertically on a per-pointer basis

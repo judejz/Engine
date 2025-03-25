@@ -102,7 +102,7 @@ private:
     void _checkUp(int64_t buttons);
     void _checkCancel();
 
-    std::unique_ptr<Timer> _doubleTapTimer;
+    std::shared_ptr<FakeTimer> _doubleTapTimer;
     std::shared_ptr<_TapTracker> _firstTap;
     std::unordered_map<int64_t, std::shared_ptr<_TapTracker>> _trackers;
 };
@@ -126,7 +126,7 @@ private:
 
     std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer;
     bool _wonArena = false;
-    std::unique_ptr<Timer> _timer;
+    std::shared_ptr<FakeTimer> _timer;
     OffsetPair _lastPosition;
     std::unique_ptr<OffsetPair> _finalPosition;
 };

@@ -529,8 +529,8 @@ TEST_F(TapTest, TimeoutDoesNotCancelTap) {
     tester.route(down1);
     EXPECT_FALSE(tapRecognized);
 
-    std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
+    tester.elapse(Duration(std::chrono::milliseconds(500)));
     EXPECT_FALSE(tapRecognized);
     tester.route(up1);
     EXPECT_TRUE(tapRecognized);
@@ -605,7 +605,7 @@ TEST_F(TapTest, ShouldTriggerOnReleaseOfHeldArena) {
     EXPECT_FALSE(tapRecognized);
 
     entry->resolve(GestureDisposition::rejected);
-    tester.async_flushMicrotasks();
+    FakeAsync::getInstance().flushMicrotasks();
     EXPECT_TRUE(tapRecognized);
 
     tap.dispose();
@@ -781,8 +781,8 @@ TEST_F(TapTest, PointerCancelEventCancelsTap) {
 
     // Simulate elapsing time
     // tester.async.elapse(std::chrono::milliseconds(5000));
-    std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
+    tester.elapse(Duration(std::chrono::milliseconds(500)));
     EXPECT_EQ(recognized.size() == 1, true);
     EXPECT_EQ(recognized[0], "down");
 
@@ -824,7 +824,7 @@ TEST_F(TapTest, PointerCancelEventAfterExceedingDeadlineCancelsTap) {
     // // tester.async.elapse(std::chrono::milliseconds(1000));
     // // TODO: implement mutli thread testing
     // std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(1000)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "down");
     // tester.route(cancel);
@@ -916,7 +916,7 @@ TEST_F(TapTest, NonPrimaryPointersDoesNotTriggerTimeout) {
 
     // // tester.async.elapse(std::chrono::milliseconds(200));
     // std::this_thread::sleep_for((std::chrono::milliseconds(200)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(200)));
     // EXPECT_TRUE(recognized.empty());
 
     // std::shared_ptr<PointerUpEvent> up2 =
@@ -1001,8 +1001,8 @@ TEST_F(TapTest, ChangingButtonsBeforeTapDownShouldNotPreventTheNextTap) {
         createSimulatedPointerUpEvent(2, 31.0, 29.0);
     tap.addPointer(down2);
     tester.closeArena(2);
-    std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
+    tester.elapse(Duration(std::chrono::milliseconds(1000)));
     tester.route(up2);
     EXPECT_EQ(recognized.size() == 2, true);
     EXPECT_EQ(recognized[0], "down");
@@ -1038,8 +1038,8 @@ TEST_F(TapTest, ChangingButtonsAfterTapDownShouldCancelGestureAndSendCancel) {
     GestureTester tester;
     tester.closeArena(1);
     EXPECT_TRUE(recognized.empty());
-    std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
+    tester.elapse(Duration(std::chrono::milliseconds(1000)));
     EXPECT_EQ(recognized.size() == 1, true);
     EXPECT_EQ(recognized[0], "down");
     tester.route(move1lr);
@@ -1088,8 +1088,8 @@ TEST_F(TapTest, ChangingButtonsAfterTapDownShouldNotPreventTheNextTap) {
     tap.addPointer(down1);
     GestureTester tester;
     tester.closeArena(1);
-    std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
+    tester.elapse(Duration(std::chrono::milliseconds(1000)));
     tester.route(move1lr);
     tester.route(move1r);
     tester.route(up1);
@@ -1100,8 +1100,8 @@ TEST_F(TapTest, ChangingButtonsAfterTapDownShouldNotPreventTheNextTap) {
 
     tap.addPointer(down2);
     tester.closeArena(2);
-    std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
-    tester.async_flushMicrotasks();
+    // std::this_thread::sleep_for((std::chrono::milliseconds(1000)));
+    tester.elapse(Duration(std::chrono::milliseconds(1000)));
     tester.route(up2);
     GestureBinding::getInstance().gestureArena.sweep(2);
     EXPECT_EQ(recognized.size() == 4, true);
@@ -1327,24 +1327,24 @@ TEST_F(TapTest,
         // std::shared_ptr<PointerUpEvent> up1 =
         //     createSimulatedPointerUpEvent(1, 11.0, 9.0);
 
-        // // TOFIX
-        // primary.addPointer(down1);
-        // primary2.addPointer(down1);
-        // GestureTester tester;
-        // tester.closeArena(1);
-        // tester.route(down1);
-        // EXPECT_EQ(recognized.size() == 0, true);
-        // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-        // tester.async_flushMicrotasks();
-        // EXPECT_EQ(recognized.size() == 2, true);
-        // EXPECT_EQ(recognized[0], "primaryDown");
-        // EXPECT_EQ(recognized[1], "primary2Down");
+    // // TOFIX
+    // primary.addPointer(down1);
+    // primary2.addPointer(down1);
+    // GestureTester tester;
+    // tester.closeArena(1);
+    // tester.route(down1);
+    // EXPECT_EQ(recognized.size() == 0, true);
+    // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
+    // tester.elapse();
+    // EXPECT_EQ(recognized.size() == 2, true);
+    // EXPECT_EQ(recognized[0], "primaryDown");
+    // EXPECT_EQ(recognized[1], "primary2Down");
 
-        // primary.dispose();
-        // primary2.dispose();
-        // secondary.dispose();
-        // tertiary.dispose();
-        // recognized.clear();
+    // primary.dispose();
+    // primary2.dispose();
+    // secondary.dispose();
+    // tertiary.dispose();
+    // recognized.clear();
 }
 
 TEST_F(TapTest, PrimaryTapShouldTriggerPrimaryCallbacks) {
@@ -1392,7 +1392,7 @@ TEST_F(TapTest, PrimaryTapShouldTriggerPrimaryCallbacks) {
     // tester.closeArena(1);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "primaryDown");
     // recognized.clear();
@@ -1452,7 +1452,7 @@ TEST_F(TapTest, PrimaryTapCancelTriggerPrimaryCallbacks) {
     // tester.closeArena(1);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "primaryDown");
     // recognized.clear();
@@ -1513,7 +1513,7 @@ TEST_F(TapTest, SecondaryTapShouldTriggerSecondaryCallbacks) {
     // tester.closeArena(5);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "secondaryDown");
     // recognized.clear();
@@ -1572,7 +1572,7 @@ TEST_F(TapTest, TertiaryTapShouldTriggerTertiaryCallbacks) {
     // tester.closeArena(6);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "tertiaryDown");
     // recognized.clear();
@@ -1631,7 +1631,7 @@ TEST_F(TapTest, ASecondaryTapCancelShouldTriggerSecondaryCallbacks) {
     // tester.closeArena(5);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "secondaryDown");
     // recognized.clear();
@@ -1690,7 +1690,7 @@ TEST_F(TapTest, ATertiaryTapCancelShouldTriggerTertiaryCallbacks) {
     // tester.closeArena(6);
     // EXPECT_TRUE(recognized.empty());
     // std::this_thread::sleep_for((std::chrono::milliseconds(500)));
-    // tester.async_flushMicrotasks();
+    // tester.elapse(Duration(std::chrono::milliseconds(500)));
     // EXPECT_EQ(recognized.size() == 1, true);
     // EXPECT_EQ(recognized[0], "tertiaryDown");
     // recognized.clear();

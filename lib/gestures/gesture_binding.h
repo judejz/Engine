@@ -96,7 +96,7 @@ private:
     _HandleSampleTimeChangedCallback _handleSampleTimeChanged;
 
     // Timer used to schedule resampling.
-    std::unique_ptr<Timer> _timer = std::make_unique<Timer>();
+    std::shared_ptr<FakeTimer> _timer = nullptr;
 
     // Interval used for sampling.
     Duration _samplingInterval;
