@@ -28,8 +28,6 @@ protected:
     virtual T transformInternal(double t) const = 0;
 };
 
-class FlippedCurve;
-
 // Base class for 1D animation curves, inherits from ParametricCurve<double>
 class Curve : public ParametricCurve<double> {
 public:
@@ -45,6 +43,16 @@ public:
 protected:
     // Abstract method to be implemented by subclasses for curve calculation
     double transformInternal(double t) const override;
+};
+
+class Linear;
+class Cubic;
+
+// TODO: Define more static Curve object instances.
+class Curves {
+public:
+    static const Linear _Linear_;
+    static const Cubic ease;
 };
 
 // Flipped curve class
@@ -124,7 +132,7 @@ private:
 // Interval curve class
 class Interval : public Curve {
 public:
-    Interval(double begin, double end, const Curve& curve = Linear())
+    Interval(double begin, double end, const Curve& curve = Curves::_Linear_)
         : begin_(begin), end_(end), curve_(curve) {}
 
 protected:
@@ -227,11 +235,5 @@ private:
     [[maybe_unused]] double tension_;
 };
 
-// TODO: 有待补充
-class Curves {
-public:
-    static const Linear _Linear_;
-    static const Cubic ease;
-};
 }   // namespace keels
 #endif // CURVES_H
