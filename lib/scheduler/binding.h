@@ -7,7 +7,6 @@
 #include "flutter/lib/base/duration.h"
 
 namespace keels {
-using FrameCallback = std::function<void(const Duration &duration)>;
 
 class _FrameCallbackEntry {
 public:
@@ -40,6 +39,7 @@ public:
     int scheduleFrameCallback(const FrameCallback& callback, bool rescheduling = false);
     void cancelFrameCallbackWithId(int id);
 
+    int getTransientCallbackCount() const;
     bool getHasScheduledFrame() const;
     SchedulerPhase getSchedulerPhase() const;
     bool getFramesEnabled() const;

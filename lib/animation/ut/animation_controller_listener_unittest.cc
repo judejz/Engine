@@ -3,17 +3,9 @@
 #include <functional>
 #include <vector>
 #include <memory>
+#include "test_tickerprovider.h"
 
 namespace keels {
-
-class TestTickerProvider : public TickerProvider {
-public:
-    std::unique_ptr<class Ticker> createTicker(TickerCallback onTick) {
-        printf("TestTickerProvider is called. Do nothing in createRicker.\n");
-        std::function<void(const Duration&)> empty_func{};
-        return std::make_unique<Ticker>(empty_func);
-    }
-};
 
 TEST(AnimationControllerTest, DisposeRemovesListeners) {
     TestTickerProvider testTickProvider = TestTickerProvider();

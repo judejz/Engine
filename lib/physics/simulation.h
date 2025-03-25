@@ -37,7 +37,7 @@ namespace keels {
 class Simulation {
 public:
     // Initializes the [tolerance] field for subclasses.
-    explicit Simulation(Tolerance tolerance = Tolerance());
+    explicit Simulation(Tolerance tolerance = Tolerance::kDefaultTolerance);
 
     virtual ~Simulation() = default;
 

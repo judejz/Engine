@@ -5,6 +5,7 @@
 #include "animation_controller.h"
 #include "animation.h"
 #include "flutter/lib/base/geometry.h"
+#include "test_tickerprovider.h"
 
 
 namespace keels {
@@ -79,15 +80,6 @@ TEST(TweenTest, ChainedEvaluation) {
     
     EXPECT_NEAR(chain.transform(0.5), 0.7, 1e-6);
 }
-
-class TestTickerProvider : public TickerProvider {
-public:
-    std::unique_ptr<class Ticker> createTicker(TickerCallback onTick) {
-        printf("TestTickerProvider is called. Do nothing in createRicker.\n");
-        std::function<void(const Duration&)> empty_func{};
-        return std::make_unique<Ticker>(empty_func);
-    }
-};
 
 TEST(TweenTest, AnimatedEvaluation) {
     Tween<double> tween(0.3, 0.5);

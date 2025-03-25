@@ -41,7 +41,7 @@ void Ticker::Stop(bool canceled) {
     }
 }
 
-void Ticker::Tick(const Duration& timeStamp) {
+void Ticker::Tick(const Duration& timeStamp) {      // callback function stored by _transientCallbacks
     assert(isTicking());
     assert(getScheduled());
     animationID = std::nullopt;
@@ -52,7 +52,6 @@ void Ticker::Tick(const Duration& timeStamp) {
 
     auto elapsed = timeStamp - start_time_.value();
     on_tick_(elapsed);
-
     if (shouldScheduleTick()) {
         scheduleTick(true);
     }
