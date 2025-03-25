@@ -178,9 +178,9 @@ class TestImageProvider : public ImageProvider<TestImageProvider> {
   std::shared_ptr<ImageStreamCompleter> loadImage(const TestImageProvider& key,
                                                   DecodeCB decode) override {
     return std::make_shared<OneFrameImageStreamCompleter>(
-        [this, decode](std::function<Error(ImageInfo)> callback) {
+        [this, decode](std::function<void(ImageInfo)> callback) {
           ImageInfo imageInfo(image_);
-          return callback(imageInfo);
+          callback(imageInfo);
         });
   };
   const std::shared_ptr<Image>& image_;

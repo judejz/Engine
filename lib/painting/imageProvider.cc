@@ -108,7 +108,7 @@ std::future<std::shared_ptr<ImageStream>> ImageProvider<T>::resolve(const ImageC
         [&stream, this, &configuration](const T& key, ImageErrorListener error_handler) {
             resolveStreamForKey(configuration, stream, key, error_handler);
         },
-        [&stream](const T* key, Error::Code exception, const std::string& stack) -> std::future<void> {
+        [&stream](const T* key, const std::string& exception, std::optional<std::string> stack) -> std::future<void> {
             auto collector = [&]() -> std::vector<DiagnosticsNode> {
                 return {
                     // DiagnosticsProperty<ImageProvider<T>>("Image provider", this),
@@ -142,7 +142,7 @@ std::future<std::optional<ImageCacheStatus>> ImageProvider<T>::obtainCacheStatus
         [&](const T& key, ImageErrorListener inner_handle_error) mutable {
             promise.set_value(PaintingBinding::instance().imageCache()->statusForKey(key.toString()));
         },
-        [&](const T* key, Error::Code exception, const std::string& stack) mutable -> std::future<void> {
+        [&](const T* key, const std::string& exception, std::optional<std::string> stack) mutable -> std::future<void> {
             if (handle_error.has_value()) {
                 (*handle_error)(exception, stack);
             } else {
@@ -155,7 +155,7 @@ std::future<std::optional<ImageCacheStatus>> ImageProvider<T>::obtainCacheStatus
                 };
                 // FlutterError::reportError(FlutterErrorDetails(
                 //     "while checking the cache location of an image", collector, exception, stack));
-                std::cerr << "while checking the cache location of an image, error occurred code: " << static_cast<int64_t>(exception) << std::endl; 
+                std::cerr << "while checking the cache location of an image, error occurred code: " << exception << std::endl; 
             }
             promise.set_value(std::nullopt);
             return CapsuleFuture::PostTask([]() {});
