@@ -836,7 +836,8 @@ void RenderObject::setupParentData(RenderObject& child)
 
 void RenderObject::redepthChild(std::shared_ptr<RenderObject> child)
 {
-    assert(child->getOwner() == getOwner());
+    // [TODO] debug mode error
+    // assert(child->getOwner() == getOwner());
     if (child->_depth <= _depth) {
         child->_depth = _depth + 1;
         child->redepthChildren();

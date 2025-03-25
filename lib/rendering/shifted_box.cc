@@ -175,20 +175,20 @@ void RenderPadding::performLayout() {
     _resolve();
     assert(_resolvedPadding != nullptr);
     if (_child == nullptr) {
-        _size = constraints->constrain(Size(
+        setSize(constraints->constrain(Size(
             _resolvedPadding->left() + _resolvedPadding->right(),
             _resolvedPadding->top() + _resolvedPadding->bottom()
-        ));
+        )));
         return;
     }
     auto innerConstraints = std::make_shared<BoxConstraints>(constraints->deflate(*_resolvedPadding));
     _child->layout(innerConstraints, true);
     auto childParentData = std::static_pointer_cast<BoxParentData>(_child->parentData);
     childParentData->offset = Offset(_resolvedPadding->left(), _resolvedPadding->top());
-    _size = constraints->constrain(Size(
+    setSize(constraints->constrain(Size(
         _resolvedPadding->left() + _child->getSize().width() + _resolvedPadding->right(),
         _resolvedPadding->top() + _child->getSize().height() + _resolvedPadding->bottom()
-    ));
+    )));
 }
 
 // [TODO] debugPaintSize in object.h
@@ -476,13 +476,13 @@ void RenderConstraintsTransformBox::performLayout() {
         assert(childConstraints.isNormalized());
         _childConstraints = childConstraints;
         child->layout(std::make_shared<BoxConstraints>(childConstraints), true);
-        _size = constraints->constrain(child->getSize());
+        setSize(constraints->constrain(child->getSize()));
         alignChild();
         auto childParentData = std::static_pointer_cast<const BoxParentData>(child->parentData);
-        _overflowContainerRect = Offset::zero & _size.value();
+        _overflowContainerRect = Offset::zero & getSize();
         _overflowChildRect = childParentData->offset & child->getSize();
     } else {
-        _size = constraints->smallest();
+        setSize(constraints->smallest());
         _overflowContainerRect = Rect::zero;
         _overflowChildRect = Rect::zero;
     }
@@ -490,7 +490,7 @@ void RenderConstraintsTransformBox::performLayout() {
 }
 
 void RenderConstraintsTransformBox::paint(PaintingContext& context, const Offset& offset) {
-    if (!_child || _size->isEmpty()) {
+    if (!_child || getSize().isEmpty()) {
         return;
     }
 
@@ -502,7 +502,7 @@ void RenderConstraintsTransformBox::paint(PaintingContext& context, const Offset
     _clipRectLayer.setLayer(context.pushClipRect(
         needsCompositing(),
         offset,
-        Offset::zero & _size.value(),
+        Offset::zero & getSize(),
         [this](PaintingContext& ctx, const Offset& off) {
             RenderAligningShiftedBox::paint(ctx, off);
         },
