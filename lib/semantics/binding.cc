@@ -47,6 +47,14 @@ namespace keels {
         accessibilityFeatures_ = AccessibilityFeatures(0);
     }
 
+    bool SemanticsBinding::getDisableAnimations() {
+        bool value = getAccessibilityFeatures().disableAnimations();
+        if (debugSemanticsDisableAnimations.has_value()) {
+            value = debugSemanticsDisableAnimations.value();
+        }
+        return value;
+    }
+
     bool SemanticsBinding::semanticsEnabled() const {
         if (semanticsEnabledFlag_ != (outstandingHandles_ > 0)) {
             std::cerr << "Assertion failed: semanticsEnabled inconsistency" << std::endl;

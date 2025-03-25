@@ -16,6 +16,7 @@
 #include "flutter/lib/physics/spring_simulation.h"
 #include "flutter/lib/physics/tolerance.h"
 #include "flutter/lib/base/duration.h"
+#include "flutter/lib/semantics/binding.h"
 
 namespace keels {
 
@@ -67,12 +68,12 @@ public:
     // Control methods
     std::shared_ptr<TickerFuture> forward(double from = std::numeric_limits<double>::quiet_NaN());
     std::shared_ptr<TickerFuture> reverse(double from = std::numeric_limits<double>::quiet_NaN());
-    std::shared_ptr<TickerFuture> animateTo(double target, const std::optional<Duration>& duration, const Curve& curve = Linear());
-    std::shared_ptr<TickerFuture> animateBack(double target, const std::optional<Duration>& duration, const Curve& curve = Linear());
-    std::shared_ptr<TickerFuture> repeat(double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), bool reverse = false, const Duration& period = Duration(0));
+    std::shared_ptr<TickerFuture> animateTo(double target, const std::optional<Duration>& duration = std::nullopt, const Curve& curve = Curves::_Linear_);
+    std::shared_ptr<TickerFuture> animateBack(double target, const std::optional<Duration>& duration = std::nullopt, const Curve& curve = Curves::_Linear_);
+    std::shared_ptr<TickerFuture> repeat(bool reverse = false, double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), const Duration& period = Duration(0));
     std::shared_ptr<TickerFuture> fling(double velocity = 1.0, const SpringDescription& springDescription = SpringDescription(), std::optional<AnimationBehavior> animationBehavior = std::nullopt);
     std::shared_ptr<TickerFuture> animateWith(std::unique_ptr<Simulation> simulation);
-    std::shared_ptr<TickerFuture> animateToInternal(double target, const std::optional<Duration>& duration, const Curve& curve);
+    std::shared_ptr<TickerFuture> animateToInternal(double target, const std::optional<Duration>& duration, const Curve& curve = Curves::_Linear_);
     std::shared_ptr<TickerFuture> startSimulation(std::unique_ptr<Simulation> simulation);
 
     // TODO: resync used by rendering module
@@ -133,7 +134,7 @@ public:
     bool isDone(double timeInSeconds) override;
 
 private:
-    const double durationInSeconds;
+    const int64_t durationInMicroseconds;
     const double begin;
     const double end;
     const Curve& curve;

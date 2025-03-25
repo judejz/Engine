@@ -116,6 +116,10 @@ void SchedulerBinding::cancelFrameCallbackWithId(int id) {
     _removedIds.insert(id);
 }
 
+int SchedulerBinding::getTransientCallbackCount() const {
+    return _transientCallbacks.size();
+}
+
 bool SchedulerBinding::getHasScheduledFrame() const {
     return _hasScheduledFrame;
 }
@@ -208,7 +212,9 @@ Duration SchedulerBinding::_adjustForEpoch(const Duration& rawTimeStamp) {
  
 void SchedulerBinding::handleBeginFrame(const Duration& rawTimeStamp) {
     // [TODO] _frameTimelineTask?.start('Frame');
-    _firstRawTimeStampInEpoch = _firstRawTimeStampInEpoch.isValid() ? _firstRawTimeStampInEpoch : rawTimeStamp;
+    if (!_firstRawTimeStampInEpoch.isValid()) {
+        _firstRawTimeStampInEpoch = rawTimeStamp;
+    }
     _currentFrameTimeStamp = _adjustForEpoch(rawTimeStamp.isValid() ? rawTimeStamp : _lastRawTimeStamp);
     if (rawTimeStamp.isValid()) {
         _lastRawTimeStamp = rawTimeStamp;
@@ -243,7 +249,7 @@ void SchedulerBinding::handleBeginFrame(const Duration& rawTimeStamp) {
         auto callbacks = _transientCallbacks;
         _transientCallbacks.clear();
         for (const auto& [id, callback] : callbacks) {
-            if (_removedIds.find(id) != _removedIds.end()) {
+            if (_removedIds.find(id) == _removedIds.end()) {    // if not find in _removeIds then invoke
                 _invokeFrameCallback(callback.callback_, _currentFrameTimeStamp, callback.debugStack_);
             }
         }

@@ -64,6 +64,10 @@ class Linear : public Curve {
 public:
     Linear() = default;
 
+    std::string toString() const override {
+        return "Linear";
+    }
+
 protected:
     double transformInternal(double t) const override;
 };
@@ -226,6 +230,7 @@ private:
 // TODO: 有待补充
 class Curves {
 public:
+    static const Linear _Linear_;
     static const Cubic ease;
 };
 }   // namespace keels

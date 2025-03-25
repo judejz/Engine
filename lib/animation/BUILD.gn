@@ -31,6 +31,7 @@ source_set("animation") {
     "//flutter/lib/ui",
     "//flutter/lib/base:base",
     "//flutter/lib/physics:physics",
+    "//flutter/lib/semantics:semantics",
     "//flutter/lib/scheduler:scheduler"
   ]
 
@@ -60,8 +61,9 @@ if (enable_unittests) {
     testonly = true
 
     sources = [
+      "ut/test_tickerprovider.h",
       "ut/animation_controller_listener_unittest.cc",
-      #"ut/animation_controller_unittest.cc",
+      "ut/animation_controller_unittest.cc",
       "ut/animation_from_listener_unittest.cc",
       #"ut/animation_sheet_unittest.cc",
       "ut/animation_style_unittest.cc",

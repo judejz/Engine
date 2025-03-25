@@ -1,6 +1,7 @@
 // animation_controller.cpp
 #include "animation_controller.h"
 #include <algorithm>
+#include <iostream>
 #include "flutter/lib/base/clamp.h"
 
 namespace keels {
@@ -54,11 +55,11 @@ AnimationStatus AnimationController::getStatus() const {
 }
 
 bool AnimationController::isAnimating() const {
-    return !ticker && ticker->isActive();
+    return ticker && ticker->isActive();
 }
 
 double AnimationController::getVelocity() const {
-    if (!isAnimating() || !lastElapsedDuration.has_value()) {
+    if (!isAnimating()) {
       return 0.0;
     }
     return simulation->dx((double)lastElapsedDuration.value().inMicroseconds() / (double)1e6 );
@@ -119,7 +120,7 @@ void AnimationController::directionSetter(AnimationDirection direction_) {
     checkStatusChanged();
 }
 
-void AnimationController::tick(Duration elapsed) {
+void AnimationController::tick(Duration elapsed) {      // on_tick called by Ticker::Tick(const Duration& timeStamp)
     if (!simulation) return;
     double elapsedInSeconds = (double)elapsed.inMicroseconds() / (double)1e6;
     lastElapsedDuration = elapsed;
@@ -169,7 +170,7 @@ std::shared_ptr<TickerFuture> AnimationController::forward(double from) {
     if (!std::isnan(from)) {
         setValue(from);
     }
-    return animateToInternal(upperBound, std::nullopt, Linear());
+    return animateToInternal(upperBound, std::nullopt);
 }
 
 std::shared_ptr<TickerFuture> AnimationController::reverse(double from) {
@@ -181,7 +182,7 @@ std::shared_ptr<TickerFuture> AnimationController::reverse(double from) {
     if (!std::isnan(from)) {
         setValue(from);
     }
-    return animateToInternal(lowerBound, std::nullopt, Linear());
+    return animateToInternal(lowerBound, std::nullopt);
 }
 
 std::shared_ptr<TickerFuture> AnimationController::animateTo(double target, const std::optional<Duration>& duration_, const Curve& curve) {
@@ -204,7 +205,7 @@ std::shared_ptr<TickerFuture> AnimationController::animateBack(double target, co
     return animateToInternal(target, duration_, curve);
 }
 
-std::shared_ptr<TickerFuture> AnimationController::repeat(double min_, double max_, bool reverse, const Duration& period) {
+std::shared_ptr<TickerFuture> AnimationController::repeat(bool reverse, double min_, double max_, const Duration& period) {
     double min, max;
     if (std::isnan(min_)) min = lowerBound;
     else min = min_;
@@ -231,20 +232,20 @@ std::shared_ptr<TickerFuture> AnimationController::fling(double velocity, const 
                                    : upperBound + kFlingTolerance.getDistance();
     
     AnimationBehavior currentBehavior = animationBehavior.has_value() ? animationBehavior.value() : behavior;
-    // Todo: SemanticsBinding
+    // Todo: Now, multiple Binding::getInstance() will cause error in BindingBase::initServiceExtensions().
     // double scale = [&] {  
-    //     if (behavior == AnimationBehavior::Normal &&  
-    //         SemanticsBinding::instance().disableAnimations) {  
+    //     if (currentBehavior == AnimationBehavior::Normal &&  
+    //         SemanticsBinding::getInstance().getDisableAnimations()) {  
     //         return 200.0;  
-    //     } else if (behavior == AnimationBehavior::Normal ||  
-    //                 behavior == AnimationBehavior::Preserve) {  
+    //     } else if (currentBehavior == AnimationBehavior::Normal ||  
+    //                 currentBehavior == AnimationBehavior::Preserve) {  
     //         return 1.0;  
     //     }
     //     assert(false);  
-    //     return 0.0;  
-    //     }()
-    double scale = (currentBehavior == AnimationBehavior::Normal) 
-                   ? 200.0 : 1.0;
+    //     return 1.0;  
+    //     }();
+    double scale = (currentBehavior == AnimationBehavior::Normal || currentBehavior == AnimationBehavior::Preserve) 
+                   ? 1.0 : 200.0;
     
     SpringDescription springDescription = springDescription_;
     auto simulation = std::make_unique<SpringSimulation>(
@@ -268,11 +269,18 @@ std::shared_ptr<TickerFuture> AnimationController::animateWith(std::unique_ptr<S
 
 
 std::shared_ptr<TickerFuture> AnimationController::animateToInternal(double target, const std::optional<Duration>& duration_, const Curve& curve) {
-    // TODO: SemanticsBinding
-    // double scale = (behavior == AnimationBehavior::Normal && SemanticsBinding::instance().disableAnimations())
-    //                ? 0.05 : 1.0;
-    double scale = (behavior == AnimationBehavior::Normal)
-                   ? 0.05 : 1.0;
+    // Todo: Now, multiple Binding::getInstance() will cause error in BindingBase::initServiceExtensions().
+    // double scale = [&] {
+    //     if (behavior == AnimationBehavior::Normal && SemanticsBinding::getInstance().getDisableAnimations()) {
+    //         return 0.05;
+    //     } else if (behavior == AnimationBehavior::Normal || behavior == AnimationBehavior::Preserve) {
+    //         return 1.0;
+    //     }
+    //     assert(false);
+    //     return 1.0;
+    //     }();
+    double scale = (behavior == AnimationBehavior::Normal || behavior == AnimationBehavior::Preserve)
+                   ? 1.0 : 0.05;
 
     std::optional<Duration> simulationDuration = duration_;
     if (simulationDuration == std::nullopt) {
@@ -327,7 +335,7 @@ InterpolationSimulation::InterpolationSimulation(
     const Curve& curve_,
     double scale_)
     : Simulation(),
-      durationInSeconds(((double)(duration_.inMicroseconds()) * scale_) / (double)1e6),
+      durationInMicroseconds(std::round(duration_.inMicroseconds() * scale_)),
       begin(begin_),
       end(end_),
       curve(curve_)
@@ -336,7 +344,7 @@ InterpolationSimulation::InterpolationSimulation(
 }
 
 double InterpolationSimulation::x(double timeInSeconds) {
-    const double t = clampDouble(timeInSeconds / durationInSeconds, 0.0, 1.0);
+    const double t = clampDouble(timeInSeconds * 1e6 / durationInMicroseconds, 0.0, 1.0);
     
     if (t <= 0.0) {
         return begin;
@@ -355,7 +363,7 @@ double InterpolationSimulation::dx(double timeInSeconds) {
 }
 
 bool InterpolationSimulation::isDone(double timeInSeconds) {
-    return timeInSeconds > durationInSeconds;
+    return timeInSeconds * 1e6 >= durationInMicroseconds;
 }
 
 RepeatingSimulation::RepeatingSimulation(

@@ -28,6 +28,7 @@ source_set("semantics") {
   }
 
   sources = [
+    "debug.h",
     "binding.h",
     "binding.cc",
     "semantics.h",
