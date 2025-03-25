@@ -996,4 +996,60 @@ TEST(TextStyleTest, background_and_backgroundColor_combos) {
   //           blue);
 }
 
+TEST(TextStyleTest, strut_textScaler) {
+  TextStyle style0 = TextStyle(true, std::nullopt, std::nullopt, 10);
+  ParagraphStyle paragraphStyle0 = style0.getParagraphStyle(
+      std::nullopt, TextDirection::UNSET, TextScaler::linear(2.5));
+
+  TextStyle style1 = TextStyle(true, std::nullopt, std::nullopt, 25);
+  ParagraphStyle paragraphStyle1 = style1.getParagraphStyle();
+
+  EXPECT_EQ(paragraphStyle0, paragraphStyle1);
+}
+
+TEST(TextStyleTest, applyTests) {
+  TextStyle style = TextStyle(
+      true, std::nullopt, std::nullopt, 10, std::nullopt, FontStyle::NORMAL,
+      std::nullopt, std::nullopt, TextBaseline::ALPHABETIC, std::nullopt,
+      TextLeadingDistribution::EVEN, std::nullopt, std::nullopt, std::nullopt,
+      std::vector<UIShadow>(), std::vector<FontFeature>(),
+      std::vector<FontVariation>());
+
+  EXPECT_EQ(style.apply().getShadows(), std::vector<UIShadow>{});
+  EXPECT_EQ(
+      style
+          .apply(std::nullopt, std::nullopt, std::nullopt, std::nullopt,
+                 std::nullopt, 1.0, 0.0, std::nullopt, std::nullopt, 1.0, 0.0,
+                 0, std::nullopt, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, std::nullopt,
+                 std::nullopt, std::nullopt,
+                 //  std::vector<UIShadow>{UIShadow(
+                 //      std::make_shared<Color>(UIShadow::_kColorDefault),
+                 //      Offset::zero, 2.0)},
+                 std::vector<UIShadow>{UIShadow()}, std::nullopt, std::nullopt,
+                 std::nullopt, std::nullopt)
+          .getShadows(),
+      std::vector<UIShadow>{
+          // UIShadow(std::make_shared<Color>(UIShadow::_kColorDefault),
+          //          Offset::zero, 2.0)});
+          UIShadow()});
+  // EXPECT_EQ(style.apply().getFontStyle(), FontStyle::Normal);
+  // EXPECT_EQ(style.apply(FontStyle::Italic).getFontStyle(),
+  // FontStyle::Italic); EXPECT_EQ(style.apply().getLocale(), std::nullopt);
+  // EXPECT_EQ(style.apply(Locale::fromSubtags("es")).getLocale(),
+  // Locale::fromSubtags("es")); EXPECT_EQ(style.apply().getFontFeatures(),
+  // std::vector<FontFeature>{});
+  // EXPECT_EQ(style.apply({FontFeature::enable("test")}).getFontFeatures(),
+  // std::vector<FontFeature>{FontFeature::enable("test")});
+  // EXPECT_EQ(style.apply().getFontVariations(), std::vector<FontVariation>{});
+  // EXPECT_EQ(style.apply({FontVariation("test", 100.0)}).getFontVariations(),
+  // std::vector<FontVariation>{FontVariation("test", 100.0)});
+  // EXPECT_EQ(style.apply().getTextBaseline(), TextBaseline::Alphabetic);
+  // EXPECT_EQ(style.apply(TextBaseline::Ideographic).getTextBaseline(),
+  // TextBaseline::Ideographic);
+  // EXPECT_EQ(style.apply().getLeadingDistribution(),
+  // TextLeadingDistribution::Even); EXPECT_EQ(
+  //   style.apply(TextLeadingDistribution::Proportional).getLeadingDistribution(),
+  //   TextLeadingDistribution::Proportional,
+  // );
+}
 }  // namespace keels

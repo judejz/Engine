@@ -64,7 +64,11 @@ TextStyle::TextStyle(std::optional<bool> inherit,
     this->fontFamily =
         "packages/" + package.value() + "/" + fontFamily.value_or("");
   }
-
+  if (shadows){
+    std::cout << "1shadows is valid" << std::endl;
+  }else{
+    std::cout << "1shadows is not valid" << std::endl;
+  }
   assert(!(color.has_value() && foreground.has_value()) &&
          "Font color and foreground cannot both be provided");
   assert(!(backgroundColor.has_value() && background.has_value()) &&
@@ -421,6 +425,12 @@ TextStyle TextStyle::apply(
   std::optional<std::string> modifiedDebugLabel;
   if (debugLabel) {
     modifiedDebugLabel = "(" + *debugLabel + ").apply";
+  }
+
+  if (shadows){
+    std::cout << "shadows is valid" << std::endl;
+  }else{
+    std::cout << "shadows is not valid" << std::endl;
   }
 
   return TextStyle(
