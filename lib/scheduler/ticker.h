@@ -80,7 +80,7 @@ public:
             future_ = std::make_shared<TickerFuture>();
         }
 
-    ~Ticker() {
+    virtual ~Ticker() {
         dispose(); // Cancel the ticker on destruction
     }
 
@@ -106,7 +106,7 @@ public:
         return false;
     }
     /// Disposes of the ticker.
-    void dispose();
+    virtual void dispose();
 
     std::shared_ptr<TickerFuture> future_;
 

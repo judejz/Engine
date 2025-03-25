@@ -181,6 +181,21 @@ void ScrollPositionWithSingleContext::pointerScroll(double delta) {
     }
 }
 
+std::shared_ptr<Drag> ScrollPositionWithSingleContext::drag(DragStartDetails details, VoidCallback dragCancelCallback) {
+    auto scrollDragController = std::make_shared<ScrollDragController>(
+        *this,
+        details,
+        dragCancelCallback,
+        physics->carriedMomentum(_heldPreviousVelocity),
+        physics->getDragStartDistanceMotionThreshold()
+    );
+    auto drag = std::static_pointer_cast<Drag>(scrollDragController);
+    beginActivity(std::static_pointer_cast<ScrollActivity>(std::make_shared<DragScrollActivity>(this, scrollDragController)));
+    assert(_currentDrag == nullptr);
+    _currentDrag = scrollDragController;
+    return drag;
+}
+
 void ScrollPositionWithSingleContext::dispose() {
     // [TODO] depend on ScrollDragController
     // if (_currentDrag) {

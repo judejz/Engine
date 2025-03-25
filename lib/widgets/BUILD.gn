@@ -27,6 +27,13 @@ source_set("widgets") {
     "scroll_position_with_single_context.cc",
     "scroll_activity.h",
     "scroll_activity.cc",
+    "scroll_manager.h",
+    "scroll_manager.cc",
+    "ticker.h",
+    "ticker.cc",
+    "restoration.h",
+    "restoration.cc",
+    "scrollable_helpers.h",
   ]
 
   public_deps = [
