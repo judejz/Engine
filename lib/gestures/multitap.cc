@@ -9,41 +9,39 @@ _CountdownZoned::_CountdownZoned(Duration duration) {
     // TODO: Timer need to be implemented
 }
 
-bool _CountdownZoned::timeout() const {
-    return _timeout;
-}
+bool _CountdownZoned::timeout() const { return _timeout; }
 
-void _CountdownZoned::_onTimeout() {
-    _timeout = true;
-}
+void _CountdownZoned::_onTimeout() { _timeout = true; }
 
 // Implementation of _TapTracker class
-_TapTracker::_TapTracker(const std::shared_ptr<PointerDownEvent>& event,
-                         std::shared_ptr<GestureArenaEntry> entry,
-                         Duration doubleTapMinTime,
-                         const std::optional<DeviceGestureSettings>& gestureSettings)
-    : gestureSettings(gestureSettings),
-      pointer(event->getPointer()),
-      entry(entry),
-      _initialGlobalPosition(event->getPosition()),
+_TapTracker::_TapTracker(
+    const std::shared_ptr<PointerDownEvent> &event,
+    std::shared_ptr<GestureArenaEntry> entry, Duration doubleTapMinTime,
+    const std::optional<DeviceGestureSettings> &gestureSettings)
+    : gestureSettings(gestureSettings), pointer(event->getPointer()),
+      entry(entry), _initialGlobalPosition(event->getPosition()),
       initialButtons(event->getButtons()),
-      _doubleTapMinTimeCountdown(std::make_unique<_CountdownZoned>(doubleTapMinTime)) {}
+      _doubleTapMinTimeCountdown(
+          std::make_unique<_CountdownZoned>(doubleTapMinTime)) {}
 
-void _TapTracker::startTrackingPointer(const PointerRoute& route, std::shared_ptr<Matrix4> transform) {
+void _TapTracker::startTrackingPointer(const PointerRoute &route,
+                                       std::shared_ptr<Matrix4> transform) {
     if (!_isTrackingPointer) {
         _isTrackingPointer = true;
-        GestureBinding::getInstance().pointerRouter.addRoute(pointer, route, transform);
+        GestureBinding::getInstance().pointerRouter.addRoute(pointer, route,
+                                                             transform);
     }
 }
 
-void _TapTracker::stopTrackingPointer(const PointerRoute& route) {
+void _TapTracker::stopTrackingPointer(const PointerRoute &route) {
     if (_isTrackingPointer) {
         _isTrackingPointer = false;
         GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
     }
 }
 
-bool _TapTracker::isWithinGlobalTolerance(const std::shared_ptr<PointerEvent>& event, double tolerance) const {
+bool _TapTracker::isWithinGlobalTolerance(
+    const std::shared_ptr<PointerEvent> &event, double tolerance) const {
     const Offset offset = event->getPosition() - _initialGlobalPosition;
     return offset.distance() <= tolerance;
 }
@@ -57,22 +55,21 @@ bool _TapTracker::hasSameButton(std::shared_ptr<PointerDownEvent> event) const {
 }
 
 // Implementation of DoubleTapGestureRecognizer class
-DoubleTapGestureRecognizer::DoubleTapGestureRecognizer(std::optional<std::string> debugOwner,
-                                                        std::optional<std::set<PointerDeviceKind>> supportedDevices,
-                                                        std::optional<AllowedButtonsFilter> allowedButtonsFilter)
+DoubleTapGestureRecognizer::DoubleTapGestureRecognizer(
+    std::optional<std::string> debugOwner,
+    std::optional<std::set<PointerDeviceKind>> supportedDevices,
+    std::optional<AllowedButtonsFilter> allowedButtonsFilter)
     : GestureRecognizer(
-        debugOwner,
-        supportedDevices,
-        allowedButtonsFilter.value_or(_defaultButtonAcceptBehavior)),
-        _route([this](const std::shared_ptr<PointerEvent> event){ 
-            this->_handleEvent(event); 
-        }){}
+          debugOwner, supportedDevices,
+          allowedButtonsFilter.value_or(_defaultButtonAcceptBehavior)),
+      _route([this](const std::shared_ptr<PointerEvent> event) {
+          this->_handleEvent(event);
+      }) {}
 
 bool DoubleTapGestureRecognizer::isPointerAllowed(
     std::shared_ptr<PointerDownEvent> &event) {
     if (!_firstTap) {
-        if (onDoubleTapDown == nullptr &&
-            onDoubleTap == nullptr &&
+        if (onDoubleTapDown == nullptr && onDoubleTap == nullptr &&
             onDoubleTapCancel == nullptr) {
             return false;
         }
@@ -98,9 +95,10 @@ void DoubleTapGestureRecognizer::addAllowedPointer(
             const TapDownDetails details =
                 TapDownDetails(event->getPosition(), event->getLocalPosition(),
                                getKindForPointer(event->getPointer()));
-            invokeCallback("onDoubleTapDown", std::function<void()>([this, details]() { 
-                onDoubleTapDown(details); 
-            }));
+            invokeCallback("onDoubleTapDown",
+                           std::function<void()>([this, details]() {
+                               onDoubleTapDown(details);
+                           }));
         }
     }
     _trackTap(event);
@@ -136,7 +134,8 @@ bool DoubleTapGestureRecognizer::_defaultButtonAcceptBehavior(int buttons) {
     return buttons == kPrimaryButton;
 }
 
-void DoubleTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEvent>& event) {
+void DoubleTapGestureRecognizer::_trackTap(
+    const std::shared_ptr<PointerDownEvent> &event) {
     _stopDoubleTapTimer();
     std::optional<DeviceGestureSettings> setting;
     if (gestureSettings.has_value()) {
@@ -144,32 +143,37 @@ void DoubleTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
     }
     auto tracker = std::make_shared<_TapTracker>(
         event,
-        GestureBinding::getInstance().gestureArena.add(event->getPointer(), this),
-        kDoubleTapMinTime,
-        setting);
+        GestureBinding::getInstance().gestureArena.add(event->getPointer(),
+                                                       this),
+        kDoubleTapMinTime, setting);
     _trackers[event->getPointer()] = tracker;
     tracker->startTrackingPointer(_route, event->getTransform());
 }
 
-void DoubleTapGestureRecognizer::_handleEvent(const std::shared_ptr<PointerEvent>& event) {
+void DoubleTapGestureRecognizer::_handleEvent(
+    const std::shared_ptr<PointerEvent> &event) {
     assert(_trackers.find(event->getPointer()) != _trackers.end());
     auto tracker = _trackers[event->getPointer()];
-    if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp) {
+    if (event->getType() == PointerEventType::kPointerUp ||
+        event->getType() == PointerEventType::kTransPointerUp) {
         if (!_firstTap) {
             _registerFirstTap(tracker);
         } else {
             _registerSecondTap(tracker);
         }
-    } else if (event->getType() == PointerEventType::kPointerMove || event->getType() == PointerEventType::kTransPointerMove) {
+    } else if (event->getType() == PointerEventType::kPointerMove ||
+               event->getType() == PointerEventType::kTransPointerMove) {
         if (!tracker->isWithinGlobalTolerance(event, kDoubleTapTouchSlop)) {
             _reject(tracker);
         }
-    } else if (event->getType() == PointerEventType::kPointerCancel || event->getType() == PointerEventType::kTransPointerCancel) {
+    } else if (event->getType() == PointerEventType::kPointerCancel ||
+               event->getType() == PointerEventType::kTransPointerCancel) {
         _reject(tracker);
     }
 }
 
-void DoubleTapGestureRecognizer::_reject(const std::shared_ptr<_TapTracker>& tracker) {
+void DoubleTapGestureRecognizer::_reject(
+    const std::shared_ptr<_TapTracker> &tracker) {
     _trackers.erase(tracker->pointer);
     tracker->entry->resolve(GestureDisposition::rejected);
     _freezeTracker(tracker);
@@ -191,8 +195,8 @@ void DoubleTapGestureRecognizer::_reset() {
         if (!_trackers.empty()) {
             _checkCancel();
         }
-        // Note, order is important below in order for the resolve -> reject logic
-        // to work properly.
+        // Note, order is important below in order for the resolve -> reject
+        // logic to work properly.
         auto tracker = _firstTap;
         _firstTap = nullptr;
         _reject(tracker);
@@ -201,7 +205,8 @@ void DoubleTapGestureRecognizer::_reset() {
     _clearTrackers();
 }
 
-void DoubleTapGestureRecognizer::_registerFirstTap(const std::shared_ptr<_TapTracker>& tracker) {
+void DoubleTapGestureRecognizer::_registerFirstTap(
+    const std::shared_ptr<_TapTracker> &tracker) {
     _startDoubleTapTimer();
     GestureBinding::getInstance().gestureArena.hold(tracker->pointer);
     // Note, order is important below in order for the clear -> reject logic to
@@ -212,7 +217,8 @@ void DoubleTapGestureRecognizer::_registerFirstTap(const std::shared_ptr<_TapTra
     _firstTap = tracker;
 }
 
-void DoubleTapGestureRecognizer::_registerSecondTap(const std::shared_ptr<_TapTracker>& tracker) {
+void DoubleTapGestureRecognizer::_registerSecondTap(
+    const std::shared_ptr<_TapTracker> &tracker) {
     assert(_firstTap);
     _firstTap->entry->resolve(GestureDisposition::accepted);
     tracker->entry->resolve(GestureDisposition::accepted);
@@ -223,90 +229,99 @@ void DoubleTapGestureRecognizer::_registerSecondTap(const std::shared_ptr<_TapTr
 }
 
 void DoubleTapGestureRecognizer::_clearTrackers() {
-    for (auto it = _trackers.begin(); it != _trackers.end(); ) {
+    for (auto it = _trackers.begin(); it != _trackers.end();) {
         _reject(it->second);
     }
     assert(_trackers.empty());
 }
 
-void DoubleTapGestureRecognizer::_freezeTracker(const std::shared_ptr<_TapTracker>& tracker) {
+void DoubleTapGestureRecognizer::_freezeTracker(
+    const std::shared_ptr<_TapTracker> &tracker) {
     tracker->stopTrackingPointer(_route);
 }
 
 void DoubleTapGestureRecognizer::_startDoubleTapTimer() {
     if (!_doubleTapTimer) {
-        // TODO create timer
-        // Timer(kDoubleTapTimeout, _reset);
+        _doubleTapTimer = FakeAsync::getInstance().scheduleTimer(
+            kDoubleTapTimeout, [this]() { this->_reset(); });
     }
 }
 
 void DoubleTapGestureRecognizer::_stopDoubleTapTimer() {
     if (_doubleTapTimer) {
-        // TODO cancel timer
-        // _doubleTapTimer->cancel();
+        _doubleTapTimer->cancel();
         _doubleTapTimer = nullptr;
     }
 }
 
 void DoubleTapGestureRecognizer::_checkUp(int64_t buttons) {
     if (onDoubleTap) {
-        invokeCallback("onDoubleTap", std::function<void()>([this]() {
-            onDoubleTap();
-        }));
+        invokeCallback("onDoubleTap",
+                       std::function<void()>([this]() { onDoubleTap(); }));
     }
 }
 
 void DoubleTapGestureRecognizer::_checkCancel() {
     if (onDoubleTapCancel) {
         invokeCallback("onDoubleTapCancel", std::function<void()>([this]() {
-            onDoubleTapCancel();
-        }));
+                           onDoubleTapCancel();
+                       }));
     }
 }
 
 // Implementation of _TapGesture class
-_TapGesture::_TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer,
-                         const std::shared_ptr<PointerEvent>& event,
-                         Duration longTapDelay,
-                         const std::optional<DeviceGestureSettings> gestureSettings)
-    : _TapTracker(std::static_pointer_cast<PointerDownEvent>(event),
-                  GestureBinding::getInstance().gestureArena.add(event->getPointer(), std::static_pointer_cast<GestureArenaMember>(gestureRecognizer).get()),
-                  kDoubleTapMinTime,
-                  gestureSettings),
+_TapGesture::_TapGesture(
+    std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer,
+    const std::shared_ptr<PointerEvent> &event, Duration longTapDelay,
+    const std::optional<DeviceGestureSettings> gestureSettings)
+    : _TapTracker(
+          std::static_pointer_cast<PointerDownEvent>(event),
+          GestureBinding::getInstance().gestureArena.add(
+              event->getPointer(),
+              std::static_pointer_cast<GestureArenaMember>(gestureRecognizer)
+                  .get()),
+          kDoubleTapMinTime, gestureSettings),
       gestureRecognizer(gestureRecognizer),
       _lastPosition(OffsetPair::fromEventPosition(event)),
-      _route([this](const std::shared_ptr<PointerEvent> event){ 
-        this->handleEvent(event); 
-    }) {
-    assert(event->getType() == PointerEventType::kPointerDown || event->getType() == PointerEventType::kTransPointerDown);
+      _route([this](const std::shared_ptr<PointerEvent> event) {
+          this->handleEvent(event);
+      }) {
+    assert(event->getType() == PointerEventType::kPointerDown ||
+           event->getType() == PointerEventType::kTransPointerDown);
     startTrackingPointer(_route, event->getTransform());
     if (longTapDelay > Duration::Zero()) {
-        // TODO Timer need to be implemented. Use scheduleMicrotask instead of Timer.
-        // MicrotaskQueue::instance().scheduleMicrotask([this, &event]() {
-        //     this->gestureRecognizer->_dispatchLongTap(event->getPointer(), _lastPosition);
-        // });
+        auto pointer = event->getPointer();
+        _timer = FakeAsync::getInstance().scheduleTimer(
+            longTapDelay, [this, &gestureRecognizer, pointer]() {
+                gestureRecognizer->_dispatchLongTap(pointer, _lastPosition);
+            });
     }
 }
 
-void _TapGesture::handleEvent(const std::shared_ptr<PointerEvent>& event) {
+void _TapGesture::handleEvent(const std::shared_ptr<PointerEvent> &event) {
     assert(event->getPointer() == pointer);
-    if (event->getType() == PointerEventType::kPointerMove || event->getType() == PointerEventType::kTransPointerMove) {
-        if (!isWithinGlobalTolerance(event, computeHitSlop(event->getKind(), gestureSettings))) {
+    if (event->getType() == PointerEventType::kPointerMove ||
+        event->getType() == PointerEventType::kTransPointerMove) {
+        if (!isWithinGlobalTolerance(
+                event, computeHitSlop(event->getKind(), gestureSettings))) {
             cancel();
         } else {
             _lastPosition = OffsetPair::fromEventPosition(event);
         }
-    } else if (event->getType() == PointerEventType::kPointerCancel || event->getType() == PointerEventType::kTransPointerCancel) {
+    } else if (event->getType() == PointerEventType::kPointerCancel ||
+               event->getType() == PointerEventType::kTransPointerCancel) {
         cancel();
-    } else if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp) {
+    } else if (event->getType() == PointerEventType::kPointerUp ||
+               event->getType() == PointerEventType::kTransPointerUp) {
         stopTrackingPointer(_route);
-        _finalPosition = std::make_unique<OffsetPair>(OffsetPair::fromEventPosition(event));
+        _finalPosition =
+            std::make_unique<OffsetPair>(OffsetPair::fromEventPosition(event));
         _check();
     }
 }
 
-void _TapGesture::stopTrackingPointer(const PointerRoute& route) {
-    _timer.reset();
+void _TapGesture::stopTrackingPointer(const PointerRoute &route) {
+    _timer->cancel();
     _TapTracker::stopTrackingPointer(route);
 }
 
@@ -335,14 +350,15 @@ void _TapGesture::_check() {
 }
 
 // Implementation of MultiTapGestureRecognizer class
-MultiTapGestureRecognizer::MultiTapGestureRecognizer(Duration longTapDelay,
-                                                    std::optional<std::string> debugOwner,
-                                                    std::optional<std::set<PointerDeviceKind>> supportedDevices,
-                                                    std::optional<AllowedButtonsFilter> allowedButtonsFilter)
+MultiTapGestureRecognizer::MultiTapGestureRecognizer(
+    Duration longTapDelay, std::optional<std::string> debugOwner,
+    std::optional<std::set<PointerDeviceKind>> supportedDevices,
+    std::optional<AllowedButtonsFilter> allowedButtonsFilter)
     : GestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter),
-    longTapDelay(longTapDelay) {}
+      longTapDelay(longTapDelay) {}
 
-void MultiTapGestureRecognizer::addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) {
+void MultiTapGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     assert(_gestureMap.count(event->getPointer()) == 0);
     _gestureMap[event->getPointer()] = std::make_shared<_TapGesture>(
         shared_from_this(), event, longTapDelay, gestureSettings);
@@ -372,45 +388,50 @@ void MultiTapGestureRecognizer::_dispatchCancel(int64_t pointer) {
     _gestureMap.erase(pointer);
     if (onTapCancel != nullptr) {
         invokeCallback("onTapCancel", std::function<void()>([this, pointer]() {
-            onTapCancel(pointer);
-        }));
+                           onTapCancel(pointer);
+                       }));
     }
 }
 
-void MultiTapGestureRecognizer::_dispatchTap(int64_t pointer, const OffsetPair& position) {
+void MultiTapGestureRecognizer::_dispatchTap(int64_t pointer,
+                                             const OffsetPair &position) {
     assert(_gestureMap.count(pointer) != 0);
     _gestureMap.erase(pointer);
     if (onTapUp != nullptr) {
-        invokeCallback("onTapUp", std::function<void()>([this, pointer, position]() {
-            auto tapUpDetails = TapUpDetails(
-                position.global, position.local, getKindForPointer(pointer));
-            onTapUp(pointer, tapUpDetails);
-        }));
+        invokeCallback("onTapUp",
+                       std::function<void()>([this, pointer, position]() {
+                           auto tapUpDetails =
+                               TapUpDetails(position.global, position.local,
+                                            getKindForPointer(pointer));
+                           onTapUp(pointer, tapUpDetails);
+                       }));
     }
     if (onTap != nullptr) {
-        invokeCallback("onTap", std::function<void()>([this, pointer]() {
-            onTap(pointer);
-        }));
+        invokeCallback("onTap", std::function<void()>(
+                                    [this, pointer]() { onTap(pointer); }));
     }
 }
 
-void MultiTapGestureRecognizer::_dispatchLongTap(int64_t pointer, const OffsetPair& lastPosition) {
+void MultiTapGestureRecognizer::_dispatchLongTap(
+    int64_t pointer, const OffsetPair &lastPosition) {
     assert(_gestureMap.count(pointer) != 0);
     if (onLongTapDown != nullptr) {
-        invokeCallback("onLongTapDown", std::function<void()>([this, pointer, lastPosition]() {
-            auto longTapDownDetails = TapDownDetails(
-                lastPosition.global, lastPosition.local, getKindForPointer(pointer));
-            onLongTapDown(pointer, longTapDownDetails);
-        }));
+        invokeCallback("onLongTapDown",
+                       std::function<void()>([this, pointer, lastPosition]() {
+                           auto longTapDownDetails = TapDownDetails(
+                               lastPosition.global, lastPosition.local,
+                               getKindForPointer(pointer));
+                           onLongTapDown(pointer, longTapDownDetails);
+                       }));
     }
 }
 
 void MultiTapGestureRecognizer::dispose() {
     auto localGestures = std::vector<std::shared_ptr<_TapGesture>>();
-    for (const auto& pair : _gestureMap) {
+    for (const auto &pair : _gestureMap) {
         localGestures.push_back(pair.second);
     }
-    for (const auto& gesture : localGestures) {
+    for (const auto &gesture : localGestures) {
         gesture->cancel();
     }
     assert(_gestureMap.empty());
@@ -422,13 +443,14 @@ std::string MultiTapGestureRecognizer::debugDescription() const {
 }
 
 // Implementation of SerialTapGestureRecognizer class
-SerialTapGestureRecognizer::SerialTapGestureRecognizer(std::optional<std::string> debugOwner,
-                                                        std::optional<std::set<PointerDeviceKind>> supportedDevices,
-                                                        std::optional<AllowedButtonsFilter> allowedButtonsFilter)
+SerialTapGestureRecognizer::SerialTapGestureRecognizer(
+    std::optional<std::string> debugOwner,
+    std::optional<std::set<PointerDeviceKind>> supportedDevices,
+    std::optional<AllowedButtonsFilter> allowedButtonsFilter)
     : GestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter),
-    _route([this](const std::shared_ptr<PointerEvent> event){ 
-        this->_handleEvent(event); 
-    }){}
+      _route([this](const std::shared_ptr<PointerEvent> event) {
+          this->_handleEvent(event);
+      }) {}
 
 bool SerialTapGestureRecognizer::isTrackingPointer() const {
     return _pendingTap != nullptr;
@@ -436,8 +458,7 @@ bool SerialTapGestureRecognizer::isTrackingPointer() const {
 
 bool SerialTapGestureRecognizer::isPointerAllowed(
     std::shared_ptr<PointerDownEvent> &event) {
-    if (onSerialTapDown == nullptr &&
-        onSerialTapCancel == nullptr &&
+    if (onSerialTapDown == nullptr && onSerialTapCancel == nullptr &&
         onSerialTapUp == nullptr) {
         return false;
     }
@@ -447,9 +468,9 @@ bool SerialTapGestureRecognizer::isPointerAllowed(
 void SerialTapGestureRecognizer::addAllowedPointer(
     std::shared_ptr<PointerDownEvent> &event) {
     auto sharedEvent = event;
-    if ((!_completedTaps.empty() 
-        && !_representsSameSeries(_completedTaps.back(), sharedEvent))
-        || _pendingTap != nullptr) {
+    if ((!_completedTaps.empty() &&
+         !_representsSameSeries(_completedTaps.back(), sharedEvent)) ||
+        _pendingTap != nullptr) {
         _reset();
     }
     _trackTap(sharedEvent);
@@ -482,18 +503,17 @@ bool SerialTapGestureRecognizer::_representsSameSeries(
            tap->isWithinGlobalTolerance(event, kDoubleTapSlop);
 }
 
-void SerialTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEvent>& event) {
+void SerialTapGestureRecognizer::_trackTap(
+    const std::shared_ptr<PointerDownEvent> &event) {
     _stopSerialTapTimer();
     if (onSerialTapDown) {
         const SerialTapDownDetails details = SerialTapDownDetails(
-            getKindForPointer(event->getPointer()),
-            event->getPosition(),
-            event->getLocalPosition(),
-            event->getButtons(),
+            getKindForPointer(event->getPointer()), event->getPosition(),
+            event->getLocalPosition(), event->getButtons(),
             _completedTaps.size() + 1);
-        invokeCallback("onSerialTapDown", std::function<void()>([this, details]() {
-            onSerialTapDown(details);
-        }));
+        invokeCallback("onSerialTapDown",
+                       std::function<void()>(
+                           [this, details]() { onSerialTapDown(details); }));
     }
     std::optional<DeviceGestureSettings> setting;
     if (gestureSettings.has_value()) {
@@ -501,25 +521,29 @@ void SerialTapGestureRecognizer::_trackTap(const std::shared_ptr<PointerDownEven
     }
     auto tracker = std::make_shared<_TapTracker>(
         event,
-        GestureBinding::getInstance().gestureArena.add(event->getPointer(), this),
-        kDoubleTapMinTime,
-        setting);
+        GestureBinding::getInstance().gestureArena.add(event->getPointer(),
+                                                       this),
+        kDoubleTapMinTime, setting);
     assert(_pendingTap == nullptr);
     _pendingTap = tracker;
     tracker->startTrackingPointer(_route, event->getTransform());
 }
 
-void SerialTapGestureRecognizer::_handleEvent(const std::shared_ptr<PointerEvent>& event) {
+void SerialTapGestureRecognizer::_handleEvent(
+    const std::shared_ptr<PointerEvent> &event) {
     assert(_pendingTap != nullptr);
     assert(_pendingTap->pointer == event->getPointer());
     auto tracker = _pendingTap;
-    if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp) {
+    if (event->getType() == PointerEventType::kPointerUp ||
+        event->getType() == PointerEventType::kTransPointerUp) {
         _registerTap(std::static_pointer_cast<PointerUpEvent>(event), tracker);
-    } else if (event->getType() == PointerEventType::kPointerMove || event->getType() == PointerEventType::kTransPointerMove) {
+    } else if (event->getType() == PointerEventType::kPointerMove ||
+               event->getType() == PointerEventType::kTransPointerMove) {
         if (!tracker->isWithinGlobalTolerance(event, kDoubleTapTouchSlop)) {
             _reset();
         }
-    } else if (event->getType() == PointerEventType::kPointerCancel || event->getType() == PointerEventType::kTransPointerCancel) {
+    } else if (event->getType() == PointerEventType::kPointerCancel ||
+               event->getType() == PointerEventType::kTransPointerCancel) {
         _reset();
     }
 }
@@ -549,14 +573,18 @@ void SerialTapGestureRecognizer::_reset() {
     _stopSerialTapTimer();
 }
 
-void SerialTapGestureRecognizer::_registerTap(const std::shared_ptr<PointerUpEvent>& event, const std::shared_ptr<_TapTracker>& tracker) {
+void SerialTapGestureRecognizer::_registerTap(
+    const std::shared_ptr<PointerUpEvent> &event,
+    const std::shared_ptr<_TapTracker> &tracker) {
     assert(tracker == _pendingTap);
     assert(tracker->pointer == event->getPointer());
     _startSerialTapTimer();
-    if (_gestureResolutions.find(event->getPointer()) == _gestureResolutions.end()) {
+    if (_gestureResolutions.find(event->getPointer()) ==
+        _gestureResolutions.end()) {
         tracker->entry->resolve(GestureDisposition::accepted);
     }
-    assert(_gestureResolutions[event->getPointer()] == GestureDisposition::accepted);
+    assert(_gestureResolutions[event->getPointer()] ==
+           GestureDisposition::accepted);
     tracker->stopTrackingPointer(_route);
     // Note, order is important below in order for the clear -> reject logic to
     // work properly.
@@ -565,44 +593,45 @@ void SerialTapGestureRecognizer::_registerTap(const std::shared_ptr<PointerUpEve
     _completedTaps.push_back(tracker);
 }
 
-void SerialTapGestureRecognizer::_stopTrackingPointer(const std::shared_ptr<_TapTracker>& tracker) {
+void SerialTapGestureRecognizer::_stopTrackingPointer(
+    const std::shared_ptr<_TapTracker> &tracker) {
     tracker->stopTrackingPointer(_route);
 }
 
 void SerialTapGestureRecognizer::_startSerialTapTimer() {
     if (!_serialTapTimer) {
-       // TODO Timer need to be implemented
-       // _serialTapTimer ??= Timer(kDoubleTapTimeout, _reset);
+        _serialTapTimer = FakeAsync::getInstance().scheduleTimer(
+            kDoubleTapTimeout, [this]() { this->_reset(); });
     }
 }
 
 void SerialTapGestureRecognizer::_stopSerialTapTimer() {
     if (_serialTapTimer) {
         // TODO cancel timer
-        // _serialTapTimer->cancel();
+        _serialTapTimer->cancel();
         _serialTapTimer = nullptr;
     }
 }
 
-void SerialTapGestureRecognizer::_checkUp(const std::shared_ptr<PointerUpEvent>& event, const std::shared_ptr<_TapTracker>& tracker) {
+void SerialTapGestureRecognizer::_checkUp(
+    const std::shared_ptr<PointerUpEvent> &event,
+    const std::shared_ptr<_TapTracker> &tracker) {
     if (onSerialTapUp) {
         SerialTapUpDetails details(
-            getKindForPointer(tracker->pointer),
-            event->getPosition(),
-            event->getLocalPosition(),
-            _completedTaps.size() + 1);
-        invokeCallback("onSerialTapUp", std::function<void()>([this, details]() {
-            onSerialTapUp(details);
-        }));
+            getKindForPointer(tracker->pointer), event->getPosition(),
+            event->getLocalPosition(), _completedTaps.size() + 1);
+        invokeCallback("onSerialTapUp",
+                       std::function<void()>(
+                           [this, details]() { onSerialTapUp(details); }));
     }
 }
 
 void SerialTapGestureRecognizer::_checkCancel(int64_t count) {
     if (onSerialTapCancel) {
         SerialTapCancelDetails details(count);
-        invokeCallback("onSerialTapCancel", std::function<void()>([this, details]() {
-            onSerialTapCancel(details);
-        }));
+        invokeCallback("onSerialTapCancel",
+                       std::function<void()>(
+                           [this, details]() { onSerialTapCancel(details); }));
     }
 }
 

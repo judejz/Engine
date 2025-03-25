@@ -138,8 +138,7 @@ TEST_F(
     h.addPointer(down91);
     v.addPointer(down91);
     GestureBinding::getInstance().gestureArena.close(down91->getPointer());
-    GestureTester tester;
-    tester.async_flushMicrotasks();
+    FakeAsync::getInstance().flushMicrotasks();
 
     GestureBinding::getInstance().handleEvent(
         up90,
@@ -152,42 +151,37 @@ TEST_F(
 TEST_F(
     MonoDragTest,
     DragGestureRecognizerShouldNotDispatchDragCallbacksWhenWinsArenaAndThresholdNotMet) {
-    GTEST_SKIP() << "need to be fixed!";
-    // VerticalDragGestureRecognizer verticalDrag;
-    // std::vector<std::string> dragCallbacks;
+    // GTEST_SKIP() << "need to be fixed!";
+    VerticalDragGestureRecognizer verticalDrag;
+    std::vector<std::string> dragCallbacks;
 
-    // verticalDrag.onlyAcceptDragOnThreshold = true;
-    // verticalDrag.onStart = [&dragCallbacks](const DragStartDetails &details)
-    // {
-    //     dragCallbacks.push_back("onStart");
-    // };
-    // verticalDrag.onUpdate = [&dragCallbacks](const DragUpdateDetails
-    // &details) {
-    //     dragCallbacks.push_back("onUpdate");
-    // };
-    // verticalDrag.onEnd = [&dragCallbacks](const DragEndDetails &details) {
-    //     dragCallbacks.push_back("onEnd");
-    // };
+    verticalDrag.onlyAcceptDragOnThreshold = true;
+    verticalDrag.onStart = [&dragCallbacks](const DragStartDetails &details) {
+        dragCallbacks.push_back("onStart");
+    };
+    verticalDrag.onUpdate = [&dragCallbacks](const DragUpdateDetails &details) {
+        dragCallbacks.push_back("onUpdate");
+    };
+    verticalDrag.onEnd = [&dragCallbacks](const DragEndDetails &details) {
+        dragCallbacks.push_back("onEnd");
+    };
 
-    // auto down1 = createSimulatedPointerDownEvent(6, 10.0f, 10.0f);
-    // auto up1 = createSimulatedPointerUpEvent(6, 10.0f, 10.0f);
+    auto down1 = createSimulatedPointerDownEvent(6, 10.0f, 10.0f);
+    auto up1 = createSimulatedPointerUpEvent(6, 10.0f, 10.0f);
 
-    // verticalDrag.addPointer(down1);
-    // GestureBinding::getInstance().gestureArena.close(down1->getPointer());
-    // GestureBinding::getInstance().handleEvent(
-    //     down1,
-    //     HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
-    // GestureBinding::getInstance().handleEvent(
-    //     up1,
-    //     HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
+    verticalDrag.addPointer(down1);
+    GestureBinding::getInstance().gestureArena.close(down1->getPointer());
+    GestureBinding::getInstance().handleEvent(
+        down1,
+        HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
+    GestureBinding::getInstance().handleEvent(
+        up1,
+        HitTestEntry<HitTestTarget>(std::make_unique<MockHitTestTarget>()));
 
-    // std::cout << "Drag callbacks: " << dragCallbacks.size() <<
-    // dragCallbacks[0]
-    //           << std::endl;
-    // EXPECT_TRUE(dragCallbacks.empty());
+    EXPECT_TRUE(dragCallbacks.empty());
 
-    // verticalDrag.dispose();
-    // dragCallbacks.clear();
+    verticalDrag.dispose();
+    dragCallbacks.clear();
 }
 
 TEST_F(
@@ -230,29 +224,29 @@ TEST_F(
 class MonoDragTest_2 : public ::testing::Test {
 protected:
     void SetUp() override {
-        primaryRecognizer = HorizontalDragGestureRecognizer(
+        primaryRecognizer = std::make_shared<HorizontalDragGestureRecognizer>(
             DragStartBehavior::start, MultitouchDragStrategy::latestPointer,
             DragGestureRecognizer::defaultBuilder, false, std::nullopt,
             std::nullopt,
             [](int buttons) { return buttons == kPrimaryButton; });
-        primaryRecognizer.onStart = [&](const DragStartDetails &details) {
+        primaryRecognizer->onStart = [&](const DragStartDetails &details) {
             recognized.push_back("onStartPrimary");
         };
 
-        secondaryRecognizer = HorizontalDragGestureRecognizer(
+        secondaryRecognizer = std::make_shared<HorizontalDragGestureRecognizer>(
             DragStartBehavior::start, MultitouchDragStrategy::latestPointer,
             DragGestureRecognizer::defaultBuilder, false, std::nullopt,
             std::nullopt,
-            [](int buttons) { return buttons == kPrimaryButton; });
-        secondaryRecognizer.onStart = [&](const DragStartDetails &details) {
+            [](int buttons) { return buttons == kSecondaryButton; });
+        secondaryRecognizer->onStart = [&](const DragStartDetails &details) {
             recognized.push_back("onStartSecondary");
         };
     }
 
     void TearDown() override {
         recognized.clear();
-        primaryRecognizer.dispose();
-        secondaryRecognizer.dispose();
+        primaryRecognizer->dispose();
+        secondaryRecognizer->dispose();
     }
 
     std::shared_ptr<PointerDownEvent>
@@ -308,38 +302,36 @@ protected:
         );
     }
     std::vector<std::string> recognized;
-    HorizontalDragGestureRecognizer primaryRecognizer;
-    HorizontalDragGestureRecognizer secondaryRecognizer;
+    std::shared_ptr<HorizontalDragGestureRecognizer> primaryRecognizer;
+    std::shared_ptr<HorizontalDragGestureRecognizer> secondaryRecognizer;
 };
 
 TEST_F(MonoDragTest_2, PrimaryButtonWorks) {
-    GTEST_SKIP() << "need to be fixed!";
-    // const std::shared_ptr<PointerDownEvent> down1 =
-    //     createSimulatedPointerDownEvent(6, 10.0, 10.0);
-    // primaryRecognizer.addPointer(down1);
-    // secondaryRecognizer.addPointer(down1);
-    // GestureTester tester;
-    // tester.closeArena(down1->getPointer());
-    // tester.route(down1);
-    // std::cout << "Drag callbacks: " << recognized.size() << std::endl;
-    // ASSERT_EQ(recognized.size() == 1, true);
-    // ASSERT_EQ(recognized[0], "onStartPrimary");
+    std::shared_ptr<PointerDownEvent> down1 =
+        createSimulatedPointerDownEvent(6, 10.0, 10.0);
+    primaryRecognizer->addPointer(down1);
+    secondaryRecognizer->addPointer(down1);
+    GestureTester tester;
+    tester.closeArena(down1->getPointer());
+    tester.route(down1);
+    std::cout << "Drag callbacks: " << recognized.size() << std::endl;
+    ASSERT_EQ(recognized.size() == 1, true);
+    ASSERT_EQ(recognized[0], "onStartPrimary");
 }
 
 TEST_F(MonoDragTest_2, SecondaryButtonWorks) {
-    GTEST_SKIP() << "need to be fixed!";
-    // const std::shared_ptr<PointerDownEvent> down1 =
-    //     createSimulatedPointerDownEventWithButtons(6, 10.0, 10.0,
-    //                                                kSecondaryMouseButton);
+    std::shared_ptr<PointerDownEvent> down1 =
+        createSimulatedPointerDownEventWithButtons(6, 10.0, 10.0,
+                                                   kSecondaryMouseButton);
 
-    // primaryRecognizer.addPointer(down1);
-    // secondaryRecognizer.addPointer(down1);
-    // GestureTester tester;
-    // tester.closeArena(down1->getPointer());
-    // tester.route(down1);
-    // std::cout << "Drag callbacks: " << recognized.size() << std::endl;
-    // ASSERT_EQ(recognized.size() == 1, true);
-    // ASSERT_EQ(recognized[0], "onStartSecondary");
+    primaryRecognizer->addPointer(down1);
+    secondaryRecognizer->addPointer(down1);
+    GestureTester tester;
+    tester.closeArena(down1->getPointer());
+    tester.route(down1);
+    std::cout << "Drag callbacks: " << recognized.size() << std::endl;
+    ASSERT_EQ(recognized.size() == 1, true);
+    ASSERT_EQ(recognized[0], "onStartSecondary");
 }
 } // namespace testing
 } // namespace keels
