@@ -136,18 +136,18 @@ void TestRenderingFlutterBinding::drawFrame() {
 
     // try {
         getRootPipelineOwner().flushLayout();
-        if (_phase == EnginePhase::layout) return;
+        if (_phase == EnginePhase::LAYOUT) return;
 
         getRootPipelineOwner().flushCompositingBits();
-        if (_phase == EnginePhase::compositingBits) return;
+        if (_phase == EnginePhase::COMPOSITINGBITS) return;
 
         getRootPipelineOwner().flushPaint();
-        if (_phase == EnginePhase::paint) return;
+        if (_phase == EnginePhase::PAINT) return;
 
         for (auto renderView : getRenderViews()) {
             renderView->compositeFrame();
         }
-        if (_phase == EnginePhase::composite) return;
+        if (_phase == EnginePhase::COMPOSITE) return;
 
         getRootPipelineOwner().flushSemantics();
     // } catch (...) {
