@@ -114,7 +114,7 @@ std::string DragEndDetails::toString() const {
   return "DragEndDetails(" + velocity_.toString() + ")";
 }
 
-const Velocity& DragEndDetails::getVelocity() const {
+Velocity DragEndDetails::getVelocity() const {
   return velocity_;
 }
 
