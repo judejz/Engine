@@ -42,6 +42,10 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::getRenderView() const {
     return _renderView;
 }
 
+PipelineOwner& TestRenderingFlutterBinding::getPipelineOwner() {
+    return getRootPipelineOwner();
+}
+
 std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::shared_ptr<FlutterView> view) {
     auto renderView = std::make_shared<RenderView>(nullptr, nullptr, view);
     getRootPipelineOwner().setRootNode(renderView);
@@ -50,19 +54,23 @@ std::shared_ptr<RenderView> TestRenderingFlutterBinding::initRenderView(std::sha
     return renderView;
 }
 
-std::shared_ptr<PipelineOwner> TestRenderingFlutterBinding::createRootPipelineOwner() {	
+PipelineOwner TestRenderingFlutterBinding::createRootPipelineOwner() {
     // return std::make_shared<PipelineOwner>(	
     //     nullptr,	
     //     [this]() { getRenderView()->scheduleInitialSemantics(); },	
     //     [this](flutter::SemanticsUpdate& update) { getRenderView()->updateSemantics(update); },	
     //     [this]() { getRenderView()->clearSemantics(); }	
     // );	
-    return std::make_shared<PipelineOwner>();	
+    return PipelineOwner();
 }
 
 TestRenderingFlutterBinding& TestRenderingFlutterBinding::ensureInitialized(std::function<void()> onErrors) {
     // [TODO] _instance = new TestRenderingFlutterBinding(onErrors);
     auto& instance = getInstance(onErrors);
+    instance.getRenderView()->setConfiguration(std::make_shared<ViewConfiguration>(
+        std::make_shared<const BoxConstraints>(800, 800, 600, 600),
+        std::make_shared<const BoxConstraints>(800, 800, 600, 600)
+    ));
     // instance.
     return instance;
 }
@@ -127,21 +135,21 @@ void TestRenderingFlutterBinding::drawFrame() {
     }
 
     // try {
-    //     rootPipelineOwner->flushLayout();
-    //     if (phase == EnginePhase::layout) return;
+        getRootPipelineOwner().flushLayout();
+        if (_phase == EnginePhase::LAYOUT) return;
 
-    //     rootPipelineOwner->flushCompositingBits();
-    //     if (phase == EnginePhase::compositingBits) return;
+        getRootPipelineOwner().flushCompositingBits();
+        if (_phase == EnginePhase::COMPOSITINGBITS) return;
 
-    //     rootPipelineOwner->flushPaint();
-    //     if (phase == EnginePhase::paint) return;
+        getRootPipelineOwner().flushPaint();
+        if (_phase == EnginePhase::PAINT) return;
 
-    //     for (auto renderView : renderViews) {
-    //         renderView->compositeFrame();
-    //     }
-    //     if (phase == EnginePhase::composite) return;
+        for (auto renderView : getRenderViews()) {
+            renderView->compositeFrame();
+        }
+        if (_phase == EnginePhase::COMPOSITE) return;
 
-    //     rootPipelineOwner->flushSemantics();
+        getRootPipelineOwner().flushSemantics();
     // } catch (...) {
     //     FlutterError::onError = oldHandler;
     //     throw;
