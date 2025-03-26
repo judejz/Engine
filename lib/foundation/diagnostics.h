@@ -7,7 +7,7 @@
 #include "flutter/lib/foundation/utils.h"
 #include "flutter/lib/foundation/print.h"
 #include "flutter/lib/base/clamp.h"
-
+#include "third_party/icu/source/common/unicode/unistr.h"
 #include <string>
 #include <iostream>
 #include <sstream>
@@ -407,7 +407,7 @@ namespace keels {
     // Returns a summary of the runtime type and hash code of `object`.
     template <typename T>
     std::string describeIdentity(const std::shared_ptr<T>& object) {
-        return objectRuntimeType<T>(object, "<optimized out>");
+        return objectRuntimeType<T>(object, "<optimized out>") + "#00000";
     }
 
     bool isSingleLine(const std::optional<DiagnosticsTreeStyle>& style);
@@ -1104,6 +1104,14 @@ namespace keels {
             return "value not support getType()";
         }
 
+        bool getAllowWrap() override {
+            return allowWrap;
+        }
+
+        bool getAllowNameWrap() override {
+            return allowNameWrap;
+        }
+
         // member
         bool expandableValue;
         bool allowWrap;
@@ -1324,6 +1332,14 @@ namespace keels {
 
         virtual std::string getPropertyType() {
             return "null";
+        }
+
+        bool getAllowWrap() override {
+            return allowWrap;
+        }
+
+        bool getAllowNameWrap() override {
+            return allowNameWrap;
         }
 
         // member
@@ -2128,6 +2144,8 @@ namespace keels {
         std::vector<std::shared_ptr<DiagnosticsNode>> getProperties() override;
         std::string toDescription(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration = nullptr) override;
         std::optional<std::any> getValue() override;
+
+        bool getAllowTruncate() override;
 
        // member
        DiagnosticLevel level;

@@ -16,6 +16,8 @@
 #include <cassert>
 #include <memory>
 #include <type_traits>
+#include <unordered_map>
+#include <cmath>
 
 namespace keels {
 
@@ -40,7 +42,7 @@ namespace keels {
             method(method) {}
         
         // Tests whether the [StackFrame] matches the information in this [PartialStackFrame].
-        bool matches(const StackFrame& stackFrame);
+        bool matches(const std::shared_ptr<StackFrame>& stackFrame);
         
         // The package to match, e.g. `package:flutter/src/foundation/assertions.dart`, or `dart:ui/window.dart`.
         std::regex package;
@@ -63,7 +65,7 @@ namespace keels {
         virtual ~StackFilter() = default;
 
         // Filters the list of [StackFrame]s by updating corresponding indices in `reasons`.
-        virtual void filter(std::vector<StackFrame>& stackFrames, std::vector<std::optional<std::string>>& reasons) = 0;
+        virtual void filter(std::vector<std::shared_ptr<StackFrame>>& stackFrames, std::vector<std::optional<std::string>>& reasons) = 0;
     };
 
     // A [StackFilter] that filters based on repeating lists of [PartialStackFrame]s.
@@ -72,8 +74,8 @@ namespace keels {
         RepetitiveStackFrameFilter(
             const std::vector<PartialStackFrame>& frames,
             const std::string& replacement
-        ) : frames(std::move(frames)),
-            replacement(std::move(replacement)) {}
+        ) : frames(frames),
+            replacement(replacement) {}
 
         // The number of frames in this pattern.
         size_t getNumFrames();
@@ -81,9 +83,9 @@ namespace keels {
         // The string to replace the frames with.
         std::vector<std::string> getReplacements();
         
-        void filter(std::vector<StackFrame>& stackFrames, std::vector<std::optional<std::string>>& reasons) override;
+        void filter(std::vector<std::shared_ptr<StackFrame>>& stackFrames, std::vector<std::optional<std::string>>& reasons) override;
         
-        bool matchesFrames(const std::vector<StackFrame>& stackFrames);
+        bool matchesFrames(const std::vector<std::shared_ptr<StackFrame>>& stackFrames);
 
         // member
         std::vector<PartialStackFrame> frames;
@@ -142,7 +144,7 @@ namespace keels {
         virtual ~ErrorDiagnostic() = default;
 
         std::string toString (
-            const std::shared_ptr<TextTreeConfiguration>& parentConfiguration,
+            const std::shared_ptr<TextTreeConfiguration>& parentConfiguration = nullptr,
             DiagnosticLevel minLevel = DiagnosticLevel::INFO) override {
             return valueToString(parentConfiguration);
         }
@@ -221,6 +223,13 @@ namespace keels {
 
     template <typename T> class DiagnosticsStackTrace;
     template <typename T> class FlutterError;
+    template <typename T> class FlutterErrorDetailsNode;
+    template <typename T>
+    void debugPrintStack(
+        const std::shared_ptr<StackTrace>& stackTrace = nullptr, 
+        const std::optional<std::string>& label = std::nullopt, 
+        const std::optional<int64_t>& maxFrames = std::nullopt
+    );
 
     // Class for information provided to [FlutterExceptionHandler] callbacks.
     template <typename T>
@@ -235,11 +244,11 @@ namespace keels {
             const std::optional<InformationCollector>& informationCollector = std::nullopt,
             bool silent = false
         ) : exception(exception),
-            stack(std::move(stack)),
-            library(std::move(library)),
-            context(std::move(context)),
-            stackFilter(std::move(stackFilter)),
-            informationCollector(std::move(informationCollector)),
+            stack(stack),
+            library(library),
+            context(context),
+            stackFilter(stackFilter),
+            informationCollector(informationCollector),
             silent(silent) {}
         
         // Creates a copy of the error details but with the given fields replaced with new values.
@@ -285,10 +294,10 @@ namespace keels {
         }
 
         std::shared_ptr<Diagnosticable> exceptionToDiagnosticable() {
-            if constexpr(std::is_convertible_v<T, FlutterError<T>>) {
+            if constexpr(std::is_same_v<T, FlutterError<T>>) {
                 return exception;
             }
-            if constexpr(std::is_convertible_v<T, AssertionError<T>>) {
+            if constexpr(std::is_same_v<T, AssertionError<T>>) {
                 return exception.message;
             }
             return nullptr;
@@ -305,19 +314,19 @@ namespace keels {
             std::shared_ptr<Diagnosticable> diagnosticable = exceptionToDiagnosticable();
             std::shared_ptr<DiagnosticsNode> summary = nullptr;
             if (diagnosticable) {
-                DiagnosticPropertiesBuilder builder = DiagnosticPropertiesBuilder();
+                auto builder = std::make_shared<DiagnosticPropertiesBuilder>();
                 debugFillProperties(builder);
-                for (const auto& node : builder.properties) {
+                for (const auto& node : builder->properties) {
                     if (node && node->getLevel() == DiagnosticLevel::SUMMARY) {
                         summary = node;
                         break;
                     }
                 }
             }
-            return summary?summary:ErrorSummary(formatException());
+            return summary?summary:std::make_shared<ErrorSummary<T>>(formatException());
         }
 
-        void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+        void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {
             Diagnosticable::debugFillProperties(properties);
             auto contextDescription = ErrorDescription<T>(context ? context->toString() : "");
             std::shared_ptr<DiagnosticsNode> verb = std::make_shared<DiagnosticsNode>(ErrorDescription<T>("thrown" + contextDescription.toString(nullptr)));
@@ -343,7 +352,7 @@ namespace keels {
                 if (prefix.length() < message.length() && message.rfind(prefix, 0) == 0) {
                     message = message.substr(0, prefix.length());
                 }
-                properties->add(ErrorSummary<T>(message));
+                properties->add(std::make_shared<ErrorSummary<T>>(message));
             }
         
             if (stack) {
@@ -368,7 +377,7 @@ namespace keels {
                     }
                 }
                 properties->add(std::make_shared<ErrorSpacer>(ErrorSpacer()));
-                properties->add(DiagnosticsStackTrace<T>("When the exception was thrown, this was the stack", stack, stackFilter));
+                properties->add(std::make_shared<DiagnosticsStackTrace<T>>("When the exception was thrown, this was the stack", stack, stackFilter));
             }
             if (informationCollector.has_value()) {
                 properties->add(std::make_shared<ErrorSpacer>(ErrorSpacer()));
@@ -379,18 +388,27 @@ namespace keels {
         }
 
         std::string toStringShort() {
-            return library.has_value() ? "Exception caught by" +  library.value() : "Exception caught";
+            return library.has_value() ? "Exception caught by " +  library.value() : "Exception caught";
         }
 
         std::string toString(DiagnosticLevel minLevel = DiagnosticLevel::INFO) {
-            return toDiagnosticsNode(std::nullopt, DiagnosticsTreeStyle::ERROR)->toStringDeep(minLevel);
+            return toDiagnosticsNode(std::nullopt, DiagnosticsTreeStyle::ERROR)->toStringDeep(
+                "",
+                std::nullopt,
+                nullptr,
+                minLevel
+            );
         }
 
         std::shared_ptr<DiagnosticsNode> toDiagnosticsNode(
             const std::optional<std::string>& name = std::nullopt,
             const std::optional<DiagnosticsTreeStyle>& style = std::nullopt
         ) {
-            return FlutterErrorDetailsNode(name, this, style);
+            return std::make_shared<FlutterErrorDetailsNode<T>>(
+                name.has_value() ? name.value() : "",
+                std::static_pointer_cast<FlutterErrorDetails>(shared_from_this()),
+                style
+            );
         }
 
     
@@ -431,7 +449,7 @@ namespace keels {
     // TODO this is a simplified  Implementation
     // Error class used to report Flutter-specific assertion failures and contract violations.
     template <typename T>
-    class FlutterError : public AssertionError<T>, DiagnosticableTreeMixin {
+    class FlutterError : public AssertionError<T>, public DiagnosticableTreeMixin {
     public:
         FlutterError(const std::string& message) : FlutterError(
             [&]()->std::vector<std::shared_ptr<DiagnosticsNode>> {
@@ -441,7 +459,7 @@ namespace keels {
                     return std::vector<std::shared_ptr<DiagnosticsNode>>{};
                 }
                 std::vector<std::shared_ptr<DiagnosticsNode>> diagnostics = {};
-                diagnostics.push_back(ErrorSummary<T>(lines[0]));
+                diagnostics.push_back(std::make_shared<ErrorSummary<T>>(lines[0]));
                 for (size_t i = 1; i < lines.size(); ++i) {
                     diagnostics.push_back(DiagnosticsNode::message(lines[i]));
                 }
@@ -449,7 +467,7 @@ namespace keels {
             }()
         ) {}
 
-        FlutterError(const std::vector<std::shared_ptr<DiagnosticsNode>>& diagnostics) : diagnostics(diagnostics) {}
+        FlutterError(const std::vector<std::shared_ptr<DiagnosticsNode>>& diagnostics) : AssertionError<T>(std::nullopt), diagnostics(diagnostics) {}
 
         // The message associated with this error.
         std::string getMessage() {
@@ -474,6 +492,10 @@ namespace keels {
             return "FlutterError";
         }
 
+        std::string getType() {
+            return "FlutterError";
+        }
+
         // member
 
         // The information associated with this error, in structured form.
@@ -491,6 +513,9 @@ namespace keels {
 
         // Prints the given exception details to the console.
         static void dumpErrorToConsole(const std::shared_ptr<FlutterErrorDetails<T>>& details, bool forceReport = false) {
+            if (!details) {
+                return;
+            }
             bool isInDebugMode = false;
             assert([&]() {
                 isInDebugMode = true;
@@ -503,11 +528,26 @@ namespace keels {
             if (errorCount == 0 || forceReport) {
                 // TODO print detail message and stack trace
                 if (isInDebugMode) {
-                    std::cout << "Error without stach trace."  << std::endl;
+                    debugPrint(TextTreeRenderer(
+                        DiagnosticLevel::DEBUG,
+                        100,
+                        wrapWidth,
+                        5
+                    ).render(
+                        details->toDiagnosticsNode(std::nullopt, DiagnosticsTreeStyle::ERROR)
+                    ), std::nullopt);
+                    std::cout << "Error without stack trace."  << std::endl;
                 } else {
                     std::cout << "Error with stack trace." << std::endl;
+
+                    debugPrintStack<T>(
+                        details->stack,
+                        details->exceptionAsString(),
+                        100
+                    );
                 }
             } else {
+                debugPrint("Another exception was thrown: " + details->getSummary()->toString(), std::nullopt);
                 std::cout << "Another exception was thrown." << std::endl;
             }
             errorCount += 1;
@@ -520,8 +560,100 @@ namespace keels {
 
         // Converts a stack to a string that is more readable by omitting stack frames that correspond to Dart internals.
         static std::vector<std::string> defaultStackFilter(const std::vector<std::string>& frames) {
-            // TODO impl flutter error
-            return {};
+            std::unordered_map<std::string, int64_t> removedPackagesAndClasses = {
+                {"dart:async-patch", 0},
+                {"dart:async", 0},
+                {"package:stack_trace", 0},
+                {"class _AssertionError", 0},
+                {"class _FakeAsync", 0},
+                {"class _FrameCallbackEntry", 0},
+                {"class _Timer", 0},
+                {"class _RawReceivePortImpl", 0}
+            };
+            int skipped = 0;
+            std::vector<std::shared_ptr<StackFrame>> parsedFrames = StackFrame::fromStackString(join(frames, "\n"));
+            for (auto it = parsedFrames.begin(); it != parsedFrames.end();) {
+                const auto& frame = *it;
+                std::string className = "class " + frame->className;
+                std::string package = frame->packageScheme + ":" + frame->package;
+                if (removedPackagesAndClasses.find(className) != removedPackagesAndClasses.end()) {
+                    skipped += 1;
+                    removedPackagesAndClasses[className] += 1;
+                    it = parsedFrames.erase(it);
+                } else if(removedPackagesAndClasses.find(package) != removedPackagesAndClasses.end()) {
+                    skipped += 1;
+                    removedPackagesAndClasses[package] += 1;
+                    it = parsedFrames.erase(it);
+                } else {
+                    ++it;
+                }
+            }
+
+            std::vector<std::optional<std::string>> reasons(parsedFrames.size(), std::nullopt);
+            for (const auto& filter : stackFilters) {
+                filter->filter(parsedFrames, reasons);
+            }
+
+            std::vector<std::string> result;
+
+            // Collapse duplicated reasons.
+            for (size_t index = 0; index < parsedFrames.size(); index++) {
+                if (!parsedFrames[index]) {
+                    continue;
+                }
+                size_t start = index;
+                while (index < reasons.size() - 1 && reasons[index].has_value() && reasons[index + 1] == reasons[index]) {
+                    index++;
+                }
+                std::string suffix = "";
+                if (reasons[index].has_value()) {
+                    if (index != start) {
+                        suffix = " (" + std::to_string(index - start + 2) + " frames)";
+                    } else {
+                        suffix = " (1 frame)";
+                    }
+                }
+                std::string resultLine = (reasons[index].has_value() ? reasons[index].value() : parsedFrames[index]->source) + suffix;
+                result.push_back(resultLine);
+            }
+
+            // Only include packages we actually elided from.
+            std::vector<std::string> where;
+            for (const auto& entry : removedPackagesAndClasses) {
+                if (entry.second > 0) {
+                    where.push_back(entry.first);
+                }
+            }
+            std::sort(where.begin(), where.end());
+
+            if (skipped == 1) {
+                result.push_back("(elided one frame from " + where[0] + ")");
+            } else if (skipped > 1) {
+                if (where.size() > 1) {
+                    where[where.size() - 1] = "and " + where[where.size() - 1];
+                }
+                if (where.size() > 2) {
+                    std::string joined;
+                    for (size_t i = 0; i < where.size(); ++i) {
+                        if (i > 0) {
+                            joined += ", ";
+                        }
+                        joined += where[i];
+                    }
+                    result.push_back("(elided " + std::to_string(skipped) + " frames from " + joined + ")");
+                } else {
+                    std::string joined;
+                    for (size_t i = 0; i < where.size(); ++i) {
+                        if (i > 0) {
+                            joined += " ";
+                        }
+                        joined += where[i];
+                    }
+                    result.push_back("(elided " + std::to_string(skipped) + " frames from " + joined + ")");
+                }
+            }
+
+            return result;
         }
 
         // Calls [onError] with the given details, unless it is null.
@@ -562,36 +694,31 @@ namespace keels {
     // Dump the stack to the console using [debugPrint] and [FlutterError.defaultStackFilter].
     template <typename T>
     void debugPrintStack(
-        const std::shared_ptr<StackTrace>& stackTrace = nullptr, 
-        const std::optional<std::string>& label = std::nullopt, 
-        const std::optional<int64_t>& maxFrames = std::nullopt
+        const std::shared_ptr<StackTrace>& stackTrace, 
+        const std::optional<std::string>& label, 
+        const std::optional<int64_t>& maxFrames
     ) {
         if (label.has_value()) {
-            std::cout<<label.value()<<std::endl;
-            // TODO replace with debugPrint()
-            // debugPrint(label.value());
+            debugPrint(label.value(), std::nullopt);
         }
         auto newStackTrace = !stackTrace?StackTrace::getCurrent():FlutterError<T>::demangleStackTrace(stackTrace);
-        std::vector<std::string> lines = split(newStackTrace->toString(), '\n');
-        std::vector<std::string> linesFiltered = {};
+        std::vector<std::string> lines;
+        if (newStackTrace) {
+            lines = split(newStackTrace->toString(), '\n');
+        }
         if (kIsWeb && !lines.empty()) {
-            lines = std::copy_if(
-                lines.begin(),
-                lines.end(),
-                std::back_inserter(linesFiltered), 
-                [](const auto& line){
-                    return line.find("StackTrace.current") != std::string::npos || 
-                        line.find("dart-sdk/lib/_internal") != std::string::npos || 
-                        line.find("dart:sdk_internal") != std::string::npos;
-                }
-            );
+            auto it = std::find_if_not(lines.begin(), lines.end(), [](const std::string& line) {
+                return line.find("StackTrace.current") != std::string::npos ||
+                       line.find("dart-sdk/lib/_internal") != std::string::npos ||
+                       line.find("dart:sdk_internal") != std::string::npos;
+            });
+            lines.erase(lines.begin(), it);
         }
-        if(maxFrames.has_value() && maxFrames.value() < static_cast<int64_t>(linesFiltered.size())) {
-            std::copy(linesFiltered.begin(),linesFiltered.begin() + maxFrames.value(), linesFiltered);
+        if(maxFrames.has_value()) {
+            lines.resize(std::min(maxFrames.value(), static_cast<int64_t>(lines.size())));
         }
-        // TODO replace with debugPrint()
-        // debugPrint(join(defaultStackFilter(linesFiltered), '\n'));
-        std::cout<<join(FlutterError<T>::defaultStackFilter(linesFiltered), "\n")<<std::endl;
+
+        debugPrint(join(FlutterError<T>::defaultStackFilter(lines), "\n"), std::nullopt);
     }
     
     // Diagnostic with a [StackTrace] [value] suitable for displaying stack traces as part of a [FlutterError] object.
@@ -648,7 +775,11 @@ namespace keels {
             }
             
             IterableFilter<std::string> filter = stackFilter.has_value()?stackFilter.value():FlutterError<T>::defaultStackFilter;
-            std::vector<std::string> frames = filter(split(FlutterError<T>::demangleStackTrace(stack)->toString(), '\n'));
+            auto newStackTrace = FlutterError<T>::demangleStackTrace(stack);
+            std::vector<std::string> frames;
+            if (newStackTrace) {
+                frames = filter(split(newStackTrace->toString(), '\n'));
+            }
     
             std::vector<std::shared_ptr<DiagnosticsNode>> result;
             for (const auto& frame : frames) {
@@ -671,7 +802,7 @@ namespace keels {
             const std::optional<DiagnosticsTreeStyle>& style
         ) : DiagnosticableNode<FlutterErrorDetails<T>>(name, value, style) {}
 
-        std::shared_ptr<DiagnosticPropertiesBuilder> getBuilder() {
+        std::shared_ptr<DiagnosticPropertiesBuilder> getBuilder() override {
             std::shared_ptr<DiagnosticPropertiesBuilder> builder = DiagnosticableNode<FlutterErrorDetails<T>>::getBuilder();
             if (!builder) {
                 return nullptr;

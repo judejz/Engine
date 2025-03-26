@@ -5,10 +5,10 @@
 #include <vector>
 #include <map>
 #include <cmath>
-#include "events.h"
-#include "velocity_tracker.h"
-#include "matrix4.h"
-#include "recognizer.h"
+#include "flutter/lib/gestures/events.h"
+#include "flutter/lib/gestures/velocity_tracker.h"
+#include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/gestures/recognizer.h"
 #include "flutter/lib/base/geometry.h"
 namespace keels {
 

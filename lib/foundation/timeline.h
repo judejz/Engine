@@ -1,8 +1,8 @@
 #ifndef TIMELINE_H
 #define TIMELINE_H
 
-#include "constants.h"
-#include "utils.h"
+#include "flutter/lib/foundation/constants.h"
+#include "flutter/lib/foundation/utils.h"
 
 #include <string>
 #include <map>
@@ -191,9 +191,10 @@ namespace keels {
         static T timeSync(
             const std::string& name, 
             const TimelineSyncFunction<T>& function,
-            const std::optional<std::map<std::string, std::optional<std::any>>>& arguments,
+            const std::optional<std::map<std::string, std::optional<std::any>>>& arguments  = std::nullopt,
             const std::optional<Flow>& flow = std::nullopt
         ) {
+            startSync(name, arguments, flow);
             function();
             finishSync();
         }

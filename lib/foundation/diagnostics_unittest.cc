@@ -354,8 +354,7 @@ namespace keels {
     bool equalsIgnoringHashCodes(const std::string& actual, const std::string& expect) {
         std::string normalized = normalizeString(actual);
         if (normalized != expect) {
-            // TODO
-            return true;
+            return false;
         }
         return true; 
     }
@@ -526,7 +525,7 @@ TEST(DiagnosticsTest, TreeDiagnosticsMixinTreeWithPropertiesTest) {
                     std::make_shared<TestTree>("node B2", style, std::vector<std::shared_ptr<TestTree>>{}, std::vector<std::shared_ptr<DiagnosticsNode>>{
                         std::make_shared<StringProperty>("property1", "value1", std::nullopt, std::nullopt, true, kNoDefaultValue, false, std::nullopt, propertyStyle, DiagnosticLevel::INFO)
                     }),
-                    std::make_shared<TestTree>("node B3", style, std::vector<std::shared_ptr<TestTree>>{}, std::vector<std::shared_ptr<DiagnosticsNode>>{
+                    std::make_shared<TestTree>("node B3", lastChildStyle.has_value() ? lastChildStyle : style, std::vector<std::shared_ptr<TestTree>>{}, std::vector<std::shared_ptr<DiagnosticsNode>>{
                         std::make_shared<StringProperty>("node_type", "<leaf node>", std::nullopt, std::nullopt, false, kNoDefaultValue, false, std::nullopt, propertyStyle, DiagnosticLevel::INFO),
                         std::make_shared<IntProperty>("foo", 42, std::nullopt, true, std::nullopt, kNoDefaultValue, propertyStyle, DiagnosticLevel::INFO)
                     })
@@ -566,17 +565,17 @@ TEST(DiagnosticsTest, TreeDiagnosticsMixinTreeWithPropertiesTest) {
         " │ │\n"
         " │ ├─child node B1: TestTree#00000\n"
         " │ ├─child node B2: TestTree#00000\n"
-        " │ │   property1: value1\n"
+        " │ │   property1: value1\n"
         " │ │\n"
         " │ └─child node B3: TestTree#00000\n"
-        " │     <leaf node>\n"
-        " │     foo: 42\n"
+        " │     <leaf node>\n"
+        " │     foo: 42\n"
         " │\n"
         " └─child node C: TestTree#00000\n"
-        "     foo:\n"
-        "       multi\n"
-        "       line\n"
-        "       value!\n";
+        "     foo:\n"
+        "       multi\n"
+        "       line\n"
+        "       value!\n";
 
     goldenStyleTest("sparse", golden, DiagnosticsTreeStyle::SPARSE);
 
@@ -890,7 +889,26 @@ TEST(DiagnosticsTest, TransitionTest) {
             std::make_shared<TestTree>(
                 "node transition",
                 DiagnosticsTreeStyle::TRANSITION,
-                std::vector<std::shared_ptr<TestTree>>{},
+                std::vector<std::shared_ptr<TestTree>>{
+                    std::make_shared<TestTree>("dense child", DiagnosticsTreeStyle::DENSE),
+                    std::make_shared<TestTree>(
+                        "dense", 
+                        DiagnosticsTreeStyle::DENSE, 
+                        std::vector<std::shared_ptr<TestTree>>{},
+                        std::vector<std::shared_ptr<DiagnosticsNode>>{
+                            std::make_shared<StringProperty>("property1", "value1")
+                        }
+                    ),
+                    std::make_shared<TestTree>(
+                        "node B3", 
+                        DiagnosticsTreeStyle::DENSE, 
+                        std::vector<std::shared_ptr<TestTree>>{},
+                        std::vector<std::shared_ptr<DiagnosticsNode>>{
+                            std::make_shared<StringProperty>("node_type", "<leaf node>", std::nullopt, std::nullopt, false, kNoDefaultValue, false),
+                            std::make_shared<IntProperty>("foo", 42)
+                        }
+                    ),
+                },
                 std::vector<std::shared_ptr<DiagnosticsNode>>{
                     std::make_shared<StringProperty>("p1", "v1"),
                     std::make_shared<TestTree>("", std::nullopt, std::vector<std::shared_ptr<TestTree>>{}, std::vector<std::shared_ptr<DiagnosticsNode>>{

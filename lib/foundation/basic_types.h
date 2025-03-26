@@ -1,9 +1,12 @@
 #ifndef FLUTTER_LIB_FOUNDATION_BASIC_TYPES_H_
 #define FLUTTER_LIB_FOUNDATION_BASIC_TYPES_H_
 
+#include "flutter/lib/base/duration.h"
+
 #include <vector>
 #include <functional>
 #include <future>
+#include <cmath>
 
 namespace keels {
     // Signature for callbacks that report that an underlying value has changed.
@@ -43,6 +46,8 @@ namespace keels {
         Iterator begin();
 
     };
+
+    Duration lerpDuration(const Duration& a, const Duration& b, const double t);
 }
 
 

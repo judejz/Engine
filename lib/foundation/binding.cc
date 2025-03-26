@@ -48,7 +48,7 @@ namespace keels {
 
         if (!kReleaseMode) {
             // TODO replace with lib/developer/extension.dart
-            postEvent<std::string, std::string>(
+            postEvent(
                 "Flutter.FrameworkInitialization", 
                 std::map<std::string, std::string>{}
             );
@@ -343,11 +343,17 @@ namespace keels {
     }
 
     void BindingBase::postExtensionStateChangedEvent(const std::string &name, const std::string &value) {
-        postEvent<std::string, std::string>(
+        postEvent(
             "Flutter.ServiceExtensionStateChanged", 
-            std::map<std::string, std::string>{{"extension", "ext.flutter." + name}, 
-            {"value", value}}
+            std::map<std::string, std::string>{
+                {"extension", "ext.flutter." + name}, 
+                {"value", value}
+            }
         );
+    }
+
+    void BindingBase::postEvent(const std::string &eventKind, const std::map<std::string, std::string> &eventData) {
+        ::keels::postEvent<std::string, std::string>(eventKind, eventData);
     }
 
     std::shared_ptr<SingletonFlutterWindow> BindingBase::getWindow() {

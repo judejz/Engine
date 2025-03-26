@@ -36,7 +36,7 @@ namespace keels {
         }
         
         assert([&](){
-            if (std::getenv("FLUTTER_TEST") != nullptr) {
+            if (kIsFlutterTest) {
                 result = TargetPlatform::Android;
             }
             return true;

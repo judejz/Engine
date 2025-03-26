@@ -81,9 +81,9 @@ namespace keels {
         virtual void initServiceExtensions();
 
         // Registers a service extension method with the given name (full name "ext.flutter.name").
-        void registerServiceExtension(
-            const std::string &name,
-            const ServiceExtensionCallback &callback
+        virtual void registerServiceExtension(
+            const std::string& name,
+            const ServiceExtensionCallback& callback
         );
 
         // Registers a service extension method with the given name (full name "ext.flutter.name"), which takes no arguments and returns no value.
@@ -195,6 +195,8 @@ namespace keels {
         // This method is called by [reassembleApplication] to actually cause the application to reassemble, e.g. after a hot reload.
         virtual std::future<void> performReassemble();
         void postExtensionStateChangedEvent(const std::string &name, const std::string &value);
+        
+        virtual void postEvent(const std::string &eventKind, const std::map<std::string, std::string> &eventData);
 
         static std::optional<BindingType> debugInitializedType_;
         static bool debugServiceExtensionsRegistered_;
