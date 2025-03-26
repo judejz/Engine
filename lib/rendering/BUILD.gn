@@ -40,6 +40,8 @@ source_set("rendering") {
     "binding.cc",
     "box.h",
     "box.cc",
+    "custom_paint.h",
+    "custom_paint.cc",
     "debug.h",
     "debug_overflow_indicator.h",
     "flex.h",
