@@ -18,9 +18,8 @@ void DoubleTapGestureRecognizer::handlePointerDown(const flutter::PointerData& e
     }
 
     // Start timer to wait for the second tap
-    timer_ = std::make_unique<Timer>(kDoubleTapTimeout, [this]() {
-      reset();
-    });
+    timer_ = FakeAsync::getInstance().scheduleTimer(
+        kDoubleTapTimeout, [this]() { this->reset(); });
 
   } else {
     // Second tap, check time and position

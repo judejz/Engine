@@ -102,7 +102,7 @@ private:
     void _checkUp(int64_t buttons);
     void _checkCancel();
 
-    std::unique_ptr<Timer> _doubleTapTimer;
+    std::shared_ptr<FakeTimer> _doubleTapTimer;
     std::shared_ptr<_TapTracker> _firstTap;
     std::unordered_map<int64_t, std::shared_ptr<_TapTracker>> _trackers;
     PointerRoute _route;
@@ -127,7 +127,7 @@ private:
 
     std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer;
     bool _wonArena = false;
-    std::unique_ptr<Timer> _timer;
+    std::shared_ptr<FakeTimer> _timer;
     OffsetPair _lastPosition;
     std::unique_ptr<OffsetPair> _finalPosition;
     PointerRoute _route;
@@ -201,7 +201,7 @@ private:
     void _checkUp(const std::shared_ptr<PointerUpEvent>& event, const std::shared_ptr<_TapTracker>& tracker);
     void _checkCancel(int64_t count);
 
-    std::unique_ptr<std::function<void()>> _serialTapTimer;
+    std::shared_ptr<FakeTimer> _serialTapTimer;
     std::vector<std::shared_ptr<_TapTracker>> _completedTaps;
     std::unordered_map<int64_t, GestureDisposition> _gestureResolutions;
     std::shared_ptr<_TapTracker> _pendingTap;

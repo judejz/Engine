@@ -41,8 +41,8 @@ TEST_F(GestureMultiDragTest, MovingBeforeDelayRejects) {
     drag->addPointer(down);
     tester.closeArena(5);
     EXPECT_FALSE(didStartDrag);
-    
-    tester.async_flushMicrotasks();
+
+    FakeAsync::getInstance().flushMicrotasks();
     EXPECT_FALSE(didStartDrag);
 
     auto move1 = std::make_shared<PointerMoveEvent>(
@@ -81,7 +81,7 @@ TEST_F(GestureMultiDragTest, DelayTriggers) {
     tester.closeArena(5);
     EXPECT_FALSE(didStartDrag);
 
-    tester.async_flushMicrotasks();
+    FakeAsync::getInstance().flushMicrotasks();
     EXPECT_FALSE(didStartDrag);
 
     auto move1 = std::make_shared<PointerMoveEvent>(
@@ -124,7 +124,7 @@ TEST_F(GestureMultiDragTest, CanFilterBasedOnDeviceKind) {
     tester.closeArena(5);
     EXPECT_FALSE(didStartDrag);
 
-    tester.async_flushMicrotasks();
+    FakeAsync::getInstance().flushMicrotasks();
     EXPECT_FALSE(didStartDrag);
 
     auto move1 = std::make_shared<PointerMoveEvent>(
