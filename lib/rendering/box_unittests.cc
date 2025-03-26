@@ -88,10 +88,8 @@ bool areEqual(const BaselineOffset& a, const BaselineOffset& b) {
 
 // should size to render view
 TEST(BoxTest, SizeToRenderViewBoxTest) {
-    // TestRenderingFlutterBinding& binding = TestRenderingFlutterBinding::ensureInitialized();
-    // std::shared_ptr<_ViewConfiguration> viewConfiguration = std::make_shared<_ViewConfiguration>();
-    // // MOCK
-    // binding.getPlatformDispatcher()._addView(0, viewConfiguration);
+    TestRenderingFlutterBinding& binding = TestRenderingFlutterBinding::ensureInitialized();
+
     // auto greenColor = std::make_shared<Color>(0xFF00FF00);
     // std::vector<Color> gradientColors = {
     //     Color(0xFFFFD700), // yellow
@@ -163,18 +161,18 @@ TEST(BoxTest, FlexAndPaddingTest) {
         flex
     );
 
-    // [TODO] layout problem
-    // layout(outer);
-    // EXPECT_EQ(size->getSize().width(), 700.0);
-    // EXPECT_EQ(size->getSize().height(), 100.0);
-    // EXPECT_EQ(inner->getSize().width(), 700.0);
-    // EXPECT_EQ(inner->getSize().height(), 100.0);
-    // EXPECT_EQ(padding->getSize().width(), 800.0);
-    // EXPECT_EQ(padding->getSize().height(), 200.0);
-    // EXPECT_EQ(flex->getSize().width(), 800.0);
-    // EXPECT_EQ(flex->getSize().height(), 600.0);
-    // EXPECT_EQ(outer->getSize().width(), 800.0);
-    // EXPECT_EQ(outer->getSize().height(), 600.0);
+    layout(outer);
+
+    EXPECT_EQ(size->getSize().width(), 700.0);
+    EXPECT_EQ(size->getSize().height(), 100.0);
+    EXPECT_EQ(inner->getSize().width(), 700.0);
+    EXPECT_EQ(inner->getSize().height(), 100.0);
+    EXPECT_EQ(padding->getSize().width(), 800.0);
+    EXPECT_EQ(padding->getSize().height(), 200.0);
+    EXPECT_EQ(flex->getSize().width(), 800.0);
+    EXPECT_EQ(flex->getSize().height(), 600.0);
+    EXPECT_EQ(outer->getSize().width(), 800.0);
+    EXPECT_EQ(outer->getSize().height(), 600.0);
 
 }
 
@@ -194,11 +192,10 @@ TEST(BoxTest, SizedColoredBoxTest) {
         paddingBox
     );
 
-    // [TODO] layout problem
-    // layout(root);
+    layout(root);
 
-    // EXPECT_EQ(coloredBox->getSize().width(), 780.0);
-    // EXPECT_EQ(coloredBox->getSize().height(), 580.0);
+    EXPECT_EQ(coloredBox->getSize().width(), 780.0);
+    EXPECT_EQ(coloredBox->getSize().height(), 580.0);
 }
 
 // reparenting should clear position
@@ -212,22 +209,20 @@ TEST(BoxTest, ReparentingTest) {
         coloredBox
     );
 
-    // [TODO] layout problem
-    // layout(paddedBox);
+    layout(paddedBox);
 
-    // auto parentData = std::static_pointer_cast<BoxParentData>(coloredBox->parentData);
-    // EXPECT_NE(parentData->offset.dx(), 0.0);
-    // paddedBox->setChild(nullptr);
+    auto parentData = std::static_pointer_cast<BoxParentData>(coloredBox->parentData);
+    EXPECT_NE(parentData->offset.dx(), 0.0);
+    paddedBox->setChild(nullptr);
 
-    // auto constrainedBox = std::make_shared<RenderConstrainedBox>(
-    //     coloredBox,
-    //     BoxConstraints()
-    // );
+    auto constrainedBox = std::make_shared<RenderConstrainedBox>(
+        coloredBox,
+        BoxConstraints()
+    );
 
-    // [TODO] layout problem
-    // layout(constrainedBox);
-    // EXPECT_EQ(coloredBox->parentData, nullptr);
-    // EXPECT_EQ(coloredBox->parentData->getParentDataKind(), ParentDataKind::OBJECT);
+    layout(constrainedBox);
+    EXPECT_NE(coloredBox->parentData, nullptr);
+    EXPECT_EQ(coloredBox->parentData->getParentDataKind(), ParentDataKind::OBJECT);
 }
 
 // addWithOutOfBandPosition
@@ -602,11 +597,10 @@ TEST(BoxTest, LocalToGlobalTest) {
     auto outerConstrained = std::make_shared<RenderConstrainedBox>(innerCenter, BoxConstraints::tightFor(100, 100));
     auto outerCentered = std::make_shared<RenderPositionedBox>(outerConstrained);
 
-    // [TODO] layout problem
-    // layout(outerCentered);
+    layout(outerCentered);
 
-    // Offset result = innerConstrained->localToGlobal(Offset::zero, outerConstrained.get());
-    // EXPECT_EQ(result.dy(), 25.0);
+    Offset result = innerConstrained->localToGlobal(Offset::zero, outerConstrained.get());
+    EXPECT_EQ(result.dy(), 25.0);
 }
 
 // UnconstrainedBox expands to fit children
@@ -615,15 +609,14 @@ TEST(BoxTest, UnconstrainedBoxTest) {
     //     Alignment::center,
     //     TextDirection::LTR,
     //     // [TODO] add ConstraintsTransformBox
-    //     BoxConstraints::constrainHeight(),
+    //     BoxConstraints::widthUnconstrained(),
     //     std::make_shared<RenderConstrainedBox>(
     //         nullptr,
     //         BoxConstraints::tightFor(200.0, 200.0)
-    //     ),
-        
+    //     )
     // );
 
-    // [TODO] layout problem
+    // // [TODO] layout problem
     // layout(
     //     unconstrained,
     //     BoxConstraints(200.0, 200.0, 200.0, 200.0)
@@ -632,7 +625,6 @@ TEST(BoxTest, UnconstrainedBoxTest) {
     // // update constraintsTransform
     // unconstrained->setConstraintsTransform(ConstraintsTransformBox::unconstrained);
     // TestRenderingFlutterBinding::instance().reassembleApplication();
-
 }
 
 // UnconstrainedBox handles vertical overflow
@@ -651,9 +643,9 @@ TEST(BoxTest, HandleVerticalOverflowTest) {
     const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
 
     // [TODO] layout problem
-    // layout(unconstrained, viewport);
-    // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
-    // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
+    layout(unconstrained, viewport);
+    EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
+    EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
     // EXPECT_EQ(unconstrained->getMinIntrinsicWidth(100.0), 200.0);
     // EXPECT_EQ(unconstrained->getMaxIntrinsicWidth(100.0), 200.0);
 }
@@ -674,9 +666,9 @@ TEST(BoxTest, HandleHorizontalOverflowTest) {
     const BoxConstraints viewport = BoxConstraints(0.0, 100.0, 0.0, 100.0);
 
     // [TODO] layout problem
-    // layout(unconstrained, viewport);
-    // EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
-    // EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
+    layout(unconstrained, viewport);
+    EXPECT_EQ(unconstrained->getMinIntrinsicHeight(100.0), 0.0);
+    EXPECT_EQ(unconstrained->getMaxIntrinsicHeight(100.0), 0.0);
     // EXPECT_EQ(unconstrained->getMinIntrinsicWidth(100.0), 200.0);
     // EXPECT_EQ(unconstrained->getMaxIntrinsicWidth(100.0), 200.0);
 }
@@ -741,7 +733,7 @@ TEST(BoxTest, ClipBehaviorTest) {
             );
         }
 
-        // [TODO] layout problem
+        // [TODO] onErrors
         // layout(box, viewport, Alignment::center, EnginePhase::composite, expectOverflowedErrors);
 
         // if (!clip.has_value() || clip.value() == Clip::NONE) {
@@ -750,7 +742,7 @@ TEST(BoxTest, ClipBehaviorTest) {
         //     EXPECT_FALSE(hadErrors);
         // }
         // hadErrors = false;
-        // context.paintChild(box, Offset::zero);
+        // context.paintChild(*box, Offset::zero);
 
         // EXPECT_EQ(context.clipBehavior, clip.value_or(Clip::NONE));
     }

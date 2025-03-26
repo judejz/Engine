@@ -1030,7 +1030,6 @@ protected:
     ///    to compute the dry layout.
     // [TODO]: debug info is not supported for now
     // bool debugCannotComputeDryLayout(const std::string& reason = "", const FlutterError& error = FlutterError());
-    std::optional<Size> _size;
     std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
     static int _debugIntrinsicsDepth;
     int _debugActivePointers = 0;
@@ -1094,6 +1093,9 @@ protected:
 
     Size _computeDryLayoutInternal(const BoxConstraints& constraints);
     BaselineOffset _computeDryBaselineInternal(const std::pair<BoxConstraints, TextBaseline>& pair);
+
+private:
+    std::optional<Size> _size;
 };
 
 /// The result of performing a hit test on [RenderBox]es.
