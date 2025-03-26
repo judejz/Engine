@@ -128,6 +128,19 @@ void SemanticsNode::setRect(Rect value) {
     }
 }
 
+void SemanticsNode::setTransform(std::optional<Matrix4> value) {
+    if (!MatrixUtils::matrixEquals(
+        _transform ? &*_transform : nullptr,
+        value ? &*value : nullptr
+    )) {
+        _transform = (!value.has_value() || MatrixUtils::isIdentity(*value)) 
+            ? std::nullopt 
+            : value;
+        // [TODO] support _markDirty()
+        // _markDirty();
+    }
+}
+
 bool SemanticsNode::hasFlag(const SemanticsFlag& flag) {
     // [TODO] invalid operands to binary expression
     // return (flag & flag.index_) != 0;
