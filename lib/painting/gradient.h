@@ -769,6 +769,16 @@ namespace keels {
         seed ^= hasher(value) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
     }
 
+    // processing for std::optional<T>
+    template <typename T>
+    inline void hash_combine(size_t& seed, const std::optional<T>& value) {
+      if (value) {
+        hash_combine(seed, *value);
+      } else {
+        hash_combine(seed, 0);
+      }
+    }
+
     template <typename T>
     size_t hash_all(const std::vector<T>& vec) {
         size_t seed = 0;
