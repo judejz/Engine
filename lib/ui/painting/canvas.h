@@ -8,6 +8,7 @@
 #include <any>
 #include "flutter/display_list/dl_blend_mode.h"
 #include "flutter/display_list/dl_op_flags.h"
+#include "flutter/lib/base/geometry.h"
 #include "flutter/lib/ui/dart_wrapper.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/path.h"
@@ -16,54 +17,33 @@
 #include "flutter/lib/ui/painting/rrect.h"
 #include "flutter/lib/ui/painting/vertices.h"
 #include "third_party/tonic/typed_data/typed_list.h"
-#include "flutter/lib/base/geometry.h"
 
-namespace keels{
+namespace keels {
 class Paint;
 class Color;
-};
+};  // namespace keels
 namespace flutter {
 class CanvasImage;
 class Paint;
+class Paragraph;
 
 using ListObjects = std::vector<std::shared_ptr<std::any>>;
 using OptionalByteData = std::optional<std::vector<uint8_t>>;
-class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
-  DEFINE_WRAPPERTYPEINFO();
+class Canvas : public fml::RefCountedThreadSafe<Canvas>, DisplayListOpFlags {
   FML_FRIEND_MAKE_REF_COUNTED(Canvas);
 
  public:
-  static void Create(Dart_Handle wrapper,
-                     PictureRecorder* recorder,
-                     double left,
-                     double top,
-                     double right,
-                     double bottom);
-  static fml::RefPtr<Canvas> Create2(PictureRecorder* recorder,
-                                     double left,
-                                     double top,
-                                     double right,
-                                     double bottom);
-
-  static fml::RefPtr<Canvas> Create2(PictureRecorder* recorder);
+  static fml::RefPtr<Canvas> Create(
+      fml::RefPtr<PictureRecorder> recorder,
+      const ::keels::Rect rect = ::keels::Rect::largest);
 
   ~Canvas() override;
 
   void save();
 
-  void saveLayerWithoutBounds(Dart_Handle paint_objects,
-                              Dart_Handle paint_data);
-  void saveLayerWithoutBounds2(const ::keels::Paint& kpaint);
+  void saveLayerWithoutBounds(const ::keels::Paint& kpaint);
 
-  void saveLayer(double left,
-                 double top,
-                 double right,
-                 double bottom,
-                 Dart_Handle paint_objects,
-                 Dart_Handle paint_data);
-
-  void saveLayer2(const ::keels::Rect& rect,
-                  const ::keels::Paint& paint);
+  void saveLayer(const ::keels::Rect& rect, const ::keels::Paint& paint);
 
   void restore();
   int getSaveCount();
@@ -73,211 +53,93 @@ class Canvas : public RefCountedDartWrappable<Canvas>, DisplayListOpFlags {
   void scale(double sx, double sy);
   void rotate(double radians);
   void skew(double sx, double sy);
-  void transform(const tonic::Float64List& matrix4);
-  void transform2(const std::vector<double>& matrix4);
-  void getTransform(Dart_Handle matrix4_handle);
-  std::vector<double> getTransform2();
+  void transform(const std::vector<double>& matrix4);
+  std::vector<double> getTransform();
 
-  void clipRect(double left,
-                double top,
-                double right,
-                double bottom,
-                DlCanvas::ClipOp clipOp,
-                bool doAntiAlias = true);
+  void clipRect(const ::keels::Rect& rect, int clipOp, bool doAntiAlias = true);
 
-  void clipRect2(const ::keels::Rect&rect,
-                 int clipOp,
-                 bool doAntiAlias = true);
-
-  void clipRRect(const RRect& rrect, bool doAntiAlias = true);
-  
-  void clipRRect2(const ::keels::RRect& rrect, bool doAntiAlias = true);
+  void clipRRect(const ::keels::RRect& rrect, bool doAntiAlias = true);
 
   void clipPath(const CanvasPath* path, bool doAntiAlias = true);
 
-  void getDestinationClipBounds(Dart_Handle rect_handle);
-  ::keels::Rect getDestinationClipBounds2();
+  ::keels::Rect getDestinationClipBounds();
 
-  void getLocalClipBounds(Dart_Handle rect_handle);
-  ::keels::Rect getLocalClipBounds2();
+  ::keels::Rect getLocalClipBounds();
 
-  void drawColor(SkColor color, DlBlendMode blend_mode);
-  void drawColor2(int color, int blend_mode);
+  void drawColor(int color, int blend_mode);
 
-  void drawLine(double x1,
-                double y1,
-                double x2,
-                double y2,
-                Dart_Handle paint_objects,
-                Dart_Handle paint_data);
-  void drawLine2(const ::keels::Offset &p1,
-                 const ::keels::Offset &p2,
-                 const ::keels::Paint &kpaint);
+  void drawLine(const ::keels::Offset& p1,
+                const ::keels::Offset& p2,
+                const ::keels::Paint& kpaint);
 
-  void drawPaint(Dart_Handle paint_objects, Dart_Handle paint_data);
-  void drawPaint2(const ::keels::Paint &kpaint);
+  void drawPaint(const ::keels::Paint& kpaint);
 
-  void drawRect(double left,
-                double top,
-                double right,
-                double bottom,
-                Dart_Handle paint_objects,
-                Dart_Handle paint_data);
-  
-  void drawRect2(const ::keels::Rect &rect,
-                 const ::keels::Paint &kpaint);
+  void drawRect(const ::keels::Rect& rect, const ::keels::Paint& kpaint);
 
-  void drawRRect(const flutter::RRect& rrect,
-                 Dart_Handle paint_objects,
-                 Dart_Handle paint_data);
+  void drawRRect(const ::keels::RRect& rrect, const ::keels::Paint& kpaint);
 
-  void drawRRect2(const ::keels::RRect& rrect,
+  void drawDRRect(const ::keels::RRect& outer,
+                  const ::keels::RRect& inner,
                   const ::keels::Paint& kpaint);
 
-  void drawDRRect(const flutter::RRect& outer,
-                  const flutter::RRect& inner,
-                  Dart_Handle paint_objects,
-                  Dart_Handle paint_data);
-  void drawDRRect2(const ::keels::RRect& outer,
-                   const ::keels::RRect& inner,
-                   const ::keels::Paint &kpaint);
+  void drawOval(const ::keels::Rect& rect, const ::keels::Paint& kpaint);
 
-  void drawOval(double left,
-                double top,
-                double right,
-                double bottom,
-                Dart_Handle paint_objects,
-                Dart_Handle paint_data);
-  void drawOval2(const ::keels::Rect &rect,
-                 const ::keels::Paint &kpaint);
-
-  void drawCircle(double x,
-                  double y,
+  void drawCircle(const ::keels::Offset& c,
                   double radius,
-                  Dart_Handle paint_objects,
-                  Dart_Handle paint_data);
+                  const ::keels::Paint& kpaint);
 
-  void drawCircle2(const ::keels::Offset &c,
-                   double radius,
-                   const ::keels::Paint &kpaint);
-
-  void drawArc(double left,
-               double top,
-               double right,
-               double bottom,
+  void drawArc(const ::keels::Rect& rect,
                double startAngle,
                double sweepAngle,
                bool useCenter,
-               Dart_Handle paint_objects,
-               Dart_Handle paint_data);
-  void drawArc2(const ::keels::Rect &rect,
-                double startAngle,
-                double sweepAngle,
-                bool useCenter,
-                const ::keels::Paint &kpaint);
+               const ::keels::Paint& kpaint);
 
-  void drawPath(const CanvasPath* path,
-                Dart_Handle paint_objects,
-                Dart_Handle paint_data);
-  void drawPath2(const CanvasPath* path,
-                 const ::keels::Paint &kpaint);
+  void drawPath(const CanvasPath* path, const ::keels::Paint& kpaint);
 
-  Dart_Handle drawImage(const CanvasImage* image,
-                        double x,
-                        double y,
-                        Dart_Handle paint_objects,
-                        Dart_Handle paint_data,
-                        int filterQualityIndex);
-  std::string drawImage2(const CanvasImage* image,
-                         ::keels::Offset offset,
-                         const ::keels::Paint &kpaint);
+  std::string drawImage(const CanvasImage* image,
+                        ::keels::Offset offset,
+                        const ::keels::Paint& kpaint);
 
-  Dart_Handle drawImageRect(const CanvasImage* image,
-                            double src_left,
-                            double src_top,
-                            double src_right,
-                            double src_bottom,
-                            double dst_left,
-                            double dst_top,
-                            double dst_right,
-                            double dst_bottom,
-                            Dart_Handle paint_objects,
-                            Dart_Handle paint_data,
-                            int filterQualityIndex);
+  std::string drawImageRect(const CanvasImage* image,
+                            const ::keels::Rect& src,
+                            const ::keels::Rect& dst,
+                            const ::keels::Paint& kapint);
 
-  std::string drawImageRect2(const CanvasImage* image,
-                             const ::keels::Rect &src,
-                             const ::keels::Rect &dst,
-                             const ::keels::Paint &kapint);
-
-  Dart_Handle drawImageNine(const CanvasImage* image,
-                            double center_left,
-                            double center_top,
-                            double center_right,
-                            double center_bottom,
-                            double dst_left,
-                            double dst_top,
-                            double dst_right,
-                            double dst_bottom,
-                            Dart_Handle paint_objects,
-                            Dart_Handle paint_data,
-                            int bitmapSamplingIndex);
-  std::string drawImageNine2(const CanvasImage* image,
-                             const ::keels::Rect &center,
-                             const ::keels::Rect &dst,
-                             const ::keels::Paint &kapint);
+  std::string drawImageNine(const CanvasImage* image,
+                            const ::keels::Rect& center,
+                            const ::keels::Rect& dst,
+                            const ::keels::Paint& kapint);
 
   void drawPicture(Picture* picture);
-  void drawPicture2(Picture* picture);
+
+  void drawParagraph(Paragraph& paragraph, const keels::Offset& offset);
 
   // The paint argument is first for the following functions because Paint
   // unwraps a number of C++ objects. Once we create a view unto a
   // Float32List, we cannot re-enter the VM to unwrap objects. That means we
   // either need to process the paint argument first.
 
-  void drawPoints(Dart_Handle paint_objects,
-                  Dart_Handle paint_data,
-                  DlCanvas::PointMode point_mode,
-                  const tonic::Float32List& points);
-
-  void drawPoints2(int point_mode,
-                   const ::keels::Paint &kapint,
-                   const std::vector<::keels::Offset>& points);
+  void drawPoints(int point_mode,
+                  const ::keels::Paint& kapint,
+                  const std::vector<::keels::Offset>& points);
 
   void drawVertices(const Vertices* vertices,
-                    DlBlendMode blend_mode,
-                    Dart_Handle paint_objects,
-                    Dart_Handle paint_data);
-  void drawVertices2(const Vertices* vertices,
-                     int blend_mode,
-                     const ::keels::Paint &kapint);
+                    int blend_mode,
+                    const ::keels::Paint& kapint);
 
-  Dart_Handle drawAtlas(Dart_Handle paint_objects,
-                        Dart_Handle paint_data,
-                        int filterQualityIndex,
-                        CanvasImage* atlas,
-                        Dart_Handle transforms_handle,
-                        Dart_Handle rects_handle,
-                        Dart_Handle colors_handle,
-                        DlBlendMode blend_mode,
-                        Dart_Handle cull_rect_handle);
-  std::string drawAtlas2(
+  std::string drawAtlas(
       CanvasImage* atlas,
       const std::vector<::keels::RSTransform>& transforms_handle,
       const std::vector<::keels::Rect>& rects_handle,
       const std::vector<::keels::Color>& colors_handle,
       int blend_mode,
       const std::optional<::keels::Rect>& cull_rect_handle,
-      const ::keels::Paint &kapint);
+      const ::keels::Paint& kapint);
 
   void drawShadow(const CanvasPath* path,
-                  SkColor color,
+                  int color,
                   double elevation,
                   bool transparentOccluder);
-  void drawShadow2(const CanvasPath* path,
-                   int color,
-                   double elevation,
-                   bool transparentOccluder);
 
   void Invalidate();
 

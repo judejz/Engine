@@ -4,32 +4,39 @@
 #include <unordered_map>
 #include <functional>
 #include <memory>
-#include <vector>
+#include <map>
 #include <cassert>
 #include <optional>
 #include <stdexcept>
 
 #include "events.h"
 #include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/base/ordered_map.h"
 
 namespace keels {
 
 // Define PointerRoute wrapper
 struct PointerRoute {
-    int id{0};  // Unique identifier
+public:
+    PointerRoute(std::function<void(const std::shared_ptr<PointerEvent>)> route) : route(route) {
+        id_ = ++gPointerRouteId;
+    }
+    PointerRoute(const PointerRoute& other) : route(other.route), id_(other.id_) {}
+
     std::function<void(const std::shared_ptr<PointerEvent>)> route;  // Actual function pointer
-
-    // Overload == operator
-    bool operator==(const PointerRoute& other) const {
-        return id == other.id;
+    
+    int64_t id() const { return id_; }
+    
+    bool operator==(const PointerRoute& other) const { 
+        return id_ == other.id_;
     }
-};
-
-// Custom hash function
-struct PointerRouteHash {
-    size_t operator()(const PointerRoute& route) const {
-        return std::hash<int>()(route.id);
+    bool operator<(const PointerRoute& other) const {
+        return id_ < other.id_;
     }
+
+private:
+    static std::atomic<int64_t> gPointerRouteId;
+    int64_t id_{0};
 };
 
 class PointerRouter {
@@ -59,23 +66,18 @@ private:
     // Dispatch event to multiple routes
     void _dispatchEventToRoutes(
         const std::shared_ptr<PointerEvent> event,
-        const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& rawRoutes,
-        const std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>& copyRoutes
+        OrderedMap<PointerRoute, std::shared_ptr<Matrix4>>& referenceRoutes,
+        OrderedMap<PointerRoute, std::shared_ptr<Matrix4>>& copiedRoutes
     );
 
     // Route map
-    std::unordered_map<int, std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>>> _routeMap;
+    // std::map<int, OrderedMap<PointerRoute, std::shared_ptr<Matrix4>>> _routeMap;
+    std::map<int, OrderedMap<PointerRoute, std::shared_ptr<Matrix4>>> _routeMap;
 
     // Global route list
-    std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>> _globalRoutes;
+    OrderedMap<PointerRoute, std::shared_ptr<Matrix4>> _globalRoutes;
 
-    // Flag indicating if events are being dispatched
-    bool _isDispatching = false;
-
-    // Pending global routes queue
-    std::vector<std::pair<PointerRoute, std::shared_ptr<Matrix4>>> _pendingGlobalRoutes;
 };
-
 } // namespace keels
 
 #endif // FLUTTER_LIB_GESTURES_POINTER_ROUTER_H_

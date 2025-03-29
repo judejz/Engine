@@ -54,8 +54,7 @@ struct LocaleStringAttribute : StringAttribute {
 //------------------------------------------------------------------------------
 /// The peer class for all of the StringAttribute subclasses in semantics.dart.
 class NativeStringAttribute
-    : public RefCountedDartWrappable<NativeStringAttribute> {
-  DEFINE_WRAPPERTYPEINFO();
+    : public fml::RefCountedThreadSafe<NativeStringAttribute> {
   FML_FRIEND_MAKE_REF_COUNTED(NativeStringAttribute);
 
  public:
@@ -63,22 +62,13 @@ class NativeStringAttribute
 
   //----------------------------------------------------------------------------
   /// The init method for SpellOutStringAttribute constructor
-  static void initSpellOutStringAttribute(Dart_Handle string_attribute_handle,
-                                          int32_t start,
-                                          int32_t end);
-  // TODO: delete 2 in future
-  static void initSpellOutStringAttribute2(int32_t start, int32_t end);
+   void initSpellOutStringAttribute(int32_t start, int32_t end);
 
   //----------------------------------------------------------------------------
   /// The init method for LocaleStringAttribute constructor
-  static void initLocaleStringAttribute(Dart_Handle string_attribute_handle,
-                                        int32_t start,
+   void initLocaleStringAttribute(int32_t start,
                                         int32_t end,
                                         std::string locale);
-  // TODO: delete 2 in future
-  static void initLocaleStringAttribute2(int32_t start,
-                                         int32_t end,
-                                         std::string locale);
 
   //----------------------------------------------------------------------------
   /// Returns the c++ representataion of StringAttribute.

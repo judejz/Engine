@@ -2,31 +2,38 @@
 #include <sstream>
 #include <iomanip>
 #include <thread>
+#include <cassert>
 
 namespace keels {
 
-TickerFuture Ticker::Start() {
-    if (is_active_.exchange(true)) {
+std::shared_ptr<TickerFuture> Ticker::Start() {
+    assert(start_time_ == std::nullopt);
+    if (isActive()) {
         std::cout << "Ticker is already active." << std::endl;
     }
-    future_ = std::make_unique<TickerFuture>();
-    if (ShouldScheduleTick()) {
-        ScheduleTick();
+    future_ = std::make_shared<TickerFuture>();
+    if (shouldScheduleTick()) {
+        scheduleTick();
     }
 
-    start_time_ = std::chrono::steady_clock::now();
-    return *future_;
+    auto curScheduler = SchedulerBinding::getInstance();
+    auto curPhase = curScheduler.getSchedulerPhase();
+    if (static_cast<int>(curPhase) > static_cast<int>(SchedulerPhase::IDLE) && 
+        static_cast<int>(curPhase) < static_cast<int>(SchedulerPhase::POSTFRAMECALLBACKS)) {
+        start_time_ = curScheduler.getCurrentFrameTimeStamp();
+    }
+    return future_;
 }
 
 void Ticker::Stop(bool canceled) {
-    if (!is_active_.exchange(false)) {
+    if (!isActive()) {
         return;
     }
 
     auto local_future = std::move(future_);
     start_time_.reset();
-    UnscheduleTick();
-
+    assert(!isActive());
+    unscheduleTick();
     if (canceled) {
         local_future->Cancel(this);
     } else {
@@ -34,62 +41,108 @@ void Ticker::Stop(bool canceled) {
     }
 }
 
-void Ticker::SetMuted(bool muted) {
-    if (muted_ == muted) {
-    return;
+void Ticker::Tick(const Duration& timeStamp) {      // callback function stored by _transientCallbacks
+    assert(isTicking());
+    assert(getScheduled());
+    animationID = std::nullopt;
+
+    if(!start_time_.has_value()) {
+        start_time_ = timeStamp;
     }
-    muted_ = muted;
-    if (muted) {
-    UnscheduleTick();
-    } else if (ShouldScheduleTick()) {
-    ScheduleTick();
+
+    auto elapsed = timeStamp - start_time_.value();
+    on_tick_(elapsed);
+    if (shouldScheduleTick()) {
+        scheduleTick(true);
     }
 }
 
-void Ticker::ScheduleTick() {
-    if (!scheduled_.exchange(true)) {
-        // Simulate scheduling a frame callback
-        std::thread([this]() {
-            std::this_thread::sleep_for(std::chrono::milliseconds(16)); // Simulate 60 FPS
-            Tick();
-        }).detach();
+void Ticker::dispose() {
+    if (future_ != nullptr) {
+        auto localFuture = std::move(future_);
+        assert(!isActive());
+        unscheduleTick();
+        localFuture->Cancel(this);
     }
+}
+
+void Ticker::setMuted(bool value) {
+    if (muted_ == value) {
+        return;
+    }
+    muted_ = value;
+    if (value) {
+        unscheduleTick();
+    } else if (shouldScheduleTick()) {
+        scheduleTick();
+    }
+}
+
+void Ticker::scheduleTick(bool rescheduling) {
+    assert(!getScheduled());
+    assert(shouldScheduleTick());
+    animationID = SchedulerBinding::getInstance().scheduleFrameCallback(
+        [this](const Duration& timeStamp_) { Tick(timeStamp_); }, 
+        rescheduling);
+}
+
+void Ticker::unscheduleTick() {
+    // assert(animationID.has_value());
+    if(getScheduled() && animationID.has_value()) {
+        SchedulerBinding::getInstance().cancelFrameCallbackWithId(animationID.value());
+        animationID = std::nullopt;
+    }
+    assert(!shouldScheduleTick());
+}
+
+void Ticker::absorbTicker(Ticker originalTicker) {
+    assert(!isActive());
+    assert(!start_time_.has_value());
+    assert(!animationID.has_value());
+    assert((originalTicker.future_ == nullptr) == (originalTicker.start_time_ == std::nullopt));
+
+    if (originalTicker.future_)
+    {
+        future_ = std::move(originalTicker.future_);
+        start_time_ = originalTicker.start_time_;
+        if (shouldScheduleTick()) {
+            scheduleTick();
+        }
+        originalTicker.unscheduleTick();
+    }
+    originalTicker.dispose();
 }
 
 void TickerFuture::Complete() {
-    if (!completed_.exchange(true)) {
-        promise_.set_value();
-        if (or_cancel_promise_) {
-            or_cancel_promise_->set_value();
-        }
+    assert(tickerCompleted_ == std::nullopt);
+    tickerCompleted_ = true;
+    primaryPromise_->set_value();
+    if (secondaryPromise_) {
+        secondaryPromise_->set_value();
     }
 }
 
 void TickerFuture::Cancel(const Ticker* ticker) {
-    if (!completed_.exchange(true)) {
-        canceled_ = true;
-        if (or_cancel_promise_) {
-            or_cancel_promise_->set_exception(std::make_exception_ptr(TickerCanceled(ticker)));
-        }
+    assert(tickerCompleted_ == std::nullopt);
+    tickerCompleted_ = false;
+    if (secondaryPromise_) {
+        secondaryPromise_->set_exception(std::current_exception());
     }
-}
-
-std::future<void> TickerFuture::GetFuture() {
-    return promise_.get_future();
 }
 
 std::future<void> TickerFuture::OrCancel() {
-    if (!or_cancel_promise_) {
-        or_cancel_promise_ = std::make_unique<std::promise<void>>();
-        if (completed_.load()) {
-            if (canceled_) {
-                or_cancel_promise_->set_exception(std::make_exception_ptr(TickerCanceled()));
-            } else {
-                or_cancel_promise_->set_value();
+    if (secondaryPromise_ == nullptr) {
+        secondaryPromise_ = std::make_shared<std::promise<void>>();
+        if(tickerCompleted_.has_value()) {
+            if(!tickerCompleted_.value()) {
+                secondaryPromise_->set_value();
+            }
+            else {
+                secondaryPromise_->set_exception(std::make_exception_ptr(TickerCanceled()));
             }
         }
     }
-    return or_cancel_promise_->get_future();
+    return secondaryPromise_->get_future();
 }
 
 TickerCanceled::TickerCanceled(const Ticker* ticker) : ticker_(ticker) {}

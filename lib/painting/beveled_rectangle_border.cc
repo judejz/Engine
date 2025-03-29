@@ -1,4 +1,5 @@
 #include "beveled_rectangle_border.h"
+#include "gradient.h"
 #include <algorithm>
 #include <sstream>
 
@@ -51,6 +52,12 @@ std::shared_ptr<OutlinedBorder> BeveledRectangleBorder::copyWith(const BorderSid
     return std::make_shared<BeveledRectangleBorder>(side, borderRadius_);
 }
 
+std::shared_ptr<OutlinedBorder> BeveledRectangleBorder::copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> borderRadius) {
+    auto sd = side.value_or(side_);
+    auto br = borderRadius.value_or(borderRadius_);
+    return std::make_shared<BeveledRectangleBorder>(sd, br);
+}
+
 fml::RefPtr<Path> BeveledRectangleBorder::getPath(const RRect& rrect) const {
     Offset centerLeft(rrect.left, rrect.center().dy());
     Offset centerRight(rrect.right, rrect.center().dy());
@@ -76,15 +83,8 @@ fml::RefPtr<Path> BeveledRectangleBorder::getPath(const RRect& rrect) const {
         Offset(std::min(centerBottom.dx(), rrect.left + blRadiusX), rrect.bottom),
         Offset(rrect.left, std::max(centerLeft.dy(), rrect.bottom - blRadiusY)),
     };
-    std::vector<float> points;
-    points.reserve(vertices.size() * 2);
-    for (const auto& vertex : vertices) {
-        points.push_back(vertex.dx());
-        points.push_back(vertex.dy());
-    }
-    // tonic::Float32List floatList(points.data());
-    fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
-    // path->addPolygon(floatList, true);
+    fml::RefPtr<Path> path = Path::Create();
+    path->addPolygon(vertices, true);
     return path;
 }
 
@@ -107,9 +107,10 @@ void BeveledRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect, co
             RRect borderRect = borderRadius_.resolve(textDirection.value_or(TextDirection::LTR))->toRRect(rect);
             RRect adjustedRect = borderRect.inflate(side_.getStrokeOutset());
             fml::RefPtr<Path> path = getPath(adjustedRect);
-            path->addPath(getInnerPath(rect, textDirection).get(), 0.0, 0.0);
+            auto tempOffset = ::keels::Offset(0.0, 0.0);
+            path->addPath(getInnerPath(rect, textDirection).get(),tempOffset);
             // dart handle call
-            // canvas.drawPath(path, side_.toPaint());
+            canvas.drawPath(path.get(), side_.toPaint());
             break;
     }
 }
@@ -122,9 +123,11 @@ bool BeveledRectangleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherBeveled.side_ && borderRadius_ == otherBeveled.borderRadius_;
 }
 
-int BeveledRectangleBorder::getHashCode() const {
-    // need to fix
-    return 0;
+size_t BeveledRectangleBorder::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, borderRadius_.hashCode());
+    return seed;
 }
 
 std::string BeveledRectangleBorder::toString() const {

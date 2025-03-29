@@ -1,9 +1,6 @@
 #include "binding.h"
 
 namespace keels {
-    // Static member initialization
-    SemanticsBinding*   SemanticsBinding::instance_ = nullptr;
-
     // Constructor
     SemanticsBinding::SemanticsBinding()
         : accessibilityFeatures_(0), // TODO not correct，默认构造 AccessibilityFeatures 对象, from BindingBase
@@ -11,17 +8,21 @@ namespace keels {
           semanticsEnabledFlag_(false) {}
 
     // Singleton instance getter
-    SemanticsBinding& SemanticsBinding::instance() {
-        // TODO 待适配源码： BindingBase.checkInstance(_instance)，foundation\binding.dart
-        if (instance_ == nullptr) {
-            instance_ = new SemanticsBinding();
+    SemanticsBinding& SemanticsBinding::getInstance() {
+        static std::unique_ptr<SemanticsBinding> instance;
+        if (instance == nullptr) {
+            instance = std::make_unique<SemanticsBinding>();
+            instance->initInstances();
+            instance->initServiceExtensions();
+            *BindingBase::checkInstance(instance);
         }
-        return *instance_;
+        return *instance;
     }
 
     // Initialize instances and set up platform dispatcher
     void SemanticsBinding::initInstances() {
         // TODO platformDispatcher相关的配置怎么适配
+        BindingBase::initInstances();
         semanticsEnabledFlag_ = false;
         handleSemanticsEnabledChanged();
     }
@@ -44,6 +45,14 @@ namespace keels {
     void SemanticsBinding::handleAccessibilityFeaturesChanged() {
         // TODO not correct: platformDispatcher.accessibilityFeatures, from BindingBase
         accessibilityFeatures_ = AccessibilityFeatures(0);
+    }
+
+    bool SemanticsBinding::getDisableAnimations() {
+        bool value = getAccessibilityFeatures().disableAnimations();
+        if (debugSemanticsDisableAnimations.has_value()) {
+            value = debugSemanticsDisableAnimations.value();
+        }
+        return value;
     }
 
     bool SemanticsBinding::semanticsEnabled() const {

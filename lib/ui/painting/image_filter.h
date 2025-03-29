@@ -17,24 +17,20 @@ class DartLibraryNatives;
 
 namespace flutter {
 
-class ImageFilter : public RefCountedDartWrappable<ImageFilter> {
-  DEFINE_WRAPPERTYPEINFO();
+class ImageFilter : public fml::RefCountedThreadSafe<ImageFilter> {
   FML_FRIEND_MAKE_REF_COUNTED(ImageFilter);
 
  public:
   ~ImageFilter() override;
-  static void Create(Dart_Handle wrapper);
-  static fml::RefPtr<ImageFilter> Create2();
+  static fml::RefPtr<ImageFilter> Create();
 
   static DlImageSampling SamplingFromIndex(int filterQualityIndex);
   static DlFilterMode FilterModeFromIndex(int index);
 
-  void initBlur(double sigma_x, double sigma_y, DlTileMode tile_mode);
-  void initBlur2(double sigma_x, double sigma_y, int tile_mode);
+  void initBlur(double sigma_x, double sigma_y, int tile_mode);
   void initDilate(double radius_x, double radius_y);
   void initErode(double radius_x, double radius_y);
-  void initMatrix(const tonic::Float64List& matrix4, int filter_quality_index);
-  void initMatrix2(const std::vector<double>& matrix4,int filter_quality_index);
+  void initMatrix(const std::vector<double>& matrix4,int filter_quality_index);
   void initColorFilter(ColorFilter* colorFilter);
 
   void initComposeFilter(ImageFilter* outer, ImageFilter* inner);

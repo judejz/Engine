@@ -84,6 +84,9 @@ EdgeInsets EdgeInsets::symmetric(double vertical, double horizontal) {
 EdgeInsets EdgeInsets::all(double value) {
     return EdgeInsets(value);
 }
+
+const EdgeInsets EdgeInsets::zero = EdgeInsets(0.0, 0.0, 0.0, 0.0);
+
 // EdgeInsets EdgeInsets::fromWindowPadding(WindowPadding padding, double devicePixelRatio) {
 //     return EdgeInsets::fromViewPadding(padding, devicePixelRatio);
 // }
@@ -121,20 +124,20 @@ double EdgeInsets::along(Axis axis) const {
     return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
-SkSize EdgeInsets::collapsedSize() const {
-    return SkSize::Make(horizontal(), vertical());
+Size EdgeInsets::collapsedSize() const {
+    return Size(horizontal(), vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::flipped() const {
     return std::make_shared<EdgeInsets>(right_, bottom_, left_, top_);
 }
 
-SkSize EdgeInsets::inflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() + horizontal(), size.height() + vertical());
+Size EdgeInsets::inflateSize(const Size& size) const {
+    return Size(size.width() + horizontal(), size.height() + vertical());
 }
 
-SkSize EdgeInsets::deflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
+Size EdgeInsets::deflateSize(const Size& size) const {
+    return Size(size.width() - horizontal(), size.height() - vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> EdgeInsets::subtract(const EdgeInsetsGeometry& other) const {
@@ -261,20 +264,20 @@ double EdgeInsetsDirectional::along(Axis axis) const {
     return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
-SkSize EdgeInsetsDirectional::collapsedSize() const {
-    return SkSize::Make(horizontal(), vertical());
+Size EdgeInsetsDirectional::collapsedSize() const {
+    return Size(horizontal(), vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::flipped() const {
     return std::make_shared<EdgeInsetsDirectional>(end_, bottom_, start_, top_);
 }
 
-SkSize EdgeInsetsDirectional::inflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() + horizontal(), size.height() + vertical());
+Size EdgeInsetsDirectional::inflateSize(const Size& size) const {
+    return Size(size.width() + horizontal(), size.height() + vertical());
 }
 
-SkSize EdgeInsetsDirectional::deflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
+Size EdgeInsetsDirectional::deflateSize(const Size& size) const {
+    return Size(size.width() - horizontal(), size.height() - vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> EdgeInsetsDirectional::subtract(const EdgeInsetsGeometry& other) const {
@@ -395,20 +398,20 @@ double _MixedEdgeInsets::along(Axis axis) const {
     return axis == Axis::HORIZONTAL ? horizontal() : vertical();
 }
 
-SkSize _MixedEdgeInsets::collapsedSize() const {
-    return SkSize::Make(horizontal(), vertical());
+Size _MixedEdgeInsets::collapsedSize() const {
+    return Size(horizontal(), vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::flipped() const {
     return std::make_shared<_MixedEdgeInsets>(right_, left_, end_, start_, bottom_, top_);
 }
 
-SkSize _MixedEdgeInsets::inflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() + horizontal(), size.height() + vertical());
+Size _MixedEdgeInsets::inflateSize(const Size& size) const {
+    return Size(size.width() + horizontal(), size.height() + vertical());
 }
 
-SkSize _MixedEdgeInsets::deflateSize(const SkSize& size) const {
-    return SkSize::Make(size.width() - horizontal(), size.height() - vertical());
+Size _MixedEdgeInsets::deflateSize(const Size& size) const {
+    return Size(size.width() - horizontal(), size.height() - vertical());
 }
 
 std::shared_ptr<EdgeInsetsGeometry> _MixedEdgeInsets::subtract(const EdgeInsetsGeometry& other) const {

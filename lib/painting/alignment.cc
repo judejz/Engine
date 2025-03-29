@@ -169,6 +169,18 @@ int Alignment::hashCode() const {
     return std::hash<double>()(x_) ^ std::hash<double>()(y_);
 }
 
+Offset Alignment::alongOffset(const Offset& other) const {
+    double centerX = other.dx() / 2.0;
+    double centerY = other.dy() / 2.0;
+    return Offset(centerX + x_ * centerX, centerY + y_ * centerY);
+}
+
+Offset Alignment::alongSize(const Size& other) const {
+    double centerX = other.width() / 2.0;
+    double centerY = other.height() / 2.0;
+    return Offset(centerX + x_ * centerX, centerY + y_ * centerY);
+}
+
 std::shared_ptr<AlignmentGeometry> AlignmentDirectional::add(const AlignmentGeometry& other) const {
     if (other.getType() == AlignmentType::AlignmentDirectional) {
         return std::make_shared<AlignmentDirectional>(start_ + other.getStart(), y_ + other.getY());

@@ -1,10 +1,10 @@
-#include "gesture_binding.h"
-#include "stopwatch.h"
-#include "converter.h"
+#include "flutter/lib/gestures/gesture_binding.h"
+#include "flutter/lib/base/stopwatch.h"
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/gestures/converter.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
-
-std::shared_ptr<GestureBinding> GestureBinding::_instance = nullptr;
 
 void _Resampler::addOrDispatch(std::shared_ptr<PointerEvent> event) {
     if (event->getKind() == PointerDeviceKind::TOUCH) {
@@ -32,9 +32,10 @@ void _Resampler::sample(const Duration& samplingOffset, const SamplingClock& clo
         _frameTimeAge = Stopwatch();
     }
     // Schedule periodic resampling if `_timer` is not already active.
-    if (_timer && _timer->isActive) {
-        // TODO: Implement periodic resampling.
-        // _timer = Timer.periodic(_samplingInterval, (_) => _onSampleTimeChanged());
+    if (_timer && !_timer->isActive()) {
+        // _timer = FakeAsync::getInstance().scheduleTimer(
+        //     _samplingInterval, [this]() { this->_onSampleTimeChanged(); },
+        //     true);
     }
     // Calculate the effective frame time by taking the number
     // of sampling intervals since last time `_frameTime` was
@@ -75,7 +76,7 @@ void _Resampler::sample(const Duration& samplingOffset, const SamplingClock& clo
 
     // Early out if another call to `sample` isn't needed.
     if (_resamplers.empty() and _timer != nullptr) {
-        _timer->stop();
+        _timer->cancel();
         return;
     }
     // Schedule a frame callback if another call to `sample` is needed.
@@ -94,20 +95,24 @@ void _Resampler::stop() {
     _resamplers.clear();
     _frameTime = Duration::Zero();
     if (_timer) {
-        _timer->stop();
+        _timer->cancel();
     }
 }
 
-GestureBinding::GestureBinding() 
+GestureBinding::GestureBinding()
     : _resampler([this](std::shared_ptr<PointerEvent> event) { _handlePointerEventImmediately(event); }, 
                  [this]() { _handleSampleTimeChanged(); }, Duration(16667)),
-      samplingOffset(Duration(std::chrono::milliseconds(-38))) {}
+      samplingOffset(Duration(std::chrono::milliseconds(-38))) {
+        initInstances();
+      }
 
 void GestureBinding::initInstances() {
-    BindingBase::initInstances();
-    // platformDispatcher.onPointerDataPacket = [this](const flutter::PointerDataPacket& packet) {
-    //     _handlePointerDataPacket(packet);
-    // };
+    // [TODO] init instance
+    // BindingBase::initInstances();
+    GestureBinding::getPlatformDispatcher().setOnPointerDataPacket(
+        [this](const PointerDataPacket& packet) {
+            _handlePointerDataPacket(packet);
+        });
 }
 
 void GestureBinding::unlocked() {
@@ -115,29 +120,65 @@ void GestureBinding::unlocked() {
     _flushPointerEventQueue();
 }
 
+GestureBinding& GestureBinding::getInstance() {
+    static std::unique_ptr<GestureBinding> instance;
+    if (!instance) {
+        instance = std::make_unique<GestureBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        BindingBase::checkInstance(instance);
+    }
+    return *instance;
+}
+
+
 void GestureBinding::cancelPointer(int pointer) {
     if (_pendingPointerEvents.empty() && !locked()) {
         // [TODO]
         // scheduleMicrotask(_flushPointerEventQueue);
+        _flushPointerEventQueue();
     }
-    _pendingPointerEvents.push(std::make_shared<PointerCancelEvent>(pointer));
+    _pendingPointerEvents.push_front(
+        std::make_shared<PointerCancelEvent>(0, 0, Duration::Zero(), pointer));
 }
 
-double GestureBinding::_devicePixelRatioForView(int viewId) {
-    // [TODO] return platformDispatcher.view(id: viewId)?.devicePixelRatio;
-    return 0.0;
+std::optional<double> GestureBinding::_devicePixelRatioForView(int32_t viewId) {
+    auto flutterView = platformDispatcher.view(viewId);
+    if (flutterView) {
+        return flutterView->devicePixelRatio();
+    }
+    return std::nullopt;
 }
 
-void GestureBinding::_handlePointerDataPacket(const flutter::PointerDataPacket& packet) {
-    // [TODO]
+void GestureBinding::_handlePointerDataPacket(const PointerDataPacket& packet) {
+    // We convert pointer data to logical pixels so that e.g. the touch slop can be
+    // defined in a device-independent manner.
+    // TODO try catch
+    // try {
+    auto cb = [this](int32_t viewId) -> std::optional<double> {
+        return _devicePixelRatioForView(viewId);
+    };
+    std::vector<std::shared_ptr<PointerData>> data;
+    for (auto const& d: packet.getData()) {
+        data.emplace_back(std::make_shared<PointerData>(d));
+    }
+
+    for (auto& event: PointerEventConverter::expand(data, cb)) {
+        _pendingPointerEvents.push_back(event);
+    }
+    if (!locked()) {
+        _flushPointerEventQueue();
+    }
+    // } catch (...) {
+    // }
 }
 
 void GestureBinding::_flushPointerEventQueue() {
     assert(!locked());
-
     while (!_pendingPointerEvents.empty()) {
-        handlePointerEvent(_pendingPointerEvents.front());
-        _pendingPointerEvents.pop();
+        auto front = _pendingPointerEvents.front();
+        _pendingPointerEvents.pop_front();
+        handlePointerEvent(front);
     }
 }
 
@@ -174,10 +215,10 @@ void GestureBinding::_handlePointerEventImmediately(std::shared_ptr<PointerEvent
                auto it = _hitTests.find(event->getPointer());
                if (it != _hitTests.end()) {
                    hitTestResult = std::make_shared<HitTestResult>(it->second);
+                   _hitTests.erase(event->getPointer());
                } else {
                    hitTestResult = nullptr;
                }
-               _hitTests.erase(event->getPointer());
     } else if (event->isDown() || event->getType() == PointerEventType::kPointerPanZoomUpdate || event->getType() == PointerEventType::kTransPointerPanZoomUpdate) {
         // Because events that occur with the pointer down (like
         // [PointerMoveEvent]s) should be dispatched to the same place that their
@@ -193,7 +234,7 @@ void GestureBinding::_handlePointerEventImmediately(std::shared_ptr<PointerEvent
 }
 
 void GestureBinding::hitTestInView(HitTestResult& result, const Offset& position, int64_t viewId) {
-    auto entry = HitTestEntry(static_cast<std::shared_ptr<HitTestTarget>>(this));
+    auto entry = HitTestEntry<HitTestTarget>(shared_from_this());
     result.add(entry);
 }
 
@@ -206,14 +247,15 @@ void GestureBinding::dispatchEvent(std::shared_ptr<PointerEvent> event, std::sha
     if (!hitTestResult) {
         assert(event->getType() == PointerEventType::kPointerAdded || event->getType() == PointerEventType::kPointerRemoved);
         pointerRouter.route(event);
+        return;
     }
-    for (HitTestEntry entry : hitTestResult->path()) {
+    for (HitTestEntry<HitTestTarget> entry : hitTestResult->path()) {
         auto matrix = std::make_shared<Matrix4>(entry.transform());
         entry.target()->handleEvent(event->transformed(matrix), entry);
     }
 }
 
-void GestureBinding::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void GestureBinding::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     pointerRouter.route(event);
     if (event->getType() == PointerEventType::kPointerDown || event->getType() == PointerEventType::kPointerPanZoomStart ||
         event->getType() == PointerEventType::kTransPointerPanZoomStart) {

@@ -13,11 +13,10 @@ using namespace keels;
 
 class PointerRouterTest : public ::testing::Test {
 protected:
-    
-    PointerRoute route1 = {11, [this](const std::shared_ptr<PointerEvent> event) { 
+    PointerRoute route1{[this](const std::shared_ptr<PointerEvent> event) { 
         callbackRan = true; 
     }};
-    PointerRoute route2 = {22, [this](const std::shared_ptr<PointerEvent> event) { 
+    PointerRoute route2{[this](const std::shared_ptr<PointerEvent> event) { 
         callbackRan2 = true; 
     }};
 
@@ -54,7 +53,7 @@ TEST_F(PointerRouterTest, ShouldRoutePointers) {
 
 TEST_F(PointerRouterTest, SupportsReentrantCancellation) {
     PointerRouter router;
-    PointerRoute route11 = {11, [&](const std::shared_ptr<PointerEvent> event) { 
+    PointerRoute route11{[&](const std::shared_ptr<PointerEvent> event) { 
         router.removeRoute(2, route1); 
     }};
     router.addRoute(2, route11);
@@ -67,7 +66,7 @@ TEST_F(PointerRouterTest, SupportsReentrantCancellation) {
 
 TEST_F(PointerRouterTest, SupportsGlobalCallbacks) {
     PointerRouter router;
-    PointerRoute route11 = {11, [&](const std::shared_ptr<PointerEvent> event) { 
+    PointerRoute route11{[&](const std::shared_ptr<PointerEvent> event) { 
         callbackRan = true; 
         router.addGlobalRoute(route2);
     }};
@@ -81,7 +80,7 @@ TEST_F(PointerRouterTest, SupportsGlobalCallbacks) {
 
 TEST_F(PointerRouterTest, SupportsReentrantGlobalCancellation) {
     PointerRouter router;
-    PointerRoute route11 = {11, [&](const std::shared_ptr<PointerEvent> event) { 
+    PointerRoute route11{[&](const std::shared_ptr<PointerEvent> event) { 
         router.removeGlobalRoute(route1);
     }};
 
@@ -96,7 +95,7 @@ TEST_F(PointerRouterTest, SupportsReentrantGlobalCancellation) {
 TEST_F(PointerRouterTest, PerPointerCallbacksCannotReentrantlyAddGlobalRoutes) {
     bool perPointerCallbackRan = false;
     PointerRouter router;
-    PointerRoute route11 = {11, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute route11{[&](const std::shared_ptr<PointerEvent> event) {
         perPointerCallbackRan = true;
         router.addGlobalRoute(route1);
     }};
@@ -111,16 +110,16 @@ TEST_F(PointerRouterTest, PerPointerCallbacksCannotReentrantlyAddGlobalRoutes) {
 TEST_F(PointerRouterTest, PerPointerCallbacksHappenBeforeGlobalCallbacks) {
     std::vector<std::string> log;
     PointerRouter router;
-    PointerRoute gRoute1 = {11, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute gRoute1{[&](const std::shared_ptr<PointerEvent> event) {
         log.push_back("global 1");
     }};
-    PointerRoute preRoute1 = {22, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute preRoute1{[&](const std::shared_ptr<PointerEvent> event) {
         log.push_back("per-pointer 1");
     }};
-    PointerRoute gRoute2 = {33, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute gRoute2{[&](const std::shared_ptr<PointerEvent> event) {
         log.push_back("global 2");
     }};
-    PointerRoute preRoute2 = {44, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute preRoute2{[&](const std::shared_ptr<PointerEvent> event) {
         log.push_back("per-pointer 2");
     }};
 
@@ -199,10 +198,10 @@ TEST_F(PointerRouterTest, ShouldTransformEvents) {
     transform->scale(1 / 2.0, 1 / 2.0, 1.0);
     transform = std::make_shared<Matrix4>(transform->multiply(Matrix4().translationValues(-10, -30, 0)));
 
-    PointerRoute route = {11, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute route{[&](const std::shared_ptr<PointerEvent> event) {
         events.push_back(event);
     }};
-    PointerRoute gRoute = {22, [&](const std::shared_ptr<PointerEvent> event) {
+    PointerRoute gRoute{[&](const std::shared_ptr<PointerEvent> event) {
         globalEvents.push_back(event);
     }};
 

@@ -10,8 +10,12 @@
 #include "flutter/assets/asset_manager.h"
 #include "flutter/fml/make_copyable.h"
 #include "flutter/fml/trace_event.h"
+#include "flutter/lib/ui/capsule_future.h"
 #include "flutter/lib/ui/dart_wrapper.h"
+#include "flutter/lib/ui/experiments/scene.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/scene/scene_shader.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "flutter/lib/ui/window/platform_configuration.h"
 #include "impeller/geometry/matrix.h"
@@ -25,64 +29,43 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SceneNode);
-
-void SceneNode::Create(Dart_Handle wrapper) {
-  auto res = fml::MakeRefCounted<SceneNode>();
-  res->AssociateWithDartWrapper(wrapper);
+fml::RefPtr<SceneNode> SceneNode::Create() {
+  return fml::MakeRefCounted<SceneNode>();
 }
 
-std::string SceneNode::initFromAsset(const std::string& asset_name,
-                                     Dart_Handle completion_callback_handle) {
+std::string SceneNode::initFromAsset(
+    const std::string& asset_name,
+    std::function<void()> completion_callback_handle) {
   FML_TRACE_EVENT("flutter", "SceneNode::initFromAsset", "asset", asset_name);
 
-  if (!Dart_IsClosure(completion_callback_handle)) {
-    return "Completion callback must be a function.";
-  }
-
-  auto dart_state = UIDartState::Current();
-  if (!dart_state->IsImpellerEnabled()) {
+  auto& instance = ::keels::PlatformDispatcher::instance();
+  auto context = instance.context();
+  if (!::keels::_impellerEnabled) {
     return "3D scenes require the Impeller rendering backend to be enabled.";
   }
 
   std::shared_ptr<AssetManager> asset_manager =
-      dart_state->platform_configuration()->client()->GetAssetManager();
+      instance.platformConfiguration()->client()->GetAssetManager();
   std::unique_ptr<fml::Mapping> data = asset_manager->GetAsMapping(asset_name);
   if (data == nullptr) {
     return std::string("Asset '") + asset_name + std::string("' not found.");
   }
 
-  auto& task_runners = dart_state->GetTaskRunners();
+  auto& task_runners = context->task_runners;
 
   std::promise<std::shared_ptr<impeller::Context>> context_promise;
   auto impeller_context_promise = context_promise.get_future();
   task_runners.GetIOTaskRunner()->PostTask(
       fml::MakeCopyable([promise = std::move(context_promise),
-                         io_manager = dart_state->GetIOManager()]() mutable {
+                         io_manager = context->io_manager]() mutable {
         promise.set_value(io_manager ? io_manager->GetImpellerContext()
                                      : nullptr);
       }));
 
-  auto persistent_completion_callback =
-      std::make_unique<tonic::DartPersistentValue>(dart_state,
-                                                   completion_callback_handle);
-
   auto ui_task = fml::MakeCopyable(
-      [this, callback = std::move(persistent_completion_callback)](
+      [this, callback = std::move(completion_callback_handle)](
           std::shared_ptr<impeller::scene::Node> node) mutable {
-        auto dart_state = callback->dart_state().lock();
-        if (!dart_state) {
-          // The root isolate could have died in the meantime.
-          return;
-        }
-        tonic::DartState::Scope scope(dart_state);
-
         node_ = std::move(node);
-        tonic::DartInvoke(callback->Get(), {Dart_TypeVoid()});
-
-        // callback is associated with the Dart isolate and must be
-        // deleted on the UI thread.
-        callback.reset();
       });
 
   task_runners.GetRasterTaskRunner()->PostTask(
@@ -99,7 +82,7 @@ std::string SceneNode::initFromAsset(const std::string& asset_name,
   return "";
 }
 
-static impeller::Matrix ToMatrix(const tonic::Float64List& matrix4) {
+static impeller::Matrix ToMatrix(const std::vector<double>& matrix4) {
   return impeller::Matrix(static_cast<impeller::Scalar>(matrix4[0]),
                           static_cast<impeller::Scalar>(matrix4[1]),
                           static_cast<impeller::Scalar>(matrix4[2]),
@@ -118,25 +101,20 @@ static impeller::Matrix ToMatrix(const tonic::Float64List& matrix4) {
                           static_cast<impeller::Scalar>(matrix4[15]));
 }
 
-void SceneNode::initFromTransform(const tonic::Float64List& matrix4) {
+void SceneNode::initFromTransform(const std::vector<double>& matrix4) {
   node_ = std::make_shared<impeller::scene::Node>();
   node_->SetLocalTransform(ToMatrix(matrix4));
 }
 
-void SceneNode::AddChild(Dart_Handle scene_node_handle) {
+void SceneNode::AddChild(fml::RefPtr<SceneNode> sceneNode) {
   if (!node_) {
     return;
   }
-  auto* scene_node =
-      tonic::DartConverter<SceneNode*>::FromDart(scene_node_handle);
-  if (!scene_node) {
-    return;
-  }
-  node_->AddChild(scene_node->node_);
-  children_.push_back(fml::Ref(scene_node));
+  node_->AddChild(sceneNode->node_);
+  children_.push_back(sceneNode);
 }
 
-void SceneNode::SetTransform(const tonic::Float64List& matrix4) {
+void SceneNode::SetTransform(const std::vector<double>& matrix4) {
   impeller::scene::Node::MutationLog::SetTransformEntry entry = {
       ToMatrix(matrix4)};
   node_->AddMutation(entry);
@@ -168,5 +146,69 @@ void SceneNode::SeekAnimation(const std::string& animation_name, double time) {
 SceneNode::SceneNode() = default;
 
 SceneNode::~SceneNode() = default;
+
+std::unordered_map<std::string, std::weak_ptr<::keels::SceneNodeValue>>
+    SceneNode::_ipsceneRegistry = {};
+
+std::shared_ptr<::keels::SceneNodeValue> SceneNode::fromAsset(
+    const std::string& assetKey) {
+  std::string encodedKey = ::keels::ImmutableBuffer::urlEncode(assetKey);
+
+  auto it = _ipsceneRegistry.find(encodedKey);
+  if (it != _ipsceneRegistry.end()) {
+    if (auto existingValue = it->second.lock()) {
+      return existingValue;
+    }
+  }
+
+  auto sceneNode = SceneNode::Create();
+  std::promise<fml::RefPtr<SceneNode>> promise;
+  std::future<fml::RefPtr<SceneNode>> future = promise.get_future();
+  std::thread([&sceneNode, assetKey, &promise]() {
+    std::string error = sceneNode->initFromAsset(assetKey, []() {});
+    if (error.empty()) {
+      promise.set_value(sceneNode);
+    } else {
+      promise.set_value(nullptr);
+    }
+  }).detach();
+
+  auto result = std::make_shared<::keels::SceneNodeValue>(
+      ::keels::SceneNodeValue::fromFuture(std::move(future)));
+  _ipsceneRegistry[encodedKey] = result;
+  return result;
+}
+
+::keels::SceneNodeValue SceneNode::fromTransform(
+    const std::vector<double> matrix4) {
+  auto sceneNode = SceneNode::Create();
+  sceneNode->initFromTransform(matrix4);
+  return ::keels::SceneNodeValue::fromValue(sceneNode);
+}
+
+std::future<void> SceneNode::_reinitializeScene(const std::string& assetKey) {
+  auto sceneRef = _ipsceneRegistry.find(assetKey);
+  if (sceneRef == _ipsceneRegistry.end()) {
+    return ::keels::CapsuleFuture::PostTask([]() {});
+  }
+
+  auto sceneNodeValue = sceneRef->second.lock();
+  if (!sceneNodeValue) {
+    return ::keels::CapsuleFuture::PostTask([]() {});
+  }
+
+  auto sceneNode = sceneNodeValue->_future.get();
+  auto fn = [&sceneNode, &assetKey]() {
+    std::promise<void> promise;
+    std::future<void> future = promise.get_future();
+    std::string error = sceneNode->initFromAsset(
+        assetKey, [&promise]() { promise.set_value(); });
+    if (!error.empty()) {
+      promise.set_exception(std::make_exception_ptr(std::runtime_error(error)));
+    }
+    return future.get();
+  };
+  return ::keels::CapsuleFuture::PostTask(fn);
+}
 
 }  // namespace flutter

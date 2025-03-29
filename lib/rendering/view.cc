@@ -1,11 +1,12 @@
-#include "view.h"
+#include "flutter/lib/painting/matrix_utils.h"
+#include "flutter/lib/rendering/view.h"
 
 namespace keels {
 
     ViewConfiguration::ViewConfiguration(
         std::shared_ptr<const BoxConstraints> physicalConstraints,
         std::shared_ptr<const BoxConstraints> logicalConstraints,
-        bool devicePixelRatio) : 
+        double devicePixelRatio) : 
             physicalConstraints_(physicalConstraints),
             logicalConstraints_(logicalConstraints),
             devicePixelRatio_(devicePixelRatio) {}
@@ -47,7 +48,6 @@ namespace keels {
       std::shared_ptr<RenderBox> childArg,
       std::shared_ptr<ViewConfiguration> configurationArg,
       std::shared_ptr<FlutterView> view) : _view(view) {
-        renderObjectKind = RenderObjectKind::VIEW;
         if (configurationArg) {
             _configuration = configurationArg;
         }
@@ -83,14 +83,14 @@ namespace keels {
 
     void RenderView::prepareInitialFrame() {
         assert(_owner);
-        assert(_rootTransform);
+        assert(!_rootTransform);
         scheduleInitialLayout();
         scheduleInitialPaint(_updateMatricesAndCreateNewRootLayer());
         assert(_rootTransform);
     }
 
     std::shared_ptr<TransformLayer> RenderView::_updateMatricesAndCreateNewRootLayer() {
-        Matrix4 _rootTransform(getConfiguration().toMatrix());
+        _rootTransform = getConfiguration().toMatrix();
         auto rootLayer = std::make_shared<TransformLayer>(_rootTransform, Offset::zero);
         rootLayer->attach(this);
         return rootLayer;
@@ -105,7 +105,7 @@ namespace keels {
     void RenderView::performLayout() {
         assert(_rootTransform);
         auto curConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
-        bool sizedByChild = curConstraint->isTight();
+        bool sizedByChild = !curConstraint->isTight();
         if (_child) {
             _child->layout(curConstraint, sizedByChild);
         }
@@ -119,7 +119,7 @@ namespace keels {
         // if (_child) {
         //   child->hitTest(BoxHitTestResult::wrap(result), position);
         // }
-        // result.add(HitTestEntry(this));
+        // result.add(HitTestEntry<HitTestTarget>(this));
         return true;
     }
 
@@ -141,9 +141,9 @@ namespace keels {
         // }());
     }
 
-    void RenderView::applyPaintTransform(RenderObject* patintChild, Matrix4& transform) {
-        assert(_rootTransform != nullptr);
-        assert(patintChild->getRenderObjectKind() == RenderObjectKind::BOX);
+    void RenderView::applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) {
+        assert(_rootTransform);
+        assert(isRenderBox(patintChild.getRenderObjectKind()));
         transform.multiply(*_rootTransform);
         RenderObject::applyPaintTransform(patintChild, transform);
     }
@@ -156,7 +156,7 @@ namespace keels {
       // }
       // [TODO] exception
       // try {
-      fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create2();
+      fml::RefPtr<SceneBuilder> builder = SceneBuilder::Create();
       fml::RefPtr<Scene> scene = getLayer()->buildScene(*builder);
       // [TODO]: _updateSystemChrome()
       // if (automaticSystemUiAdjustment) {
@@ -165,7 +165,7 @@ namespace keels {
       assert(getConfiguration().logicalConstraints()->isSatisfiedBy(getSize()));
       // [FIXME]: RefPtr to pointer
       _view->render(scene.get(), getConfiguration().toPhysicalSize(getSize()));
-      scene->dispose2();
+      scene->dispose();
       // [TODO] debug info
       // assert(() {
       //   if (debugRepaintRainbowEnabled || debugRepaintTextRainbowEnabled) {
@@ -190,11 +190,10 @@ namespace keels {
         return Offset::zero & (getSize() * getConfiguration().devicePixelRatio());
     }
 
-    // [TODO]: MatrixUtils
-    // Rect RenderView::getSemanticBounds() const {
-    //     assert(_rootTransform);
-    //     return MatrixUtils::transformRect(*_rootTransform, Offset::zero & getSize());
-    // }
+    Rect RenderView::getSemanticBounds() const {
+        assert(_rootTransform);
+        return MatrixUtils::transformRect(*_rootTransform, Offset::zero & getSize());
+    }
 
     // [TODO] debug preoperties
     // void RenderView::debugFillProperties(DiagnosticPropertiesBuilder& properties) const {

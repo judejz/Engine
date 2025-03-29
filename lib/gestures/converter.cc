@@ -19,11 +19,11 @@ static int64_t synthesiseDownButtons(int64_t buttons, PointerDeviceKind kind) {
     }
 }
 
-std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
+std::vector<std::shared_ptr<PointerEvent>> PointerEventConverter::expand(
     const std::vector<std::shared_ptr<PointerData>>& data,
     const DevicePixelRatioGetter& devicePixelRatioForView) 
 {
-    std::vector<std::unique_ptr<PointerEvent>> result;
+    std::vector<std::shared_ptr<PointerEvent>> result;
     result.reserve(data.size()); 
     
     for (const auto& datum : data) {
@@ -48,7 +48,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
             case PointerSignalKind::NONE: {
               switch (datum->change) {
                 case PointerChange::CANCEL: {
-                  result.emplace_back(std::make_unique<PointerCancelEvent>(
+                  result.emplace_back(std::make_shared<PointerCancelEvent>(
                       datum->viewId,             // viewId
                       datum->embedderId,         // embedderId
                       timeStamp,                 // timeStamp
@@ -73,7 +73,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::ADD: {
-                  result.emplace_back(std::make_unique<PointerAddedEvent>(
+                  result.emplace_back(std::make_shared<PointerAddedEvent>(
                       datum->viewId,  // viewId
                       timeStamp,     // timeStamp
                       0,     // pointer
@@ -94,7 +94,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::REMOVE: {
-                  result.emplace_back(std::make_unique<PointerRemovedEvent>(
+                  result.emplace_back(std::make_shared<PointerRemovedEvent>(
                       datum->viewId,  // viewId
                       timeStamp,      // timeStamp
                       0,     // pointer
@@ -113,7 +113,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::HOVER: {
-                  result.emplace_back(std::make_unique<PointerHoverEvent>(
+                  result.emplace_back(std::make_shared<PointerHoverEvent>(
                       datum->viewId,      // viewId
                       datum->embedderId,  // embedderId
                       timeStamp,         // timeStamp
@@ -140,7 +140,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                      break;
                 }
                 case PointerChange::DOWN: {
-                  result.emplace_back(std::make_unique<PointerDownEvent>(
+                  result.emplace_back(std::make_shared<PointerDownEvent>(
                       datum->viewId,             // viewId
                       datum->embedderId,         // embedderId
                       timeStamp,                // timeStamp
@@ -165,7 +165,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::MOVE: {
-                  result.emplace_back(std::make_unique<PointerMoveEvent>(
+                  result.emplace_back(std::make_shared<PointerMoveEvent>(
                       datum->viewId,             // viewId
                       datum->embedderId,         // embedderId
                       timeStamp,                 // timeStamp
@@ -193,7 +193,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::UP: {
-                  result.emplace_back(std::make_unique<PointerUpEvent>(
+                  result.emplace_back(std::make_shared<PointerUpEvent>(
                       datum->viewId,             // viewId
                       datum->embedderId,         // embedderId
                       timeStamp,                // timeStamp
@@ -220,7 +220,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                 }
                 case PointerChange::PANZOOMSTART: {
                   result.emplace_back(
-                      std::make_unique<PointerPanZoomStartEvent>(
+                      std::make_shared<PointerPanZoomStartEvent>(
                           datum->viewId,             // viewId
                           datum->embedderId,         // embedderId
                           timeStamp,                 // timeStamp
@@ -237,7 +237,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   const Offset panDelta = Offset(datum->panDeltaX / ratio,
                                                  datum->panDeltaY / ratio);
                   result.emplace_back(
-                      std::make_unique<PointerPanZoomUpdateEvent>(
+                      std::make_shared<PointerPanZoomUpdateEvent>(
                           datum->viewId,             // viewId
                           datum->embedderId,         // embedderId
                           timeStamp,                 // timeStamp
@@ -253,7 +253,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
                   break;
                 }
                 case PointerChange::PANZOOMEND: {
-                  result.emplace_back(std::make_unique<PointerPanZoomEndEvent>(
+                  result.emplace_back(std::make_shared<PointerPanZoomEndEvent>(
                       datum->viewId,             // viewId
                       datum->embedderId,         // embedderId
                       timeStamp,                // timeStamp
@@ -271,7 +271,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
             }
             case PointerSignalKind::SCROLLINERTIACANCEL:{
               result.emplace_back(
-                  std::make_unique<PointerScrollInertiaCancelEvent>(
+                  std::make_shared<PointerScrollInertiaCancelEvent>(
                       datum->viewId,      // viewId
                       datum->embedderId,  // embedderId
                       timeStamp,          // timeStamp
@@ -282,7 +282,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
               break;
             }
             case PointerSignalKind::SCALE:{
-              result.emplace_back(std::make_unique<PointerScaleEvent>(
+              result.emplace_back(std::make_shared<PointerScaleEvent>(
                   datum->viewId,      // viewId
                   datum->embedderId,  // embedderId
                   timeStamp,         // timeStamp
@@ -300,7 +300,7 @@ std::vector<std::unique_ptr<PointerEvent>> PointerEventConverter::expand(
               }
               const Offset scrollDelta = Offset(datum->scrollDeltaX / ratio,
                                                 datum->scrollDeltaY / ratio);
-              result.emplace_back(std::make_unique<PointerScrollEvent>(
+              result.emplace_back(std::make_shared<PointerScrollEvent>(
                   datum->viewId,      // viewId
                   datum->embedderId,  // embedderId
                   timeStamp,         // timeStamp

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef FLUTTER_LIB_RENDERING_OBJECT_H
+#define FLUTTER_LIB_RENDERING_OBJECT_H
 #include <string>
 #include <functional>
 #include <cassert>
@@ -11,20 +12,22 @@
 #include <optional>
 #include <vector>
 #include <set>
-#include "layer.h"
-#include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/animation/curves.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/change_notifier.h"
+#include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/foundation/timeline.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
-#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/painting/clip.h"
+#include "flutter/lib/rendering/layer.h"
+#include "flutter/lib/scheduler/binding.h"
 #include "flutter/lib/semantics/binding.h"
 #include "flutter/lib/semantics/semantics.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/canvas.h"
-#include "flutter/lib/animation/curves.h"
 
 namespace keels {
 
@@ -33,12 +36,28 @@ constexpr bool debugPrintMarkNeedsLayoutStacks = false;
 enum class RenderObjectKind {
     OBJECT,
     BOX,
-    VIEW
+    VIEW,
+    LIST_WHEEL_VIEWPORT,
+    VIEWPORT_BASE,
+    VIEWPORT,
+    SINGLE_CHILD_VIEWPORT,
+    SLIVER_TO_BOXADAPTER,
+    TWO_DIMENSIONAL_VIEWPORT
 };
+
+bool isRenderBox(RenderObjectKind kind);
 
 enum class ParentDataKind : uint8_t {
     OBJECT,
     BOX,
+    SLIVER_GRID,
+    SLIVER_LOGICAL,
+    SLIVER_MULTI_BOX_ADAPTOR,
+    SLIVER_PHYSICAL,
+    KEEP_ALIVE_PARENT_DATA_MIXIN,
+    SLIVER_PHYSICAL_CONTAINER,
+    FLEX,
+    TEXT
 };
 
 class Constraints {
@@ -50,10 +69,10 @@ public:
     virtual ~Constraints() = default;
 
     // Whether there is exactly one size possible given these constraints
-    bool isTight() const { return tight_; };
+    virtual bool isTight() const { return tight_; };
 
     // Whether the constraint is expressed in a consistent manner
-    bool isNormalized() const { return normalized_; };
+    virtual bool isNormalized() const { return normalized_; };
 
     // Asserts that the constraints are valid
     virtual bool debugAssertIsValid(
@@ -127,8 +146,6 @@ public:
     /// Adds a layer to the recording requiring that the recording is already
     /// stopped.
     void appendLayer(std::shared_ptr<Layer> layer);
-
-    bool isRecording();
 
     /// Stop recording to a canvas if recording has started.
     void stopRecordingIfNeeded();
@@ -223,13 +240,13 @@ private:
     std::shared_ptr<ContainerLayer> _containerLayer;
     Rect _estimatedBounds;
     std::shared_ptr<PictureLayer> _currentLayer;
-    std::shared_ptr<flutter::PictureRecorder> _recorder;
-    std::shared_ptr<flutter::Canvas> _canvas;
-    bool _isRecording = false;
+    fml::RefPtr<flutter::PictureRecorder> _recorder;
+    fml::RefPtr<flutter::Canvas> _canvas;
 
     void _startRecording();
     void _compositeChild(RenderObject& child, const Offset& offset);
     static void _repaintCompositedChild(RenderObject& child, bool debugAlsoPaintedParent, std::shared_ptr<PaintingContext> childContext = nullptr);
+    bool isRecording() const;
 };
 
 // TODO add listenable
@@ -320,7 +337,6 @@ public:
     ~PipelineOwner();
 
     void requestVisualUpdate();
-    void setRootNode(RenderObject* node);
     void flushLayout();
     void flushCompositingBits();
 
@@ -345,10 +361,9 @@ public:
     bool getDebugDoingLayout() const { return _debugDoingLayout; }
     bool getDebugDoingPaint() const { return _debugDoingPaint; }
     bool getDebugDoingSemantics() const { return _debugDoingSemantics; }
-    RenderObject* getRootNode() const { return _rootNode; }
+    std::shared_ptr<RenderObject> getRootNode() const { return _rootNode; }
+    void setRootNode(std::shared_ptr<RenderObject> node);
     SemanticsOwner* getSemanticsOwner() { return _semanticsOwner; }
-    RenderObject* getRootNode() { return _rootNode; }
-    
     std::vector<RenderObject*> _nodesNeedingCompositingBitsUpdate;
     std::vector<RenderObject*> _nodesNeedingLayout;
     std::set<RenderObject*> _nodesNeedingSemantics;
@@ -368,7 +383,7 @@ private:
     bool _debugDoingSemantics = false;
     int _outstandingSemanticsHandles = 0;
 
-    RenderObject* _rootNode = nullptr;
+    std::shared_ptr<RenderObject> _rootNode;
     SemanticsOwner* _semanticsOwner;
     PipelineManifold* _manifold = nullptr;
     PipelineOwner* _debugParent = nullptr;
@@ -379,9 +394,8 @@ private:
     bool _debugSetParent(PipelineOwner* child, PipelineOwner* parent);
     std::shared_ptr<SemanticsHandle> ensureSemantics(std::function<void()> listener);
     std::set<PipelineOwner*> _children;
-    std::vector<DiagnosticsNode*> debugDescribeChildren();
-    // TODO DiagnosticPropertiesBuilder
-    // void debugFillProperties(DiagnosticPropertiesBuilder properties);
+    std::vector<std::shared_ptr<DiagnosticsNode>> debugDescribeChildren() override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
     std::string _debugRootSuffixForTimelineEventNames();
 };
 
@@ -414,17 +428,17 @@ private:
 class ParentData {
 public:
     virtual ~ParentData() = default;
-    virtual ParentDataKind getParengDataKind() { return parentDataKind; }
+    virtual ParentDataKind getParentDataKind() { return parentDataKind; }
     virtual std::string toString() const {
         return "<none>";
     }
     virtual std::string getType() {
         return "ParentData";
     }
+    virtual void detach() { }
 
 protected:
     // [NOTE]: mustCallSuper
-    virtual void detach() { }
     ParentDataKind parentDataKind = ParentDataKind::OBJECT;
 };
 
@@ -559,9 +573,9 @@ class _InterestingSemanticsFragment;
 /// [RenderObject.markNeedsLayout] so that if a parent has queried the intrinsic
 /// or baseline information, it gets marked dirty whenever the child's geometry
 /// changes.
-class RenderObject : public DiagnosticableTreeMixin, public HitTestTarget, public std::enable_shared_from_this<RenderObject> {
+class RenderObject : public virtual DiagnosticableTreeMixin, public HitTestTarget, public std::enable_shared_from_this<RenderObject> {
 public:
-    RenderObject(RenderObjectKind kind = RenderObjectKind::OBJECT);
+    RenderObject();
 
     virtual ~RenderObject() = default;
 
@@ -582,7 +596,7 @@ public:
     ///  * [BindingBase.reassembleApplication]
     virtual void reassemble();
 
-    RenderObjectKind getRenderObjectKind() { return renderObjectKind; }
+    virtual RenderObjectKind getRenderObjectKind() const { return RenderObjectKind::OBJECT; }
 
     /// Whether this has been disposed.
     ///
@@ -609,7 +623,7 @@ public:
     ///
     /// You can call this function to set up the parent data for child before the
     /// child is added to the parent's child list.
-    virtual void setupParentData(std::shared_ptr<RenderObject> child);
+    virtual void setupParentData(RenderObject& child);
 
     /// Adjust the [depth] of the given [child] to be greater than this node's own
     /// [depth].
@@ -635,7 +649,7 @@ public:
 
     virtual void detach();
 
-    bool debugNeedsLayout();
+    bool debugNeedsLayout() const;
 
     /// Mark this render object's layout information as dirty, and either register
     /// this object with its [PipelineOwner], or defer to the parent, depending on
@@ -766,7 +780,7 @@ public:
  
         FinallyGuard guard(_doingThisLayoutWithCallback); 
 
-        const auto* p = dynamic_cast<const T*>(constraints().get()); 
+        const auto* p = static_cast<const T*>(constraints().get()); 
         assert(p != nullptr);
         assert(getOwner() != nullptr);
         getOwner()->_enableMutationsToDirtySubtrees([&]() { 
@@ -879,8 +893,8 @@ public:
     /// does not paint its child currently, for example if the parent is a
     /// [RenderOffstage] with `offstage` set to true. In both of these cases,
     /// the parent must return `false` from [paintsChild].
-    virtual void applyPaintTransform(RenderObject* child, Matrix4& transform) {
-        assert(child->getParent() == this);
+    virtual void applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+        assert(child.getParent() == this);
     }
 
     /// Whether the given child would be painted if [paint] were called.
@@ -917,8 +931,8 @@ public:
     /// that same behavior when describing this value. For example, if passing
     /// [Clip.none] to [PaintingContext.pushClipRect] as the `clipBehavior`, then
     /// the implementation of this method must return null.
-    virtual std::shared_ptr<Rect> describeApproximatePaintClip(RenderObject* child) {
-        return nullptr;
+    virtual std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const {
+        return std::nullopt;
     }
 
     /// Returns a rect in this object's coordinate system that describes
@@ -946,8 +960,8 @@ public:
     ///
     /// * [RenderViewportBase.cacheExtent], used by viewports to extend their
     ///   semantics clip beyond their approximate paint clip.
-    virtual std::shared_ptr<Rect> describeSemanticsClip(RenderObject* child) {
-        return nullptr;
+    virtual std::optional<Rect> describeSemanticsClip(RenderObject* child) {
+        return std::nullopt;
     }
 
     virtual Rect getPaintBounds() const { return Rect(); }
@@ -1000,7 +1014,7 @@ public:
     void _marksExplicitInMergeGroup(std::vector<std::shared_ptr<_InterestingSemanticsFragment>> mergeGroup, bool isMergeUp = false); 
  
     // // void visitChildrenForSemantics(RenderObjectVisitor visitor); 
-    void visitChildrenForSemantics(RenderObjectVisitor visitor); 
+    virtual void visitChildrenForSemantics(RenderObjectVisitor visitor); 
  
     // // void assembleSemanticsNode( 
     // //   SemanticsNode node, 
@@ -1010,10 +1024,10 @@ public:
     virtual void assembleSemanticsNode(SemanticsNode& node, SemanticsConfiguration config, std::vector<std::shared_ptr<SemanticsNode>> children);
 
     // // Override this method to handle pointer events that hit this render object. 
-    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {}
+    virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {}
 
     // // Returns a human understandable name. 
-    virtual std::string toStringShort();
+    virtual std::string toStringShort() const;
 
     /// Returns a description of the tree rooted at this node.
     /// If the prefix argument is provided, then every line in the output
@@ -1097,12 +1111,16 @@ public:
     ///
     /// * [RenderViewportBase.showInViewport], which [RenderViewportBase] and
     ///   [SingleChildScrollView] delegate this method to.
-    void showOnScreen(
+    virtual void showOnScreen(
         std::shared_ptr<RenderObject> descendant,
         std::optional<Rect> rect,
         Duration duration = Duration::Zero(),
         Curve curve = Curves::ease
     );
+
+    bool getNeedsLayout() const {
+        return _needsLayout;
+    }
 
 protected:
     // [TODO]
@@ -1150,7 +1168,7 @@ protected:
     std::optional<bool> _debugCanParentUseSize;
 
     bool _needsCompositing = false;
-    bool _needsCompositingBitsUpdate = true;
+    bool _needsCompositingBitsUpdate = false;
     bool _wasRepaintBoundary = false;
     bool _needsPaint = true;
     bool _needsCompositedLayerUpdate = false;
@@ -1206,8 +1224,6 @@ protected:
     virtual void describeSemanticsConfiguration(SemanticsConfiguration& config) {
         // Nothing to do by default.
     }
-
-    RenderObjectKind renderObjectKind;
 
 private:
     static void _cleanChildRelayoutBoundary(std::shared_ptr<RenderObject>);
@@ -1467,10 +1483,11 @@ public:
 /// which can be called on the parent data of the render objects
 /// obtained via [ContainerRenderObjectMixin.firstChild] or
 /// [ContainerRenderObjectMixin.lastChild].
-template<typename ChildType>
-class ContainerParentDataMixin : public ParentData {
+template<typename SuperClass, typename ChildType>
+class ContainerParentDataMixin : public SuperClass {
     static_assert(std::is_base_of<RenderObject, ChildType>::value,
         "ChildType must be derived from RenderObject");
+    static_assert(std::is_base_of_v<ParentData, SuperClass>);
 
 public:
     /// The previous sibling in the parent's child list.
@@ -1491,11 +1508,11 @@ public:
     }
 };
 
-template <typename ChildType, typename ParentDataType>
-class ContainerRenderObjectMixin : virtual public RenderObject {
-    static_assert(std::is_base_of<ContainerParentDataMixin<ChildType>, ParentDataType>::value, 
-                  "ParentDataType must extend ContainerParentDataMixin<ChildType>");
-    static_assert(std::is_base_of<RenderObject, ChildType>::value,
+template <typename SuperClass, typename ChildType, typename ParentDataType>
+class ContainerRenderObjectMixin : public SuperClass {
+    // static_assert(std::is_base_of_v<ContainerParentDataMixin<SuperClass, ChildType>, ParentDataType>,
+    //               "ParentDataType must extend ContainerParentDataMixin<ChildType>");
+    static_assert(std::is_base_of_v<RenderObject, ChildType>,
         "ChildType must be derived from RenderObject");
 public:
     /// The number of children.
@@ -1521,7 +1538,7 @@ public:
     ///
     /// If `after` is null, then this inserts the child at the start of the list,
     /// and the child becomes the new [firstChild].
-    void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+    virtual void insert(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
         // [TODO] : assert需要进一步修改
         // assert(child.get() != this && "A RenderObject cannot be inserted into itself.");
         // assert(after.get() != this && "A RenderObject cannot be both parent and sibling.");
@@ -1529,8 +1546,7 @@ public:
         assert(child != _firstChild);
         assert(child != _lastChild);
     
-        // adoptChild(child.get());
-        adoptChild(child);
+        this->adoptChild(child);
         _insertIntoChildList(child, after);
     }
 
@@ -1541,7 +1557,7 @@ public:
 
 
     /// Add all the children to the end of this render object's child list.
-    void addAll(std::vector<std::shared_ptr<ChildType>>& children) {
+    void addAll(const std::vector<std::shared_ptr<ChildType>>& children) {
         if (!children.empty()) {
             for (auto& child : children) {
                 add(child);
@@ -1552,15 +1568,15 @@ public:
     /// Remove this child from the child list.
     ///
     /// Requires the child to be present in the child list.
-    void remove(std::shared_ptr<ChildType> child) {
+    virtual void remove(std::shared_ptr<ChildType> child) {
         _removeFromChildList(child);
-        dropChild(child);
+        this->dropChild(child);
     }
 
     /// Remove all children from this render object's child list.
     ///
     /// More efficient than removing them individually.
-    void removeAll() {
+    virtual void removeAll() {
         std::shared_ptr<ChildType> child = _firstChild;
         while (child) {
             std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
@@ -1568,7 +1584,7 @@ public:
             childParentData->previousSibling = nullptr;
             childParentData->nextSibling = nullptr;
             
-            dropChild(child.get());
+            this->dropChild(child);
             child = next;
         }
         _firstChild = nullptr;
@@ -1581,9 +1597,10 @@ public:
     /// More efficient than removing and re-adding the child. Requires the child
     /// to already be in the child list at some position. Pass null for `after` to
     /// move the child to the start of the child list.
-    void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
-        assert(child.get() != this);
-        assert(after.get() != this);
+    virtual void move(std::shared_ptr<ChildType> child, std::shared_ptr<ChildType> after = nullptr) {
+        // [TODO]: 类型不匹配
+        // assert(child.get() != this);
+        // assert(after.get() != this);
         assert(child != after);
         assert(child->getParent() == this);
         
@@ -1597,7 +1614,7 @@ public:
         _removeFromChildList(child);
         _insertIntoChildList(child, after);
         
-        markNeedsLayout();
+        this->markNeedsLayout();
     }
 
     void attach(PipelineOwner* owner) override {
@@ -1625,7 +1642,7 @@ public:
     void redepthChildren() override {
         std::shared_ptr<ChildType> child = _firstChild;
         while (child != nullptr) {
-          redepthChild(child);
+          this->redepthChild(child);
           std::shared_ptr<ParentDataType> childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
           assert(childParentData != nullptr);
           child = childParentData->nextSibling;
@@ -1644,8 +1661,8 @@ public:
 
     // [TODO]: debug do not support now
     // std::vector<DiagnosticsNode> debugDescribeChildren() override;
-    std::shared_ptr<ChildType> getFirstChild() {return _firstChild;}
-    std::shared_ptr<ChildType> getLastChild() {return _lastChild;}
+    std::shared_ptr<ChildType> getFirstChild() const {return _firstChild;}
+    std::shared_ptr<ChildType> getLastChild() const {return _lastChild;}
 
     /// The previous child before the given child in the child list.
     std::shared_ptr<ChildType> childBefore(std::shared_ptr<ChildType> child) {
@@ -1776,10 +1793,11 @@ private:
 ///
 /// This mixin is typically used to implement render objects created
 /// in a [SingleChildRenderObjectWidget].
-template<typename ChildType>
-class RenderObjectWithChildMixin : public RenderObject {
+template<typename SuperClass, typename ChildType>
+class RenderObjectWithChildMixin : public SuperClass {
 
-static_assert(std::is_base_of<RenderObject, ChildType>::value, "RenderObject Child must be a subclass of RenderObject");
+static_assert(std::is_base_of_v<RenderObject, ChildType>, "RenderObject Child must be a subclass of RenderObject");
+static_assert(std::is_base_of_v<RenderObject, SuperClass>);
 
 public:
     /// Checks whether the given render object has the correct [runtimeType] to be
@@ -1824,15 +1842,15 @@ public:
     }
 
     /// The render object's unique child.
-    std::shared_ptr<ChildType> getChild() { return _child; }
+    const std::shared_ptr<ChildType>& getChild() { return _child; }
 
     void setChild(std::shared_ptr<ChildType> value) {
         if (_child) {
-            dropChild(*_child);
+            this->dropChild(_child);
         }
         _child = value;
         if (_child) {
-            adoptChild(*_child);
+            this->adoptChild(_child);
         }
     }
 
@@ -1852,7 +1870,7 @@ public:
 
     void redepthChildren() override {
         if (_child) {
-          redepthChild(_child);
+          this->redepthChild(_child);
         }
     }
 
@@ -1879,12 +1897,11 @@ protected:
 /// mixin if the [RenderObject] uses [TextPainter] or [Paragraph] to correctly
 /// update the text when it happens.
 // [TODO] 组合RenderObject而不是继承
-class RelayoutWhenSystemFontsChangeMixin {
+template<typename SuperClass>
+class RelayoutWhenSystemFontsChangeMixin : public SuperClass {
+static_assert(std::is_base_of_v<RenderObject, SuperClass>);
 public:
-    explicit RelayoutWhenSystemFontsChangeMixin(RenderObject* renderObject)
-        : _renderObject(renderObject) {
-        assert(_renderObject != nullptr);
-    }
+    explicit RelayoutWhenSystemFontsChangeMixin() {}
 
 protected:
     /// A callback that is called when system fonts have changed.
@@ -1899,21 +1916,75 @@ protected:
     ///
     /// Subclass should override this method to clear any extra cache that depend
     /// on font-related metrics.
-    virtual void systemFontsDidChange();
+    virtual void systemFontsDidChange() {
+        this->markNeedsLayout();
+    }
+
 
     /// Attaches the object to the pipeline owner.
-    void attach(PipelineOwner* owner);
+    void attach(PipelineOwner* owner) override {
+        // Call the base class implementation.
+        SuperClass::attach(owner);
+
+        // If there's a pending callback, it implies this node was detached
+        // between the idle phase and the next transientCallbacks phase. The tree
+        // cannot be mutated between those two phases, so this should never happen.
+        assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+        // [TODO] : depend on class PaintingBinding
+        // Register the listener for system fonts changes.
+        // PaintingBinding::getInstance().systemFonts().addListener([this]() {
+        //     _scheduleSystemFontsUpdate();
+        // });
+    }
 
     /// Detaches the object from the pipeline owner.
-    void detach();
+    void detach() override {
+        assert(!_hasPendingSystemFontsDidChangeCallBack);
+
+        // [TODO] : depend on class PaintingBinding
+        // Remove the listener for system fonts changes.
+        // PaintingBinding::getInstance().systemFonts().removeListener([this]() {
+        //     _scheduleSystemFontsUpdate();
+        // });
+
+        // Call the base class implementation.
+        SuperClass::detach();
+    }
 
 private:
     /// Schedules a system fonts update callback.
-    void _scheduleSystemFontsUpdate();
+    // [TODO] : SchedulerBinding.instance和scheduleFrameCallback暂未实现
+    void _scheduleSystemFontsUpdate() {
+        // [TODO] : SchedulerBinding.instance暂未实现
+        assert(
+            SchedulerBinding::getInstance().getSchedulerPhase() == SchedulerPhase::IDLE &&
+            "RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() called during an invalid phase."
+        );
+
+        if (_hasPendingSystemFontsDidChangeCallBack) {
+            return;
+        }
+
+        _hasPendingSystemFontsDidChangeCallBack = true;
+
+        SchedulerBinding::getInstance().scheduleFrameCallback([this](Duration timeStamp) {
+            assert(_hasPendingSystemFontsDidChangeCallBack);
+            _hasPendingSystemFontsDidChangeCallBack = false;
+
+            assert(
+                this->attached() || (this->getDebugDisposed() != std::nullopt ? this->getDebugDisposed() : true) &&
+                "Object is detached but not disposed."
+            );
+
+            if (this->attached()) {
+                systemFontsDidChange();
+            }
+        });
+    }
+
 
     bool _hasPendingSystemFontsDidChangeCallBack = false;
-
-    RenderObject* _renderObject;
 };
 } // namespace keels
 
@@ -1939,3 +2010,4 @@ namespace std {
         }
     };
 } // namespace std
+#endif // FLUTTER_LIB_RENDERING_OBJECT_H

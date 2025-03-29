@@ -50,7 +50,7 @@ std::shared_ptr<Decoration> Decoration::lerp(const std::shared_ptr<Decoration>& 
     }
 }
 
-bool Decoration::hitTest(const Size& size, const Offset& position, const std::optional<TextDirection>& textDirection) const {
+bool Decoration::hitTest(const Size& size, const Offset& position, TextDirection textDirection) const {
     return true;
 }
 
@@ -60,11 +60,11 @@ fml::RefPtr<Path> Decoration::getClipPath(const Rect& rect, TextDirection textDi
     return nullptr;
 }
 
-std::shared_ptr<Decoration> Decoration::lerpFrom(const std::shared_ptr<Decoration>& a, double t) const {
+std::shared_ptr<Decoration> Decoration::lerpFrom(const std::shared_ptr<Decoration>& a, double t) {
     return nullptr;
 }
 
-std::shared_ptr<Decoration> Decoration::lerpTo(const std::shared_ptr<Decoration>& b, double t) const {
+std::shared_ptr<Decoration> Decoration::lerpTo(const std::shared_ptr<Decoration>& b, double t) {
     return nullptr;
 }
 

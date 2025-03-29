@@ -74,6 +74,10 @@ void RunConfiguration::SetEntrypoint(std::string entrypoint) {
   entrypoint_ = std::move(entrypoint);
 }
 
+void RunConfiguration::SetCapsulePoint(std::function<void()> point) {
+  capsule_point_ = std::move(point);
+}
+
 void RunConfiguration::SetEntrypointAndLibrary(std::string entrypoint,
                                                std::string library) {
   SetEntrypoint(std::move(entrypoint));
@@ -91,6 +95,10 @@ std::shared_ptr<AssetManager> RunConfiguration::GetAssetManager() const {
 
 const std::string& RunConfiguration::GetEntrypoint() const {
   return entrypoint_;
+}
+
+std::function<void()> RunConfiguration::GetCapsulePoint() const {
+  return capsule_point_;
 }
 
 const std::string& RunConfiguration::GetEntrypointLibrary() const {

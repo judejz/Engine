@@ -14,17 +14,8 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ImageFilter);
-
-void ImageFilter::Create(Dart_Handle wrapper) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto res = fml::MakeRefCounted<ImageFilter>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<ImageFilter> ImageFilter::Create2() {
-  auto res = fml::MakeRefCounted<ImageFilter>();
-  return res;
+fml::RefPtr<ImageFilter> ImageFilter::Create() {
+  return fml::MakeRefCounted<ImageFilter>();
 }
 
 static const std::array<DlImageSampling, 4> kFilterQualities = {
@@ -56,14 +47,7 @@ ImageFilter::ImageFilter() {}
 
 ImageFilter::~ImageFilter() {}
 
-void ImageFilter::initBlur(double sigma_x,
-                           double sigma_y,
-                           DlTileMode tile_mode) {
-  filter_ = DlBlurImageFilter::Make(SafeNarrow(sigma_x), SafeNarrow(sigma_y),
-                                    tile_mode);
-}
-
-void ImageFilter::initBlur2(double sigma_x, double sigma_y, int tile_mode) {
+void ImageFilter::initBlur(double sigma_x, double sigma_y, int tile_mode) {
   filter_ = DlBlurImageFilter::Make(SafeNarrow(sigma_x), SafeNarrow(sigma_y),
                                     static_cast<DlTileMode>(tile_mode));
 }
@@ -78,13 +62,7 @@ void ImageFilter::initErode(double radius_x, double radius_y) {
       DlErodeImageFilter::Make(SafeNarrow(radius_x), SafeNarrow(radius_y));
 }
 
-void ImageFilter::initMatrix(const tonic::Float64List& matrix4,
-                             int filterQualityIndex) {
-  auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
-  filter_ = DlMatrixImageFilter::Make(ToSkMatrix(matrix4), sampling);
-}
-
-void ImageFilter::initMatrix2(const std::vector<double>& matrix4,
+void ImageFilter::initMatrix(const std::vector<double>& matrix4,
                               int filterQualityIndex) {
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   filter_ = DlMatrixImageFilter::Make(ToSkMatrix(matrix4), sampling);

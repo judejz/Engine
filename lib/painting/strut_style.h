@@ -1,15 +1,14 @@
 #ifndef STRUT_STYLE_H
 #define STRUT_STYLE_H
 
-#include "basic_types.h"
-#include "text_style.h"
-#include "gradient.h"
-#include "basic_types.h"
 #include <iostream>
 #include <optional>
 #include <string>
 #include <vector>
 #include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/painting/basic_types.h"
+#include "flutter/lib/painting/gradient.h"
+#include "flutter/lib/painting/text_style.h"
 #include "flutter/lib/services/mouse_cursor.h"
 
 namespace keels {
@@ -40,6 +39,7 @@ class StrutStyle : public Diagnosticable {
     std::optional<FontStyle> fontStyle;
     std::optional<bool> forceStrutHeight;
     std::optional<std::string> debugLabel;
+    std::optional<std::vector<std::string>> fontFamilyFallback_;
 
     StrutStyle(const TextStyle& textStyle,
       std::optional<std::string> fontFamily = std::nullopt,
@@ -65,19 +65,16 @@ class StrutStyle : public Diagnosticable {
     bool operator==(const StrutStyle &other) const;
     bool operator!=(const StrutStyle &other) const;
 
-    int64_t hashCode(const std::string &fontFamily, double fontSize,
-                     int64_t fontWeight, int64_t fontStyle, double height,
-                     double leading, bool forceStrutHeight);
+    int64_t hashCode();
 
     std::string toStringShort();
 
     std::string toString() const;
 
-    // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-    void debugFillProperties(DiagnosticPropertiesBuilder &properties, const std::string &prefix);
+    // [TODO] 原dart中入参prefix是可选参数,C++中重写父类虚函数，暂不加入prefix入参
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>&properties) override;
 
-  private : 
-    std::optional<std::vector<std::string>> fontFamilyFallback_;
+  private :
     std::optional<std::string> package_;
 };
 } // namespace keels

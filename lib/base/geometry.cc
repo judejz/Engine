@@ -1,4 +1,4 @@
-#include "geometry.h"
+#include "flutter/lib/base/geometry.h"
 namespace keels {
 const Offset Offset::zero = Offset(0.0, 0.0);
 const Offset Offset::infinite = Offset(std::numeric_limits<double>::infinity(),
@@ -202,8 +202,12 @@ bool Size::isEmpty() const {
   return _dx <= 0.0 || _dy <= 0.0;
 }
 
-OffsetBase Size::operator-(const OffsetBase& other) const {
+Offset Size::operator-(const Size& other) const {
   return Offset(_dx - other._dx, _dy - other._dy);
+}
+
+Size Size::operator-(const Offset& other) const {
+  return Size(_dx - other._dx, _dy - other._dy);
 }
 
 Size Size::operator+(const Offset& other) const {
@@ -474,6 +478,11 @@ Rect Rect::lerp(const Rect* a, const Rect* b, double t) {
 bool Rect::operator==(const Rect& other) const {
   return other.left == left && other.top == top && other.right == right &&
          other.bottom == bottom;
+}
+
+bool Rect::operator!=(const Rect& other) const {
+  return other.left != left || other.top != top || other.right != right ||
+         other.bottom != bottom;
 }
 
 size_t Rect::hashCode() const {

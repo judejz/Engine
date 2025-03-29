@@ -16,7 +16,8 @@ public:
 
     static const int kPlaceholderCodeUnit = 0xFFFC;
 
-    void build() const override;
+    void build(ParagraphBuilder& builder, const TextScaler& textScaler,
+               const std::vector<PlaceholderDimensions>& dimensions) override;
     bool visitChildren(const InlineSpanVisitor& visitor) const override;
     bool visitDirectChildren(const InlineSpanVisitor& visitor) const override;
 
@@ -42,6 +43,9 @@ public:
     PlaceholderAlignment alignment() const { return alignment_.value_or(PlaceholderAlignment::BOTTOM); }
     std::optional<TextBaseline> baseline() const { return baseline_; }
     SpanType getType() const override { return SpanType::Placeholder; }
+
+    // Whether or not this class inherits from HitTestTarget
+    bool isHitTestTarget() override;
 
 private:
     std::optional<PlaceholderAlignment> alignment_;

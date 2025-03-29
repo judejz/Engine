@@ -8,12 +8,14 @@
 #include <optional>
 #include "basic_types.h"
 #include "flutter/lib/gestures/recognizer.h"
+#include "flutter/lib/painting/text_scaler.h"
 #include "flutter/lib/ui/semantics.h"
 #include "flutter/lib/ui/text.h"
 
 namespace keels {
 
 class TextStyle;
+class PlaceholderDimensions;
 
 class Accumulator {
 public:
@@ -76,7 +78,22 @@ public:
 
     virtual ~InlineSpan() = default;
 
-    virtual void build() const = 0;
+    /// Apply the properties of this object to the given [ParagraphBuilder], from
+    /// which a [Paragraph] can be obtained.
+    ///
+    /// The `textScaler` parameter specifies a [TextScaler] that the text and
+    /// placeholders will be scaled by. The scaling is performed before layout,
+    /// so the text will be laid out with the scaled glyphs and placeholders.
+    ///
+    /// The `dimensions` parameter specifies the sizes of the placeholders.
+    /// Each [PlaceholderSpan] must be paired with a [PlaceholderDimensions]
+    /// in the same order as defined in the [InlineSpan] tree.
+    ///
+    /// [Paragraph] objects can be drawn on [Canvas] objects.
+    virtual void build(ParagraphBuilder& builder,
+                       const TextScaler& textScaler = *TextScaler::noScaling(),
+                       const std::vector<PlaceholderDimensions>& dimensions = {}) = 0;
+
     virtual bool visitChildren(const InlineSpanVisitor& visitor) const = 0;
     virtual bool visitDirectChildren(const InlineSpanVisitor& visitor) const = 0;
 
@@ -88,7 +105,7 @@ public:
 
     virtual RenderComparison compareTo(const InlineSpan& other) const = 0;
 
-    std::optional<std::shared_ptr<TextStyle>> style() const { return style_; }
+    const std::optional<std::shared_ptr<TextStyle>>& style() const { return style_; }
     void setStyle(const std::optional<std::shared_ptr<TextStyle>>& style) { style_ = style; }
 
     bool operator==(const InlineSpan& other) const;
@@ -103,13 +120,16 @@ public:
         std::shared_ptr<Locale>& inheritedLocal,
         bool inheritedSpellOut = false) const = 0;
     virtual void computeToPlainText(std::ostringstream& buffer, bool includeSemanticsLabels = true, bool includePlaceholders = true) const = 0;
+    
+    // Whether or not this class inherits from HitTestTarget
+    virtual bool isHitTestTarget() = 0;
 
 protected:
     virtual std::shared_ptr<InlineSpan> getSpanForPositionVisitor(const TextPosition& position, Accumulator& offset) const = 0;
     virtual int codeUnitAtVisitor(int index, Accumulator& offset) const = 0;
 
 private:
-    std::optional<std::shared_ptr<TextStyle>> style_;
+    std::optional<std::shared_ptr<TextStyle>> style_; // [TODO] optimize, remove optional/shared_ptr
 };
 
 // [TODO] : 待补充

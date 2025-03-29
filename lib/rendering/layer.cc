@@ -231,14 +231,14 @@ std::string Layer::toString() {
 PictureLayer::PictureLayer(const Rect& canvasBounds): canvasBounds_(canvasBounds) {}
 
 
-std::optional<std::shared_ptr<flutter::Picture>> PictureLayer::getPicture() const {
+std::optional<fml::RefPtr<flutter::Picture>> PictureLayer::getPicture() const {
     return picture_;
 }
 
-void PictureLayer::setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture) {
+void PictureLayer::setPicture(std::optional<fml::RefPtr<flutter::Picture>> picture) {
     assert(!debugDisposed_);
     markNeedsAddToScene();
-    if (picture) {
+    if (picture_ && picture_.value()) {
         picture_.value()->dispose();
     }
     picture_= picture;
@@ -273,8 +273,7 @@ void PictureLayer::dispose() {
 
 void PictureLayer::addToScene(SceneBuilder& builder) {
     assert(picture_ != std::nullopt);
-    // [TODO] use ui.picture
-    // builder.addPicture2(Offset::zero, picture_.value().get(), getIsComplexHint(), getWillChangeHint());
+    builder.addPicture(Offset::zero, picture_.value().get(), getIsComplexHint(), getWillChangeHint());
 }
 
 // TODO depend on DiagnosticPropertiesBuilder
@@ -383,7 +382,7 @@ fml::RefPtr<Scene> ContainerLayer::buildScene(SceneBuilder& builder) {
         fireCompositionCallbacks(true);
     }
     needsAddToScene_ = false;
-    return builder.build2();
+    return builder.build();
 }
 
 bool ContainerLayer::debugUltimatePreviousSiblingOf(std::shared_ptr<Layer> child, std::optional<std::shared_ptr<Layer>> equals) {
@@ -587,10 +586,10 @@ void ContainerLayer::addToScene(SceneBuilder& builder) {
 }
 
 void ContainerLayer::addChildrenToScene(SceneBuilder& builder) {
-    std::optional<std::shared_ptr<Layer>> child = getFirstChild();
-    while (child && child.value() != nullptr) {
-        child.value()->addToSceneWithRetainedRendering(builder);
-        child = child.value()->getNextSibling();
+    std::shared_ptr<Layer> child = getFirstChild();
+    while (child != nullptr) {
+        child->addToSceneWithRetainedRendering(builder);
+        child = child->getNextSibling();
     }
 }
 
@@ -622,7 +621,7 @@ std::string ContainerLayer::toString() {
 
 OffsetLayer::OffsetLayer(Offset offset) : offset_(offset) {}
 
-Offset OffsetLayer::getOffset() const {
+const Offset& OffsetLayer::getOffset() const {
     return offset_;
 }
 
@@ -648,7 +647,7 @@ void OffsetLayer::debugFillProperties() const {
 }
 
 fml::RefPtr<Scene> OffsetLayer::createSceneForImage(Rect bounds, double pixelRatio) {
-    auto builder = SceneBuilder::Create2();
+    auto builder = SceneBuilder::Create();
     Matrix4 transform = Matrix4::diagonal3Values(pixelRatio, pixelRatio, 1);
     transform.translate(-(bounds.left + getOffset().dx()), -(bounds.top + getOffset().dy()));
     // [TODO]: argument not match
@@ -768,7 +767,7 @@ void ClipPathLayer::setClipPath(fml::RefPtr<Path> value) {
 
 std::optional<Rect> ClipPathLayer::describeClipBounds() {
     if (getClipPath()) {
-        return getClipPath()->getBounds2();
+        return getClipPath()->getBounds();
     } else {
         return std::nullopt;
     }
@@ -870,8 +869,17 @@ void TransformLayer::setTransform(std::optional<Matrix4> value) {
     Layer::markNeedsAddToScene();
 }
 
-// TODO depend on SceneBuilder Matrix4.translationValues and SceneBuilder.pushTransform and ui.TransformEngineLayer
 void TransformLayer::addToScene(SceneBuilder& builder) {
+    assert(transform_.has_value());
+    lastEffectiveTransform_ = transform_;
+    if (getOffset() != Offset::zero) {
+      lastEffectiveTransform_ = Matrix4::translationValues(getOffset().dx(), getOffset().dy(), 0.0)
+        .multiply(lastEffectiveTransform_.value());
+    }
+    auto engineLayer = builder.pushTransform(lastEffectiveTransform_->getStorageToList(), getEngineLayer());
+    setEngineLayer(engineLayer);
+    addChildrenToScene(builder);
+    builder.pop();
 }
 
 void TransformLayer::applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) {

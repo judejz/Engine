@@ -14,6 +14,17 @@ TextSelection::TextSelection(int64_t baseOffset,
       affinity(affinity),
       isDirectional(isDirectional) {}
 
+TextPosition TextSelection::getBase() {
+  TextAffinity affinity;
+  if (!isValid() || baseOffset == extentOffset) {
+    affinity = this->affinity;
+  } else if (baseOffset < extentOffset) {
+    affinity = TextAffinity::DOWNSTREAM;
+  } else {
+    affinity = TextAffinity::UPSTREAM;
+  }
+  return TextPosition(baseOffset, affinity);
+}
 TextSelection TextSelection::collapsed(int64_t offset, TextAffinity affinity) {
   return TextSelection(offset, offset, affinity);
 }

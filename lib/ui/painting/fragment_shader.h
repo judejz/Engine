@@ -23,18 +23,17 @@ namespace flutter {
 class FragmentProgram;
 
 class ReusableFragmentShader : public Shader {
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(ReusableFragmentShader);
 
  public:
   ~ReusableFragmentShader() override;
 
-  static Dart_Handle Create(Dart_Handle wrapper,
-                            Dart_Handle program,
-                            Dart_Handle float_count,
-                            Dart_Handle sampler_count);
+  static fml::RefPtr<ReusableFragmentShader> Create(
+      fml::RefPtr<FragmentProgram> program,
+      int float_count,
+      int sampler_count);
 
-  void SetImageSampler(Dart_Handle index, Dart_Handle image);
+  void SetImageSampler(int index, CanvasImage* image);
 
   bool ValidateSamplers();
 
@@ -42,6 +41,11 @@ class ReusableFragmentShader : public Shader {
 
   // |Shader|
   std::shared_ptr<DlColorSource> shader(DlImageSampling) override;
+
+  std::vector<float> getFloats() { return _floats; }
+  void setFloat(int index , float value);
+
+  static std::vector<float> _kEmptyFloat32List;
 
  private:
   ReusableFragmentShader(fml::RefPtr<FragmentProgram> program,
@@ -52,6 +56,8 @@ class ReusableFragmentShader : public Shader {
   sk_sp<SkData> uniform_data_;
   std::vector<std::shared_ptr<DlColorSource>> samplers_;
   size_t float_count_;
+
+  std::vector<float> _floats;
 };
 
 }  // namespace flutter

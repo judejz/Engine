@@ -12,9 +12,9 @@
 namespace keels {
 
 class CombiningGestureArenaMember;
-
+class CombiningGestureArenaEntry;
 // GestureArenaTeam implementation
-class GestureArenaTeam {
+class GestureArenaTeam : public std::enable_shared_from_this<GestureArenaTeam> {
 public:
     std::shared_ptr<GestureArenaEntry> add(int pointer, std::shared_ptr<GestureArenaMember> member);
     std::shared_ptr<CombiningGestureArenaMember> removeCombiner(int pointer);
@@ -25,7 +25,7 @@ private:
 };
 
 // CombiningGestureArenaMember implementation
-class CombiningGestureArenaMember : public GestureArenaMember {
+class CombiningGestureArenaMember : public GestureArenaMember, public std::enable_shared_from_this<CombiningGestureArenaMember> {
 public:
     CombiningGestureArenaMember(std::shared_ptr<GestureArenaTeam> owner, int pointer)
         : _owner(owner), _pointer(pointer), _resolved(false), _winner(nullptr) {}
@@ -34,7 +34,7 @@ public:
     void rejectGesture(int pointer) override;
 
     void close();
-    std::shared_ptr<GestureArenaEntry> add(int pointer, std::shared_ptr<GestureArenaMember> member);
+    std::shared_ptr<CombiningGestureArenaEntry> add(int pointer, std::shared_ptr<GestureArenaMember> member);
     void resolve(std::shared_ptr<GestureArenaMember> member, GestureDisposition disposition);
 
     std::string getType() override {

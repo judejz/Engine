@@ -9,14 +9,15 @@
 #include <vector>
 #include "basic_types.h"
 #include "box_shadow.h"
+#include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/services/mouse_cursor.h"
 #include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/lib/ui/text.h"
 #include "gradient.h"
+#include "strut_style.h"
 #include "text_painter.h"
 #include "text_scaler.h"
-#include "flutter/lib/services/mouse_cursor.h"
-#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
 constexpr double kDefaultFontSize = 14.0;
@@ -27,7 +28,7 @@ enum class TextOverflow;
 class TextStyle : public Diagnosticable {
  public:
   TextStyle(
-      bool inherit = true,
+      std::optional<bool> inherit = true,
       std::optional<Color> color = std::nullopt,
       std::optional<Color> backgroundColor = std::nullopt,
       std::optional<double> fontSize = std::nullopt,
@@ -42,10 +43,8 @@ class TextStyle : public Diagnosticable {
       std::optional<Paint> foreground = std::nullopt,
       std::optional<Paint> background = std::nullopt,
       std::optional<std::vector<UIShadow>> shadows = std::nullopt,
-      std::optional<std::vector<FontFeature>> fontFeatures =
-          std::nullopt,
-      std::optional<std::vector<FontVariation>> fontVariations =
-          std::nullopt,
+      std::optional<std::vector<FontFeature>> fontFeatures = std::nullopt,
+      std::optional<std::vector<FontVariation>> fontVariations = std::nullopt,
       std::optional<TextDecoration> decoration = std::nullopt,
       std::optional<Color> decorationColor = std::nullopt,
       std::optional<TextDecorationStyle> decorationStyle = std::nullopt,
@@ -54,11 +53,10 @@ class TextStyle : public Diagnosticable {
       std::optional<std::string> fontFamily = std::nullopt,
       std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
       std::optional<std::string> package = std::nullopt,
-      std::optional<TextOverflow> overflow = std::nullopt
-  );
+      std::optional<TextOverflow> overflow = std::nullopt);
 
   // Getters
-  bool getInherit() const;
+  std::optional<bool> getInherit() const;
   std::optional<Color> getColor() const;
   std::optional<Color> getBackgroundColor() const;
   std::optional<double> getFontSize() const;
@@ -71,7 +69,9 @@ class TextStyle : public Diagnosticable {
   std::optional<TextLeadingDistribution> getLeadingDistribution() const;
   std::optional<Locale> getLocale() const;
   std::optional<std::string> getFontFamily() const;
+  std::optional<std::string> _getFontFamily() const;
   std::optional<std::vector<std::string>> getFontFamilyFallback() const;
+  std::optional<std::vector<std::string>> _getFontFamilyFallback() const;
   std::optional<TextDecoration> getDecoration() const;
   std::optional<Color> getDecorationColor() const;
   std::optional<TextDecorationStyle> getDecorationStyle() const;
@@ -144,52 +144,59 @@ class TextStyle : public Diagnosticable {
       std::optional<std::string> package = std::nullopt,
       std::optional<TextOverflow> overflow = std::nullopt) const;
 
-  TextStyle apply(std::optional<Color> color,
-                  std::optional<Color> backgroundColor,
-                  std::optional<TextDecoration> decoration,
-                  std::optional<Color> decorationColor,
-                  std::optional<TextDecorationStyle> decorationStyle,
-                  double decorationThicknessFactor,
-                  double decorationThicknessDelta,
-                  std::optional<std::string> fontFamily,
-                  std::optional<std::vector<std::string>> fontFamilyFallback,
-                  double fontSizeFactor,
-                  double fontSizeDelta,
-                  int64_t fontWeightDelta,
-                  std::optional<FontStyle> fontStyle,
-                  double letterSpacingFactor,
-                  double letterSpacingDelta,
-                  double wordSpacingFactor,
-                  double wordSpacingDelta,
-                  double heightFactor,
-                  double heightDelta,
-                  std::optional<TextBaseline> textBaseline,
-                  std::optional<TextLeadingDistribution> leadingDistribution,
-                  std::optional<Locale> locale,
-                  std::optional<std::vector<UIShadow>> shadows,
-                  std::optional<std::vector<FontFeature>> fontFeatures,
-                  std::optional<std::vector<FontVariation>> fontVariations,
-                  std::optional<std::string> package,
-                  std::optional<TextOverflow> overflow) const;
+  TextStyle apply(
+      std::optional<Color> color = std::nullopt,
+      std::optional<Color> backgroundColor = std::nullopt,
+      std::optional<TextDecoration> decoration = std::nullopt,
+      std::optional<Color> decorationColor = std::nullopt,
+      std::optional<TextDecorationStyle> decorationStyle = std::nullopt,
+      double decorationThicknessFactor = 1.0,
+      double decorationThicknessDelta = 0.0,
+      std::optional<std::string> fontFamily = std::nullopt,
+      std::optional<std::vector<std::string>> fontFamilyFallback = std::nullopt,
+      double fontSizeFactor = 1.0,
+      double fontSizeDelta = 0.0,
+      int64_t fontWeightDelta = 0,
+      std::optional<FontStyle> fontStyle = std::nullopt,
+      double letterSpacingFactor = 1.0,
+      double letterSpacingDelta = 0.0,
+      double wordSpacingFactor = 1.0,
+      double wordSpacingDelta = 0.0,
+      double heightFactor = 1.0,
+      double heightDelta = 0.0,
+      std::optional<TextBaseline> textBaseline = std::nullopt,
+      std::optional<TextLeadingDistribution> leadingDistribution = std::nullopt,
+      std::optional<Locale> locale = std::nullopt,
+      std::optional<std::vector<UIShadow>> shadows = std::nullopt,
+      std::optional<std::vector<FontFeature>> fontFeatures = std::nullopt,
+      std::optional<std::vector<FontVariation>> fontVariations = std::nullopt,
+      std::optional<std::string> package = std::nullopt,
+      std::optional<TextOverflow> overflow = std::nullopt) const;
 
   TextStyle merge(const std::optional<TextStyle>& other) const;
 
   bool operator==(const TextStyle& other) const;
+  bool operator!=(const TextStyle& other) const;
 
   static std::optional<TextStyle> lerp(const std::optional<TextStyle>& a,
                                        const std::optional<TextStyle>& b,
                                        double t);
 
   UITextStyle getTextStyle(
-      std::optional<double> textScaleFactor = std::nullopt,
-      TextScaler* textScaler = TextScaler::noScaling);
+      const TextScaler& textScaler = *TextScaler::noScaling(),
+      [[deprecated(
+          "Use textScaler instead."
+          "Use of textScaleFactor was deprecated in preparation for the "
+          "upcoming nonlinear text scaling support."
+          "This feature was deprecated after v3.12.0-2.0.pre.")]] double
+          textScaleFactor = 1.0);
 
   ParagraphStyle getParagraphStyle(
       const std::optional<TextAlign>& textAlign = std::nullopt,
-      const std::optional<TextDirection>& textDirection = std::nullopt,
-      TextScaler* textScaler = TextScaler::noScaling,
+      TextDirection textDirection = TextDirection::UNSET,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       const std::optional<std::string>& ellipsis = std::nullopt,
-      const std::optional<int64_t>& maxLines = std::nullopt,
+      int64_t maxLines = -1,
       const std::optional<TextHeightBehavior>& textHeightBehavior =
           std::nullopt,
       const std::optional<Locale>& locale = std::nullopt,
@@ -198,21 +205,25 @@ class TextStyle : public Diagnosticable {
       const std::optional<FontWeight>& fontWeight = std::nullopt,
       const std::optional<FontStyle>& fontStyle = std::nullopt,
       const std::optional<double>& height = std::nullopt,
-      const std::shared_ptr<StrutStyle> strutStyle = nullptr      // TODO 待适配 strutStyle 参数
+      const std::shared_ptr<StrutStyle> strutStyle =
+          nullptr  // TODO 待适配 strutStyle 参数
   ) const;
 
   RenderComparison compareTo(const TextStyle& other) const;
 
   size_t getHashCode() const;
 
+  std::string getType() override;
   std::string toStringShort() const;
+  std::string toString() const;
 
   // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-  void debugFillProperties(DiagnosticPropertiesBuilder& properties,
-                           const std::string &prefix);
+  // [TODO] prefix是可选参数
+  void debugFillProperties(
+      const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
  private:
-  bool inherit;
+  std::optional<bool> inherit;
   std::optional<Color> color;
   std::optional<Color> backgroundColor;
   std::optional<double> fontSize;

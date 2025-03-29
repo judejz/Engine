@@ -29,7 +29,7 @@ class Codec;
 ///         The Codec initialization actually happens in initEncoded, making
 ///         `initstantiateCodec` a lightweight operation.
 /// @see    `ImageGenerator`
-class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
+class ImageDescriptor : public fml::RefCountedThreadSafe<ImageDescriptor> {
  public:
   ~ImageDescriptor() override = default;
 
@@ -46,22 +46,12 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
   ///         an `ImageGenerator` and read EXIF corrected dimensions from the
   ///         image data.
   /// @see    `ImageGeneratorRegistry`
-  static Dart_Handle initEncoded(Dart_Handle descriptor_handle,
-                                 ImmutableBuffer* immutable_buffer,
-                                 Dart_Handle callback_handle);
-
-  static fml::RefPtr<ImageDescriptor> initEncoded2(
+  static fml::RefPtr<ImageDescriptor> initEncoded(
       ImmutableBuffer* immutable_buffer);
 
   /// @brief  Synchronously initializes an `ImageDescriptor` for decompressed
   ///         image data as specified by the `PixelFormat`.
-  static void initRaw(Dart_Handle descriptor_handle,
-                      const fml::RefPtr<ImmutableBuffer>& data,
-                      int width,
-                      int height,
-                      int row_bytes,
-                      PixelFormat pixel_format);
-  static fml::RefPtr<ImageDescriptor> initRaw2(
+  static fml::RefPtr<ImageDescriptor> initRaw(
       const fml::RefPtr<ImmutableBuffer>& data,
       int width,
       int height,
@@ -69,9 +59,8 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
       int pixel_format);
 
   /// @brief  Associates a flutter::Codec object with the dart.ui Codec handle.
-  void instantiateCodec(Dart_Handle codec, int target_width, int target_height);
-  fml::RefPtr<Codec> instantiateCodec2(std::optional<int64_t> target_width,
-                                       std::optional<int64_t> target_height);
+  fml::RefPtr<Codec> instantiateCodec(std::optional<int64_t> target_width,
+                                      std::optional<int64_t> target_height);
 
   /// @brief  The width of this image, EXIF oriented if applicable.
   int width() const { return image_info_.width(); }
@@ -121,11 +110,7 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
   ///         orientation tag, if applicable.
   bool get_pixels(const SkPixmap& pixmap) const;
 
-  void dispose() {
-    buffer_.reset();
-    generator_.reset();
-    ClearDartWrapper();
-  }
+  void dispose();
 
  private:
   ImageDescriptor(sk_sp<SkData> buffer,
@@ -141,7 +126,6 @@ class ImageDescriptor : public RefCountedDartWrappable<ImageDescriptor> {
 
   const SkImageInfo CreateImageInfo() const;
 
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(ImageDescriptor);
   FML_DISALLOW_COPY_AND_ASSIGN(ImageDescriptor);
 

@@ -1,4 +1,4 @@
-#include "utils.h"
+#include "flutter/lib/foundation/utils.h"
 
 namespace keels {
     std::vector<std::string> split(const std::string& s, char delimiter) {
@@ -7,6 +7,10 @@ namespace keels {
         std::istringstream stream(s);
         while (std::getline(stream, line, delimiter)) {
             lines.push_back(line);
+        }
+        // keep the same as the split() of strings in Dart
+        if (!s.empty() && s.back()==delimiter) {
+            lines.push_back("");
         }
         return lines;
     }
@@ -20,6 +24,13 @@ namespace keels {
             oss << list[i];
         }
         return oss.str();
+    }
+
+    std::string trimRight(const std::string& str) {
+        auto it = std::find_if_not(str.rbegin(), str.rend(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+        return std::string(str.begin(), it.base());
     }
 
     std::pair<std::string, std::string> parseUriPath(const std::string& uriPath) {
@@ -36,6 +47,32 @@ namespace keels {
         }
     
         return {package, packagePath};
+    }
+
+    std::string trim(const std::string& str) {
+        auto start = std::find_if_not(str.begin(), str.end(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+
+        auto end = std::find_if_not(str.rbegin(), str.rend(), [](unsigned char ch) {
+            return std::isspace(ch);
+        });
+
+        if (start >= end.base()) {
+            return "";
+        }
+
+        return std::string(start, end.base());
+    }
+
+    template <>
+    std::string to_string(const std::string& value) {
+        return value;
+    }
+
+    template <>
+    std::string to_string(const bool& value) {
+        return value ? "true" : "false";
     }
 
     // Endian

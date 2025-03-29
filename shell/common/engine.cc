@@ -221,7 +221,9 @@ Engine::RunStatus Engine::RunCapsule(RunConfiguration configuration) {
       SetupDefaultFontManager();
     }
   };
-  if(!runtime_controller_->LaunchCapsule(settings_, capsule_create_callback)) {
+  if(!runtime_controller_->LaunchCapsule(settings_,
+                                         capsule_create_callback,
+                                         configuration.GetCapsulePoint())) {
     return RunStatus::Failure;
   }
   return RunStatus::Success;

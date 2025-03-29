@@ -14,65 +14,28 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, NativeStringAttribute);
-
 NativeStringAttribute::NativeStringAttribute() {}
 
 NativeStringAttribute::~NativeStringAttribute() {}
 
-void NativeStringAttribute::initSpellOutStringAttribute(
-    Dart_Handle string_attribute_handle,
-    int32_t start,
-    int32_t end) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  native_string_attribute->AssociateWithDartWrapper(string_attribute_handle);
-
-  native_string_attribute->attribute_ =
-      std::make_shared<SpellOutStringAttribute>();
-  native_string_attribute->attribute_->start = start;
-  native_string_attribute->attribute_->type = StringAttributeType::kSpellOut;
+void NativeStringAttribute::initSpellOutStringAttribute(int32_t start,
+                                                        int32_t end) {
+  auto spell_out_attribute = std::make_shared<SpellOutStringAttribute>();
+  spell_out_attribute->start = start;
+  spell_out_attribute->end = end;
+  spell_out_attribute->type = StringAttributeType::kSpellOut;
+  attribute_ = spell_out_attribute;
 }
 
-// TODO: delete 2 in future
-void NativeStringAttribute::initSpellOutStringAttribute2(int32_t start,
-                                                         int32_t end) {
-  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  native_string_attribute->attribute_ =
-      std::make_shared<SpellOutStringAttribute>();
-  native_string_attribute->attribute_->start = start;
-  native_string_attribute->attribute_->end = end;
-  native_string_attribute->attribute_->type = StringAttributeType::kSpellOut;
-}
-
-void NativeStringAttribute::initLocaleStringAttribute(
-    Dart_Handle string_attribute_handle,
-    int32_t start,
-    int32_t end,
-    std::string locale) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  native_string_attribute->AssociateWithDartWrapper(string_attribute_handle);
-
+void NativeStringAttribute::initLocaleStringAttribute(int32_t start,
+                                                      int32_t end,
+                                                      std::string locale) {
   auto locale_attribute = std::make_shared<LocaleStringAttribute>();
   locale_attribute->start = start;
   locale_attribute->end = end;
   locale_attribute->type = StringAttributeType::kLocale;
   locale_attribute->locale = std::move(locale);
-  native_string_attribute->attribute_ = locale_attribute;
-}
-
-// TODO: delete 2 in future
-void NativeStringAttribute::initLocaleStringAttribute2(int32_t start,
-                                                       int32_t end,
-                                                       std::string locale) {
-  auto native_string_attribute = fml::MakeRefCounted<NativeStringAttribute>();
-  auto locale_attribute = std::make_shared<LocaleStringAttribute>();
-  locale_attribute->start = start;
-  locale_attribute->end = end;
-  locale_attribute->type = StringAttributeType::kLocale;
-  locale_attribute->locale = std::move(locale);
-  native_string_attribute->attribute_ = locale_attribute;
+  attribute_ = locale_attribute;
 }
 
 const StringAttributePtr NativeStringAttribute::GetAttribute() const {

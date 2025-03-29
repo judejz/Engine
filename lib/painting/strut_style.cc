@@ -1,4 +1,5 @@
 #include "strut_style.h"
+#include <iomanip>
 
 namespace keels {
 StrutStyle::StrutStyle(
@@ -9,7 +10,7 @@ StrutStyle::StrutStyle(
     std::optional<double> leading, std::optional<FontWeight> fontWeight,
     std::optional<FontStyle> fontStyle, std::optional<bool> forceStrutHeight,
     std::optional<std::string> debugLabel, std::optional<std::string> package)
-    : fontFamily(package.has_value()
+    : fontFamily(!package.has_value()
                      ? fontFamily
                      : "packages/" + *package + "/" + *fontFamily),
       fontSize(fontSize), height(height),
@@ -37,7 +38,7 @@ StrutStyle::StrutStyle(
     assert(!package || fontFamily || fontFamilyFallback);
 
     if (!fontFamily.has_value()) {
-        fontFamily = package.has_value()
+        fontFamily = !(package.has_value())
                          ? fontFamily
                          : "packages/" + *package + "/" + *fontFamily;
     } else {
@@ -61,9 +62,17 @@ StrutStyle::StrutStyle(
     package_ = package;
 }
 
-const StrutStyle StrutStyle::disabled = StrutStyle(
-    std::nullopt, std::nullopt, std::nullopt, 0.0, std::nullopt, 0.0,
-    std::nullopt, std::nullopt, std::nullopt, std::nullopt, std::nullopt);
+const StrutStyle StrutStyle::disabled = StrutStyle(std::nullopt,
+                                                   std::nullopt,
+                                                   std::nullopt,
+                                                   std::optional<double>(0.0),
+                                                   std::nullopt,
+                                                   std::optional<double>(0.0),
+                                                   std::nullopt,
+                                                   std::nullopt,
+                                                   std::nullopt,
+                                                   std::nullopt,
+                                                   std::nullopt);
 
 std::optional<std::vector<std::string>> StrutStyle::getFontFamilyFallback() {
     if (package_.has_value() && fontFamilyFallback_.has_value()) {
@@ -120,6 +129,9 @@ StrutStyle StrutStyle::inheritFromTextStyle(std::optional<TextStyle> other) {
 }
 
 bool StrutStyle::operator==(const StrutStyle &other) const {
+    if (this == &other) {
+      return true;
+    }
     return fontFamily == other.fontFamily &&
            fontFamilyFallback_ == other.fontFamilyFallback_ &&
            fontSize == other.fontSize && height == other.height &&
@@ -133,14 +145,11 @@ bool StrutStyle::operator!=(const StrutStyle &other) const {
     return !(*this == other);
 }
 
-int64_t StrutStyle::hashCode(const std::string &fontFamily, double fontSize,
-                             int64_t fontWeight, int64_t fontStyle,
-                             double height, double leading,
-                             bool forceStrutHeight) {
+int64_t StrutStyle::hashCode() {
     std::size_t seed = 0;
     hash_combine(seed, fontFamily);
     hash_combine(seed, fontSize);
-    hash_combine(seed, fontWeight);
+    // hash_combine(seed, fontWeight);
     hash_combine(seed, fontStyle);
     hash_combine(seed, height);
     hash_combine(seed, leading);
@@ -154,45 +163,96 @@ std::string StrutStyle::toStringShort() {
 }
 
 std::string StrutStyle::toString() const {
-    std::string result = "StrutStyle(";
-    if (fontFamily)
-        result += "fontFamily: " + *fontFamily + ", ";
-    if (fontFamilyFallback_) {
-        result += "fontFamilyFallback_: [";
-        for (const auto &family : *fontFamilyFallback_) {
-            result += family + ", ";
-        }
-        result.pop_back(); // Remove trailing comma
-        result += "], ";
-    }
-    if (fontSize)
-        result += "fontSize: " + std::to_string(*fontSize) + ", ";
-    if (height)
-        result += "height: " + std::to_string(*height) + ", ";
-    if (leading)
-        result += "leading: " + std::to_string(*leading) + ", ";
-    if (fontWeight)
-        result +=
-            "fontWeight: " +
-            std::to_string(fontWeight->getValue()) +
-            ", ";
-    if (fontStyle)
-        result +=
-            "fontStyle: " + std::to_string(static_cast<int>(*fontStyle)) + ", ";
-    if (forceStrutHeight)
-        result +=
-            "forceStrutHeight: " + std::to_string(*forceStrutHeight) + ", ";
-    if (debugLabel)
-        result += "debugLabel: " + *debugLabel + ", ";
-    if (package_)
-        result += "package: " + *package_ + ", ";
-    if (!result.empty())
-        result.pop_back(); // Remove trailing comma
-    result += ")";
-    return result;
+  std::string result = "StrutStyle";
+  bool hasAttributes = false;
+
+  if (fontFamily) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "fontFamily: " + *fontFamily + ", ";
+  }
+  if (fontFamilyFallback_) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "fontFamilyFallback_: [";
+      for (const auto &family : *fontFamilyFallback_) {
+          result += family + ", ";
+      }
+      result.pop_back();
+      result.pop_back();
+      result += "], ";
+  }
+  if (fontSize) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "fontSize: " + std::to_string(*fontSize) + ", ";
+  }
+  if (height) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "height: " + std::to_string(*height) + ", ";
+  }
+  if (leading) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "leading: " + std::to_string(*leading) + ", ";
+  }
+  if (fontWeight) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "fontWeight: " +
+                std::to_string(fontWeight->getValue()) +
+                ", ";
+  }
+  if (fontStyle) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "fontStyle: " + std::to_string(static_cast<int>(*fontStyle)) + ", ";
+  }
+  if (forceStrutHeight) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "forceStrutHeight: " + std::to_string(*forceStrutHeight) + ", ";
+  }
+  if (debugLabel) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "debugLabel: " + *debugLabel + ", ";
+  }
+  if (package_) {
+      if (!hasAttributes) {
+          result += "(";
+          hasAttributes = true;
+      }
+      result += "package: " + *package_ + ", ";
+  }
+  if (hasAttributes && !result.empty()) {
+      result.pop_back(); 
+      result.pop_back(); 
+      result += ")";
+  }
+  return result;
 }
 
-// TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-void StrutStyle::debugFillProperties(DiagnosticPropertiesBuilder& properties, const std::string &prefix) {}
+// [TODO] 原dart中入参prefix是可选参数,C++中重写父类虚函数，暂不加入prefix入参
+void StrutStyle::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
 } // namespace keels

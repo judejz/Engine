@@ -6,10 +6,23 @@
 #include <memory>
 #include <string>
 
-#include "../base/geometry.h"
-#include "velocity_tracker.h"
-#include "recognizer.h"
+#include "flutter/lib/base/geometry.h"
+#include "flutter/lib/gestures/recognizer.h"
+#include "flutter/lib/gestures/velocity_tracker.h"
+
 namespace keels {
+class LongPressDownDetails;
+class LongPressStartDetails;
+class LongPressMoveUpdateDetails;
+class LongPressEndDetails;
+
+using GestureLongPressDownCallback = std::function<void(const LongPressDownDetails&)>;
+using GestureLongPressCancelCallback = std::function<void()>;
+using GestureLongPressCallback = std::function<void()>;
+using GestureLongPressStartCallback = std::function<void(const LongPressStartDetails&)>;
+using GestureLongPressMoveUpdateCallback = std::function<void(const LongPressMoveUpdateDetails&)>;
+using GestureLongPressUpCallback = std::function<void()>;
+using GestureLongPressEndCallback = std::function<void(const LongPressEndDetails&)>;
 
 class LongPressDownDetails {
 public:
@@ -69,14 +82,6 @@ public:
 
 class LongPressGestureRecognizer : public PrimaryPointerGestureRecognizer {
 public:
-    using GestureLongPressDownCallback = std::function<void(const LongPressDownDetails&)>;
-    using GestureLongPressCancelCallback = std::function<void()>;
-    using GestureLongPressCallback = std::function<void()>;
-    using GestureLongPressStartCallback = std::function<void(const LongPressStartDetails&)>;
-    using GestureLongPressMoveUpdateCallback = std::function<void(const LongPressMoveUpdateDetails&)>;
-    using GestureLongPressUpCallback = std::function<void()>;
-    using GestureLongPressEndCallback = std::function<void(const LongPressEndDetails&)>;
-
     LongPressGestureRecognizer(
         std::optional<Duration> duration = std::nullopt,
         std::optional<double> preAcceptSlopTolerance = std::nullopt,
@@ -86,7 +91,7 @@ public:
         std::optional<std::function<bool(int)>> allowedButtonsFilter = std::nullopt
     );
 
-    bool isPointerAllowed(const PointerDownEvent& event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     void didExceedDeadline() override;
     void handlePrimaryPointer(std::shared_ptr<PointerEvent> event) override;
     void resolve(const GestureDisposition& disposition) override;
@@ -118,11 +123,11 @@ public:
     GestureLongPressEndCallback* onTertiaryLongPressEnd = nullptr;
 
 private:
-    void _checkLongPressDown(const PointerDownEvent& event);
+    void _checkLongPressDown(std::shared_ptr<PointerDownEvent> &event);
     void _checkLongPressCancel();
     void _checkLongPressStart();
-    void _checkLongPressMoveUpdate(const PointerEvent& event);
-    void _checkLongPressEnd(const PointerEvent& event);
+    void _checkLongPressMoveUpdate(std::shared_ptr<PointerEvent> &event);
+    void _checkLongPressEnd(std::shared_ptr<PointerEvent> &event);
     void _reset();
 
     bool _longPressAccepted = false;

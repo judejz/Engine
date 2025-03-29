@@ -11,15 +11,11 @@
 
 namespace flutter {
 
-class SemanticsUpdate : public RefCountedDartWrappable<SemanticsUpdate> {
-  DEFINE_WRAPPERTYPEINFO();
+class SemanticsUpdate : public fml::RefCountedThreadSafe<SemanticsUpdate> {
   FML_FRIEND_MAKE_REF_COUNTED(SemanticsUpdate);
 
  public:
   ~SemanticsUpdate() override;
-  static void create(Dart_Handle semantics_update_handle,
-                     SemanticsNodeUpdates nodes,
-                     CustomAccessibilityActionUpdates actions);
 
   static fml::RefPtr<flutter::SemanticsUpdate> create(
       SemanticsNodeUpdates nodes,

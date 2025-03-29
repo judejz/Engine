@@ -21,8 +21,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ReusableFragmentShader);
-
 ReusableFragmentShader::ReusableFragmentShader(
     fml::RefPtr<FragmentProgram> program,
     uint64_t float_count,
@@ -33,25 +31,23 @@ ReusableFragmentShader::ReusableFragmentShader(
       samplers_(sampler_count),
       float_count_(float_count) {}
 
-Dart_Handle ReusableFragmentShader::Create(Dart_Handle wrapper,
-                                           Dart_Handle program,
-                                           Dart_Handle float_count_handle,
-                                           Dart_Handle sampler_count_handle) {
-  auto* fragment_program =
-      tonic::DartConverter<FragmentProgram*>::FromDart(program);
-  uint64_t float_count =
-      tonic::DartConverter<uint64_t>::FromDart(float_count_handle);
-  uint64_t sampler_count =
-      tonic::DartConverter<uint64_t>::FromDart(sampler_count_handle);
+fml::RefPtr<ReusableFragmentShader> ReusableFragmentShader::Create(
+    fml::RefPtr<FragmentProgram> fragment_program,
+    int float_count_handle,
+    int sampler_count_handle) {
+  uint64_t float_count = static_cast<uint64_t>(float_count_handle);
+  uint64_t sampler_count = static_cast<uint64_t>(sampler_count_handle);
 
   auto res = fml::MakeRefCounted<ReusableFragmentShader>(
-      fml::Ref(fragment_program), float_count, sampler_count);
-  res->AssociateWithDartWrapper(wrapper);
+      fragment_program, float_count, sampler_count);
 
   void* raw_uniform_data =
       reinterpret_cast<void*>(res->uniform_data_->writable_data());
-  return Dart_NewExternalTypedData(Dart_TypedData_kFloat32, raw_uniform_data,
-                                   float_count);
+
+  res->_floats = std::vector<float>(float_count);
+  std::memcpy(res->_floats.data(), raw_uniform_data,
+              float_count * sizeof(float));
+  return res;
 }
 
 bool ReusableFragmentShader::ValidateSamplers() {
@@ -66,16 +62,16 @@ bool ReusableFragmentShader::ValidateSamplers() {
   return true;
 }
 
-void ReusableFragmentShader::SetImageSampler(Dart_Handle index_handle,
-                                             Dart_Handle image_handle) {
-  uint64_t index = tonic::DartConverter<uint64_t>::FromDart(index_handle);
-  CanvasImage* image =
-      tonic::DartConverter<CanvasImage*>::FromDart(image_handle);
+void ReusableFragmentShader::SetImageSampler(int index_handle,
+                                              CanvasImage* image) {
+  uint64_t index = static_cast<uint64_t>(index_handle);
   if (index >= samplers_.size()) {
-    Dart_ThrowException(tonic::ToDart("Sampler index out of bounds"));
+    // TODO: Exception "Sampler index out of bounds"
+    return;
   }
   if (!image->image()->isUIThreadSafe()) {
-    Dart_ThrowException(tonic::ToDart("Image is not thread-safe"));
+    // TODO: Exception "Image is not thread-safe"
+    return;
   }
 
   // TODO(115794): Once the DlImageSampling enum is replaced, expose the
@@ -115,8 +111,14 @@ void ReusableFragmentShader::Dispose() {
   uniform_data_.reset();
   program_ = nullptr;
   samplers_.clear();
-  ClearDartWrapper();
 }
+
+void ReusableFragmentShader::setFloat(int index, float value) {
+  _floats[index] = value;
+}
+
+std::vector<float> ReusableFragmentShader::_kEmptyFloat32List =
+    std::vector<float>(0);
 
 ReusableFragmentShader::~ReusableFragmentShader() = default;
 

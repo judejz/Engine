@@ -206,9 +206,9 @@ public:
 
     void translate(double x, double y = 0.0, double z = 0.0) {
         Matrix4 translateMatrix;
-        translateMatrix.data[3][0] = x;
-        translateMatrix.data[3][1] = y;
-        translateMatrix.data[3][2] = z;
+        translateMatrix.data[0][3] = x;
+        translateMatrix.data[1][3] = y;
+        translateMatrix.data[2][3] = z;
         *this = multiply(translateMatrix);
     }
 
@@ -267,6 +267,14 @@ public:
             rotation[1] = (data[0][2] + data[2][0]) / s;
             rotation[2] = (data[1][2] + data[2][1]) / s;
             rotation[3] = 0.25 * s;
+        }
+    }
+
+    void setZero() {
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                data[i][j] = 0;
+            }
         }
     }
 
@@ -382,6 +390,16 @@ public:
         return data;
     }
 
+    // [TODO] useless after data's type changed to 1*16 array
+    std::vector<double> getStorageToList() const {
+        return std::vector<double>{
+            data[0][0], data[0][1], data[0][2], data[0][3],
+            data[1][0], data[1][1], data[1][2], data[1][3],
+            data[2][0], data[2][1], data[2][2], data[2][3],
+            data[3][0], data[3][1], data[3][2], data[3][3],
+        };
+    }
+
     void setFrom(const Matrix4& other) {
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
@@ -452,19 +470,19 @@ public:
         double s = sin(radians);
 
         data[0][0] = c;
-        data[0][1] = 0.0;
-        data[0][2] = -s;
-        data[0][3] = 0.0;
-
         data[1][0] = 0.0;
-        data[1][1] = 1.0;
-        data[1][2] = 0.0;
-        data[1][3] = 0.0;
+        data[2][0] = -s;
+        data[3][0] = 0.0;
 
-        data[2][0] = s;
+        data[0][1] = 0.0;
+        data[1][1] = 1.0;
         data[2][1] = 0.0;
+        data[3][1] = 0.0;
+
+        data[0][2] = s;
+        data[1][2] = 0.0;
         data[2][2] = c;
-        data[2][3] = 0.0;
+        data[3][2] = 0.0;
     }
 
     void setRotationX(double radians) {
@@ -472,19 +490,19 @@ public:
         double s = sin(radians);
 
         data[0][0] = 1.0;
-        data[0][1] = 0.0;
-        data[0][2] = 0.0;
-        data[0][3] = 0.0;
-
         data[1][0] = 0.0;
-        data[1][1] = c;
-        data[1][2] = s;
-        data[1][3] = 0.0;
-
         data[2][0] = 0.0;
-        data[2][1] = -s;
+        data[3][0] = 0.0;
+
+        data[0][1] = 0.0;
+        data[1][1] = c;
+        data[2][1] = s;
+        data[3][1] = 0.0;
+
+        data[0][2] = 0.0;
+        data[1][2] = -s;
         data[2][2] = c;
-        data[2][3] = 0.0;
+        data[3][2] = 0.0;
     }
 
     static Matrix4 rotationY(double radians) {
@@ -505,24 +523,46 @@ public:
         const double cosAngle = std::cos(angle);
         const double sinAngle = std::sin(angle);
     
-        const double t1 = data[0][0] * cosAngle + data[1][0] * sinAngle;
-        const double t2 = data[0][1] * cosAngle + data[1][1] * sinAngle;
-        const double t3 = data[0][2] * cosAngle + data[1][2] * sinAngle;
-        const double t4 = data[0][3] * cosAngle + data[1][3] * sinAngle;
+        const double t1 = data[0][0] * cosAngle + data[0][1] * sinAngle;
+        const double t2 = data[1][0] * cosAngle + data[1][1] * sinAngle;
+        const double t3 = data[2][0] * cosAngle + data[2][1] * sinAngle;
+        const double t4 = data[3][0] * cosAngle + data[3][1] * sinAngle;
     
-        const double t5 = data[0][0] * -sinAngle + data[1][0] * cosAngle;
-        const double t6 = data[0][1] * -sinAngle + data[1][1] * cosAngle;
-        const double t7 = data[0][2] * -sinAngle + data[1][2] * cosAngle;
-        const double t8 = data[0][3] * -sinAngle + data[1][3] * cosAngle;
+        const double t5 = data[0][0] * -sinAngle + data[0][1] * cosAngle;
+        const double t6 = data[1][0] * -sinAngle + data[1][1] * cosAngle;
+        const double t7 = data[2][0] * -sinAngle + data[2][1] * cosAngle;
+        const double t8 = data[2][0] * -sinAngle + data[3][1] * cosAngle;
     
         data[0][0] = t1;
-        data[0][1] = t2;
-        data[0][2] = t3;
-        data[0][3] = t4;
-        data[1][0] = t5;
+        data[1][0] = t2;
+        data[2][0] = t3;
+        data[3][0] = t4;
+        data[0][1] = t5;
         data[1][1] = t6;
-        data[1][2] = t7;
-        data[1][3] = t8;
+        data[2][1] = t7;
+        data[3][1] = t8;
+    }
+
+    void rotateX(double angle) {
+        const double cosAngle = std::cos(angle);
+        const double sinAngle = std::sin(angle);
+        double t1 = data[0][1] * cosAngle + data[0][2] * sinAngle;
+        double t2 = data[1][1] * cosAngle + data[1][2] * sinAngle;
+        double t3 = data[2][1] * cosAngle + data[2][2] * sinAngle;
+        double t4 = data[3][1] * cosAngle + data[3][2] * sinAngle;
+        double t5 = data[0][1] * -sinAngle + data[0][2] * cosAngle;
+        double t6 = data[1][1] * -sinAngle + data[1][2] * cosAngle;
+        double t7 = data[2][1] * -sinAngle + data[2][2] * cosAngle;
+        double t8 = data[3][1] * -sinAngle + data[3][2] * cosAngle;
+
+        data[0][1] = t1;
+        data[1][1] = t2;
+        data[2][1] = t3;
+        data[3][1] = t4;
+        data[0][2] = t5;
+        data[1][2] = t6;
+        data[2][2] = t7;
+        data[3][2] = t8;
     }
 
     static std::optional<Matrix4> tryInvert(const Matrix4& other){
@@ -534,7 +574,7 @@ public:
         return m;
     }
 private:
-    std::array<std::array<double, 4>, 4> data;
+    std::array<std::array<double, 4>, 4> data; // [TODO] optimize with an 1*16 array
     const double epsilon{1e-6};
 };
 } // namespace keels

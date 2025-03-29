@@ -366,6 +366,9 @@ PlatformDispatcher::PlatformDispatcher() {
 // }
 
 std::shared_ptr<FlutterView> PlatformDispatcher::view(int64_t id) {
+    if (_views.empty()) {
+        return nullptr;
+    }
     auto it = _views.find(id);
     if(it==_views.end()) return nullptr;
     return it->second;
@@ -427,13 +430,18 @@ void PlatformDispatcher::_drawFrame() const {
     }
 }
 
+std::unique_ptr<PlatformDispatcher> PlatformDispatcher::_instance = nullptr;
 
 PlatformDispatcher& PlatformDispatcher::instance() {
-    static std::unique_ptr<PlatformDispatcher> instance;
-    if(!instance) {
-        instance = std::unique_ptr<PlatformDispatcher>(new PlatformDispatcher);
+    if(!PlatformDispatcher::_instance) {
+        auto ptr = new PlatformDispatcher;
+        PlatformDispatcher::_instance = std::unique_ptr<PlatformDispatcher>(ptr);
     }
-    return *instance;
+    return *PlatformDispatcher::_instance;
+}
+
+void PlatformDispatcher::reset() {
+    PlatformDispatcher::_instance = nullptr;
 }
 
 PointerDataPacket PlatformDispatcher::_unpackPointerDataPacket(const ByteData &packet) {

@@ -1,26 +1,28 @@
 #include "binding.h"
 
 namespace keels {
-
 _DefaultRootPipelineOwner::_DefaultRootPipelineOwner()
     : PipelineOwner(nullptr, nullptr, _onSemanticsUpdate, nullptr) {}
 
 // [TODO] ut error need fix
 RendererBinding::RendererBinding() {
-    RendererBinding::initInstances();
+    // RendererBinding::initInstances();
 }
 
-RendererBinding* RendererBinding::getInstance() {
-    if (!instance_) {
-        instance_ = new RendererBinding();
+RendererBinding& RendererBinding::getInstance() {
+    static std::unique_ptr<RendererBinding> instance;
+    if (!instance) {
+        instance = std::make_unique<RendererBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        BindingBase::checkInstance(instance);
     }
-    return BindingBase::checkInstance(instance_);
-    // return instance;
+    return *instance;
 }
 
 void RendererBinding::initInstances() {
     // [TODO] need fix
-    BindingBase::initInstances();
+    // BindingBase::initInstances();
     _rootPipelineOwner = createRootPipelineOwner();
     PlatformDispatcher& platformDispatcher = PlatformDispatcher::instance();
     platformDispatcher.setOnMetricsChanged([&](){handleMetricsChanged();});
@@ -36,6 +38,7 @@ void RendererBinding::initInstances() {
 }
 
 void RendererBinding::initServiceExtensions() {
+    BindingBase::initServiceExtensions();
     // TODO ASSERT
     // if (!kReleaseMode) {
     //     [TODO]: match to registerServiceExtension
@@ -54,19 +57,23 @@ PipelineOwner RendererBinding::createRootPipelineOwner() {
     return _DefaultRootPipelineOwner();
 }
 
+PipelineOwner& RendererBinding::getRootPipelineOwner() {
+    return _rootPipelineOwner;
+}
+
 void RendererBinding::addRenderView(RenderView& view) {
-    int64_t viewId = view.getFlutterView().viewId;
+    int64_t viewId = view.getFlutterView() != nullptr ? view.getFlutterView()->viewId : 0;
     _viewIdToRenderView[viewId] = &view;
     view.setConfiguration(createViewConfigurationFor(view));
 }
 
 void RendererBinding::removeRenderView(RenderView& view) {
-    int64_t viewId = view.getFlutterView().viewId;
+    int64_t viewId = view.getFlutterView()->viewId;
     _viewIdToRenderView.erase(viewId);
 }
 
 std::shared_ptr<ViewConfiguration> RendererBinding::createViewConfigurationFor(RenderView& renderView) {
-    return ViewConfiguration::fromView(renderView.getFlutterView());
+    return ViewConfiguration::fromView(*renderView.getFlutterView());
 }
 
 void RendererBinding::handleMetricsChanged() {
@@ -107,7 +114,7 @@ void RendererBinding::_handleWebFirstFrame(Duration _) {
 
 void RendererBinding::_handlePersistentFrameCallback(Duration timeStamp) {
     drawFrame();
-    _scheduleMouseTrackerUpdate();
+    // [TODO] _scheduleMouseTrackerUpdate();
 }
 
 void RendererBinding::_scheduleMouseTrackerUpdate() {
@@ -172,7 +179,7 @@ void RendererBinding::drawFrame() {
     _rootPipelineOwner.flushLayout();
     _rootPipelineOwner.flushCompositingBits();
     _rootPipelineOwner.flushPaint();
-    if (_sendFramesToEngine) {
+    if (getSendFramesToEngine()) {
         for (auto& it : _viewIdToRenderView) {
             RenderView* view = it.second;
             view->compositeFrame();
@@ -240,7 +247,23 @@ std::string RendererBinding::_debugCollectRenderTrees() {
     return res;
 }
 
-RendererBinding* RendererBinding::instance_ = nullptr;
+RenderingFlutterBinding& RenderingFlutterBinding::getInstance() {
+    static RenderingFlutterBinding instance{};
+    return instance;
+}
+
+RenderingFlutterBinding& RenderingFlutterBinding::ensureInitialized() {
+    auto& instance = getInstance();
+    // [TODO] init instances
+    // BindingBase::initInstances();
+    // GestureBinding::initInstances();
+    // SchedulerBinding::initInstances();
+    // ServicesBinding::initInstances();
+    // SemanticsBinding::initInstances();
+    // PaintingBinding::initInstances();
+    instance.RendererBinding::initInstances();
+    return instance;
+}
 
 _BindingPipelineManifold::_BindingPipelineManifold(RendererBinding* binding) {
     _binding = binding;

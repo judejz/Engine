@@ -1,6 +1,36 @@
-#include "diagnostics.h"
+#include "flutter/lib/foundation/diagnostics.h"
 
 namespace keels {
+    bool operator<(DiagnosticLevel lhs, DiagnosticLevel rhs) {
+        return static_cast<int64_t>(lhs) < static_cast<int64_t>(rhs);
+    }
+    
+    template <>
+    std::string describeEnum(const DiagnosticLevel& enumEntry) {
+        switch (enumEntry) {
+            case DiagnosticLevel::HIDDEN:
+                return "hidden";
+            case DiagnosticLevel::FINE:
+                return "fine";
+            case DiagnosticLevel::DEBUG:
+                return "debug";
+            case DiagnosticLevel::INFO:
+                return "info";
+            case DiagnosticLevel::WARNING:
+                return "warning";
+            case DiagnosticLevel::HINT:
+                return "hint";
+            case DiagnosticLevel::SUMMARY:
+                return "summary";        
+            case DiagnosticLevel::ERROR:
+                return "error";         
+            case DiagnosticLevel::OFF:
+                return "off"; 
+            default:
+                return "UNKNOWN";
+        }
+    }
+
     // TextTreeConfiguration
     TextTreeConfiguration::TextTreeConfiguration(const TextTreeConfiguration::TextTreeConfigParams& params) : 
         prefixLineOne(params.prefixLineOne),
@@ -28,9 +58,39 @@ namespace keels {
         beforeName(params.beforeName),
         suffixLineOne(params.suffixLineOne),
         mandatoryFooter(params.mandatoryFooter),
-        childLinkSpace(std::string(params.linkCharacter.length(), ' ')) {
+        childLinkSpace(std::string(icu::UnicodeString::fromUTF8(params.linkCharacter).length(), ' ')) {
     }
     
+    // Default text tree configuration.
+    //
+    // Example:
+    //
+    //     <root_name>: <root_description>
+    //      │ <property1>
+    //      │ <property2>
+    //      │ ...
+    //      │ <propertyN>
+    //      ├─<child_name>: <child_description>
+    //      │ │ <property1>
+    //      │ │ <property2>
+    //      │ │ ...
+    //      │ │ <propertyN>
+    //      │ │
+    //      │ └─<child_name>: <child_description>
+    //      │     <property1>
+    //      │     <property2>
+    //      │     ...
+    //      │     <propertyN>
+    //      │
+    //      └─<child_name>: <child_description>'
+    //        <property1>
+    //        <property2>
+    //        ...
+    //        <propertyN>
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.sparse], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams sparseTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "├─";
@@ -44,6 +104,49 @@ namespace keels {
     }();
     TextTreeConfiguration sparseTextConfiguration = TextTreeConfiguration(sparseTextConfigurationParams);
 
+    // Identical to [sparseTextConfiguration] except that the lines connecting
+    // parent to children are dashed.
+    //
+    // Example:
+    //
+    //     <root_name>: <root_description>
+    //      │ <property1>
+    //      │ <property2>
+    //      │ ...
+    //      │ <propertyN>
+    //      ├─<normal_child_name>: <child_description>
+    //      ╎ │ <property1>
+    //      ╎ │ <property2>
+    //      ╎ │ ...
+    //      ╎ │ <propertyN>
+    //      ╎ │
+    //      ╎ └─<child_name>: <child_description>
+    //      ╎     <property1>
+    //      ╎     <property2>
+    //      ╎     ...
+    //      ╎     <propertyN>
+    //      ╎
+    //      ╎╌<dashed_child_name>: <child_description>
+    //      ╎ │ <property1>
+    //      ╎ │ <property2>
+    //      ╎ │ ...
+    //      ╎ │ <propertyN>
+    //      ╎ │
+    //      ╎ └─<child_name>: <child_description>
+    //      ╎     <property1>
+    //      ╎     <property2>
+    //      ╎     ...
+    //      ╎     <propertyN>
+    //      ╎
+    //      └╌<dashed_child_name>: <child_description>'
+    //        <property1>
+    //        <property2>
+    //        ...
+    //        <propertyN>
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.offstage], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams dashedTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "╎╌";
@@ -57,6 +160,17 @@ namespace keels {
     }();
     TextTreeConfiguration dashedTextConfiguration = TextTreeConfiguration(dashedTextConfigurationParams);
 
+    // Dense text tree configuration that minimizes horizontal whitespace.
+    //
+    // Example:
+    //
+    //     <root_name>: <root_description>(<property1>; <property2> <propertyN>)
+    //     ├<child_name>: <child_description>(<property1>, <property2>, <propertyN>)
+    //     └<child_name>: <child_description>(<property1>, <property2>, <propertyN>)
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.dense], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams denseTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.propertySeparator = ", ";
@@ -76,6 +190,28 @@ namespace keels {
     }();
     TextTreeConfiguration denseTextConfiguration = TextTreeConfiguration(denseTextConfigurationParams);
 
+    // Configuration that draws a box around a leaf node.
+    //
+    // Used by leaf nodes such as [TextSpan] to draw a clear border around the
+    // contents of a node.
+    //
+    // Example:
+    //
+    //     <parent_node>
+    //     ╞═╦══ <name> ═══
+    //     │ ║  <description>:
+    //     │ ║    <body>
+    //     │ ║    ...
+    //     │ ╚═══════════
+    //     ╘═╦══ <name> ═══
+    //       ║  <description>:
+    //       ║    <body>
+    //       ║    ...
+    //       ╚═══════════
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.transition], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams transitionTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "╞═╦══ ";
@@ -96,6 +232,49 @@ namespace keels {
     }();
     TextTreeConfiguration transitionTextConfiguration = TextTreeConfiguration(transitionTextConfigurationParams);
 
+    // Configuration that draws a box around a node ignoring the connection to the
+    // parents.
+    //
+    // If nested in a tree, this node is best displayed in the property box rather
+    // than as a traditional child.
+    //
+    // Used to draw a decorative box around detailed descriptions of an exception.
+    //
+    // Example:
+    //
+    //     ══╡ <name>: <description> ╞═════════════════════════════════════
+    //     <body>
+    //     ...
+    //     ├─<normal_child_name>: <child_description>
+    //     ╎ │ <property1>
+    //     ╎ │ <property2>
+    //     ╎ │ ...
+    //     ╎ │ <propertyN>
+    //     ╎ │
+    //     ╎ └─<child_name>: <child_description>
+    //     ╎     <property1>
+    //     ╎     <property2>
+    //     ╎     ...
+    //     ╎     <propertyN>
+    //     ╎
+    //     ╎╌<dashed_child_name>: <child_description>
+    //     ╎ │ <property1>
+    //     ╎ │ <property2>
+    //     ╎ │ ...
+    //     ╎ │ <propertyN>
+    //     ╎ │
+    //     ╎ └─<child_name>: <child_description>
+    //     ╎     <property1>
+    //     ╎     <property2>
+    //     ╎     ...
+    //     ╎     <propertyN>
+    //     ╎
+    //     └╌<dashed_child_name>: <child_description>'
+    //     ════════════════════════════════════════════════════════════════
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.error], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams errorTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "╞═╦";
@@ -115,6 +294,26 @@ namespace keels {
     }();
     TextTreeConfiguration errorTextConfiguration = TextTreeConfiguration(errorTextConfigurationParams);
 
+    // Whitespace only configuration where children are consistently indented
+    // two spaces.
+    //
+    // Use this style for displaying properties with structured values or for
+    // displaying children within a [transitionTextConfiguration] as using a style that
+    // draws line art would be visually distracting for those cases.
+    //
+    // Example:
+    //
+    //     <parent_node>
+    //       <name>: <description>:
+    //         <properties>
+    //         <children>
+    //       <name>: <description>:
+    //         <properties>
+    //         <children>
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.whitespace], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams whitespaceTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "";
@@ -131,11 +330,29 @@ namespace keels {
     }();
     TextTreeConfiguration whitespaceTextConfiguration = TextTreeConfiguration(whitespaceTextConfigurationParams);
 
+    // Whitespace only configuration where children are not indented.
+    //
+    // Use this style when indentation is not needed to disambiguate parents from
+    // children as in the case of a [DiagnosticsStackTrace].
+    //
+    // Example:
+    //
+    //     <parent_node>
+    //     <name>: <description>:
+    //     <properties>
+    //     <children>
+    //     <name>: <description>:
+    //     <properties>
+    //     <children>
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.flat], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams flatTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "";
         params.prefixLastChildLineOne = "";
-        params.prefixOtherLines = " ";
+        params.prefixOtherLines = "";
         params.prefixOtherLinesRootNode = "";
         params.propertyPrefixIfChildren = "";
         params.propertyPrefixNoChildren = "";
@@ -147,13 +364,21 @@ namespace keels {
     }();
     TextTreeConfiguration flatTextConfiguration = TextTreeConfiguration(flatTextConfigurationParams);
 
+    // Render a node as a single line omitting children.
+    //
+    // Example:
+    // `<name>: <description>(<property1>, <property2>, ..., <propertyN>)`
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.singleLine], uses this style for ASCII art display.
     TextTreeConfiguration::TextTreeConfigParams singleLineTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.propertySeparator = ", ";
         params.beforeProperties = "(";
         params.afterProperties = ")";
         params.prefixLineOne = "";
-        params.prefixOtherLines = " ";
+        params.prefixOtherLines = "";
         params.prefixLastChildLineOne = "";
         params.lineBreak = "";
         params.lineBreakProperties = false;
@@ -167,13 +392,25 @@ namespace keels {
     }();
     TextTreeConfiguration singleLineTextConfiguration = TextTreeConfiguration(singleLineTextConfigurationParams);
 
+    // Render the name on a line followed by the body and properties on the next
+    // line omitting the children.
+    //
+    // Example:
+    //
+    //     <name>:
+    //       <description>(<property1>, <property2>, ..., <propertyN>)
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.errorProperty], uses this style for ASCII art
+    //    display.
     TextTreeConfiguration::TextTreeConfigParams errorPropertyTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.propertySeparator = ", ";
         params.beforeProperties = "(";
         params.afterProperties = ")";
         params.prefixLineOne = "";
-        params.prefixOtherLines = " ";
+        params.prefixOtherLines = "";
         params.prefixLastChildLineOne = "";
         params.lineBreakProperties = false;
         params.addBlankLineIfNoChildren = false;
@@ -187,6 +424,17 @@ namespace keels {
     }();
     TextTreeConfiguration errorPropertyTextConfiguration = TextTreeConfiguration(errorPropertyTextConfigurationParams);
 
+    // Render a node on multiple lines omitting children.
+    //
+    // Example:
+    // `<name>: <description>
+    //   <property1>
+    //   <property2>
+    //   <propertyN>`
+    //
+    // See also:
+    //
+    //  * [DiagnosticsTreeStyle.shallow]
     TextTreeConfiguration::TextTreeConfigParams shallowTextConfigurationParams = [](){
         TextTreeConfiguration::TextTreeConfigParams params;
         params.prefixLineOne = "";
@@ -226,10 +474,12 @@ namespace keels {
 
     bool PrefixedStringBuilder::getRequiresMultipleLines() {
         auto currentPrefix = getCurrentPrefix(true);
-        auto currentPrefixLen = currentPrefix.has_value() ? currentPrefix.value().length() : 0;
         auto wrapWidthLen = wrapWidth.has_value() ? wrapWidth.value() : 0;
+        auto currentPrefixLen = currentPrefix.has_value() ? icu::UnicodeString::fromUTF8(currentPrefix.value()).length() : 0;
+        auto currentLineLen = wrapWidth.has_value() ? icu::UnicodeString::fromUTF8(currentLine_.str()).length() : 0;
+
         return numLines_ > 1 || (numLines_ == 1 && !currentLine_.str().empty()) 
-            || (static_cast<int64_t>(currentLine_.str().length() + currentPrefixLen) > wrapWidthLen);
+            || (static_cast<int64_t>(currentLineLen + currentPrefixLen) > wrapWidthLen);
     }
 
     bool PrefixedStringBuilder::isCurrentLineEmpty() {
@@ -239,22 +489,26 @@ namespace keels {
     void PrefixedStringBuilder::finalizeLine(bool addTrailingLineBreak) {
         bool firstLine = buffer_.str().empty();
         std::string text = currentLine_.str();
+        currentLine_.str("");
         currentLine_.clear();
         if (wrappableRanges_.empty()) {
             writeLine(text, addTrailingLineBreak, firstLine);
             return;
         }
 
-        auto wrapWidthLen = wrapWidth.has_value() ? wrapWidth.value() : 0;
-        auto prefixOtherLines = getPrefixOtherLines().has_value() ? getPrefixOtherLines().value() : "";
-        auto startOffset = firstLine ? prefixLineOne.length() : prefixOtherLines.length();
+        auto prefixLineOneLen = icu::UnicodeString::fromUTF8(prefixLineOne).length();
+        auto prefixOtherLinesLen = prefixOtherLines_.has_value() ? icu::UnicodeString::fromUTF8(prefixOtherLines_.value()).length() : 0;
         std::vector<std::string> lines = wordWrapLine(
-            text, wrappableRanges_, wrapWidthLen, startOffset, prefixOtherLines.length()
+            text, 
+            wrappableRanges_, 
+            wrapWidth.has_value() ? wrapWidth.value() : 0, 
+            firstLine ? prefixLineOneLen : prefixOtherLinesLen, 
+            prefixOtherLinesLen
         );
         for (size_t i = 0; i < lines.size(); i++) {
             writeLine(
                 lines[i],
-                addTrailingLineBreak || lines.size(),
+                addTrailingLineBreak || (i + 1) < lines.size(),
                 firstLine
             );
         }
@@ -268,7 +522,8 @@ namespace keels {
         int64_t startOffset, 
         int64_t otherLineOffset
     ) {
-        if ((static_cast<int64_t>(message.length()) + startOffset) < width) {
+        auto newMessage = icu::UnicodeString::fromUTF8(message);
+        if ((static_cast<int64_t>(newMessage.length()) + startOffset) < width) {
             return {message};
         }
 
@@ -298,17 +553,17 @@ namespace keels {
         };
 
         while (true) {
-            auto messageLen = static_cast<int64_t>(message.length());
+            auto messageLen = static_cast<int64_t>(newMessage.length());
             switch (mode) {
                 case WordWrapParseMode::IN_SPACE:
-                    while ((index < messageLen) && (message[index] == ' ')) {
+                    while ((index < messageLen) && (newMessage[index] == 0x0020)) {
                         index += 1;
                     }
                     lastWordStart = index;
                     mode = WordWrapParseMode::IN_WORD;
                     break;
                 case WordWrapParseMode::IN_WORD:
-                    while ((index < messageLen) && (message[index] != ' ' || noWrap(index))) {
+                    while ((index < messageLen) && (newMessage[index] != 0x0020 || noWrap(index))) {
                         index += 1;
                     }
                     mode = WordWrapParseMode::AT_BREAK;
@@ -318,14 +573,17 @@ namespace keels {
                         if ((index - startForLengthCalculations <= width) || !lastWordEnd.has_value()) {
                             lastWordEnd = index;
                         }
-                        std::string line = message.substr(start, lastWordEnd.value() - start);
+                        std::string line;
+                        icu::UnicodeString sub;
+                        newMessage.extract(start, lastWordEnd.value() - start, sub);
+                        sub.toUTF8String(line);
                         wrappedLine.push_back(line);
                         addPrefix = true;
                         if (lastWordEnd.value() >= messageLen) {
                             return wrappedLine;
                         }
                         if (lastWordEnd.value() == index) {
-                            while (index < messageLen && (message[index] == ' ')) {
+                            while (index < messageLen && (newMessage[index] == ' ')) {
                                 index += 1;
                             }
                             start = index;
@@ -361,8 +619,8 @@ namespace keels {
             std::string line = lines[i];
             if (!line.empty()) {
                 if (allowWrap && wrapWidth.has_value()) {
-                    int64_t wrapStart = currentLine_.str().length();
-                    int64_t wrapEnd = wrapStart + line.length();
+                    int64_t wrapStart = icu::UnicodeString::fromUTF8(currentLine_.str()).length();
+                    int64_t wrapEnd = wrapStart + icu::UnicodeString::fromUTF8(line).length();
                     if (!wrappableRanges_.empty() && wrappableRanges_.back() == wrapStart) {
                         wrappableRanges_.back() = wrapEnd;
                     } else {
@@ -386,10 +644,9 @@ namespace keels {
     void PrefixedStringBuilder::writeLine(const std::string& line, bool includeLineBreak, bool firstLine) {
         auto prefix = getCurrentPrefix(firstLine);
         auto newLine = (prefix.has_value() ? prefix.value() : "null") + line;
-        newLine.erase(newLine.find_last_not_of(" \t\n\r\f\v") + 1);
-        buffer_ << newLine;
+        buffer_ << trimRight(newLine);
         if (includeLineBreak) {
-            buffer_ << '\n';
+            buffer_ << "\n";
         }
         numLines_++;
     }
@@ -408,7 +665,7 @@ namespace keels {
         assert(currentLine_.str().empty());
         buffer_ << lines;
         if (lines.back() != '\n') {
-            buffer_ << '\n';
+            buffer_ << "\n";
         }
         numLines_++;
         updatePrefix();
@@ -417,15 +674,22 @@ namespace keels {
     void PrefixedStringBuilder::writeStretched(const std::string& text, int64_t targetLineLength) {
         write(text);
         auto prefix = getCurrentPrefix(buffer_.str().empty());
-        auto prefixLength = prefix.has_value() ? prefix.value().length() : 0;
-        int64_t currentLineLength = currentLine_.str().length() + prefixLength;
+        auto prefixLength = prefix.has_value() ? icu::UnicodeString::fromUTF8(prefix.value()).length() : 0;
+        int64_t currentLineLength = icu::UnicodeString::fromUTF8(currentLine_.str()).length() + prefixLength;
         assert(currentLine_.str().length() > 0);
         int64_t targetLength = targetLineLength - currentLineLength;
         if (targetLength > 0) {
             assert(!text.empty());
-            char lastChar = text[text.length() - 1];
-            assert(lastChar != '\n');
-            currentLine_ << std::string(targetLength, lastChar);
+            icu::UnicodeString ustr = icu::UnicodeString::fromUTF8(text);
+            auto lastChar = ustr.char32At(ustr.length() - 1);
+            assert(lastChar != 0x000A);
+            icu::UnicodeString repeatedStr;
+            for (int i = 0; i < targetLength; ++i) {
+                repeatedStr.append(lastChar);
+            }
+            std::string result;
+            repeatedStr.toUTF8String(result);
+            currentLine_ << result;
         }
         // Mark the entire line as not wrappable.
         wrappableRanges_.clear();
@@ -443,7 +707,7 @@ namespace keels {
         return "NoDefaultValue";
     }
 
-    const std::any kNoDefaultValue = NoDefaultValue();
+    const NoDefaultValue kNoDefaultValue = NoDefaultValue();
 
     bool isSingleLine(const std::optional<DiagnosticsTreeStyle>& style) {
         return style.has_value() && style.value() == DiagnosticsTreeStyle::SINGLE_LINE;
@@ -454,8 +718,8 @@ namespace keels {
         const std::shared_ptr<DiagnosticsNode>& child,
         const std::shared_ptr<TextTreeConfiguration>& textStyle
     ) {
-        std::optional<DiagnosticsTreeStyle> childStyle = child->style;
-        if (isSingleLine(childStyle) || childStyle == DiagnosticsTreeStyle::ERROR_PROPERTY) {
+        std::optional<DiagnosticsTreeStyle> childStyle = child->getStyle();
+        if (isSingleLine(childStyle) || childStyle.value() == DiagnosticsTreeStyle::ERROR_PROPERTY) {
             return textStyle;
         }
         return child->getTextTreeConfiguration();
@@ -479,12 +743,12 @@ namespace keels {
         const std::optional<std::string>& prefixOtherLines,
         const std::shared_ptr<TextTreeConfiguration>& parentConfiguration
     ) {
-        bool isSingleLineStyle = isSingleLine(node->style) && (parentConfiguration ? !parentConfiguration->lineBreakProperties : true);
-        std::optional<std::string> newPrefixOtherLines = prefixOtherLines.has_value() ? prefixOtherLines : std::make_optional(prefixLineOne);
+        bool isSingleLineStyle = isSingleLine(node->getStyle()) && (parentConfiguration ? !parentConfiguration->lineBreakProperties : true);
+        std::string newPrefixOtherLines = prefixOtherLines.has_value() ? prefixOtherLines.value() : prefixLineOne;
         std::string newPrefixLineOne = prefixLineOne;
         if (node->linePrefix.has_value()) {
             newPrefixLineOne += node->linePrefix.value();
-            newPrefixOtherLines = newPrefixOtherLines.value() + node->linePrefix.value();
+            newPrefixOtherLines += node->linePrefix.value();
         }
 
         auto config = node->getTextTreeConfiguration();
@@ -494,11 +758,11 @@ namespace keels {
             return "";
         }
 
-        if (!newPrefixOtherLines.has_value()) {
-            newPrefixOtherLines = config->prefixOtherLinesRootNode;
+        if (newPrefixOtherLines.empty()) {
+            newPrefixOtherLines += config->prefixOtherLinesRootNode;
         }
 
-        if (node->style.has_value() && node->style.value() == DiagnosticsTreeStyle::TRUNCATE_CHILDREN) {
+        if (node->getStyle().has_value() && node->getStyle().value() == DiagnosticsTreeStyle::TRUNCATE_CHILDREN) {
             std::vector<std::string> descendants = {};
             int64_t maxDepth = 5;
             int64_t depth = 0;
@@ -515,13 +779,13 @@ namespace keels {
                         for (int i = 0; i < 2 * depth; ++i) {
                             spaces += " ";
                         }
-                        descendants.push_back(newPrefixOtherLines.value() + spaces + childName);
+                        descendants.push_back(newPrefixOtherLines + spaces + childName);
                         if (depth < maxDepth) {
                             visitor(child);
                         }
                         depth -= 1;
                     } else if (lines == maxLines) {
-                        descendants.push_back(newPrefixOtherLines.value() + "  ...(descendants list truncated after " + std::to_string(lines) + " lines)");
+                        descendants.push_back(newPrefixOtherLines + "  ...(descendants list truncated after " + std::to_string(lines) + " lines)");
                     }
                     lines += 1;
                 }
@@ -543,7 +807,7 @@ namespace keels {
             }
             return information.str();
         }
-        auto prefixOtherLinesLength = newPrefixOtherLines.has_value() ? static_cast<int64_t>(newPrefixOtherLines.value().length()) : 0;
+        auto prefixOtherLinesLength = static_cast<int64_t>(icu::UnicodeString::fromUTF8(newPrefixOtherLines).length());
         auto wrapWidth = std::max(wrapWidth_, prefixOtherLinesLength + wrapWidthProperties_);
 
         PrefixedStringBuilder builder(newPrefixLineOne, newPrefixOtherLines, wrapWidth);
@@ -554,24 +818,28 @@ namespace keels {
         }
 
         bool wrapName = !isSingleLineStyle && node->getAllowNameWrap();
-        bool uppercaseTitle = node->style.has_value() && node->style.value() == DiagnosticsTreeStyle::ERROR;
+        bool wrapDescription = !isSingleLineStyle && node->getAllowWrap();
+        bool uppercaseTitle = node->getStyle().has_value() && node->getStyle().value() == DiagnosticsTreeStyle::ERROR;
         std::optional<std::string> name = node->name;
+        auto toUpperCase = [](const std::string& s){
+            auto str = s;
+            std::transform(str.begin(), str.end(), str.begin(), [](unsigned char c) {
+                return std::toupper(c);
+            });
+            return str;
+        };
         if (uppercaseTitle) {
             if (name.has_value()) {
-                auto str = name.value();
-                std::transform(str.begin(), str.end(), str.begin(), [](unsigned char c) {
-                    return std::toupper(c);
-                });
-                name = str;
+                name = toUpperCase(name.value());
             }
         }
         if (description.empty()) {
-            if (node->showName && name.has_value()) {
+            if (node->getShowName() && name.has_value()) {
                 builder.write(name.value(), wrapName);
             }
         } else {
             bool includeName = false;
-            if (name.has_value() && !name.value().empty() && node->showName) {
+            if (name.has_value() && !name.value().empty() && node->getShowName()) {
                 includeName = true;
                 builder.write(name.value(), wrapName);
                 if (node->showSeparator) {
@@ -590,13 +858,23 @@ namespace keels {
             if (includeName) {
                 builder.incrementPrefixOtherLines(
                     children.empty() ? config->propertyPrefixNoChildren : config->propertyPrefixIfChildren,
+                    true
+                );
+            }
+            if (uppercaseTitle) {
+                description = toUpperCase(description);
+            }
+            builder.write(trimRight(description), wrapDescription);
+            if (!includeName) {
+                builder.incrementPrefixOtherLines(
+                    children.empty() ? config->propertyPrefixNoChildren : config->propertyPrefixIfChildren,
                     false
                 );
             }
         }
 
         if (!config->suffixLineOne.empty()) {
-            if (builder.wrapWidth.has_value()) {
+            if (!builder.wrapWidth.has_value()) {
                 // TODO replace with throw error
                 std::cerr << "builder.wrapWidth is empty for debugRender" << std::endl;
                 return "";
@@ -605,11 +883,12 @@ namespace keels {
         }
 
         std::vector<std::shared_ptr<DiagnosticsNode>> propertiesIterable;
+        auto nodeProperties = node->getProperties();
         std::copy_if(
-            node->getProperties().begin(),
-            node->getProperties().end(),
+            nodeProperties.begin(),
+            nodeProperties.end(),
             std::back_inserter(propertiesIterable),
-            [this](const std::shared_ptr<DiagnosticsNode>& n) {return !n->isFiltered(minLevel_);}
+            [this](const std::shared_ptr<DiagnosticsNode>& n) {return n && !n->isFiltered(minLevel_);}
         );
         std::vector<std::shared_ptr<DiagnosticsNode>> properties;
         if (maxDescendentsTruncatableNode_ >= 0 && node->getAllowTruncate()) {
@@ -656,7 +935,7 @@ namespace keels {
                 builder.write(config->propertySeparator);
             }
             const auto& propertyStyle = property->getTextTreeConfiguration();
-            if (isSingleLine(property->style)) {
+            if (isSingleLine(property->getStyle())) {
                 std::string propertyRender = render(
                         property,
                         propertyStyle->prefixLineOne,
@@ -703,9 +982,9 @@ namespace keels {
         }
 
         std::string prefixChildren = config->bodyIndent;
-        std::string prefixChildrenRaw = newPrefixOtherLines.has_value() ? newPrefixOtherLines.value() : "null" + prefixChildren;
-
-        if (children.empty() && config->addBlankLineIfNoChildren && builder.getRequiresMultipleLines() && builder.getPrefixOtherLines().has_value()) {
+        std::string prefixChildrenRaw = newPrefixOtherLines + prefixChildren;
+        if (children.empty() && config->addBlankLineIfNoChildren && builder.getRequiresMultipleLines() &&
+            builder.getPrefixOtherLines().has_value() && !trimRight(builder.getPrefixOtherLines().value()).empty()) {
             builder.write(config->lineBreak);
         }
 
@@ -740,7 +1019,7 @@ namespace keels {
                                 childConfig->mandatoryFooter,
                                 std::max(
                                     builder.wrapWidth.has_value() ? builder.wrapWidth.value() : 0,
-                                    wrapWidthProperties_ + static_cast<int64_t>(childPrefixOtherLines.length())
+                                    wrapWidthProperties_ + static_cast<int64_t>(icu::UnicodeString::fromUTF8(childPrefixOtherLines).length())
                                 )
                             );
                         }
@@ -766,7 +1045,7 @@ namespace keels {
                                 childConfig->mandatoryFooter,
                                 std::max(
                                     builder.wrapWidth.has_value() ? builder.wrapWidth.value() : 0,
-                                    wrapWidthProperties_ + static_cast<int64_t>(childPrefixOtherLines.length())
+                                    wrapWidthProperties_ + static_cast<int64_t>(icu::UnicodeString::fromUTF8(childPrefixOtherLines).length())
                                 )
                             );
                         }
@@ -792,7 +1071,7 @@ namespace keels {
     }
 
     std::string StringProperty::valueToString(const std::shared_ptr<TextTreeConfiguration>& parentConfiguration) {
-        std::optional<std::string> text = DiagnosticsProperty<std::string>::getValue2();
+        std::optional<std::string> text = this->getValue2();
         if (parentConfiguration && !parentConfiguration->lineBreakProperties && text.has_value()) {
             std::regex pattern("\n");
             text = std::regex_replace(text.value(), pattern, "\\n");
@@ -801,7 +1080,7 @@ namespace keels {
             if (ifEmpty.has_value() && text.value().empty()) {
                 return ifEmpty.value();
             }
-            return text.value();
+            return "\"" + text.value() + "\"";
         }
         return text.has_value() ? text.value() : "null";
     }
@@ -830,7 +1109,7 @@ namespace keels {
         if (!value.has_value()) {
             return "null";
         }
-        return unit.has_value() ? (numberToString() + unit.value()) : numberToString();
+        return unit.has_value() ? (numberToString() + " " + unit.value()) : numberToString();
     }
 
     std::string PercentProperty::numberToString() {
@@ -879,7 +1158,7 @@ namespace keels {
         if (!v.has_value() || (flag && !ifTrue.has_value()) || (!flag && !ifFalse.has_value())) {
             return true;
         }
-        return DiagnosticsProperty::showName;
+        return DiagnosticsProperty::getShowName();
 
     }
 
@@ -929,7 +1208,7 @@ namespace keels {
    }
 
     bool DiagnosticsNode::isFiltered(DiagnosticLevel minLevel) {
-        return kReleaseMode || getLevel() == minLevel;
+        return kReleaseMode || getLevel() < minLevel;
     }
 
     DiagnosticLevel DiagnosticsNode::getLevel() {
@@ -983,7 +1262,7 @@ namespace keels {
         assert([&](){
             bool hasChildren = !getChildren().empty();
             result["description"] = toDescription();
-            result["type"] = "DiagnosticsNode";
+            result["type"] = getType();
             if (name.has_value()) {
                 result["name"] = name.value();
             }
@@ -994,16 +1273,15 @@ namespace keels {
                 // TODO replace with level.name()
                 result["level"] = getLevel();
             }
-            if (!showName) {
-                result["showName"] = showName;
+            if (!getShowName()) {
+                result["showName"] = getShowName();
             }
             auto emptyBodyDescription = getEmptyBodyDescription();
             if (emptyBodyDescription.has_value()) {
                 result["emptyBodyDescription"] = emptyBodyDescription.value();
             }
-            if (style.has_value() && style.value() != DiagnosticsTreeStyle::SPARSE) {
-                // TODO replace with style.name()
-                result["style"] = style.value();
+            if (this->getStyle().has_value() && this->getStyle().value() != DiagnosticsTreeStyle::SPARSE) {
+                result["style"] = this->getStyle().value();
             }
             if (getAllowTruncate()) {
                 result["allowTruncate"] = getAllowTruncate();
@@ -1080,13 +1358,13 @@ namespace keels {
         const DiagnosticLevel minLevel
     ) {
         std::string result = "";
-        assert(style.has_value());
+        assert(this->getStyle().has_value());
         assert([&](){
-            if (isSingleLine(style)) {
+            if (isSingleLine(this->getStyle())) {
                 result = toStringDeep("", std::nullopt, parentConfiguration, minLevel);
             } else {
                 auto description = toDescription(parentConfiguration);
-                if (!name.has_value() || name.value().empty() || !showName) {
+                if (!name.has_value() || name.value().empty() || !getShowName()) {
                     result = description;
                 } else {
                     if (description.find('\n') != std::string::npos) {
@@ -1102,8 +1380,8 @@ namespace keels {
     }
 
     std::shared_ptr<TextTreeConfiguration> DiagnosticsNode::getTextTreeConfiguration() {
-        assert(style.has_value());
-        switch (style.value()) {
+        assert(this->getStyle().has_value());
+        switch (this->getStyle().value()) {
             case DiagnosticsTreeStyle::NONE:
                 return nullptr;
             case DiagnosticsTreeStyle::DENSE:
@@ -1141,7 +1419,7 @@ namespace keels {
         std::string result = "";
         assert([&](){
             result = TextTreeRenderer(minLevel, 65).render(
-                std::make_shared<DiagnosticsNode>(*this),
+                shared_from_this(),
                 prefixLineOne,
                 prefixOtherLines,
                 parentConfiguration
@@ -1167,6 +1445,13 @@ namespace keels {
         return {};
     }
 
+    bool DiagnosticsNode::getShowName() {
+        return showName;
+    }
+
+    std::optional<DiagnosticsTreeStyle> DiagnosticsNode::getStyle() {
+        return style;
+    }
 
     // DiagnosticableTreeNode
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticableTreeNode::getChildren() {
@@ -1190,9 +1475,7 @@ namespace keels {
     }
 
     std::string Diagnosticable::toStringShort() {
-        return "Diagnosticable";
-        // TODO
-        // return describeIdentity<Diagnosticable>(std::make_optional<Diagnosticable>(*this));
+        return describeIdentity<Diagnosticable>(shared_from_this());
     }
 
     std::string Diagnosticable::toString(DiagnosticLevel minLevel) {
@@ -1212,13 +1495,11 @@ namespace keels {
         const std::optional<DiagnosticsTreeStyle>& style
     ) {
         return std::make_shared<DiagnosticableNode<Diagnosticable>>(
-                name.has_value()?name.value():"", 
-                std::make_shared<Diagnosticable>(*this), 
+                name.has_value() ? name.value() : "", 
+                shared_from_this(), 
                 style
             );
     }
-
-    void Diagnosticable::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
     // DiagnosticableTree
     std::string DiagnosticableTree::toStringShallow(const std::string& joiner, DiagnosticLevel minLevel) {
@@ -1255,15 +1536,18 @@ namespace keels {
     }
 
     std::string DiagnosticableTree::toStringShort() {
-        // return describeIdentity<DiagnosticableTree>(this);
-        return "DiagnosticableTree";
+        return describeIdentity<DiagnosticableTree>(std::static_pointer_cast<DiagnosticableTree>(shared_from_this()));
     }
 
     std::shared_ptr<DiagnosticsNode> DiagnosticableTree::toDiagnosticsNode(
         const std::optional<std::string>& name,
         const std::optional<DiagnosticsTreeStyle>& style
     ) {
-        return std::make_shared<DiagnosticsNode>(name, style);
+        return std::make_shared<DiagnosticableTreeNode>(
+            name.has_value() ? name.value() : "", 
+            std::static_pointer_cast<DiagnosticableTree>(shared_from_this()),
+            style
+        );
     }
 
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticableTree::debugDescribeChildren() {
@@ -1316,7 +1600,7 @@ namespace keels {
     }
 
     std::string DiagnosticableTreeMixin::toStringShort() {
-        return "DiagnosticableTreeMixin";
+        return describeIdentity<DiagnosticableTreeMixin>(std::static_pointer_cast<DiagnosticableTreeMixin>(shared_from_this()));
     }
 
     std::shared_ptr<DiagnosticsNode> DiagnosticableTreeMixin::toDiagnosticsNode(
@@ -1324,8 +1608,8 @@ namespace keels {
         const std::optional<DiagnosticsTreeStyle>& style
     ) {
         return std::make_shared<DiagnosticableTreeNode>(
-            name.has_value()?name.value():"", 
-            std::make_shared<DiagnosticableTree>(*this), 
+            name.has_value() ? name.value() : "", 
+            std::static_pointer_cast<DiagnosticableTreeMixin>(shared_from_this()),
             style
         );
     }
@@ -1333,8 +1617,6 @@ namespace keels {
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticableTreeMixin::debugDescribeChildren() {
         return {};
     }
-
-    void DiagnosticableTreeMixin::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
     // DiagnosticsBlock
     std::vector<std::shared_ptr<DiagnosticsNode>> DiagnosticsBlock::getChildren() {
@@ -1351,6 +1633,10 @@ namespace keels {
 
     std::optional<std::any> DiagnosticsBlock::getValue() {
         return value;
+    }
+
+    bool DiagnosticsBlock::getAllowTruncate() {
+        return allowTruncate;
     }
 
     // DiagnosticsSerializationDelegate

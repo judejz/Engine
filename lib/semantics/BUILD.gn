@@ -28,6 +28,7 @@ source_set("semantics") {
   }
 
   sources = [
+    "debug.h",
     "binding.h",
     "binding.cc",
     "semantics.h",
@@ -42,6 +43,7 @@ source_set("semantics") {
     "//flutter/flow",
     "//flutter/lib/ui",
     "//flutter/lib/foundation",
+    "//flutter/lib/services",
     "//flutter/shell/common:display",
     "//flutter/shell/common:platform_message_handler",
     "//flutter/skia/modules/skparagraph",

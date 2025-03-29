@@ -1,4 +1,5 @@
 #include "continuous_rectangle_border.h"
+#include "gradient.h"
 #include <algorithm>
 #include <sstream>
 #include <cmath>
@@ -56,6 +57,12 @@ std::shared_ptr<OutlinedBorder> ContinuousRectangleBorder::copyWith(const Border
     return std::make_shared<ContinuousRectangleBorder>(side, borderRadius_);
 }
 
+std::shared_ptr<OutlinedBorder> ContinuousRectangleBorder::copyWith(std::optional<BorderSide> side, std::optional<BorderRadius> radius) {
+    auto sd = side.value_or(side_);
+    auto br = radius.value_or(borderRadius_);
+    return std::make_shared<ContinuousRectangleBorder>(sd, br);
+}
+
 double ContinuousRectangleBorder::clampToShortest(const RRect& rrect, double value) const {
     return value > rrect.shortestSide() ? rrect.shortestSide() : value;
 }
@@ -104,8 +111,7 @@ void ContinuousRectangleBorder::paint(flutter::Canvas& canvas, const Rect& rect,
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            // dart handle call
-            // canvas.drawPath(getOuterPath(rect, textDirection).get(), nullptr, side_.toPaint().dartHandle());
+            canvas.drawPath(getOuterPath(rect, textDirection).get(), side_.toPaint());
             break;
     }
 }
@@ -118,9 +124,11 @@ bool ContinuousRectangleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherContinuous.side_ && borderRadius_ == otherContinuous.borderRadius_;
 }
 
-int ContinuousRectangleBorder::getHashCode() const {
-    // fix me.
-    return 0;
+size_t ContinuousRectangleBorder::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, borderRadius_.hashCode());
+    return seed;
 }
 
 std::string ContinuousRectangleBorder::toString() const {

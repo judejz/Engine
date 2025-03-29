@@ -9,7 +9,8 @@ PlaceholderSpan::PlaceholderSpan(const std::optional<PlaceholderAlignment>& alig
                                  const std::optional<std::shared_ptr<TextStyle>>& style)
     : InlineSpan(style), alignment_(alignment), baseline_(baseline) {}
 
-void PlaceholderSpan::build() const {
+void PlaceholderSpan::build(ParagraphBuilder& builder, const TextScaler& textScaler,
+                            const std::vector<PlaceholderDimensions>& dimensions) {
     // Placeholder implementation; adjust when integrating with actual UI
 }
 
@@ -99,6 +100,11 @@ RenderComparison PlaceholderSpan::compareTo(const InlineSpan& other) const {
 void PlaceholderSpan::debugFillProperties() const {
     InlineSpan::debugFillProperties();
     // Placeholder; add debug properties for alignment and baseline when needed
+}
+
+// Whether or not this class inherits from HitTestTarget
+bool PlaceholderSpan::isHitTestTarget() {
+    return false;
 }
 
 } // namespace keels

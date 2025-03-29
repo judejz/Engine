@@ -10,6 +10,7 @@
 #include <sstream>
 #include <any>
 #include <map>
+#include <algorithm>
 
 
 // [TODO] All contents in this file are mocked. NEED TO REMOVE
@@ -19,7 +20,40 @@ namespace keels {
 
     std::string join(const std::vector<std::string>& list, const std::string& delimiter);
 
+    std::string trimRight(const std::string& str);
+
+    std::string trim(const std::string& str);
+
     std::pair<std::string, std::string> parseUriPath(const std::string& uriPath);
+     
+    template <typename T>
+    std::string describeEnum(const T& enumEntry) {
+        return "enum entry not support to string";
+    }
+
+    template <typename T, typename = void>
+    struct supportToString : std::false_type {};
+
+    template <typename T>
+    struct supportToString<T, std::void_t<decltype(std::declval<T>().toString())>> : std::true_type {};
+
+    // common toString
+    template <typename T>
+    std::string to_string(const T& value) {
+        if constexpr (supportToString<T>::value) {
+            return value.toString();
+        }
+
+        if constexpr(std::is_arithmetic_v<T>) {
+            return std::to_string(value);
+        }
+        
+        if constexpr(std::is_convertible_v<T, std::string>) {
+            return static_cast<std::string>(value);
+        }
+
+        return "value not support to string";
+    }
 
     class Endian {
     public:
@@ -62,7 +96,7 @@ namespace keels {
     template <typename T>
     class AssertionError : public std::runtime_error {
     public:
-        AssertionError(const std::optional<T>& message) : message(message) {}
+        AssertionError(const std::optional<T>& message) : std::runtime_error(""), message(message) {}
 
         std::string toString() {
             if (message.has_value) {

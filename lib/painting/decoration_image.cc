@@ -5,7 +5,7 @@
 
 namespace keels {
 
-DecorationImage::DecorationImage(std::shared_ptr<ImageProvider> image,
+DecorationImage::DecorationImage(std::shared_ptr<ImageProviderBase> image,
                                  std::optional<std::function<void(const std::exception&, const std::string&)>> onError,
                                  std::shared_ptr<ColorFilter> colorFilter,
                                  std::optional<BoxFit> fit,
@@ -58,7 +58,7 @@ bool DecorationImage::operator==(const DecorationImage& other) const {
 }
 
 std::size_t DecorationImage::hashCode() const {
-    std::size_t hash = std::hash<std::shared_ptr<ImageProvider>>{}(image_);
+    std::size_t hash = std::hash<std::shared_ptr<ImageProviderBase>>{}(image_);
     // hash ^= colorFilter_ ? colorFilter_->hash() : 0;
     hash ^= fit_.has_value() ? static_cast<std::size_t>(fit_.value()) : 0;
     hash ^= alignment_->hashCode();
@@ -80,8 +80,8 @@ std::string DecorationImage::toString() const {
     // properties.push_back(image_->toStringShort());
     // if (colorFilter_) properties.push_back(colorFilter_->toString());
     if (fit_.has_value() && 
-        !(fit_.value() == BoxFit::fill && centerSlice_.has_value()) &&
-        !(fit_.value() == BoxFit::scaleDown && !centerSlice_.has_value())) {
+        !(fit_.value() == BoxFit::FILL && centerSlice_.has_value()) &&
+        !(fit_.value() == BoxFit::SCALE_DOWN && !centerSlice_.has_value())) {
         // properties.push_back(std::to_string(fit_.value()));
     }
     properties.push_back(alignment_->toString());
@@ -116,7 +116,6 @@ void _DecorationImagePainter::paint(flutter::Canvas& canvas,
                                     BlendMode blendMode) {
     bool flipHorizontally = false;
     if (details_.matchTextDirection()) {
-        assert(configuration.textDirection.has_value() && "DecorationImage.matchTextDirection requires TextDirection");
         // if (configuration.textDirection.value() == TextDirection::rtl) {
         //     flipHorizontally = true;
         // }
@@ -276,7 +275,7 @@ void paintImage(flutter::Canvas& canvas,
         // outputSize = outputSize - sliceBorder;
         // inputSize = inputSize - sliceBorder * scale;
     }
-    BoxFit effectiveFit = fit.value_or(centerSlice.has_value() ? BoxFit::fill : BoxFit::scaleDown);
+    BoxFit effectiveFit = fit.value_or(centerSlice.has_value() ? BoxFit::FILL : BoxFit::SCALE_DOWN);
     auto fittedSizes = applyBoxFit(effectiveFit, inputSize / scale, outputSize);
     Size sourceSize = fittedSizes.source * scale;
     Size destinationSize = fittedSizes.destination;
@@ -384,13 +383,13 @@ std::string toString(FilterQuality quality) {
 
 std::string toString(BoxFit fit) {
     switch (fit) {
-        case BoxFit::fill: return "fill";
-        case BoxFit::contain: return "contain";
-        case BoxFit::cover: return "cover";
-        case BoxFit::fitWidth: return "fitWidth";
-        case BoxFit::fitHeight: return "fitHeight";
-        case BoxFit::none: return "none";
-        case BoxFit::scaleDown: return "scaleDown";
+        case BoxFit::FILL: return "fill";
+        case BoxFit::CONTAIN: return "contain";
+        case BoxFit::COVER: return "cover";
+        case BoxFit::FIT_WIDTH: return "fitWidth";
+        case BoxFit::FIT_HEIGHT: return "fitHeight";
+        case BoxFit::NONE: return "none";
+        case BoxFit::SCALE_DOWN: return "scaleDown";
     }
     return "unknown";
 }

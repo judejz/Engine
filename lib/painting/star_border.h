@@ -39,6 +39,14 @@ public:
     std::shared_ptr<ShapeBorder> lerpTo(std::shared_ptr<ShapeBorder> b, double t) override;
 
     std::shared_ptr<OutlinedBorder> copyWith(const BorderSide& side) override;
+    std::shared_ptr<OutlinedBorder> copyWith(
+        std::optional<BorderSide> side,
+        std::optional<double> points,
+        std::optional<double> innerRadiusRatio,
+        std::optional<double> pointRounding,
+        std::optional<double> valleyRounding,
+        std::optional<double> rotation,
+        std::optional<double> squash);
 
     fml::RefPtr<Path> getInnerPath(const Rect& rect,
                                    const std::optional<TextDirection>& textDirection = std::nullopt) const override;
@@ -52,7 +60,7 @@ public:
 
     bool operator==(const ShapeBorder& other) const override;
     bool operator!=(const ShapeBorder& other) const override { return !(*this == other); }
-    int getHashCode() const;
+    size_t getHashCode() const override;
     std::string toString() const override;
 
 private:

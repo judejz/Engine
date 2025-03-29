@@ -1,4 +1,5 @@
 #include "circle_border.h"
+#include "gradient.h"
 #include <algorithm>
 #include <sstream>
 #include <cmath>
@@ -46,6 +47,12 @@ std::shared_ptr<OutlinedBorder> CircleBorder::copyWith(const BorderSide& side) {
     return std::make_shared<CircleBorder>(side, eccentricity_);
 }
 
+std::shared_ptr<OutlinedBorder> CircleBorder::copyWith(std::optional<BorderSide> side, std::optional<double> eccentricity) {
+    auto sd = side.value_or(side_);
+    auto ec = eccentricity.value_or(eccentricity_);
+    return std::make_shared<CircleBorder>(sd, ec);
+}
+
 Rect CircleBorder::adjustRect(const Rect& rect) const {
     if (eccentricity_ == 0.0 || rect.width() == rect.height()) {
         return Rect::fromCircle(rect.center(), rect.shortestSide() / 2.0);
@@ -62,25 +69,24 @@ Rect CircleBorder::adjustRect(const Rect& rect) const {
 fml::RefPtr<Path> CircleBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect).deflate(side_.getStrokeInset());
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 
 fml::RefPtr<Path> CircleBorder::getOuterPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     fml::RefPtr<Path> path = fml::MakeRefCounted<Path>();
     auto tRect = adjustRect(rect);
-    path->addOval(tRect.left, tRect.top, tRect.right, tRect.bottom);
+    path->addOval(tRect);
     return path;
 }
 
 void CircleBorder::paintInterior(flutter::Canvas& canvas, const Rect& rect, const Paint& paint,
                                  const std::optional<TextDirection>& textDirection) const {
-    // need fix dart handle call
-    // if (eccentricity_ == 0.0) {
-    //     canvas.drawCircle(rect.center(), rect.shortestSide() / 2.0, paint.dartHandle());
-    // } else {
-    //     canvas.drawOval(adjustRect(rect), paint.dartHandle());
-    // }
+    if (eccentricity_ == 0.0) {
+        canvas.drawCircle(rect.center(), rect.shortestSide() / 2.0, paint);
+    } else {
+        canvas.drawOval(adjustRect(rect), paint);
+    }
 }
 
 void CircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::optional<TextDirection>& textDirection) const {
@@ -91,13 +97,12 @@ void CircleBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::o
         case BorderStyle::none:
             break;
         case BorderStyle::solid:
-            // dart handle call
-            // if (eccentricity_ == 0.0) {
-            //     canvas.drawCircle(rect.center(), (rect.shortestSide() + side_.getStrokeOffset()) / 2.0, side_.toPaint().dartHandle());
-            // } else {
-            //     Rect borderRect = adjustRect(rect);
-            //     canvas.drawOval(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint().dartHandle());
-            // }
+            if (eccentricity_ == 0.0) {
+                canvas.drawCircle(rect.center(), (rect.shortestSide() + side_.getStrokeOffset()) / 2.0, side_.toPaint());
+            } else {
+                Rect borderRect = adjustRect(rect);
+                canvas.drawOval(borderRect.inflate(side_.getStrokeOffset() / 2.0), side_.toPaint());
+            }
             break;
     }
 }
@@ -110,9 +115,11 @@ bool CircleBorder::operator==(const ShapeBorder& other) const {
     return side_ == otherCircle.side_ && eccentricity_ == otherCircle.eccentricity_;
 }
 
-int CircleBorder::getHashCode() const {
-    // fix me
-    return 0;
+size_t CircleBorder::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    hash_combine(seed, eccentricity());
+    return seed;
 }
 
 std::string CircleBorder::toString() const {

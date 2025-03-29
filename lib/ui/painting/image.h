@@ -10,6 +10,10 @@
 #include "flutter/lib/ui/ui_dart_state.h"
 #include "third_party/skia/include/core/SkImage.h"
 
+namespace keels {
+class Image;
+}
+
 namespace flutter {
 
 // Must be kept in sync with painting.dart.
@@ -25,18 +29,14 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
  public:
   ~CanvasImage() override;
 
-  static fml::RefPtr<CanvasImage> Create() {
-    return fml::MakeRefCounted<CanvasImage>();
-  }
-
+  static fml::RefPtr<CanvasImage> Create() ;
   Dart_Handle CreateOuterWrapping();
 
   int width() { return image_ ? image_->width() : 0; }
 
   int height() { return image_ ? image_->height() : 0; }
 
-  Dart_Handle toByteData(int format, Dart_Handle callback);
-  std::string toByteData2(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
+  std::string toByteData(int format, std::function<void(std::optional<std::vector<uint8_t>>, const std::string*)> callback) ;
 
   void dispose();
   
@@ -50,6 +50,8 @@ class CanvasImage final : public RefCountedDartWrappable<CanvasImage> {
   }
 
   int colorSpace();
+
+  std::unordered_set<std::shared_ptr<::keels::Image>> _handles;
 
  private:
   CanvasImage();

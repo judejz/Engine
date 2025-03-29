@@ -18,15 +18,14 @@
 namespace flutter {
 
 class SceneShader : public Shader {
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(SceneShader);
 
  public:
   ~SceneShader() override;
 
-  static void Create(Dart_Handle wrapper, Dart_Handle scene_node_handle);
+  static fml::RefPtr<SceneShader> Create(fml::RefPtr<SceneNode> scene_node);
 
-  void SetCameraTransform(const tonic::Float64List& matrix4);
+  void SetCameraTransform(const std::vector<double>& matrix4);
 
   void Dispose();
 

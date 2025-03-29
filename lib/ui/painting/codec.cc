@@ -12,10 +12,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Codec);
-
-void Codec::dispose() {
-  ClearDartWrapper();
-}
+void Codec::dispose() {}
 
 }  // namespace flutter

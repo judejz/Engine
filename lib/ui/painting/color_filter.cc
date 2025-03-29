@@ -14,17 +14,8 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, ColorFilter);
-
-void ColorFilter::Create(Dart_Handle wrapper) {
-  UIDartState::ThrowIfUIOperationsProhibited();
-  auto res = fml::MakeRefCounted<ColorFilter>();
-  res->AssociateWithDartWrapper(wrapper);
-}
-
-fml::RefPtr<ColorFilter> ColorFilter::Create2() {
-  auto res = fml::MakeRefCounted<ColorFilter>();
-  return res;
+fml::RefPtr<ColorFilter> ColorFilter::Create() {
+  return fml::MakeRefCounted<ColorFilter>();
 }
 
 void ColorFilter::initMode(int color, int blend_mode) {
@@ -32,22 +23,7 @@ void ColorFilter::initMode(int color, int blend_mode) {
                                      static_cast<DlBlendMode>(blend_mode));
 }
 
-void ColorFilter::initMatrix(const tonic::Float32List& color_matrix) {
-  FML_CHECK(color_matrix.num_elements() == 20);
-
-  // Flutter still defines the matrix to be biased by 255 in the last column
-  // (translate). skia is normalized, treating the last column as 0...1, so we
-  // post-scale here before calling the skia factory.
-  float matrix[20];
-  memcpy(matrix, color_matrix.data(), sizeof(matrix));
-  matrix[4] *= 1.0f / 255;
-  matrix[9] *= 1.0f / 255;
-  matrix[14] *= 1.0f / 255;
-  matrix[19] *= 1.0f / 255;
-  filter_ = DlMatrixColorFilter::Make(matrix);
-}
-
-void ColorFilter::initMatrix2(const std::vector<double>& color_matrix) {
+void ColorFilter::initMatrix(const std::vector<double>& color_matrix) {
   FML_CHECK(color_matrix.size() == 20);
 
   // Flutter still defines the matrix to be biased by 255 in the last column
@@ -61,7 +37,6 @@ void ColorFilter::initMatrix2(const std::vector<double>& color_matrix) {
   matrix[19] *= 1.0f / 255;
   filter_ = DlMatrixColorFilter::Make(matrix);
 }
-
 
 void ColorFilter::initLinearToSrgbGamma() {
   filter_ = DlLinearToSrgbGammaColorFilter::kInstance;

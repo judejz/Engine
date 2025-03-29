@@ -23,23 +23,22 @@
 #include "flutter/lib/base/duration.h"
 #include "flutter/lib/base/geometry.h"
 #include "flutter/lib/base/matrix4.h"
-#include "math.h"
-#include "painting/canvas.h"
-#include "painting/codec.h"
-#include "painting/color_filter.h"
-#include "painting/engine_layer.h"
-#include "painting/fragment_shader.h"
-#include "painting/gradient.h"
-#include "painting/image.h"
-#include "painting/image_descriptor.h"
-#include "painting/image_filter.h"
-#include "painting/immutable_buffer.h"
-#include "painting/path.h"
-#include "painting/path_measure.h"
-#include "painting/picture.h"
-#include "painting/picture_recorder.h"
-#include "painting/shader.h"
-#include "painting/vertices.h"
+#include "flutter/lib/ui/painting/canvas.h"
+#include "flutter/lib/ui/painting/codec.h"
+#include "flutter/lib/ui/painting/color_filter.h"
+#include "flutter/lib/ui/painting/engine_layer.h"
+#include "flutter/lib/ui/painting/fragment_shader.h"
+#include "flutter/lib/ui/painting/gradient.h"
+#include "flutter/lib/ui/painting/image.h"
+#include "flutter/lib/ui/painting/image_descriptor.h"
+#include "flutter/lib/ui/painting/image_filter.h"
+#include "flutter/lib/ui/painting/immutable_buffer.h"
+#include "flutter/lib/ui/painting/path.h"
+#include "flutter/lib/ui/painting/path_measure.h"
+#include "flutter/lib/ui/painting/picture.h"
+#include "flutter/lib/ui/painting/picture_recorder.h"
+#include "flutter/lib/ui/painting/shader.h"
+#include "flutter/lib/ui/painting/vertices.h"
 
 namespace keels {
 
@@ -67,14 +66,10 @@ using _CallbackWithError =
     std::function<void(T* result, const std::string* error)>;
 
 // Typedef for _Callbacker<T>
-
-// using _Callbacker = std::function<std::string(_Callback<T>)>;
 template <typename T>
 using _Callbacker = std::function<std::string(_Callback<T>)>;
 
 // Typedef for _CallbackerWithError<T>
-// using _CallbackerWithError =
-// std::function<std::string(_CallbackWithError<T>)>;
 template <typename T>
 using _CallbackerWithError = std::function<std::string(_CallbackWithError<T>)>;
 
@@ -106,7 +101,7 @@ class Color {
   /// For example, to get a fully opaque orange, you would use `const
   /// Color(0xFFFF9000)` (`FF` for the alpha, `FF` for the red, `90` for the
   /// green, and `00` for the blue).
-  Color(int32_t value) : value(value & 0xFFFFFFFF) {}
+  constexpr Color(int32_t value) : value(value & 0xFFFFFFFF) {}
   Color(int32_t a, int32_t r, int32_t g, int32_t b)
       : value((((a & 0xff) << 24) | ((r & 0xff) << 16) | ((g & 0xff) << 8) |
                ((b & 0xff) << 0)) &
@@ -250,124 +245,28 @@ class Color {
   size_t hashCode() const;
   std::string toString() const;
 
+  std::string getType() const;
+
  private:
   int32_t value{0};  // 32-bit ARGB value
   static double hue2rgb(double p, double q, double t);
 };
 
 enum class BlendMode {
-  CLEAR,
-  SRC,
-  DST,
-  SRC_OVER,
-  DST_OVER,
-  SRC_IN,
-  DST_IN,
-  SRC_OUT,
-  DST_OUT,
-  SRC_ATOP,
-  DST_ATOP,
-  XOR_,
-  PLUS,
-  MODULATE,
-  SCREEN,
-  OVERLAY,
-  DARKEN,
-  LIGHTEN,
-  COLOR_DODGE,
-  COLOR_BURN,
-  HARD_LIGHT,
-  SOFT_LIGHT,
-  DIFFERENCE,
-  EXCLUSION,
-  MULTIPLY,
-  HUE,
-  SATURATION,
-  COLOR,
-  LUMINOSITY
+  // clang-format off
+  CLEAR, SRC, DST, SRC_OVER, DST_OVER, SRC_IN, DST_IN,
+  SRC_OUT, DST_OUT, SRC_ATOP, DST_ATOP, XOR_, PLUS,
+  MODULATE, SCREEN, OVERLAY, DARKEN, LIGHTEN, COLOR_DODGE,
+  COLOR_BURN, HARD_LIGHT, SOFT_LIGHT, DIFFERENCE, EXCLUSION,
+  MULTIPLY, HUE, SATURATION, COLOR, LUMINOSITY
+  // clang-format on
 };
 
-inline std::string blendModeToString(BlendMode mode) {
-  switch (mode) {
-    case BlendMode::CLEAR:
-      return "CLEAR";
-    case BlendMode::SRC:
-      return "SRC";
-    case BlendMode::DST:
-      return "DST";
-    case BlendMode::SRC_OVER:
-      return "SRC_OVER";
-    case BlendMode::DST_OVER:
-      return "DST_OVER";
-    case BlendMode::SRC_IN:
-      return "SRC_IN";
-    case BlendMode::DST_IN:
-      return "DST_IN";
-    case BlendMode::SRC_OUT:
-      return "SRC_OUT";
-    case BlendMode::DST_OUT:
-      return "DST_OUT";
-    case BlendMode::SRC_ATOP:
-      return "SRC_ATOP";
-    case BlendMode::DST_ATOP:
-      return "DST_ATOP";
-    case BlendMode::XOR_:
-      return "XOR_";
-    case BlendMode::PLUS:
-      return "PLUS";
-    case BlendMode::MODULATE:
-      return "MODULATE";
-    case BlendMode::SCREEN:
-      return "SCREEN";
-    case BlendMode::OVERLAY:
-      return "OVERLAY";
-    case BlendMode::DARKEN:
-      return "DARKEN";
-    case BlendMode::LIGHTEN:
-      return "LIGHTEN";
-    case BlendMode::COLOR_DODGE:
-      return "COLOR_DODGE";
-    case BlendMode::COLOR_BURN:
-      return "COLOR_BURN";
-    case BlendMode::HARD_LIGHT:
-      return "HARD_LIGHT";
-    case BlendMode::SOFT_LIGHT:
-      return "SOFT_LIGHT";
-    case BlendMode::DIFFERENCE:
-      return "DIFFERENCE";
-    case BlendMode::EXCLUSION:
-      return "EXCLUSION";
-    case BlendMode::MULTIPLY:
-      return "MULTIPLY";
-    case BlendMode::HUE:
-      return "HUE";
-    case BlendMode::SATURATION:
-      return "SATURATION";
-    case BlendMode::COLOR:
-      return "COLOR";
-    case BlendMode::LUMINOSITY:
-      return "LUMINOSITY";
-    default:
-      return "Unknown BlendMode";
-  }
-}
+std::string blendModeToString(BlendMode mode);
 
 enum class FilterQuality { NONE, LOW, MEDIUM, HIGH };
 
-inline std::string filterQualityToString(FilterQuality quality) {
-  switch (quality) {
-    case FilterQuality::NONE:
-      return "none";
-    case FilterQuality::LOW:
-      return "low";
-    case FilterQuality::MEDIUM:
-      return "medium";
-    case FilterQuality::HIGH:
-      return "high";
-    default:
-      return "unknown";
-  }
-}
+std::string filterQualityToString(FilterQuality quality);
 
 enum class StrokeCap { BUTT, ROUND, SQUARE };
 enum class StrokeJoin { MITER, ROUND, BEVEL };
@@ -579,16 +478,19 @@ using LifeStackTrace = std::stack<std::string>;
 static std::shared_ptr<LifeStackTrace> currentStackTrace =
     std::make_shared<LifeStackTrace>();
 
-static std::unordered_set<std::shared_ptr<Image>> _handles;
 using ImageEventCallback = std::function<void(Image&)>;
-class Image {
+class Image : public std::enable_shared_from_this<Image> {
  public:
-  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image,
+                                       int64_t width,
+                                       int64_t height);
+  static std::shared_ptr<Image> Create(fml::RefPtr<_Image> image);
 
   static std::optional<ImageEventCallback> onCreate;
   static std::optional<ImageEventCallback> onDispose;
 
-  void dispose();
+  virtual ~Image() = default;
+  virtual void dispose();
 
   bool debugDisposed() const;
 
@@ -600,9 +502,9 @@ class Image {
   std::optional<std::vector<std::shared_ptr<LifeStackTrace>>>
   debugGetOpenHandleStackTraces() const;
 
-  std::shared_ptr<Image> clone();
+  virtual std::shared_ptr<Image> clone();
 
-  bool isCloneOf(const std::shared_ptr<Image>& other) const;
+  virtual bool isCloneOf(const std::shared_ptr<Image>& other) const;
 
   std::string toString() const;
 
@@ -615,6 +517,9 @@ class Image {
 
   fml::RefPtr<_Image> _image;
 
+ protected:
+  Image(fml::RefPtr<_Image> image, int64_t width, int64_t height);
+
  private:
   int64_t width;
   int64_t height;
@@ -625,7 +530,7 @@ class Image {
 inline std::shared_ptr<Image> _wrapImage(fml::RefPtr<_Image> image);
 
 /// Callback signature for [decodeImageFromList].
-using ImageDecoderCallback = std::function<void(_Image*)>;
+using ImageDecoderCallback = std::function<void(std::shared_ptr<Image> img)>;
 class FrameInfo {
  public:
   /// This class is created by the engine, and should not be instantiated
@@ -633,12 +538,14 @@ class FrameInfo {
   /// To obtain an instance of the [FrameInfo] interface, see
   /// [Codec.getNextFrame].
   FrameInfo(Duration duration, fml::RefPtr<_Image> image);
-  fml::RefPtr<_Image> getImage() const { return image; }
+  FrameInfo(Duration duration, std::shared_ptr<Image> image);
+  virtual ~FrameInfo() = default;
+  std::shared_ptr<Image> getImage() const { return image; }
   Duration getDuration() const { return duration; }
 
  private:
   Duration duration;
-  fml::RefPtr<_Image> image;
+  std::shared_ptr<Image> image;
 };
 
 using Codec = ::flutter::Codec;
@@ -665,7 +572,6 @@ using TargetImageSizeCallback =
 TargetImageSize _getDefaultImageSize(int64_t intrinsicWidth,
                                      int64_t intrinsicHeight);
 
-using _NativeImageDescriptor = ::flutter::ImageDescriptor;
 using ImageDescriptor = ::flutter::ImageDescriptor;
 
 std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
@@ -673,7 +579,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodecWithSize(
     std::optional<TargetImageSizeCallback> getTargetSize =
         _getDefaultImageSize);
 std::future<fml::RefPtr<Codec>> instantiateImageCodecFromBuffer(
-    fml::RefPtr<ImmutableBuffer> buffer,
+    fml::RefPtr<flutter::ImmutableBuffer> buffer,
     std::optional<int64_t> targetWidth = std::nullopt,
     std::optional<int64_t> targetHeight = std::nullopt,
     bool allowUpscaling = true);
@@ -684,7 +590,7 @@ std::future<fml::RefPtr<Codec>> instantiateImageCodec(
     std::optional<int64_t> targetHeight = 0,
     bool allowUpscaling = true);
 
-std::future<FrameInfo> getNextFrame(fml::RefPtr<Codec> codec);
+std::future<FrameInfo> getNextFrame(fml::RefPtr<::keels::Codec> codec);
 
 void _decodeImageFromListAsync(const std::vector<uint8_t>& list,
                                ImageDecoderCallback callback);
@@ -696,9 +602,9 @@ void decodeImageFromPixels(const Uint8List& pixels,
                            int64_t height,
                            PixelFormat format,
                            ImageDecoderCallback callback,
-                           std::optional<int64_t> rowBytes,
-                           std::optional<int64_t> targetWidth,
-                           std::optional<int64_t> targetHeight,
+                           std::optional<int64_t> rowBytes = std::nullopt,
+                           std::optional<int64_t> targetWidth = std::nullopt,
+                           std::optional<int64_t> targetHeight = std::nullopt,
                            bool allowUpscaling = true);
 
 enum class PathFillType { NONZERO, EVENODD };
@@ -713,8 +619,6 @@ enum class PathOperation {
 };
 
 using EngineLayer = ::flutter::EngineLayer;
-
-using _NativePath = ::flutter::CanvasPath;
 
 class Tangent {
  public:
@@ -733,7 +637,7 @@ using _PathMeasure = ::flutter::CanvasPathMeasure;
 
 class PathMetrics {
  public:
-  PathMetrics(std::shared_ptr<_NativePath> path, bool forceClosed);
+  PathMetrics(std::shared_ptr<Path> path, bool forceClosed);
   std::shared_ptr<PathMetricIterator> _iterator;
 };
 
@@ -747,9 +651,9 @@ class PathMetric {
   std::shared_ptr<_PathMeasure> _measure;
 
   std::optional<Tangent> getTangentForOffset(double distance);
-  fml::RefPtr<_NativePath> extractPath(double start,
-                                       double end,
-                                       bool startWithMoveTo = true);
+  fml::RefPtr<Path> extractPath(double start,
+                                double end,
+                                bool startWithMoveTo = true);
   std::string toString();
 };
 
@@ -1012,9 +916,31 @@ class UIGradient : public Shader {  // class Gradient
                                   std::optional<std::vector<float>> colorStops);
 };
 
+// need to call the 'initWithImage2' function when creating 'ImageShader'
 using ImageShader = ::flutter::ImageShader;
 
-using FragmentProgram = ::flutter::FragmentProgram;
+class FragmentProgram : public ::flutter::FragmentProgram {
+ public:
+  std::string debugName;
+
+  static std::future<fml::RefPtr<::flutter::FragmentProgram>> fromAsset(
+      const std::string& assetKey);
+
+  static std::unordered_map<std::string,
+                            fml::RefPtr<::flutter::FragmentProgram>>
+      _shaderRegistry;
+
+  static void _reinitializeShader(const std::string& assetKey);
+
+  int _uniformFloatCount;
+  int _samplerCount;
+
+  fml::RefPtr<FragmentShader> fragmentShader();
+
+ private:
+  static fml::RefPtr<::flutter::FragmentProgram> _fromAsset(
+      const std::string& assetKey);
+};
 
 enum VertexMode { TRIANGLES, TRIANGLE_STRIP, TRIANGLE_FAN };
 
@@ -1031,11 +957,9 @@ enum ClipOp {
   INTERSECT,   // Intersect the new region from the existing region.
 };
 
-// using _NativePictureRecorder = ::flutter::PictureRecorder;
 using Canvas = ::flutter::Canvas;
-// using _NativePicture = ::flutter::Picture;
-
 using PictureRecorder = ::flutter::PictureRecorder;
+
 using Picture = ::flutter::Picture;
 using PictureEventCallback = std::function<void(const Picture&)>;
 
@@ -1078,9 +1002,9 @@ class UIShadow {
   std::string toString() const;
 };
 
-class ImmutableBuffer {
+class ImmutableBuffer : public flutter::ImmutableBuffer {
  public:
-  static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromUint8List(
+  static fml::RefPtr<::flutter::ImmutableBuffer> fromUint8List(
       const std::vector<uint8_t>& list);
 
   static std::future<fml::RefPtr<::flutter::ImmutableBuffer>> fromAsset(
@@ -1092,7 +1016,6 @@ class ImmutableBuffer {
   bool _debugDisposed = false;
   bool getDebugDisposed() const { return _debugDisposed; }
 
- private:
   static std::string urlEncode(const std::string& str);
 };
 

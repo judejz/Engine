@@ -17,18 +17,17 @@
 namespace flutter {
 
 class ImageShader : public Shader {
-  DEFINE_WRAPPERTYPEINFO();
   FML_FRIEND_MAKE_REF_COUNTED(ImageShader);
 
  public:
   ~ImageShader() override;
-  static void Create(Dart_Handle wrapper);
+  static fml::RefPtr<ImageShader> Create();
 
-  Dart_Handle initWithImage(CanvasImage* image,
-                            DlTileMode tmx,
-                            DlTileMode tmy,
-                            int filter_quality_index,
-                            Dart_Handle matrix_handle);
+  std::string initWithImage(CanvasImage* image,
+                             int tmx,
+                             int tmy,
+                             int filter_quality_index,
+                             const std::vector<double>& matrix);
 
   std::shared_ptr<DlColorSource> shader(DlImageSampling) override;
 

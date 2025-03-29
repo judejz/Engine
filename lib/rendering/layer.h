@@ -102,18 +102,18 @@ class LayerHandle {
 public:
     // Create a new layer handle, optionally referencing a [Layer].
     LayerHandle() = default;
-    LayerHandle(std::shared_ptr<T> layer) : layer_(layer) {
+    LayerHandle(const std::shared_ptr<T>& layer) : layer_(layer) {
         if (layer_) {
             layer_->refCount_ += 1;
         }
     }
 
     // The [Layer] whose resources this object keeps alive.
-    std::shared_ptr<T>  getLayer() const {
+    const std::shared_ptr<T>& getLayer() const {
         return layer_;
     }
 
-    void setLayer(std::shared_ptr<T>  layer) {
+    void setLayer(const std::shared_ptr<T>& layer) {
         assert(layer == nullptr || layer->getDebugDisposed() != true);
         if (layer_ == layer) return;
         if (layer_) {
@@ -130,7 +130,7 @@ public:
     }
 
 private:
-    std::shared_ptr<T>  layer_;
+    std::shared_ptr<T> layer_;
 };
 
 // Type alias for VoidCallback (a function that returns nothing)
@@ -215,8 +215,8 @@ public:
     // Adjust the [depth_] of this node's children, if any.
     virtual void redepthChildren();
 
-    std::shared_ptr<Layer> getNextSibling() const;
-    std::shared_ptr<Layer> getPreviousSibling() const;
+    std::shared_ptr<Layer> getNextSibling() const; // [TODO] return reference
+    std::shared_ptr<Layer> getPreviousSibling() const; // [TODO] return reference
 
     // Removes this layer from its parent layer's child list.
     void remove();
@@ -286,9 +286,9 @@ public:
     PictureLayer(const Rect& canvasBounds);
 
     // Setter and getter for the picture object
-    std::optional<std::shared_ptr<flutter::Picture>> getPicture() const;
+    std::optional<fml::RefPtr<flutter::Picture>> getPicture() const;
 
-    void setPicture(std::optional<std::shared_ptr<flutter::Picture>> picture);
+    void setPicture(std::optional<fml::RefPtr<flutter::Picture>> picture);
 
     // Getter and setter for isComplexHint
     bool getIsComplexHint() const;
@@ -327,7 +327,7 @@ private:
     bool willChangeHint_ = false;
 
     // The picture recorded for this layer.
-    std::optional<std::shared_ptr<flutter::Picture>> picture_;
+    std::optional<fml::RefPtr<flutter::Picture>> picture_;
 };
 
 // A composited layer that maps a backend texture to a rectangle.
@@ -490,7 +490,7 @@ class OffsetLayer : public ContainerLayer {
 public:
     // Creates an offset layer.
     OffsetLayer(Offset offset = Offset::zero);
-    Offset getOffset() const;
+    const Offset& getOffset() const;
     void setOffset(Offset value);
     void applyTransform(std::shared_ptr<Layer> child, Matrix4 transform) override;
     void addToScene(SceneBuilder& builder) override;

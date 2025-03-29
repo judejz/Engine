@@ -1,5 +1,5 @@
-#ifndef DECORATION_IMAGE_H
-#define DECORATION_IMAGE_H
+#ifndef FLUTTER_LIB_PAINTING_DECORATION_IMAGE_H_
+#define FLUTTER_LIB_PAINTING_DECORATION_IMAGE_H_
 
 #include "alignment.h"
 #include "box_fit.h"
@@ -29,50 +29,9 @@ class DecorationImagePainter;
 // using Path = flutter::CanvasPath;
 // using ColorFilter = AColorFilter;
 
-class ImageInfo {
-public:
-    ImageInfo(std::shared_ptr<Image> image, double scale = 1.0, const std::string& debugLabel = "")
-        : image_(image), scale_(scale), debugLabel_(debugLabel) {}
-
-    std::shared_ptr<ImageInfo> clone() const {
-        return std::make_shared<ImageInfo>(image_, scale_, debugLabel_);
-    }
-
-    bool isCloneOf(const ImageInfo& other) const {
-        return other.image_ == image_ && scale_ == other.scale_ && other.debugLabel_ == debugLabel_;
-    }
-
-    int64_t sizeBytes() const {
-        return image_->getHeight() * image_->getWidth() * 4; // Assuming RGBA
-    }
-
-    double scale() const { return scale_; }
-    const std::string& debugLabel() const { return debugLabel_; }
-    std::shared_ptr<Image> image() const { return image_; }
-
-    void dispose() {
-        image_->dispose();
-    }
-
-    std::string toString() const {
-        std::ostringstream oss;
-        oss << (debugLabel_.empty() ? "" : debugLabel_ + " ") << "Image @ " << scale_ << "x";
-        return oss.str();
-    }
-
-    bool operator==(const ImageInfo& other) const {
-        return image_ == other.image_ && scale_ == other.scale_ && debugLabel_ == other.debugLabel_;
-    }
-
-private:
-    std::shared_ptr<Image> image_;
-    double scale_;
-    std::string debugLabel_;
-};
-
 class DecorationImage {
 public:
-    DecorationImage(std::shared_ptr<ImageProvider> image,
+    DecorationImage(std::shared_ptr<ImageProviderBase> image,
                     std::optional<std::function<void(const std::exception&, const std::string&)>> onError = std::nullopt,
                     std::shared_ptr<ColorFilter> colorFilter = nullptr,
                     std::optional<BoxFit> fit = std::nullopt,
@@ -97,7 +56,7 @@ public:
                                                  const std::shared_ptr<DecorationImage>& b,
                                                  double t);
 
-    std::shared_ptr<ImageProvider> image() const { return image_; }
+    std::shared_ptr<ImageProviderBase> image() const { return image_; }
     std::optional<std::function<void(const std::exception&, const std::string&)>> onError() const { return onError_; }
     std::shared_ptr<ColorFilter> colorFilter() const { return colorFilter_; }
     std::optional<BoxFit> fit() const { return fit_; }
@@ -112,7 +71,7 @@ public:
     bool isAntiAlias() const { return isAntiAlias_; }
 
 private:
-    std::shared_ptr<ImageProvider> image_;
+    std::shared_ptr<ImageProviderBase> image_;
     std::optional<std::function<void(const std::exception&, const std::string&)>> onError_;
     std::shared_ptr<ColorFilter> colorFilter_;
     std::optional<BoxFit> fit_;

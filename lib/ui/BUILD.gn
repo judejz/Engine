@@ -32,6 +32,7 @@ source_set("ui") {
     "annotations.h",
     "annotations.cc",
     "capsule_future.h",
+    "capsule_stream.h",
     "channel_buffers.cc",
     "channel_buffers.h",
     "compositing.h",
@@ -245,6 +246,8 @@ source_set("ui") {
   if (impeller_enable_3d) {
     defines += [ "IMPELLER_ENABLE_3D" ]
     sources += [
+      "experiments/scene.cc",
+      "experiments/scene.h",
       "painting/scene/scene_node.cc",
       "painting/scene/scene_node.h",
       "painting/scene/scene_shader.cc",

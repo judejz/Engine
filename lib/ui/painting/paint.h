@@ -16,32 +16,22 @@ namespace flutter {
 class Paint {
  public:
   Paint() = default;
-  Paint(Dart_Handle paint_objects, Dart_Handle paint_data);
-  Paint(const std::vector<std::any>& paint_objects2,
-        const std::optional<std::vector<uint8_t>>& paint_data2);
-
-  const DlPaint* paint(DlPaint& paint,
-                       const DisplayListAttributeFlags& flags) const;
+  Paint(const std::vector<std::any>& paint_objects,
+        const std::optional<std::vector<uint8_t>>& paint_data);
   
-  const DlPaint* paint2(DlPaint& paint,
+  const DlPaint* paint(DlPaint& paint,
                         const DisplayListAttributeFlags& flags) const;
 
   void toDlPaint(DlPaint& paint) const;
-  void toDlPaint2(DlPaint& paint) const;
 
-  bool isNull() const { return Dart_IsNull(paint_data_); }
-  bool isNull2() const { return paint_data2_ == std::nullopt; }
-  bool isNotNull() const { return !Dart_IsNull(paint_data_); }
-  bool isNotNull2() const { return !isNull2(); }
+  bool isNull() const { return paint_data_ == std::nullopt; }
+  bool isNotNull() const { return !isNull(); }
 
  private:
   friend struct tonic::DartConverter<Paint>;
 
-  Dart_Handle paint_objects_;
-  Dart_Handle paint_data_;
-
-  std::vector<std::any> paint_objects2_;
-  std::optional<std::vector<uint8_t>> paint_data2_;
+  std::vector<std::any> paint_objects_;
+  std::optional<std::vector<uint8_t>> paint_data_;
 };
 
 // The PaintData argument is a placeholder to receive encoded data for Paint
@@ -52,22 +42,5 @@ class PaintData {};
 
 }  // namespace flutter
 
-namespace tonic {
-
-template <>
-struct DartConverter<flutter::Paint> {
-  static flutter::Paint FromArguments(Dart_NativeArguments args,
-                                      int index,
-                                      Dart_Handle& exception);
-};
-
-template <>
-struct DartConverter<flutter::PaintData> {
-  static flutter::PaintData FromArguments(Dart_NativeArguments args,
-                                          int index,
-                                          Dart_Handle& exception);
-};
-
-}  // namespace tonic
 
 #endif  // FLUTTER_LIB_UI_PAINTING_PAINT_H_

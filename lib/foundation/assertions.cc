@@ -1,18 +1,18 @@
-#include "assertions.h"
+#include "flutter/lib/foundation/assertions.h"
 
 namespace keels {
     // PartialStackFrame
     std::shared_ptr<PartialStackFrame> PartialStackFrame::asynchronousSuspension = std::make_shared<PartialStackFrame>(std::regex(""), "", "asynchronous suspension");
 
-    bool PartialStackFrame::matches(const StackFrame& stackFrame) {
-        std::string stackFramePackage = stackFrame.packageScheme + ":" + stackFrame.package + "/" + stackFrame.packagePath;
+    bool PartialStackFrame::matches(const std::shared_ptr<StackFrame>& stackFrame) {
+        std::string stackFramePackage = stackFrame->packageScheme + ":" + stackFrame->package + "/" + stackFrame->packagePath;
         if (kIsWeb) {
-            return std::regex_search(stackFramePackage, package) && stackFrame.method == method && stackFrame.className == className;
+            return std::regex_search(stackFramePackage, package) && stackFrame->method == method && stackFrame->className == className;
         }
         return std::regex_search(stackFramePackage, package) &&
                (method[0] == '_' ?
-                stackFrame.method == ("[" + method + "]") :
-                stackFrame.method == method);
+                stackFrame->method == ("[" + method + "]") :
+                stackFrame->method == method);
     }
 
     // RepetitiveStackFrameFilter
@@ -24,10 +24,10 @@ namespace keels {
         return std::vector<std::string>{getNumFrames(), replacement};
     }
 
-    void RepetitiveStackFrameFilter::filter(std::vector<StackFrame>& stackFrames, std::vector<std::optional<std::string>>& reasons) {
+    void RepetitiveStackFrameFilter::filter(std::vector<std::shared_ptr<StackFrame>>& stackFrames, std::vector<std::optional<std::string>>& reasons) {
         auto numFrames = getNumFrames();
         for (size_t index = 0; index < stackFrames.size() - numFrames; ++index) {      
-            if (matchesFrames(std::vector<StackFrame>{stackFrames.begin() + index, stackFrames.begin() + index + numFrames})) {
+            if (matchesFrames(std::vector<std::shared_ptr<StackFrame>>{stackFrames.begin() + index, stackFrames.begin() + index + numFrames})) {
                 auto replacements = getReplacements();
                 // std::copy(replacements.begin(), replacements.end(), reasons.begin() + index);
                 std::transform(replacements.begin(), replacements.end(), reasons.begin() + index,
@@ -39,7 +39,7 @@ namespace keels {
         }
     }
 
-    bool RepetitiveStackFrameFilter::matchesFrames(const std::vector<StackFrame>& stackFrames) {
+    bool RepetitiveStackFrameFilter::matchesFrames(const std::vector<std::shared_ptr<StackFrame>>& stackFrames) {
         auto numFrames = getNumFrames();
         if (stackFrames.size() < numFrames) {
             return false;

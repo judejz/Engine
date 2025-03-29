@@ -86,6 +86,12 @@ public:
     double getStart() const override { return 0.0; }
     double getY() const override { return y_; }
 
+    /// Returns the offset that is this fraction in the direction of the given offset.
+    Offset alongOffset(const Offset& other) const;
+
+    /// Returns the offset that is this fraction within the given size.
+    Offset alongSize(const Size& other) const;
+
     Offset withinRect(const Rect& rect) const {
         double halfWidth = rect.width() / 2.0;
         double halfHeight = rect.height() / 2.0;

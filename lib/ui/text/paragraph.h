@@ -11,24 +11,17 @@
 #include "flutter/lib/ui/text_glyphinfo.h"
 #include "flutter/third_party/txt/src/txt/paragraph.h"
 
+namespace keels {
+class TextBox;
+class TextPosition;
+}  // namespace keels
 namespace flutter {
-class Paragraph : public RefCountedDartWrappable<Paragraph> {
-  DEFINE_WRAPPERTYPEINFO();
+class Paragraph : public fml::RefCountedThreadSafe<Paragraph> {
   FML_FRIEND_MAKE_REF_COUNTED(Paragraph);
 
  public:
-  static void Create(Dart_Handle paragraph_handle,
-                     std::unique_ptr<txt::Paragraph> txt_paragraph) {
-    auto paragraph = fml::MakeRefCounted<Paragraph>(std::move(txt_paragraph));
-    paragraph->AssociateWithDartWrapper(paragraph_handle);
-  }
-
-  static fml::RefPtr<Paragraph> Create2(
-      std::unique_ptr<txt::Paragraph> txt_paragraph) {
-    auto paragraph = fml::MakeRefCounted<Paragraph>(std::move(txt_paragraph));
-    return paragraph;
-  }
-
+  static fml::RefPtr<Paragraph> Create(
+      std::unique_ptr<txt::Paragraph> txt_paragraph);
   ~Paragraph() override;
 
   double width();
@@ -43,57 +36,58 @@ class Paragraph : public RefCountedDartWrappable<Paragraph> {
   void layout(double width);
   void paint(Canvas* canvas, double x, double y);
 
-  tonic::Float32List getRectsForRange(unsigned start,
-                                      unsigned end,
-                                      unsigned boxHeightStyle,
-                                      unsigned boxWidthStyle);
-  std::vector<float> getRectsForRange2(unsigned start,
-                                       unsigned end,
-                                       unsigned boxHeightStyle,
-                                       unsigned boxWidthStyle);
+  std::vector<float> getRectsForRange(int start,
+                                      int end,
+                                      int boxHeightStyle,
+                                      int boxWidthStyle);
 
-  tonic::Float32List getRectsForPlaceholders();
-  std::vector<float> getRectsForPlaceholders2();
+  std::vector<float> getRectsForPlaceholders();
 
-  Dart_Handle getPositionForOffset(double dx, double dy);
-  std::vector<size_t> getPositionForOffset2(double dx, double dy);
+  ::keels::TextPosition getPositionForOffset(
+      const ::keels::Offset& offset) const;
 
-  Dart_Handle getGlyphInfoAt(unsigned utf16Offset,
-                             Dart_Handle constructor) const;
-  std::shared_ptr<::keels::GlyphInfo> getGlyphInfoAt2(unsigned utf16Offset) const;
+  std::shared_ptr<::keels::GlyphInfo> getGlyphInfoAt(
+      unsigned utf16Offset) const;
 
-  Dart_Handle getClosestGlyphInfo(double dx,
-                                  double dy,
-                                  Dart_Handle constructor) const;
-  std::shared_ptr<::keels::GlyphInfo> getClosestGlyphInfo2(double dx,
-                                                       double dy) const;
+  std::shared_ptr<::keels::GlyphInfo> getClosestGlyphInfoForOffset(
+      const ::keels::Offset& offset);
 
-  Dart_Handle getWordBoundary(unsigned offset);
-  std::vector<size_t> getWordBoundary2(unsigned offset);
-  keels::TextRange getWordBoundary3(unsigned offset);
+  std::shared_ptr<::keels::GlyphInfo> getClosestGlyphInfo(double dx,
+                                                          double dy) const;
 
-  Dart_Handle getLineBoundary(unsigned offset);
-  std::vector<int> getLineBoundary2(unsigned offset);
+  ::keels::TextRange getWordBoundary(const ::keels::TextPosition& position);
 
-  tonic::Float64List computeLineMetrics() const;
-  std::vector<double> computeLineMetrics2() const;
+  ::keels::TextRange getLineBoundary(const ::keels::TextPosition& position);
 
-  Dart_Handle getLineMetricsAt(int lineNumber, Dart_Handle constructor) const;
-  std::shared_ptr<::keels::LineMetrics> getLineMetricsAt2(int lineNumber) const;
+  std::vector<::keels::LineMetrics> computeLineMetrics() const;
+
+  std::shared_ptr<::keels::LineMetrics> getLineMetricsAt(int lineNumber) const;
 
   size_t getNumberOfLines() const;
-  int getLineNumberAt(size_t utf16Offset) const;
+
+  std::optional<int> getLineNumberAt(size_t utf16Offset) const;
 
   bool debugDisposed;
 
   void dispose();
 
-  
+  std::vector<::keels::TextBox> getBoxesForRange(
+      int start,
+      int end,
+      int boxHeightStyle = 0,
+      int boxWidthStyle =
+          0);  // default value of boxHeightStyle and boxWidthStyle are TIGHT
+
+  std::vector<::keels::TextBox> getBoxesForPlaceholders();
 
  private:
   std::unique_ptr<txt::Paragraph> m_paragraph_;
 
   explicit Paragraph(std::unique_ptr<txt::Paragraph> paragraph);
+
+  std::vector<int64_t> getLineBoundary(unsigned offset);
+
+  std::vector<::keels::TextBox> _decodeTextBoxes(std::vector<float> encoded);
 };
 
 }  // namespace flutter

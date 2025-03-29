@@ -7,6 +7,7 @@
 #include <string>
 #include <variant>
 #include <sstream>
+#include <iostream>
 
 #include "constants.h"
 
@@ -32,6 +33,12 @@ namespace keels {
         }
     };
 
+    template <>
+    struct TypeName<int64_t> {
+        static const std::string get() {
+            return "int64_t";
+        }
+    };
 
     template <typename M, typename R>
     std::string toString(const ComputeCallback<M, R>& callback) {
@@ -43,22 +50,16 @@ namespace keels {
 
     // TODO this is a simplified implemention of run() in lib/isolate/isolate.dart
     template <typename R>
-    std::future<R> run(const std::variant<R, std::future<R>>& computation, const std::optional<std::string> debugName) {
-        std::optional<std::future<R>> result;
-
-        std::thread([computation, result]() mutable {
-            std::variant<R, std::future<R>> value = computation();
-            if (std::holds_alternative<std::future<R>>(value)) {
-                result = std::get<std::future<R>>(value);
-            } else {
-                std::promise<R> promise;
-                std::future<R> future = promise.get_future();
-                promise.set_value(std::get<R>(value));
-                result = future;
-            }
-        }).detach();
-
-        return result.value();
+    std::future<R> run(const std::function<std::variant<R, std::future<R>>()>& computation, const std::optional<std::string>& debugLabel) {  
+        auto result = std::async(std::launch::async, computation).get();
+        if (std::holds_alternative<std::future<R>>(result)) {
+            return std::move(std::get<std::future<R>>(result));
+        } else {
+            std::promise<R> promise;
+            std::future<R> future = promise.get_future();
+            promise.set_value(std::get<R>(result));
+            return std::move(future);
+        }
     }
 
 
@@ -68,12 +69,13 @@ namespace keels {
         const M& message, 
         const std::optional<std::string>& debugLabel = std::nullopt
     ) {
+        auto debugName = debugLabel; 
         if (!debugLabel.has_value()) {
-            debugLabel = kReleaseMode ? "compute" : callback.toString();
+            debugName = kReleaseMode ? "compute" : toString(callback);
         }
     
-        return run<R>([&](){ return callback(message);}, debugLabel);
+        return std::move(run<R>([&](){ return callback(message);}, debugName));
     }
 } // namespace keels
 
-#endif // FLUTTER_LIB_FOUNDATION_ISOLATES_H_
+#endif // FLUTTER_LIB_FOUNDATION_ISOLATES_H_ 

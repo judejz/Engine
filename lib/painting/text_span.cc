@@ -1,7 +1,12 @@
 #include "text_span.h"
-#include <sstream>
+
 #include <cassert>
+#include <codecvt>
+#include <sstream>
+#include <unicode/unistr.h>
 #include <unordered_set>
+
+#include "flutter/lib/painting/text_style.h"
 
 namespace keels {
 
@@ -25,19 +30,60 @@ TextSpan::TextSpan(const std::optional<std::string>& text,
       semanticsLabel_(semanticsLabel),
       locale_(locale),
       spellOut_(spellOut) {
-    assert(!(text_.has_value() && !semanticsLabel_.has_value()));
+    assert(!(!text_.has_value() && semanticsLabel_.has_value()));
 }
 
-void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void TextSpan::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     if (event && event->getType() == PointerEventType::kPointerDown && recognizer_) {
-        const PointerDownEvent& downEvent = static_cast<const PointerDownEvent&>(*event);
+        std::shared_ptr<PointerDownEvent> downEvent =
+            std::static_pointer_cast<PointerDownEvent>(event);
         recognizer_->addPointer(downEvent);
     }
 }
 
-void TextSpan::build() const {
+void TextSpan::build(ParagraphBuilder& builder, const TextScaler& textScaler,
+                     const std::vector<PlaceholderDimensions>& dimensions) {
     assert(debugAssertIsValid());
-    // Placeholder; implement with ParagraphBuilder when integrating UI
+
+    auto& style = this->style();
+    bool hasStyle = style.has_value() && style.value() != nullptr;
+    if (hasStyle) {
+        builder.pushStyle(style.value()->getTextStyle(textScaler));
+    }
+    if (text().has_value()) {
+        // [TODO] support try catch
+        // try {
+            // [TODO] std::codecvt_utf8_utf16 is deprecated. Use a general third-party utf16 library instead.
+            #pragma GCC diagnostic push
+            #pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+            std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert{};
+            auto u16Text = convert.from_bytes(text().value());
+            #pragma GCC diagnostic pop
+
+            builder.addText(u16Text);
+        // } on ArgumentError catch (exception, stack) {
+        //     FlutterError.reportError(FlutterErrorDetails(
+        //         exception: exception,
+        //         stack: stack,
+        //         library: 'painting library',
+        //         context: ErrorDescription('while building a TextSpan'),
+        //         silent: true,
+        //     ));
+        //     // Use a Unicode replacement character as a substitute for invalid text.
+        //     builder.addText('\uFFFD');
+        // }
+    }
+    auto& children = this->children();
+    if (children.has_value()) {
+        for (const auto& child : children.value()) {
+            if (child != nullptr) {
+                child->build(builder, textScaler, dimensions);
+            }
+        }
+    }
+    if (hasStyle) {
+        builder.pop();
+    }
 }
 
 bool TextSpan::visitChildren(const InlineSpanVisitor& visitor) const {
@@ -227,6 +273,11 @@ std::string TextSpan::toStringShort() const {
 void TextSpan::debugFillProperties() const {
     InlineSpan::debugFillProperties();
     // Placeholder; add debug properties when integrating diagnostics
+}
+
+// Whether or not this class inherits from HitTestTarget
+bool TextSpan::isHitTestTarget() {
+    return true;
 }
 
 } // namespace keels

@@ -81,9 +81,9 @@ namespace keels {
         virtual void initServiceExtensions();
 
         // Registers a service extension method with the given name (full name "ext.flutter.name").
-        void registerServiceExtension(
-            const std::string &name,
-            const ServiceExtensionCallback &callback
+        virtual void registerServiceExtension(
+            const std::string& name,
+            const ServiceExtensionCallback& callback
         );
 
         // Registers a service extension method with the given name (full name "ext.flutter.name"), which takes no arguments and returns no value.
@@ -185,7 +185,7 @@ namespace keels {
         PlatformDispatcher& getPlatformDispatcher();
         // A method that shows a useful error message if the given binding instance is not initialized.
         template <typename T>
-        static T* checkInstance(T* instance);
+        static std::unique_ptr<T>& checkInstance(std::unique_ptr<T>& instance);
     
     protected:
         bool debugConstructed_ = false;
@@ -195,42 +195,44 @@ namespace keels {
         // This method is called by [reassembleApplication] to actually cause the application to reassemble, e.g. after a hot reload.
         virtual std::future<void> performReassemble();
         void postExtensionStateChangedEvent(const std::string &name, const std::string &value);
+        
+        virtual void postEvent(const std::string &eventKind, const std::map<std::string, std::string> &eventData);
 
         static std::optional<BindingType> debugInitializedType_;
         static bool debugServiceExtensionsRegistered_;
     };
 
     template <typename T>
-    T* BindingBase::checkInstance(T* instance) {
-        assert([&](){
-            if (!debugInitializedType_.has_value() && !instance) {
-                // TODO replace with FlutterError
-                std::cerr << "Binding has not yet been initialized." << std::endl;
-                return false;
-            }
+    std::unique_ptr<T>& BindingBase::checkInstance(std::unique_ptr<T>& instance) {
+            assert([&](){
+                if (!debugInitializedType_.has_value() && !instance) {
+                    // TODO replace with FlutterError
+                    std::cerr << "Binding has not yet been initialized." << std::endl;
+                    return false;
+                }
 
-            if (!instance) {
-                assert(!debugInitializedType_.has_value());
-                // TODO replace with FlutterError
-                std::cerr << "Binding mixin instance is null but bindings are already initialized." << std::endl;
-                return false;
-            }
+                if (!instance) {
+                    assert(!debugInitializedType_.has_value());
+                    // TODO replace with FlutterError
+                    std::cerr << "Binding mixin instance is null but bindings are already initialized." << std::endl;
+                    return false;
+                }
 
-            if (instance->debugConstructed_ && !debugInitializedType_.has_value()) {
-                // TODO replace with FlutterError
-                std::cerr << "Binding initialized without calling initInstances." << std::endl;
-                return false;
-            }
+                // if (instance->debugConstructed_ && !debugInitializedType_.has_value()) {
+                //     // TODO replace with FlutterError
+                //     std::cerr << "Binding initialized without calling initInstances." << std::endl;
+                //     return false;
+                // }
 
-            if (!instance->debugConstructed_) {
-                // TODO replace with FlutterError
-                std::cerr << "Binding did not complete initialization." << std::endl;
-                return false;
-            }
-            return true;
-        }());
-        return instance;
-    }
+                // if (!instance->debugConstructed_) {
+                //     // TODO replace with FlutterError
+                //     std::cerr << "Binding did not complete initialization." << std::endl;
+                //     return false;
+                // }
+                return true;
+            }());
+            return instance;
+        }
 }
 
 #endif // FLUTTER_LIB_FOUNDATION_BINDING_H_

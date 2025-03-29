@@ -9,38 +9,45 @@
 #include "hardware_keyboard.h"
 #include "binary_messenger.h"
 #include "restoration.h"
-#include "tmpclass.h"
+#include "flutter/lib/foundation/binding.h"
+#include "flutter/lib/scheduler/binding.h"
+#include "flutter/lib/base/future.h"
 
 namespace keels {
-// TODO 基类暂时设置为tmpclass， 待适配 SchedulerBinding:scheduler\binding.dart中; BindingBase：foundation\binding.dart中，
-//class ServicesBinding : public BindingBase, public SchedulerBinding {
-class ServicesBinding : public tmpclass {
+class ServicesBinding : public virtual SchedulerBinding{
 public:
     ServicesBinding();
     virtual ~ServicesBinding() = default;
 
-    static ServicesBinding* getInstance();
+    static ServicesBinding& getInstance();
     void initInstances() override;
-    void initServiceExtensions();
-    void initializationComplete() override;
+    void initServiceExtensions() override;
+    void initializationComplete();
 
     HardwareKeyboard* getKeyboard() const;
     KeyEventManager* getKeyEventManager() const;
-    BinaryMessenger* getDefaultBinaryMessenger() const;
+    virtual BinaryMessenger* getDefaultBinaryMessenger() const;
+    // [TODO] createBinaryMessenger
+    virtual std::shared_ptr<BinaryMessenger> createBinaryMessenger() {
+        return std::make_shared<BinaryMessenger>();
+    }
     RestorationManager* getRestorationManager() const;
+
     static bool getRootIsolateToken() {
         // TODO 待适配dart源码： static ui.RootIsolateToken? get rootIsolateToken => ui.RootIsolateToken.instance;
         return true;
     }
 
+    virtual void evict(const std::string& asset) {}
+    virtual void handleMemoryPressure() {}
+
 protected:
-    static std::future<void> handleSystemMessage(const std::any& systemMessage);
+    virtual std::future<void> handleSystemMessage(const std::string& systemMessage);
+    virtual Future<void> handleSystemMessage(const std::map<std::string, std::string>& systemMessage);
 
     void initLicenses();
     void readInitialLifecycleStateFromNativeWindow();
 
-private:
-    static ServicesBinding* instance_;
     std::unique_ptr<HardwareKeyboard> keyboard_;
     std::unique_ptr<KeyEventManager> keyEventManager_;
     std::unique_ptr<BinaryMessenger> defaultBinaryMessenger_;

@@ -8,6 +8,7 @@
 #include <string>
 #include <cassert>
 #include <functional>
+#include "object.h"
 #include "box.h"
 #include "selection.h"
 #include "flutter/lib/painting/placeholder_span.h" // placeholderSpan 私有
@@ -53,8 +54,7 @@ public:
 
 /// Parent data used by [RenderParagraph] and [RenderEditable] to annotate
 /// inline contents (such as [WidgetSpan]s) with.
-// [TODO] : 去掉了ParentData
-class TextParentData : public ContainerParentDataMixin<RenderBox> {
+class TextParentData : public ContainerParentDataMixin<ParentData, RenderBox> {
 public:
     /// The offset at which to paint the child in the parent's coordinate system.
     ///
@@ -79,6 +79,7 @@ public:
         return "TextParentData";
     }
 
+    ParentDataKind getParentDataKind() override { return ParentDataKind::TEXT; }
 
     std::shared_ptr<Offset> _offset;
 };
@@ -115,11 +116,16 @@ public:
 ///
 ///  * [WidgetSpan.extractFromInlineSpan], a helper function for extracting
 ///    [WidgetSpan]s from an [InlineSpan] tree.
-class RenderInlineChildrenContainerDefaults : public RenderBox, public ContainerRenderObjectMixin<RenderBox, TextParentData> {
+template<typename SuperClass>
+class RenderInlineChildrenContainerDefaults : public ContainerRenderObjectMixin<SuperClass, RenderBox, TextParentData> {
+static_assert(std::is_base_of_v<RenderBox, SuperClass>);
 public:
     // Sets up the parent data for the given child.
-    // [TODO] : 原签名: void setupParentData(RenderBox child)
-    void setupParentData(std::shared_ptr<RenderObject> child) override;
+    void setupParentData(RenderObject& child) {
+        if (!child.parentData || child.parentData->getParentDataKind() != ParentDataKind::TEXT) {
+            child.parentData = std::make_shared<TextParentData>();
+        }
+    }
 
     /// Computes the layout for every inline child using the given `layoutChild`
     /// function and the `maxWidth` constraint.
@@ -134,7 +140,14 @@ public:
     ///
     ///  * [TextPainter.setPlaceholderDimensions], the method that usually takes
     ///    the layout results from this method as the input.
-    std::vector<PlaceholderDimensions> layoutInlineChildren(double maxWidth, ChildLayouter layoutChild);
+    std::vector<PlaceholderDimensions> layoutInlineChildren(double maxWidth, ChildLayouter layoutChild) {
+        std::vector<PlaceholderDimensions> dimensions;
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            dimensions.push_back(_layoutChild(child, maxWidth, layoutChild));
+        }
+        return dimensions;
+    }
+
 
     /// Positions each inline child according to the coordinates provided in the
     /// `boxes` list.
@@ -148,30 +161,99 @@ public:
     ///
     ///  * [TextPainter.inlinePlaceholderBoxes], the method that can be used to
     ///    get the input `boxes`.
-    void positionInlineChildren(const std::vector<TextBox>& boxes);
+    void positionInlineChildren(const std::vector<TextBox>& boxes) {
+        auto child = this->getFirstChild();
+        for (const auto& box : boxes) {
+            if (child == nullptr) {
+                assert(false && "The length of boxes should be less than or equal to childCount");
+                return;
+            }
+            auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            // parentData->setOffset(Offset(box.left, box.top));
+            textParentData->_offset = std::make_shared<Offset>(box.left, box.top);
+            child = this->childAfter(child);
+        }
+        while (child != nullptr) {
+            auto textParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            textParentData->_offset = nullptr;
+            child = this->childAfter(child);
+        }
+    }
+
 
     /// Applies the transform that would be applied when painting the given child
     /// to the given matrix.
     ///
     /// Render children whose [TextParentData.offset] is null zeros out the
     /// `transform` to indicate they're invisible thus should not be painted.
-    void defaultApplyPaintTransform(RenderObject* child, Matrix4& transform);
+    void defaultApplyPaintTransform(const RenderBox& child, Matrix4& transform) {
+        auto childParentData = std::static_pointer_cast<TextParentData>(child.parentData);
+        auto offset = childParentData->getOffset();
+        if (offset == nullptr) {
+            transform.zero();  // 原为transform.setZero();
+        } else {
+            transform.translate(offset->dx(), offset->dy());
+        }
+    }
+
 
     /// Paints each inline child.
     ///
     /// Render children whose [TextParentData.offset] is null will be skipped by
     /// this method.
-    void paintInlineChildren(PaintingContext& context, const Offset& offset);
+    void paintInlineChildren(PaintingContext& context, const Offset& offset) {
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            auto childOffset = childParentData->getOffset();
+            if (childOffset == nullptr) {
+                return;
+            }
+            context.paintChild(*child, *childOffset + offset);
+        }
+    }
+
 
     /// Performs a hit test on each inline child.
     ///
     /// Render children whose [TextParentData.offset] is null will be skipped by
     /// this method.
-    bool hitTestInlineChildren(BoxHitTestResult& result, const Offset& position);
+    bool hitTestInlineChildren(BoxHitTestResult& result, const Offset& position) {
+        for (auto child = this->getFirstChild(); child != nullptr; child = this->childAfter(child)) {
+            auto childParentData = std::static_pointer_cast<TextParentData>(child->parentData);
+            auto childOffset = childParentData->getOffset();
+            if (childOffset == nullptr) {
+                return false;
+            }
+            bool isHit = result.addWithPaintOffset(childOffset, position,
+                [child](BoxHitTestResult& result, const Offset& transformed) {
+                    return child->hitTest(result, transformed);
+                });
+            if (isHit) {
+                return true;
+            }
+        }
+        return false;
+    }
 
 protected:
     // Helper function to layout a single child.
-    static PlaceholderDimensions _layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild);
+    static PlaceholderDimensions _layoutChild(std::shared_ptr<RenderBox> child, double maxWidth, ChildLayouter layoutChild) {
+        auto parentData = std::static_pointer_cast<TextParentData>(child->parentData);
+        auto span = parentData->span;
+        assert(span != nullptr);
+
+        if (span == nullptr) {
+            return PlaceholderDimensions::empty;
+        }
+
+        Size size = layoutChild(child, BoxConstraints(0.0, maxWidth));
+        return PlaceholderDimensions(
+            size, span->alignment(),
+            span->alignment() == PlaceholderAlignment::BASELINE
+                ? child->getDistanceToBaseline(span->baseline().value()).value_or(0.0) : 0.0,
+            span->baseline().value()
+        );
+    }
 };
 
 class RenderParagraph;
@@ -186,10 +268,11 @@ class RenderParagraph;
 class _SelectableFragment : public Selectable,
                             public Diagnosticable,
                             public ChangeNotifier,
-                            public TextLayoutMetrics {
+                            public TextLayoutMetrics,
+                            public std::enable_shared_from_this<_SelectableFragment> {
 public:
     _SelectableFragment(
-        std::shared_ptr<RenderParagraph>& paragraphParam,
+        RenderParagraph* paragraphParam,
         const std::string& fullTextParam,
         std::shared_ptr<TextRange> rangeParam
     );
@@ -198,7 +281,7 @@ public:
 
     SelectionGeometry getValue() const override;
 
-    std::shared_ptr<RenderParagraph> paragraph;
+    RenderParagraph* paragraph;
 
     const std::string fullText;
 
@@ -224,21 +307,21 @@ public:
 
     std::shared_ptr<TextSelection> getLineAtOffset(const TextPosition& position) override;
 
-    std::shared_ptr<TextSelection> getTextPositionAbove(const TextPosition& position) override;
+    std::shared_ptr<TextPosition> getTextPositionAbove(const TextPosition& position) override;
 
-    std::shared_ptr<TextSelection> getTextPositionBelow(const TextPosition& position) override;
+    std::shared_ptr<TextPosition> getTextPositionBelow(const TextPosition& position) override;
 
     std::shared_ptr<TextRange> getWordBoundary(const TextPosition& position) override;
+
     // [TODO]: debug do not support now
-    // void debugFillProperties(DiagnosticPropertiesBuilder& properties) override;
-
-
-
-private:
+    // void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override {}
 
     std::optional<TextPosition> _textSelectionStart;
 
     std::optional<TextPosition> _textSelectionEnd;
+
+
+private:
 
     std::shared_ptr<std::vector<Rect>> _cachedBoundingBoxes;
 
@@ -260,17 +343,17 @@ private:
 
     SelectionResult _updateSelectionEdge(const Offset& globalPosition, bool isEnd);
 
-    TextPosition _closestWordBoundary(const _WordBoundaryRecord& wordBoundary, 
+    std::shared_ptr<TextPosition> _closestWordBoundary(const _WordBoundaryRecord& wordBoundary, 
                                      const TextPosition& position) const;
     std::shared_ptr<TextPosition> _updateSelectionStartEdgeByWord(
-        const _WordBoundaryRecord& wordBoundary,
+        const std::optional<_WordBoundaryRecord>& wordBoundary,
         std::shared_ptr<TextPosition> position,
         std::shared_ptr<TextPosition> existingSelectionStart,
         std::shared_ptr<TextPosition> existingSelectionEnd
     );
 
     std::shared_ptr<TextPosition> _updateSelectionEndEdgeByWord(
-        const _WordBoundaryRecord& wordBoundary,
+        const std::optional<_WordBoundaryRecord>& wordBoundary,
         std::shared_ptr<TextPosition> position,
         std::shared_ptr<TextPosition> existingSelectionStart,
         std::shared_ptr<TextPosition> existingSelectionEnd
@@ -278,9 +361,9 @@ private:
 
     SelectionResult _updateSelectionEdgeByWord(const Offset& globalPosition, bool isEnd);
 
-    TextPosition _clampTextPosition(const TextPosition& position);
+    std::shared_ptr<TextPosition> _clampTextPosition(const TextPosition& position);
 
-    void _setSelectionPosition(std::optional<TextPosition>& position, bool isEnd);
+    void _setSelectionPosition(const std::optional<TextPosition>& position, bool isEnd);
 
     SelectionResult _handleClearSelection();
 
@@ -293,13 +376,13 @@ private:
     SelectionResult _handleDirectionallyExtendSelection(
         double horizontalBaseline,
         bool isExtent,
-        SelectionExtendDirection movement
+        const SelectionExtendDirection& movement
     );
 
     SelectionResult _handleGranularlyExtendSelection(
         bool forward,
         bool isExtent,
-        TextGranularity granularity
+        const TextGranularity& granularity
     );
 
     // Move **beyond** the local boundary of the given type (unless range.start or
@@ -325,14 +408,21 @@ private:
         bool below
     );
 
-    bool _positionIsWithinCurrentSelection(TextPosition position);
+    /// Whether the given text position is contained in current selection
+    /// range.
+    ///
+    /// The parameter `start` must be smaller than `end`.
+    bool _positionIsWithinCurrentSelection(const TextPosition& position);
 
-    static int _compareTextPositions(TextPosition position, TextPosition otherPosition);
+    /// Compares two text positions.
+    ///
+    /// Returns 1 if `position` < `otherPosition`, -1 if `position` > `otherPosition`,
+    /// or 0 if they are equal.
+    static int _compareTextPositions(const TextPosition& position, const TextPosition& otherPosition);
 };
 
 /// A render object that displays a paragraph of text.
-// [TODO] : 去掉了ContainerRenderObjectMixin<RenderBox, TextParentData>和RenderBox
-class RenderParagraph : public RenderInlineChildrenContainerDefaults, public RelayoutWhenSystemFontsChangeMixin {
+class RenderParagraph : public RelayoutWhenSystemFontsChangeMixin<RenderInlineChildrenContainerDefaults<RenderBox>> {
 public:
     /// Creates a paragraph render object.
     ///
@@ -345,8 +435,8 @@ public:
         bool softWrap = true,
         TextOverflow overflow = TextOverflow::CLIP,
         double textScaleFactor = 1.0,
-        TextScaler* textScaler = TextScaler::noScaling,
-        int64_t maxLines = 0,
+        const std::shared_ptr<TextScaler>& textScaler = TextScaler::noScaling(),
+        int64_t maxLines = -1,
         std::shared_ptr<Locale> locale = nullptr,
         std::shared_ptr<StrutStyle> strutStyle = nullptr,
         TextWidthBasis textWidthBasis = TextWidthBasis::PARENT,
@@ -357,6 +447,8 @@ public:
     );
 
     ~RenderParagraph() override;
+
+    virtual RenderObjectKind getRenderObjectKind() const override { return RenderObjectKind::VIEW; }
 
     /// The text to display.
     std::shared_ptr<InlineSpan> getText() const;
@@ -423,8 +515,8 @@ public:
     void setTextScaleFactor(double value);
 
     /// {@macro flutter.painting.textPainter.textScaler}
-    TextScaler* getTextScaler() const;
-    void setTextScaler(TextScaler* value);
+    const std::shared_ptr<TextScaler> getTextScaler() const;
+    void setTextScaler(const std::shared_ptr<TextScaler> &value);
 
     /// An optional maximum number of lines for the text to span, wrapping if
     /// necessary. If the text exceeds the given number of lines, it will be
@@ -488,7 +580,7 @@ public:
 
     void performLayout() override;
 
-    void applyPaintTransform(RenderObject* child, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
 
     void paint(PaintingContext& context, const Offset& offset) override;
 
@@ -518,18 +610,16 @@ public:
     ///
     ///  * [TextPainter.getBoxesForSelection], the method in TextPainter to get
     ///    the equivalent boxes.
-    // [TODO] : depend on TextPainter
     std::vector<TextBox> getBoxesForSelection(
         TextSelection selection,
         BoxHeightStyle boxHeightStyle = BoxHeightStyle::TIGHT,
         BoxWidthStyle boxWidthStyle = BoxWidthStyle::TIGHT
-    ) const;
+    );
 
     /// Returns the position within the text for the given pixel offset.
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // TextPosition getPositionForOffset(Offset offset);
+    TextPosition getPositionForOffset(Offset offset);
     
     /// Returns the text range of the word at the given offset. Characters not
     /// part of a word, such as spaces, symbols, and punctuation, have word breaks
@@ -540,8 +630,7 @@ public:
     /// <http://www.unicode.org/reports/tr29/#Word_Boundaries>.
     ///
     /// Valid only after [layout].
-    // [TODO] : depend on TextPainter
-    // TextRange getWordBoundary(TextPosition position);
+    TextRange getWordBoundary(TextPosition position);
 
     /// Returns the size of the text as laid out.
     ///
@@ -571,9 +660,15 @@ public:
 
     void clearSemantics() override;
 
-    Offset _getOffsetForPosition(TextPosition position);
+    Offset _getOffsetForPosition(const TextPosition& position);
 
     std::shared_ptr<TextPainter> _textPainter;
+
+    TextRange _getLineAtOffset(const TextPosition& position);
+
+    TextPosition _getTextPositionAbove(const TextPosition& position);
+
+    TextPosition _getTextPositionBelow(const TextPosition& position);
 
 
     // std::vector<DiagnosticsNode*> debugDescribeChildren() override; // 继承ContainerRenderObjectMixin
@@ -657,19 +752,9 @@ private:
     // [assembleSemanticsNode] invocations.
     std::unordered_map<std::shared_ptr<Key>, std::shared_ptr<SemanticsNode>> _cachedChildNodes;
 
-    std::function<void()> _createShowOnScreenFor(std::shared_ptr<Key> key);
+    VoidCallback _createShowOnScreenFor(std::shared_ptr<Key> key);
 
-    // [TODO] : depend on TextPainter
-    // TextRange _getLineAtOffset(TextPosition position);
-
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionAbove(TextPosition position);
-
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionBelow(TextPosition position);
-
-    // [TODO] : depend on TextPainter
-    // TextPosition _getTextPositionVertical(TextPosition position, double verticalOffset);
+    TextPosition _getTextPositionVertical(TextPosition position, double verticalOffset);
 };
 
 } // namespace keels

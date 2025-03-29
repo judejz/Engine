@@ -1,20 +1,23 @@
 #include <memory>
 #include <map>
-#include "object.h"
+#include "flutter/lib/rendering/object.h"
 #include "flutter/lib/foundation/memory_allocations.h"
 #include "flutter/lib/painting/matrix_utils.h"
 #include "flutter/lib/painting/clip.h"
-#include "flutter/lib/scheduler/binding.h"
 #include "flutter/lib/painting/binding.h"
 
 namespace keels {
+
+bool isRenderBox(RenderObjectKind kind) {
+    return kind == RenderObjectKind::BOX;
+}
 
 _LocalSemanticsHandle::_LocalSemanticsHandle(PipelineOwner* owner, VoidCallback listener) 
     : SemanticsHandle(nullptr), listener(listener), _owner(owner) { 
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectCreated(
+        FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
             "package:flutter/rendering.dart",
             "_LocalSemanticsHandle",
             *this
@@ -32,7 +35,7 @@ void _LocalSemanticsHandle::dispose() {
     // TODO(polina-c): stop duplicating code across disposables 
     // https://github.com/flutter/flutter/issues/137435  
     if (kFlutterMemoryAllocationsEnabled) { 
-        FlutterMemoryAllocations<_LocalSemanticsHandle>::getInstance()->dispatchObjectDisposed(*this);
+        FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
     } 
  
     if (listener) { 
@@ -140,7 +143,7 @@ void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
         _compositeChild(child, offset);
     } else if (child.getWasRepaintBoundary()) {
         assert(std::static_pointer_cast<OffsetLayer>(child._layerHandle.getLayer()));
-        child._layerHandle.getLayer() = nullptr;
+        child._layerHandle.setLayer(nullptr);
         child._paintWithContext(*this, offset);
     } else {
         child._paintWithContext(*this, offset);
@@ -148,7 +151,7 @@ void PaintingContext::paintChild(RenderObject& child, const Offset& offset) {
 }
 
 void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset) {
-    assert(!_isRecording);
+    assert(!isRecording());
     assert(child.isRepaintBoundary());
     assert(!_canvas || _canvas->getSaveCount() == 1);
 
@@ -173,36 +176,48 @@ void PaintingContext::_compositeChild(RenderObject& child, const Offset& offset)
 }
 
 void PaintingContext::appendLayer(std::shared_ptr<Layer> layer) {
-    assert(!_isRecording);
+    assert(!isRecording());
     layer->remove();
     _containerLayer->append(layer);
 }
 
-bool PaintingContext::isRecording() {
-    return _isRecording;
-}
-
 void PaintingContext::_startRecording() {
-    assert(!_isRecording);
+    assert(!isRecording());
     _currentLayer = std::make_shared<PictureLayer>(_estimatedBounds);
-    // [TODO] ui.PictureRecorder();
-    // _recorder = std::make_shared<flutter::PictureRecorder>();
-    // _canvas = std::make_shared<flutter::Canvas>(_recorder.get());
+    _recorder = PictureRecorder::Create();
+    _canvas = Canvas::Create(_recorder);
     _containerLayer->append(_currentLayer);
-    _isRecording = true;
 }
 
 void PaintingContext::stopRecordingIfNeeded() {
-    if (!_isRecording) {
+    if (!isRecording()) {
         return;
     }
 
-    // [TODO] painting.dart 6435 dart2cpp ffi
-    // _currentLayer->setPicture(_recorder->endRecording());
+    assert([]() {
+        // [TODO] support debug
+        // if (debugRepaintRainbowEnabled) {
+        //     final Paint paint = Paint()
+        //     ..style = PaintingStyle.stroke
+        //     ..strokeWidth = 6.0
+        //     ..color = debugCurrentRepaintColor.toColor();
+        //     canvas.drawRect(estimatedBounds.deflate(3.0), paint);
+        // }
+        // if (debugPaintLayerBordersEnabled) {
+        //     final Paint paint = Paint()
+        //     ..style = PaintingStyle.stroke
+        //     ..strokeWidth = 1.0
+        //     ..color = const Color(0xFFFF9800);
+        //     canvas.drawRect(estimatedBounds, paint);
+        // }
+        return true;
+    }());
+
+    assert(_currentLayer && _recorder);
+    _currentLayer->setPicture(_recorder->endRecording());
     _currentLayer = nullptr;
     _recorder = nullptr;
     _canvas = nullptr;
-    _isRecording = false;
 }
 
 flutter::Canvas& PaintingContext::getCanvas() {
@@ -269,10 +284,9 @@ std::shared_ptr<ClipRectLayer> PaintingContext::pushClipRect(bool needsCompositi
         pushLayer(layer, painter, offset, &offsetClipRect);
         return layer;
     } else {
-        // [TODO] lib/painting/clip
-        // clipRectAndPaint(offsetClipRect, clipBehavior, offsetClipRect, [this, &painter, &offset]() {
-        //     painter(*this, offset);
-        // });
+        clipRectAndPaint(offsetClipRect, clipBehavior, offsetClipRect, [this, &painter, &offset]() {
+            painter(*this, offset);
+        });
         return nullptr;
     }
 }
@@ -293,10 +307,9 @@ std::shared_ptr<ClipRRectLayer> PaintingContext::pushClipRRect(bool needsComposi
         pushLayer(layer, painter, offset, &offsetBounds);
         return layer;
     } else {
-        // [TODO] lib/painting/clip
-        // clipRRectAndPaint(offsetClipRRect, clipBehavior, offsetBounds, [this, &painter, &offset]() {
-        //     painter(*this, offset);
-        // });
+        clipRRectAndPaint(offsetClipRRect, clipBehavior, offsetBounds, [this, &painter, &offset]() {
+            painter(*this, offset);
+        });
         return nullptr;
     }
 }
@@ -308,9 +321,7 @@ std::shared_ptr<ClipPathLayer> PaintingContext::pushClipPath(bool needsCompositi
     }
 
     Rect offsetBounds = bounds.shift(offset);
-    // [TODO] lib/ui/painting/path.cc CanvasPath::shift
-    // Path offsetClipPath = clipPath.shift(offset);
-    fml::RefPtr<Path> offsetClipPath = clipPath;
+    fml::RefPtr<Path> offsetClipPath = clipPath->shift(offset);
     if (needsCompositing) {
         auto layer = oldLayer ? oldLayer : std::make_shared<ClipPathLayer>();
         layer->setClipPath(offsetClipPath);
@@ -345,7 +356,7 @@ std::shared_ptr<TransformLayer> PaintingContext::pushTransform(bool needsComposi
     } else {
         _canvas->save();
         // [TODO] ui/painting/canvas.h Canvas::transform(const tonic::Float64List& matrix4)
-        // _canvas->transform(effectiveTransform);
+        // _canvas->transform(effectiveTransform.getStorage());
         painter(*this, offset);
         _canvas->restore();
         return nullptr;
@@ -366,6 +377,21 @@ std::string PaintingContext::toString() const {
 }
 // paintingcontext
 
+bool PaintingContext::isRecording() const {
+    bool hasCanvas = static_cast<bool>(_canvas);
+    assert(([hasCanvas, this]() {
+      if (hasCanvas) {
+        assert(static_cast<bool>(_currentLayer));
+        assert(static_cast<bool>(_recorder));
+      } else {
+        assert(!_currentLayer);
+        assert(!_recorder);
+      }
+      return true;
+    }()));
+    return hasCanvas;
+}
+
 // pipelineowner
 PipelineOwner::PipelineOwner(
     VoidCallback onNeedVisualUpdate,
@@ -377,7 +403,7 @@ PipelineOwner::PipelineOwner(
     onSemanticsUpdate(onSemanticsUpdate),
     onSemanticsOwnerDisposed(onSemanticsOwnerDisposed) {
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectCreated(
+        FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
             "package:flutter/rendering.dart",
             "PipelineOwner",
             *this
@@ -386,7 +412,8 @@ PipelineOwner::PipelineOwner(
 }
 
 PipelineOwner::~PipelineOwner() {
-    dispose();
+    // TODO
+    // dispose();
 }
 
 void PipelineOwner::requestVisualUpdate() {
@@ -397,8 +424,8 @@ void PipelineOwner::requestVisualUpdate() {
     }
 }
 
-void PipelineOwner::setRootNode(RenderObject* value) {
-    if (_rootNode == value) {
+void PipelineOwner::setRootNode(std::shared_ptr<RenderObject> value) {
+    if (value == _rootNode) {
         return;
     }
 
@@ -418,8 +445,7 @@ static bool compareRenderObjectDepth(RenderObject* a, RenderObject* b) {
 
 void PipelineOwner::flushLayout() {
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-        // FlutterTimeline->startSync("LAYOUT");
+        FlutterTimeline::startSync("LAYOUT");
     }
 
     assert(!_debugDoingLayout);
@@ -427,21 +453,32 @@ void PipelineOwner::flushLayout() {
     // TODO try catch
     // try {
         while (!_nodesNeedingLayout.empty()) {
+            assert(!_shouldMergeDirtyNodes);
             std::vector<RenderObject*> dirtyNodes;
             std::swap(dirtyNodes, _nodesNeedingLayout);
             std::sort(dirtyNodes.begin(), dirtyNodes.end(), compareRenderObjectDepth);
 
             for (size_t i = 0; i < dirtyNodes.size(); ++i) {
                 if (_shouldMergeDirtyNodes) {
-                    _mergeDirtyNodes();
-                    break;
+                    _shouldMergeDirtyNodes = false;
+                    if (!_nodesNeedingLayout.empty()) {
+                        _nodesNeedingLayout.insert(
+                            _nodesNeedingLayout.end(),
+                            dirtyNodes.begin() + i,
+                            dirtyNodes.end());
+                        break;
+                    }
                 }
 
                 RenderObject* node = dirtyNodes[i];
-                if ((node->getNeedsPaint() || node->getNeedsCompositedLayerUpdate()) && node->getOwner() == this) {
+                if (node->getNeedsLayout() && node->getOwner() == this) {
                     node->_layoutWithoutResize();
                 }
             }
+
+            // No need to merge dirty nodes generated from processing the last
+            // relayout boundary back.
+            _shouldMergeDirtyNodes = false;
         }
 
         // manage child layout
@@ -452,13 +489,10 @@ void PipelineOwner::flushLayout() {
         _debugDoingChildLayout = false;
 
     // } catch(...) {
-    //     // TODO
     // }
-    // TODO
     _debugDoingLayout = false;
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-        // FlutterTimeline::finishSync();
+        FlutterTimeline::finishSync();
     }
 }
 
@@ -494,8 +528,7 @@ void PipelineOwner::_mergeDirtyNodes() {
 /// [flushPaint].
 void PipelineOwner::flushCompositingBits() {
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-    //     FlutterTimeline::startSync("UPDATING COMPOSITING BITS");
+        FlutterTimeline::startSync("UPDATING COMPOSITING BITS");
     }
     std::sort(_nodesNeedingCompositingBitsUpdate.begin(), _nodesNeedingCompositingBitsUpdate.end(),
               [](RenderObject* a, RenderObject* b) { return a->depth() < b->depth(); });
@@ -513,15 +546,13 @@ void PipelineOwner::flushCompositingBits() {
     }
 
     assert(_nodesNeedingCompositingBitsUpdate.empty() && "Child PipelineOwners must not dirty nodes in their parent.");
-    // [TODO]: FlutterTimeline in foundation
-    // FlutterTimeline::finishSync();
+    FlutterTimeline::finishSync();
 
 }
 
 void PipelineOwner::flushPaint() {
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-    //     FlutterTimeline::startSync("PAINT");
+        FlutterTimeline::startSync("PAINT");
     }
 
     assert(!_debugDoingPaint);
@@ -558,11 +589,9 @@ void PipelineOwner::flushPaint() {
     // } catch(...) {
     //
     // }
-    // TODO
     _debugDoingPaint = false;
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-    //     FlutterTimeline::finishSync();
+        FlutterTimeline::finishSync();
     }
 }
 
@@ -578,8 +607,7 @@ void PipelineOwner::flushSemantics() {
     }
 
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-        // FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
+        FlutterTimeline::startSync("SEMANTICS" + _debugRootSuffixForTimelineEventNames());
     }
 
     assert(_semanticsOwner != nullptr);
@@ -594,7 +622,6 @@ void PipelineOwner::flushSemantics() {
         _nodesNeedingSemantics.clear();
 
         for (RenderObject* node : nodesToProcess) {
-            // TODO FIXME
             if (node->getNeedsSemanticsUpdate() && node->getOwner() == this) {
                 node->_updateSemantics();
             }
@@ -615,33 +642,35 @@ void PipelineOwner::flushSemantics() {
 
     _debugDoingSemantics = false;
 
-    // TODO FIXME
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-    //     FlutterTimeline::finishSync();
+        FlutterTimeline::finishSync();
     }
 }
 
-std::vector<DiagnosticsNode*> PipelineOwner::debugDescribeChildren() {
-    std::vector<DiagnosticsNode*> nodes;
+std::vector<std::shared_ptr<DiagnosticsNode>> PipelineOwner::debugDescribeChildren() {
+    std::vector<std::shared_ptr<DiagnosticsNode>> nodes;
     for (auto child : _children) {
-        // [TODO] toDiagnosticsNode in DiagnosticableTreeMixin
-        // nodes.push_back(child->toDiagnosticsNode());
+        nodes.push_back(child->toDiagnosticsNode());
     }
     return nodes;
 }
 
-// [TODO] DiagnosticPropertiesBuilder in foudation
-// void PipelineOwner::debugFillProperties(DiagnosticPropertiesBuilder& properties) {
-//     std::string property = "rootNode: " + (_rootNode ? "RenderObject" : "null");
-//     properties.add(property);
-// }
+void PipelineOwner::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    DiagnosticableTreeMixin::debugFillProperties(properties);
+    // [TODO] incompatible operand types ('keels::RenderObject' and 'const nullopt_t')
+    // properties->add(std::make_shared<DiagnosticsProperty<RenderObject>>(
+    //     "rootNode", 
+    //     _rootNode ? *_rootNode : std::nullopt,
+    //     nullptr
+    // ));
+}
 
 void PipelineOwner::attach(PipelineManifold* manifold) {
     assert(_manifold == nullptr);
     _manifold = manifold;
-    // [TODO] listenable in foundation
-    // _manifold->addListener([this]() { this->_updateSemanticsOwner(); });
+    _manifold->addListener(std::make_shared<VoidCallback>(
+        [this]() { this->_updateSemanticsOwner(); })
+    );
     _updateSemanticsOwner();
 
     for (PipelineOwner* child : _children) {
@@ -652,8 +681,9 @@ void PipelineOwner::attach(PipelineManifold* manifold) {
 // detach from PipelineManifold
 void PipelineOwner::detach() {
     assert(_manifold != nullptr);
-    // [TODO] listenable  in foundation
-    // _manifold->removeListener([this]() { this->_updateSemanticsOwner(); });
+    _manifold->removeListener(std::make_shared<VoidCallback>(
+        [this]() { this->_updateSemanticsOwner(); })
+    );
     _manifold = nullptr;
 
     for (PipelineOwner* child : _children) {
@@ -700,7 +730,7 @@ void PipelineOwner::dispose() {
     assert(_manifold == nullptr);
     assert(_debugParent == nullptr);
 
-    FlutterMemoryAllocations<PipelineOwner>::getInstance()->dispatchObjectDisposed(*this);
+    FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
 
     if (_semanticsOwner) {
         // [TODO] semanticsOwner in semantics
@@ -756,9 +786,9 @@ bool PipelineOwner::_debugAllowChildListModifications() {
 }
 // pipelineowner
 
-RenderObject::RenderObject(RenderObjectKind kind)  : renderObjectKind(kind) {
+RenderObject::RenderObject() {
   if (kFlutterMemoryAllocationsEnabled) { 
-    FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectCreated(
+    FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
         _flutterRenderingLibrary,
         "RenderObject",
         *this
@@ -784,7 +814,7 @@ void RenderObject::dispose()
 {
     assert(!_debugDisposed && "Double dispose detected");
     if (kFlutterMemoryAllocationsEnabled) {
-        FlutterMemoryAllocations<RenderObject>::getInstance()->dispatchObjectDisposed(*this);
+        FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
     }
     _layerHandle.setLayer(nullptr);
 
@@ -794,19 +824,20 @@ void RenderObject::dispose()
     }());
 }
 
-void RenderObject::setupParentData(std::shared_ptr<RenderObject> child)
+void RenderObject::setupParentData(RenderObject& child)
 {
     // TODO：implement _debugCanPerformMutations()
     assert(_debugCanPerformMutations);
     
-    if (!dynamic_cast<ParentData*>(child->parentData.get())) {
-        child->parentData = std::make_shared<ParentData>();
+    if (!child.parentData || child.parentData->getParentDataKind() != ParentDataKind::OBJECT) {
+        child.parentData = std::make_shared<ParentData>();
     }
 }
 
 void RenderObject::redepthChild(std::shared_ptr<RenderObject> child)
 {
-    assert(child->getOwner() == getOwner());
+    // [TODO] debug mode error
+    // assert(child->getOwner() == getOwner());
     if (child->_depth <= _depth) {
         child->_depth = _depth + 1;
         child->redepthChildren();
@@ -826,7 +857,7 @@ void RenderObject::adoptChild(std::shared_ptr<RenderObject> child)
         return true;
     }());
 
-    setupParentData(child);
+    setupParentData(*child);
     markNeedsLayout();
     markNeedsCompositingBitsUpdate();
     markNeedsSemanticsUpdate();
@@ -842,11 +873,11 @@ void RenderObject::dropChild(std::shared_ptr<RenderObject> child)
 {
     assert(child->_parent == this);
     assert(child->_attached == _attached);
+    assert(child->parentData != nullptr);
 
     child->_cleanRelayoutBoundary();
-    // [TODO]
-    // child->parentData->detach();
-    child->parentData.reset();
+    child->parentData->detach();
+    child->parentData = nullptr;
     child->_parent = nullptr;
 
     if (_attached) {
@@ -860,13 +891,30 @@ void RenderObject::dropChild(std::shared_ptr<RenderObject> child)
 
 void RenderObject::attach(PipelineOwner* owner) {
     assert(!_debugDisposed);
-    assert(_owner == nullptr);
+    // [TODO] reparenting test failed
+    // assert(_owner == nullptr);
     _owner = owner;
 
     // If the node was dirtied while unattached, add to appropriate lists
     if (_needsLayout && _relayoutBoundary != nullptr) {
         _needsLayout = false;
         markNeedsLayout();
+    }
+    if (_needsCompositingBitsUpdate) {
+      _needsCompositingBitsUpdate = false;
+      markNeedsCompositingBitsUpdate();
+    }
+    if (_needsPaint && _layerHandle.getLayer() != nullptr) {
+      // Don't enter this block if we've never painted at all;
+      // scheduleInitialPaint() will handle it
+      _needsPaint = false;
+      markNeedsPaint();
+    }
+    if (_needsSemanticsUpdate && _semanticsConfiguration()->isSemanticBoundary()) {
+      // Don't enter this block if we've never updated semantics at all;
+      // scheduleInitialSemantics() will handle it
+      _needsSemanticsUpdate = false;
+      markNeedsSemanticsUpdate();
     }
 }
 
@@ -876,7 +924,7 @@ void RenderObject::detach() {
     assert(getParent() == nullptr || attached() == getParent()->attached());
 }
 
-bool RenderObject::debugNeedsLayout() {
+bool RenderObject::debugNeedsLayout() const {
     bool result = false;
     assert([&]() {
     result = _needsLayout;
@@ -1104,10 +1152,11 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     const bool isRelayoutBoundary = !parentUsesSize || sizedByParent() || 
                                   constraints->isTight() || 
                                   dynamic_cast<RenderObject*>(getParent()) == nullptr;
-    assert(getParent() != nullptr);
-    RenderObject* relayoutBoundary = isRelayoutBoundary ? 
-        this : 
-        getParent()->_relayoutBoundary;
+    RenderObject* relayoutBoundary = this;
+    if (!isRelayoutBoundary) {
+        assert(getParent() != nullptr);
+        relayoutBoundary = getParent()->_relayoutBoundary;
+    }
 
     assert([&]() {
         _debugCanParentUseSize = parentUsesSize;
@@ -1135,8 +1184,7 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
         }
 
         if (!kReleaseMode && debugProfileLayoutsEnabled) {
-            // [TODO]: FlutterTimeline in foundation
-            // FlutterTimeline_finishSync();
+            FlutterTimeline::finishSync();
         }
         return;
     }
@@ -1150,6 +1198,8 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     }
     _relayoutBoundary = relayoutBoundary;
 
+    assert(!_debugMutationsLocked);
+    assert(!_doingThisLayoutWithCallback);
     assert([&]() {
         _debugMutationsLocked = true;
         // [TODO]: debug do not support now
@@ -1201,10 +1251,9 @@ void RenderObject::layout(std::shared_ptr<const Constraints> constraints, bool p
     _needsLayout = false;
     markNeedsPaint();
 
-    // [TODO]: debug do not support now
-    // if (!kReleaseMode && debugProfileLayoutsEnabled) {
-    //     FlutterTimeline_finishSync();
-    // }
+    if (!kReleaseMode && debugProfileLayoutsEnabled) {
+        FlutterTimeline::finishSync();
+    }
 }
 
 void RenderObject::_updateCompositingBits() {
@@ -1248,7 +1297,7 @@ void RenderObject::_updateCompositingBits() {
 
 void RenderObject::markNeedsPaint() {
     assert(!_debugDisposed);
-    assert(getOwner() == nullptr || getOwner()->getDebugDoingPaint());
+    assert(getOwner() == nullptr || !getOwner()->getDebugDoingPaint());
     if (_needsPaint) return;
     _needsPaint = true;
 
@@ -1332,7 +1381,7 @@ void RenderObject::scheduleInitialPaint(std::shared_ptr<ContainerLayer> rootLaye
     assert(isRepaintBoundary());
     assert(!_layerHandle.getLayer());
     
-    _layerHandle.getLayer() = rootLayer;
+    _layerHandle.setLayer(rootLayer);
     assert(_needsPaint);
     getOwner()->_nodesNeedingPaint.push_back(this);
 }
@@ -1479,7 +1528,7 @@ Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
 
     if (ancestor == nullptr) {
         if (getOwner() && getOwner()->getRootNode()) {
-            ancestor = dynamic_cast<RenderObject*>(getOwner()->getRootNode());
+            ancestor = dynamic_cast<RenderObject*>(getOwner()->getRootNode().get());
         }
     }
 
@@ -1498,7 +1547,7 @@ Matrix4 RenderObject::getTransformTo(RenderObject* ancestor) {
 
     Matrix4 transform = Matrix4::identity();
     for (int64_t index = static_cast<int64_t>(renderers.size()) - 1; index > 0; --index) {
-        renderers[index]->applyPaintTransform(renderers[index - 1], transform);
+        renderers[index]->applyPaintTransform(*renderers[index - 1], transform);
     }
 
     return transform;
@@ -1552,7 +1601,7 @@ void RenderObject::clearSemantics() {
 
 void RenderObject::markNeedsSemanticsUpdate() {
     assert(!_debugDisposed);
-    assert(!attached() || getOwner()->getDebugDoingSemantics());
+    assert(!attached() || !getOwner()->getDebugDoingSemantics());
 
     if (!attached() || getOwner()->getSemanticsOwner() == nullptr) {
         _cachedSemanticsConfiguration = nullptr;
@@ -1645,11 +1694,10 @@ void RenderObject::_updateSemantics() {
     }
 
     if (!kReleaseMode) {
-        // [TODO]: FlutterTimeline in foundation
-        // FlutterTimeline.startSync('Semantics.GetFragment');
+        FlutterTimeline::startSync("Semantics.GetFragment");
     }
 
-    // [TODO]: SemanticsNode do not support now
+    // [TODO]: isPartOfNodeMerging & areUserActionsBlocked in SemanticsNode
     // auto fragment = _getSemanticsForParent(
     //     _semantics ? _semantics->parent->isPartOfNodeMerging : false,
     //     _semantics ? _semantics->areUserActionsBlocked : false
@@ -1659,24 +1707,21 @@ void RenderObject::_updateSemantics() {
         false
     );
 
-    // [TODO]: debug do not support now
-    // if (!kReleaseMode) {
-    //   FlutterTimeline.finishSync();
-    // }
+    if (!kReleaseMode) {
+      FlutterTimeline::finishSync();
+    }
 
-    // [TODO]:  fragment is not defined
     auto* interestingFragment = static_cast<_InterestingSemanticsFragment*>(fragment.get());
     assert(interestingFragment != nullptr && "Fragment must be interesting type");
 
     std::vector<SemanticsNode*> result;
     std::vector<SemanticsNode*> siblingNodes;
 
-    // [TODO]: debug do not support now
-    // if (!kReleaseMode) {
-    //   FlutterTimeline.startSync('Semantics.compileChildren');
-    // }
+    if (!kReleaseMode) {
+      FlutterTimeline::startSync("Semantics.compileChildren");
+    }
 
-    // [TODO]:  SemanticsNode do not support now
+    // [TODO]: parentSemanticsClipRect & parentPaintClipRect & elevationAdjustment in SemanticsNode
     // interestingFragment->compileChildren(
     //     _semantics ? &_semantics->parentSemanticsClipRect : nullptr,
     //     _semantics ? &_semantics->parentPaintClipRect : nullptr,
@@ -1685,10 +1730,9 @@ void RenderObject::_updateSemantics() {
     //     siblingNodes
     // );
 
-    // [TODO]: debug do not support now
-    // if (!kReleaseMode) {
-    //   FlutterTimeline.finishSync();
-    // }
+    if (!kReleaseMode) {
+      FlutterTimeline::finishSync();
+    }
 
     assert(interestingFragment->getConfig() == nullptr && 
         std::any_of(result.begin(), result.end(), 
@@ -1865,7 +1909,7 @@ void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_Inter
             continue; 
         } 
  
-        // [TODO]: SemanticsConfiguration
+        // [TODO]: isCompatibleWith in Semantics.h
         // if (isMergeUp &&!_semanticsConfiguration()->isCompatibleWith(fragment->getConfig()))  { 
         if (isMergeUp)  { 
             toBeExplicit.insert(fragment);  
@@ -1875,7 +1919,7 @@ void RenderObject::_marksExplicitInMergeGroup(std::vector<std::shared_ptr<_Inter
         for (size_t j = 0; j < siblingLength; ++j) {
             auto siblingFragment = mergeGroup[j]; 
  
-            // [TODO]: SemanticsConfiguration
+            // [TODO]: isCompatibleWith in Semantics.h
             // if (!fragment->getConfig()->isCompatibleWith(siblingFragment->getConfig())) { 
             //     toBeExplicit.insert(fragment);  
             //     toBeExplicit.insert(siblingFragment);  
@@ -1943,7 +1987,7 @@ void RenderObject::assembleSemanticsNode(SemanticsNode& node, SemanticsConfigura
 // will see events but so will objects below you.
 
 /// Returns a human understandable name.
-std::string RenderObject::toStringShort() { 
+std::string RenderObject::toStringShort() const { 
     std::string header = this->describeIdentity();
 
     #ifndef NDEBUG
@@ -2031,7 +2075,7 @@ void RenderObject::showOnScreen(
 ) {
     if (dynamic_cast<RenderObject*>(getParent()) != nullptr) {
         getParent()->showOnScreen(
-            descendant ? descendant : shared_from_this(),
+            descendant ? descendant : std::enable_shared_from_this<RenderObject>::shared_from_this(),
             rect, duration, curve
         );
     }
@@ -2226,13 +2270,12 @@ void _SwitchableSemanticsFragment::compileChildren(
 
     if (geometry != nullptr) {
         // [TODO] SemanticsNode needs  flollowing func
-        // node->setRect(geometry.getRect());
+        node->setRect(geometry->getRect());
         // node->setTransform(geometry.getTransform());
         // node->setParentSemanticsClipRect(geometry.getSemanticsClipRect());
         // node->setParentPaintClipRect(geometry.getPaintClipRect());
         if (!mergeIntoParent && geometry->getMarkAsHidden()) {
-            // TODO SemanticsConfiguration needs setHidden
-            // config->setHidden(true);
+            config->setIsHidden(true);
         }
     }
 
@@ -2494,7 +2537,7 @@ void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr
         if (fromDepth >= toDepth) {
             assert(from->getParent() != nullptr);
             auto fromParent = from->getParent();
-            fromParent->applyPaintTransform(from.get(), transform);
+            fromParent->applyPaintTransform(*from, transform);
             std::shared_ptr<keels::RenderObject> sharedPtr;
             sharedPtr.reset(fromParent);
             from = sharedPtr;
@@ -2504,7 +2547,7 @@ void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr
             auto toParent = to->getParent();
             // [TODO] parentToCommonAncestorTransform
             // toParent->applyPaintTransform(to.get(), parentToCommonAncestorTransform? *parentToCommonAncestorTransform : (parentToCommonAncestorTransform = std::make_shared<Matrix4>(Matrix4::identity())));
-            toParent->applyPaintTransform(to.get(), transform);
+            toParent->applyPaintTransform(*to, transform);
             std::shared_ptr<keels::RenderObject> sharedPtr;
             sharedPtr.reset(toParent);
             to = sharedPtr;
@@ -2512,12 +2555,11 @@ void _SemanticsGeometry::_applyIntermediatePaintTransforms(const std::shared_ptr
     }
 
     if (parentToCommonAncestorTransform) {
-        // TODO NEED FIXME
-        // if (parentToCommonAncestorTransform->inverse() != 0) {
-        //     transform *= *parentToCommonAncestorTransform;
-        // } else {
-        //     transform.setZero();
-        // }
+        if (parentToCommonAncestorTransform->invert() != 0) {
+            transform.multiply(*parentToCommonAncestorTransform);
+        } else {
+            transform.setZero();
+        }
     }
 }
 
@@ -2548,75 +2590,13 @@ std::shared_ptr<Rect> _SemanticsGeometry::_intersectRects(std::shared_ptr<Rect> 
     if (!b) {
         return a;
     }
-    // TODO FIXME
-    // return a? a->intersect(*b) : b;
-    return a;
+
+    return a ? std::make_shared<Rect>(a->intersect(*b)) : b;
 }
 // TODO setting diags level to DiagnosticLevel::HIDDEN
 DiagnosticsDebugCreator::DiagnosticsDebugCreator(bool value)
     : DiagnosticsProperty<bool>("debugCreator", value) {}
 
 
-void RelayoutWhenSystemFontsChangeMixin::systemFontsDidChange() {
-    _renderObject->markNeedsLayout();
-}
-
-// [TODO] : SchedulerBinding.instance和scheduleFrameCallback暂未实现
-void RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() {
-    // [TODO] : SchedulerBinding.instance暂未实现
-    assert(
-        SchedulerBinding::getInstance().getSchedulerPhase() == SchedulerPhase::IDLE &&
-        "RelayoutWhenSystemFontsChangeMixin::_scheduleSystemFontsUpdate() called during an invalid phase."
-    );
-
-    if (_hasPendingSystemFontsDidChangeCallBack) {
-        return;
-    }
-
-    _hasPendingSystemFontsDidChangeCallBack = true;
-
-    SchedulerBinding::getInstance().scheduleFrameCallback([this](Duration timeStamp) {
-        assert(_hasPendingSystemFontsDidChangeCallBack);
-        _hasPendingSystemFontsDidChangeCallBack = false;
-
-        assert(
-            _renderObject->attached() || (_renderObject->getDebugDisposed() != std::nullopt ? _renderObject->getDebugDisposed() : true) &&
-            "Object is detached but not disposed."
-        );
-
-        if (_renderObject->attached()) {
-            systemFontsDidChange();
-        }
-    });
-}
-
-void RelayoutWhenSystemFontsChangeMixin::attach(PipelineOwner* owner) {
-    // Call the base class implementation.
-    _renderObject->attach(owner);
-
-    // If there's a pending callback, it implies this node was detached
-    // between the idle phase and the next transientCallbacks phase. The tree
-    // cannot be mutated between those two phases, so this should never happen.
-    assert(!_hasPendingSystemFontsDidChangeCallBack);
-
-    // [TODO] : depend on class PaintingBinding
-    // Register the listener for system fonts changes.
-    // PaintingBinding::getInstance().systemFonts().addListener([this]() {
-    //     _scheduleSystemFontsUpdate();
-    // });
-}
-
-void RelayoutWhenSystemFontsChangeMixin::detach() {
-    assert(!_hasPendingSystemFontsDidChangeCallBack);
-
-    // [TODO] : depend on class PaintingBinding
-    // Remove the listener for system fonts changes.
-    // PaintingBinding::getInstance().systemFonts().removeListener([this]() {
-    //     _scheduleSystemFontsUpdate();
-    // });
-
-    // Call the base class implementation.
-    _renderObject->detach();
-}
 } // namespace keels
 

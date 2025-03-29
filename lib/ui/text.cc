@@ -70,6 +70,10 @@ std::string FontWeight::toString() const {
   }
 }
 
+size_t FontWeight::hashCode() {
+  return static_cast<size_t>(index);
+}
+
 FontFeature FontFeature::enable(const std::string& feature) {
   return FontFeature(feature, 1);
 }
@@ -227,65 +231,6 @@ FontVariation FontVariation::lerp(const FontVariation* a,
   return FontVariation(a->axis,
                        clampDouble(lerpedValue, -32768.0, 32767.999985));
 }
-
-TextRange::TextRange(int start, int end) : start(start), end(end) {
-  assert(start >= -1);
-  assert(end >= -1);
-}
-
-TextRange TextRange::collapsed(int offset) {
-  assert(offset >= -1);
-  return TextRange(offset, offset);
-}
-
-int TextRange::getStart() const {
-  return start;
-}
-int TextRange::getEnd() const {
-  return end;
-}
-bool TextRange::isValid() const {
-  return start >= 0 && end >= 0;
-}
-bool TextRange::isCollapsed() const {
-  return start == end;
-}
-bool TextRange::isNormalized() const {
-  return end >= start;
-}
-
-std::string TextRange::textBefore(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(0, start);
-}
-
-std::string TextRange::textAfter(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(end);
-}
-
-std::string TextRange::textInside(const std::string& text) const {
-  assert(isNormalized());
-  return text.substr(start, end - start);
-}
-
-bool TextRange::operator==(const TextRange& other) const {
-  return start == other.start && end == other.end;
-}
-
-size_t TextRange::hashCode() const {
-  size_t hash = 0;
-  hash ^= std::hash<int>{}(start);
-  hash ^= std::hash<int>{}(end);
-  return hash;
-}
-
-std::string TextRange::toString() const {
-  return "TextRange(start: " + std::to_string(start) +
-         ", end: " + std::to_string(end) + ")";
-}
-
-const TextRange TextRange::empty = TextRange(-1, -1);
 
 TextDecoration::TextDecoration(int mask) : _mask(mask) {}
 TextDecoration TextDecoration::combine(
@@ -569,18 +514,45 @@ UITextStyle::UITextStyle(
 }
 
 bool UITextStyle::operator==(const UITextStyle& other) const {
-  return _leadingDistribution == other._leadingDistribution &&
-         _fontFamily == other._fontFamily && _fontSize == other._fontSize &&
-         _letterSpacing == other._letterSpacing &&
-         _wordSpacing == other._wordSpacing && _height == other._height &&
-         _decorationThickness == other._decorationThickness &&
-         _locale == other._locale &&
-         _background.value() == other._background.value() &&
-         _foreground.value() == other._foreground.value() &&
-         _encoded == other._encoded && _shadows == other._shadows &&
-         _fontFamilyFallback == other._fontFamilyFallback &&
-         _fontFeatures == other._fontFeatures &&
-         _fontVariations == other._fontVariations;
+  bool leadingDistributionEqual =
+      (_leadingDistribution == other._leadingDistribution);
+  bool fontFamilyEqual = (_fontFamily == other._fontFamily);
+  bool fontSizeEqual =
+      (_fontSize.value_or(0.0) == other._fontSize.value_or(0.0));
+  bool letterSpacingEqual =
+      (_letterSpacing.value_or(0.0) == other._letterSpacing.value_or(0.0));
+  bool wordSpacingEqual =
+      (_wordSpacing.value_or(0.0) == other._wordSpacing.value_or(0.0));
+  bool heightEqual = (_height.value_or(0.0) == other._height.value_or(0.0));
+  bool decorationThicknessEqual = (_decorationThickness.value_or(0.0) ==
+                                   other._decorationThickness.value_or(0.0));
+  bool localeEqual = (_locale == other._locale);
+  bool backgroundEqual;
+  if (_background.has_value() && other._background.has_value()) {
+    backgroundEqual = (_background.value() == other._background.value());
+  } else {
+    backgroundEqual =
+        (!_background.has_value() && !other._background.has_value());
+  }
+  bool foregroundEqual;
+  if (_foreground.has_value() && other._foreground.has_value()) {
+    foregroundEqual = (_foreground.value() == other._foreground.value());
+  } else {
+    foregroundEqual =
+        (!_foreground.has_value() && !other._foreground.has_value());
+  }
+  bool encodedEqual = (_encoded == other._encoded);
+  bool shadowsEqual = (_shadows == other._shadows);
+  bool fontFamilyFallbackEqual =
+      (_fontFamilyFallback == other._fontFamilyFallback);
+  bool fontFeaturesEqual = (_fontFeatures == other._fontFeatures);
+  bool fontVariationsEqual = (_fontVariations == other._fontVariations);
+
+  return leadingDistributionEqual && fontFamilyEqual && fontSizeEqual &&
+         letterSpacingEqual && wordSpacingEqual && heightEqual &&
+         decorationThicknessEqual && localeEqual && backgroundEqual &&
+         foregroundEqual && encodedEqual && shadowsEqual &&
+         fontFamilyFallbackEqual && fontFeaturesEqual && fontVariationsEqual;
 }
 
 size_t UITextStyle::hashCode() {
@@ -776,8 +748,8 @@ std::string UITextStyle::toString(const std::optional<T>& opt) const {
 
 std::vector<int32_t> _encodeParagraphStyle(
     std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int> maxLines,
+    TextDirection textDirection,
+    int64_t maxLines,
     std::optional<std::string> fontFamily,
     std::optional<double> fontSize,
     std::optional<double> height,
@@ -794,9 +766,9 @@ std::vector<int32_t> _encodeParagraphStyle(
     result[0] |= 1 << 1;  // Set the flag
     result[1] = static_cast<int>(textAlign.value());
   }
-  if (textDirection) {
+  if (textDirection != TextDirection::UNSET) {
     result[0] |= 1 << 2;  // Set the flag
-    result[2] = static_cast<int>(textDirection.value());
+    result[2] = static_cast<int>(textDirection);
   }
   if (fontWeight) {
     result[0] |= 1 << 3;  // Set the flag
@@ -806,9 +778,9 @@ std::vector<int32_t> _encodeParagraphStyle(
     result[0] |= 1 << 4;  // Set the flag
     result[4] = static_cast<int>(fontStyle.value());
   }
-  if (maxLines) {
+  if (maxLines >= 0) {
     result[0] |= 1 << 5;  // Set the flag
-    result[5] = maxLines.value();
+    result[5] = static_cast<int32_t>(maxLines);
   }
   if (textHeightBehavior) {
     result[0] |= 1 << 6;  // Set the flag
@@ -843,8 +815,8 @@ std::vector<int32_t> _encodeParagraphStyle(
 
 ParagraphStyle::ParagraphStyle(
     std::optional<TextAlign> textAlign,
-    std::optional<TextDirection> textDirection,
-    std::optional<int64_t> maxLines,
+    TextDirection textDirection,
+    int64_t maxLines,
     std::optional<std::string> fontFamily,
     std::optional<double> fontSize,
     std::optional<double> height,
@@ -878,11 +850,19 @@ ParagraphStyle::ParagraphStyle(
               : TextLeadingDistribution::PROPORTIONAL) {}
 
 bool ParagraphStyle::operator==(const ParagraphStyle& other) const {
-  return _fontFamily == other._fontFamily && _fontSize == other._fontSize &&
-         _height == other._height && _strutStyle == other._strutStyle &&
-         _ellipsis == other._ellipsis && _locale == other._locale &&
-         _leadingDistribution == other._leadingDistribution &&
-         _encoded == other._encoded;
+  bool fontFamilyEqual = _fontFamily == other._fontFamily;
+  bool fontSizeEqual = _fontSize == other._fontSize;
+  bool heightEqual = _height == other._height;
+  bool strutStyleEqual = _strutStyle == other._strutStyle;
+  bool ellipsisEqual = _ellipsis == other._ellipsis;
+  bool localeEqual = _locale == other._locale;
+  bool leadingDistributionEqual =
+      _leadingDistribution == other._leadingDistribution;
+  bool encodedEqual = _encoded == other._encoded;
+
+  return fontFamilyEqual && fontSizeEqual && heightEqual && strutStyleEqual &&
+         ellipsisEqual && localeEqual && leadingDistributionEqual &&
+         encodedEqual;
 }
 
 size_t ParagraphStyle::hashCode() const {
@@ -1129,7 +1109,11 @@ bool TextBox::operator==(const TextBox& other) const {
          bottom == other.bottom && direction == other.direction;
 }
 
-TextBox TextBox::fromLTRBD(double left, double top, double right, double bottom, TextDirection direction) {
+TextBox TextBox::fromLTRBD(double left,
+                           double top,
+                           double right,
+                           double bottom,
+                           TextDirection direction) {
   return TextBox(left, top, right, bottom, direction);
 }
 
@@ -1157,6 +1141,10 @@ TextPosition::TextPosition(int64_t offset, TextAffinity affinity)
 
 bool TextPosition::operator==(const TextPosition& other) const {
   return offset == other.offset && affinity == other.affinity;
+}
+
+bool TextPosition::operator!=(const TextPosition& other) const {
+  return !(offset == other.offset && affinity == other.affinity);
 }
 
 size_t TextPosition::hashCode() const {
@@ -1203,7 +1191,7 @@ std::string ParagraphConstraints::toString() const {
 std::future<void> loadFontFromList(const std::vector<uint8_t>& list,
                                    const std::string& fontFamily) {
   return std::async(std::launch::async, [list, fontFamily]() {
-    flutter::FontCollection::LoadFontFromList2(
+    flutter::FontCollection::LoadFontFromList(
         list, []() { _sendFontChangeMessage(); },
         fontFamily.empty() ? "" : fontFamily);
   });
@@ -1232,9 +1220,10 @@ std::vector<TextBox> _decodeTextBoxes(const std::vector<float>& encoded) {
     float y = encoded[position++];
     float width = encoded[position++];
     float height = encoded[position++];
-    TextDirection direction = static_cast<TextDirection>(static_cast<int>(encoded[position++]));
+    TextDirection direction =
+        static_cast<TextDirection>(static_cast<int>(encoded[position++]));
     boxes.emplace_back(TextBox(x, y, width, height, direction));
-}
+  }
   return boxes;
 }
 

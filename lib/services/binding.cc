@@ -12,42 +12,49 @@
 
 namespace keels {
 #include "hardware_keyboard.h"
-ServicesBinding* ServicesBinding::instance_ = nullptr;
 
 ServicesBinding::ServicesBinding() {
-    initInstances();
+    // [TODO]
+    // initInstances();
 }
 
-ServicesBinding* ServicesBinding::getInstance() {
-    // TODO 直接调用 foundation\binding.dart中  BindingBase.checkInstance(_instance)
-    return instance_;
+ServicesBinding& ServicesBinding::getInstance() {
+    static std::unique_ptr<ServicesBinding> instance;
+    if (!instance) {
+        instance = std::make_unique<ServicesBinding>();
+        instance->initInstances();
+        instance->initServiceExtensions();
+        *BindingBase::checkInstance(instance);
+    }
+    return *instance;
 }
 
 void ServicesBinding::initInstances() {
-    instance_ = this;
+    // [TODO]
+    // instance_ = this;
+    // BindingBase::initInstances();
     defaultBinaryMessenger_ = std::make_unique<CommonBinaryMessenger>();
     restorationManager_ = std::make_unique<RestorationManager>();
     initKeyboard();
     initLicenses();
 
-    SystemChannels::system->setMessageHandler([](std::optional<std::any> message) -> std::future<std::any> {
-        if (message.has_value()) {
-            handleSystemMessage(message.value());
-            return std::future<std::any>{};
-        } else {
-            return std::async(std::launch::async, []() { return std::any(); });
-        }
-    });
-
-
-    SystemChannels::accessibility->setMessageHandler([](std::optional<std::any> message) -> std::future<std::any> {
-        if (message.has_value()) {
-            handleSystemMessage(message.value());
-            return std::future<std::any>{};
-        } else {
-            return std::async(std::launch::async, []() { return std::any(); });
-        }
-    });
+    // TODO
+    // SystemChannels::system->setMessageHandler([](std::optional<std::any> message) -> std::future<std::any> {
+    //     if (message.has_value()) {
+    //         handleSystemMessage(message.value());
+    //         return std::future<std::any>{};
+    //     } else {
+    //         return std::async(std::launch::async, []() { return std::any(); });
+    //     }
+    // });
+    // SystemChannels::accessibility->setMessageHandler([](std::optional<std::any> message) -> std::future<std::any> {
+    //     if (message.has_value()) {
+    //         handleSystemMessage(message.value());
+    //         return std::future<std::any>{};
+    //     } else {
+    //         return std::async(std::launch::async, []() { return std::any(); });
+    //     }
+    // });
     SystemChannels::lifecycle->setMessageHandler(handleLifecycleMessage);
     SystemChannels::platform->setMethodCallHandler(handlePlatformMessage);
 
@@ -58,6 +65,7 @@ void ServicesBinding::initInstances() {
 
 void ServicesBinding::initServiceExtensions() {
     // TODO 待适配foundation中的binding.dart
+    BindingBase::initServiceExtensions();
 }
 
 void ServicesBinding::initializationComplete() {
@@ -100,8 +108,17 @@ void ServicesBinding::initKeyboard() {
     keyboard_->syncKeyboardState();
 }
 
-std::future<void> ServicesBinding::handleSystemMessage(const std::any& systemMessage) {
+std::future<void> ServicesBinding::handleSystemMessage(const std::string& systemMessage) {
     return std::async(std::launch::async, []() {});
+}
+
+Future<void> ServicesBinding::handleSystemMessage(const std::map<std::string, std::string>& systemMessage) {
+    return Future<void>::value().then<void>([&]() {
+        auto it = systemMessage.find("type");
+        if (it != systemMessage.end() && it->second == "memoryPressure") {
+            handleMemoryPressure();
+        }
+    });
 }
 
 void handleAccessibilityMsg(const std::any& accessibilityMessage) {

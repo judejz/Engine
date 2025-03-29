@@ -8,6 +8,7 @@
 #include <algorithm>
 #include "flutter/lib/base/clamp.h"
 #include "flutter/lib/ui/painting.h"
+#include "flutter/lib/foundation/diagnostics.h"
 namespace keels {
 class HSVColor {
 public:
@@ -159,5 +160,25 @@ public:
     Color primary;
     std::unordered_map<T, Color> swatch;
 };
+
+class ColorProperty : public DiagnosticsProperty<Color> {
+ public:
+  /// Create a diagnostics property for [Color].
+  ColorProperty(const std::string& name,
+                const Color& value,
+                bool showName = false,
+                std::optional<Color> defaultValue = std::nullopt,
+                DiagnosticsTreeStyle style = DiagnosticsTreeStyle::SINGLE_LINE,
+                DiagnosticLevel level = DiagnosticLevel::INFO);
+
+  ~ColorProperty() override = default;
+
+  std::map<std::string, std::optional<std::any>> toJsonMap(
+    const std::shared_ptr<DiagnosticsSerializationDelegate>& delegate) override;
+
+ private:
+  Color value;
+};
+
 } // namespace keels
 #endif // COLORS_H

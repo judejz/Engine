@@ -31,8 +31,6 @@
 
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, SceneBuilder);
-
 SceneBuilder::SceneBuilder() {
   // Add a ContainerLayer as the root layer, so that AddLayer operations are
   // always valid.
@@ -41,27 +39,19 @@ SceneBuilder::SceneBuilder() {
 
 SceneBuilder::~SceneBuilder() = default;
 
-void SceneBuilder::pushTransform(Dart_Handle layer_handle,
-                                 tonic::Float64List& matrix4,
-                                 const fml::RefPtr<EngineLayer>& oldLayer) {
-  SkM44 sk_matrix = ToSkM44(matrix4);
-  auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
-  PushLayer(layer);
-  // matrix4 has to be released before we can return another Dart object
-  matrix4.Release();
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
+void SceneBuilder::pushTransformHandle(
+    const std::vector<double>& matrix4,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
+  pushTransform(matrix4, oldLayer);
 }
 
-fml::RefPtr<EngineLayer> SceneBuilder::pushTransform2(const std::vector<double>& matrix4,
-                                                      const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushTransform(
+    const std::vector<double>& matrix4,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   SkM44 sk_matrix = ToSkM44(matrix4);
   auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
   PushLayer(layer);
-  auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
+  auto engine_layer = EngineLayer::MakeRetained(layer);
 
   if (oldLayer && oldLayer->Layer()) {
     layer->AssignOldLayer(oldLayer->Layer().get());
@@ -69,58 +59,28 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushTransform2(const std::vector<double>&
   return engine_layer;
 }
 
-void SceneBuilder::pushOffset(Dart_Handle layer_handle,
-                              double dx,
-                              double dy,
-                              const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushOffset(
+    double dx,
+    double dy,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   SkMatrix sk_matrix = SkMatrix::Translate(SafeNarrow(dx), SafeNarrow(dy));
-  auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
 
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushOffset2(double dx, double dy, const fml::RefPtr<EngineLayer>& oldLayer) {
-  SkMatrix sk_matrix = SkMatrix::Translate(SafeNarrow(dx), SafeNarrow(dy));
   auto layer = std::make_shared<flutter::TransformLayer>(sk_matrix);
   PushLayer(layer);
   auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
-
   if (oldLayer && oldLayer->Layer()) {
     layer->AssignOldLayer(oldLayer->Layer().get());
   }
   return engine_layer;
 }
 
-void SceneBuilder::pushClipRect(Dart_Handle layer_handle,
-                                double left,
-                                double right,
-                                double top,
-                                double bottom,
-                                int clipBehavior,
-                                const fml::RefPtr<EngineLayer>& oldLayer) {
-  SkRect clipRect = SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top),
-                                     SafeNarrow(right), SafeNarrow(bottom));
-  flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
-  auto layer =
-      std::make_shared<flutter::ClipRectLayer>(clipRect, clip_behavior);
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushClipRect2(double left,
-                                                     double right,
-                                                     double top,
-                                                     double bottom,
-                                                     int clipBehavior,
-                                                     const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushClipRect(
+    double left,
+    double right,
+    double top,
+    double bottom,
+    int clipBehavior,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   SkRect clipRect = SkRect::MakeLTRB(SafeNarrow(left), SafeNarrow(top),
                                      SafeNarrow(right), SafeNarrow(bottom));
   flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
@@ -135,24 +95,10 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushClipRect2(double left,
   return engine_layer;
 }
 
-void SceneBuilder::pushClipRRect(Dart_Handle layer_handle,
-                                 const flutter::RRect& rrect,
-                                 int clipBehavior,
-                                 const fml::RefPtr<EngineLayer>& oldLayer) {
-  flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
-  auto layer =
-      std::make_shared<flutter::ClipRRectLayer>(rrect.sk_rrect, clip_behavior);
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushClipRRect2(const flutter::RRect& rrect,
-                                                      int clipBehavior,
-                                                      const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushClipRRect(
+    const flutter::RRect& rrect,
+    int clipBehavior,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
   auto layer =
       std::make_shared<flutter::ClipRRectLayer>(rrect.sk_rrect, clip_behavior);
@@ -166,25 +112,10 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushClipRRect2(const flutter::RRect& rrec
   return engine_layer;
 }
 
-void SceneBuilder::pushClipPath(Dart_Handle layer_handle,
-                                const CanvasPath* path,
-                                int clipBehavior,
-                                const fml::RefPtr<EngineLayer>& oldLayer) {
-  flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
-  FML_DCHECK(clip_behavior != flutter::Clip::kNone);
-  auto layer =
-      std::make_shared<flutter::ClipPathLayer>(path->path(), clip_behavior);
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushClipPath2(const CanvasPath* path,
-                                                     int clipBehavior,
-                                                     const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushClipPath(
+    const CanvasPath* path,
+    int clipBehavior,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   flutter::Clip clip_behavior = static_cast<flutter::Clip>(clipBehavior);
   FML_DCHECK(clip_behavior != flutter::Clip::kNone);
   auto layer =
@@ -199,25 +130,11 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushClipPath2(const CanvasPath* path,
   return engine_layer;
 }
 
-void SceneBuilder::pushOpacity(Dart_Handle layer_handle,
-                               int alpha,
-                               double dx,
-                               double dy,
-                               const fml::RefPtr<EngineLayer>& oldLayer) {
-  auto layer = std::make_shared<flutter::OpacityLayer>(
-      alpha, SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)));
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushOpacity2(int alpha,
-                                                    double dx,
-                                                    double dy,
-                                                    const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushOpacity(
+    int alpha,
+    double dx,
+    double dy,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   auto layer = std::make_shared<flutter::OpacityLayer>(
       alpha, SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)));
   PushLayer(layer);
@@ -230,21 +147,9 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushOpacity2(int alpha,
   return engine_layer;
 }
 
-void SceneBuilder::pushColorFilter(Dart_Handle layer_handle,
-                                   const ColorFilter* color_filter,
-                                   const fml::RefPtr<EngineLayer>& oldLayer) {
-  auto layer =
-      std::make_shared<flutter::ColorFilterLayer>(color_filter->filter());
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushColorFilter2(const ColorFilter* color_filter,
-                                                        const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushColorFilter(
+    const ColorFilter* color_filter,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   auto layer =
       std::make_shared<flutter::ColorFilterLayer>(color_filter->filter());
   PushLayer(layer);
@@ -257,25 +162,11 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushColorFilter2(const ColorFilter* color
   return engine_layer;
 }
 
-void SceneBuilder::pushImageFilter(Dart_Handle layer_handle,
-                                   const ImageFilter* image_filter,
-                                   double dx,
-                                   double dy,
-                                   const fml::RefPtr<EngineLayer>& oldLayer) {
-  auto layer = std::make_shared<flutter::ImageFilterLayer>(
-      image_filter->filter(), SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)));
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushImageFilter2(const ImageFilter* image_filter,
-                                                       double dx,
-                                                       double dy,
-                                                       const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushImageFilter(
+    const ImageFilter* image_filter,
+    double dx,
+    double dy,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   auto layer = std::make_shared<flutter::ImageFilterLayer>(
       image_filter->filter(), SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)));
   PushLayer(layer);
@@ -285,31 +176,17 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushImageFilter2(const ImageFilter* image
   if (oldLayer && oldLayer->Layer()) {
     layer->AssignOldLayer(oldLayer->Layer().get());
   }
-  
+
   return engine_layer;
 }
 
-void SceneBuilder::pushBackdropFilter(
-    Dart_Handle layer_handle,
+fml::RefPtr<EngineLayer> SceneBuilder::pushBackdropFilter(
     ImageFilter* filter,
     int blendMode,
     const fml::RefPtr<EngineLayer>& oldLayer) {
   auto layer = std::make_shared<flutter::BackdropFilterLayer>(
       filter->filter(), static_cast<DlBlendMode>(blendMode));
   PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushBackdropFilter2(ImageFilter* filter,
-                                                           int blendMode,
-                                                            const fml::RefPtr<EngineLayer>& oldLayer) {
-  auto layer = std::make_shared<flutter::BackdropFilterLayer>(
-      filter->filter(), static_cast<DlBlendMode>(blendMode));
-  PushLayer(layer);
 
   auto engine_layer = fml::MakeRefCounted<EngineLayer>(layer);
 
@@ -319,37 +196,15 @@ fml::RefPtr<EngineLayer> SceneBuilder::pushBackdropFilter2(ImageFilter* filter,
   return engine_layer;
 }
 
-void SceneBuilder::pushShaderMask(Dart_Handle layer_handle,
-                                  Shader* shader,
-                                  double maskRectLeft,
-                                  double maskRectRight,
-                                  double maskRectTop,
-                                  double maskRectBottom,
-                                  int blendMode,
-                                  int filterQualityIndex,
-                                  const fml::RefPtr<EngineLayer>& oldLayer) {
-  SkRect rect =
-      SkRect::MakeLTRB(SafeNarrow(maskRectLeft), SafeNarrow(maskRectTop),
-                       SafeNarrow(maskRectRight), SafeNarrow(maskRectBottom));
-  auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
-  auto layer = std::make_shared<flutter::ShaderMaskLayer>(
-      shader->shader(sampling), rect, static_cast<DlBlendMode>(blendMode));
-  PushLayer(layer);
-  EngineLayer::MakeRetained(layer_handle, layer);
-
-  if (oldLayer && oldLayer->Layer()) {
-    layer->AssignOldLayer(oldLayer->Layer().get());
-  }
-}
-
-fml::RefPtr<EngineLayer> SceneBuilder::pushShaderMask2(Shader* shader,
-                                                       double maskRectLeft,
-                                                       double maskRectRight,
-                                                       double maskRectTop,
-                                                       double maskRectBottom,
-                                                       int blendMode,
-                                                       int filterQualityIndex,
-                                                       const fml::RefPtr<EngineLayer>& oldLayer) {
+fml::RefPtr<EngineLayer> SceneBuilder::pushShaderMask(
+    Shader* shader,
+    double maskRectLeft,
+    double maskRectRight,
+    double maskRectTop,
+    double maskRectBottom,
+    int blendMode,
+    int filterQualityIndex,
+    const fml::RefPtr<EngineLayer>& oldLayer) {
   SkRect rect =
       SkRect::MakeLTRB(SafeNarrow(maskRectLeft), SafeNarrow(maskRectTop),
                        SafeNarrow(maskRectRight), SafeNarrow(maskRectBottom));
@@ -374,10 +229,11 @@ void SceneBuilder::pop() {
   PopLayer();
 }
 
-void SceneBuilder::addPicture(double dx,
-                              double dy,
+void SceneBuilder::addPicture(const ::keels::Offset& offset,
                               Picture* picture,
-                              int hints) {
+                              bool isComplexHint,
+                              bool willChangeHint) {
+  int hints = (isComplexHint ? 1 : 0) | (willChangeHint ? 2 : 0);
   if (!picture) {
     // Picture::dispose was called and it has been collected.
     return;
@@ -387,51 +243,34 @@ void SceneBuilder::addPicture(double dx,
   // been disposed but not collected yet, but the display list is null.
   if (picture->display_list()) {
     auto layer = std::make_unique<flutter::DisplayListLayer>(
-        SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)), picture->display_list(),
-        !!(hints & 1), !!(hints & 2));
+        SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),
+        picture->display_list(), !!(hints & 1), !!(hints & 2));
     AddLayer(std::move(layer));
   }
 }
 
-void SceneBuilder::addPicture2(const ::keels::Offset& offset,
-                               Picture* picture,
-                               bool isComplexHint,
-                               bool willChangeHint) {
-  int hints = (isComplexHint ? 1 : 0) | (willChangeHint ? 2 : 0);
-  SceneBuilder::addPicture(offset.dx(), offset.dy(), picture, hints);
-}
-
-void SceneBuilder::addTexture(double dx,
-                              double dy,
+void SceneBuilder::addTexture(int64_t textureId,
+                              const ::keels::Offset& offset,
                               double width,
                               double height,
-                              int64_t textureId,
                               bool freeze,
                               int filterQualityIndex) {
   auto sampling = ImageFilter::SamplingFromIndex(filterQualityIndex);
   auto layer = std::make_unique<flutter::TextureLayer>(
-      SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)),
+      SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),
       SkSize::Make(SafeNarrow(width), SafeNarrow(height)), textureId, freeze,
       sampling);
   AddLayer(std::move(layer));
 }
 
-void SceneBuilder::addPlatformView(double dx,
-                                   double dy,
+void SceneBuilder::addPlatformView(int64_t viewId,
+                                   const ::keels::Offset& offset,
                                    double width,
-                                   double height,
-                                   int64_t viewId) {
+                                   double height) {
   auto layer = std::make_unique<flutter::PlatformViewLayer>(
-      SkPoint::Make(SafeNarrow(dx), SafeNarrow(dy)),
+      SkPoint::Make(SafeNarrow(offset.dx()), SafeNarrow(offset.dy())),
       SkSize::Make(SafeNarrow(width), SafeNarrow(height)), viewId);
   AddLayer(std::move(layer));
-}
-
-void SceneBuilder::addPlatformView2(int64_t viewId,
-                                    const ::keels::Offset &offset,
-                                    double width,
-                                    double height) {
-  SceneBuilder::addPlatformView(offset.dx(), offset.dy(), width, height, viewId);
 }
 
 void SceneBuilder::addPerformanceOverlay(uint64_t enabledOptions,
@@ -459,19 +298,10 @@ void SceneBuilder::setCheckerboardOffscreenLayers(bool checkerboard) {
   checkerboard_offscreen_layers_ = checkerboard;
 }
 
-void SceneBuilder::build(Dart_Handle scene_handle) {
-  FML_DCHECK(layer_stack_.size() >= 1);
-
-  Scene::create(
-      scene_handle, std::move(layer_stack_[0]), rasterizer_tracing_threshold_,
+fml::RefPtr<Scene> SceneBuilder::build() {
+  auto ptr = Scene::create(
+      std::move(layer_stack_[0]), rasterizer_tracing_threshold_,
       checkerboard_raster_cache_images_, checkerboard_offscreen_layers_);
-  layer_stack_.clear();
-  ClearDartWrapper();  // may delete this object.
-}
-
-fml::RefPtr<Scene> SceneBuilder::build2() {
-  auto ptr = Scene::create(std::move(layer_stack_[0]), rasterizer_tracing_threshold_,
-    checkerboard_raster_cache_images_, checkerboard_offscreen_layers_);
   layer_stack_.clear();
   return ptr;
 }

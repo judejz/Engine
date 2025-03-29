@@ -24,134 +24,75 @@
 
 namespace flutter {
 
-class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
-  DEFINE_WRAPPERTYPEINFO();
+class SceneBuilder : public fml::RefCountedThreadSafe<SceneBuilder> {
   FML_FRIEND_MAKE_REF_COUNTED(SceneBuilder);
 
  public:
-  static void Create(Dart_Handle wrapper) {
-    UIDartState::ThrowIfUIOperationsProhibited();
-    auto res = fml::MakeRefCounted<SceneBuilder>();
-    res->AssociateWithDartWrapper(wrapper);
-  }
-
-  static fml::RefPtr<SceneBuilder> Create2() {
-    auto res = fml::MakeRefCounted<SceneBuilder>();
-    return res;
+  static fml::RefPtr<SceneBuilder> Create() {
+    return fml::MakeRefCounted<SceneBuilder>();
   }
 
   ~SceneBuilder() override;
 
-  void pushTransformHandle(Dart_Handle layer_handle,
-                           Dart_Handle matrix4_handle,
-                           const fml::RefPtr<EngineLayer>& oldLayer) {
-    tonic::Float64List matrix4(matrix4_handle);
-    pushTransform(layer_handle, matrix4, oldLayer);
-  }
+  void pushTransformHandle(const std::vector<double>& matrix4,
+                           const fml::RefPtr<EngineLayer>& oldLayer);
 
-  fml::RefPtr<EngineLayer> pushTransform2(const std::vector<double>& matrix4,
-                                          const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushTransform(
+      const std::vector<double>& matrix4,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushTransform(Dart_Handle layer_handle,
-                     tonic::Float64List& matrix4,
-                     const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushOffset(double dx,
+                                      double dy,
+                                      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushOffset(Dart_Handle layer_handle,
-                  double dx,
-                  double dy,
-                  const fml::RefPtr<EngineLayer>& oldLayer);
-  
-  fml::RefPtr<EngineLayer> pushOffset2(double dx, double dy, const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushClipRect(
+      double left,
+      double right,
+      double top,
+      double bottom,
+      int clipBehavior,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushClipRect(Dart_Handle layer_handle,
-                    double left,
-                    double right,
-                    double top,
-                    double bottom,
-                    int clipBehavior,
-                    const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushClipRRect(
+      const flutter::RRect& rrect,
+      int clipBehavior,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  fml::RefPtr<EngineLayer> pushClipRect2(double left,
-                                         double right,
-                                         double top,
-                                         double bottom,
-                                         int clipBehavior,
-                                         const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushClipPath(
+      const CanvasPath* path,
+      int clipBehavior,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushClipRRect(Dart_Handle layer_handle,
-                     const flutter::RRect& rrect,
-                     int clipBehavior,
-                     const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushOpacity(
+      int alpha,
+      double dx,
+      double dy,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  fml::RefPtr<EngineLayer> pushClipRRect2(const flutter::RRect& rrect,
-                                          int clipBehavior,
-                                          const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushColorFilter(
+      const ColorFilter* color_filter,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushClipPath(Dart_Handle layer_handle,
-                    const CanvasPath* path,
-                    int clipBehavior,
-                    const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushImageFilter(
+      const ImageFilter* image_filter,
+      double dx,
+      double dy,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  fml::RefPtr<EngineLayer> pushClipPath2(const CanvasPath* path,
-                                         int clipBehavior,
-                                         const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushBackdropFilter(
+      ImageFilter* filter,
+      int blendMode,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
-  void pushOpacity(Dart_Handle layer_handle,
-                   int alpha,
-                   double dx,
-                   double dy,
-                   const fml::RefPtr<EngineLayer>& oldLayer);
-
-  fml::RefPtr<EngineLayer> pushOpacity2(int alpha,
-                                        double dx,
-                                        double dy,
-                                        const fml::RefPtr<EngineLayer>& oldLayer);
-
-  void pushColorFilter(Dart_Handle layer_handle,
-                       const ColorFilter* color_filter,
-                       const fml::RefPtr<EngineLayer>& oldLayer);
-
-  fml::RefPtr<EngineLayer> pushColorFilter2(const ColorFilter* color_filter,
-                                            const fml::RefPtr<EngineLayer>& oldLayer);
-
-  void pushImageFilter(Dart_Handle layer_handle,
-                       const ImageFilter* image_filter,
-                       double dx,
-                       double dy,
-                       const fml::RefPtr<EngineLayer>& oldLayer);
-
-  fml::RefPtr<EngineLayer> pushImageFilter2(const ImageFilter* image_filter,
-                                           double dx,
-                                           double dy,
-                                           const fml::RefPtr<EngineLayer>& oldLayer);
-
-  void pushBackdropFilter(Dart_Handle layer_handle,
-                          ImageFilter* filter,
-                          int blendMode,
-                          const fml::RefPtr<EngineLayer>& oldLayer);
-
-  fml::RefPtr<EngineLayer> pushBackdropFilter2(ImageFilter* filter,
-                                               int blendMode,
-                                               const fml::RefPtr<EngineLayer>& oldLayer);
-
-  void pushShaderMask(Dart_Handle layer_handle,
-                      Shader* shader,
-                      double maskRectLeft,
-                      double maskRectRight,
-                      double maskRectTop,
-                      double maskRectBottom,
-                      int blendMode,
-                      int filterQualityIndex,
-                      const fml::RefPtr<EngineLayer>& oldLayer);
-
-  fml::RefPtr<EngineLayer> pushShaderMask2(Shader* shader,
-                                           double maskRectLeft,
-                                           double maskRectRight,
-                                           double maskRectTop,
-                                           double maskRectBottom,
-                                           int blendMode,
-                                           int filterQualityIndex,
-                                           const fml::RefPtr<EngineLayer>& oldLayer);
+  fml::RefPtr<EngineLayer> pushShaderMask(
+      Shader* shader,
+      double maskRectLeft,
+      double maskRectRight,
+      double maskRectTop,
+      double maskRectBottom,
+      int blendMode,
+      int filterQualityIndex,
+      const fml::RefPtr<EngineLayer>& oldLayer);
 
   void addRetained(const fml::RefPtr<EngineLayer>& retainedLayer);
 
@@ -163,45 +104,28 @@ class SceneBuilder : public RefCountedDartWrappable<SceneBuilder> {
                              double top,
                              double bottom);
 
-  void addPicture(double dx, double dy, Picture* picture, int hints);
-  
-  void addPicture2(const ::keels::Offset& offset,
-                   Picture* picture,
-                   bool isComplexHint = false,
-                   bool willChangeHint = false);
+  void addPicture(const ::keels::Offset& offset,
+                  Picture* picture,
+                  bool isComplexHint = false,
+                  bool willChangeHint = false);
 
-  void addTexture(double dx,
-                  double dy,
-                  double width,
-                  double height,
-                  int64_t textureId,
-                  bool freeze,
-                  int filterQuality);
+  void addTexture(int64_t textureId,
+                  const ::keels::Offset& offset = ::keels::Offset::zero,
+                  double width = 0.0,
+                  double height = 0.0,
+                  bool freeze = false,
+                  int filterQualityIndex = 1);
 
-  // TODO FilterQuality depends on painting.FilterQuality
-  // void addTexture2(int64_t textureId,
-  //                  const ::keels::Offset &offset = ::Keels::Offset::zero,
-  //                  double width = 0.0,
-  //                  double height = 0.0,
-  //                  bool freeze = false);
-
-  void addPlatformView(double dx,
-                       double dy,
-                       double width,
-                       double height,
-                       int64_t viewId);
-
-  void addPlatformView2(int64_t viewId,
-                        const ::keels::Offset &offset = ::keels::Offset::zero,
-                        double width = 0.0,
-                        double height = 0.0);
+  void addPlatformView(int64_t viewId,
+                       const ::keels::Offset& offset = ::keels::Offset::zero,
+                       double width = 0.0,
+                       double height = 0.0);
 
   void setRasterizerTracingThreshold(uint32_t frameInterval);
   void setCheckerboardRasterCacheImages(bool checkerboard);
   void setCheckerboardOffscreenLayers(bool checkerboard);
 
-  void build(Dart_Handle scene_handle);
-  fml::RefPtr<Scene> build2();
+  fml::RefPtr<Scene> build();
 
   const std::vector<std::shared_ptr<ContainerLayer>>& layer_stack() {
     return layer_stack_;

@@ -48,12 +48,42 @@ public:
         return this->duration_ >= other.duration_;
     }
 
+    bool isValid() const {
+        return duration_ >= 0;
+    }
+
     std::string toString() const {
         return "Duration(" + std::to_string(duration_) + " microseconds)";
     }
 
     static Duration Zero() {
         return Duration(0);
+    }
+
+    static Duration OneDay() { return Duration(24 * 60 * 60 * 1000000LL); }
+
+    static Duration OneHour() { return Duration(60 * 60 * 1000000LL); }
+
+    static Duration OneMinute() { return Duration(60 * 1000000LL); }
+
+    static Duration Now() {
+        return Duration(std::chrono::duration_cast<std::chrono::microseconds>(
+                            std::chrono::system_clock::now().time_since_epoch())
+                            .count());
+    }
+
+    static Duration FromMilliseconds(int64_t milliseconds) {
+        return Duration(milliseconds * 1000LL);
+    }
+    static Duration FromSeconds(int64_t seconds) {
+        return Duration(seconds * 1000000LL);
+    }
+    static Duration FromMinutes(int64_t minutes) {
+        return Duration(minutes * 60 * 1000000LL);
+    }
+
+    static Duration Invalid() {
+        return Duration(-1);
     }
 
 private:

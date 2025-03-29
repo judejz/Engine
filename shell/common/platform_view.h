@@ -25,7 +25,6 @@
 #include "flutter/shell/common/platform_message_handler.h"
 #include "flutter/shell/common/pointer_data_dispatcher.h"
 #include "flutter/shell/common/vsync_waiter.h"
-#include "flutter/lib/widgets/gesture_detector.h"
 #include "third_party/skia/include/gpu/GrDirectContext.h"
 
 namespace impeller {
@@ -866,9 +865,6 @@ class PlatformView {
   ///
   virtual double GetScaledFontSize(double unscaled_font_size,
                                    int configuration_id) const;
-  virtual void SetGestureDetector(std::shared_ptr<keels::GestureDetector> detector) {
-        gesture_detector_ = detector;
-  }
  protected:
   // This is the only method called on the raster task runner.
   virtual std::unique_ptr<Surface> CreateRenderingSurface();
@@ -880,7 +876,6 @@ class PlatformView {
 
  private:
   FML_DISALLOW_COPY_AND_ASSIGN(PlatformView);
-  std::shared_ptr<keels::GestureDetector> gesture_detector_;
 };
 
 }  // namespace flutter

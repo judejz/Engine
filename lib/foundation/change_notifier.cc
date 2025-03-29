@@ -1,4 +1,4 @@
-#include "change_notifier.h"
+#include "flutter/lib/foundation/change_notifier.h"
 
 namespace keels {
     const std::string flutterFoundationLibrary = "package:flutter/foundation.dart";
@@ -38,7 +38,7 @@ namespace keels {
 
     void ChangeNotifier::maybeDispatchObjectCreation(const std::shared_ptr<ChangeNotifier>& object) {
         if (kFlutterMemoryAllocationsEnabled && object && !object->creationDispatched_) {
-            FlutterMemoryAllocations<ChangeNotifier>::getInstance()->dispatchObjectCreated(
+            FlutterMemoryAllocations::getInstance()->dispatchObjectCreated(
                 flutterFoundationLibrary,
                 "ChangeNotifier",
                 *object
@@ -48,10 +48,10 @@ namespace keels {
     }
 
     void ChangeNotifier::addListener(const std::shared_ptr<VoidCallback>& listener) {
-        assert(ChangeNotifier::debugAssertNotDisposed(std::make_shared<ChangeNotifier>(*this)));
+        assert(ChangeNotifier::debugAssertNotDisposed(shared_from_this()));
 
         if (kFlutterMemoryAllocationsEnabled) {
-            maybeDispatchObjectCreation(std::make_shared<ChangeNotifier>(*this));
+            maybeDispatchObjectCreation(shared_from_this());
         }
 
         if (count_ == static_cast<int64_t>(listeners_.size())) {
@@ -108,7 +108,7 @@ namespace keels {
     }
 
     void ChangeNotifier::dispose() {
-        assert(ChangeNotifier::debugAssertNotDisposed(std::make_shared<ChangeNotifier>(*this)));
+        assert(ChangeNotifier::debugAssertNotDisposed(shared_from_this()));
 
         assert([&](){
             bool result = notificationCallStackDepth_ == 0;
@@ -127,7 +127,7 @@ namespace keels {
         }());
 
         if(kFlutterMemoryAllocationsEnabled && creationDispatched_) {
-            FlutterMemoryAllocations<ChangeNotifier>::getInstance()->dispatchObjectDisposed(*this);
+            FlutterMemoryAllocations::getInstance()->dispatchObjectDisposed(*this);
         }
 
         listeners_ = emptyListeners_;
@@ -135,7 +135,7 @@ namespace keels {
     }
 
     void ChangeNotifier::notifyListeners() {
-        assert(ChangeNotifier::debugAssertNotDisposed(std::make_shared<ChangeNotifier>(*this)));
+        assert(ChangeNotifier::debugAssertNotDisposed(shared_from_this()));
         if (count_ == 0) {
             return;
         }

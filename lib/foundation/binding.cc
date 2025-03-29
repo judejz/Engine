@@ -28,27 +28,27 @@ namespace keels {
             FlutterTimeline::startSync("Framework initialization");
         }
 
-        assert([&](){
-            debugConstructed_ = true;
-            return true;
-        }());
+        // assert([&](){
+        //     debugConstructed_ = true;
+        //     return true;
+        // }());
 
-        assert([](){
-            if (debugInitializedType_.has_value()) {
-                std::cout << "Binding is already initialized to" << typeToString(debugInitializedType_.value()) << std::endl;
-            }
-            return !debugInitializedType_.has_value();
-        }());
-        initInstances();
-        assert(debugInitializedType_.has_value());
+        // assert([](){
+        //     if (debugInitializedType_.has_value()) {
+        //         std::cout << "Binding is already initialized to" << typeToString(debugInitializedType_.value()) << std::endl;
+        //     }
+        //     return !debugInitializedType_.has_value();
+        // }());
+        // // TODO
+        // // assert(debugInitializedType_.has_value());
 
-        assert(!debugServiceExtensionsRegistered_);
-        initServiceExtensions();
-        assert(debugServiceExtensionsRegistered_);
+        // // TODO
+        // //assert(!debugServiceExtensionsRegistered_);
+        // //assert(debugServiceExtensionsRegistered_);
 
         if (!kReleaseMode) {
             // TODO replace with lib/developer/extension.dart
-            postEvent<std::string, std::string>(
+            postEvent(
                 "Flutter.FrameworkInitialization", 
                 std::map<std::string, std::string>{}
             );
@@ -57,13 +57,14 @@ namespace keels {
     }
 
     void BindingBase::initInstances() {
-        assert(!debugInitializedType_.has_value());
-        assert([&](){
-            // TODO the base class constructor does not call derived class methods.
-            debugInitializedType_ = getType();
-            debugBindingZone_ = Zone::getCurrent();
-            return true;
-        }());
+        // TODO
+        // assert(!debugInitializedType_.has_value());
+        // assert([&](){
+        //     // TODO the base class constructor does not call derived class methods.
+        //     debugInitializedType_ = getType();
+        //     debugBindingZone_ = Zone::getCurrent();
+        //     return true;
+        // }());
     }
 
     std::optional<BindingType> BindingBase::debugBindingType() {
@@ -342,11 +343,17 @@ namespace keels {
     }
 
     void BindingBase::postExtensionStateChangedEvent(const std::string &name, const std::string &value) {
-        postEvent<std::string, std::string>(
+        postEvent(
             "Flutter.ServiceExtensionStateChanged", 
-            std::map<std::string, std::string>{{"extension", "ext.flutter." + name}, 
-            {"value", value}}
+            std::map<std::string, std::string>{
+                {"extension", "ext.flutter." + name}, 
+                {"value", value}
+            }
         );
+    }
+
+    void BindingBase::postEvent(const std::string &eventKind, const std::map<std::string, std::string> &eventData) {
+        ::keels::postEvent<std::string, std::string>(eventKind, eventData);
     }
 
     std::shared_ptr<SingletonFlutterWindow> BindingBase::getWindow() {

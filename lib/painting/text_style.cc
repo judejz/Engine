@@ -1,7 +1,14 @@
 #include "text_style.h"
 #include <algorithm>
+#include <cassert>
+#include <iomanip>
+#include <iostream>
+#include <optional>
+#include <sstream>
+#include <string>
+#include "flutter/lib/foundation/object.h"
 namespace keels {
-TextStyle::TextStyle(bool inherit,
+TextStyle::TextStyle(std::optional<bool> inherit,
                      std::optional<Color> color,
                      std::optional<Color> backgroundColor,
                      std::optional<double> fontSize,
@@ -54,10 +61,8 @@ TextStyle::TextStyle(bool inherit,
       package(package),
       overflow(overflow) {
   if (package.has_value()) {
-    this->fontFamily = "packages/" + package.value() + "/" +
-                       (fontFamily.has_value() ? fontFamily.value() : "");
-  } else {
-    this->fontFamily = fontFamily.value_or("");
+    this->fontFamily =
+        "packages/" + package.value() + "/" + fontFamily.value_or("");
   }
 
   assert(!(color.has_value() && foreground.has_value()) &&
@@ -67,7 +72,7 @@ TextStyle::TextStyle(bool inherit,
 }
 
 // Getters
-bool TextStyle::getInherit() const {
+std::optional<bool> TextStyle::getInherit() const {
   return inherit;
 }
 std::optional<Color> TextStyle::getColor() const {
@@ -105,6 +110,10 @@ std::optional<Locale> TextStyle::getLocale() const {
   return locale;
 }
 std::optional<std::string> TextStyle::getFontFamily() const {
+  return fontFamily;
+}
+
+std::optional<std::string> TextStyle::_getFontFamily() const {
   if (package) {
     const std::string fontFamilyPrefix = "packages/" + *package + "/";
     assert(!fontFamily || fontFamily->find(fontFamilyPrefix) == 0);
@@ -114,10 +123,28 @@ std::optional<std::string> TextStyle::getFontFamily() const {
   }
   return fontFamily;
 }
-std::optional<std::vector<std::string>> TextStyle::getFontFamilyFallback()
+
+std::optional<std::vector<std::string>> TextStyle::_getFontFamilyFallback()
     const {
   return fontFamilyFallback;
 }
+
+std::optional<std::vector<std::string>> TextStyle::getFontFamilyFallback()
+    const {
+  if (!package) {
+    return fontFamilyFallback;
+  }
+  if (fontFamilyFallback) {
+    std::vector<std::string> modifiedFontFamily;
+    const std::string prefix = "packages/" + *package + "/";
+    for (const auto& str : fontFamilyFallback.value()) {
+      modifiedFontFamily.push_back(prefix + str);
+    }
+    return std::move(modifiedFontFamily);
+  }
+  return std::nullopt;
+}
+
 std::optional<TextDecoration> TextStyle::getDecoration() const {
   return decoration;
 }
@@ -299,51 +326,60 @@ TextStyle TextStyle::copyWith(
     std::optional<std::vector<std::string>> fontFamilyFallback,
     std::optional<std::string> package,
     std::optional<TextOverflow> overflow) const {
-  assert(!(color.has_value() && foreground.has_value()));
-  assert(!(backgroundColor.has_value() && background.has_value()));
-  std::optional<std::string> newDebugLabel;
-  if (debugLabel.has_value()) {
-    newDebugLabel = debugLabel;
-  } else if (this->debugLabel.has_value()) {
-    newDebugLabel = this->debugLabel.value() + ".copyWith";
-  }
+  assert(!(color.has_value() && foreground.has_value()) &&
+         "Font color and foreground cannot both be provided");
+  assert(!(backgroundColor.has_value() && background.has_value()) &&
+         "Background color and background paint cannot both be provided");
+
+  std::optional<std::string> newDebugLabel = std::nullopt;
+  assert([](std::optional<std::string>& newDebugLabel,
+            std::optional<std::string> debugLabel,
+            std::optional<std::string> this_debugLabel) -> bool {
+    if (debugLabel.has_value()) {
+      newDebugLabel = debugLabel;
+    } else if (this_debugLabel.has_value()) {
+      newDebugLabel = "(" + this_debugLabel.value() + ").copyWith";
+    } else {
+      newDebugLabel = std::nullopt;
+    }
+    return true;
+  }(newDebugLabel, debugLabel, this->debugLabel));
 
   return TextStyle(
-      inherit.value_or(this->inherit),
-      color.value_or(this->color.value_or(Color(0, 0, 0, 0))),
-      backgroundColor.value_or(
-          this->backgroundColor.value_or(Color(0, 0, 0, 0))),
-      fontSize.value_or(this->fontSize.value_or(12.0)),
-      fontWeight.value_or(this->fontWeight.value_or(FontWeight::w400)),
-      fontStyle.value_or(this->fontStyle.value_or(FontStyle::NORMAL)),
-      letterSpacing.value_or(this->letterSpacing.value_or(0.0)),
-      wordSpacing.value_or(this->wordSpacing.value_or(0.0)),
-      textBaseline.value_or(
-          this->textBaseline.value_or(TextBaseline::ALPHABETIC)),
-      height.value_or(this->height.value_or(1.0)),
-      leadingDistribution.value_or(this->leadingDistribution.value_or(
-          TextLeadingDistribution::PROPORTIONAL)),
-      locale.value_or(this->locale.value_or(Locale("en", std::nullopt))),
-      foreground.value_or(this->foreground.value_or(Paint())),
-      background.value_or(this->background.value_or(Paint())),
-      shadows.value_or(this->shadows.value_or(std::vector<UIShadow>{})),
-      fontFeatures.value_or(
-          this->fontFeatures.value_or(std::vector<FontFeature>())),
-      fontVariations.value_or(
-          this->fontVariations.value_or(std::vector<FontVariation>())),
-      decoration.value_or(
-          this->decoration.value_or(TextDecoration(TextDecoration::none))),
-      decorationColor.value_or(
-          this->decorationColor.value_or(Color(0, 0, 0, 0))),
-      decorationStyle.value_or(
-          this->decorationStyle.value_or(TextDecorationStyle::SOLID)),
-      decorationThickness.value_or(this->decorationThickness.value_or(1.0)),
-      debugLabel.value_or(this->debugLabel.value_or("")),
-      fontFamily.value_or(this->fontFamily.value_or("")),
-      fontFamilyFallback.value_or(
-          this->fontFamilyFallback.value_or(std::vector<std::string>())),
-      package.value_or(this->package.value_or("")),
-      overflow.value_or(this->overflow.value_or(TextOverflow::CLIP)));
+      inherit.has_value() ? inherit : this->inherit,
+      (foreground.has_value() || this->foreground.has_value())
+          ? std::nullopt
+          : (color.has_value() ? color : this->color),
+      (background.has_value() || this->background.has_value())
+          ? std::nullopt
+          : (backgroundColor.has_value() ? backgroundColor
+                                         : this->backgroundColor),
+      fontSize.has_value() ? fontSize : this->fontSize,
+      fontWeight.has_value() ? fontWeight : this->fontWeight,
+      fontStyle.has_value() ? fontStyle : this->fontStyle,
+      letterSpacing.has_value() ? letterSpacing : this->letterSpacing,
+      wordSpacing.has_value() ? wordSpacing : this->wordSpacing,
+      textBaseline.has_value() ? textBaseline : this->textBaseline,
+      height.has_value() ? height : this->height,
+      leadingDistribution.has_value() ? leadingDistribution
+                                      : this->leadingDistribution,
+      locale.has_value() ? locale : this->locale,
+      foreground.has_value() ? foreground : this->foreground,
+      background.has_value() ? background : this->background,
+      shadows.has_value() ? shadows : this->shadows,
+      fontFeatures.has_value() ? fontFeatures : this->fontFeatures,
+      fontVariations.has_value() ? fontVariations : this->fontVariations,
+      decoration.has_value() ? decoration : this->decoration,
+      decorationColor.has_value() ? decorationColor : this->decorationColor,
+      decorationStyle.has_value() ? decorationStyle : this->decorationStyle,
+      decorationThickness.has_value() ? decorationThickness
+                                      : this->decorationThickness,
+      newDebugLabel,
+      fontFamily.has_value() ? fontFamily : this->_getFontFamily(),
+      fontFamilyFallback.has_value() ? fontFamilyFallback
+                                     : this->_getFontFamilyFallback(),
+      package.has_value() ? package : this->getPackage(),
+      overflow.has_value() ? overflow : this->overflow);
 }
 
 TextStyle TextStyle::apply(
@@ -374,52 +410,51 @@ TextStyle TextStyle::apply(
     std::optional<std::vector<FontVariation>> fontVariations,
     std::optional<std::string> package,
     std::optional<TextOverflow> overflow) const {
-  assert(!(fontSize && (fontSizeFactor != 1.0 || fontSizeDelta != 0.0)) &&
-         "FontSize is already set, cannot apply factor or delta.");
-  assert(!(fontWeight && fontWeightDelta != 0) &&
-         "FontWeight is already set, cannot apply delta.");
-  assert(!(letterSpacing &&
-           (letterSpacingFactor != 1.0 || letterSpacingDelta != 0.0)) &&
-         "LetterSpacing is already set, cannot apply factor or delta.");
-  assert(
-      !(wordSpacing && (wordSpacingFactor != 1.0 || wordSpacingDelta != 0.0)) &&
-      "WordSpacing is already set, cannot apply factor or delta.");
-  assert(!(decorationThickness && (decorationThicknessFactor != 1.0 ||
-                                   decorationThicknessDelta != 0.0)) &&
-         "DecorationThickness is already set, cannot apply factor or delta.");
+  assert(fontSize || (fontSizeFactor == 1.0 && fontSizeDelta == 0.0));
+  assert(fontWeight || fontWeightDelta == 0.0);
+  assert(letterSpacing ||
+         (letterSpacingFactor == 1.0 && letterSpacingDelta == 0.0));
+  assert(wordSpacing || (wordSpacingFactor == 1.0 && wordSpacingDelta == 0.0));
+  assert(decorationThickness ||
+         (decorationThicknessFactor == 1.0 && decorationThicknessDelta == 0.0));
 
   std::optional<std::string> modifiedDebugLabel;
   if (debugLabel) {
-    modifiedDebugLabel = *debugLabel + ".apply";
+    modifiedDebugLabel = "(" + *debugLabel + ").apply";
   }
 
   return TextStyle(
-      inherit, foreground ? std::nullopt : (color ? color : this->color),
-      background ? std::nullopt
-                 : (backgroundColor ? backgroundColor : this->backgroundColor),
-      fontSize ? std::nullopt
-               : std::optional<double>(
-                     fontSizeFactor * (this->fontSize ? *this->fontSize : 1.0) +
-                     fontSizeDelta),
-      !fontWeight.has_value() ? std::nullopt
-                 : std::make_optional<FontWeight>(FontWeight::values[std::clamp<int64_t>(fontWeight.value().getIndex() + fontWeightDelta, 0, static_cast<int64_t>(FontWeight::values.size() - 1))]),
+      inherit, !foreground ? (color ? color : this->color) : std::nullopt,
+      !background ? (backgroundColor ? backgroundColor : this->backgroundColor)
+                  : std::nullopt,
+      !fontSize
+          ? std::nullopt
+          : std::optional<double>(fontSizeFactor *
+                                      (this->fontSize ? *this->fontSize : 1.0) +
+                                  fontSizeDelta),
+      !fontWeight
+          ? std::nullopt
+          : std::make_optional<FontWeight>(
+                FontWeight::values[std::clamp<int64_t>(
+                    fontWeight.value().getIndex() + fontWeightDelta, 0,
+                    static_cast<int64_t>(FontWeight::values.size() - 1))]),
       fontStyle ? fontStyle : this->fontStyle,
-      letterSpacing
+      !letterSpacing
           ? std::nullopt
           : std::optional<double>(
                 letterSpacingFactor *
                     (this->letterSpacing ? *this->letterSpacing : 0.0) +
                 letterSpacingDelta),
-      wordSpacing ? std::nullopt
-                  : std::optional<double>(
-                        wordSpacingFactor *
-                            (this->wordSpacing ? *this->wordSpacing : 0.0) +
-                        wordSpacingDelta),
+      !wordSpacing ? std::nullopt
+                   : std::optional<double>(
+                         wordSpacingFactor *
+                             (this->wordSpacing ? *this->wordSpacing : 0.0) +
+                         wordSpacingDelta),
       textBaseline ? textBaseline : this->textBaseline,
-      height ? std::nullopt
-             : std::optional<double>(heightFactor *
-                                         (this->height ? *this->height : 1.0) +
-                                     heightDelta),
+      !height ? std::nullopt
+              : std::optional<double>(heightFactor *
+                                          (this->height ? *this->height : 1.0) +
+                                      heightDelta),
       leadingDistribution ? leadingDistribution : this->leadingDistribution,
       locale ? locale : this->locale, foreground, background,
       shadows ? shadows : this->shadows,
@@ -428,16 +463,16 @@ TextStyle TextStyle::apply(
       decoration ? decoration : this->decoration,
       decorationColor ? decorationColor : this->decorationColor,
       decorationStyle ? decorationStyle : this->decorationStyle,
-      decorationThickness
+      !decorationThickness
           ? std::nullopt
           : std::optional<double>(decorationThicknessFactor *
                                       (this->decorationThickness
                                            ? *this->decorationThickness
                                            : 1.0) +
                                   decorationThicknessDelta),
-      modifiedDebugLabel ? *modifiedDebugLabel : "",
-      fontFamily ? fontFamily : this->fontFamily,
-      fontFamilyFallback ? fontFamilyFallback : this->fontFamilyFallback,
+      modifiedDebugLabel,
+      fontFamily ? fontFamily : this->_getFontFamily(),
+      fontFamilyFallback ? fontFamilyFallback : this->_getFontFamilyFallback(),
       package ? package : this->package, overflow ? overflow : this->overflow);
 }
 
@@ -453,7 +488,8 @@ TextStyle TextStyle::merge(const std::optional<TextStyle>& other) const {
   assert([&]() {
     if (other->debugLabel || debugLabel) {
       mergedDebugLabel =
-          (debugLabel ? *debugLabel : "_kDefaultDebugLabel") + ".merge(" +
+          "(" + (debugLabel ? *debugLabel : "_kDefaultDebugLabel") +
+          ").merge(" +
           (other->debugLabel ? *other->debugLabel : "_kDefaultDebugLabel") +
           ")";
     }
@@ -468,7 +504,7 @@ TextStyle TextStyle::merge(const std::optional<TextStyle>& other) const {
       other->foreground, other->background, other->shadows, other->fontFeatures,
       other->fontVariations, other->decoration, other->decorationColor,
       other->decorationStyle, other->decorationThickness, mergedDebugLabel,
-      other->fontFamily, other->fontFamilyFallback, other->package,
+      other->_getFontFamily(), other->_getFontFamilyFallback(), other->package,
       other->overflow);
 }
 
@@ -550,10 +586,18 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
     return a;
   }
 
-  std::string lerpDebugLabel =
-      "lerp(" + (a ? a->debugLabel.value_or("default") : "default") + " ⎯" +
-      std::to_string(t) + "→ " +
-      (b ? b->debugLabel.value_or("default") : "default") + ")";
+  std::optional<std::string> lerpDebugLabel;
+
+  assert([&]() {
+    std::ostringstream oss;
+    oss << "lerp("
+        << (a ? (a->debugLabel ? *a->debugLabel : "unknown") : "unknown")
+        << " ⎯" << std::fixed << std::setprecision(1) << t << "→ "
+        << (b ? (b->debugLabel ? *b->debugLabel : "unknown") : "unknown")
+        << ")";
+    lerpDebugLabel = oss.str();
+    return true;
+  }());
 
   if (!a) {
     assert(b.has_value());
@@ -585,8 +629,8 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
         (t < 0.5 ? std::nullopt : b->decorationStyle),
         (t < 0.5 ? std::nullopt : b->decorationThickness),
         lerpDebugLabel,
-        (t < 0.5 ? std::nullopt : b->fontFamily),
-        (t < 0.5 ? std::nullopt : b->fontFamilyFallback),
+        (t < 0.5 ? std::nullopt : b->_getFontFamily()),
+        (t < 0.5 ? std::nullopt : b->_getFontFamilyFallback()),
         (t < 0.5 ? std::nullopt : b->package),
         (t < 0.5 ? std::nullopt : b->overflow)};
   }
@@ -620,14 +664,18 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
         (t < 0.5) ? a->decorationStyle : std::nullopt,
         (t < 0.5) ? a->decorationThickness : std::nullopt,
         lerpDebugLabel,
-        (t < 0.5) ? a->fontFamily : std::nullopt,
-        (t < 0.5) ? a->fontFamilyFallback : std::nullopt,
+        (t < 0.5) ? a->_getFontFamily() : std::nullopt,
+        (t < 0.5) ? a->_getFontFamilyFallback() : std::nullopt,
         (t < 0.5) ? a->package : std::nullopt,
         (t < 0.5) ? a->overflow : std::nullopt,
     };
   }
 
-  if (a->inherit != b->inherit) {
+  assert([&]() {
+    if (a->inherit == b->inherit) {
+      return true;
+    }
+
     std::vector<std::string> nullFields;
     if (!a->foreground && !b->foreground && !a->color && !b->color) {
       nullFields.push_back("color");
@@ -655,109 +703,171 @@ std::optional<TextStyle> TextStyle::lerp(const std::optional<TextStyle>& a,
       nullFields.push_back("decorationThickness");
     }
 
-    if (!nullFields.empty()) {
-      std::string errorMessage =
-          "Failed to interpolate TextStyle with different inherit "
-          "values.\n"
-          "The TextStyles being interpolated were: " +
-          (a ? a->debugLabel.value_or("default") : "default") + " and " +
-          (b ? b->debugLabel.value_or("default") : "default") +
-          "\n"
-          "The following fields are unspecified in both TextStyles:\n" +
-          "";
-      for (const auto& field : nullFields) {
-        errorMessage += "\"" + field + "\", ";
-      }
-      errorMessage.resize(errorMessage.size() - 2);
-      errorMessage +=
-          "\nWhen \"inherit\" changes during the transition, these "
-          "fields may "
-          "observe abrupt value changes as a result, causing \"jump\"s "
-          "in the "
-          "transition.\n"
-          "In general, TextStyle.lerp only works well when both "
-          "TextStyles have "
-          "the same \"inherit\" value, and specify the same fields.\n"
-          "If the TextStyles were directly created by you, consider "
-          "bringing "
-          "them to parity to ensure a smooth transition.\n"
-          "If one of the TextStyles being lerped is significantly more "
-          "elaborate "
-          "than the other, and has \"inherit\" set to false, it is often "
-          "because "
-          "it is merged with another TextStyle before being lerped. "
-          "Comparing "
-          "the \"debugLabel\"s of the two TextStyles may help identify "
-          "if that was "
-          "the case.\n"
-          "For example, you may see this error message when trying to "
-          "lerp "
-          "between \"ThemeData()\" and \"Theme.of(context)\". This is "
-          "because "
-          "TextStyles from \"Theme.of(context)\" are merged with "
-          "TextStyles from "
-          "another theme and thus are more elaborate than the TextStyles "
-          "from "
-          "\"ThemeData()\" (which is reflected in their \"debugLabel\"s "
-          "-- "
-          "TextStyles from \"Theme.of(context)\" should have labels in "
-          "the form of "
-          "\"(<A TextStyle>).merge(<Another TextStyle>)\"). It is "
-          "recommended to "
-          "only lerp ThemeData with matching TextStyles.";
-
-      // TODO
-      // throw std::runtime_error(errorMessage);
+    if (nullFields.empty()) {
+      return true;
     }
-  }
+    std::string errorMessage =
+        "Failed to interpolate TextStyle with different inherit "
+        "values.\n"
+        "The TextStyles being interpolated were: " +
+        (a ? a->debugLabel.value_or("default") : "default") + " and " +
+        (b ? b->debugLabel.value_or("default") : "default") +
+        "\n"
+        "The following fields are unspecified in both TextStyles:\n" +
+        "";
+    for (const auto& field : nullFields) {
+      errorMessage += "\"" + field + "\", ";
+    }
+    errorMessage.resize(errorMessage.size() - 2);
+    errorMessage +=
+        "\nWhen \"inherit\" changes during the transition, these "
+        "fields may "
+        "observe abrupt value changes as a result, causing \"jump\"s "
+        "in the "
+        "transition.\n"
+        "In general, TextStyle.lerp only works well when both "
+        "TextStyles have "
+        "the same \"inherit\" value, and specify the same fields.\n"
+        "If the TextStyles were directly created by you, consider "
+        "bringing "
+        "them to parity to ensure a smooth transition.\n"
+        "If one of the TextStyles being lerped is significantly more "
+        "elaborate "
+        "than the other, and has \"inherit\" set to false, it is often "
+        "because "
+        "it is merged with another TextStyle before being lerped. "
+        "Comparing "
+        "the \"debugLabel\"s of the two TextStyles may help identify "
+        "if that was "
+        "the case.\n"
+        "For example, you may see this error message when trying to "
+        "lerp "
+        "between \"ThemeData()\" and \"Theme.of(context)\". This is "
+        "because "
+        "TextStyles from \"Theme.of(context)\" are merged with "
+        "TextStyles from "
+        "another theme and thus are more elaborate than the TextStyles "
+        "from "
+        "\"ThemeData()\" (which is reflected in their \"debugLabel\"s "
+        "-- "
+        "TextStyles from \"Theme.of(context)\" should have labels in "
+        "the form of "
+        "\"(<A TextStyle>).merge(<Another TextStyle>)\"). It is "
+        "recommended to "
+        "only lerp ThemeData with matching TextStyles.";
+    return true;
+    // TODO
+    // throw std::runtime_error(errorMessage);
+  }());
+
+  const Color* aColor = (a->color.has_value()) ? &(a->color.value()) : nullptr;
+  const Color* bColor = (b->color.has_value()) ? &(b->color.value()) : nullptr;
+  std::optional<Color> colorValue = (!a->foreground && !b->foreground)
+                                        ? Color::lerp(aColor, bColor, t)
+                                        : std::nullopt;
+
+  const Color* aBackgroundColor = (a->backgroundColor.has_value())
+                                      ? &(a->backgroundColor.value())
+                                      : nullptr;
+  const Color* bBackgroundColor = (b->backgroundColor.has_value())
+                                      ? &(b->backgroundColor.value())
+                                      : nullptr;
+  std::optional<Color> backgroundColorValue =
+      (!a->background && !b->background)
+          ? Color::lerp(aBackgroundColor, bBackgroundColor, t)
+          : std::nullopt;
+
+  const FontWeight* aFontWeightValue =
+      (a->fontWeight.has_value()) ? &a->fontWeight.value() : nullptr;
+  const FontWeight* bFontWeightValue =
+      (b->fontWeight.has_value()) ? &b->fontWeight.value() : nullptr;
+  std::optional<FontWeight> fontWeightValue =
+      FontWeight::lerp(aFontWeightValue, bFontWeightValue, t);
+
+  std::shared_ptr<Color> aColorPtr =
+      (a->color.has_value()) ? std::make_shared<Color>(a->color.value())
+                             : nullptr;
+  std::shared_ptr<Color> bColorPtr =
+      (b->color.has_value()) ? std::make_shared<Color>(b->color.value())
+                             : nullptr;
+  std::shared_ptr<Paint> aForePaint = std::make_shared<Paint>();
+  aForePaint->setColor(aColorPtr);
+  std::shared_ptr<Paint> bForePaint = std::make_shared<Paint>();
+  bForePaint->setColor(bColorPtr);
+  std::optional<Paint> tmpForegroudValue =
+      (t < 0.5) ? ((a->foreground.has_value()) ? a->foreground : *aForePaint)
+                : ((b->foreground.has_value()) ? b->foreground : *bForePaint);
+  std::optional<Paint> foregroundValue =
+      (a->foreground.has_value() || b->foreground.has_value())
+          ? tmpForegroudValue
+          : std::nullopt;
+
+  std::shared_ptr<Color> aBackgroudColorPtr =
+      (a->backgroundColor.has_value())
+          ? std::make_shared<Color>(a->backgroundColor.value())
+          : nullptr;
+  std::shared_ptr<Color> bBackgroudColorPtr =
+      (b->backgroundColor.has_value())
+          ? std::make_shared<Color>(b->backgroundColor.value())
+          : nullptr;
+  std::shared_ptr<Paint> aBackgroudPaint = std::make_shared<Paint>();
+  aBackgroudPaint->setColor(aBackgroudColorPtr);
+  std::shared_ptr<Paint> bBackgroudPaint = std::make_shared<Paint>();
+  bBackgroudPaint->setColor(bBackgroudColorPtr);
+  std::optional<Paint> tmpBackgroudValue =
+      (t < 0.5)
+          ? ((a->background.has_value()) ? a->background : (*aBackgroudPaint))
+          : ((b->background.has_value()) ? b->background : (*bBackgroudPaint));
+  std::optional<Paint> backgroundValue =
+      (a->background.has_value() || b->background.has_value())
+          ? tmpBackgroudValue
+          : std::nullopt;
+
+  const Color* aDecorationColor = (a->decorationColor.has_value())
+                                      ? &(a->decorationColor.value())
+                                      : nullptr;
+  const Color* bDecorationColor = (b->decorationColor.has_value())
+                                      ? &(b->decorationColor.value())
+                                      : nullptr;
 
   return TextStyle{
       (t < 0.5) ? a->inherit : b->inherit,
-      (!a->foreground && !b->foreground && a->color.has_value() &&
-       b->color.has_value())
-          ? Color::lerp(&a->color.value(), &b->color.value(), t)
-          : std::nullopt,
-      (!a->background && !b->background && a->backgroundColor.has_value() &&
-       b->backgroundColor.has_value())
-          ? Color::lerp(&a->backgroundColor.value(),
-                        &b->backgroundColor.value(), t)
-          : std::nullopt,
-      lerpDouble(a->fontSize.value_or(b->fontSize.value()),
-                 b->fontSize.value_or(a->fontSize.value()), t),
-      FontWeight::lerp(&a->fontWeight.value(), &b->fontWeight.value(), t),
+      colorValue,
+      backgroundColorValue,
+      lerpDouble(a->fontSize.value_or(b->fontSize.value_or(0.0)),
+                 b->fontSize.value_or(a->fontSize.value_or(0.0)), t),
+      fontWeightValue,
       (t < 0.5) ? a->fontStyle : b->fontStyle,
-      lerpDouble(a->letterSpacing.value_or(b->letterSpacing.value()),
-                 b->letterSpacing.value_or(a->letterSpacing.value()), t),
-      lerpDouble(a->wordSpacing.value_or(b->wordSpacing.value()),
-                 b->wordSpacing.value_or(a->wordSpacing.value()), t),
+      // TODO FIX
+      // 由于定义为std::optional<double>，导致lerp中会设置为0.0，与dart实现一致，但逻辑有差异，影响encoded
+      lerpDouble(a->letterSpacing.value_or(b->letterSpacing.value_or(0.0)),
+                 b->letterSpacing.value_or(a->letterSpacing.value_or(0.0)), t),
+      lerpDouble(a->wordSpacing.value_or(b->wordSpacing.value_or(0.0)),
+                 b->wordSpacing.value_or(a->wordSpacing.value_or(0.0)), t),
       (t < 0.5) ? a->textBaseline : b->textBaseline,
-      lerpDouble(a->height.value_or(b->height.value()),
-                 b->height.value_or(a->height.value()), t),
+      lerpDouble(a->height.value_or(b->height.value_or(0.0)),
+                 b->height.value_or(a->height.value_or(0.0)), t),
       (t < 0.5) ? a->leadingDistribution : b->leadingDistribution,
       (t < 0.5) ? a->locale : b->locale,
-      (!a->foreground && !b->foreground)
-          ? (t < 0.5 ? a->foreground : b->foreground)
-          : std::nullopt,
-      (!a->background && !b->background)
-          ? (t < 0.5 ? a->background : b->background)
-          : std::nullopt,
+      foregroundValue,
+      backgroundValue,
       (t < 0.5) ? a->shadows : b->shadows,
       (t < 0.5) ? a->fontFeatures : b->fontFeatures,
       lerpFontVariations(a->fontVariations, b->fontVariations, t),
       (t < 0.5) ? a->decoration : b->decoration,
-      Color::lerp(&a->decorationColor.value(), &b->decorationColor.value(), t),
+      Color::lerp(aDecorationColor, bDecorationColor, t),
       (t < 0.5) ? a->decorationStyle : b->decorationStyle,
       lerpDouble(
-          a->decorationThickness.value_or(b->decorationThickness.value()),
-          b->decorationThickness.value_or(a->decorationThickness.value()), t),
+          a->decorationThickness.value_or(b->decorationThickness.value_or(0.0)),
+          b->decorationThickness.value_or(a->decorationThickness.value_or(0.0)),
+          t),
       lerpDebugLabel,
-      (t < 0.5) ? a->fontFamily : b->fontFamily,
-      (t < 0.5) ? a->fontFamilyFallback : b->fontFamilyFallback,
+      (t < 0.5) ? a->_getFontFamily() : b->_getFontFamily(),
+      (t < 0.5) ? a->_getFontFamilyFallback() : b->_getFontFamilyFallback(),
       (t < 0.5) ? a->package : b->package,
       (t < 0.5) ? a->overflow : b->overflow,
   };
 }
-
 
 bool TextStyle::operator==(const TextStyle& other) const {
   return (inherit == other.inherit) && (color == other.color) &&
@@ -780,19 +890,24 @@ bool TextStyle::operator==(const TextStyle& other) const {
          (decorationStyle == other.decorationStyle) &&
          (decorationThickness == other.decorationThickness) &&
          (fontFamily == other.fontFamily) &&
-         listEquals(fontFamilyFallback, other.fontFamilyFallback) &&
+         listEquals(getFontFamilyFallback(), other.getFontFamilyFallback()) &&
          (package == other.package) && (overflow == other.overflow);
 }
 
-UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
-                                    TextScaler* textScaler) {
-  assert((std::addressof(textScaler) == std::addressof(TextScaler::noScaling) ||
-          !textScaleFactor.has_value() || textScaleFactor.value() == 1.0));
+bool TextStyle::operator!=(const TextStyle& other) const {
+  return !(*this == other);
+}
+
+UITextStyle TextStyle::getTextStyle(const TextScaler& textScaler,
+                                    double textScaleFactor) {
+  assert(
+      (std::addressof(textScaler) == std::addressof(*TextScaler::noScaling()) ||
+       textScaleFactor == 1.0));
   std::optional<double> fontSize = std::nullopt;
   if (this->fontSize) {
-    fontSize = (textScaler == TextScaler::noScaling)
-                   ? (*this->fontSize * (*textScaleFactor))
-                    : textScaler->scale(*this->fontSize);
+    fontSize = (textScaler == *TextScaler::noScaling())
+                   ? (*this->fontSize * textScaleFactor)
+                   : textScaler.scale(*this->fontSize);
   }
   std::optional<Paint> background = std::nullopt;
   if (this->background) {
@@ -811,10 +926,10 @@ UITextStyle TextStyle::getTextStyle(std::optional<double> textScaleFactor,
 
 ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<TextAlign>& textAlign,
-    const std::optional<TextDirection>& textDirection,
-    TextScaler* textScaler,
+    TextDirection textDirection,
+    std::shared_ptr<TextScaler> textScaler,
     const std::optional<std::string>& ellipsis,
-    const std::optional<int64_t>& maxLines,
+    int64_t maxLines,
     const std::optional<TextHeightBehavior>& textHeightBehavior,
     const std::optional<Locale>& locale,
     const std::optional<std::string>& fontFamily,
@@ -822,9 +937,8 @@ ParagraphStyle TextStyle::getParagraphStyle(
     const std::optional<FontWeight>& fontWeight,
     const std::optional<FontStyle>& fontStyle,
     const std::optional<double>& height,
-    const std::shared_ptr<StrutStyle> strutStyle
-) const {
-  assert(!maxLines || *maxLines > 0);
+    const std::shared_ptr<StrutStyle> strutStyle) const {
+  assert(maxLines != 0);
 
   std::optional<TextHeightBehavior> effectiveTextHeightBehavior;
   if (textHeightBehavior) {
@@ -837,31 +951,32 @@ ParagraphStyle TextStyle::getParagraphStyle(
   }
 
   std::optional<UIStrutStyle> scaledStrutStyle;
-  // if (strutStyle) {
-  //     scaledStrutStyle = UIStrutStyle{
-  //         strutStyle->fontFamily,
-  //         strutStyle->fontFamilyFallback,
-  //         strutStyle->fontSize ?
-  //         std::optional<double>{textScaler.scale(*strutStyle->fontSize)} :
-  //         std::nullopt, strutStyle->height, strutStyle->leading,
-  //         strutStyle->leadingDistribution,
-  //         strutStyle->fontWeight,
-  //         strutStyle->fontStyle,
-  //         strutStyle->forceStrutHeight};
-  // }
+  if (strutStyle) {
+    scaledStrutStyle = UIStrutStyle{
+        strutStyle->fontFamily,
+        strutStyle->fontFamilyFallback_,
+        strutStyle->fontSize ? std::optional<double>{textScaler->scale(
+                                   (strutStyle->fontSize.value_or(0.0)))}
+                             : std::nullopt,
+        strutStyle->height,
+        strutStyle->leadingDistribution,
+        strutStyle->leading,
+        strutStyle->fontWeight,
+        strutStyle->fontStyle,
+        strutStyle->forceStrutHeight};
+  }
 
   // Scale fontSize appropriately
-    double finalFontSize = textScaler->scale(
+  double finalFontSize = textScaler->scale(
       fontSize.value_or(this->fontSize.value_or(kDefaultFontSize)));
 
   return ParagraphStyle(
       textAlign, textDirection, maxLines,
-      fontFamily.value_or(this->fontFamily.value_or("")), finalFontSize,
-      height.value_or(this->height.value_or(1.0)), effectiveTextHeightBehavior,
-      fontWeight.value_or(
-          this->fontWeight.value_or(FontWeight(FontWeight::w100))),
-      fontStyle.value_or(this->fontStyle.value_or(FontStyle{})),
-      scaledStrutStyle,
+      fontFamily.has_value() ? fontFamily : this->getFontFamily(),
+      finalFontSize, height.has_value() ? height : this->height,
+      effectiveTextHeightBehavior,
+      fontWeight.has_value() ? fontWeight : this->fontWeight,
+      fontStyle.has_value() ? fontStyle : this->fontStyle, scaledStrutStyle,
       ellipsis, locale);
 }
 
@@ -882,7 +997,7 @@ RenderComparison TextStyle::compareTo(const TextStyle& other) const {
       !listEquals(shadows, other.shadows) ||
       // !listEquals(fontFeatures, other.fontFeatures) ||
       // !listEquals(fontVariations, other.fontVariations) ||
-      !listEquals(fontFamilyFallback, other.fontFamilyFallback) ||
+      !listEquals(getFontFamilyFallback(), other.getFontFamilyFallback()) ||
       overflow != other.overflow) {
     return RenderComparison::LAYOUT;
   }
@@ -907,7 +1022,7 @@ size_t TextStyle::getHashCode() const {
   if (fontFamily)
     hash_combine(fontHash, *fontFamily);
   if (fontFamilyFallback) {
-    hash_combine(fontHash, hash_all(*fontFamilyFallback));
+    hash_combine(fontHash, hash_all(*getFontFamilyFallback()));
   }
   if (package)
     hash_combine(fontHash, *package);
@@ -955,13 +1070,231 @@ size_t TextStyle::getHashCode() const {
   return hash;
 }
 
+std::string TextStyle::getType() {
+  return "TextStyle";
+}
+
 std::string TextStyle::toStringShort() const {
-  // TODO 待适配  objectRuntimeType(this, 'TextStyle');
-  return "";
+  auto sharedPtr = std::make_shared<const TextStyle>(*this);
+  return objectRuntimeType(sharedPtr, "TextStyle");
+}
+
+std::string TextStyle::toString() const {
+  std::string res = "TextStyle(";
+  std::string result = "";
+  bool hasAttributes = false;
+
+  if (color) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "color: " + color->toString() + ", ";
+  }
+  if (backgroundColor) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "backgroundColor: " + backgroundColor->toString() + ", ";
+  }
+  if (fontSize) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontSize: " + std::to_string(*fontSize) + ", ";
+  }
+  if (fontWeight) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontWeight: " + std::to_string(fontWeight->getValue()) + ", ";
+  }
+  if (fontStyle) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result +=
+        "fontStyle: " + std::to_string(static_cast<int>(*fontStyle)) + ", ";
+  }
+  if (letterSpacing) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "letterSpacing: " + std::to_string(*letterSpacing) + ", ";
+  }
+  if (wordSpacing) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "wordSpacing: " + std::to_string(*wordSpacing) + ", ";
+  }
+  if (textBaseline) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result +=
+        "textBaseline: " + textBaselineToString(textBaseline.value()) + ", ";
+  }
+  if (height) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "height: " + std::to_string(*height) + ", ";
+  }
+  if (leadingDistribution) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "leadingDistribution: " +
+              textLeadingDistributionToString(leadingDistribution.value()) +
+              ", ";
+  }
+  if (locale) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "locale: " + locale.value().toString() + ", ";
+  }
+  if (foreground) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "foreground: " + foreground->toString() + ", ";
+  }
+  if (background) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "background: " + background->toString() + ", ";
+  }
+  if (shadows) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "shadows: [";
+    for (const auto& shadow : *shadows) {
+      result += shadow.toString() + ", ";
+    }
+    result.pop_back();
+    result.pop_back();
+    result += "], ";
+  }
+  if (fontFeatures) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontFeatures: [";
+    for (const auto& feature : *fontFeatures) {
+      result += feature.toString() + ", ";
+    }
+    result.pop_back();
+    result.pop_back();
+    result += "], ";
+  }
+  if (fontVariations) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontVariations: [";
+    for (const auto& variation : *fontVariations) {
+      result += variation.toString() + ", ";
+    }
+    result.pop_back();
+    result.pop_back();
+    result += "], ";
+  }
+  if (decoration) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "decoration: " + decoration->toString() + ", ";
+  }
+  if (decorationColor) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "decorationColor: " + decorationColor.value().toString() + ", ";
+  }
+  if (decorationStyle) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "decorationStyle: " +
+              textDecorationStyleToString(decorationStyle.value()) + ", ";
+  }
+  if (decorationThickness) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result +=
+        "decorationThickness: " + std::to_string(*decorationThickness) + ", ";
+  }
+  if (debugLabel) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "debugLabel: " + *debugLabel + ", ";
+  }
+  if (fontFamily) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontFamily: " + *fontFamily + ", ";
+  }
+  if (fontFamilyFallback) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "fontFamilyFallback: [";
+    for (const auto& family : *fontFamilyFallback) {
+      result += family + ", ";
+    }
+    result.pop_back();
+    result.pop_back();
+    result += "], ";
+  }
+  if (package) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "package: " + *package + ", ";
+  }
+  if (overflow) {
+    if (!hasAttributes) {
+      hasAttributes = true;
+    }
+    result += "overflow: " + textOverflowToString(overflow.value()) + ", ";
+  }
+
+  if (hasAttributes && !result.empty()) {
+    result.pop_back();
+    result.pop_back();
+  }
+
+  std::string inheritStr = "";
+  if (inherit) {
+    bool inheritValue = inherit.value();
+    if (!inheritValue) {
+      inheritStr +=
+          "inherit: " + std::string(inheritValue ? "true" : "false") + ", ";
+      if (!hasAttributes) {
+        inheritStr += "<no style specified>";
+      }
+    } else {
+      if (hasAttributes) {
+        inheritStr +=
+            "inherit: " + std::string(inheritValue ? "true" : "false") + ", ";
+      } else {
+        inheritStr += "<all styles inherited>";
+      }
+    }
+  }
+  res = res + inheritStr + result + ")";
+  return res;
 }
 
 // TODO 待适配 DiagnosticPropertiesBuilder，foundation/diagnostics.h中定义
-void TextStyle::debugFillProperties(DiagnosticPropertiesBuilder& properties,
-                                    const std::string &prefix) {}
+// [TODO] prefix是可选参数
+void TextStyle::debugFillProperties(
+    const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {}
 
 }  // namespace keels

@@ -16,36 +16,20 @@
 
 namespace flutter {
 
-class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
-  DEFINE_WRAPPERTYPEINFO();
+class CanvasPath : public fml::RefCountedThreadSafe<CanvasPath> {
   FML_FRIEND_MAKE_REF_COUNTED(CanvasPath);
 
  public:
   ~CanvasPath() override;
 
-  static void CreateFrom(Dart_Handle path_handle, const SkPath& src) {
-    auto path = fml::MakeRefCounted<CanvasPath>();
-    path->AssociateWithDartWrapper(path_handle);
-    path->tracked_path_->path = src;
-  }
-
-  static fml::RefPtr<CanvasPath> CreateFrom2( const SkPath& src) {
+  static fml::RefPtr<CanvasPath> CreateFrom(const SkPath& src) {
     auto path = fml::MakeRefCounted<CanvasPath>();
     path->tracked_path_->path = src;
     return path;
   }
 
-  static fml::RefPtr<CanvasPath> Create(Dart_Handle wrapper) {
-    UIDartState::ThrowIfUIOperationsProhibited();
-    auto res = fml::MakeRefCounted<CanvasPath>();
-    res->AssociateWithDartWrapper(wrapper);
-    return res;
-  }
-
-  // TODO C++化之后，后续需要删掉Create(Dart_Handle wrapper),方法名后续改为Create
-  static fml::RefPtr<CanvasPath> Create2() {
-    auto res = fml::MakeRefCounted<CanvasPath>(true);
-    return res;
+  static fml::RefPtr<CanvasPath> Create() {
+    return fml::MakeRefCounted<CanvasPath>();
   }
 
   /// Creates a copy of another [Path].
@@ -110,7 +94,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
                        double y2,
                        double x3,
                        double y3);
-  
+
   /// Adds a bezier segment that curves from the current point to the
   /// given point (x2,y2), using the control points (x1,y1) and the
   /// weight w. If the weight is greater than 1, then the curve is a
@@ -120,7 +104,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_conic_to.png#gh-light-mode-only)
   /// ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_conic_to_dark.png#gh-dark-mode-only)
   void conicTo(double x1, double y1, double x2, double y2, double w);
-  
+
   /// Adds a bezier segment that curves from the current point to the
   /// point at the offset (x2,y2) from the current point, using the
   /// control point at the offset (x1,y1) from the current point and
@@ -128,7 +112,7 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// a hyperbola; if the weight equals 1, it's a parabola; and if it
   /// is less than 1, it is an ellipse.
   void relativeConicTo(double x1, double y1, double x2, double y2, double w);
-  
+
   /// If the `forceMoveTo` argument is false, adds a straight line
   /// segment and an arc segment.
   ///
@@ -145,14 +129,10 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   ///
   /// The line segment added if `forceMoveTo` is false starts at the
   /// current point and ends at the start of the arc.
-  void arcTo(double left,
-             double top,
-             double right,
-             double bottom,
+  void arcTo(keels::Rect rect,
              double startAngle,
              double sweepAngle,
              bool forceMoveTo);
-  void arcTo2(keels::Rect rect, double startAngle, double sweepAngle, bool forceMoveTo);
 
   /// Appends up to four conic curves weighted to describe an oval of `radius`
   /// and rotated by `rotation` (measured in degrees and clockwise).
@@ -166,18 +146,11 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// point in the path is `arcEnd`. The radii are scaled to fit the last path
   /// point if both are greater than zero but too small to describe an arc.
   ///
-  void arcToPoint(double arcEndX,
-                  double arcEndY,
-                  double radiusX,
-                  double radiusY,
-                  double xAxisRotation,
-                  bool isLargeArc,
-                  bool isClockwiseDirection);
-  void arcToPoint2(const keels::Offset& arcEnd,
-    const keels::Radius& radius = keels::Radius::zero,
-    double rotation = 0.0,
-    bool largeArc = false,
-    bool clockwise = true);
+  void arcToPoint(const keels::Offset& arcEnd,
+                  const keels::Radius& radius = keels::Radius::zero,
+                  double rotation = 0.0,
+                  bool largeArc = false,
+                  bool clockwise = true);
 
   void relativeArcToPoint(double arcEndDeltaX,
                           double arcEndDeltaY,
@@ -186,19 +159,18 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
                           double xAxisRotation,
                           bool isLargeArc,
                           bool isClockwiseDirection);
-  
+
   /// Adds a new sub-path that consists of four lines that outline the
   /// given rectangle.
-  void addRect(double left, double top, double right, double bottom);
-  void addRect2(const keels::Rect& rect);
+  void addRect(const keels::Rect& rect);
 
   /// Adds a new sub-path that consists of a curve that forms the
   /// ellipse that fills the given rectangle.
   ///
-  /// To add a circle, pass an appropriate rectangle as `oval`. [Rect.fromCircle]
-  /// can be used to easily describe the circle's center [Offset] and radius.
-  void addOval(double left, double top, double right, double bottom);
-  void addOval2(const keels::Rect& oval);
+  /// To add a circle, pass an appropriate rectangle as `oval`.
+  /// [Rect.fromCircle] can be used to easily describe the circle's center
+  /// [Offset] and radius.
+  void addOval(const keels::Rect& oval);
 
   /// Adds a new sub-path with one arc segment that consists of the arc
   /// that follows the edge of the oval bounded by the given
@@ -214,23 +186,16 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   ///
   /// ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_add_arc_ccw.png#gh-light-mode-only)
   /// ![](https://flutter.github.io/assets-for-api-docs/assets/dart-ui/path_add_arc_ccw_dark.png#gh-dark-mode-only)
-  void addArc(double left,
-              double top,
-              double right,
-              double bottom,
-              double startAngle,
-              double sweepAngle);
-  void addArc2(const keels::Rect& oval, double startAngle, double sweepAngle);
+  void addArc(const keels::Rect& oval, double startAngle, double sweepAngle);
 
-  /// Adds a new sub-path with a sequence of line segments that connect the given
-  /// points.
+  /// Adds a new sub-path with a sequence of line segments that connect the
+  /// given points.
   ///
   /// If `close` is true, a final line segment will be added that connects the
   /// last point to the first point.
   ///
   /// The `points` argument is interpreted as offsets from the origin.
-  void addPolygon(const tonic::Float32List& points, bool close);
-  void addPolygon2(const std::vector<keels::Offset>& points, bool close);
+  void addPolygon(const std::vector<keels::Offset>& points, bool close);
 
   /// Adds a new sub-path that consists of the straight lines and
   /// curves needed to form the rounded rectangle described by the
@@ -242,14 +207,11 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// If `matrix4` is specified, the path will be transformed by this matrix
   /// after the matrix is translated by the given offset. The matrix is a 4x4
   /// matrix stored in column major order.
-  void addPath(CanvasPath* path, double dx, double dy);
-  void addPath2(CanvasPath* path, keels::Offset& offset, std::optional<std::vector<double>> matrix);
+  void addPath(CanvasPath* path,
+               keels::Offset& offset,
+               std::optional<std::vector<double>> matrix = std::nullopt);
 
   void addPathWithMatrix(CanvasPath* path,
-                         double dx,
-                         double dy,
-                         Dart_Handle matrix4_handle);
-  void addPathWithMatrix2(CanvasPath* path,
                          double dx,
                          double dy,
                          const std::vector<double>& matrix);
@@ -261,15 +223,11 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// If `matrix4` is specified, the path will be transformed by this matrix
   /// after the matrix is translated by the given `offset`.  The matrix is a 4x4
   /// matrix stored in column major order.
-  void extendWithPath(CanvasPath* path, double dx, double dy);
-  void extendWithPath2(
-      CanvasPath* path, const keels::Offset& offset, const std::optional<std::vector<double>> matrix);
+  void extendWithPath(CanvasPath* path,
+                      const keels::Offset& offset,
+                      const std::optional<std::vector<double>> matrix);
 
   void extendWithPathAndMatrix(CanvasPath* path,
-                               double dx,
-                               double dy,
-                               Dart_Handle matrix4_handle);
-  void extendWithPathAndMatrix2(CanvasPath* path,
                                double dx,
                                double dy,
                                const std::vector<double>& matrix);
@@ -284,18 +242,15 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// The `point` argument is interpreted as an offset from the origin.
   ///
   /// Returns true if the point is in the path, and false otherwise.
-  bool contains(double x, double y);
-  bool contains2(const keels::Offset& point);
+  bool contains(const keels::Offset& point);
 
   /// Returns a copy of the path with all the segments of every
   /// sub-path translated by the given offset.
-  void shift(Dart_Handle path_handle, double dx, double dy);
-  fml::RefPtr<CanvasPath> shift2(const keels::Offset& offset);
+  fml::RefPtr<CanvasPath> shift(const keels::Offset& offset);
 
   /// Returns a copy of the path with all the segments of every
   /// sub-path transformed by the given matrix.
-  void transform(Dart_Handle path_handle, Dart_Handle matrix4_handle);
-  fml::RefPtr<CanvasPath> transform2(const std::vector<double>& matrix);
+  fml::RefPtr<CanvasPath> transform(const std::vector<double>& matrix);
 
   /// Computes the bounding rectangle for this path.
   ///
@@ -306,18 +261,17 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   ///
   /// For many more elaborate paths, the bounds may be inaccurate.  For example,
   /// when a path contains a circle, the points used to compute the bounds are
-  /// the circle's implied control points, which form a square around the circle;
-  /// if the circle has a transformation applied using [transform] then that
-  /// square is rotated, and the (axis-aligned, non-rotated) bounding box
+  /// the circle's implied control points, which form a square around the
+  /// circle; if the circle has a transformation applied using [transform] then
+  /// that square is rotated, and the (axis-aligned, non-rotated) bounding box
   /// therefore ends up grossly overestimating the actual area covered by the
   /// circle.
   // see https://skia.org/user/api/SkPath_Reference#SkPath_getBounds
-  tonic::Float32List getBounds();
-  keels::Rect getBounds2();
+  keels::Rect getBounds();
 
   bool op(CanvasPath* path1, CanvasPath* path2, int operation);
-  void clone(Dart_Handle path_handle);
-  void clone2(fml::RefPtr<CanvasPath> path);
+
+  void clone(fml::RefPtr<CanvasPath> path);
 
   const SkPath& path() const { return tracked_path_->path; }
 
@@ -328,14 +282,15 @@ class CanvasPath : public RefCountedDartWrappable<CanvasPath> {
   /// curve order is reduced where possible so that cubics may be turned into
   /// quadratics, and quadratics maybe turned into lines.
   // [TODO] referending PathOperation has somoe problem
-  // static fml::RefPtr<CanvasPath> combine(PathOperation operation, CanvasPath* path1, CanvasPath* path2) {
-  //   auto path = Create2();
+  // static fml::RefPtr<CanvasPath> combine(PathOperation operation, CanvasPath*
+  // path1, CanvasPath* path2) {
+  //   auto path = Create();
   //   if (path.op(path1, path2, operation.index)) {
   //     return path;
   //   }
   //   // [TODO] debug info
-  //   // throw StateError('Path.combine() failed.  This may be due an invalid path; in particular, check for NaN values.');
-  //   return nullptr;
+  //   // throw StateError('Path.combine() failed.  This may be due an invalid
+  //   path; in particular, check for NaN values.'); return nullptr;
   // }
 
   /// Creates a [PathMetrics] object for this path, which can describe various

@@ -369,14 +369,13 @@ bool RenderBox::_debugDryLayoutCalculationValid = true;
 bool RenderBox::_debugDoingBaseline = false;
 
 RenderBox::RenderBox() :
-    RenderObject(RenderObjectKind::BOX),
+    RenderObject(),
     _layoutCacheStorage(std::make_unique<_LayoutCacheStorage>()) {}
 
 
-void RenderBox::setupParentData(std::shared_ptr<RenderObject> child) {
-    assert(child);
-    if (child->parentData && (child->parentData->getParengDataKind() == ParentDataKind::BOX)) {
-        child->parentData = std::make_unique<BoxParentData>();
+void RenderBox::setupParentData(RenderObject& child) {
+    if (!child.parentData || (child.parentData->getParentDataKind() != ParentDataKind::BOX)) {
+        child.parentData = std::make_unique<BoxParentData>();
     }
 }
 
@@ -535,8 +534,7 @@ std::optional<double> RenderBox::getDistanceToBaseline(TextBaseline baseline, bo
 
 std::optional<double> RenderBox::getDistanceToActualBaseline(TextBaseline baseline) {
     assert(_debugDoingBaseline);
-    auto curConstraint = constraints();
-    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(curConstraint);
+    auto boxConstraint = std::static_pointer_cast<const BoxConstraints>(constraints());
     std::pair<BoxConstraints, TextBaseline> input = std::make_pair(*boxConstraint, baseline);
     return _computeIntrinsics<std::pair<BoxConstraints, TextBaseline>, BaselineOffset>(_Baseline::baseline, input,
                               [this](const std::pair<BoxConstraints, TextBaseline>& p) { return BaselineOffset(computeDistanceToActualBaseline(p.second)); })
@@ -603,7 +601,7 @@ bool RenderBox::hitTest(BoxHitTestResult& result, const Offset& position) {
     // [TODO]: debug info and throw exception
     if (getSize().contains(position)) {
         if (hitTestChildren(result, position) || hitTestSelf(position)) {
-            // [FIXME]: HitTestEntry should be template class
+            // [FIXME]: HitTestEntry<HitTestTarget> should be template class
             // BoxHitTestEntry entry = BoxHitTestEntry(std::make_shared<RenderBox>(*this), position);
             // result.add(entry);
             return true;
@@ -620,12 +618,11 @@ bool RenderBox::hitTestChildren(BoxHitTestResult& result, const Offset& position
     return false;
 }
 
-void RenderBox::applyPaintTransform(RenderObject* child, Matrix4& transform) {
-    assert(child);
-    assert(child->getParent() == this);
-    assert(child->parentData);
-    assert(child->parentData->getParengDataKind() == ParentDataKind::BOX);
-    BoxParentData* childParentData = static_cast<BoxParentData*>(child->parentData.get());
+void RenderBox::applyPaintTransform(const RenderObject& child, Matrix4& transform) {
+    assert(child.getParent() == this);
+    assert(child.parentData);
+    assert(child.parentData->getParentDataKind() == ParentDataKind::BOX);
+    BoxParentData* childParentData = static_cast<BoxParentData*>(child.parentData.get());
     assert(childParentData);
     transform.translate(childParentData->offset.dx(), childParentData->offset.dy());
 }
@@ -664,11 +661,11 @@ Rect RenderBox::getPaintBounds() const {
     return Offset::zero & getSize();
 }
 
-void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) {
+void RenderBox::handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {
     RenderObject::handleEvent(event, entry);
 }
 
-bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry& entry) {
+bool RenderBox::debugHandleEvent(PointerEvent& event, const HitTestEntry<HitTestTarget>& entry) {
     // [TODO]: debug logic
     // assert([this, &event]() {
     //     if (debugPaintPointersEnabled) {
@@ -684,6 +681,12 @@ bool RenderBox::debugHandleEvent(PointerEvent& event, HitTestEntry& entry) {
     return true;
 }
 
+void RenderBox::debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) {
+    // [TODO] debugFillProperties
+    // RenderObject::debugFillProperties(properties);
+    // properties.add(DiagnosticsProperty<Size>('size', _size, missingIfNull: true));
+}
+
 bool BoxHitTestResult::addWithPaintTransform(
     const std::shared_ptr<Matrix4> transform,
     const Offset& position,
@@ -691,12 +694,12 @@ bool BoxHitTestResult::addWithPaintTransform(
 ) {
     std::shared_ptr<Matrix4> invertedTransform = nullptr;
     if (transform != nullptr) {
-        // [TODO]: tryInvert
-        // invertedTransform = Matrix4::tryInvert(PointerEvent::removePerspectiveTransform(transform));
-        // if (invertedTransform == nullptr) {
-        //     // Objects are not visible on screen and cannot be hit-tested.
-        //     return false;
-        // }
+        auto inverted = Matrix4::tryInvert(PointerEvent::removePerspectiveTransform(transform.get()));
+        invertedTransform = inverted ? std::make_shared<Matrix4>(*inverted) : nullptr;
+        if (invertedTransform == nullptr) {
+            // Objects are not visible on screen and cannot be hit-tested.
+            return false;
+        }
     }
     return addWithRawTransform(invertedTransform, position, hitTest);
 }

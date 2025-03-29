@@ -12,77 +12,64 @@
 #include "flutter/lib/ui/painting/image.h"
 #include "flutter/lib/ui/ui_dart_state.h"
 
-namespace keels{
+namespace keels {
 class Image;
 };
 
 namespace flutter {
 class Canvas;
 
-class Picture : public RefCountedDartWrappable<Picture> {
-  DEFINE_WRAPPERTYPEINFO();
+class Picture : public fml::RefCountedThreadSafe<Picture> {
   FML_FRIEND_MAKE_REF_COUNTED(Picture);
 
  public:
+  Picture() {}
   ~Picture() override;
 
   static std::function<void(const Picture&)> onCreate;
   static std::function<void(const Picture&)> onDispose;
 
-  static void CreateAndAssociateWithDartWrapper(
-      Dart_Handle dart_handle,
-      sk_sp<DisplayList> display_list);
-
-  static fml::RefPtr<Picture> CreateAndAssociateWithDartWrapper(sk_sp<DisplayList>&& display_list);
   static fml::RefPtr<Picture> Create(sk_sp<DisplayList>&& display_list);
 
   sk_sp<DisplayList> display_list() const { return display_list_; }
 
-  Dart_Handle toImage(uint32_t width,
-                      uint32_t height,
-                      Dart_Handle raw_image_callback);
+  std::future<std::shared_ptr<::keels::Image>> toImage(int64_t width,
+                                                       int64_t height);
 
-  std::future<std::shared_ptr<::keels::Image>> toImage2(int64_t width, int64_t height);
-
-  void toImageSync(uint32_t width,
-                   uint32_t height,
-                   Dart_Handle raw_image_handle);
-
-  std::shared_ptr<::keels::Image> toImageSync2(int64_t width, int64_t height);
+  std::shared_ptr<::keels::Image> toImageSync(int64_t width, int64_t height);
 
   void dispose();
 
-  void dispose2();
-
   size_t GetAllocationSize() const;
 
-  size_t approximateBytesUsed() const { return GetAllocationSize();};
+  size_t approximateBytesUsed() const { return GetAllocationSize(); };
 
-  static void RasterizeToImageSync(sk_sp<DisplayList> display_list,
-                                   uint32_t width,
-                                   uint32_t height,
-                                   Dart_Handle raw_image_handle);
+  static void RasterizeToImageSync(
+      sk_sp<DisplayList> display_list,
+      uint32_t width,
+      uint32_t height,
+      std::function<void(std::shared_ptr<::keels::Image>)> raw_image_callback);
 
-  static Dart_Handle RasterizeToImage(const sk_sp<DisplayList>& display_list,
-                                      uint32_t width,
-                                      uint32_t height,
-                                      Dart_Handle raw_image_callback);
+  static std::string RasterizeToImage(
+      const sk_sp<DisplayList>& display_list,
+      uint32_t width,
+      uint32_t height,
+      std::function<void(std::shared_ptr<::keels::Image>)> raw_image_callback);
 
-  static Dart_Handle RasterizeLayerTreeToImage(
+  static std::string RasterizeLayerTreeToImage(
       std::unique_ptr<LayerTree> layer_tree,
-      Dart_Handle raw_image_callback);
+      std::function<void(std::shared_ptr<::keels::Image>)> raw_image_callback);
 
   // Callers may provide either a display list or a layer tree, but not both.
   //
   // If a layer tree is provided, it will be flattened on the raster thread, and
   // picture_bounds should be the layer tree's frame_size().
-  static Dart_Handle DoRasterizeToImage(const sk_sp<DisplayList>& display_list,
-                                        std::unique_ptr<LayerTree> layer_tree,
-                                        uint32_t width,
-                                        uint32_t height,
-                                        Dart_Handle raw_image_callback);
-
-  
+  static std::string DoRasterizeToImage(
+      const sk_sp<DisplayList>& display_list,
+      std::unique_ptr<LayerTree> layer_tree,
+      uint32_t width,
+      uint32_t height,
+      std::function<void(std::shared_ptr<::keels::Image>)> raw_image_callback);
 
  private:
   explicit Picture(sk_sp<DisplayList> display_list);

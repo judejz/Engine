@@ -9,6 +9,7 @@
 #include "flutter/lib/foundation/binding.h"
 #include "flutter/lib/ui/window.h"
 #include "flutter/lib/ui/platform_dispatcher.h"
+#include "debug.h"
 
 namespace keels {
 
@@ -26,7 +27,7 @@ private:
 class SemanticsBinding : public virtual BindingBase {
 public:
     // Singleton instance
-    static SemanticsBinding& instance();
+    static SemanticsBinding& getInstance();
     
     SemanticsBinding();
 
@@ -41,6 +42,9 @@ public:
 
     // Handle accessibility features change
     void handleAccessibilityFeaturesChanged();
+
+    // The platform is requesting that animations be disabled or simplified.
+    bool getDisableAnimations();
 
     // TODO
     // Getter for semanticsEnabled
@@ -57,9 +61,7 @@ public:
     // Get outstanding handles count
     int outstandingHandles() const;
 
-private:
-    static SemanticsBinding* instance_;
-
+protected:
     void handleSemanticsEnabledChanged();
 
     void handleSemanticsActionEvent(const SemanticsActionEvent& action);

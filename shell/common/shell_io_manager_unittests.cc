@@ -60,18 +60,19 @@ TEST_F(ShellIOManagerTest,
     fml::AutoResetWaitableEvent isolate_latch;
 
     EXPECT_TRUE(isolate->RunInIsolateScope([&]() -> bool {
-      Dart_Handle library = Dart_RootLibrary();
-      if (Dart_IsError(library)) {
-        isolate_latch.Signal();
-        return false;
-      }
-      Dart_Handle closure =
-          Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
-      if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
-        isolate_latch.Signal();
-        return false;
-      }
-
+      // Dart_Handle library = Dart_RootLibrary();
+      // if (Dart_IsError(library)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
+      // Dart_Handle closure =
+      //     Dart_GetField(library, Dart_NewStringFromCString("frameCallback"));
+      // if (Dart_IsError(closure) || !Dart_IsClosure(closure)) {
+      //   isolate_latch.Signal();
+      //   return false;
+      // }
+      auto closure = [](fml::RefPtr<CanvasImage> image,
+                        int64_t durationMilliseconds, std::string error) {};
       codec = fml::MakeRefCounted<MultiFrameCodec>(std::move(gif_generator));
       codec->getNextFrame(closure);
       isolate_latch.Signal();

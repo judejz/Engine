@@ -2,6 +2,7 @@
 #include "flutter/lib/base/lerp.h" // For lerpDouble
 #include "flutter/lib/base/clamp.h" // For clampDouble
 #include "flutter/lib/base/matrix4.h" // For Matrix4
+#include "gradient.h"
 #include <cmath>
 #include <sstream>
 
@@ -214,6 +215,19 @@ std::shared_ptr<OutlinedBorder> StarBorder::copyWith(const BorderSide& side) {
     );
 }
 
+std::shared_ptr<OutlinedBorder> StarBorder::copyWith(
+    std::optional<BorderSide> side,
+    std::optional<double> points,
+    std::optional<double> innerRadiusRatio,
+    std::optional<double> pointRounding,
+    std::optional<double> valleyRounding,
+    std::optional<double> rotation,
+    std::optional<double> squash) {
+    return std::make_shared<StarBorder>(side.value_or(side_), points.value_or(points_), innerRadiusRatio.value_or(innerRadiusRatio_),
+                                                                                        pointRounding.value_or(pointRounding_), valleyRounding.value_or(valleyRounding_),
+                                                                                        rotation.value_or(rotationRadians_), squash.value_or(squash_));
+}
+
 fml::RefPtr<Path> StarBorder::getInnerPath(const Rect& rect, const std::optional<TextDirection>& textDirection) const {
     Rect adjustedRect = rect.deflate(side_.getStrokeInset());
     return StarGenerator(points_, innerRadiusRatio(), pointRounding_, valleyRounding_, rotationRadians_, squash_)
@@ -233,8 +247,7 @@ void StarBorder::paint(flutter::Canvas& canvas, const Rect& rect, const std::opt
             Rect adjustedRect = rect.inflate(side_.getStrokeOffset() / 2.0);
             fml::RefPtr<Path> path = StarGenerator(points_, innerRadiusRatio(), pointRounding_, valleyRounding_, rotationRadians_, squash_)
                 .generate(adjustedRect);
-            // fix me
-            // canvas.drawPath(path, side_.toPaint());
+            canvas.drawPath(path.get(), side_.toPaint());
             break;
     }
 }
@@ -253,9 +266,10 @@ bool StarBorder::operator==(const ShapeBorder& other) const {
            squash_ == otherStar.squash_;
 }
 
-int StarBorder::getHashCode() const {
-    // fix me
-    return 0;
+size_t StarBorder::getHashCode() const {
+    size_t seed = 0;
+    hash_combine(seed, side_.getHashCode());
+    return seed;
 }
 
 std::string StarBorder::toString() const {

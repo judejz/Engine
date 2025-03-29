@@ -1,5 +1,5 @@
-#ifndef RENDERING_VIEW_H
-#define RENDERING_VIEW_H
+#ifndef FLUTTER_LIB_RENDERING_VIEW_H
+#define FLUTTER_LIB_RENDERING_VIEW_H
 
 #include <string>
 #include "box.h"
@@ -9,6 +9,7 @@
 #include "flutter/lib/ui/compositing/scene_builder.h"
 #include "flutter/lib/ui/compositing.h"
 #include "flutter/lib/ui/window.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 
 namespace keels {
 
@@ -34,14 +35,14 @@ public:
     ViewConfiguration(
         std::shared_ptr<const BoxConstraints> physicalConstraints,
         std::shared_ptr<const BoxConstraints> logicalConstraints,
-        bool devicePixelRatio = 1.0);
+        double devicePixelRatio = 1.0);
 
     /// Creates a view configuration for the provided [FlutterView].
     static std::shared_ptr<ViewConfiguration> fromView(const FlutterView& view);
 
     std::shared_ptr<const BoxConstraints> physicalConstraints() const { return physicalConstraints_; };
     std::shared_ptr<const BoxConstraints> logicalConstraints() const { return logicalConstraints_; }
-    bool devicePixelRatio() const { return devicePixelRatio_; }
+    double devicePixelRatio() const { return devicePixelRatio_; }
 
     /// Creates a transformation matrix that applies the [devicePixelRatio].
     ///
@@ -88,7 +89,7 @@ private:
 /// The view represents the total output surface of the render tree and handles
 /// bootstrapping the rendering pipeline. The view has a unique child
 /// [RenderBox], which is required to fill the entire output surface.
-class RenderView : public RenderObjectWithChildMixin<RenderBox> {
+class RenderView : public RenderObjectWithChildMixin<RenderObject, RenderBox> {
 public:
     /// Creates the root of the render tree.
     ///
@@ -130,7 +131,12 @@ public:
     std::shared_ptr<const Constraints> constraints() const override;
 
     /// The [FlutterView] into which this [RenderView] will render.
-    const FlutterView& getFlutterView() { return *_view; }
+    std::shared_ptr<FlutterView>& getFlutterView() {
+        if (_view == nullptr) {
+            _view = std::make_shared<FlutterView>(0, PlatformDispatcher::instance(), std::make_shared<_ViewConfiguration>());
+        }
+        return _view;
+    }
 
     /// Whether Flutter should automatically compute the desired system UI.
     ///
@@ -194,7 +200,7 @@ public:
 
     void paint(PaintingContext& context, const Offset& offset) override;
 
-      void applyPaintTransform(RenderObject* patintChild, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& patintChild, Matrix4& transform) override;
 
     /// Uploads the composited layer tree to the engine.
     ///
@@ -213,8 +219,7 @@ public:
 
     Rect getPaintBounds() const override;
 
-    // [TODO]: MatrixUtils
-    // Rect getSemanticBounds() const override;
+    Rect getSemanticBounds() const override;
 
     // [TODO] debug preoperties
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
@@ -247,10 +252,10 @@ private:
     Size _size = Size::zero;
     std::shared_ptr<ViewConfiguration> _configuration;
     std::shared_ptr<FlutterView> _view;
-    std::shared_ptr<Matrix4> _rootTransform;
+    std::optional<Matrix4> _rootTransform;
 
     static std::vector<DebugPaintCallback> _debugPaintCallbacks;
 };
 
 } // namespace keels
-#endif // RENDERING_VIEW_H
+#endif // FLUTTER_LIB_RENDERING_VIEW_H

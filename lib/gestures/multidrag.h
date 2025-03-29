@@ -26,7 +26,7 @@ public:
   // Creates per-pointer state for a [MultiDragGestureRecognizer].
   MultiDragPointerState(const Offset& initialPosition,
                         const PointerDeviceKind& kind,
-                        const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                        const std::optional<DeviceGestureSettings>& gestureSettings);
   virtual ~MultiDragPointerState() = default;
   // The global coordinates of the pointer when the pointer contacted the screen.
   Offset initialPosition;
@@ -40,7 +40,7 @@ public:
   // framework constants.
   //
   // These settings are commonly retrieved from a [MediaQuery].
-  std::shared_ptr<DeviceGestureSettings> gestureSettings;
+  std::optional<DeviceGestureSettings> gestureSettings;
 
   // The offset of the pointer from the last position that was reported to the client.
   //
@@ -53,7 +53,7 @@ public:
   // Resolve this pointer's entry in the [GestureArenaManager] with the given disposition.
   virtual void resolve(GestureDisposition disposition);
 
-  void _move(const PointerMoveEvent& event);
+  void _move(std::shared_ptr<PointerMoveEvent> event);
 
   // Override this to call resolve() if the drag should be accepted or rejected.
   // This is called when a pointer movement is received, but only if the gesture
@@ -126,11 +126,13 @@ public:
   // [Drag] object returned by this callback.
   GestureMultiDragStartCallback onStart;
 
-  virtual void addAllowedPointer(const PointerDownEvent& event) override;
+  virtual void
+  addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
 
   // Subclasses should override this method to create per-pointer state
   // objects to track the pointer associated with the given event.
-  virtual std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) = 0;
+  virtual std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent>& event) = 0;
 
   virtual void acceptGesture(int pointer) override;
 
@@ -148,13 +150,14 @@ private:
   void _handleEvent(const std::shared_ptr<PointerEvent>& event);
   std::shared_ptr<Drag> _startDrag(const Offset& initialPosition, int64_t pointer);
   void _removeState(int64_t pointer);
+  PointerRoute _route;
 };
 
 class _ImmediatePointerState : public MultiDragPointerState {
  public:
   _ImmediatePointerState(const Offset& initialPosition,
                          const PointerDeviceKind& kind,
-                         const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                         const std::optional<DeviceGestureSettings>& gestureSettings);
   ~_ImmediatePointerState() override;
 
   void checkForResolutionAfterMove() override;
@@ -182,12 +185,13 @@ class ImmediateMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
   // Create a gesture recognizer for tracking multiple pointers at once.
   //
   // {@macro flutter.gestures.GestureRecognizer.supportedDevices}
-  ImmediateMultiDragGestureRecognizer(std::optional<std::string> debugOwner,
-                                      std::optional<std::set<PointerDeviceKind>> supportedDevices,
-                                      std::optional<AllowedButtonsFilter> allowedButtonsFilter);
+  ImmediateMultiDragGestureRecognizer(std::optional<std::string> debugOwner = std::nullopt,
+                                      std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
+                                      std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt);
   ~ImmediateMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent>& event) override;
   std::string debugDescription() const override;
 };
 
@@ -195,7 +199,7 @@ class _HorizontalPointerState : public MultiDragPointerState {
  public:
   _HorizontalPointerState(const Offset& initialPosition,
                           const PointerDeviceKind& kind,
-                          const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                          const std::optional<DeviceGestureSettings>& gestureSettings);
   ~_HorizontalPointerState() override;
 
   void checkForResolutionAfterMove() override;
@@ -228,7 +232,8 @@ class HorizontalMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
                                       std::optional<AllowedButtonsFilter> allowedButtonsFilter);
   ~HorizontalMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent>& event) override;
   std::string debugDescription() const override;
 };
 
@@ -236,7 +241,7 @@ class _VerticalPointerState : public MultiDragPointerState {
  public:
   _VerticalPointerState(const Offset& initialPosition,
                         const PointerDeviceKind& kind,
-                        const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                        const std::optional<DeviceGestureSettings>& gestureSettings);
   ~_VerticalPointerState() override;
 
   void checkForResolutionAfterMove() override;
@@ -270,7 +275,8 @@ class VerticalMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
     std::optional<AllowedButtonsFilter> allowedButtonsFilter);
   ~VerticalMultiDragGestureRecognizer() override;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent>& event) override;
   std::string debugDescription() const override;
 };
 
@@ -279,7 +285,7 @@ class _DelayedPointerState : public MultiDragPointerState {
   _DelayedPointerState(const Offset& initialPosition,
                        const Duration& delay,
                        const PointerDeviceKind& kind,
-                       const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                       const std::optional<DeviceGestureSettings>& gestureSettings);
   ~_DelayedPointerState() = default;
 
   void _delayPassed();
@@ -289,8 +295,8 @@ class _DelayedPointerState : public MultiDragPointerState {
   void dispose() override;
 
  private:
-  std::unique_ptr<Timer> _timer;
-  GestureMultiDragStartCallback _starter;
+     std::shared_ptr<FakeTimer> _timer;
+     GestureMultiDragStartCallback _starter;
 };
 
 // Recognizes movement both horizontally and vertically on a per-pointer basis
@@ -322,17 +328,18 @@ class DelayedMultiDragGestureRecognizer : public MultiDragGestureRecognizer {
   //
   // {@macro flutter.gestures.GestureRecognizer.supportedDevices}
   DelayedMultiDragGestureRecognizer(
-    const Duration& delay,
-    std::optional<std::string> debugOwner,
-    std::optional<std::set<PointerDeviceKind>> supportedDevices,
-    std::optional<AllowedButtonsFilter> allowedButtonsFilter);
+    const Duration& delay = Duration::Zero(),
+    std::optional<std::string> debugOwner = std::nullopt,
+    std::optional<std::set<PointerDeviceKind>> supportedDevices = std::nullopt,
+    std::optional<AllowedButtonsFilter> allowedButtonsFilter = std::nullopt);
   ~DelayedMultiDragGestureRecognizer() override;
 
   // The amount of time the pointer must remain in the same place for the drag
   // to be recognized.
   Duration delay;
 
-  std::shared_ptr<MultiDragPointerState> createNewPointerState(const PointerDownEvent& event) override;
+  std::shared_ptr<MultiDragPointerState>
+  createNewPointerState(std::shared_ptr<PointerDownEvent>& event) override;
   std::string debugDescription() const override;
 };
 }  // namespace keels

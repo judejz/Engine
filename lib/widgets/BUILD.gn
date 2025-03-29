@@ -8,11 +8,40 @@ import("//flutter/testing/testing.gni")
 source_set("widgets") {
   sources = [
     "gesture_detector.cc",
-    "gesture_detector.h"
+    "gesture_detector.h",
+    "scroll_metrics.h",
+    "scroll_metrics.cc",
+    "scrollable.h",
+    "scrollable.cc",
+    "scroll_position.h",
+    "scroll_position.cc",
+    "scroll_physics.h",
+    "scroll_physics.cc",
+    "scroll_context.h",
+    "scroll_context.cc",
+    "scroll_configuration.h",
+    "scroll_configuration.cc",
+    "scroll_controller.h",
+    "scroll_controller.cc",
+    "scroll_position_with_single_context.h",
+    "scroll_position_with_single_context.cc",
+    "scroll_activity.h",
+    "scroll_activity.cc",
+    "scroll_manager.h",
+    "scroll_manager.cc",
+    "ticker.h",
+    "ticker.cc",
+    "restoration.h",
+    "restoration.cc",
+    "scrollable_helpers.h",
   ]
 
   public_deps = [
     "//flutter/fml",
+    "//flutter/lib/painting",
+    "//flutter/lib/rendering",
+    "//flutter/lib/semantics",
+    "//flutter/lib/physics",
   ]
 
   cflags_cc = [ "-Wno-unused-variable" ]
@@ -51,6 +80,9 @@ if (enable_unittests) {
   executable("widgets_unittests") {
     testonly = true
     configs += ["//flutter:coverage"]
+    sources = [
+      "scroll_physics_unittests.cc",
+    ]
     deps = [
       ":widgets",
       ":widgets_fixtures",

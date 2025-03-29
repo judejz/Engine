@@ -6,6 +6,7 @@
 
 #include "flutter/fml/trace_event.h"
 #include "flutter/lib/ui/natives.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/display_list_deferred_image_gpu_skia.h"
 #include "flutter/lib/ui/painting/image.h"
 #include "flutter/lib/ui/painting/picture.h"
@@ -23,26 +24,12 @@
 #include "third_party/tonic/dart_binding_macros.h"
 #include "third_party/tonic/dart_library_natives.h"
 
-
 namespace flutter {
 
-IMPLEMENT_WRAPPERTYPEINFO(ui, Scene);
-
-void Scene::create(Dart_Handle scene_handle,
-                   std::shared_ptr<flutter::Layer> rootLayer,
-                   uint32_t rasterizerTracingThreshold,
-                   bool checkerboardRasterCacheImages,
-                   bool checkerboardOffscreenLayers) {
-  auto scene = fml::MakeRefCounted<Scene>(
-      std::move(rootLayer), rasterizerTracingThreshold,
-      checkerboardRasterCacheImages, checkerboardOffscreenLayers);
-  scene->AssociateWithDartWrapper(scene_handle);
-}
-
 fml::RefPtr<Scene> Scene::create(std::shared_ptr<flutter::Layer> rootLayer,
-                                         uint32_t rasterizerTracingThreshold,
-                                         bool checkerboardRasterCacheImages,
-                                         bool checkerboardOffscreenLayers) {
+                                 uint32_t rasterizerTracingThreshold,
+                                 bool checkerboardRasterCacheImages,
+                                 bool checkerboardOffscreenLayers) {
   auto scene = fml::MakeRefCounted<Scene>(
       std::move(rootLayer), rasterizerTracingThreshold,
       checkerboardRasterCacheImages, checkerboardOffscreenLayers);
@@ -69,45 +56,37 @@ bool Scene::valid() {
 
 void Scene::dispose() {
   layer_tree_config_.root_layer.reset();
-  ClearDartWrapper();
 }
 
-void Scene::dispose2() {
-  layer_tree_config_.root_layer.reset();
-}
-
-
-Dart_Handle Scene::toImageSync(uint32_t width,
-                               uint32_t height,
-                               Dart_Handle raw_image_handle) {
-  TRACE_EVENT0("flutter", "Scene::toImageSync");
-
-  if (!valid()) {
-    return tonic::ToDart("Scene has been disposed.");
-  }
-
-  Scene::RasterizeToImage(width, height, raw_image_handle);
-  return Dart_Null();
-}
-
-fml::RefPtr<CanvasImage> Scene::toImageSync2(uint32_t width, uint32_t height) {
+fml::RefPtr<CanvasImage> Scene::toImageSync(uint32_t width, uint32_t height) {
   if (!valid()) {
     return nullptr;
   }
   return Scene::RasterizeToImage(width, height);
 }
 
-Dart_Handle Scene::toImage(uint32_t width,
-                           uint32_t height,
-                           Dart_Handle raw_image_callback) {
+std::future<std::shared_ptr<::keels::Image>> Scene::toImage(uint32_t width,
+                                                            uint32_t height) {
   TRACE_EVENT0("flutter", "Scene::toImage");
-
+  std::promise<std::shared_ptr<::keels::Image>> promise;
+  std::future<std::shared_ptr<::keels::Image>> future = promise.get_future();
   if (!valid()) {
-    return tonic::ToDart("Scene has been disposed.");
+    // TODO: Exception  "Scene has been disposed."
+    return future;
   }
 
-  return Picture::RasterizeLayerTreeToImage(BuildLayerTree(width, height),
-                                            raw_image_callback);
+  auto context = ::keels::PlatformDispatcher::instance().context();
+  auto unref_queue = context->unref_queue;
+  auto ui_task_runner = context->task_runners.GetUITaskRunner();
+  auto raster_task_runner = context->task_runners.GetRasterTaskRunner();
+  auto snapshot_delegate = context->snapshot_delegate;
+
+  std::function<void(std::shared_ptr<::keels::Image>)> raw_image_callback = [&promise](std::shared_ptr<::keels::Image> image) {
+    promise.set_value(image);
+  };
+  Picture::RasterizeLayerTreeToImage(BuildLayerTree(width, height),
+                                     raw_image_callback);
+  return future;
 }
 
 static sk_sp<DlImage> CreateDeferredImage(
@@ -133,27 +112,8 @@ static sk_sp<DlImage> CreateDeferredImage(
       raster_task_runner, std::move(unref_queue));
 }
 
-void Scene::RasterizeToImage(uint32_t width,
-                             uint32_t height,
-                             Dart_Handle raw_image_handle) {
-  auto* dart_state = UIDartState::Current();
-  if (!dart_state) {
-    return;
-  }
-  auto unref_queue = dart_state->GetSkiaUnrefQueue();
-  auto snapshot_delegate = dart_state->GetSnapshotDelegate();
-  auto raster_task_runner = dart_state->GetTaskRunners().GetRasterTaskRunner();
-
-  auto image = CanvasImage::Create();
-  auto dl_image = CreateDeferredImage(
-      dart_state->IsImpellerEnabled(), BuildLayerTree(width, height),
-      std::move(snapshot_delegate), std::move(raster_task_runner),
-      std::move(unref_queue));
-  image->set_image(dl_image);
-  image->AssociateWithDartWrapper(raw_image_handle);
-}
-
-fml::RefPtr<CanvasImage> Scene::RasterizeToImage(uint32_t width, uint32_t height) {
+fml::RefPtr<CanvasImage> Scene::RasterizeToImage(uint32_t width,
+                                                 uint32_t height) {
   auto ctx = ::keels::PlatformDispatcher::instance().context();
 
   auto unref_queue = ctx->unref_queue;
@@ -162,11 +122,9 @@ fml::RefPtr<CanvasImage> Scene::RasterizeToImage(uint32_t width, uint32_t height
 
   auto image = CanvasImage::Create();
   auto dl_image = CreateDeferredImage(
-    ::keels::_impellerEnabled,
-    BuildLayerTree(width, height),
-    std::move(snapshot_delegate),
-    std::move(raster_task_runner),
-    std::move(unref_queue));
+      ::keels::_impellerEnabled, BuildLayerTree(width, height),
+      std::move(snapshot_delegate), std::move(raster_task_runner),
+      std::move(unref_queue));
   image->set_image(dl_image);
   return image;
 }

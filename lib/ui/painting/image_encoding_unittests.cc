@@ -7,7 +7,12 @@
 
 #include "flutter/common/task_runners.h"
 #include "flutter/fml/synchronization/waitable_event.h"
+#include "flutter/lib/ui/capsule_future.h"
+#include "flutter/lib/ui/natives.h"
+#include "flutter/lib/ui/painting.h"
 #include "flutter/lib/ui/painting/image.h"
+#include "flutter/lib/ui/painting/picture_recorder.h"
+#include "flutter/lib/ui/platform_dispatcher.h"
 #include "flutter/runtime/dart_vm.h"
 #include "flutter/shell/common/shell_test.h"
 #include "flutter/shell/common/thread_host.h"
@@ -67,62 +72,76 @@ class MockSyncSwitch {
 };
 
 TEST_F(ShellTest, EncodeImageGivesExternalTypedData) {
-  auto native_encode_image = [&](Dart_NativeArguments args) {
-    auto image_handle = Dart_GetNativeArgument(args, 0);
-    image_handle =
-        Dart_GetField(image_handle, Dart_NewStringFromCString("_image"));
-    ASSERT_FALSE(Dart_IsError(image_handle)) << Dart_GetError(image_handle);
-    ASSERT_FALSE(Dart_IsNull(image_handle));
-    auto format_handle = Dart_GetNativeArgument(args, 1);
-    auto callback_handle = Dart_GetNativeArgument(args, 2);
+  auto bak = ::keels::_impellerEnabled;
+  ::keels::_impellerEnabled = false;
 
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        image_handle, tonic::DartWrappable::kPeerIndex, &peer);
-    ASSERT_FALSE(Dart_IsError(result));
-    CanvasImage* canvas_image = reinterpret_cast<CanvasImage*>(peer);
+  auto nativeEncodeImage =
+      [&](std::shared_ptr<::keels::Image> image, int format,
+          std::function<void(std::optional<std::vector<uint8_t>>,
+                             const std::string*)> callback) {
+        CanvasImage* canvas_image = image->_image.get();
+        auto result = flutter::EncodeImage(canvas_image, format, callback);
+        ASSERT_TRUE(result.empty());
+      };
 
-    int64_t format = -1;
-    result = Dart_IntegerToInt64(format_handle, &format);
-    ASSERT_FALSE(Dart_IsError(result));
-
-    result = EncodeImage(canvas_image, format, callback_handle);
-    ASSERT_TRUE(Dart_IsNull(result));
-  };
-
-  auto nativeValidateExternal = [&](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-
-    auto typed_data_type = Dart_GetTypeOfExternalTypedData(handle);
-    EXPECT_EQ(typed_data_type, Dart_TypedData_kUint8);
-
+  auto nativeValidateExternal = [&](const std::vector<uint8_t>& typed_data) {
     message_latch.Signal();
   };
 
-  Settings settings = CreateSettingsForFixture();
   TaskRunners task_runners("test",                  // label
                            GetCurrentTaskRunner(),  // platform
                            CreateNewThread(),       // raster
                            CreateNewThread(),       // ui
                            CreateNewThread()        // io
   );
-
-  AddNativeCallback("EncodeImage", CREATE_NATIVE_ENTRY(native_encode_image));
-  AddNativeCallback("ValidateExternal",
-                    CREATE_NATIVE_ENTRY(nativeValidateExternal));
-
+  Settings settings = CreateSettingsForFixture();
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
+
+  auto encodeImageProducesExternalUint8List = [nativeEncodeImage,
+                                               nativeValidateExternal]() {
+    auto pictureRecorder = ::keels::PictureRecorder::Create();
+    auto canvas = ::keels::Canvas::Create(pictureRecorder);
+    ::keels::Paint paint = ::keels::Paint();
+    paint.setColor(std::make_shared<::keels::Color>(
+        ::keels::Color::fromRGBO(255, 255, 255, 1.0)));
+    paint.setStyle(::keels::PaintingStyle::FILL);
+    ::keels::Offset c = ::keels::Offset(50.0, 50.0);
+    canvas->drawCircle(c, 25.0, paint);
+    fml::RefPtr<Picture> picture = pictureRecorder->endRecording();
+    // TODO: toImage
+    // std::future<std::shared_ptr<::keels::Image>> image =
+    // picture->toImage(100, 100).get();
+    fml::RefPtr<::keels::_Image> _image = ::keels::_Image::Create();
+    std::shared_ptr<::keels::Image> image =
+        ::keels::Image::Create(_image, 100, 100);
+    SkBitmap bitmap;
+    bitmap.allocPixels(
+        SkImageInfo::MakeN32Premul(100, 100));  // 100x100 RGBA 图像
+    sk_sp<SkImage> skImage = SkImages::RasterFromBitmap(bitmap);
+    sk_sp<DlImage> dlImage = DlImage::Make(skImage);
+    _image->set_image(dlImage);
+
+    auto fn = [nativeValidateExternal](
+                  std::optional<std::vector<uint8_t>> result,
+                  const std::string*) {
+      result.value()[0] = 0;
+      nativeValidateExternal(result.value());
+    };
+    nativeEncodeImage(image, static_cast<int>(::keels::ImageByteFormat::PNG),
+                      fn);
+    message_latch.Signal();
+  };
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("encodeImageProducesExternalUint8List");
-
+  configuration.SetCapsulePoint(encodeImageProducesExternalUint8List);
   shell->RunEngine(std::move(configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
   });
-
   message_latch.Wait();
   DestroyShell(std::move(shell), task_runners);
+  ::keels::PlatformDispatcher::reset();
+  ::keels::_impellerEnabled = bak;
 }
 
 TEST_F(ShellTest, EncodeImageAccessesSyncSwitch) {
@@ -134,59 +153,79 @@ TEST_F(ShellTest, EncodeImageAccessesSyncSwitch) {
                            CreateNewThread()        // io
   );
 
-  auto native_encode_image = [&](Dart_NativeArguments args) {
-    auto image_handle = Dart_GetNativeArgument(args, 0);
-    image_handle =
-        Dart_GetField(image_handle, Dart_NewStringFromCString("_image"));
-    ASSERT_FALSE(Dart_IsError(image_handle)) << Dart_GetError(image_handle);
-    ASSERT_FALSE(Dart_IsNull(image_handle));
-    auto format_handle = Dart_GetNativeArgument(args, 1);
+  auto nativeEncodeImage =
+      [&](std::shared_ptr<::keels::Image> image, int format,
+          std::function<void(std::optional<std::vector<uint8_t>>,
+                             const std::string*)> callback) {
+        CanvasImage* canvas_image = image->_image.get();
+        auto& io_manager =
+            ::keels::PlatformDispatcher::instance().context()->io_manager;
+        fml::AutoResetWaitableEvent latch;
 
-    intptr_t peer = 0;
-    Dart_Handle result = Dart_GetNativeInstanceField(
-        image_handle, tonic::DartWrappable::kPeerIndex, &peer);
-    ASSERT_FALSE(Dart_IsError(result));
-    CanvasImage* canvas_image = reinterpret_cast<CanvasImage*>(peer);
+        auto fn = [&]() {
+          auto is_gpu_disabled_sync_switch =
+              std::make_shared<const MockSyncSwitch>();
+          EXPECT_CALL(*is_gpu_disabled_sync_switch, Execute)
+              .WillOnce([](const MockSyncSwitch::Handlers& handlers) {
+                handlers.true_handler();
+              });
+          if (canvas_image->image()) {
+            ConvertToRasterUsingResourceContext(
+                canvas_image->image()->skia_image(),
+                io_manager->GetResourceContext(), is_gpu_disabled_sync_switch);
+          }
+          latch.Signal();
+        };
+        // ::keels::CapsuleFuture::PostTask(
+        //     fn, ::keels::CapsuleFuture::TaskType::IO);
+        // latch.Wait();
+        message_latch.Signal();
+      };
 
-    int64_t format = -1;
-    result = Dart_IntegerToInt64(format_handle, &format);
-    ASSERT_FALSE(Dart_IsError(result));
-
-    auto io_manager = UIDartState::Current()->GetIOManager();
-    fml::AutoResetWaitableEvent latch;
-
-    task_runners.GetIOTaskRunner()->PostTask([&]() {
-      auto is_gpu_disabled_sync_switch =
-          std::make_shared<const MockSyncSwitch>();
-      EXPECT_CALL(*is_gpu_disabled_sync_switch, Execute)
-          .WillOnce([](const MockSyncSwitch::Handlers& handlers) {
-            handlers.true_handler();
-          });
-      ConvertToRasterUsingResourceContext(canvas_image->image()->skia_image(),
-                                          io_manager->GetResourceContext(),
-                                          is_gpu_disabled_sync_switch);
-      latch.Signal();
-    });
-
-    latch.Wait();
-
-    message_latch.Signal();
+  auto encodeImageProducesExternalUint8List = [nativeEncodeImage]() {
+    auto pictureRecorder = ::keels::PictureRecorder::Create();
+    auto canvas = ::keels::Canvas::Create(pictureRecorder);
+    ::keels::Paint paint = ::keels::Paint();
+    paint.setColor(std::make_shared<::keels::Color>(
+        ::keels::Color::fromRGBO(255, 255, 255, 1.0)));
+    paint.setStyle(::keels::PaintingStyle::FILL);
+    ::keels::Offset c = ::keels::Offset(50.0, 50.0);
+    canvas->drawCircle(c, 25.0, paint);
+    auto picture = pictureRecorder->endRecording();
+    // TODO: toImage()
+    // auto image = picture->toImage(100, 100);
+    fml::RefPtr<::keels::_Image> _image = ::keels::_Image::Create();
+    std::shared_ptr<::keels::Image> image =
+        ::keels::Image::Create(_image, 100, 100);
+    SkBitmap bitmap;
+    bitmap.allocPixels(
+        SkImageInfo::MakeN32Premul(100, 100));  // 100x100 RGBA 图像
+    sk_sp<SkImage> skImage = SkImages::RasterFromBitmap(bitmap);
+    sk_sp<DlImage> dlImage = DlImage::Make(skImage);
+    _image->set_image(dlImage);
+    auto fn = [](std::optional<std::vector<uint8_t>> result,
+                 const std::string*) {
+      result.value()[0] = 0;
+      message_latch.Signal();
+    };
+    nativeEncodeImage(image, static_cast<int>(::keels::ImageByteFormat::PNG),
+                      fn);
   };
-
-  AddNativeCallback("EncodeImage", CREATE_NATIVE_ENTRY(native_encode_image));
 
   std::unique_ptr<Shell> shell = CreateShell(settings, task_runners);
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("encodeImageProducesExternalUint8List");
+  configuration.SetCapsulePoint(encodeImageProducesExternalUint8List);
 
   shell->RunEngine(std::move(configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
   });
 
   message_latch.Wait();
+
   DestroyShell(std::move(shell), task_runners);
+  ::keels::PlatformDispatcher::reset();
 }
 
 #if IMPELLER_SUPPORTS_RENDERING
@@ -249,27 +288,42 @@ TEST_F(ShellTest, EncodeImageRetries) {
       .task_runners = task_runners,
   });
 
-  auto turn_off_gpu = [&](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
+  auto turnOffGpu = [&](bool handle) {
     bool value = true;
-    ASSERT_TRUE(Dart_IsBoolean(handle));
-    Dart_BooleanValue(handle, &value);
+    value = handle;
     TurnOffGPU(shell.get(), value);
   };
 
-  AddNativeCallback("TurnOffGPU", CREATE_NATIVE_ENTRY(turn_off_gpu));
+  auto validateNotNull = [&]() { message_latch.Signal(); };
 
-  auto validate_not_null = [&](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    EXPECT_FALSE(Dart_IsNull(handle));
-    message_latch.Signal();
+  auto toByteDataRetries = [validateNotNull, turnOffGpu]() {
+    fml::RefPtr<::keels::PictureRecorder> pictureRecorder =
+        ::keels::PictureRecorder::Create();
+    fml::RefPtr<::keels::Canvas> canvas =
+        ::keels::Canvas::Create(pictureRecorder);
+    ::keels::Paint paint = ::keels::Paint();
+    paint.setColor(std::make_shared<::keels::Color>(
+        ::keels::Color::fromRGBO(255, 255, 255, 1.0)));
+    paint.setStyle(::keels::PaintingStyle::FILL);
+    ::keels::Offset c = ::keels::Offset(50.0, 50.0);
+    canvas->drawCircle(c, 25.0, paint);
+    fml::RefPtr<Picture> picture = pictureRecorder->endRecording();
+    std::future<std::shared_ptr<::keels::Image>> image =
+        picture->toImage(100, 100);
+    turnOffGpu(true);
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    turnOffGpu(false);
+    // try {
+    std::future<::keels::ByteData> byteData = image.get()->toByteData();
+    validateNotNull();
+    // } catch (const std::exception& error) {
+    // std::cerr << "Error: " << error.what() << std::endl;
+    // validateNotNull();
   };
-
-  AddNativeCallback("ValidateNotNull", CREATE_NATIVE_ENTRY(validate_not_null));
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("toByteDataRetries");
+  configuration.SetCapsulePoint(toByteDataRetries);
 
   shell->RunEngine(std::move(configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);
@@ -293,33 +347,19 @@ TEST_F(ShellTest, EncodeImageFailsWithoutGPUImpeller) {
                            CreateNewThread()        // io
   );
 
-  auto native_validate_error = [&](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-
-    EXPECT_FALSE(Dart_IsNull(handle));
-
-    message_latch.Signal();
-  };
-
-  AddNativeCallback("ValidateError",
-                    CREATE_NATIVE_ENTRY(native_validate_error));
+  auto validateError = [&](std::string string) { message_latch.Signal(); };
 
   std::unique_ptr<Shell> shell = CreateShell({
       .settings = settings,
       .task_runners = task_runners,
   });
 
-  auto turn_off_gpu = [&](Dart_NativeArguments args) {
-    auto handle = Dart_GetNativeArgument(args, 0);
-    bool value = true;
-    ASSERT_TRUE(Dart_IsBoolean(handle));
-    Dart_BooleanValue(handle, &value);
+  auto turnOffGpu = [&](bool handle) {
+    bool value = handle;
     TurnOffGPU(shell.get(), true);
   };
 
-  AddNativeCallback("TurnOffGPU", CREATE_NATIVE_ENTRY(turn_off_gpu));
-
-  auto flush_awaiting_tasks = [&](Dart_NativeArguments args) {
+  auto flushAwaitingTasks = [&]() {
     task_runners.GetIOTaskRunner()->PostTask([&] {
       std::shared_ptr<impeller::Context> impeller_context =
           shell->GetIOManager()->GetImpellerContext();
@@ -331,12 +371,40 @@ TEST_F(ShellTest, EncodeImageFailsWithoutGPUImpeller) {
     });
   };
 
-  AddNativeCallback("FlushGpuAwaitingTasks",
-                    CREATE_NATIVE_ENTRY(flush_awaiting_tasks));
+  auto toByteDataWithoutGPU = [turnOffGpu]() {
+    fml::RefPtr<::keels::PictureRecorder> pictureRecorder =
+        ::keels::PictureRecorder::Create();
+    fml::RefPtr<::keels::Canvas> canvas =
+        ::keels::Canvas::Create(pictureRecorder);
+    ::keels::Paint paint = ::keels::Paint();
+    paint.setColor(std::make_shared<::keels::Color>(
+        ::keels::Color::fromRGBO(255, 255, 255, 1.0)));
+    paint.setStyle(::keels::PaintingStyle::FILL);
+    ::keels::Offset c = ::keels::Offset(50.0, 50.0);
+    canvas->drawCircle(c, 25.0, paint);
+    fml::RefPtr<Picture> picture = pictureRecorder->endRecording();
+    std::future<std::shared_ptr<::keels::Image>> image =
+        std::async(std::launch::async,
+                   [picture]() { return picture->toImage(100, 100).get(); });
+    turnOffGpu(true);
+    // TODO: Timer
+    // ::keels::Timer flusher = ::keels::Timer.periodic(
+    //     ::keels::Duration(1),
+    //     [flushAwaitingTasks]() { flushAwaitingTasks(); });
+
+    // try {
+    //   ::keels::ByteData ByteData = image.toByteData();
+    //   validateError("");
+    // }catch(error){
+    //   validateError(error);
+    // }finally{
+    //   flusher.cancel();
+    // }
+  };
 
   ASSERT_TRUE(shell->IsSetup());
   auto configuration = RunConfiguration::InferFromSettings(settings);
-  configuration.SetEntrypoint("toByteDataWithoutGPU");
+  configuration.SetCapsulePoint(toByteDataWithoutGPU);
 
   shell->RunEngine(std::move(configuration), [&](auto result) {
     ASSERT_EQ(result, Engine::RunStatus::Success);

@@ -33,11 +33,11 @@ class Velocity {
 public:
     Velocity(const Offset& pixelsPerSecond);
     static const Velocity zero;
-    const Offset pixelsPerSecond;
+    Offset pixelsPerSecond;
     Velocity operator-() const;
     Velocity operator-(const Velocity& other) const;
     Velocity operator+(const Velocity& other) const;
-    int getHashCode() const;
+    std::size_t getHashCode() const;
     Velocity clampMagnitude(double minValue, double maxValue) const;
     bool operator==(const Velocity& other) const;
     std::string toString() const;
@@ -75,7 +75,7 @@ public:
 
     virtual std::shared_ptr<VelocityEstimate> getVelocityEstimate();
 
-    Velocity getVelocity();
+    virtual Velocity getVelocity();
     PointerDeviceKind kind;
 
    protected:
@@ -92,6 +92,7 @@ public:
     /// Create a new IOSScrollViewFlingVelocityTracker.
     IOSScrollViewFlingVelocityTracker(PointerDeviceKind kind);
     void addPosition(const Duration& time, const Offset& position) override;
+    Velocity getVelocity() override;
     std::shared_ptr<VelocityEstimate> getVelocityEstimate() override;
 
 protected:

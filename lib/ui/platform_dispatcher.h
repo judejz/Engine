@@ -331,11 +331,12 @@ class PlatformDispatcher {
 public:
     // std::function<void(const flutter::PointerDataPacket&)> onPointerDataPacket;
     // void dispatchPointerDataPacket(const flutter::PointerDataPacket& packet);
-    PlatformDispatcher(const PlatformDispatcher& other) = delete;
-    PlatformDispatcher& operator=(const PlatformDispatcher& other) = delete;
-    PlatformDispatcher(PlatformDispatcher&& other) = delete;
-    PlatformDispatcher& operator=(PlatformDispatcher&& other) = delete;
-    
+
+    PlatformDispatcher(const PlatformDispatcher&)=delete;
+    PlatformDispatcher(PlatformDispatcher &&)=delete;
+    PlatformDispatcher& operator=(const PlatformDispatcher&)=delete;
+    PlatformDispatcher& operator=(PlatformDispatcher &&)=delete;
+
     const VoidCallback& onPlatformConfigurationChanged() const {return _onPlatformConfigurationChanged;}
     void setOnPlatformConfigurationChanged(const VoidCallback& cb){_onPlatformConfigurationChanged = cb;}
     std::unordered_map<int64_t, Display>& displays() {return _displays;}
@@ -430,17 +431,19 @@ public:
 
     static double _getScaledFontSize(double unscaledFontSize, int64_t configurationId);
     static PlatformDispatcher& instance();
+    static void reset(); //used by UT only
     static ChannelCallback _keyDataListener(KeyDataCallback onKeyData);
     static constexpr int64_t _kPointerDataFieldCount = 36;
     static constexpr int64_t _kKeyDataFieldCount = 6;
 
-    std::unordered_map<int64_t, Display> _displays;
-    std::unordered_map<int64_t, std::shared_ptr<FlutterView>> _views;
+    std::unordered_map<int64_t, Display> _displays{};
+    std::unordered_map<int64_t, std::shared_ptr<FlutterView>> _views{};
 
 private:
     PlatformDispatcher();
     static PointerDataPacket _unpackPointerDataPacket(const ByteData &packet);
     static KeyData _unpackKeyData(const ByteData &packet);
+    static std::unique_ptr<PlatformDispatcher> _instance;
 
 private:
     _SetNeedsReportTimingsFunc _setNeedsReportTimings;

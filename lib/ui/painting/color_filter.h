@@ -14,17 +14,14 @@ namespace flutter {
 // A handle to an SkCodec object.
 //
 // Doesn't mirror SkCodec's API but provides a simple sequential access API.
-class ColorFilter : public RefCountedDartWrappable<ColorFilter> {
-  DEFINE_WRAPPERTYPEINFO();
+class ColorFilter : public fml::RefCountedThreadSafe<ColorFilter> {
   FML_FRIEND_MAKE_REF_COUNTED(ColorFilter);
 
  public:
-  static void Create(Dart_Handle wrapper);
-  static fml::RefPtr<ColorFilter>  Create2();
+  static fml::RefPtr<ColorFilter> Create();
 
   void initMode(int color, int blend_mode);
-  void initMatrix(const tonic::Float32List& color_matrix);
-  void initMatrix2(const std::vector<double>& color_matrix);
+  void initMatrix(const std::vector<double>& color_matrix);
   void initSrgbToLinearGamma();
   void initLinearToSrgbGamma();
 

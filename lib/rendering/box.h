@@ -9,7 +9,7 @@
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/painting/edge_insets.h"
 // #include "flutter/lib/painting/text_painter.h"
-#include "object.h"
+#include "flutter/lib/rendering/object.h"
 
 namespace keels {
 class BoxHitTestResult;
@@ -280,7 +280,7 @@ public:
     bool hasTightHeight() const;
 
     /// Whether there is exactly one size that satisfies the constraints.
-    bool isTight() const;
+    bool isTight() const override;
 
     /// Whether there is an upper bound on the maximum width.
     ///
@@ -364,7 +364,7 @@ public:
     /// normalized and have undefined behavior when they are not. In
     /// debug mode, many of these APIs will assert if the constraints
     /// are not normalized.
-    bool isNormalized() const;
+    bool isNormalized() const override;
 
     // [TODO]: debug is not supported for now
     // override bool debugAssertIsValid
@@ -387,16 +387,16 @@ public:
     bool operator<(const BoxConstraints& other) const { return this < &other; }
 };
 
-class RenderBox : virtual public RenderObject {
+class RenderBox : public RenderObject {
 public:
     RenderBox();
     virtual ~RenderBox() = default;
 
+    virtual RenderObjectKind getRenderObjectKind() const override { return RenderObjectKind::BOX; }
+
     /// Sets up the parent data for the given child.
     /// If the child's parent data is not of type [BoxParentData], it is replaced with a new [BoxParentData].
-    // TODO: make arg to shared_ptr
-    // virtual void setupParentData(std::shared_ptr<RenderObject> child) override;
-    virtual void setupParentData(std::shared_ptr<RenderObject> child) override;
+    virtual void setupParentData(RenderObject& child) override;
 
     /// Returns the minimum width that this box could be without failing to
     /// correctly paint its contents within itself, without clipping.
@@ -796,7 +796,7 @@ public:
     ///    computation, call [getDistanceToActualBaseline] on the child (not
     ///    [computeDistanceToActualBaseline], the internal implementation, and not
     ///    [getDistanceToBaseline], the public entry point for this API).
-    virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) = 0;
+    virtual std::optional<double> computeDistanceToActualBaseline(TextBaseline baseline) { return std::nullopt; }
 
     /// The box constraints most recently received from the parent.
     std::shared_ptr<const Constraints> constraints() const override;
@@ -837,7 +837,7 @@ public:
     /// called. For example, a render object might be a child of a [RenderOpacity]
     /// object, which calls [hitTest] on its children when its opacity is zero
     /// even though it does not [paint] its children.
-    bool hitTest(BoxHitTestResult& result, const Offset& position);
+    virtual bool hitTest(BoxHitTestResult& result, const Offset& position);
 
     /// Override this method if this render object can be hit even if its
     /// children were not hit.
@@ -889,7 +889,7 @@ public:
     /// The [RenderBox] implementation takes care of adjusting the matrix for the
     /// position of the given child as determined during layout and stored on the
     /// child's [parentData] in the [BoxParentData.offset] field.
-    void applyPaintTransform(RenderObject* child, Matrix4& transform) override;
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
 
     /// Convert the given point from the global coordinate system in logical pixels
     /// to the local coordinate system for this box.
@@ -948,7 +948,7 @@ public:
     ///   // ...
     ///
     ///   @override
-    ///   void handleEvent(PointerEvent event, HitTestEntry entry) {
+    ///   void handleEvent(PointerEvent event, HitTestEntry<HitTestTarget> entry) {
     ///     assert(debugHandleEvent(event, entry));
     ///     // ... handle the event ...
     ///   }
@@ -956,7 +956,7 @@ public:
     ///   // ...
     /// }
     /// ```
-    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry& entry) override;
+    void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) override;
 
     /// Implements the [debugPaintPointersEnabled] debugging feature.
     ///
@@ -968,7 +968,7 @@ public:
     ///   // ...
     ///
     ///   @override
-    ///   void handleEvent(PointerEvent event, HitTestEntry entry) {
+    ///   void handleEvent(PointerEvent event, HitTestEntry<HitTestTarget> entry) {
     ///     assert(debugHandleEvent(event, entry));
     ///     // ... handle the event ...
     ///   }
@@ -979,7 +979,7 @@ public:
     ///
     /// If you call this for a [PointerDownEvent], make sure you also call it for
     /// the corresponding [PointerUpEvent] or [PointerCancelEvent].
-    bool debugHandleEvent(PointerEvent& event, HitTestEntry& entry);
+    bool debugHandleEvent(PointerEvent& event, const HitTestEntry<HitTestTarget>& entry);
 
     /// In debug mode, paints a border around this render box.
     ///
@@ -1011,7 +1011,7 @@ public:
 
     /// Fills the diagnostic properties for this render box.
     // [TODO]: rely on DiagnosticPropertiesBuilder
-    // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
+    void debugFillProperties(const std::shared_ptr<DiagnosticPropertiesBuilder>& properties) override;
 
 protected:
     /// Called from [computeDryLayout] or [computeDryBaseline] within an assert if
@@ -1030,8 +1030,14 @@ protected:
     ///    to compute the dry layout.
     // [TODO]: debug info is not supported for now
     // bool debugCannotComputeDryLayout(const std::string& reason = "", const FlutterError& error = FlutterError());
+    std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
+    static int _debugIntrinsicsDepth;
+    int _debugActivePointers = 0;
+    bool _computingThisDryLayout = false;
+    bool _computingThisDryBaseline = false;
+    static bool _debugDryLayoutCalculationValid;
+    static bool _debugDoingBaseline;
 
-private:
     template <typename Input, typename Output>
     Output _computeIntrinsics(
         _CachedLayoutCalculation<Input, Output>& type,
@@ -1088,14 +1094,8 @@ private:
     Size _computeDryLayoutInternal(const BoxConstraints& constraints);
     BaselineOffset _computeDryBaselineInternal(const std::pair<BoxConstraints, TextBaseline>& pair);
 
-    std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
-    static int _debugIntrinsicsDepth;
+private:
     std::optional<Size> _size;
-    int _debugActivePointers = 0;
-    bool _computingThisDryLayout = false;
-    bool _computingThisDryBaseline = false;
-    static bool _debugDryLayoutCalculationValid;
-    static bool _debugDoingBaseline;
 };
 
 /// The result of performing a hit test on [RenderBox]es.
@@ -1232,12 +1232,12 @@ public:
 
 /// A hit test entry used by [RenderBox].
 /// [FIXME]: HitTestEntry should be a template class
-// class BoxHitTestEntry : public HitTestEntry<RenderBox> {
-class BoxHitTestEntry : public HitTestEntry {
+// class BoxHitTestEntry : public HitTestEntry<HitTestTarget><HitTestTarget><RenderBox> {
+class BoxHitTestEntry : public HitTestEntry<HitTestTarget> {
 public:
     /// Creates a box hit test entry.
-    // BoxHitTestEntry(std::shared_ptr<HitTestTarget> target, std::shared_ptr<Offset> localPosition)
-    //     : HitTestEntry(target), localPosition(localPosition) {}
+    BoxHitTestEntry(std::shared_ptr<HitTestTarget> target, std::shared_ptr<Offset> localPosition)
+        : HitTestEntry(target), localPosition(localPosition) {}
 
     /// The position of the hit test in the local coordinates of [target].
     std::shared_ptr<Offset> localPosition;
@@ -1264,6 +1264,25 @@ public:
     Offset offset = Offset::zero;
 
     std::string toString() const override { return "offset=" + offset.toString(); }
+};
+
+/// Abstract [ParentData] subclass for [RenderBox] subclasses that want the
+/// [ContainerRenderObjectMixin].
+///
+/// This is a convenience class that mixes in the relevant classes with
+/// the relevant type arguments.
+template <typename ChildType>
+class ContainerBoxParentData : public ContainerParentDataMixin<BoxParentData, ChildType> {
+public:
+
+    ContainerBoxParentData() {}
+    virtual ~ContainerBoxParentData() = default;
+
+    // Ensure no copying or moving to avoid slicing and ensure proper ownership
+    ContainerBoxParentData(const ContainerBoxParentData&) = delete;
+    ContainerBoxParentData& operator=(const ContainerBoxParentData&) = delete;
+    ContainerBoxParentData(ContainerBoxParentData&&) = delete;
+    ContainerBoxParentData& operator=(ContainerBoxParentData&&) = delete;
 };
 
 /// [FIXME]: BaselineOffset in dart is a "extension type"
@@ -1371,5 +1390,114 @@ public:
     std::unique_ptr<std::map<BoxConstraints, BaselineOffset>> _cachedAlphabeticBaseline;
     std::unique_ptr<std::map<BoxConstraints, BaselineOffset>> _cachedIdeoBaseline;
 };
+
+// A mixin that provides useful default behaviors for boxes with children
+// managed by the [ContainerRenderObjectMixin] mixin.
+//
+// By convention, this class doesn't override any members of the superclass.
+// Instead, it provides helpful functions that subclasses can call as
+// appropriate.
+template <typename SuperClass, typename ChildType, typename ParentDataType>
+class RenderBoxContainerDefaultsMixin : public ContainerRenderObjectMixin<SuperClass, ChildType, ParentDataType> {
+static_assert(std::is_base_of_v<RenderBox, SuperClass>);
+static_assert(std::is_base_of_v<RenderBox, ChildType>);
+public:
+    /// Returns the baseline of the first child with a baseline.
+    ///
+    /// Useful when the children are displayed vertically in the same order they
+    /// appear in the child list.
+    std::optional<double> defaultComputeDistanceToFirstActualBaseline(TextBaseline baseline) {
+        assert(!this->debugNeedsLayout());
+        auto child = this->getFirstChild();
+        while (child) {
+            auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            auto result = child->getDistanceToActualBaseline(baseline);
+            if (result.has_value()) {
+                return result.value() + childParentData->offset.dy();
+            }
+            child = childParentData->nextSibling;
+        }
+        return std::nullopt;
+    }
+
+    /// Returns the minimum baseline value among every child.
+    ///
+    /// Useful when the vertical position of the children isn't determined by the
+    /// order in the child list.
+    std::optional<double> defaultComputeDistanceToHighestActualBaseline(TextBaseline baseline) {
+        assert(!this->debugNeedsLayout());
+        BaselineOffset minBaseline = BaselineOffset::noBaseline;
+        auto child = this->getFirstChild();
+        while (child) {
+            auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            BaselineOffset candidate = BaselineOffset(child->getDistanceToActualBaseline(baseline)) + childParentData->offset.dy();
+            minBaseline = minBaseline.minOf(candidate);
+            child = childParentData->nextSibling;
+        }
+        return minBaseline.offset_;
+    }
+
+    /// Performs a hit test on each child by walking the child list backwards.
+    ///
+    /// Stops walking once after the first child reports that it contains the
+    /// given point. Returns whether any children contain the given point.
+    ///
+    /// See also:
+    ///
+    ///  * [defaultPaint], which paints the children appropriate for this
+    ///    hit-testing strategy.
+    bool defaultHitTestChildren(BoxHitTestResult& result, const Offset& position) {
+        auto child = this->getLastChild();
+        while (child) {
+            auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            bool isHit = result.addWithPaintOffset(
+                std::make_shared<Offset>(childParentData->offset),
+                position,
+                [&child, &position, childParentData](BoxHitTestResult& result, const Offset& transformed) {
+                    assert(transformed == position - childParentData->offset);
+                    (void)position;
+                    return child->hitTest(result, transformed);
+                }
+            );
+            if (isHit) {
+                return true;
+            }
+            child = childParentData->previousSibling;
+        }
+        return false;
+    }
+
+    /// Paints each child by walking the child list forwards.
+    ///
+    /// See also:
+    ///
+    ///  * [defaultHitTestChildren], which implements hit-testing of the children
+    ///    in a manner appropriate for this painting strategy.
+    void defaultPaint(PaintingContext& context, const Offset& offset) {
+        auto child = this->getFirstChild();
+        while (child) {
+            auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            context.paintChild(*child.get(), childParentData->offset + offset);
+            child = childParentData->nextSibling;
+        }
+    }
+
+    /// Returns a list containing the children of this render object.
+    ///
+    /// This function is useful when you need random-access to the children of
+    /// this render object. If you're accessing the children in order, consider
+    /// walking the child list directly.
+    std::vector<std::shared_ptr<ChildType>> getChildrenAsList() {
+        std::vector<std::shared_ptr<ChildType>> result;
+        auto child = this->getFirstChild();
+        while (child) {
+            auto childParentData = std::static_pointer_cast<ParentDataType>(child->parentData);
+            result.push_back(child);
+            child = childParentData->nextSibling;
+        }
+        return result;
+    }
+};
+
 } // namespace keels
 #endif // RENDERING_BOX_H

@@ -45,9 +45,9 @@ public:
     _TapTracker(const std::shared_ptr<PointerDownEvent>& event,
                 std::shared_ptr<GestureArenaEntry> entry,
                 Duration doubleTapMinTime,
-                const std::shared_ptr<DeviceGestureSettings>& gestureSettings);
+                const std::optional<DeviceGestureSettings>& gestureSettings);
     virtual ~_TapTracker() = default;
-    std::shared_ptr<DeviceGestureSettings> gestureSettings;
+    std::optional<DeviceGestureSettings> gestureSettings;
     int64_t pointer;
     std::shared_ptr<GestureArenaEntry> entry;
     Offset _initialGlobalPosition;
@@ -58,7 +58,7 @@ public:
     virtual void stopTrackingPointer(const PointerRoute& route);
     bool isWithinGlobalTolerance(const std::shared_ptr<PointerEvent>& event, double tolerance) const;
     bool hasElapsedMinTime() const;
-    bool hasSameButton(const PointerDownEvent& event) const;
+    bool hasSameButton(std::shared_ptr<PointerDownEvent> event) const;
 
 private:
     bool _isTrackingPointer = false;
@@ -76,11 +76,11 @@ public:
     GestureDoubleTapCallback onDoubleTap;
     GestureTapCancelCallback onDoubleTapCancel;
 
-    void addAllowedPointer(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     void acceptGesture(int pointer) override;
     void rejectGesture(int pointer) override;
     void dispose() override;
-    bool isPointerAllowed(const PointerDownEvent& event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     std::string debugDescription() const override;
 
     std::string getType() override {
@@ -102,9 +102,10 @@ private:
     void _checkUp(int64_t buttons);
     void _checkCancel();
 
-    std::unique_ptr<Timer> _doubleTapTimer;
+    std::shared_ptr<FakeTimer> _doubleTapTimer;
     std::shared_ptr<_TapTracker> _firstTap;
     std::unordered_map<int64_t, std::shared_ptr<_TapTracker>> _trackers;
+    PointerRoute _route;
 };
 
 // 多点击手势类
@@ -113,7 +114,7 @@ public:
     _TapGesture(std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer,
                 const std::shared_ptr<PointerEvent>& event,
                 Duration longTapDelay,
-                const std::shared_ptr<DeviceGestureSettings> gestureSettings);
+                const std::optional<DeviceGestureSettings> gestureSettings);
     virtual ~_TapGesture() = default;
     void handleEvent(const std::shared_ptr<PointerEvent>& event);
     void stopTrackingPointer(const PointerRoute& route) override;
@@ -126,12 +127,13 @@ private:
 
     std::shared_ptr<MultiTapGestureRecognizer> gestureRecognizer;
     bool _wonArena = false;
-    std::unique_ptr<Timer> _timer;
+    std::shared_ptr<FakeTimer> _timer;
     OffsetPair _lastPosition;
     std::unique_ptr<OffsetPair> _finalPosition;
+    PointerRoute _route;
 };
 
-class MultiTapGestureRecognizer : public GestureRecognizer {
+class MultiTapGestureRecognizer : public GestureRecognizer, public std::enable_shared_from_this<MultiTapGestureRecognizer> {
 public:
     MultiTapGestureRecognizer(
         Duration longTapDelay = Duration::Zero(),
@@ -146,7 +148,7 @@ public:
     Duration longTapDelay;
     GestureMultiTapDownCallback onLongTapDown;
 
-    void addAllowedPointer(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     void acceptGesture(int pointer) override;
     void rejectGesture(int pointer) override;
     void dispose() override;
@@ -175,18 +177,19 @@ public:
     GestureSerialTapUpCallback onSerialTapUp;
 
     bool isTrackingPointer() const;
-    void addAllowedPointer(const PointerDownEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
     void acceptGesture(int pointer) override;
     void rejectGesture(int pointer) override;
     void dispose() override;
-    bool isPointerAllowed(const PointerDownEvent& event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     std::string debugDescription() const override;
     std::string getType() override {
         return "SerialTapGestureRecognizer";
     }
 
 private:
-    bool _representsSameSeries(const std::shared_ptr<_TapTracker>& tap, const std::shared_ptr<PointerDownEvent>& event);
+    bool _representsSameSeries(const std::shared_ptr<_TapTracker> &tap,
+                               std::shared_ptr<PointerDownEvent> &event);
     void _trackTap(const std::shared_ptr<PointerDownEvent>& event);
     void _handleEvent(const std::shared_ptr<PointerEvent>& event);
     void _rejectPendingTap();
@@ -198,10 +201,11 @@ private:
     void _checkUp(const std::shared_ptr<PointerUpEvent>& event, const std::shared_ptr<_TapTracker>& tracker);
     void _checkCancel(int64_t count);
 
-    std::unique_ptr<std::function<void()>> _serialTapTimer;
+    std::shared_ptr<FakeTimer> _serialTapTimer;
     std::vector<std::shared_ptr<_TapTracker>> _completedTaps;
     std::unordered_map<int64_t, GestureDisposition> _gestureResolutions;
     std::shared_ptr<_TapTracker> _pendingTap;
+    PointerRoute _route;
 };
 
 class SerialTapCancelDetails {

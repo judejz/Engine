@@ -1,46 +1,82 @@
 #ifndef FLUTTER_LIB_GESTURES_UTILS_H_
 #define FLUTTER_LIB_GESTURES_UTILS_H_
 
+#include "flutter/lib/base/duration.h"
 #include <chrono>
-#include <thread>
 #include <functional>
-#include <atomic>
 #include <memory>
+#include <queue>
+#include <set>
+
+#include <atomic>
+#include <mutex>
+#include <thread>
+
+using namespace std::chrono;
 namespace keels {
-    
-class Timer {
+class FakeTimer {
 public:
-    Timer() : running(false) {}
+    FakeTimer(Duration duration, std::function<void()> callback,
+              bool isPeriodic, Duration initialTime);
+    Duration getNextCall() const;
 
-    ~Timer() {
-        stop();
-    }
+    bool isActive();
 
-    void start(std::chrono::milliseconds duration, std::function<void()> callback) {
-        if (running) {
-            return;
-        }
-        running = true;
-        timerThread = std::thread([this, duration, callback]() {
-            std::this_thread::sleep_for(duration);
-            if (running) {
-                callback();
-            }
-        });
-    }
+    void cancel();
 
-    void stop() {
-        running = false;
-        if (timerThread.joinable()) {
-            timerThread.join();
-        }
-    }
+    void fire();
 
-    bool isActive;
+    bool checkPeriodic();
 
 private:
-    std::atomic<bool> running;
-    std::thread timerThread;
+    Duration duration;
+    bool isPeriodic;
+    Duration initialTime;
+    std::function<void()> callback;
+    Duration _nextCall;
+    int tick;
+    bool _isActive = true;
 };
+
+class FakeAsync {
+public:
+    FakeAsync();
+
+    ~FakeAsync() = default;
+
+    Duration elapsed() const;
+
+    Duration currentTime() const;
+
+    void elapse(Duration duration);
+
+    // void run(std::function<void(FakeAsync &)> callback);
+
+    void flushMicrotasks();
+
+    void flushTimers(Duration timeout = Duration::OneDay(),
+                     bool flushPeriodicTimers = true);
+
+    void scheduleMicrotask(std::function<void()> microtask);
+
+    std::shared_ptr<FakeTimer> scheduleTimer(Duration duration,
+                                             std::function<void()> callback,
+                                             bool isPeriodic = false);
+
+    static FakeAsync &getInstance();
+
+    void clear();
+
+private:
+    Duration _elapsed;
+    Duration _initialTime;
+    Duration _elapsingTo = Duration::Zero();
+    std::queue<std::function<void()>> _microtasks{};
+    std::set<std::shared_ptr<FakeTimer>> _timers{};
+
+    void
+    fireTimersWhile(std::function<bool(std::shared_ptr<FakeTimer>)> predicate);
+};
+
 } // namespace keels
 #endif  // FLUTTER_LIB_GESTURES_UTILS_H_

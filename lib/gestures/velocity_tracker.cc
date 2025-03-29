@@ -26,10 +26,11 @@ Velocity Velocity::operator+(const Velocity& other) const {
 }
 
 Velocity& Velocity::operator=(const Velocity& other) {
+    this->pixelsPerSecond = other.pixelsPerSecond;
     return *this;
 }
 
-int Velocity::getHashCode() const {
+std::size_t Velocity::getHashCode() const {
     return pixelsPerSecond.hashCode();
 }
 
@@ -95,7 +96,7 @@ std::shared_ptr<VelocityEstimate> VelocityTracker::getVelocityEstimate() {
         }
 
         double age = (newestSample->time - sample->time).inMicroseconds() / 1000.0;
-        double delta = (sample->time - previousSample.time).inMicroseconds() / 1000.0;
+        double delta = std::abs((sample->time - previousSample.time).inMicroseconds()) / 1000.0;
         previousSample = *sample;
         if (age > _horizonMilliseconds || delta > _assumePointerMoveStoppedMilliseconds) {
             break;
@@ -146,7 +147,7 @@ Velocity VelocityTracker::getVelocity() {
 
 std::shared_ptr<Stopwatch> VelocityTracker::getSinceLastSample() {
     if (!_stopwatch) {
-        _stopwatch = GestureBinding::getInstance()->getSamplingClock().stopwatch();
+        _stopwatch = GestureBinding::getInstance().getSamplingClock().stopwatch();
     }
     return _stopwatch;
 }
@@ -182,13 +183,21 @@ Offset IOSScrollViewFlingVelocityTracker::_previousVelocityAt(int index) {
         return Offset::zero;
     }
 
-    int dt = (end->time - start->time).inMicroseconds();
+    int64_t dt = (end->time - start->time).inMicroseconds();
     assert(dt >= 0);
 
     return dt > 0
-        // 将 dt 转换为毫秒以保留浮点精度。
+        // Convert dt to milliseconds to preserve floating point precision.
         ? (end->point - start->point) * 1000 / (static_cast<double>(dt) / 1000)
         : Offset::zero;
+}
+
+Velocity IOSScrollViewFlingVelocityTracker::getVelocity() {
+    auto estimate = getVelocityEstimate();
+    if (!estimate || estimate->pixelsPerSecond == Offset::zero) {
+        return Velocity::zero;
+    }
+    return Velocity(estimate->pixelsPerSecond);
 }
 
 std::shared_ptr<VelocityEstimate> IOSScrollViewFlingVelocityTracker::getVelocityEstimate() {

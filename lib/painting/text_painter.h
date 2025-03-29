@@ -16,7 +16,7 @@
 #include "flutter/lib/ui/uilocale.h"
 #include "inline_span.h"
 #include "placeholder_span.h"
-#include "text_scaler.h"
+#include "flutter/lib/painting/text_scaler.h"
 
 namespace keels {
 class StrutStyle;
@@ -122,6 +122,21 @@ enum class TextOverflow {
   VISIBLE,
 };
 
+inline std::string textOverflowToString(TextOverflow overflow) {
+  switch (overflow) {
+    case TextOverflow::CLIP:
+      return "CLIP";
+    case TextOverflow::FADE:
+      return "FADE";
+    case TextOverflow::ELLIPSIS:
+      return "ELLIPSIS";
+    case TextOverflow::VISIBLE:
+      return "VISIBLE";
+    default:
+      return "UNKNOWN";
+  }
+}
+
 enum class TextWidthBasis {
   /// multiline text will take up the full width given by the parent. For single
   /// line text, only the minimum amount of width needed to contain the text
@@ -214,7 +229,7 @@ class TextPainter {
               TextAlign textAlign = TextAlign::START,
               TextDirection textDirection = TextDirection::UNSET,
               double textScaleFactor = 1.0,
-              TextScaler* textScaler = TextScaler::noScaling,
+              std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
               int64_t maxLines = -1,
               std::shared_ptr<std::string> ellipsis = nullptr,
               std::shared_ptr<Locale> locale = nullptr,
@@ -302,8 +317,8 @@ class TextPainter {
   ///
   /// The [layout] method must be called after [textScaler] changes as it
   /// affects the text layout.
-  TextScaler* getTextScaler() const;
-  void setTextScaler(TextScaler* value);
+  const std::shared_ptr<TextScaler> getTextScaler() const;
+  void setTextScaler(std::shared_ptr<TextScaler> value);
 
   /// The string used to ellipsize overflowing text. Setting this to a non-empty
   /// string will cause this string to be substituted for the remaining text
@@ -453,7 +468,7 @@ class TextPainter {
   // classes are already implemented
   // Creates a ui.Paragraph using the current configurations in this class and
   // assigns it to _paragraph.
-  fml::RefPtr<Paragraph> _createParagraph(const InlineSpan& text);
+  fml::RefPtr<Paragraph> _createParagraph(InlineSpan& text);
 
   /// Computes the visual position of the glyphs for painting the text.
   ///
@@ -482,7 +497,7 @@ class TextPainter {
   ///
   /// To set the text style, specify a [TextStyle] when creating the [TextSpan]
   /// that you pass to the [TextPainter] constructor or to the [text] property.
-  void paint(const flutter::Canvas& canvas, const Offset& offset);
+  void paint(flutter::Canvas& canvas, const Offset& offset);
 
   /**
    * @brief Returns true if value falls in the valid range of the UTF16
@@ -643,7 +658,7 @@ class TextPainter {
       const TextDirection& textDirection,
       const TextAlign& textAlign = TextAlign::START,
       double textScaleFactor = 1.0,
-      TextScaler* textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       int64_t maxLines = -1,
       std::shared_ptr<std::string> ellipsis = nullptr,
       std::shared_ptr<Locale> locale = nullptr,
@@ -666,7 +681,7 @@ class TextPainter {
       const TextDirection& textDirection,
       const TextAlign& textAlign = TextAlign::START,
       double textScaleFactor = 1.0,
-      TextScaler* textScaler = TextScaler::noScaling,
+      std::shared_ptr<TextScaler> textScaler = TextScaler::noScaling(),
       int64_t maxLines = -1,
       std::shared_ptr<std::string> ellipsis = nullptr,
       std::shared_ptr<Locale> locale = nullptr,
@@ -680,8 +695,7 @@ class TextPainter {
   std::shared_ptr<InlineSpan> text_;
   TextAlign textAlign_;
   TextDirection textDirection_;
-  TextScaler* textScaler_;
-  TextScaler* textScaler;  // Deprecated
+  std::shared_ptr<TextScaler> textScaler_;
   int64_t maxLines_;
   std::shared_ptr<std::string> ellipsis_;
   std::shared_ptr<Locale> locale_;
@@ -694,7 +708,7 @@ class TextPainter {
   std::shared_ptr<TextPainterLayoutCacheWithOffset> layoutCache_;
   std::shared_ptr<StackTrace> debugMarkNeedsLayoutCallStack_;
 
-  std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_;
+  std::optional<std::vector<PlaceholderDimensions>> placeholderDimensions_; // [TODO] optimize, remove optional
 
   std::shared_ptr<LineCaretMetrics> _caretMetrics;
 

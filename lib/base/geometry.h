@@ -95,7 +95,8 @@ class Size : public OffsetBase {
 
   bool isEmpty() const;
 
-  OffsetBase operator-(const OffsetBase& other) const;
+  Offset operator-(const Size& other) const;
+  Size operator-(const Offset& other) const;
   Size operator+(const Offset& other) const;
   Size operator*(double operand) const;
   Size operator/(double operand) const;
@@ -176,6 +177,7 @@ class Rect {
   static Rect lerp(const Rect* a, const Rect* b, double t);
 
   bool operator==(const Rect& other) const;
+  bool operator!=(const Rect& other) const;
   size_t hashCode() const;
   std::string toString() const;
 

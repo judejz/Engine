@@ -1,12 +1,12 @@
 #ifndef FLUTTER_LIB_GESTURES_ARENA_H_
 #define FLUTTER_LIB_GESTURES_ARENA_H_
 
-#include <unordered_map>
-#include <vector>
+#include <cassert>
+#include <iostream>
 #include <memory>
 #include <string>
-#include <iostream>
-#include <cassert>
+#include <unordered_map>
+#include <vector>
 
 namespace keels {
 
@@ -14,10 +14,7 @@ namespace keels {
 class GestureArenaManager;
 
 // Enum for gesture disposition
-enum class GestureDisposition {
-    accepted,
-    rejected
-};
+enum class GestureDisposition { accepted, rejected };
 
 // Abstract base class for gesture arena members
 class GestureArenaMember {
@@ -30,39 +27,36 @@ public:
     // Called when this member loses the arena for the given pointer id.
     virtual void rejectGesture(int pointer) = 0;
 
-    virtual std::string getType() {
-        return "GestureArenaMember";
-    }
+    virtual std::string getType() { return "GestureArenaMember"; }
 };
 
 // Represents an entry in the gesture arena
 class GestureArenaEntry {
 public:
     GestureArenaEntry() = default;
-    GestureArenaEntry(GestureArenaManager* arena, int pointer, GestureArenaMember* member);
+    GestureArenaEntry(GestureArenaManager *arena, int pointer,
+                      GestureArenaMember *member);
     virtual ~GestureArenaEntry() = default;
 
     // Resolves the gesture arena entry with the given disposition
     virtual void resolve(GestureDisposition disposition);
-    void accept() { resolve(GestureDisposition::accepted); }
-    void reject() { resolve(GestureDisposition::rejected); }
 
 private:
-    GestureArenaManager* _arena;
+    GestureArenaManager *_arena;
     int _pointer;
-    GestureArenaMember* _member;
+    GestureArenaMember *_member;
 };
 
 // Internal representation of a gesture arena
 class _GestureArena {
 public:
-    std::vector<GestureArenaMember*> members;
+    std::vector<GestureArenaMember *> members;
     bool isOpen = true;
     bool isHeld = false;
     bool hasPendingSweep = false;
-    GestureArenaMember* eagerWinner = nullptr;
+    GestureArenaMember *eagerWinner = nullptr;
 
-    void add(GestureArenaMember* member);
+    void add(GestureArenaMember *member);
     std::string toString() const;
 };
 
@@ -70,7 +64,8 @@ public:
 class GestureArenaManager {
 public:
     // Adds a new member to the arena for the given pointer
-    std::unique_ptr<GestureArenaEntry> add(int pointer, GestureArenaMember* member);
+    std::shared_ptr<GestureArenaEntry> add(int pointer,
+                                           GestureArenaMember *member);
 
     // Closes the arena for the given pointer
     void close(int pointer);
@@ -85,22 +80,25 @@ public:
     void release(int pointer);
 
 private:
-    std::unordered_map<int, std::unique_ptr<_GestureArena>> _arenas;
+    std::unordered_map<int, std::shared_ptr<_GestureArena>> _arenas{};
 
     // Resolves the arena in favor of a specific member
-    void _resolve(int pointer, GestureArenaMember* member, GestureDisposition disposition);
+    void _resolve(int pointer, GestureArenaMember *member,
+                  GestureDisposition disposition);
 
     // Attempts to resolve the arena
-    void _tryToResolveArena(int pointer, _GestureArena* state);
+    void _tryToResolveArena(int pointer, _GestureArena *state);
 
     // Resolves the arena by default (when only one member remains)
-    void _resolveByDefault(int pointer, _GestureArena* state);
+    void _resolveByDefault(int pointer, _GestureArena *state);
 
     // Resolves the arena in favor of a specific member
-    void _resolveInFavorOf(int pointer, _GestureArena* state, GestureArenaMember* member);
+    void _resolveInFavorOf(int pointer, _GestureArena *state,
+                           GestureArenaMember *member);
 
     // Debug logging function
-    bool _debugLogDiagnostic(int pointer, const std::string& message, _GestureArena* state = nullptr);
+    bool _debugLogDiagnostic(int pointer, const std::string &message,
+                             _GestureArena *state = nullptr);
 
     // Debug flag for logging
     static bool debugPrintGestureArenaDiagnostics;
