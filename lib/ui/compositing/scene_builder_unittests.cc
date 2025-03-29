@@ -38,7 +38,7 @@ TEST_F(ShellTest, SceneBuilderBuildAndSceneDisposeReleasesLayerStack) {
   
     auto retained_scene = scene;
     scene->dispose();
-  
+    FML_LOG(INFO) << "validate_scene_has_no_layers called!";
     EXPECT_FALSE(retained_scene->takeLayerTree(100, 100));
     message_latch->Signal();
   };
