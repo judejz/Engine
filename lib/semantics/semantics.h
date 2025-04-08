@@ -99,6 +99,9 @@ public:
     Rect getRect();
     void setRect(Rect value);
 
+    std::optional<Matrix4> transform() const { return _transform; }
+    void setTransform(std::optional<Matrix4> value);
+
     bool hasFlag(const SemanticsFlag& flag);
 
     std::set<SemanticsTag> tags;
@@ -110,6 +113,13 @@ public:
 
 private:
     Rect _rect;
+
+    /// The transform from this node's coordinate system to its parent's coordinate system.
+    ///
+    /// By default, the transform is null, which represents the identity
+    /// transformation (i.e., that this node has the same coordinate system as its
+    /// parent).
+    std::optional<Matrix4> _transform;
 };
 
 class ChildSemanticsConfigurationsResult {

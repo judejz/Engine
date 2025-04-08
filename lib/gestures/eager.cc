@@ -2,10 +2,11 @@
 
 namespace keels {
 
-void EagerGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
+void EagerGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointer(event);
     resolve(GestureDisposition::accepted);
-    stopTrackingPointer(event.getPointer());
+    stopTrackingPointer(event->getPointer());
 }
 
 std::string EagerGestureRecognizer::debugDescription() const {

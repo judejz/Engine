@@ -22,8 +22,8 @@ public:
 
     void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
     void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}
-    void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
-    void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
 
     AnimationStatus getStatus() const override { return AnimationStatus::completed; }
     double getValue() const override { return 1.0; }
@@ -41,8 +41,8 @@ public:
 
     void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
     void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}
-    void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
-    void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
 
     AnimationStatus getStatus() const override { return AnimationStatus::dismissed; }
     double getValue() const override { return 0.0; }
@@ -60,8 +60,8 @@ public:
 
     void addListener(const std::shared_ptr<VoidCallback>& listener) override {}
     void removeListener(const std::shared_ptr<VoidCallback>& listener) override {}
-    void addStatusListener(std::function<void(AnimationStatus)> listener) override {}
-    void removeStatusListener(std::function<void(AnimationStatus)> listener) override {}
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override {}
 
     AnimationStatus getStatus() const override { return AnimationStatus::forward; }
     T getValue() const override { return value; }
@@ -78,17 +78,14 @@ private:
 ///
 /// Proxy animations are useful because the parent animation can be modified. For example, an object can create a proxy animation,
 /// hand the proxy off to another object, and then later change the animation from which the proxy gets its value.
-class ProxyAnimation : public Animation<double> {
+class ProxyAnimation : public Animation<double>,
+                       public AnimationLocalListeners {
 public:
     explicit ProxyAnimation(std::shared_ptr<Animation<double>> animation = nullptr);
 
-    AnimationLazyListener lazyListener = AnimationLazyListener();
-    AnimationLocalListeners localListeners = AnimationLocalListeners();
-    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
+    void didStartListening() override;
 
-    void didStartListening();
-
-    void didStopListening();
+    void didStopListening() override;
 
     std::shared_ptr<Animation<double>> getParent() const { return parent; }
     void setParent(std::shared_ptr<Animation<double>> value);
@@ -107,17 +104,18 @@ private:
 /// An animation that runs in reverse.
 ///
 /// If the parent animation runs from 0.0 to 1.0 in the forward direction, this animation runs from 1.0 to 0.0 in the reverse direction.
-class ReverseAnimation : public Animation<double> {
+class ReverseAnimation : public Animation<double>,
+                         public AnimationLocalStatusListeners {
 public:
     explicit ReverseAnimation(std::shared_ptr<Animation<double>> parent_);
 
-    AnimationLazyListener lazyListener = AnimationLazyListener();
-    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
+    // AnimationLazyListener lazyListener = AnimationLazyListener();
+    // AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 
     void addListener(const std::shared_ptr<VoidCallback>& listener) override;
     void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
-    void didStartListening();
-    void didStopListening();
+    void didStartListening() override;
+    void didStopListening() override;
 
     AnimationStatus getStatus() const override;
     double getValue() const override;
@@ -143,8 +141,14 @@ public:
     void dispose();
     AnimationStatus getStatus() const override;
     double getValue() const override;
+    std::shared_ptr<Animation<double>> getParent() const;
 
     std::string toString() const override;
+
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override;
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override;
 
 private:
     std::shared_ptr<Animation<double>> parent;
@@ -162,7 +166,7 @@ enum class TrainHoppingMode { Minimize, Maximize };
 /// going in the opposite direction, or because the one overtakes the other),
 /// the animation hops over to proxying the second animation.
 class TrainHoppingAnimation : public Animation<double>,
-                              public AnimationEagerListener {
+                              public AnimationLocalListeners {
 public:
     /// Creates a train-hopping animation.
     ///
@@ -200,9 +204,16 @@ public:
 
     /// Frees all the resources used by this performance.
     /// After this is called, this object is no longer usable.
-    void dispose() override;
+    void dispose();
 
     std::string toString() const override;
+
+protected:
+    /// This implementation ignores listener registrations.
+    void didRegisterListener() override {};
+
+    /// This implementation ignores listener registrations.
+    void didUnregisterListener() override {};
 
 private:
     void statusChangeHandler(AnimationStatus status);
@@ -214,22 +225,21 @@ private:
     std::optional<AnimationStatus> lastStatus;
     std::optional<double> lastValue;
     
-    AnimationLocalListeners localListeners = AnimationLocalListeners();
-    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 };
 
 /// An interface for combining multiple animations.
 template <typename T>
-class CompoundAnimation : public Animation<T> {
+class CompoundAnimation : public Animation<T>,
+                          public AnimationLocalListeners {
 public:
     CompoundAnimation(
         std::shared_ptr<Animation<T>> first,
         std::shared_ptr<Animation<T>> next
     );
 
-    void didStartListening();
-    void didStopListening();
-    void maybeNotifyStatusListeners(AnimationStatus status);
+    void didStartListening() override;
+    void didStopListening() override;
+    void maybeNotifyStatusListeners(AnimationStatus _);
     void maybeNotifyListeners();
 
     AnimationStatus getStatus() const override;
@@ -240,8 +250,6 @@ protected:
     std::shared_ptr<Animation<T>> next;
     AnimationStatus lastStatus;
     T lastValue;
-    AnimationLocalListeners localListener = AnimationLocalListeners();
-    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 };
 
 /// An animation that tracks the average value of two animations.

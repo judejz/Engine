@@ -192,18 +192,20 @@ public:
 
     virtual ~RenderAbstractViewport() = default;
 
-    explicit RenderAbstractViewport(RenderObject& obj) : m_renderObj(obj) {}
+    explicit RenderAbstractViewport() {
+        m_renderObj = std::make_shared<RenderObject>();
+    }
 
     RenderObject* getParent() const { 
-        return m_renderObj.getParent();
+        return m_renderObj->getParent();
     }
 
     RenderObjectKind getRenderObjectKind() const { 
-        return m_renderObj.getRenderObjectKind();
+        return m_renderObj->getRenderObjectKind();
     }
 
 private:
-    RenderObject& m_renderObj;
+    std::shared_ptr<RenderObject> m_renderObj;
 };
 
 template<typename ParentDataClass>
@@ -218,14 +220,14 @@ public:
     /// The [cacheExtent], if null, defaults to [RenderAbstractViewport.defaultCacheExtent].
     ///
     /// The [cacheExtent] must be specified if [cacheExtentStyle] is not [CacheExtentStyle.pixel].
-    RenderViewportBase(AxisDirection axisDirection,
-                       AxisDirection crossAxisDirection,
+    RenderViewportBase(AxisDirection crossAxisDirection,
                        std::shared_ptr<ViewportOffset> &offset,
+                       AxisDirection axisDirection = AxisDirection::DOWN,
                        std::optional<double> cacheExtent = std::nullopt,
                        CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
                        Clip clipBehavior = Clip::HARD_EDGE)
     {
-        assert(axisDirectionToAxis(getAxisDirection()) != axisDirectionToAxis(crossAxisDirection));
+        assert(axisDirectionToAxis(axisDirection) != axisDirectionToAxis(crossAxisDirection));
         assert(cacheExtent.has_value() || cacheExtentStyle == CacheExtentStyle::PIXEL);
         _axisDirection = axisDirection,
         _crossAxisDirection = crossAxisDirection,
@@ -461,7 +463,7 @@ public:
         return true;
     }
 
-    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override {
+    std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const override {
         switch (_clipBehavior) {
             case Clip::NONE:
                 return std::nullopt;
@@ -714,7 +716,7 @@ protected:
     /// Returns the first non-zero [SliverGeometry.scrollOffsetCorrection]
     /// encountered, if any. Otherwise returns 0.0. Typical callers will call this
     /// function repeatedly until it returns 0.0.
-    double layoutChildSequence(std::optional<RenderSliver> &child,
+    double layoutChildSequence(std::shared_ptr<RenderSliver> &child,
                                double scrollOffset,
                                double overlap,
                                double layoutOffset,
@@ -722,7 +724,7 @@ protected:
                                double mainAxisExtent,
                                double crossAxisExtent,
                                GrowthDirection growthDirection,
-                               std::function<std::optional<RenderSliver>(RenderSliver child)> advance,
+                               std::function<std::shared_ptr<RenderSliver>(RenderSliver child)> advance,
                                double remainingCacheExtent,
                                double cacheOrigin)
     {
@@ -735,7 +737,7 @@ protected:
         double maxPaintOffset = layoutOffset + overlap;
         double precedingScrollExtent = 0.0;
 
-        while (child.has_value()) {
+        while (child != nullptr) {
             const double sliverScrollOffset = (scrollOffset <= 0.0) ? 0.0 : scrollOffset;
             // If the scrollOffset is too small we adjust the paddedOrigin because it
             // doesn't make sense to ask a sliver for content before its scroll
@@ -762,9 +764,11 @@ protected:
                 std::max(0.0, remainingCacheExtent + cacheExtentCorrection),
                 correctedCacheOrigin);
 
-            child.value().layout(std::make_shared<const SliverConstraints>(constraints), true); // parentUsesSize = true
+            auto sliverConstraints = std::make_shared<const SliverConstraints>(constraints);
 
-            const std::shared_ptr<SliverGeometry> childLayoutGeometry = child.value().getGeometry();
+            child->layout(sliverConstraints, true); // parentUsesSize = true
+
+            const std::shared_ptr<SliverGeometry> childLayoutGeometry = child->getGeometry();
             // [TODO]: debug do not support now
             // assert(childLayoutGeometry->debugAssertIsValid());
 
@@ -777,9 +781,9 @@ protected:
             // Implementation note from Dart code preserved:
             // `effectiveLayoutOffset` becomes meaningless once we moved past the trailing edge
             if (childLayoutGeometry->visible() || scrollOffset > 0) {
-                updateChildLayoutOffset(child.value(), effectiveLayoutOffset, growthDirection);
+                updateChildLayoutOffset(*child, effectiveLayoutOffset, growthDirection);
             } else {
-                updateChildLayoutOffset(child.value(), -scrollOffset + initialLayoutOffset, growthDirection);
+                updateChildLayoutOffset(*child, -scrollOffset + initialLayoutOffset, growthDirection);
             }
 
             maxPaintOffset = std::max(effectiveLayoutOffset + childLayoutGeometry->paintExtent(), maxPaintOffset);
@@ -793,7 +797,7 @@ protected:
             }
 
             updateOutOfBandData(growthDirection, *childLayoutGeometry);
-            child = advance(child.value());
+            child = advance(*child);
         }
 
         return 0.0;
@@ -1191,17 +1195,30 @@ public:
     ///
     /// The [offset] must be specified. For testing purposes, consider passing a
     /// [ViewportOffset.zero] or [ViewportOffset.fixed].
-    RenderViewport(
-        AxisDirection axisDirection,
-        AxisDirection crossAxisDirection,
-        std::shared_ptr<ViewportOffset> offset,
-        double anchor = 0.0,
-        const std::vector<std::shared_ptr<RenderSliver>>& children = {},
-        std::shared_ptr<RenderSliver> center = nullptr,
-        std::optional<double> cacheExtent = std::nullopt,
-        CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
-        Clip clipBehavior = Clip::HARD_EDGE
-    );
+    RenderViewport(AxisDirection crossAxisDirection,
+                   std::shared_ptr<ViewportOffset> offset,
+                   AxisDirection axisDirection,
+                   double anchor = 0.0,
+                   const std::vector<std::shared_ptr<RenderSliver>>& children = {},
+                   std::shared_ptr<RenderSliver> center = nullptr,
+                   std::optional<double> cacheExtent = std::nullopt,
+                   CacheExtentStyle cacheExtentStyle = CacheExtentStyle::PIXEL,
+                   Clip clipBehavior = Clip::HARD_EDGE)
+        : RenderViewportBase(crossAxisDirection,
+                             offset,
+                             axisDirection,
+                             cacheExtent,
+                             cacheExtentStyle,
+                             clipBehavior) {
+        assert(anchor >= 0.0 && anchor <= 1.0);
+        assert(cacheExtentStyle != CacheExtentStyle::VIEWPORT || cacheExtent != std::nullopt);
+        _anchor = anchor;
+        _center = center;
+        this->addAll(children);
+        if (center == nullptr && getFirstChild() != nullptr) {
+            _center = getFirstChild();
+        }
+    }
 
     /// If a [RenderAbstractViewport] overrides
     /// [RenderObject.describeSemanticsConfiguration] to add the [SemanticsTag]
@@ -1238,7 +1255,7 @@ public:
     /// scrolling.
     static const SemanticsTag excludeFromScrolling;
 
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    void setupParentData(RenderObject& child) override;
 
     /// The relative position of the zero scroll offset.
     ///

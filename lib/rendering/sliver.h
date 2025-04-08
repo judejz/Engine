@@ -383,7 +383,7 @@ public:
                    double maxScrollObstructionExtent = 0.0,
                    double crossAxisExtent = 0.0,
                    bool hasVisualOverflow = false,
-                   double scrollOffsetCorrection = 0.0);
+                   std::optional<double> scrollOffsetCorrection = std::nullopt);
 
     SliverGeometry() = default;
 
@@ -1122,6 +1122,7 @@ class SliverPhysicalParentData : public ParentData {
 public:
     SliverPhysicalParentData () = default;
     virtual ~SliverPhysicalParentData () = default;
+    ParentDataKind getParentDataKind() override { return ParentDataKind::SLIVER_PHYSICAL; }
     /// The position of the child relative to the parent.
     ///
     /// This is the distance from the top left visible corner of the parent to the
@@ -1148,6 +1149,66 @@ public:
     ~SliverPhysicalContainerParentData() = default;
 
     ParentDataKind getParentDataKind() override { return ParentDataKind::SLIVER_PHYSICAL_CONTAINER; }
+};
+
+// ADAPTER FOR RENDER BOXES INSIDE SLIVERS
+// Transitions from the RenderSliver world to the RenderBox world.
+
+/// An abstract class for [RenderSliver]s that contains a single [RenderBox].
+///
+/// See also:
+///
+///  * [RenderSliver], which explains more about the Sliver protocol.
+///  * [RenderBox], which explains more about the Box protocol.
+///  * [RenderSliverToBoxAdapter], which extends this class to size the child
+///    according to its preferred size.
+///  * [RenderSliverFillRemaining], which extends this class to size the child
+///    to fill the remaining space in the viewport.
+class RenderSliverSingleBoxAdapter : public RenderSliverHelpers<RenderObjectWithChildMixin<RenderSliver, RenderBox>> {
+public:
+    explicit RenderSliverSingleBoxAdapter(std::shared_ptr<RenderBox>& child);
+    virtual ~RenderSliverSingleBoxAdapter() = default;
+    
+    void setupParentData(RenderObject& child) override;
+    
+    // Sets the [SliverPhysicalParentData.paintOffset] for the given child
+    // according to the [SliverConstraints.axisDirection] and
+    // [SliverConstraints.growthDirection] and the given geometry.
+    void setChildParentData(RenderObject& child, 
+                            const SliverConstraints& constraints,
+                            const SliverGeometry& geometry);
+    
+    bool hitTestChildren(SliverHitTestResult& result, double mainAxisPosition, double crossAxisPosition) override;
+    
+    double childMainAxisPosition(const std::shared_ptr<RenderObject>& child) override;
+    
+    void applyPaintTransform(const RenderObject& child, Matrix4& transform) override;
+    
+    void paint(PaintingContext& context, const Offset& offset) override;
+};
+
+/// A [RenderSliver] that contains a single [RenderBox].
+///
+/// The child will not be laid out if it is not visible. It is sized according
+/// to the child's preferences in the main axis, and with a tight constraint
+/// forcing it to the dimensions of the viewport in the cross axis.
+///
+/// See also:
+///
+///  * [RenderSliver], which explains more about the Sliver protocol.
+///  * [RenderBox], which explains more about the Box protocol.
+///  * [RenderViewport], which allows [RenderSliver] objects to be placed inside
+///    a [RenderBox] (the opposite of this class).
+class RenderSliverToBoxAdapter : public RenderSliverSingleBoxAdapter {
+public:
+    explicit RenderSliverToBoxAdapter(std::shared_ptr<RenderBox>& child);
+    virtual ~RenderSliverToBoxAdapter() = default;
+    
+    void performLayout() override;
+
+    RenderObjectKind getRenderObjectKind() const override {
+        return RenderObjectKind::SLIVER_TO_BOXADAPTER;
+    }
 };
 
 } // namespace keels

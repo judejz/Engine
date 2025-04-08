@@ -59,7 +59,7 @@ public:
     SpringType type() const { return SpringType::Critical; };
 
     // Simulation interface
-    double x(double time) override { return 0.0; };
+    double x(double time) override { return _endPosition; };
     double dx(double time) override { return 0.0; };
     bool isDone(double time) override { return false; };
 

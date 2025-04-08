@@ -18,6 +18,7 @@
 #include "flutter/lib/foundation/constants.h"
 #include "flutter/lib/foundation/change_notifier.h"
 #include "flutter/lib/foundation/diagnostics.h"
+#include "flutter/lib/foundation/timeline.h"
 #include "flutter/lib/gestures/events.h"
 #include "flutter/lib/gestures/hit_test.h"
 #include "flutter/lib/painting/clip.h"
@@ -40,6 +41,7 @@ enum class RenderObjectKind {
     VIEWPORT_BASE,
     VIEWPORT,
     SINGLE_CHILD_VIEWPORT,
+    SLIVER_TO_BOXADAPTER,
     TWO_DIMENSIONAL_VIEWPORT
 };
 
@@ -48,8 +50,10 @@ bool isRenderBox(RenderObjectKind kind);
 enum class ParentDataKind : uint8_t {
     OBJECT,
     BOX,
+    SLIVER_GRID,
     SLIVER_LOGICAL,
     SLIVER_MULTI_BOX_ADAPTOR,
+    SLIVER_PHYSICAL,
     KEEP_ALIVE_PARENT_DATA_MIXIN,
     SLIVER_PHYSICAL_CONTAINER,
     FLEX,
@@ -431,10 +435,10 @@ public:
     virtual std::string getType() {
         return "ParentData";
     }
+    virtual void detach() { }
 
 protected:
     // [NOTE]: mustCallSuper
-    virtual void detach() { }
     ParentDataKind parentDataKind = ParentDataKind::OBJECT;
 };
 
@@ -619,7 +623,7 @@ public:
     ///
     /// You can call this function to set up the parent data for child before the
     /// child is added to the parent's child list.
-    virtual void setupParentData(const std::shared_ptr<RenderObject>& child);
+    virtual void setupParentData(RenderObject& child);
 
     /// Adjust the [depth] of the given [child] to be greater than this node's own
     /// [depth].
@@ -927,7 +931,7 @@ public:
     /// that same behavior when describing this value. For example, if passing
     /// [Clip.none] to [PaintingContext.pushClipRect] as the `clipBehavior`, then
     /// the implementation of this method must return null.
-    virtual std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const {
+    virtual std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const {
         return std::nullopt;
     }
 
@@ -1023,7 +1027,7 @@ public:
     virtual void handleEvent(std::shared_ptr<PointerEvent> event, const HitTestEntry<HitTestTarget>& entry) {}
 
     // // Returns a human understandable name. 
-    virtual std::string toStringShort();
+    virtual std::string toStringShort() const;
 
     /// Returns a description of the tree rooted at this node.
     /// If the prefix argument is provided, then every line in the output
@@ -1113,6 +1117,10 @@ public:
         Duration duration = Duration::Zero(),
         Curve curve = Curves::ease
     );
+
+    bool getNeedsLayout() const {
+        return _needsLayout;
+    }
 
 protected:
     // [TODO]
@@ -1834,7 +1842,7 @@ public:
     }
 
     /// The render object's unique child.
-    std::shared_ptr<ChildType> getChild() { return _child; }
+    const std::shared_ptr<ChildType>& getChild() { return _child; }
 
     void setChild(std::shared_ptr<ChildType> value) {
         if (_child) {

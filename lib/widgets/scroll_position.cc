@@ -55,36 +55,33 @@ bool ScrollPosition::haveDimensions() const {
     return _haveDimensions;
 }
 
-// [TODO] : depend on class ScrollContext and class ScrollActivity
 void ScrollPosition::absorb(const std::shared_ptr<ScrollPosition>& other) {
-    // assert(other->context == context);
-    // assert(_pixels == -1);
-    // if (other->hasContentDimensions()) {
-    //     _minScrollExtent = other->getMinScrollExtent();
-    //     _maxScrollExtent = other->getMaxScrollExtent();
-    // }
-    // if (other->hasPixels()) {
-    //     _pixels = other->getPixels();
-    // }
-    // if (other->hasViewportDimension()) {
-    //     _viewportDimension = other->getViewportDimension();
-    // }
+    assert(other->context == context);
+    assert(_pixels == -1);
+    if (other->hasContentDimensions()) {
+        _minScrollExtent = other->getMinScrollExtent();
+        _maxScrollExtent = other->getMaxScrollExtent();
+    }
+    if (other->hasPixels()) {
+        _pixels = other->getPixels();
+    }
+    if (other->hasViewportDimension()) {
+        _viewportDimension = other->getViewportDimension();
+    }
 
-    // assert(_activity == nullptr);
-    // assert(other->getActivity() != nullptr);
-    // _activity = other->getActivity();
-    // other->_activity = nullptr;
-    // if (other->runtimeType != runtimeType) {
-    //     _activity->resetActivity();
-    // }
-    // context->setIgnorePointer(_activity->shouldIgnorePointer());
-    // isScrollingNotifier->setValue(_activity->isScrolling());
+    assert(getActivity() == nullptr);
+    assert(other->getActivity() != nullptr);
+    _activity = other->getActivity();
+    other->_activity = nullptr;
+    if (other->getType() != getType()) {
+        getActivity()->resetActivity();
+    }
+    context->setIgnorePointer(getActivity()->getShouldIgnorePointer());
+    isScrollingNotifier->setValue(getActivity()->getIsScrolling());
 }
 
-// [TODO] : depend on class ScrollContext
 double ScrollPosition::getDevicePixelRatio() const {
-    // return context->devicePixelRatio();
-    return 0.0;
+    return context->devicePixelRatio();
 }
 
 double ScrollPosition::setPixels(double newPixels) {
@@ -158,24 +155,22 @@ void ScrollPosition::restoreOffset(double offset, bool initialRestore) {
     }
 }
 
-// [TODO] : depend on class ScrollContext
 void ScrollPosition::saveOffset() {
-    // assert(hasPixels());
-    // context->saveOffset(pixels());
+    assert(hasPixels());
+    context->saveOffset(getPixels());
 }
 
-// [TODO] : depend on class ScrollPhysics
 double ScrollPosition::applyBoundaryConditions(double value) {
-    // double result = physics->applyBoundaryConditions(this, value);
-    // assert([&]() {
-    //     double delta = value - pixels();
-    //     if (std::abs(result) > std::abs(delta)) {
-    //         throw std::runtime_error("Invalid overscroll value.");
-    //     }
-    //     return true;
-    // }());
-    // return result;
-    return 0.0;
+    double result = physics->applyBoundaryConditions(std::static_pointer_cast<ScrollMetrics>(std::enable_shared_from_this<ScrollPosition>::shared_from_this()), value);
+    assert([&]() {
+        double delta = value - getPixels();
+        if (std::abs(result) > std::abs(delta)) {
+            // [TODO] : throw error
+            // throw std::runtime_error("Invalid overscroll value.");
+        }
+        return true;
+    }());
+    return result;
 }
 
 bool ScrollPosition::applyViewportDimension(double viewportDimension) {
@@ -239,25 +234,27 @@ bool ScrollPosition::applyContentDimensions(double minScrollExtent, double maxSc
     return true;
 }
 
-// [TODO] : depend on class ScrollPhysics
 bool ScrollPosition::correctForNewDimensions(const ScrollMetrics& oldPosition, const ScrollMetrics& newPosition) {
-    // double newPixels = physics->adjustPositionForNewDimensions(oldPosition, newPosition, _activity->isScrolling(), _activity->velocity());
-    // if (newPixels != pixels()) {
-    //     correctPixels(newPixels);
-    //     return false;
-    // }
+    double newPixels = physics->adjustPositionForNewDimensions(
+        oldPosition,
+        newPosition,
+        getActivity()->getIsScrolling(),
+        getActivity()->getVelocity()
+    );
+    if (newPixels != getPixels()) {
+        correctPixels(newPixels);
+        return false;
+    }
     return true;
 }
 
-// [TODO] : depend on class ScrollActivity
 void ScrollPosition::applyNewDimensions() {
-    // assert(hasPixels());
-    // assert(_pendingDimensions);
-    // _activity->applyNewDimensions();
-    // _updateSemanticActions();
+    assert(hasPixels());
+    assert(_pendingDimensions);
+    getActivity()->applyNewDimensions();
+    _updateSemanticActions();
 }
 
-// [TODO] : depend on class ScrollContext
 void ScrollPosition::_updateSemanticActions() {
     auto result = [this]() {
         switch (getAxisDirection()) {
@@ -285,7 +282,7 @@ void ScrollPosition::_updateSemanticActions() {
     }
 
     _semanticActions = actions;
-    // context->setSemanticsActions(_semanticActions);
+    context->setSemanticsActions(_semanticActions);
 }
 
 ScrollPositionAlignmentPolicy ScrollPosition::_maybeFlipAlignment(ScrollPositionAlignmentPolicy alignmentPolicy) {
@@ -391,54 +388,52 @@ std::future<void> ScrollPosition::moveTo(
     return ViewportOffset::moveTo(to, duration, curve, std::nullopt);
 }
 
-// [TODO] : depend on  class ScrollPhysics
 bool ScrollPosition::getAllowImplicitScrolling() const {
-    // return physics->allowImplicitScrolling();
-    return true;
+    return physics->getAllowImplicitScrolling();
 }
 
-std::shared_ptr<ScrollActivity> ScrollPosition::getActivity() const {
+const std::shared_ptr<ScrollActivity>& ScrollPosition::getActivity() const {
     return _activity;
 }
 
-// [TODO] : depend on  class ScrollActivity
-void ScrollPosition::beginActivity(std::shared_ptr<ScrollActivity> newActivity) {
-    // if (newActivity == nullptr) {
-    //     return;
-    // }
-    // bool wasScrolling, oldIgnorePointer;
-    // if (_activity != nullptr) {
-    //     oldIgnorePointer = _activity->shouldIgnorePointer();
-    //     wasScrolling = _activity->isScrolling();
-    //     if (wasScrolling && !newActivity->isScrolling()) {
-    //         didEndScroll();
-    //     }
-    //     _activity->dispose();
-    // } else {
-    //     oldIgnorePointer = false;
-    //     wasScrolling = false;
-    // }
-    // _activity = newActivity;
-    // if (oldIgnorePointer != _activity->shouldIgnorePointer()) {
-    //     context->setIgnorePointer(_activity->shouldIgnorePointer());
-    // }
-    // isScrollingNotifier->setValue(_activity->isScrolling());
-    // if (!wasScrolling && _activity->isScrolling()) {
-    //     didStartScroll();
-    // }
+void ScrollPosition::beginActivity(const std::shared_ptr<ScrollActivity>& newActivity) {
+    if (!newActivity) {
+        return;
+    }
+    bool wasScrolling, oldIgnorePointer;
+    if (_activity != nullptr) {
+        oldIgnorePointer = _activity->getShouldIgnorePointer();
+        wasScrolling = _activity->getIsScrolling();
+        if (wasScrolling && !newActivity->getIsScrolling()) {
+            // Notifies and then saves the scroll offset.
+            didEndScroll();
+        }
+        _activity->dispose();
+    } else {
+        oldIgnorePointer = false;
+        wasScrolling = false;
+    }
+    _activity = newActivity;
+    if (oldIgnorePointer != _activity->getShouldIgnorePointer()) {
+        context->setIgnorePointer(_activity->getShouldIgnorePointer());
+    }
+    isScrollingNotifier->setValue(_activity->getIsScrolling());
+    if (!wasScrolling && _activity->getIsScrolling()) {
+        didStartScroll();
+    }
 }
 
-// [TODO] : depend on  class ScrollActivity
+// [TODO] : ScrollActivity.dispatchScrollStartNotification depend on BuildContext
 void ScrollPosition::didStartScroll() {
     // _activity->dispatchScrollStartNotification(copyWith(), context->notificationContext());
 }
 
-// [TODO] : depend on  class ScrollActivity
+// [TODO] : ScrollActivity.dispatchScrollUpdateNotification depend on BuildContext
 void ScrollPosition::didUpdateScrollPositionBy(double delta) {
     // _activity->dispatchScrollUpdateNotification(copyWith(), context->notificationContext(), delta);
 }
 
-// [TODO] : depend on  class ScrollActivity
+// [TODO] : ScrollActivity.dispatchScrollEndNotification depend on BuildContext
 void ScrollPosition::didEndScroll() {
     // _activity->dispatchScrollEndNotification(copyWith(), context->notificationContext());
     // saveOffset();
@@ -447,18 +442,18 @@ void ScrollPosition::didEndScroll() {
     // }
 }
 
-// [TODO] : depend on  class ScrollActivity
+// [TODO] : ScrollActivity.dispatchOverscrollNotification depend on BuildContext
 void ScrollPosition::didOverscrollBy(double value) {
     // assert(_activity->isScrolling());
     // _activity->dispatchOverscrollNotification(copyWith(), context->notificationContext(), value);
 }
 
-// [TODO] : depend on  class ScrollContext
+// [TODO] : depend on class UserScrollNotification
 void ScrollPosition::didUpdateScrollDirection(ScrollDirection direction) {
     // UserScrollNotification(copyWith(), context->notificationContext(), direction).dispatch(context->notificationContext());
 }
 
-// [TODO] : depend on  class ScrollContext
+// [TODO] : ScrollContext.notificationContext depend on BuildContext
 void ScrollPosition::didUpdateScrollMetrics() {
     // assert(SchedulerBinding::getInstance().getSchedulerPhase() != SchedulerPhase::PERSISTENTCALLBACKS);
     // assert(_haveScheduledUpdateNotification);
@@ -468,20 +463,19 @@ void ScrollPosition::didUpdateScrollMetrics() {
     // }
 }
 
-// [TODO] : depend on  class ScrollActivity
+// [TODO] : ScrollPhysics.recommendDeferredLoading depend on BuildContext
 bool ScrollPosition::recommendDeferredLoading() {
     // assert(_activity != nullptr);
     // return physics->recommendDeferredLoading(_activity->velocity() + _impliedVelocity, copyWith(), context);
     return true;
 }
 
-// [TODO] : depend on  class ScrollActivity
 void ScrollPosition::dispose() {
-    // if (_activity != nullptr) {
-    //     _activity->dispose();
-    // }
-    // _activity = nullptr;
-    // isScrollingNotifier->dispose();
+    if (_activity != nullptr) {
+        _activity->dispose();
+    }
+    _activity = nullptr;
+    isScrollingNotifier->dispose();
 }
 
 void ScrollPosition::notifyListeners() {
@@ -498,5 +492,9 @@ void ScrollPosition::debugFillDescription(std::vector<std::string>& description)
 
     description.push_back("range: " +  minStr + ".." + maxStr);
     description.push_back("viewport: " + std::to_string(_viewportDimension));
+}
+
+std::string ScrollPosition::getType() const {
+    return "ScrollPosition";
 }
 } // namespace keels

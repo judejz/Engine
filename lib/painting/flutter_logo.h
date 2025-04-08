@@ -23,9 +23,7 @@ enum class FlutterLogoStyle {
 };
 
 /// An immutable description of how to paint Flutter's logo.
-class FlutterLogoDecoration
-    : std::enable_shared_from_this<FlutterLogoDecoration>,
-      public Decoration {
+class FlutterLogoDecoration : public Decoration {
  public:
   /// Creates a decoration that knows how to paint Flutter's logo.
   ///

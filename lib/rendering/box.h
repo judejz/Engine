@@ -396,7 +396,7 @@ public:
 
     /// Sets up the parent data for the given child.
     /// If the child's parent data is not of type [BoxParentData], it is replaced with a new [BoxParentData].
-    virtual void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    virtual void setupParentData(RenderObject& child) override;
 
     /// Returns the minimum width that this box could be without failing to
     /// correctly paint its contents within itself, without clipping.
@@ -1030,7 +1030,6 @@ protected:
     ///    to compute the dry layout.
     // [TODO]: debug info is not supported for now
     // bool debugCannotComputeDryLayout(const std::string& reason = "", const FlutterError& error = FlutterError());
-    std::optional<Size> _size;
     std::unique_ptr<_LayoutCacheStorage> _layoutCacheStorage;
     static int _debugIntrinsicsDepth;
     int _debugActivePointers = 0;
@@ -1094,6 +1093,9 @@ protected:
 
     Size _computeDryLayoutInternal(const BoxConstraints& constraints);
     BaselineOffset _computeDryBaselineInternal(const std::pair<BoxConstraints, TextBaseline>& pair);
+
+private:
+    std::optional<Size> _size;
 };
 
 /// The result of performing a hit test on [RenderBox]es.

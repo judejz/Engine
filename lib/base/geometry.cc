@@ -202,8 +202,12 @@ bool Size::isEmpty() const {
   return _dx <= 0.0 || _dy <= 0.0;
 }
 
-OffsetBase Size::operator-(const OffsetBase& other) const {
+Offset Size::operator-(const Size& other) const {
   return Offset(_dx - other._dx, _dy - other._dy);
+}
+
+Size Size::operator-(const Offset& other) const {
+  return Size(_dx - other._dx, _dy - other._dy);
 }
 
 Size Size::operator+(const Offset& other) const {

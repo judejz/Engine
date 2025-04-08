@@ -103,6 +103,10 @@ BorderRadius BorderRadius::circular(double radius) {
     return BorderRadius(Radius(radius));
 }
 
+BorderRadius BorderRadiusDirectional::circular(double radius) {
+    return BorderRadius(Radius(radius));
+}
+
 BorderRadiusDirectional::BorderRadiusDirectional(const Radius& radius)
     : topStart_(radius), topEnd_(radius), bottomStart_(radius), bottomEnd_(radius) {}
 

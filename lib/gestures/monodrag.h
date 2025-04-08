@@ -84,10 +84,10 @@ public:
 
     virtual ~DragGestureRecognizer() = default;
 
-    void addAllowedPointer(const PointerDownEvent &event) override;
-    void
-    addAllowedPointerPanZoom(const PointerPanZoomStartEvent &event) override;
-    bool isPointerAllowed(const PointerDownEvent &event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
+    void addAllowedPointerPanZoom(
+        std::shared_ptr<PointerPanZoomStartEvent> &event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     /// Determines if a gesture is a fling or not based on velocity.
     ///
     /// A fling calls its gesture end callback with a velocity, allowing the
@@ -102,7 +102,7 @@ public:
     defaultBuilder(const std::shared_ptr<PointerEvent> &event);
     static bool defaultButtonAcceptBehavior(int buttons);
 
-    void addPointer(const PointerDownEvent &event) override;
+    void addPointer(std::shared_ptr<PointerDownEvent> &event) override;
     /// Configure the behavior of offsets passed to [onStart].
     ///
     /// If set to [DragStartBehavior.start], the [onStart] callback will be

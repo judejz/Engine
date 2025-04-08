@@ -17,6 +17,10 @@ const Offset &TapDownDetails::getLocalPosition() const {
 }
 std::optional<PointerDeviceKind> &TapDownDetails::getKind() { return kind_; }
 
+const std::optional<PointerDeviceKind> &TapDownDetails::getKind() const {
+    return kind_;
+}
+
 TapUpDetails::TapUpDetails(const Offset &globalPosition,
                            std::optional<Offset> localPosition,
                            PointerDeviceKind kind)
@@ -35,7 +39,7 @@ BaseTapGestureRecognizer::BaseTapGestureRecognizer(
     const std::string &debugOwner,
     std::optional<std::set<PointerDeviceKind>> supportedDevices,
     std::optional<AllowedButtonsFilter> allowedButtonsFilter)
-    : PrimaryPointerGestureRecognizer(kPressTimeout, std::nullopt, std::nullopt,
+    : PrimaryPointerGestureRecognizer(kPressTimeout, kTouchSlop, kTouchSlop,
                                       debugOwner, supportedDevices,
                                       allowedButtonsFilter) {}
 
@@ -137,14 +141,14 @@ void BaseTapGestureRecognizer::handlePrimaryPointer(
 }
 
 void BaseTapGestureRecognizer::addAllowedPointer(
-    const PointerDownEvent &event) {
+    std::shared_ptr<PointerDownEvent> &event) {
     if (_state == GestureRecognizerState ::ready) {
         if (down_ != nullptr || up_ != nullptr) {
             assert(down_->getPointer() == up_->getPointer());
             reset();
         }
         assert(down_ == nullptr && up_ == nullptr);
-        down_ = std::make_shared<PointerDownEvent>(event);
+        down_ = event;
     }
     if (down_ != nullptr) {
         PrimaryPointerGestureRecognizer::addAllowedPointer(event);
@@ -174,8 +178,9 @@ TapGestureRecognizer::TapGestureRecognizer(
     : BaseTapGestureRecognizer(debugOwner, supportedDevices,
                                allowedButtonsFilter) {}
 
-bool TapGestureRecognizer::isPointerAllowed(const PointerDownEvent &event) {
-    switch (event.getButtons()) {
+bool TapGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
+    switch (event->getButtons()) {
     case kPrimaryButton: {
         if (!onTapDown && !onTap && !onTapUp && !onTapCancel) {
             return false;
@@ -211,10 +216,8 @@ void TapGestureRecognizer::handleTapDown(
     switch (down->getButtons()) {
     case kPrimaryButton: {
         if (onTapDown) {
-            invokeCallback("onTapDown", [this, details]() -> void {
-                onTapDown(details);
-                return;
-            });
+            invokeCallback("onTapDown",
+                           [this, details]() -> void { onTapDown(details); });
         }
         break;
     }

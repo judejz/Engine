@@ -40,6 +40,8 @@ source_set("rendering") {
     "binding.cc",
     "box.h",
     "box.cc",
+    "custom_paint.h",
+    "custom_paint.cc",
     "debug.h",
     "debug_overflow_indicator.h",
     "flex.h",
@@ -58,6 +60,8 @@ source_set("rendering") {
     "paragraph.cc",
     "sliver.h",
     "sliver.cc",
+    "sliver_grid.h",
+    "sliver_grid.cc",
     "sliver_list.h",
     "sliver_list.cc",
     "sliver_multi_box_adaptor.h",
@@ -74,7 +78,8 @@ source_set("rendering") {
     "shifted_box.cc",
     "image.h",
     "image.cc",
-    "stack.h"
+    "stack.h",
+    "stack.cc",
   ]
 
   public_configs = [ "//flutter:config" ]
@@ -120,6 +125,7 @@ if (enable_unittests) {
       "object_unittests.cc",
       "paragraph_unittests.cc",
       "rendering_tester.cc",
+      "sliver_unittests.cc",
     ]
     cflags_cc = ["-Wno-unused-variable"]
 

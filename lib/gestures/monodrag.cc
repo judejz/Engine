@@ -37,32 +37,34 @@ VelocityTracker DragGestureRecognizer::defaultBuilder(
 }
 
 // public functions
-void DragGestureRecognizer::addAllowedPointer(const PointerDownEvent &event) {
+void DragGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointer(event);
     if (state_ == DragState::READY) {
-        initialButtons_ = event.getButtons();
+        initialButtons_ = event->getButtons();
     }
-    addPointer_(std::make_shared<PointerDownEvent>(event));
+    addPointer_(event);
 }
 
 void DragGestureRecognizer::addAllowedPointerPanZoom(
-    const PointerPanZoomStartEvent &event) {
+    std::shared_ptr<PointerPanZoomStartEvent> &event) {
     OneSequenceGestureRecognizer::addAllowedPointerPanZoom(event);
-    startTrackingPointer(event.getPointer(), event.getTransform());
+    startTrackingPointer(event->getPointer(), event->getTransform());
     if (state_ == DragState::READY) {
-        initialButtons_ = event.getButtons();
+        initialButtons_ = event->getButtons();
     }
-    addPointer_(std::make_shared<PointerPanZoomStartEvent>(event));
+    addPointer_(event);
 }
 
-bool DragGestureRecognizer::isPointerAllowed(const PointerDownEvent &event) {
+bool DragGestureRecognizer::isPointerAllowed(
+    std::shared_ptr<PointerDownEvent> &event) {
     if (!initialButtons_.has_value()) {
         if (onDown == nullptr && onStart == nullptr && onUpdate == nullptr &&
             onEnd == nullptr && onCancel == nullptr) {
             return false;
         }
     } else {
-        if (event.getButtons() != initialButtons_.value()) {
+        if (event->getButtons() != initialButtons_.value()) {
             return false;
         }
     }
@@ -165,13 +167,10 @@ void DragGestureRecognizer::handleEvent(std::shared_ptr<PointerEvent> event) {
             } else {
                 orientation = 0;
             }
-            globalDistanceMoved_ =
-                globalDistanceMoved_ + PointerEvent::transformDeltaViaPositions(
-                    localToGlobalTransform.has_value() ? &localToGlobalTransform.value() : nullptr,
-                                           Offset::zero, movedLocally,
-                                           localPosition)
-                                               .distance() *
-                                           orientation;
+            auto transDelta = PointerEvent::transformDeltaViaPositions(
+                localToGlobalTransform.has_value() ? &localToGlobalTransform.value() : nullptr,
+                                       Offset::zero,localPosition,movedLocally);
+            globalDistanceMoved_ = globalDistanceMoved_ + transDelta.distance() * orientation;
             if (hasSufficientGlobalDistanceToAccept(
                     event->getKind(),
                     gestureSettings.has_value()
@@ -238,6 +237,7 @@ void DragGestureRecognizer::didStopTrackingLastPointer(int pointer) {
     case DragState::POSSIBLE: {
         resolve(GestureDisposition::rejected);
         checkCancel();
+        break;
     }
     case DragState::ACCEPTED: {
         checkEnd(pointer);
@@ -264,6 +264,7 @@ void DragGestureRecognizer::addPointer_(
                                            velocityTrackerBuilder(event)));
     switch (state_) {
     case DragState::READY: {
+        state_ = DragState::POSSIBLE;
         initialPosition_ =
             OffsetPair(event->getLocalPosition(), event->getPosition());
         finalPosition_ = initialPosition_;
@@ -274,8 +275,8 @@ void DragGestureRecognizer::addPointer_(
             event->getTransform() != nullptr
                 ? std::make_optional(event->getTransform()->clone())
                 : std::nullopt;
-        state_ = DragState::POSSIBLE;
         checkDown();
+        break;
     }
     case DragState::POSSIBLE: {
         break;
@@ -289,8 +290,9 @@ void DragGestureRecognizer::addPointer_(
     }
 }
 
-void DragGestureRecognizer::addPointer(const PointerDownEvent &event) {
-    _pointerToKind[event.getPointer()] = event.getKind();
+void DragGestureRecognizer::addPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    _pointerToKind[event->getPointer()] = event->getKind();
     if (isPointerAllowed(event)) {
         addAllowedPointer(event);
     } else {
@@ -335,14 +337,14 @@ void DragGestureRecognizer::checkDrag(int pointer) {
     lastTransform_ = std::nullopt;
     checkStart(timestamp, pointer);
     if (localUpdateDelta != Offset::zero && onUpdate != nullptr) {
-        assert(transform.has_value());
         std::optional<Matrix4> localToGlobal =
             transform.has_value() ? Matrix4::tryInvert(transform.value())
                                   : std::nullopt;
         Offset correctedLocalPosition =
             initialPosition_.local + localUpdateDelta;
         Offset globalUpdateDelta = PointerEvent::transformDeltaViaPositions(
-            &localToGlobal.value(), Offset::zero, correctedLocalPosition,
+            localToGlobal.has_value() ? &localToGlobal.value() : nullptr,
+            Offset::zero, correctedLocalPosition,
             localUpdateDelta);
         OffsetPair updateDelta =
             OffsetPair(localUpdateDelta, globalUpdateDelta);
@@ -358,8 +360,8 @@ void DragGestureRecognizer::checkStart(std::optional<Duration> timestamp,
                                        int pointer) {
     if (onStart != nullptr) {
         DragStartDetails details =
-            DragStartDetails(timestamp, finalPosition_.global,
-                             finalPosition_.local, getKindForPointer(pointer));
+            DragStartDetails(timestamp, initialPosition_.global,
+                        initialPosition_.local, getKindForPointer(pointer));
         invokeCallback("onStart",
                        [this, details]() -> void { onStart(details); });
     }
@@ -372,8 +374,8 @@ void DragGestureRecognizer::checkUpdate(std::optional<Duration> sourceTimeStamp,
                                         std::optional<Offset> localPosition) {
     if (onUpdate != nullptr) {
         DragUpdateDetails details =
-            DragUpdateDetails(sourceTimeStamp, delta, primaryDelta.value(),
-                              globalPosition, localPosition.value());
+            DragUpdateDetails(sourceTimeStamp, delta, primaryDelta,
+                              globalPosition, localPosition);
         invokeCallback("onUpdate",
                        [this, details]() -> void { onUpdate(details); });
     }
@@ -482,6 +484,8 @@ void DragGestureRecognizer::giveUpPointer(int pointer) {
                         acceptedActivePointers_.end(), pointer);
     if (it == acceptedActivePointers_.end()) {
         resolvePointer(pointer, GestureDisposition::rejected);
+    } else {
+        acceptedActivePointers_.erase(it);
     }
     moveDeltaBeforeFrame_.erase(pointer);
     if (activePointer_.has_value() && activePointer_.value() == pointer) {
@@ -721,7 +725,7 @@ std::shared_ptr<DragEndDetails> HorizontalDragGestureRecognizer::considerFling(
                                                       : kMaxFlingVelocity;
     double dx =
         clampDouble(estimate->pixelsPerSecond.dx(), -maxVelocity, maxVelocity);
-    return std::make_shared<DragEndDetails>(Velocity(Offset(0.0, dx)), dx,
+    return std::make_shared<DragEndDetails>(Velocity(Offset(dx, 0.0)), dx,
                                             finalPosition_.global,
                                             finalPosition_.local);
 }

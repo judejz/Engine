@@ -599,8 +599,9 @@ public:
     
     virtual std::shared_ptr<PointerEvent> transformed(
         std::shared_ptr<Matrix4> transform) override;
-    
-    static std::shared_ptr<PointerEvent> fromMouseEvent(const PointerEvent& event);
+
+    static std::shared_ptr<PointerEvent>
+    fromMouseEvent(std::shared_ptr<PointerEvent> event);
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -706,8 +707,9 @@ public:
     
     virtual std::shared_ptr<PointerEvent> transformed(
         std::shared_ptr<Matrix4> transform) override;
-    
-    static std::shared_ptr<PointerEvent> fromMouseEvent(const PointerEvent& event);
+
+    static std::shared_ptr<PointerEvent>
+    fromMouseEvent(std::shared_ptr<PointerEvent> event);
 
     std::shared_ptr<PointerEvent> copyWith(
         std::optional<int64_t> viewId = std::nullopt,
@@ -1244,7 +1246,12 @@ public:
                         synthesized,
                         nullptr,  // transform
                         nullptr   // original
-        ) {}
+        ) {
+            pan_ = pan;
+            panDelta_ = panDelta;
+            scale_ = scale;
+            rotation_ = rotation;
+        }
 
     virtual ~PointerPanZoomUpdateEvent() = default;
 

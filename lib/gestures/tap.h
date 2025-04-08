@@ -29,8 +29,9 @@ class TapDownDetails {
   const Offset& getLocalPosition() const;
   /// The kind of the device that initiated the event.
   std::optional<PointerDeviceKind>& getKind();
+  const std::optional<PointerDeviceKind> &getKind() const;
 
- private:
+  private:
   const Offset globalPosition_;
   const Offset localPosition_;
   std::optional<PointerDeviceKind> kind_;
@@ -202,7 +203,8 @@ class BaseTapGestureRecognizer : public PrimaryPointerGestureRecognizer {
   virtual void didExceedDeadline() override;
   virtual void handlePrimaryPointer(
       std::shared_ptr<PointerEvent> event) override;
-  virtual void addAllowedPointer(const PointerDownEvent& event) override;
+  virtual void
+  addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
   virtual void resolve(const GestureDisposition& disposition) override;
 
  protected:
@@ -287,12 +289,7 @@ class TapGestureRecognizer : public BaseTapGestureRecognizer {
                        const std::shared_ptr<PointerCancelEvent> cancel,
                        const std::string& reason) override;
 
-  bool isPointerAllowed(const PointerDownEvent& event) override;
-private:
-//  template <typename T>
-//  void invokeCallback(const std::string& name, T&& callback) {
-//    callback();
-//  }
+  bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
 };
 }  // namespace keels
 #endif  // FLUTTER_LIB_GESTURES_TAP_H_

@@ -16,14 +16,15 @@ ForcePressGestureRecognizer::ForcePressGestureRecognizer(
     assert(peakPressure > startPressure);
 }
 
-void ForcePressGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    if (event.getPressureMax() <= 1.0) {
+void ForcePressGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    if (event->getPressureMax() <= 1.0) {
         resolve(GestureDisposition::rejected);
     } else {
         OneSequenceGestureRecognizer::addAllowedPointer(event);
         if (state == ForceState::Ready) {
             state = ForceState::Possible;
-            lastPosition = event.getPosition();
+            lastPosition = event->getPosition();
         }
     }
 }

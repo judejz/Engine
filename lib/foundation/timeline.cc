@@ -1,4 +1,4 @@
-#include "timeline.h"
+#include "flutter/lib/foundation/timeline.h"
 
 namespace keels {
     const int64_t kSliceSize = 500;
@@ -250,9 +250,9 @@ namespace keels {
     }
 
     void BlockBuffer::finishSync() {
-        assert([](){
+        assert([&](){
           auto result = (stackPointer_ > 0);
-          if (result) {
+          if (!result) {
             std::ostringstream oss;
             oss << "Invalid sequence of `startSync` and `finishSync`.\n"
                 << "Attempted to finish timing a block of code, but there are no pending "

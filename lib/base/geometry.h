@@ -95,7 +95,8 @@ class Size : public OffsetBase {
 
   bool isEmpty() const;
 
-  OffsetBase operator-(const OffsetBase& other) const;
+  Offset operator-(const Size& other) const;
+  Size operator-(const Offset& other) const;
   Size operator+(const Offset& other) const;
   Size operator*(double operand) const;
   Size operator/(double operand) const;

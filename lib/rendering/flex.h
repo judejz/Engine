@@ -425,7 +425,7 @@ public:
     void setClipBehavior(Clip value);
 
     /// Sets up the parent data for the given child.
-    void setupParentData(const std::shared_ptr<RenderObject>& child) override;
+    void setupParentData(RenderObject& child) override;
 
     bool _canComputeIntrinsics() const;
 
@@ -454,9 +454,9 @@ public:
 
     void dispose() override;
 
-    std::optional<Rect> describeApproximatePaintClip(RenderObject* child) const override;
+    std::optional<Rect> describeApproximatePaintClip(std::shared_ptr<RenderObject> child) const override;
 
-    std::string toStringShort() override;
+    std::string toStringShort() const override;
 
     // [TODO] uncomment below
     // void debugFillProperties(DiagnosticPropertiesBuilder& properties) const override;
@@ -502,10 +502,7 @@ private:
 
     // The last composited layer in this layer's child list.
     std::shared_ptr<RenderBox> _lastChild;
-
-    /// Marks this render box as needing layout.
-    void markNeedsLayout() override;
 };
     
 } // namespace keels
-#endif // FLUTTER_LIB_RENDERING_FLEX_H_
+#endif // FLUTTER_LIB_RENDERING_FLEX_H

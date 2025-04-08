@@ -32,9 +32,10 @@ void _Resampler::sample(const Duration& samplingOffset, const SamplingClock& clo
         _frameTimeAge = Stopwatch();
     }
     // Schedule periodic resampling if `_timer` is not already active.
-    if (_timer && _timer->isActive) {
-        // TODO: Implement periodic resampling.
-        // _timer = Timer.periodic(_samplingInterval, (_) => _onSampleTimeChanged());
+    if (_timer && !_timer->isActive()) {
+        // _timer = FakeAsync::getInstance().scheduleTimer(
+        //     _samplingInterval, [this]() { this->_onSampleTimeChanged(); },
+        //     true);
     }
     // Calculate the effective frame time by taking the number
     // of sampling intervals since last time `_frameTime` was
@@ -75,7 +76,7 @@ void _Resampler::sample(const Duration& samplingOffset, const SamplingClock& clo
 
     // Early out if another call to `sample` isn't needed.
     if (_resamplers.empty() and _timer != nullptr) {
-        _timer->stop();
+        _timer->cancel();
         return;
     }
     // Schedule a frame callback if another call to `sample` is needed.
@@ -94,7 +95,7 @@ void _Resampler::stop() {
     _resamplers.clear();
     _frameTime = Duration::Zero();
     if (_timer) {
-        _timer->stop();
+        _timer->cancel();
     }
 }
 
@@ -137,7 +138,8 @@ void GestureBinding::cancelPointer(int pointer) {
         // scheduleMicrotask(_flushPointerEventQueue);
         _flushPointerEventQueue();
     }
-    _pendingPointerEvents.push_front(std::make_shared<PointerCancelEvent>(pointer));
+    _pendingPointerEvents.push_front(
+        std::make_shared<PointerCancelEvent>(0, 0, Duration::Zero(), pointer));
 }
 
 std::optional<double> GestureBinding::_devicePixelRatioForView(int32_t viewId) {

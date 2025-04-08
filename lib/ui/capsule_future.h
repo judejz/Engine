@@ -15,13 +15,14 @@ public:
         CONCURRENT,
         IO,
         UI,
-        PLATFORM
+        PLATFORM,
+        RASTER
     };
 
     template<typename T>
     static std::future<T> PostTask(std::function<T()> task, TaskType type=TaskType::CONCURRENT) {
         auto ctx = ::keels::PlatformDispatcher::instance().context();
-        if(ctx==nullptr) {
+        if(ctx == nullptr) {
             std::future<T> result = std::async(std::launch::async, task);
             return result;
         }
@@ -33,7 +34,7 @@ public:
                 break;
             };
             case TaskType::IO : {
-                ctx->task_runners.GetIOTaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
+                ctx->task_runners.GetIOTaskRunner()->PostTask([&task , &result]() {result.set_value(task());});
                 break;
             };
             case TaskType::UI : {
@@ -44,13 +45,17 @@ public:
                 ctx->task_runners.GetPlatformTaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
                 break;
             };
+            case TaskType::RASTER:{
+                ctx->task_runners.GetRasterTaskRunner()->PostTask([&task, &result]() {result.set_value(task());});
+                break;
+            }
         };
         return ret;
     }
 
     static std::future<void> PostTask(std::function<void()> task, TaskType type=TaskType::CONCURRENT) {
         auto ctx = ::keels::PlatformDispatcher::instance().context();
-        if(ctx==nullptr) {
+        if(ctx == nullptr) {
             std::future<void> result = std::async(std::launch::async, task);
             return result;
         }
@@ -73,6 +78,10 @@ public:
                 ctx->task_runners.GetPlatformTaskRunner()->PostTask([&task, &result]() {task();result.set_value();});
                 break;
             };
+            case TaskType::RASTER:{
+                ctx->task_runners.GetRasterTaskRunner()->PostTask([&task, &result]() {task();result.set_value();});
+                break;
+            }
         };
         return ret;
     }
@@ -100,6 +109,10 @@ public:
                 ctx->task_runners.GetPlatformTaskRunner()->PostTask(task);
                 break;
             };
+            case TaskType::RASTER:{
+                ctx->task_runners.GetRasterTaskRunner()->PostTask(task);
+                break;
+            }
         };
     }
 

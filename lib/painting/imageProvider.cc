@@ -11,7 +11,7 @@ ImageConfiguration::ImageConfiguration(
     std::shared_ptr<AssetBundle> bundle,
     std::optional<double> device_pixel_ratio,
     std::optional<Locale> locale,
-    std::optional<TextDirection> text_direction,
+    TextDirection text_direction,
     std::optional<Size> size,
     std::optional<TargetPlatform> platform)
     : bundle_(bundle),
@@ -25,14 +25,14 @@ ImageConfiguration ImageConfiguration::copyWith(
     std::shared_ptr<AssetBundle> bundle,
     std::optional<double> device_pixel_ratio,
     std::optional<Locale> locale,
-    std::optional<TextDirection> text_direction,
+    TextDirection text_direction,
     std::optional<Size> size,
     std::optional<TargetPlatform> platform) const {
     return ImageConfiguration(
         bundle ? bundle : bundle_,
         device_pixel_ratio.has_value() ? device_pixel_ratio : device_pixel_ratio_,
         locale.has_value() ? locale : locale_,
-        text_direction.has_value() ? text_direction : text_direction_,
+        text_direction != TextDirection::UNSET ? text_direction : text_direction_,
         size.has_value() ? size : size_,
         platform.has_value() ? platform : platform_);
 }
@@ -51,7 +51,7 @@ size_t ImageConfiguration::hashCode() const {
     result = 31 * result + (bundle_ ? bundle_->hashCode() : 0);
     result = 31 * result + (device_pixel_ratio_ ? std::hash<double>{}(*device_pixel_ratio_) : 0);
     result = 31 * result + (locale_ ? locale_->hashCode() : 0);
-    result = 31 * result + (text_direction_ ? std::hash<int>{}(static_cast<int>(*text_direction_)) : 0);
+    result = 31 * result + (text_direction_ != TextDirection::UNSET ? std::hash<int>{}(static_cast<int>(text_direction_)) : 0);
     result = 31 * result + (size_ ? size_->hashCode() : 0);
     result = 31 * result + (platform_ ? std::hash<int>{}(static_cast<int>(*platform_)) : 0);
     return result;
@@ -75,9 +75,9 @@ std::string ImageConfiguration::toString() const {
         oss << "locale: " << locale_->toString();
         has_args = true;
     }
-    if (text_direction_) {
+    if (text_direction_ != TextDirection::UNSET) {
         if (has_args) oss << ", ";
-        oss << "textDirection: " << (*text_direction_ == TextDirection::LTR ? "ltr" : "rtl");
+        oss << "textDirection: " << (text_direction_ == TextDirection::LTR ? "ltr" : "rtl");
         has_args = true;
     }
     if (size_) {
@@ -108,7 +108,7 @@ std::future<std::shared_ptr<ImageStream>> ImageProvider<T>::resolve(const ImageC
         [&stream, this, &configuration](const T& key, ImageErrorListener error_handler) {
             resolveStreamForKey(configuration, stream, key, error_handler);
         },
-        [&stream](const T* key, Error::Code exception, const std::string& stack) -> std::future<void> {
+        [&stream](const T* key, const std::string& exception, std::optional<std::string> stack) -> std::future<void> {
             auto collector = [&]() -> std::vector<DiagnosticsNode> {
                 return {
                     // DiagnosticsProperty<ImageProvider<T>>("Image provider", this),
@@ -142,7 +142,7 @@ std::future<std::optional<ImageCacheStatus>> ImageProvider<T>::obtainCacheStatus
         [&](const T& key, ImageErrorListener inner_handle_error) mutable {
             promise.set_value(PaintingBinding::instance().imageCache()->statusForKey(key.toString()));
         },
-        [&](const T* key, Error::Code exception, const std::string& stack) mutable -> std::future<void> {
+        [&](const T* key, const std::string& exception, std::optional<std::string> stack) mutable -> std::future<void> {
             if (handle_error.has_value()) {
                 (*handle_error)(exception, stack);
             } else {
@@ -155,7 +155,7 @@ std::future<std::optional<ImageCacheStatus>> ImageProvider<T>::obtainCacheStatus
                 };
                 // FlutterError::reportError(FlutterErrorDetails(
                 //     "while checking the cache location of an image", collector, exception, stack));
-                std::cerr << "while checking the cache location of an image, error occurred code: " << static_cast<int64_t>(exception) << std::endl; 
+                std::cerr << "while checking the cache location of an image, error occurred code: " << exception << std::endl; 
             }
             promise.set_value(std::nullopt);
             return CapsuleFuture::PostTask([]() {});
@@ -310,8 +310,7 @@ std::shared_ptr<ImageStreamCompleter> AssetBundleImageProvider::loadBuffer(const
 }
 
 std::future<fml::RefPtr<Codec>> AssetBundleImageProvider::loadAsync(const AssetBundleImageKey& key, SimpleDecoderCallback decode) {
-    auto buffer_future = key.bundle()->loadBuffer(key.name());
-    auto buffer = buffer_future.get();
+    auto buffer = key.bundle()->loadBuffer(key.name());
     return decode(buffer);
 }
 
@@ -562,8 +561,7 @@ std::shared_ptr<ImageStreamCompleter> MemoryImage::loadBuffer(const MemoryImage&
 
 std::future<fml::RefPtr<Codec>> MemoryImage::loadAsync(const MemoryImage& key, SimpleDecoderCallback decode) {
     assert(key == *this);
-    auto buffer_future = ImmutableBuffer::fromUint8List(bytes_);
-    auto buffer = buffer_future.get();
+    auto buffer = ImmutableBuffer::fromUint8List(bytes_);
     return decode(buffer);
 }
 

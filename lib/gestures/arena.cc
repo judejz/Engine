@@ -1,4 +1,5 @@
-#include "arena.h"
+#include "flutter/lib/gestures/arena.h"
+#include "flutter/lib/gestures/utils.h"
 
 namespace keels {
 
@@ -174,7 +175,8 @@ void GestureArenaManager::_tryToResolveArena(int pointer,
     assert(!state->isOpen);
     if (state->members.size() == 1) {
         // Resolve by default if only one member remains
-        _resolveByDefault(pointer, state);
+        FakeAsync::getInstance().scheduleMicrotask(
+            [this, pointer, state]() { _resolveByDefault(pointer, state); });
     } else if (state->members.empty()) {
         _arenas.erase(pointer);
         //_debugLogDiagnostic(pointer, "Arena empty.");

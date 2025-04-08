@@ -177,7 +177,7 @@ enum class ScrollPositionAlignmentPolicy {
 ///  * [ScrollNotification] and [NotificationListener], which can be used to watch
 ///    the scroll position without using a [ScrollController].
 // [TODO]
-class ScrollPosition : public ViewportOffset, public ScrollMetrics {
+class ScrollPosition : public ViewportOffset, public ScrollMetrics, public std::enable_shared_from_this<ScrollPosition> {
 public:
     ScrollPosition(
         const std::shared_ptr<ScrollPhysics>& physics,
@@ -232,7 +232,7 @@ public:
     /// Overrides of this method might also need to update the delegates of
     /// absorbed scroll activities if they use themselves as a
     /// [ScrollActivityDelegate].
-    void absorb(const std::shared_ptr<ScrollPosition>& other);
+    virtual void absorb(const std::shared_ptr<ScrollPosition>& other);
 
     double getDevicePixelRatio() const override;
 
@@ -438,7 +438,7 @@ public:
     ///  * [applyContentDimensions], which is called after new
     ///    viewport dimensions are established, and also if new content dimensions
     ///    are established, and which calls [ScrollPosition.applyNewDimensions].
-    void applyNewDimensions();
+    virtual void applyNewDimensions();
 
     /// Animates the position such that the given object is as visible as possible
     /// by just scrolling this position.
@@ -489,11 +489,7 @@ public:
     /// animation, use [jumpTo].
     ///
     /// The animation is typically handled by an [DrivenScrollActivity].
-    std::future<void> animateTo(
-        double to,
-        Duration duration,
-        Curve curve
-    ) override = 0;
+    std::future<void> animateTo(double to, const Duration& duration, const Curve& curve) override = 0;
 
     /// Jumps the scroll position from its current value to the given value,
     /// without animation, and without checking if the new value is in range.
@@ -545,7 +541,7 @@ public:
     /// The `onDragCanceled` argument will be invoked if the drag is ended
     /// prematurely (e.g. from another activity taking over). See
     /// [ScrollDragController.onDragCanceled] for details.
-    std::shared_ptr<Drag> drag(DragStartDetails details, VoidCallback dragCancelCallback);
+    virtual std::shared_ptr<Drag> drag(DragStartDetails details, VoidCallback dragCancelCallback) = 0;
 
     /// The currently operative [ScrollActivity].
     ///
@@ -554,7 +550,7 @@ public:
     /// position is idle, check the [isScrollingNotifier].
     ///
     /// Call [beginActivity] to change the current activity.
-    std::shared_ptr<ScrollActivity> getActivity() const;
+    const std::shared_ptr<ScrollActivity>& getActivity() const;
 
     /// Change the current [activity], disposing of the old one and
     /// sending scroll notifications as necessary.
@@ -563,7 +559,7 @@ public:
     /// cases where the new activity is obtained from another method, and that
     /// method might return null, since it means the caller does not have to
     /// explicitly null-check the argument.
-    void beginActivity(std::shared_ptr<ScrollActivity> newActivity = nullptr);
+    virtual void beginActivity(const std::shared_ptr<ScrollActivity>& newActivity = nullptr);
 
     // NOTIFICATION DISPATCH
 
@@ -644,6 +640,8 @@ public:
     /// [State.dispose] method.
     std::shared_ptr<ValueNotifier<bool>> isScrollingNotifier;
 
+    std::string getType() const override;
+
 private:
     std::optional<double> _minScrollExtent;
     std::optional<double> _maxScrollExtent;
@@ -669,7 +667,6 @@ private:
     double _viewportDimension = -1;
     bool _haveDimensions = false;
     AxisDirection _axisDirection;
-    double _devicePixelRatio;
     bool _didChangeViewportDimensionOrReceiveCorrection;
     bool _pendingDimensions = false;
     std::shared_ptr<ScrollMetrics> _lastMetrics;

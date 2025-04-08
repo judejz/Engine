@@ -30,13 +30,14 @@ source_set("animation") {
     "//flutter/fml",
     "//flutter/lib/ui",
     "//flutter/lib/base:base",
+    "//flutter/lib/physics:physics",
+    "//flutter/lib/semantics:semantics",
+    "//flutter/lib/scheduler:scheduler"
   ]
 
   deps = [
     "//flutter/lib/ui:ui",
     "//flutter/shell/platform/common:common_cpp_core",
-    "//flutter/lib/physics:physics",
-    "//flutter/lib/scheduler:scheduler"
   ]
 
   include_dirs = [
@@ -44,6 +45,7 @@ source_set("animation") {
     "//flutter/lib/ui/window/",
     "//flutter/shell/platform/common",
     "//flutter/lib/base",
+    "//flutter/lib/animation",
     "//flutter/lib/gestures"
   ]
 
@@ -58,7 +60,17 @@ if (enable_unittests) {
   source_set("animation_unittests_lib") {
     testonly = true
 
-    sources = []
+    sources = [
+      "ut/test_tickerprovider.h",
+      "ut/animation_controller_listener_unittest.cc",
+      "ut/animation_controller_unittest.cc",
+      "ut/animation_from_listener_unittest.cc",
+      #"ut/animation_sheet_unittest.cc",
+      "ut/animation_style_unittest.cc",
+      "ut/curves_unittest.cc",
+      "ut/listener_helpers_unittest.cc",
+      "ut/tween_unittest.cc",
+    ]
 
     deps = [
       ":animation",
@@ -68,6 +80,12 @@ if (enable_unittests) {
       "//flutter/third_party/tonic",
       "//flutter/testing",
       "//third_party/googletest:gtest",
+    ]
+
+    include_dirs = [
+      "//flutter/lib/animation/",
+      "//flutter/lib/base/",
+      "//flutter/lib/scheduler/",
     ]
   }
   

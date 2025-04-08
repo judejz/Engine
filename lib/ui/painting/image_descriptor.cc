@@ -120,7 +120,7 @@ fml::RefPtr<flutter::Codec> ImageDescriptor::instantiateCodec(
   fml::RefPtr<Codec> ui_codec;
   if (!generator_ || generator_->GetFrameCount() == 1) {
     ui_codec = fml::MakeRefCounted<SingleFrameCodec>(
-        static_cast<fml::RefPtr<ImageDescriptor>>(this),
+        fml::MakeRefCounted<ImageDescriptor>(buffer_, image_info_, row_bytes_),
         static_cast<uint32_t>(target_width.value()),
         static_cast<uint32_t>(target_height.value()));
   } else {

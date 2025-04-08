@@ -6,6 +6,7 @@
 #include <functional>
 #include <cassert>
 #include <cmath>
+#include <optional>
 
 #include "animation.h"
 #include "curves.h"
@@ -15,6 +16,7 @@
 #include "flutter/lib/physics/spring_simulation.h"
 #include "flutter/lib/physics/tolerance.h"
 #include "flutter/lib/base/duration.h"
+#include "flutter/lib/semantics/binding.h"
 
 namespace keels {
 
@@ -29,17 +31,19 @@ enum class AnimationBehavior {
 };
 
 const Tolerance kFlingTolerance = Tolerance(
-  std::numeric_limits<double>::infinity(),
-  0.01
+    0.01,   // distance
+    1e-3,   // time
+    std::numeric_limits<double>::infinity()     // velocity
 );
 
-class AnimationController : public Animation<double> {
+class AnimationController : public Animation<double>,
+                            public AnimationLocalListeners {
 public:
     AnimationController(
-        double lowerBound,
-        double upperBound,
         TickerProvider& vsync,
-        double initialValue = 0.0,
+        double lowerBound = 0.0,
+        double upperBound = 1.0,
+        std::optional<double> initialValue = std::nullopt,
         const Duration& duration = Duration::Zero(),
         const Duration& reverseDuration = Duration::Zero(),
         AnimationBehavior behavior = AnimationBehavior::Normal
@@ -50,34 +54,46 @@ public:
         double initialValue = 0.0,
         const Duration& duration = Duration::Zero(),
         const Duration& reverseDuration = Duration::Zero(),
-        AnimationBehavior behavior = AnimationBehavior::Normal
+        AnimationBehavior behavior = AnimationBehavior::Preserve
     );
 
     ~AnimationController() override;
 
-    // Control methods
-    TickerFuture forward(double from = std::numeric_limits<double>::quiet_NaN());
-    TickerFuture reverse(double from = std::numeric_limits<double>::quiet_NaN());
-    TickerFuture animateTo(double target, const Duration& duration, const Curve& curve = Linear());
-    TickerFuture animateBack(double target, const Duration& duration, const Curve& curve = Linear());
-    TickerFuture repeat(double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), bool reverse = false, const Duration& period = Duration(0));
-    TickerFuture fling(double velocity = 1.0, const SpringDescription& springDescription = SpringDescription(), AnimationBehavior animationBehavior = AnimationBehavior::Normal);
-    TickerFuture animateWith(std::unique_ptr<Simulation> simulation);
-    TickerFuture animateToInternal(double target, const Duration& duration, const Curve& curve);
-    TickerFuture startSimulation(std::unique_ptr<Simulation> simulation);
+    // override add/remove listeners, using funcs from AnimationLocalListeners
+    void addStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override;
+    void removeStatusListener(const std::shared_ptr<AnimationStatusListener>& listener) override;
+    void addListener(const std::shared_ptr<VoidCallback>& listener) override;
+    void removeListener(const std::shared_ptr<VoidCallback>& listener) override;
 
+    // Control methods
+    std::shared_ptr<TickerFuture> forward(double from = std::numeric_limits<double>::quiet_NaN());
+    std::shared_ptr<TickerFuture> reverse(double from = std::numeric_limits<double>::quiet_NaN());
+    std::shared_ptr<TickerFuture> animateTo(double target, const std::optional<Duration>& duration = std::nullopt, const Curve& curve = Curves::_Linear_);
+    std::shared_ptr<TickerFuture> animateBack(double target, const std::optional<Duration>& duration = std::nullopt, const Curve& curve = Curves::_Linear_);
+    std::shared_ptr<TickerFuture> repeat(bool reverse = false, double min = std::numeric_limits<double>::quiet_NaN(), double max = std::numeric_limits<double>::quiet_NaN(), const Duration& period = Duration(0));
+    std::shared_ptr<TickerFuture> fling(double velocity = 1.0, const SpringDescription& springDescription = SpringDescription(), std::optional<AnimationBehavior> animationBehavior = std::nullopt);
+    std::shared_ptr<TickerFuture> animateWith(std::unique_ptr<Simulation> simulation);
+    std::shared_ptr<TickerFuture> animateToInternal(double target, const std::optional<Duration>& duration, const Curve& curve = Curves::_Linear_);
+    std::shared_ptr<TickerFuture> startSimulation(std::unique_ptr<Simulation> simulation);
+
+    // TODO: resync used by rendering module
+    // void resync(TickerProvider vsync);
     void stop(bool canceled = true);
     void reset();
     void dispose();
 
     // Properties
+    bool isAnimating() const;
     double getValue() const override;
+    double getVelocity() const;
     AnimationStatus getStatus() const override;
     double getLowerBound() const { return lowerBound; }
     double getUpperBound() const { return upperBound; }
+    std::optional<Duration> getlastElapsedDuration() const { return lastElapsedDuration; }
     AnimationBehavior getAnimationBehavior() const { return behavior; }
 
     // Configuration
+    void setValue(double newValue);
     void setDuration(const Duration& duration);
     void setReverseDuration(const Duration& duration);
 
@@ -99,11 +115,9 @@ private:
     AnimationDirection direction;
     Duration duration;
     Duration reverseDuration;
+    std::optional<Duration> lastElapsedDuration = std::nullopt;
     std::unique_ptr<Ticker> ticker;
     std::unique_ptr<Simulation> simulation;
-
-    AnimationLocalListeners localListeners = AnimationLocalListeners();
-    AnimationLocalStatusListeners localStatusListeners = AnimationLocalStatusListeners();
 };
 
 class InterpolationSimulation final : public Simulation {
@@ -120,7 +134,7 @@ public:
     bool isDone(double timeInSeconds) override;
 
 private:
-    const double durationInSeconds;
+    const int64_t durationInMicroseconds;
     const double begin;
     const double end;
     const Curve& curve;

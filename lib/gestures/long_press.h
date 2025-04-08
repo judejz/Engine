@@ -91,7 +91,7 @@ public:
         std::optional<std::function<bool(int)>> allowedButtonsFilter = std::nullopt
     );
 
-    bool isPointerAllowed(const PointerDownEvent& event) override;
+    bool isPointerAllowed(std::shared_ptr<PointerDownEvent> &event) override;
     void didExceedDeadline() override;
     void handlePrimaryPointer(std::shared_ptr<PointerEvent> event) override;
     void resolve(const GestureDisposition& disposition) override;
@@ -123,11 +123,11 @@ public:
     GestureLongPressEndCallback* onTertiaryLongPressEnd = nullptr;
 
 private:
-    void _checkLongPressDown(const PointerDownEvent& event);
+    void _checkLongPressDown(std::shared_ptr<PointerDownEvent> &event);
     void _checkLongPressCancel();
     void _checkLongPressStart();
-    void _checkLongPressMoveUpdate(const PointerEvent& event);
-    void _checkLongPressEnd(const PointerEvent& event);
+    void _checkLongPressMoveUpdate(std::shared_ptr<PointerEvent> &event);
+    void _checkLongPressEnd(std::shared_ptr<PointerEvent> &event);
     void _reset();
 
     bool _longPressAccepted = false;

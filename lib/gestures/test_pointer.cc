@@ -290,8 +290,8 @@ PointerPanZoomEndEvent TestPointer::panZoomEnd(Duration timeStamp) const {
     0,
     0,
     timeStamp,
-    _device,
     _pointer,
+    _device,
     *_location
   );
 }

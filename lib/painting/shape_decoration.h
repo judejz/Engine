@@ -18,8 +18,7 @@ namespace keels {
 // The ShapeDecoration class provides a way to draw a ShapeBorder,
 // optionally filling it with a color or a gradient, optionally painting an
 // image into it, and optionally casting a shadow.
-class ShapeDecoration : std::enable_shared_from_this<ShapeDecoration>,
-                        public Decoration {
+class ShapeDecoration : public Decoration {
  public:
   /// Creates a shape decoration.
   ///
@@ -82,7 +81,7 @@ class ShapeDecoration : std::enable_shared_from_this<ShapeDecoration>,
 
   bool hitTest(const Size& size,
                const Offset& position,
-               TextDirection textDirection) const override;
+               TextDirection textDirection = TextDirection::UNSET) const override;
 
   /// Creates a [BoxPainter] that will paint this decoration.
   std::shared_ptr<BoxPainter> createBoxPainter(

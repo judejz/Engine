@@ -105,7 +105,7 @@ public:
         return "debugDescription content";
     }
 
-    void addPointer(const PointerDownEvent &event) override {}
+    void addPointer(std::shared_ptr<PointerDownEvent> &event) override {}
 
     void acceptGesture(int pointer) override {}
 
@@ -114,8 +114,8 @@ public:
 
 class IndefiniteGestureRecognizer : public GestureRecognizer {
 public:
-    void addAllowedPointer(const PointerDownEvent &event) override {
-        GestureBinding::getInstance().gestureArena.add(event.getPointer(),
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override {
+        GestureBinding::getInstance().gestureArena.add(event->getPointer(),
                                                        this);
     }
 
@@ -218,8 +218,8 @@ TEST_F(RecognizerTest, CleansUpStateAfterWinningArena) {
         createSimulatedPointerDownEvent(5, 10.0, 10.0);
     std::shared_ptr<PointerUpEvent> up =
         createSimulatedPointerUpEvent(5, 15, 15);
-    indefinite.addPointer(*down);
-    accepting.addPointer(*down);
+    indefinite.addPointer(down);
+    accepting.addPointer(down);
     EXPECT_EQ(accepting.getState(), GestureRecognizerState::possible);
     EXPECT_EQ(accepting.getPrimaryPointer().value(), 5);
     EXPECT_EQ(accepting.getInitialPosition()->global == down->getPosition(),
@@ -260,8 +260,8 @@ TEST_F(RecognizerTest, CleansUpStateAfterLosingArena) {
         createSimulatedPointerMoveEvent(5, 15.0, 15.0);
     std::shared_ptr<PointerUpEvent> up =
         createSimulatedPointerUpEvent(5, 15.0, 15.0);
-    indefinite.addPointer(*down);
-    rejecting.addPointer(*down);
+    indefinite.addPointer(down);
+    rejecting.addPointer(down);
     EXPECT_EQ(rejecting.getState(), GestureRecognizerState::possible);
     EXPECT_EQ(rejecting.getPrimaryPointer().value(), 5);
     EXPECT_EQ(rejecting.getInitialPosition()->global == down->getPosition(),
@@ -309,8 +309,8 @@ TEST_F(RecognizerTest, WorksProperlyWhenRecycled) {
         createSimulatedPointerDownEvent(5, 10.0, 10.0);
     std::shared_ptr<PointerUpEvent> up =
         createSimulatedPointerUpEvent(5, 15.0, 15.0);
-    indefinite.addPointer(*down);
-    accepting.addPointer(*down);
+    indefinite.addPointer(down);
+    accepting.addPointer(down);
     GestureTester tester;
     tester.closeArena(5);
     // tester.asyncFlushMicrotasks();
@@ -327,8 +327,8 @@ TEST_F(RecognizerTest, WorksProperlyWhenRecycled) {
         createSimulatedPointerMoveEvent(6, 100.0, 200.0);
     std::shared_ptr<PointerUpEvent> up2 =
         createSimulatedPointerUpEvent(6, 100.0, 200.0);
-    indefinite.addPointer(*down2);
-    accepting.addPointer(*down2);
+    indefinite.addPointer(down2);
+    accepting.addPointer(down2);
     tester.closeArena(6);
     // tester.asyncFlushMicrotasks();
     tester.route(down2);

@@ -7,7 +7,7 @@ namespace keels {
 // MultiDragPointerState implementation
 MultiDragPointerState::MultiDragPointerState(const Offset& initialPosition,
                                              const PointerDeviceKind& kind,
-                                             const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
+                                             const std::optional<DeviceGestureSettings>& gestureSettings)
     : initialPosition(initialPosition),
       kind(kind),
       gestureSettings(gestureSettings),
@@ -40,24 +40,22 @@ void MultiDragPointerState::resolve(GestureDisposition disposition) {
     _arenaEntry->resolve(disposition);
 }
 
-void MultiDragPointerState::_move(const PointerMoveEvent& event) {
+void MultiDragPointerState::_move(std::shared_ptr<PointerMoveEvent> event) {
     assert(_arenaEntry != nullptr);
-    if (!event.isSynthesized()) {
-        _velocityTracker->addPosition(event.getTimeStamp(), event.getPosition());
+    if (!event->isSynthesized()) {
+        _velocityTracker->addPosition(event->getTimeStamp(),
+                                      event->getPosition());
     }
     if (_client != nullptr) {
         assert(_pendingDelta == nullptr);
-        _client->update(DragUpdateDetails(
-            event.getTimeStamp(),
-            event.getDelta(),
-            std::nullopt,
-            event.getPosition(),
-            std::nullopt
-        ));
+        _client->update(DragUpdateDetails(event->getTimeStamp(),
+                                          event->getDelta(), std::nullopt,
+                                          event->getPosition(), std::nullopt));
     } else {
         assert(_pendingDelta != nullptr);
-        *_pendingDelta = *_pendingDelta + event.getDelta();
-        _lastPendingEventTimestamp = std::make_shared<Duration>(event.getTimeStamp());
+        *_pendingDelta = *_pendingDelta + event->getDelta();
+        _lastPendingEventTimestamp =
+            std::make_shared<Duration>(event->getTimeStamp());
         checkForResolutionAfterMove();
     }
 }
@@ -142,18 +140,21 @@ bool MultiDragGestureRecognizer::_defaultButtonAcceptBehavior(int64_t buttons) {
 MultiDragGestureRecognizer::MultiDragGestureRecognizer(std::optional<std::string> debugOwner,
                                                        std::optional<std::set<PointerDeviceKind>> supportedDevices,
                                                        std::optional<AllowedButtonsFilter> allowedButtonsFilter)
-    : GestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter.value_or(_defaultButtonAcceptBehavior)) {}
-
-void MultiDragGestureRecognizer::addAllowedPointer(const PointerDownEvent& event) {
-    assert(_pointers != nullptr);
-    assert(_pointers->find(event.getPointer()) == _pointers->end());
-    auto state = createNewPointerState(event);
-    (*_pointers)[event.getPointer()] = state;
-    PointerRoute route([this](const std::shared_ptr<PointerEvent>& pEvent) {
+    : GestureRecognizer(debugOwner, supportedDevices, allowedButtonsFilter.value_or(_defaultButtonAcceptBehavior)),
+    _route([this](const std::shared_ptr<PointerEvent>& pEvent) {
         this->_handleEvent(pEvent);
-    });
-    GestureBinding::getInstance().pointerRouter.addRoute(event.getPointer(), route);
-    state->_setArenaEntry(GestureBinding::getInstance().gestureArena.add(event.getPointer(), this));
+    }){
+        _pointers = std::make_shared<std::unordered_map<int64_t, std::shared_ptr<MultiDragPointerState>>>();
+    }
+
+void MultiDragGestureRecognizer::addAllowedPointer(
+    std::shared_ptr<PointerDownEvent> &event) {
+    assert(_pointers != nullptr);
+    assert(_pointers->find(event->getPointer()) == _pointers->end());
+    auto state = createNewPointerState(event);
+    (*_pointers)[event->getPointer()] = state;
+    GestureBinding::getInstance().pointerRouter.addRoute(event->getPointer(), _route);
+    state->_setArenaEntry(GestureBinding::getInstance().gestureArena.add(event->getPointer(), this));
 }
 
 void MultiDragGestureRecognizer::_handleEvent(const std::shared_ptr<PointerEvent>& event) {
@@ -162,7 +163,8 @@ void MultiDragGestureRecognizer::_handleEvent(const std::shared_ptr<PointerEvent
     assert(it != _pointers->end());
     auto state = it->second;
     if (event->getType() == PointerEventType::kPointerMove || event->getType() == PointerEventType::kTransPointerMove) {
-        state->_move(*std::static_pointer_cast<PointerMoveEvent>(event));
+        auto moveEvent = std::static_pointer_cast<PointerMoveEvent>(event);
+        state->_move(moveEvent);
         // We might be disposed here.
     } else if (event->getType() == PointerEventType::kPointerUp || event->getType() == PointerEventType::kTransPointerUp) {
         assert(event->getDelta() == Offset::zero);
@@ -233,10 +235,7 @@ void MultiDragGestureRecognizer::_removeState(int64_t pointer) {
     }
     auto it = _pointers->find(pointer);
     assert(it != _pointers->end());
-    PointerRoute route([this](const std::shared_ptr<PointerEvent>& pEvent) {
-        this->_handleEvent(pEvent);
-    });
-    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, route);
+    GestureBinding::getInstance().pointerRouter.removeRoute(pointer, _route);
     auto state = it->second;
     _pointers->erase(it);
     state->dispose();
@@ -259,14 +258,14 @@ void MultiDragGestureRecognizer::dispose() {
 
 _ImmediatePointerState::_ImmediatePointerState(const Offset& initialPosition,
                                                const PointerDeviceKind& kind,
-                                               const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
+                                               const std::optional<DeviceGestureSettings>& gestureSettings)
     : MultiDragPointerState(initialPosition, kind, gestureSettings) {}
 
 _ImmediatePointerState::~_ImmediatePointerState() {}
 
 void _ImmediatePointerState::checkForResolutionAfterMove() {
     assert(pendingDelta() != nullptr);
-    if (pendingDelta()->distance() > computeHitSlop(kind, *gestureSettings)) {
+    if (pendingDelta()->distance() > computeHitSlop(kind, gestureSettings)) {
         resolve(GestureDisposition::accepted);
     }
 }
@@ -284,12 +283,8 @@ ImmediateMultiDragGestureRecognizer::ImmediateMultiDragGestureRecognizer(std::op
 
 ImmediateMultiDragGestureRecognizer::~ImmediateMultiDragGestureRecognizer() {}
 
-std::shared_ptr<MultiDragPointerState> ImmediateMultiDragGestureRecognizer::createNewPointerState(const PointerDownEvent& event) {
-    std::shared_ptr<DeviceGestureSettings> setting;
-    if (gestureSettings.has_value()) {
-        setting = std::make_shared<DeviceGestureSettings>(gestureSettings.value());
-    }
-    return std::make_shared<_ImmediatePointerState>(event.getPosition(), event.getKind(), setting);
+std::shared_ptr<MultiDragPointerState> ImmediateMultiDragGestureRecognizer::createNewPointerState(std::shared_ptr<PointerDownEvent>& event) {
+    return std::make_shared<_ImmediatePointerState>(event->getPosition(), event->getKind(), gestureSettings);
 }
 
 std::string ImmediateMultiDragGestureRecognizer::debugDescription() const {
@@ -299,14 +294,14 @@ std::string ImmediateMultiDragGestureRecognizer::debugDescription() const {
 // _HorizontalPointerState implementation
 _HorizontalPointerState::_HorizontalPointerState(const Offset& initialPosition,
                                                  const PointerDeviceKind& kind,
-                                                 const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
+                                                 const std::optional<DeviceGestureSettings>& gestureSettings)
     : MultiDragPointerState(initialPosition, kind, gestureSettings) {}
 
 _HorizontalPointerState::~_HorizontalPointerState() {}
 
 void _HorizontalPointerState::checkForResolutionAfterMove() {
     assert(pendingDelta() != nullptr);
-    if (std::abs(pendingDelta()->dx()) > computeHitSlop(kind, *gestureSettings)) {
+    if (std::abs(pendingDelta()->dx()) > computeHitSlop(kind, gestureSettings)) {
         resolve(GestureDisposition::accepted);
     }
 }
@@ -324,12 +319,8 @@ HorizontalMultiDragGestureRecognizer::HorizontalMultiDragGestureRecognizer(
 
 HorizontalMultiDragGestureRecognizer::~HorizontalMultiDragGestureRecognizer() {}
 
-std::shared_ptr<MultiDragPointerState> HorizontalMultiDragGestureRecognizer::createNewPointerState(const PointerDownEvent& event) {
-    std::shared_ptr<DeviceGestureSettings> setting;
-    if (gestureSettings.has_value()) {
-        setting = std::make_shared<DeviceGestureSettings>(gestureSettings.value());
-    }
-    return std::make_shared<_HorizontalPointerState>(event.getPosition(), event.getKind(), setting);
+std::shared_ptr<MultiDragPointerState> HorizontalMultiDragGestureRecognizer::createNewPointerState(std::shared_ptr<PointerDownEvent>& event) {
+    return std::make_shared<_HorizontalPointerState>(event->getPosition(), event->getKind(), gestureSettings);
 }
 
 std::string HorizontalMultiDragGestureRecognizer::debugDescription() const {
@@ -340,14 +331,14 @@ std::string HorizontalMultiDragGestureRecognizer::debugDescription() const {
 
 _VerticalPointerState::_VerticalPointerState(const Offset& initialPosition,
                                              const PointerDeviceKind& kind,
-                                             const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
+                                             const std::optional<DeviceGestureSettings>& gestureSettings)
     : MultiDragPointerState(initialPosition, kind, gestureSettings) {}
 
 _VerticalPointerState::~_VerticalPointerState() {}
 
 void _VerticalPointerState::checkForResolutionAfterMove() {
     assert(pendingDelta() != nullptr);
-    if (std::abs(pendingDelta()->dy()) > computeHitSlop(kind, *gestureSettings)) {
+    if (std::abs(pendingDelta()->dy()) > computeHitSlop(kind, gestureSettings)) {
         resolve(GestureDisposition::accepted);
     }
 }
@@ -365,12 +356,8 @@ VerticalMultiDragGestureRecognizer::VerticalMultiDragGestureRecognizer(
 
 VerticalMultiDragGestureRecognizer::~VerticalMultiDragGestureRecognizer() {}
 
-std::shared_ptr<MultiDragPointerState> VerticalMultiDragGestureRecognizer::createNewPointerState(const PointerDownEvent& event) {
-    std::shared_ptr<DeviceGestureSettings> setting;
-    if (gestureSettings.has_value()) {
-        setting = std::make_shared<DeviceGestureSettings>(gestureSettings.value());
-    }
-    return std::make_shared<_VerticalPointerState>(event.getPosition(), event.getKind(), setting);
+std::shared_ptr<MultiDragPointerState> VerticalMultiDragGestureRecognizer::createNewPointerState(std::shared_ptr<PointerDownEvent>& event) {
+    return std::make_shared<_VerticalPointerState>(event->getPosition(), event->getKind(), gestureSettings);
 }
 
 std::string VerticalMultiDragGestureRecognizer::debugDescription() const {
@@ -381,16 +368,16 @@ std::string VerticalMultiDragGestureRecognizer::debugDescription() const {
 _DelayedPointerState::_DelayedPointerState(const Offset& initialPosition,
                                            const Duration& delay,
                                            const PointerDeviceKind& kind,
-                                           const std::shared_ptr<DeviceGestureSettings>& gestureSettings)
+                                           const std::optional<DeviceGestureSettings>& gestureSettings)
     : MultiDragPointerState(initialPosition, kind, gestureSettings) {
-    // TODO Timer needs to be created on the platform thread.
-    _timer = std::make_unique<Timer>();
+    _timer = FakeAsync::getInstance().scheduleTimer(
+        delay, [this]() { this->_delayPassed(); });
 }
 
 void _DelayedPointerState::_delayPassed() {
     assert(_timer != nullptr);
     assert(pendingDelta() != nullptr);
-    assert(pendingDelta()->distance() <= computeHitSlop(kind, *gestureSettings));
+    assert(pendingDelta()->distance() <= computeHitSlop(kind, gestureSettings));
     _timer = nullptr;
     if (_starter) {
         _starter(initialPosition);
@@ -402,11 +389,10 @@ void _DelayedPointerState::_delayPassed() {
 }
 
 void _DelayedPointerState::_ensureTimerStopped() {
-    // TODO Timer needs to be stopped on the platform thread.
-    // if (_timer) {
-    //     _timer->cancel();
-    //     _timer = nullptr;
-    // }
+    if (_timer) {
+        _timer->cancel();
+        _timer = nullptr;
+    }
 }
 
 void _DelayedPointerState::accepted(GestureMultiDragStartCallback starter) {
@@ -423,13 +409,14 @@ void _DelayedPointerState::checkForResolutionAfterMove() {
         // If we've been accepted by the gesture arena but the pointer moves too
         // much before the timer fires, we end up a state where the timer is
         // stopped but we keep getting calls to this function because we never
-        // actually started the drag. In this case, _starter will be non-null
-        // because we're essentially waiting forever to start the drag.
+        // actually started the drag. In this case, _starter will be
+        // non-null because we're essentially waiting forever to start
+        // the drag.
         assert(_starter);
         return;
     }
     assert(pendingDelta() != nullptr);
-    if (pendingDelta()->distance() > computeHitSlop(kind, *gestureSettings)) {
+    if (pendingDelta()->distance() > computeHitSlop(kind, gestureSettings)) {
         resolve(GestureDisposition::rejected);
         _ensureTimerStopped();
     }
@@ -451,12 +438,8 @@ DelayedMultiDragGestureRecognizer::DelayedMultiDragGestureRecognizer(
 
 DelayedMultiDragGestureRecognizer::~DelayedMultiDragGestureRecognizer() {}
 
-std::shared_ptr<MultiDragPointerState> DelayedMultiDragGestureRecognizer::createNewPointerState(const PointerDownEvent& event) {
-    std::shared_ptr<DeviceGestureSettings> setting;
-    if (gestureSettings.has_value()) {
-        setting = std::make_shared<DeviceGestureSettings>(gestureSettings.value());
-    }
-    return std::make_shared<_DelayedPointerState>(event.getPosition(), delay, event.getKind(), setting);
+std::shared_ptr<MultiDragPointerState> DelayedMultiDragGestureRecognizer::createNewPointerState(std::shared_ptr<PointerDownEvent>& event) {
+    return std::make_shared<_DelayedPointerState>(event->getPosition(), delay, event->getKind(), gestureSettings);
 }
 
 std::string DelayedMultiDragGestureRecognizer::debugDescription() const {

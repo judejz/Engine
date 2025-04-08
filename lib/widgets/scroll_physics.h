@@ -137,7 +137,7 @@ public:
     ///
     ///  * [buildParent], a utility method that's often used to define [applyTo]
     ///    methods for [ScrollPhysics] subclasses.
-    const std::shared_ptr<ScrollPhysics> applyTo(const std::shared_ptr<ScrollPhysics>& ancestor = nullptr);
+    virtual const std::shared_ptr<ScrollPhysics> applyTo(const std::shared_ptr<ScrollPhysics>& ancestor = nullptr);
 
     /// Used by [DragScrollActivity] and other user-driven activities to convert
     /// an offset in logical pixels as provided by the [DragUpdateDetails] into a
@@ -241,7 +241,7 @@ public:
     /// other words, it disallows scrolling past the boundary, but allows
     /// scrolling back from being overscrolled, if for some reason the position
     /// ends up overscrolled.
-    double applyBoundaryConditions(const ScrollMetrics& position, double value);
+    double applyBoundaryConditions(const std::shared_ptr<ScrollMetrics>& position, double value);
 
     /// Describes what the scroll position should be given new viewport dimensions.
     ///

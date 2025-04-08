@@ -5,10 +5,10 @@
 #include <vector>
 #include <map>
 #include <cmath>
-#include "events.h"
-#include "velocity_tracker.h"
-#include "matrix4.h"
-#include "recognizer.h"
+#include "flutter/lib/gestures/events.h"
+#include "flutter/lib/gestures/velocity_tracker.h"
+#include "flutter/lib/base/matrix4.h"
+#include "flutter/lib/gestures/recognizer.h"
 #include "flutter/lib/base/geometry.h"
 namespace keels {
 
@@ -26,8 +26,10 @@ enum class _ScaleState {
 
 class _PointerPanZoomData {
 public:
-    _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomStartEvent& event);
-    _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer>& parent, const PointerPanZoomUpdateEvent& event);
+    _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer> &parent,
+                        std::shared_ptr<PointerPanZoomStartEvent> event);
+    _PointerPanZoomData(const std::shared_ptr<ScaleGestureRecognizer> &parent,
+                        std::shared_ptr<PointerPanZoomUpdateEvent> event);
 
     Offset focalPoint() const;
     double scale() const;
@@ -36,7 +38,7 @@ public:
     std::string toString() const;
 
 private:
-    std::shared_ptr<ScaleGestureRecognizer> parent;
+    const std::shared_ptr<ScaleGestureRecognizer> parent;
     Offset _position;
     Offset _pan;
     double _scale;
@@ -117,9 +119,11 @@ public:
     bool trackpadScrollCausesScale;
     Offset trackpadScrollToScaleFactor;
 
-    void addAllowedPointer(const PointerDownEvent& event) override;
-    bool isPointerPanZoomAllowed(const PointerPanZoomStartEvent& event) override;
-    void addAllowedPointerPanZoom(const PointerPanZoomStartEvent& event) override;
+    void addAllowedPointer(std::shared_ptr<PointerDownEvent> &event) override;
+    bool isPointerPanZoomAllowed(
+        std::shared_ptr<PointerPanZoomStartEvent> &event) override;
+    void addAllowedPointerPanZoom(
+        std::shared_ptr<PointerPanZoomStartEvent> &event) override;
     void handleEvent(std::shared_ptr<PointerEvent>) override;
     void acceptGesture(int pointer) override;
     void rejectGesture(int pointer) override;

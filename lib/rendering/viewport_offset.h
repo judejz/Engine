@@ -214,11 +214,7 @@ public:
     /// completed successfully or whether it was interrupted prematurely.
     ///
     /// The duration must not be zero. To jump to a particular value without an animation, use [jumpTo].
-    virtual std::future<void> animateTo(
-        double to,
-        Duration duration,
-        Curve curve
-    ) = 0;
+    virtual std::future<void> animateTo(double to, const Duration& duration, const Curve& curve) = 0;
 
     /// Calls [jumpTo] if duration is null or [Duration.zero], otherwise
     /// [animateTo] is called.
@@ -296,11 +292,7 @@ public:
     // Do nothing, viewport is fixed.
     void jumpTo(double pixels) override { }
 
-    std::future<void> animateTo(
-        double to,
-        Duration duration,
-        Curve curve
-    ) override {
+    std::future<void> animateTo(double to, const Duration& duration, const Curve& curve) override {
         return std::async(std::launch::deferred, []{}); // Return an already completed future
     }
   
