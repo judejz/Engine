@@ -1,0 +1,980 @@
+/*
+ * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#include "test/unittest/core/pattern/waterflow/water_flow_test_ng.h"
+#include "water_flow_item_maps.h"
+
+#include "core/components_ng/pattern/waterflow/layout/sliding_window/water_flow_layout_info_sw.h"
+
+#define private public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+#undef private
+
+namespace OHOS::Ace::NG {
+class WaterFlowSWTest : public WaterFlowTestNg {
+protected:
+    void GetInstance() override
+    {
+        WaterFlowTestNg::GetInstance();
+        info_ = AceType::DynamicCast<WaterFlowLayoutInfoSW>(pattern_->layoutInfo_);
+        EXPECT_TRUE(info_);
+    }
+
+    RefPtr<WaterFlowLayoutInfoSW> info_;
+};
+
+/**
+ * @tc.name: Regular001
+ * @tc.desc: waterFlow with fixed column
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Regular001, TestSize.Level1)
+{
+    CreateWithItem([](WaterFlowModelNG model) {
+        ViewAbstract::SetWidth(CalcLength(400.0f));
+        ViewAbstract::SetHeight(CalcLength(200.f));
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+    });
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->lanes_[0][0].items_.size(), 2);
+    EXPECT_EQ(info_->lanes_[0][0].items_.back().idx, 3);
+    EXPECT_EQ(info_->lanes_[0][0].items_.back().mainSize, 200.0f);
+    EXPECT_EQ(info_->lanes_[0][0].endPos, 300.0f);
+    EXPECT_EQ(info_->lanes_[0][1].items_.back().idx, 1);
+    EXPECT_EQ(info_->lanes_[0][1].endPos, 200.0f);
+    EXPECT_EQ(info_->lanes_[0][2].endPos, 200.0f);
+    EXPECT_EQ(info_->lanes_[0][2].items_.back().idx, 4);
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 4);
+}
+
+/**
+ * @tc.name: ScrollToEdge003
+ * @tc.desc: Test ScrollToEdge func and layout footer
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ScrollToEdge003, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetFooter(GetDefaultHeaderBuilder());
+        model.SetColumnsTemplate("1fr");
+        model.SetRowsGap(Dimension(5.0f));
+        CreateRandomItem(100);
+    });
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    auto info = pattern_->layoutInfo_;
+    EXPECT_EQ(info->endIndex_, 99);
+    EXPECT_EQ(GetChildRect(frameNode_, 100).Bottom(), 750.0f);
+    EXPECT_EQ(GetChildOffset(frameNode_, info->footerIndex_), OffsetF(0.0f, 750.0f));
+    UpdateCurrentOffset(50.0f + GetChildRect(frameNode_, 100).Height() + 1.0f);
+    EXPECT_FALSE(GetChildFrameNode(frameNode_, 0)->IsActive());
+}
+
+/**
+ * @tc.name: Reset001
+ * @tc.desc: waterFlow children update
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Reset001, TestSize.Level1)
+{
+    CreateWithItem([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+    });
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 9);
+    for (int i = 0; i < 5; i++) {
+        frameNode_->RemoveChildAtIndex(6);
+    }
+    frameNode_->ChildrenUpdatedFrom(5); // footer not included in LazyForEach / ForEach
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 4);
+    EXPECT_FALSE(info_->idxToLane_.count(5));
+    EXPECT_EQ(GetChildY(frameNode_, 1), 0.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 5), 200.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 0), 400.0f);
+}
+
+/**
+ * @tc.name: Reset002
+ * @tc.desc: waterFlow children update before startIdx
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Reset002, TestSize.Level1)
+{
+    CreateWithItem([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+        CreateItem(100);
+    });
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 99);
+    EXPECT_EQ(info_->endIndex_, 109);
+    for (int i = 0; i < 5; i++) {
+        frameNode_->RemoveChildAtIndex(6);
+    }
+    frameNode_->ChildrenUpdatedFrom(5); // footer not included in LazyForEach / ForEach
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 95);
+    EXPECT_EQ(info_->endIndex_, 104);
+    EXPECT_TRUE(info_->idxToLane_.find(1) == info_->idxToLane_.end());
+    EXPECT_TRUE(info_->offsetEnd_);
+    EXPECT_EQ(GetChildY(frameNode_, 96), -50.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 0), 750.0f);
+    EXPECT_EQ(
+        info_->lanes_[0][0].ToString(), "{StartPos: -50.000000 EndPos: 750.000000 Items [95 97 99 100 103 104 ] }");
+    EXPECT_EQ(info_->lanes_[0][1].ToString(), "{StartPos: -150.000000 EndPos: 550.000000 Items [96 98 101 102 ] }");
+
+    // delete start index
+    frameNode_->RemoveChildAtIndex(96);
+    frameNode_->ChildrenUpdatedFrom(95); // footer not included in LazyForEach / ForEach
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 94);
+    EXPECT_EQ(info_->endIndex_, 103);
+    EXPECT_TRUE(info_->offsetEnd_);
+    EXPECT_EQ(GetChildY(frameNode_, 96), -50.0f);
+    // triggered adjustOverScroll
+    EXPECT_EQ(info_->lanes_[0][0].ToString(), "{StartPos: -150.000000 EndPos: 650.000000 Items [94 96 97 100 101 ] }");
+    EXPECT_EQ(info_->lanes_[0][1].ToString(), "{StartPos: -50.000000 EndPos: 750.000000 Items [95 98 99 102 103 ] }");
+}
+
+/**
+ * @tc.name: Jump001
+ * @tc.desc: waterFlow jump
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Jump001, TestSize.Level1)
+{
+    CreateWithItem([](WaterFlowModelNG model) {
+        ViewAbstract::SetWidth(CalcLength(400.0f));
+        ViewAbstract::SetHeight(CalcLength(200.f));
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+    });
+    pattern_->ScrollToIndex(8);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 5);
+    EXPECT_EQ(info_->endIndex_, 9);
+    EXPECT_EQ(info_->idxToLane_.at(8), 2);
+    EXPECT_EQ(info_->lanes_[0][0].endPos, 200.0f);
+    EXPECT_EQ(info_->lanes_[0][1].startPos, -100.0f);
+    EXPECT_EQ(info_->lanes_[0][1].endPos, 300.0f);
+    EXPECT_EQ(info_->lanes_[0][2].endPos, 100.0f);
+    EXPECT_EQ(info_->lanes_[0][0].items_.size(), 1);
+    EXPECT_EQ(info_->lanes_[0][0].items_.front().idx, 7);
+    EXPECT_EQ(info_->lanes_[0][1].items_.size(), 2);
+    EXPECT_EQ(info_->lanes_[0][1].items_.front().idx, 5);
+    EXPECT_EQ(info_->lanes_[0][1].items_.back().idx, 9);
+    EXPECT_EQ(info_->lanes_[0][2].items_.size(), 2);
+    EXPECT_TRUE(info_->itemEnd_);
+    EXPECT_FALSE(info_->offsetEnd_);
+    EXPECT_EQ(info_->startIndex_, 5);
+    EXPECT_EQ(info_->endIndex_, 9);
+}
+
+/**
+ * @tc.name: ChangeTemplate001
+ * @tc.desc: waterFlow change lane count
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ChangeTemplate001, TestSize.Level1)
+{
+    CreateWithItem([](WaterFlowModelNG model) {
+        ViewAbstract::SetWidth(CalcLength(600.0f));
+        ViewAbstract::SetHeight(CalcLength(200.f));
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+    });
+    UpdateCurrentOffset(-300.0f);
+    EXPECT_EQ(info_->startIndex_, 5);
+    EXPECT_EQ(info_->endIndex_, 9);
+    EXPECT_EQ(GetChildOffset(frameNode_, 5), OffsetF(200.0f, -100.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 6), OffsetF(400.0f, -100.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 7), OffsetF(0.0f, 0.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 8), OffsetF(400.0f, 0.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 9), OffsetF(200.0f, 100.0f));
+    layoutProperty_->UpdateColumnsTemplate("1fr 1fr");
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 5);
+    EXPECT_EQ(info_->endIndex_, 8);
+    EXPECT_EQ(GetChildOffset(frameNode_, 5), OffsetF(0.0f, -100.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 6), OffsetF(300.0f, -100.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 7), OffsetF(300.0f, 0.0f));
+    EXPECT_EQ(GetChildOffset(frameNode_, 8), OffsetF(0.0f, 100.0f));
+}
+
+/**
+ * @tc.name: ModifyItem002
+ * @tc.desc: Test WaterFlow reacting to child height change.
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ModifyItem002, TestSize.Level1)
+{
+    /**
+     * @tc.steps: step1. Calling the ScrollToIndex interface to set values to 20 and true.
+     * @tc.expected: pattern_->targetIndex_ is 20
+     */
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+        CreateItem(80);
+    });
+
+    pattern_->ScrollToIndex(50, false, ScrollAlign::CENTER);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 44);
+    EXPECT_EQ(GetChildY(frameNode_, 45), -50.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 46), -100.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 51), 350.0f);
+    auto child = GetChildFrameNode(frameNode_, 49);
+    child->GetLayoutProperty()->UpdateUserDefinedIdealSize(CalcSize(std::nullopt, CalcLength(300.0)));
+    child->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildHeight(frameNode_, 49), 300.0f);
+    EXPECT_EQ(info_->startIndex_, 45);
+    EXPECT_EQ(GetChildY(frameNode_, 46), -50.0f);
+    EXPECT_EQ(GetChildHeight(frameNode_, 49), 300.0f); // changed after refill
+
+    child = GetChildFrameNode(frameNode_, 40);
+    child->GetLayoutProperty()->UpdateUserDefinedIdealSize(CalcSize(std::nullopt, CalcLength(10.0)));
+    child->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 45);
+    EXPECT_EQ(GetChildY(frameNode_, 46), -50.0f); // doesn't affect current layout
+    UpdateCurrentOffset(500.0f);
+    EXPECT_EQ(GetChildHeight(frameNode_, 40), 10.0f); // changed after refill
+
+    // update footer
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 80), 550.0f);
+    EXPECT_EQ(info_->startIndex_, 69);
+    EXPECT_EQ(GetChildY(frameNode_, 70), -150.0f);
+    EXPECT_EQ(info_->lanes_[0][0].ToString(), "{StartPos: -150.000000 EndPos: 750.000000 Items [69 70 73 74 77 78 ] }");
+    EXPECT_EQ(info_->lanes_[0][1].ToString(), "{StartPos: -50.000000 EndPos: 750.000000 Items [71 72 75 76 79 ] }");
+
+    child = GetChildFrameNode(frameNode_, 0);
+    child->GetLayoutProperty()->UpdateUserDefinedIdealSize(CalcSize(std::nullopt, CalcLength(1.0)));
+    child->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->lanes_[0][0].ToString(), "{StartPos: -101.000000 EndPos: 799.000000 Items [69 70 73 74 77 78 ] }");
+    EXPECT_EQ(info_->lanes_[0][1].ToString(), "{StartPos: -1.000000 EndPos: 799.000000 Items [71 72 75 76 79 ] }");
+    EXPECT_EQ(GetChildY(frameNode_, 0), 799.0f);
+    EXPECT_TRUE(GetChildFrameNode(frameNode_, 0)->IsActive());
+}
+
+/**
+ * @tc.name: Order001
+ * @tc.desc: check fill order
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Order001, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        ViewAbstract::SetWidth(CalcLength(400.0f));
+        ViewAbstract::SetHeight(CalcLength(600.f));
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetRowsGap(Dimension(5.0f));
+        model.SetColumnsGap(Dimension(5.0f));
+        for (int i = 0; i < 30; ++i) {
+            CreateItemWithHeight(100.0f);
+        }
+    });
+    AddItemsAtSlot(5, 100.0f, 3);
+    frameNode_->ChildrenUpdatedFrom(3);
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildX(frameNode_, 3), (400.0f + 5.0f) / 2.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 4), 0.0f);
+}
+
+/**
+ * @tc.name: Update001
+ * @tc.desc: update section item count
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Update001, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            ViewAbstract::SetWidth(CalcLength(400.0f));
+            ViewAbstract::SetHeight(CalcLength(600.f));
+            for (int i = 0; i < 35; ++i) {
+                CreateItemWithHeight(100.0f);
+            }
+        },
+        false);
+    auto secObj = pattern_->GetOrCreateWaterFlowSections();
+    secObj->ChangeData(0, 0, SECTION_11);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 3), 325.0f);
+
+    /* Add 4 items at 3 */
+    AddItemsAtSlot(4, 100.0f, 3);
+    frameNode_->ChildrenUpdatedFrom(3);
+
+    auto section = SECTION_11[1];
+    section.itemsCount += 4;
+    section.crossCount = 3;
+    secObj->ChangeData(1, 1, { section });
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 0), 5.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 3), 325.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 6), 430.0f);
+    UpdateCurrentOffset(-365.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 3), -40.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 6), 65.0f);
+
+    /* remove 4 items from 3 */
+    section.itemsCount -= 4;
+    section.crossCount = 2;
+    secObj->ChangeData(1, 1, { section });
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    for (int i = 0; i < 4; ++i) {
+        frameNode_->RemoveChildAtIndex(3);
+    }
+    frameNode_->ChildrenUpdatedFrom(3);
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 3), -40.0f);
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_TOP, false);
+    FlushLayoutTask(frameNode_);
+
+    EXPECT_EQ(GetChildY(frameNode_, 0), 0.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 3), 320.0f);
+    EXPECT_EQ(info_->endIndex_, 6);
+}
+
+/**
+ * @tc.name: OverScroll001
+ * @tc.desc: Test overScroll past limits
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, OverScroll001, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+        CreateItem(50);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    UpdateCurrentOffset(30000.0f);
+    const float startPos = info_->StartPos();
+    EXPECT_GT(info_->StartPos(), 2000.0f);
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 0);
+
+    info_->delta_ = -50.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->StartPos(), startPos - 50.0f);
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 0);
+
+    UpdateCurrentOffset(-35000.0f);
+    EXPECT_EQ(info_->startIndex_, 11);
+    EXPECT_EQ(info_->endIndex_, 22);
+    EXPECT_LT(info_->StartPos(), 0.0f);
+    EXPECT_GT(info_->EndPos(), 800.0f);
+}
+
+/**
+ * @tc.name: OverScroll002
+ * @tc.desc: Test overScroll past limits
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, OverScroll002, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+        CreateItem(50);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+
+    UpdateCurrentOffset(-30000.0f);
+    const float endPos = info_->EndPos();
+    EXPECT_LT(info_->EndPos(), -2000.0f);
+    EXPECT_EQ(info_->startIndex_, 49);
+    EXPECT_EQ(info_->endIndex_, 49);
+
+    info_->delta_ = 30.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->EndPos(), endPos + 30.0f);
+    EXPECT_EQ(info_->startIndex_, 49);
+    EXPECT_EQ(info_->endIndex_, 49);
+
+    info_->delta_ = -30.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->EndPos(), endPos);
+    EXPECT_EQ(info_->startIndex_, 49);
+    EXPECT_EQ(info_->endIndex_, 49);
+
+    UpdateCurrentOffset(35000.0f);
+    EXPECT_EQ(info_->startIndex_, 28);
+    EXPECT_EQ(info_->endIndex_, 41);
+    EXPECT_LT(info_->StartPos(), 0.0f);
+    EXPECT_GT(info_->EndPos(), 800.0f);
+}
+
+/**
+ * @tc.name: OverScroll003
+ * @tc.desc: Test overScroll past limits incrementally
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, OverScroll003, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+        model.SetRowsGap(Dimension(5.0f));
+        CreateRandomItem(50);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    for (int i = 1; i <= 10; ++i) {
+        info_->delta_ = 100.0f;
+        frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+        FlushLayoutTask(frameNode_);
+        EXPECT_EQ(info_->StartPos(), 100.0f * i);
+        EXPECT_TRUE(info_->itemStart_);
+    }
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->endIndex_, 0);
+    EXPECT_EQ(info_->TopFinalPos(), -1000.0f);
+    for (auto& lane : info_->lanes_[0]) {
+        if (lane.items_.empty()) {
+            EXPECT_EQ(lane.startPos, lane.endPos);
+        } else {
+            EXPECT_EQ(lane.endPos - lane.startPos, GetChildHeight(frameNode_, 0));
+        }
+    }
+}
+
+/**
+ * @tc.name: OverScroll004
+ * @tc.desc: Test overScroll past limits incrementally
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, OverScroll004, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+        model.SetRowsGap(Dimension(5.0f));
+        CreateRandomItem(50);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    for (int i = 1; i <= 10; ++i) {
+        info_->delta_ = -100.0f;
+        frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+        FlushLayoutTask(frameNode_);
+        EXPECT_EQ(info_->EndPos(), -100.0f * i + WATERFLOW_HEIGHT);
+        EXPECT_TRUE(info_->offsetEnd_);
+    }
+    EXPECT_EQ(info_->startIndex_, 49);
+    EXPECT_EQ(info_->endIndex_, 49);
+    EXPECT_EQ(info_->BottomFinalPos(WATERFLOW_HEIGHT), 1000.0f);
+    for (auto& lane : info_->lanes_[0]) {
+        if (lane.items_.empty()) {
+            EXPECT_EQ(lane.startPos, lane.endPos);
+        } else {
+            EXPECT_EQ(lane.endPos - lane.startPos, GetChildHeight(frameNode_, 49));
+        }
+    }
+}
+
+/**
+ * @tc.name: OverScroll004
+ * @tc.desc: Test overScroll with content < WATERFLOW
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, OverScroll005, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+        model.SetFooter(GetDefaultHeaderBuilder());
+        CreateItem(3);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    info_->UpdateOffset(200.0f);
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 1), 200.0f);
+    EXPECT_EQ(info_->TopFinalPos(), -200.0f);
+
+    info_->UpdateOffset(-300.0f);
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 2), -100.0f);
+    EXPECT_EQ(info_->maxHeight_, 250.0f);
+    EXPECT_EQ(info_->BottomFinalPos(WATERFLOW_HEIGHT), 100.0f);
+}
+
+/**
+ * @tc.name: Misaligned001
+ * @tc.desc: Test misalignment and adjustment
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Misaligned001, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        model.SetFooter(GetDefaultHeaderBuilder());
+        CreateItem(50);
+    });
+    EXPECT_FALSE(info_->IsMisaligned());
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+
+    pattern_->ScrollToIndex(2, true, ScrollAlign::START);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(pattern_->finalPosition_, -2800.0f);
+    UpdateCurrentOffset(2800.0f + 101.0f);
+    // should mark misaligned
+    EXPECT_EQ(info_->startIndex_, 0);
+    EXPECT_EQ(info_->jumpIndex_, 0);
+    EXPECT_EQ(info_->delta_, -49.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 1), -49.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 1), 0.0f);
+    UpdateCurrentOffset(2.0f);
+    EXPECT_EQ(GetChildRect(frameNode_, 1).Bottom(), 53.0f);
+    EXPECT_FALSE(info_->IsMisaligned());
+    EXPECT_EQ(GetChildX(frameNode_, 1), 0.0f);
+    EXPECT_EQ(info_->lanes_[0][0].startPos, -47.0f);
+    EXPECT_EQ(info_->lanes_[0][0].items_.front().idx, 0);
+}
+
+/**
+ * @tc.name: Misaligned002
+ * @tc.desc: Test misalignment with section
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, Misaligned002, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            const std::vector<float> randomHeights = { 249, 228, 232, 171, 184, 168, 236, 167, 156, 163, 212, 50, 130,
+                225, 63, 106, 156, 213, 102, 93, 73, 184, 89, 156, 178, 163, 176, 187, 191, 118, 218, 212, 196, 52, 103,
+                57, 189, 55, 127, 230, 51, 167, 166, 118, 107 };
+            for (const float& f : randomHeights) {
+                CreateItemWithHeight(f);
+            }
+        },
+        false);
+    auto secObj = pattern_->GetOrCreateWaterFlowSections();
+    secObj->ChangeData(0, 0, SECTION_10);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    FlushLayoutTask(frameNode_);
+
+    EXPECT_FALSE(info_->IsMisaligned());
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    pattern_->ScrollToIndex(15, true, ScrollAlign::START);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(pattern_->finalPosition_, -575.0f);
+    UpdateCurrentOffset(550.0f);
+
+    EXPECT_EQ(GetChildY(frameNode_, 15), -25.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 15), 0.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 16), -62.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 16), 320.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 17), -96.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 17), 160.0f);
+    EXPECT_EQ(info_->startIndex_, 15);
+    EXPECT_TRUE(info_->IsMisaligned());
+
+    UpdateCurrentOffset(100.0f);
+    EXPECT_EQ(info_->startIndex_, 13);
+    EXPECT_TRUE(info_->IsMisaligned());
+
+    pattern_->OnScrollEndCallback(); // check misalignment onScrollEnd
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(GetChildY(frameNode_, 15), 4.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 15), 0.0f);
+    EXPECT_EQ(GetChildY(frameNode_, 16), 4.0f);
+    EXPECT_EQ(GetChildX(frameNode_, 16), 160.0f);
+    EXPECT_FALSE(info_->IsMisaligned());
+}
+
+/**
+ * @tc.name: PositionController100
+ * @tc.desc: Test PositionController AnimateTo and ScrollTo, should be disabled
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, PositionController100, TestSize.Level1)
+{
+    /**
+     * @tc.steps: step1. Create List Item
+     */
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr");
+        CreateItem(TOTAL_LINE_NUMBER * 2);
+    });
+    auto controller = pattern_->positionController_;
+    /**
+     * @tc.steps: step8. Test AnimateTo function
+     * @tc.expected: pattern_->isAnimationStop_ is false
+     */
+    pattern_->AnimateTo(1.5, 1.f, Curves::LINEAR, false, false);
+    EXPECT_TRUE(pattern_->isAnimationStop_);
+
+    /**
+     * @tc.steps: step8. test event
+     * @tc.expected: return the scroll event is ture.
+     */
+    bool isOnWillScrollCallBack = false;
+    Dimension willScrollOffset;
+    ScrollState willScrollState;
+    auto onWillScroll = [&willScrollOffset, &willScrollState, &isOnWillScrollCallBack](
+                            Dimension offset, ScrollState state, ScrollSource source) {
+        willScrollOffset = offset;
+        willScrollState = state;
+        isOnWillScrollCallBack = true;
+        ScrollFrameResult result;
+        result.offset = offset;
+        return result;
+    };
+
+    eventHub_->SetOnWillScroll(std::move(onWillScroll));
+    pattern_->ScrollTo(ITEM_HEIGHT * 5);
+    EXPECT_FALSE(isOnWillScrollCallBack);
+}
+
+/**
+ * @tc.name: ScrollToEdge002
+ * @tc.desc: ScrollToEdge and check overScroll
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ScrollToEdge002, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetFooter(GetDefaultHeaderBuilder());
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+        model.SetRowsGap(Dimension(5.0f));
+        CreateRandomItem(100);
+    });
+    pattern_->ScrollToEdge(ScrollEdgeType::SCROLL_BOTTOM, false);
+    FlushLayoutTask(frameNode_);
+    auto info = pattern_->layoutInfo_;
+    EXPECT_EQ(info->endIndex_, 99);
+    EXPECT_EQ(GetChildOffset(frameNode_, info->footerIndex_), OffsetF(0.0f, 750.0f));
+    EXPECT_EQ(info_->EndPos(), 750.0f);
+    EXPECT_FALSE(info->OutOfBounds());
+    EXPECT_EQ(info->GetOverScrolledDelta(20.0f).end, 0.0f);
+    EXPECT_EQ(info->GetOverScrolledDelta(-10.0f).end, -10.0f);
+
+    UpdateCurrentOffset(30.0f);
+    EXPECT_EQ(info->GetOverScrolledDelta(-20.0f).end, 0.0f);
+    EXPECT_EQ(info->GetOverScrolledDelta(20.0f).end, 0.0f);
+
+    UpdateCurrentOffset(20.0f);
+    EXPECT_EQ(info->GetOverScrolledDelta(-20.0f).end, 0.0f);
+    EXPECT_EQ(info->GetOverScrolledDelta(20.0f).end, 0.0f);
+
+    UpdateCurrentOffset(5.0f);
+    EXPECT_FALSE(info->itemEnd_);
+}
+
+/**
+ * @tc.name: ScrollToEdge003
+ * @tc.desc: ScrollToEdge and check overScroll
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ScrollToEdge004, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetFooter(GetDefaultHeaderBuilder());
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+        model.SetRowsGap(Dimension(5.0f));
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+
+        CreateRandomItem(100);
+    });
+    UpdateCurrentOffset(-Infinity<float>());
+    EXPECT_EQ(GetChildY(frameNode_, 0), 750.0f);
+    std::vector<float> endPos = { info_->lanes_[0][0].endPos, info_->lanes_[0][1].endPos, info_->lanes_[0][2].endPos };
+    std::vector<int32_t> endItems = { info_->lanes_[0][0].items_.back().idx, info_->lanes_[0][1].items_.back().idx,
+        info_->lanes_[0][2].items_.back().idx };
+
+    pattern_->SetAnimateCanOverScroll(true);
+    info_->delta_ = -751.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    for (int i = 0; i < 3; ++i) {
+        EXPECT_EQ(info_->lanes_[0][i].endPos, endPos[i] - 751.0f);
+        if (info_->idxToLane_[99] != i) {
+            EXPECT_EQ(info_->lanes_[0][i].startPos, info_->lanes_[0][i].endPos);
+            EXPECT_TRUE(info_->lanes_[0][i].items_.empty());
+            EXPECT_FALSE(GetChildFrameNode(frameNode_, endItems[i] + 1)->IsActive()); // + 1 to skip footer node
+        } else {
+            EXPECT_EQ(info_->lanes_[0][i].items_.back().idx, 99);
+        }
+    }
+
+    const std::function<bool()> canEnd = [&]() {
+        return std::all_of(endItems.begin(), endItems.end(),
+            [this](int32_t idx) { return GetChildFrameNode(frameNode_, idx)->IsActive(); });
+    };
+    while (!canEnd()) {
+        info_->delta_ = 2.0f;
+        frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+        FlushLayoutTask(frameNode_);
+        for (int i = 0; i < 3; ++i) {
+            if (!info_->lanes_[0][i].items_.empty()) {
+                ASSERT_TRUE(GetChildFrameNode(frameNode_, endItems[i] + 1)->IsActive());
+                ASSERT_EQ(GetChildRect(frameNode_, endItems[i] + 1).Bottom(), info_->lanes_[0][i].endPos);
+            } else {
+                ASSERT_EQ(info_->lanes_[0][i].startPos, info_->lanes_[0][i].endPos);
+            }
+        }
+    }
+}
+
+/**
+ * @tc.name: ScrollToEdge003
+ * @tc.desc: overScroll top and scroll back
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ScrollToEdge005, TestSize.Level1)
+{
+    Create([](WaterFlowModelNG model) {
+        model.SetColumnsTemplate("1fr 1fr 1fr");
+        model.SetRowsGap(Dimension(5.0f));
+        model.SetEdgeEffect(EdgeEffect::SPRING, true);
+
+        CreateRandomItem(100);
+    });
+    pattern_->SetAnimateCanOverScroll(true);
+    info_->delta_ = 800.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    for (int i = 1; i < 3; ++i) {
+        EXPECT_EQ(info_->lanes_[0][i].startPos, 800.0f);
+        EXPECT_EQ(info_->lanes_[0][i].startPos, info_->lanes_[0][i].endPos);
+        EXPECT_TRUE(info_->lanes_[0][i].items_.empty());
+        EXPECT_FALSE(GetChildFrameNode(frameNode_, i)->IsActive());
+    }
+
+    info_->delta_ = -2.0f;
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    for (int i = 0; i < 3; ++i) {
+        ASSERT_TRUE(GetChildFrameNode(frameNode_, i)->IsActive());
+        ASSERT_EQ(GetChildY(frameNode_, i), info_->lanes_[0][i].startPos);
+        ASSERT_EQ(GetChildRect(frameNode_, i).Bottom(),
+            info_->lanes_[0][i].startPos + info_->lanes_[0][i].items_.front().mainSize);
+        ASSERT_EQ(GetChildRect(frameNode_, i).Bottom(), info_->lanes_[0][i].endPos);
+    }
+}
+
+/**
+ * @tc.name: ResetSections001
+ * @tc.desc: Layout WaterFlow and then reset to old layout
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ResetSections001, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            ViewAbstract::SetWidth(CalcLength(400.0f));
+            ViewAbstract::SetHeight(CalcLength(600.f));
+            CreateItem(60);
+        },
+        false);
+    auto secObj = pattern_->GetOrCreateWaterFlowSections();
+    secObj->ChangeData(0, 0, SECTION_5);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    FlushLayoutTask(frameNode_);
+
+    UpdateCurrentOffset(-205.0f);
+    EXPECT_EQ(info_->startIndex_, 3);
+    EXPECT_EQ(info_->endIndex_, 11);
+    EXPECT_EQ(info_->storedOffset_, -100.0f);
+
+    // fallback to layout without sections
+    pattern_->ResetSections();
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 3);
+    EXPECT_EQ(info_->storedOffset_, -100.0f);
+    EXPECT_EQ(info_->GetCrossCount(), 1);
+    EXPECT_EQ(info_->segmentTails_.size(), 1);
+    EXPECT_EQ(info_->margins_.size(), 1);
+}
+
+/**
+ * @tc.name: ChangeLayoutMode001
+ * @tc.desc: change WaterFlow layout mode
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, ChangeLayoutMode001, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            ViewAbstract::SetWidth(CalcLength(400.0f));
+            ViewAbstract::SetHeight(CalcLength(600.f));
+            CreateItem(60);
+        },
+        false);
+    auto secObj = pattern_->GetOrCreateWaterFlowSections();
+    secObj->ChangeData(0, 0, SECTION_5);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    FlushLayoutTask(frameNode_);
+
+    UpdateCurrentOffset(-205.0f);
+    EXPECT_EQ(info_->startIndex_, 3);
+    EXPECT_EQ(info_->endIndex_, 11);
+
+    EXPECT_EQ(pattern_->layoutInfo_->Mode(), WaterFlowLayoutMode::SLIDING_WINDOW);
+    pattern_->SetLayoutMode(WaterFlowLayoutMode::TOP_DOWN);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(pattern_->layoutInfo_->startIndex_, 0);
+
+    UpdateCurrentOffset(-205.0f);
+    EXPECT_EQ(pattern_->layoutInfo_->startIndex_, 3);
+    pattern_->SetLayoutMode(WaterFlowLayoutMode::SLIDING_WINDOW);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(pattern_->layoutInfo_->startIndex_, 0);
+}
+
+/**
+ * @tc.name: NotifyDataChange001
+ * @tc.desc: Test the return value of NotifyDataChange in regular layout.
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, NotifyDataChange001, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            ViewAbstract::SetWidth(CalcLength(400.0f));
+            ViewAbstract::SetHeight(CalcLength(600.f));
+            CreateItem(60);
+        },
+        false);
+    UpdateCurrentOffset(-1000.0f);
+    EXPECT_EQ(info_->startIndex_, 7);
+    EXPECT_EQ(info_->endIndex_, 10);
+
+    EXPECT_EQ(pattern_->layoutInfo_->Mode(), WaterFlowLayoutMode::SLIDING_WINDOW);
+    info_->NotifyDataChange(0, 1);
+    EXPECT_EQ(info_->newStartIndex_, 8);
+
+    info_->NotifyDataChange(1, 3);
+    info_->NotifyDataChange(1, -2);
+    EXPECT_EQ(info_->newStartIndex_, 9);
+
+    info_->NotifyDataChange(1, -2);
+    EXPECT_EQ(info_->newStartIndex_, 7);
+
+    info_->NotifyDataChange(1, -2);
+    EXPECT_EQ(info_->newStartIndex_, 5);
+
+    info_->NotifyDataChange(1, -5);
+    EXPECT_EQ(info_->newStartIndex_, -2);
+    info_->NotifyDataChange(1, 10);
+    EXPECT_EQ(info_->newStartIndex_, -2);
+
+    UpdateCurrentOffset(-1000.0f);
+    EXPECT_EQ(info_->newStartIndex_, -1);
+
+    EXPECT_EQ(info_->startIndex_, 13);
+    info_->NotifyDataChange(17, 0);
+    EXPECT_EQ(info_->newStartIndex_, -2);
+    info_->NotifyDataChange(0, 10);
+    EXPECT_EQ(info_->newStartIndex_, -2);
+}
+
+/**
+ * @tc.name: NotifyDataChange002
+ * @tc.desc: Test the return value of NotifyDataChange when updating the section in segment layout.
+ * @tc.type: FUNC
+ */
+HWTEST_F(WaterFlowSWTest, NotifyDataChange002, TestSize.Level1)
+{
+    Create(
+        [](WaterFlowModelNG model) {
+            ViewAbstract::SetWidth(CalcLength(400.0f));
+            ViewAbstract::SetHeight(CalcLength(600.f));
+            CreateItem(45);
+        },
+        false);
+    auto secObj = pattern_->GetOrCreateWaterFlowSections();
+    secObj->ChangeData(0, 0, SECTION_10);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+
+    UpdateCurrentOffset(-1000.0f);
+    EXPECT_EQ(info_->startIndex_, 11);
+    EXPECT_EQ(info_->endIndex_, 22);
+
+    /**
+     * @tc.steps: step1. update the sections above the lanes
+     * @tc.expected: newStartIndex_ can be setted to the correct value.
+     */
+
+    std::vector<WaterFlowSections::Section> newSections = { WaterFlowSections::Section {
+        .itemsCount = 7, .crossCount = 5 } };
+    secObj->ChangeData(2, 2, newSections);
+    AddItems(2);
+    info_->NotifyDataChange(5, 2);
+    MockPipelineContext::GetCurrent()->FlushBuildFinishCallbacks();
+    EXPECT_EQ(info_->newStartIndex_, 13);
+
+    /**
+     * @tc.steps: step2. UPDATE the sections which in the lanes without the change of dataSource.
+     * @tc.expected: newStartIndex_ is -1.
+     */
+
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 13);
+
+    newSections = { WaterFlowSections::Section { .itemsCount = 2, .crossCount = 5 } };
+    secObj->ChangeData(4, 1, newSections);
+    EXPECT_EQ(info_->newStartIndex_, -1);
+
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 13);
+
+    /**
+     * @tc.steps: step3. update the sections which in back of the lanes.
+     * @tc.expected: newStartIndex_ can be setted to -2.
+     */
+
+    frameNode_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    FlushLayoutTask(frameNode_);
+    EXPECT_EQ(info_->startIndex_, 13);
+    EXPECT_EQ(info_->newStartIndex_, -1);
+
+    newSections = { WaterFlowSections::Section { .itemsCount = 30, .crossCount = 5 } };
+    secObj->ChangeData(6, 1, newSections);
+    EXPECT_EQ(info_->newStartIndex_, -2);
+}
+} // namespace OHOS::Ace::NG

@@ -1,7 +1,0 @@
-import("//build/config/cxx.gni")
-
-# source dir
-# corresponding to dir of OpenHarmony: `foundation/arkui/napi/interfaces`
-napi_intfs_src_root = "//framework/napi_interfaces"
-
-cjffi_src_root = "$napi_intfs_src_root/inner_api/cjffi"
