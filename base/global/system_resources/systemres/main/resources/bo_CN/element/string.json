@@ -1,0 +1,188 @@
+{
+    "string":[
+        {
+            "name":"ohos_id_text_location_button_description_current_position",
+            "value":"མིག་སྔའི་གནས་ཡུལ།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save",
+            "value":"ཉར་ཚགས།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_image",
+            "value":"པར་རིས་ཉར་ཚགས།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download",
+            "value":"ཕབ་ལེན།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_file",
+            "value":"ཡིག་ཆ་ཉར་ཚགས།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_receive",
+            "value":"འབྱོར་ལེན།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_to_gallery",
+            "value":"པར་མཛོད་ནང་དུ་ཉར་ཚགས།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_add_location",
+            "value":"གནས་ཡུལ་སྣོན་པ།"
+        },
+        {
+            "name":"ohos_id_text_paste_button_description_paste",
+            "value":"སྦྱར་བ།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_and_share",
+            "value":"ཕབ་ལེན་དང་མཉམ་སྤྱོད།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_select_location",
+            "value":"གནས་ཡུལ་འདེམས་པ།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_continue_to_receive",
+            "value":"མུ་མཐུད་འབྱོར་ལེན།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_current_location",
+            "value":"དུས་དངོས་གནས་ཡུལ་བསྐུར་བ།"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_file",
+            "value":"ཡིག་ཆ་ཕབ་ལེན།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_locating",
+            "value":"གནས་ངེས།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_share_location",
+            "value":"གནས་ཡུལ་མཉམ་སྤྱོད།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_location",
+            "value":"གནས་ཡུལ་བསྐུར་བ།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_current_location",
+            "value":"མིག་སྔའི་གནས་ཡུལ།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_punch_in",
+            "value":"གནས་ཡུལ་འདི་ནས་ཐོ་འགོད།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_relocation",
+            "value":"ཡང་བསྐྱར་གནས་ཡུལ་ངེས་པ།"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_location",
+            "value":"གནས་ཡུལ།"
+        },
+        {
+            "name": "ohos_add_form_to_desktop",
+            "value": "ཅོག་ངོས་ཐོག་ཏུ་སྣོན་པ།"
+        },
+        {
+            "name":"ohos_id_input_method_settings",
+            "value":"མཐེབ་གཞོང་སྒྲིག་འགོད་དེ་ལས་མང་བ།"
+        },
+        {
+            "name":"ohos_lab_media_location",
+            "value":"ཉེར་སྤྱོད་ཀྱིས་པར་རྒྱག་སའི་གནས་ཡུལ་ལ་ལྟ་སྤྱོད་བྱེད་ཆོག"
+        },
+        {
+            "name": "ohos_grid_edit_title_edit",
+            "value": "རྩོམ་སྒྲིག"
+        },
+        {
+            "name": "ohos_grid_edit_title_chanel",
+            "value": "ཟློས་ལམ།"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_sort",
+            "value": "ཡུན་རིང་མནན་ནས་དྲུད་དེ་གོ་རིམ་སྒྲིག་ཆོག"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_add",
+            "value": "བརྡབས་ནས་སྣོན་པ།"
+        },
+        {
+            "name":"icon_back",
+            "value":"ཕྱིར་ལོག"
+        },
+        {
+            "name":"icon_cancel",
+            "value":"འདོར་བ།"
+        },
+        {
+            "name":"icon_save",
+            "value":"ཉར་ཚགས།"
+        },
+        {
+            "name":"ohos_id_text_camera_input",
+            "value":"བརྙན་ལེན་ནང་འཇུག"
+        },
+        {
+            "name" : "textfield_accessibility_property_clear",
+            "value" : "སྟོང་བཟོའི་གནོན་མཐེབ།"
+        },
+        {
+            "name" : "textfield_accessibility_show_password",
+            "value" : "གསང་ཨང་གསལ་ཡིག་མངོན་པ།"
+        },
+        {
+            "name" : "textfield_accessibility_hide_password",
+            "value" : "གསང་ཨང་གསལ་ཡིག་མི་མངོན།"
+        },
+        {
+            "name" : "form_disable_time_limit",
+            "value" : "དུས་ཚོད་ཚད་བཀག་ལ་སླེབས།"
+        },
+        {
+            "name" : "ohos_toolbar_more",
+            "value" : "དེ་ལས་མང་བ།"
+        },
+        {
+            "name":"ohos_lab_read_calendar",
+            "value":"ལོ་ཐོ་ཀློག་ལེན།"
+        },
+        {
+            "name":"ohos_lab_write_calendar",
+            "value":"ལོ་ཐོ་གསར་འཛུགས་སམ་བཟོ་བཅོས་སམ་སུབ་པ།"
+        },
+        {
+            "name":"ohos_lab_read_contacts",
+            "value":"ཁ་པར་ཐོ་དེབ་ཀློག་ལེན།"
+        },
+        {
+            "name":"ohos_lab_write_contacts",
+            "value":"ཁ་པར་ཐོ་དེབ་གསར་འཛུགས་/བཟོ་བཅོས་/སུབ་པ།"
+        },
+        {
+            "name":"ohos_lab_write_whole_calendar",
+            "value":"ལོ་ཐོ་ཚང་མ་གསར་འཛུགས་/བཟོ་བཅོས་/སུབ་པ།"
+        },
+        {
+            "name":"ohos_lab_read_whole_calendar",
+            "value":"ལོ་ཐོ་ཚང་མ་ཀློག་ལེན།"
+        },
+        {
+            "name":"save_button_description_quick_save_to_gallery",
+            "value":"པར་རིས་མགྱོགས་མྱུར་ཉར་ཚགས།"
+        },
+        {
+            "name":"save_button_description_quick_resave_to_gallery",
+            "value":"ཡང་བསྐྱར་ཉར་ཚགས།"
+        },
+        {
+            "name":"save_button_description_export_to_gallery",
+            "value":"ཕྱིར་འདྲེན།"
+        }
+    ]
+}

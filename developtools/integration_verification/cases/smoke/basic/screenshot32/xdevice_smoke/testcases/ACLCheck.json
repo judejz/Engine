@@ -1,0 +1,13 @@
+{
+    "description": "外部用例：ACL白名单检查",
+    "environment": [
+        {
+            "type": "device",
+            "label": "phone"
+        }
+    ],
+    "driver": {
+        "type": "DeviceTest",
+        "py_file": ["ACLCheck.py"]
+    }
+}

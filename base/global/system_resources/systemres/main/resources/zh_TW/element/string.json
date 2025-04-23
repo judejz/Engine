@@ -1,0 +1,188 @@
+{
+    "string":[
+        {
+            "name":"ohos_id_text_location_button_description_current_position",
+            "value":"所在位置"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save",
+            "value":"儲存"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_image",
+            "value":"儲存圖片"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download",
+            "value":"下載"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_file",
+            "value":"儲存檔案"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_receive",
+            "value":"接收"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_save_to_gallery",
+            "value":"儲存至圖片庫"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_add_location",
+            "value":"新增位置"
+        },
+        {
+            "name":"ohos_id_text_paste_button_description_paste",
+            "value":"貼上"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_and_share",
+            "value":"下載分享"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_select_location",
+            "value":"選取位置"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_continue_to_receive",
+            "value":"繼續接收"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_current_location",
+            "value":"傳送即時位置"
+        },
+        {
+            "name":"ohos_id_text_save_button_description_download_file",
+            "value":"下載檔案"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_locating",
+            "value":"定位"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_share_location",
+            "value":"分享位置"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_send_location",
+            "value":"傳送位置"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_current_location",
+            "value":"目前位置"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_punch_in",
+            "value":"打卡定位"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_relocation",
+            "value":"重新定位"
+        },
+        {
+            "name":"ohos_id_text_location_button_description_location",
+            "value":"位置"
+        },
+        {
+            "name": "ohos_add_form_to_desktop",
+            "value": "新增至桌面"
+        },
+        {
+            "name":"ohos_id_input_method_settings",
+            "value":"更多鍵盤設定…"
+        },
+        {
+            "name":"ohos_lab_media_location",
+            "value":"允許應用程式存取拍攝位置"
+        },
+        {
+            "name": "ohos_grid_edit_title_edit",
+            "value": "編輯"
+        },
+        {
+            "name": "ohos_grid_edit_title_chanel",
+            "value": "頻道"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_sort",
+            "value": "長按拖曳排序"
+        },
+        {
+            "name": "ohos_grid_edit_subtitle_add",
+            "value": "輕觸新增"
+        },
+        {
+            "name":"icon_back",
+            "value":"返回"
+        },
+        {
+            "name":"icon_cancel",
+            "value":"取消"
+        },
+        {
+            "name":"icon_save",
+            "value":"儲存"
+        },
+        {
+            "name":"ohos_id_text_camera_input",
+            "value":"拍攝輸入"
+        },
+        {
+            "name" : "textfield_accessibility_property_clear",
+            "value" : "清除，按鈕"
+        },
+        {
+            "name" : "textfield_accessibility_show_password",
+            "value" : "顯示密碼明文"
+        },
+        {
+            "name" : "textfield_accessibility_hide_password",
+            "value" : "不顯示密碼明文"
+        },
+        {
+            "name" : "form_disable_time_limit",
+            "value" : "時間限額"
+        },
+        {
+            "name" : "ohos_toolbar_more",
+            "value" : "更多"
+        },
+        {
+            "name":"ohos_lab_read_calendar",
+            "value":"讀取日曆"
+        },
+        {
+            "name":"ohos_lab_write_calendar",
+            "value":"新增/修改/刪除日曆"
+        },
+        {
+            "name":"ohos_lab_read_contacts",
+            "value":"讀取聯絡人"
+        },
+        {
+            "name":"ohos_lab_write_contacts",
+            "value":"新建/修改/刪除聯絡人"
+        },
+        {
+            "name":"ohos_lab_write_whole_calendar",
+            "value":"新增/修改/刪除全部日曆"
+        },
+        {
+            "name":"ohos_lab_read_whole_calendar",
+            "value":"讀取全部日曆"
+        },
+        {
+            "name":"save_button_description_quick_save_to_gallery",
+            "value":"快速儲存圖片"
+        },
+        {
+            "name":"save_button_description_quick_resave_to_gallery",
+            "value":"重新儲存"
+        },
+        {
+            "name":"save_button_description_export_to_gallery",
+            "value":"匯出"
+        }
+    ]
+}

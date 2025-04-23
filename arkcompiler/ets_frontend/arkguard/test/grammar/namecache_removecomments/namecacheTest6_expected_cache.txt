@@ -1,0 +1,36 @@
+{
+  "IdentifierCache": {
+    "#MyDataSource": "a1",
+    "#LazyForEach": "b1",
+    "#lazyforeach": "c1",
+    "#MyComponent": "d1",
+    "MyComponent#initialRender#$0#__function": "h1",
+    "MyComponent#initialRender#$0#$1#item": "i1",
+    "MyComponent#initialRender#$0#$1#index": "j1",
+    "MyComponent#initialRender#$0#$0#_item": "k1",
+    "MyComponent#initialRender#$0#$0#index": "l1",
+    "MyComponent#initialRender#$0#$0#item": "m1",
+    "MyComponent#initialRender#$0#$0#$0#__function": "o1",
+    "MyComponent#setInitiallyProvidedValue#params": "p1",
+    "MyComponent#$0#params": "q1",
+    "MyComponent#$0#__localStorage": "r1",
+    "LazyForEach#create#id": "s1",
+    "LazyForEach#create#component": "t1",
+    "LazyForEach#create#source": "u1",
+    "LazyForEach#create#itemGenFunction": "v1",
+    "LazyForEach#create#itemIdFunc": "w1",
+    "MyDataSource#getData#index": "x1",
+    "MyComponent#initialRender#$0#__lazyForEachItemGenFunction:49:56": "e1",
+    "MyComponent#initialRender#$0#$0#$0#observedDeepRender:52:53": "n1",
+    "MyComponent#initialRender#$0#__lazyForEachItemIdFunc:57:57": "f1"
+  },
+  "MemberMethodCache": {
+    "totalCount:19:21": "e1",
+    "getData:22:24": "getData",
+    "create:29:29": "create",
+    "MyComponent:35:38": "d1",
+    "setInitiallyProvidedValue:39:43": "f1",
+    "observeComponentCreation2:44:44": "g1",
+    "initialRender:46:60": "h1"
+  }
+}
