@@ -363,7 +363,7 @@ def main():
     host_os_version = args.host_os_version
     tool_repo = args.tool_repo
     if args.build_arkuix:
-        config_file = os.path.join(args.code_dir, 'build_plugins/prebuilts_download_config.json')
+        config_file = os.path.join(args.code_dir, 'build/build_plugins/prebuilts_download_config.json')
     elif args.config_file:
         config_file = args.config_file
     else:

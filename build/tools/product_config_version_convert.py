@@ -20,8 +20,8 @@ import json
 
 
 def merge_files(args):
-    products_dir = "../../productdefine/common/products"
-    device_dir = "../../productdefine/common/device"
+    products_dir = "../../build/productdefine/common/products"
+    device_dir = "../../build/productdefine/common/device"
     products_path = r'%s/%s' % (products_dir, args)
     with open(products_path, 'r+', encoding='utf-8') as f:
         data = json.load(f)

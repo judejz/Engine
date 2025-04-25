@@ -90,14 +90,14 @@ def gen_kconfig(config_path: str, outdir: str):
 if __name__ == "__main__":
     INTRO = 'Genenrate newly kconfig input file.\n\
         For example: python3 generate_kconfig.py\n\
-        or           python3 generate_kconfig.py --base_product={$repo}/productdefine/common/base/base_product.json --outdir=./'
+        or           python3 generate_kconfig.py --base_product={$repo}/build/productdefine/common/base/base_product.json --outdir=./'
     parser = argparse.ArgumentParser(
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=INTRO
     )
-    parser.add_argument('--base_product', type=str, default="./../../../productdefine/common/base/base_product.json",
+    parser.add_argument('--base_product', type=str, default="./../../../build/productdefine/common/base/base_product.json",
                         help='Basic config path in repo prodcutdefine,\
-                                default={$repo}/productdefine/common/base/base_product.json')
+                                default={$repo}/build/productdefine/common/base/base_product.json')
     parser.add_argument('--outdir', type=str, default="./",
                         help="define output file path dir, default={$current_dir}")
     args = parser.parse_args()

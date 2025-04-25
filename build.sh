@@ -1,1 +1,1 @@
-build_plugins/build_scripts/build.sh
+build/build_plugins/build_scripts/build.sh
