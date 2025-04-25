@@ -513,15 +513,15 @@ if (is_standard_system) {
   } else if (target_os == "android") {
     assert(host_os == "linux" || host_os == "mac",
            "AOSP builds are only supported on Linux and Mac hosts.")
-    _default_toolchain = "//build_plugins/toolchain/aosp:aosp_clang_$target_cpu"
+    _default_toolchain = "//build/build_plugins/toolchain/aosp:aosp_clang_$target_cpu"
   } else if (target_os == "ios") {
-    _default_toolchain = "//build_plugins/toolchain/ios:ios_clang_$target_cpu"
-    import("//build_plugins/config/ios/ios_sdk.gni")  # For use_ios_simulator
+    _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_$target_cpu"
+    import("//build/build_plugins/config/ios/ios_sdk.gni")  # For use_ios_simulator
     if (use_ios_simulator) {
       if (target_cpu == "arm64") {
-        _default_toolchain = "//build_plugins/toolchain/ios:ios_clang_arm64_sim"
+        _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_arm64_sim"
       } else {
-        _default_toolchain = "//build_plugins/toolchain/ios:ios_clang_x64_sim"
+        _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_x64_sim"
       }
     }
   } else {
@@ -778,8 +778,8 @@ if (is_standard_system) {
 
   if (is_android) {
     default_compiler_configs += [
-      "//build_plugins/config/aosp:default_orderfile_instrumentation",
-      "//build_plugins/config/aosp:lld_pack_relocations",
+      "//build/build_plugins/config/aosp:default_orderfile_instrumentation",
+      "//build/build_plugins/config/aosp:lld_pack_relocations",
       "//build/config/gcc:symbol_visibility_inline_hidden",
     ]
   }
@@ -794,7 +794,7 @@ if (is_standard_system) {
                                  "//build/config:executable_config",
                                ]
   if (is_android) {
-    default_executable_configs += [ "//build_plugins/config/aosp:default_libs" ]
+    default_executable_configs += [ "//build/build_plugins/config/aosp:default_libs" ]
   }
 
   # Shared library and loadable module defaults (also for components in component
@@ -805,7 +805,7 @@ if (is_standard_system) {
                                    ]
   if (is_android) {
     default_shared_library_configs +=
-        [ "//build_plugins/config/aosp:default_libs" ]
+        [ "//build/build_plugins/config/aosp:default_libs" ]
   }
 }
 

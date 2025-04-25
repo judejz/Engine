@@ -636,7 +636,7 @@ template("musl_libs") {
       defines = []
     }
     if (musl_target_os == "linux" && product_path != "" &&
-        product_path != rebase_path("//productdefine/common/products")) {
+        product_path != rebase_path("//build/productdefine/common/products")) {
       _product_config = read_file("${product_path}/config.json", "json")
       if (defined(_product_config.device_stack_size)) {
         defines += [ "TARGET_STACK_SIZE=${_product_config.device_stack_size}" ]

@@ -4,7 +4,7 @@
 ## 脚本功能
   - 修改productdefine\common下文件到vendor目录下，并修改文件内容为3.0版本样式
   - Merge_files函数
-	- 合并productdefine\common\products与/productdefine/common/device目录下的（{product_name}.json）
+	- 合并productdefine\common\products与/build/productdefine/common/device目录下的（{product_name}.json）
 	- 把合并内容放进创建的vendor\{product_company}\{product_name}目录下的config.json
   - readjson函数
     - 读取vendor\{product_company}\{product_name}目录下的config.json文件

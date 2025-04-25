@@ -70,7 +70,7 @@ It provides management interfaces for speculative-type memory. It is mainly used
 
 ## Usage Guidelines<a name="section_usage"></a>
 
-System developers can add or remove this part by configuring the product definition JSON file under **/productdefine/common/products** to enable or disable this part:
+System developers can add or remove this part by configuring the product definition JSON file under **/build/productdefine/common/products** to enable or disable this part:
 
 ` "commonlibrary:memory_utils":{} `
 
