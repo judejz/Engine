@@ -25,7 +25,7 @@ namespace OHOS {
 namespace Rosen {
 class CJWindowStageImpl : public OHOS::FFI::FFIData {
 public:
-    explicit CJWindowStageImpl(const std::shared_ptr<WindowScene>& windowScene): windowScene_(windowScene) {}
+    explicit CJWindowStageImpl(const std::shared_ptr<WindowStage>& windowStage): windowStage_(windowStage) {}
     // int32_t GetMainWindow(int64_t& windowId);
     // int32_t CreateSubWindow(std::string name, int64_t& windowId);
     // RetStruct GetSubWindow();
@@ -34,7 +34,7 @@ public:
     // int32_t SetShowOnLockScreen(bool showOnLockScreen);
     // static std::shared_ptr<CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<WindowScene> windowScene);
 private:
-    std::weak_ptr<Rosen::WindowScene> windowScene_;
+    std::weak_ptr<Rosen::WindowStage> windowStage_;
 };
 }
 }

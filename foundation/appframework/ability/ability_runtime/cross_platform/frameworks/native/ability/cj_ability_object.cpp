@@ -20,7 +20,7 @@
 using namespace OHOS;
 using namespace OHOS::AppExecFwk;
 using namespace OHOS::AbilityRuntime;
-using namespace OHOS::AbilityFuntime::Platform;
+using namespace OHOS::AbilityRuntime::Platform;
 
 using WantHandle = void*;
 
@@ -60,7 +60,7 @@ std::shared_ptr<CJAbilityObject> CJAbilityObject::LoadModule(const std::string& 
     }
     auto id = g_cjAbilityFuncs->cjAbilityCreate(name.c_str());
     if (id == 0) {
-        TAG_LOGE(AAFwkTag::UIABILITY,
+        HILOG_ERROR(
             "failed to invoke , ability: %{public}s is not registered", name.c_str());
         return nullptr;
     }
@@ -75,7 +75,7 @@ CJAbilityObject::~CJAbilityObject()
     id_ = 0;
 }
 
-void CJAbilityObject::OnCreate(const AAFwk::Want& want, const AAFwk::LaunchParam& launchParam) const
+void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const
 {
     if (g_cjAbilityFuncs == nullptr) {
         HILOG_ERROR("null cjAbilityFunc");

@@ -12,8 +12,8 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
-import("//foundation/appframework/ability_runtime/ability_runtime.gni")
-import("//foundation/appframework/ability_runtime/cross_platform/cj_environment.gni")
+import("//foundation/appframework/ability/ability_runtime/ability_runtime.gni")
+import("//foundation/appframework/ability/ability_runtime/cross_platform/cj_environment/cj_environment.gni")
 
 config("cj_rt_public_config") {
   include_dirs = [

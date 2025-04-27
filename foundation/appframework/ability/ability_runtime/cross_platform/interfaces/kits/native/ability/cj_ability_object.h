@@ -84,7 +84,7 @@ public:
 
     explicit CJAbilityObject(int64_t id) : id_(id) {}
     ~CJAbilityObject();
-    void OnCreate(const AAFwk::Want& want, const AAFwk::LaunchParam& launchParam) const;
+    void OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const;
     // void OnDestroy() const;
     // void OnSceneCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;
     void OnWindowStageCreated(OHOS::Rosen::CJWindowStageImpl* cjWindowStage) const;

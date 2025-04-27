@@ -24,12 +24,13 @@
 
 namespace OHOS {
 namespace AbilityRuntime {
+namespace Platform {
 
 class Context;
 
 class CJAbilityStageContext : public FFI::FFIData {
 public:
-    explicit CJAbilityStageContext(std::weak_ptr<AbilityRuntime::Context> &&abilityStageContext)
+    explicit CJAbilityStageContext(std::weak_ptr<Context> &&abilityStageContext)
         :abilityStageContext_(std::move(abilityStageContext)){};
 
     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
@@ -39,8 +40,9 @@ public:
     }
 
 private:
-    std::weak_ptr<AbilityRuntime::Context> abilityStageContext_;
+    std::weak_ptr<Context> abilityStageContext_;
 };
-}
-}
+} // namespace Platform
+} // namespace abilityRuntime
+} // namespace OHOS
 #endif //OHOS_ABILITY_RUNTIME_CJ_ABILITY_STAGE_CONTEXT_H

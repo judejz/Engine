@@ -14,11 +14,12 @@
  */
 
 #include "window_stage_impl.h"
+#include "window_hilog.h"
+#include "virtual_rs_window.h"
 // #include "permission.h"
 // #include "window_impl.h"
 // #include "window_manager_hilog.h"
 // #include "window_utils.h"
-#include "window_hilog.h"
 #include "wm_common.h"
 
 namespace OHOS {
@@ -111,15 +112,15 @@ namespace Rosen {
 //     return ret;
 // }
 
-int32_t CJWindowStageImpl::OnLoadContent(const std::string &contexUrl,
+int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
     const std::string &storageJson, bool isLoadedByName)
 {
-    auto weakScene = windowScene_.lock();
-    if (weakScene == nullptr) {
-        WLOGE("[CJWindowStageImpl::OnLoadContent] WindowScene is null");
+    auto weakStage = windowStage_.lock();
+    if (weakStage == nullptr) {
+        WLOGE("[CJWindowStageImpl::OnLoadContent] WindowStage is null");
         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STAGE_ABNORMALLY);
     }
-    auto window = weakScene->GetMainWindow();
+    auto window = weakStage->GetMainWindow();
     if (window == nullptr) {
         WLOGE("[CJWindowStageImpl::OnLoadContent] Window is null");
         return static_cast<int32_t>(WmErrorCode::WM_ERROR_STATE_ABNORMALLY);
@@ -193,9 +194,9 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contexUrl,
 //     return windowStagePtr;
 // }
 
-int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowScene>& windowScene)
+int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage)
 {
-    auto ptr = OHOS::FFI::FFIData::Create<OHOS::Rosen::CJWindowStageImpl>(windowScene);
+    auto ptr = OHOS::FFI::FFIData::Create<OHOS::Rosen::CJWindowStageImpl>(windowStage);
     if (ptr == nullptr) {
         return 0;
     }

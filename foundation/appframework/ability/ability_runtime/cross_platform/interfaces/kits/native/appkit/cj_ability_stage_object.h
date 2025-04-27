@@ -64,7 +64,7 @@ public:
     void Init(AbilityStageHandle abilityStage) const;
     void OnCreate() const;
     std::string OnAcceptWant(const AAFwk::Want& want) const;
-    void OnConfigurationUpdated(const std::shared_ptr<AppExecFwk::Configuration>& configuration) const;
+    void OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const;
     void OnMemoryLevel(int32_t level) const;
 
 private:
