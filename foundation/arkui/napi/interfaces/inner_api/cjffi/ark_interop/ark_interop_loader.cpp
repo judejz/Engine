@@ -66,7 +66,7 @@ static bool LoadArkCJModule(napi_env env, const char* libName, napi_value* resul
 #elif defined(__LINUX__)
         targetName = "libark_interop.so";
 #endif
-        auto runtime = OHOS::CJEnv::LoadInstance();
+        auto runtime = OHOS::CJEnvArkInterop::LoadInstance();
         auto handle = runtime->loadLibrary(0, targetName);
         if (!handle) {
             LOGE("open '%{public}s' failed", targetName);
@@ -95,7 +95,7 @@ static napi_value LoadCJModule(napi_env env, napi_callback_info info)
     if (!ParseLoadParams(env, info, nameBuf, realSize)) {
         return result;
     }
-    auto runtime = OHOS::CJEnv::LoadInstance();
+    auto runtime = OHOS::CJEnvArkInterop::LoadInstance();
     runtime->initCJChipSDKNS("/system/lib64/chipset-pub-sdk");
     runtime->initCJAppNS("/data/storage/el1/bundle/libs/arm64");
     runtime->initCJSDKNS("/data/storage/el1/bundle/libs/arm64/ohos:"

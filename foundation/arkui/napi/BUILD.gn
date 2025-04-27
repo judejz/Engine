@@ -203,29 +203,41 @@ config("ffi_bind_native_config") {
   cflags_cc = [ "-std=c++17" ]
 }
 
-ohos_shared_library("cj_bind_native") {
-  public_configs = [ ":ffi_bind_native_config" ]
+if (is_arkui_x) {
+  ohos_static_library("cj_bind_native") {
+    public_configs = [ ":ffi_bind_native_config" ]
+    sources = [
+      "interfaces/inner_api/cjffi/native/cj_fn_invoker.cpp",
+      "interfaces/inner_api/cjffi/native/ffi_remote_data.cpp",
+    ]
+    subsystem_name = "arkui"
+    part_name = "napi"
+  }
+} else {
+  ohos_shared_library("cj_bind_native") {
+    public_configs = [ ":ffi_bind_native_config" ]
 
-  branch_protector_ret = "pac_ret"
+    branch_protector_ret = "pac_ret"
 
-  cflags_cc = [
-    "-fdata-sections",
-    "-ffunction-sections",
-  ]
+    cflags_cc = [
+      "-fdata-sections",
+      "-ffunction-sections",
+    ]
 
-  sources = [
-    "interfaces/inner_api/cjffi/native/cj_fn_invoker.cpp",
-    "interfaces/inner_api/cjffi/native/ffi_remote_data.cpp",
-  ]
+    sources = [
+      "interfaces/inner_api/cjffi/native/cj_fn_invoker.cpp",
+      "interfaces/inner_api/cjffi/native/ffi_remote_data.cpp",
+    ]
 
-  include_dirs = [ "interfaces/inner_api/cjffi" ]
+    include_dirs = [ "interfaces/inner_api/cjffi" ]
 
-  external_deps = [ "hilog:libhilog" ]
-  public_external_deps = [ "c_utils:utils" ]
+    external_deps = [ "hilog:libhilog" ]
+    public_external_deps = [ "c_utils:utils" ]
 
-  innerapi_tags = [ "platformsdk" ]
-  subsystem_name = "arkui"
-  part_name = "napi"
+    innerapi_tags = [ "platformsdk" ]
+    subsystem_name = "arkui"
+    part_name = "napi"
+  }
 }
 
 ohos_source_set("cj_bind_ffi_source") {

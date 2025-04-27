@@ -16,8 +16,8 @@
 #ifndef OHOS_FFI_FFI_REMOTE_DATA_H
 #define OHOS_FFI_FFI_REMOTE_DATA_H
 
-#include "nocopyable.h"
-#include "refbase.h"
+#include "commonlibrary/c_utils/base/include/nocopyable.h"
+#include "commonlibrary/c_utils/base/include/refbase.h"
 #include "unordered_map"
 
 #include <mutex>
