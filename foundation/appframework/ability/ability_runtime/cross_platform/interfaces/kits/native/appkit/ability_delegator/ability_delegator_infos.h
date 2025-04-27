@@ -13,39 +13,35 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_ABILITY_RUNTIME_CJ_ABILITY_DELEGATOR_INFOS_H
-#define OHOS_ABILITY_RUNTIME_CJ_ABILITY_DELEGATOR_INFOS_H
+#ifndef OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
+#define OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
 
-#include <cstdint>
 #include <string>
 #include "ability_lifecycle_executor.h"
-#include "iremote_object.h"
 
 class NativeReference;
 
 namespace OHOS {
 namespace AppExecFwk {
-struct ACJDelegatorAbilityProperty {
-    // token of ability
-    sptr<IRemoteObject> token_;
+struct ADelegatorAbilityProperty {
     // name of ability
     std::string name_;
-    // name of moduleName
-    std::string moduleName_;
     // name of bundle + ability
     std::string fullName_;
     // lifecycle state of ability
     AbilityLifecycleExecutor::LifecycleState lifecycleState_ {AbilityLifecycleExecutor::LifecycleState::UNINITIALIZED};
-    // cj ability ID
-    int64_t cjObject_;
+    // ability object in jsruntime
+    std::weak_ptr<NativeReference> object_;
+    // id of ability
+    int32_t instanceId_;
 };
 
-struct CJDelegatorAbilityStageProperty {
+struct DelegatorAbilityStageProperty {
     std::string moduleName_;
     std::string srcEntrance_;
-    int64_t cjStageObject_;
+    std::weak_ptr<NativeReference> object_;
 };
 }  // namespace AppExecFwk
 }  // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_CJ_ABILITY_DELEGATOR_INFOS_H
+#endif  // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_INFOS_H
