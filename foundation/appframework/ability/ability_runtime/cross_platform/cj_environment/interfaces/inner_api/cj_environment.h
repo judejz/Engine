@@ -91,6 +91,7 @@ private:
     SanitizerKind sanitizerKind_ {SanitizerKind::NONE};
 };
 
+CJEnvMethods* OHOS_GetCJEnvInstance();
 }
 
 #endif //OHOS_ABILITY_RUNTIME_CJ_ENVIRONMENT_H

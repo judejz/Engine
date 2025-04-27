@@ -16,7 +16,7 @@
 #include <transaction/rs_interfaces.h>
 // #include "pixel_map_impl.h"
 // #include "window_manager_hilog.h"
-#include "windoe_hilog.h"
+#include "window_hilog.h"
 
 using namespace OHOS::FFI;
 using namespace OHOS::Media;
