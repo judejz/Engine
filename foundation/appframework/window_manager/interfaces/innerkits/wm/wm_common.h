@@ -265,6 +265,7 @@ struct Rect {
     uint32_t width_;
     uint32_t height_;
 
+    Rect(const Rect& a) = default;
     Rect& operator=(const Rect& a) = default;
     
     bool operator==(const Rect& a) const
