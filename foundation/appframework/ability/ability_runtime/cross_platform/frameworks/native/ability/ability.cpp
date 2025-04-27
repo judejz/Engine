@@ -15,6 +15,7 @@
 
 #include "ability.h"
 
+#include "cj_ability.h"
 #include "hilog.h"
 #include "js_ability.h"
 #include "runtime.h"
@@ -35,6 +36,8 @@ std::shared_ptr<Ability> Ability::Create(const std::unique_ptr<AbilityRuntime::R
     switch (runtime->GetLanguage()) {
         case AbilityRuntime::Runtime::Language::JS:
             return AbilityRuntime::Platform::JsAbility::Create(runtime);
+        case AbilityRuntime::Runtime::Language::CJ:
+            return AbilityRuntime::Platform::CJAbility::Create(runtime);
 
         default:
             return std::make_shared<Ability>();

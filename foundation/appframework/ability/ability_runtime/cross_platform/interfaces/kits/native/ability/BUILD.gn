@@ -18,7 +18,9 @@ config("abilitykit_native_config") {
   include_dirs = [
     "//base/global/resource_management/interfaces/inner_api/include",
     "//foundation/appframework/window_manager/interfaces/innerkits/wm",
+    "//foundation/appframework/window_manager/interfaces/kits/cj/window_runtime",
     "//foundation/appframework/window_manager/interfaces/kits/napi/window_runtime/window_stage_napi",
+    "//foundation/arkui/napi/interfaces/inner_api/cjffi/native",
     "//foundation/graphic/graphic_2d/interfaces/inner_api/wmclient",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/ability_manager",
     "${ability_runtime_cross_platform_path}/interfaces/inner_api/app_manager",
@@ -73,9 +75,13 @@ template("ability_runtime_abilitykit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/ability_lifecycle_executor.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/js_ability.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/ability/js_ability_context.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_context.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/ability/cj_ability_object.cpp",
     ]
 
     deps = [
+      "${ability_runtime_cross_platform_path}/cj_environment/frameworks/cj_environment:cj_environment_source_set",
       "${ability_runtime_cross_platform_path}/frameworks/js/napi/napi_common:napi_common",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/jsruntime:cross_platform_jsruntime",
       "//foundation/appframework/window_manager/wm:wm",
