@@ -25,6 +25,12 @@ std::shared_ptr<AbilityDelegator> AbilityDelegatorRegistry::GetAbilityDelegator(
     return abilityDelegator_;
 }
 
+// std::shared_ptr<CJAbilityDelegatorImpl> AbilityDelegatorRegistry::GetCJAbilityDelegator()
+// {
+//     auto p = reinterpret_cast<CJAbilityDelegatorImpl*>(abilityDelegator_.get());
+//     return std::shared_ptr<CJAbilityDelegatorImpl>(abilityDelegator_, p);
+// }
+
 std::shared_ptr<AbilityDelegatorArgs> AbilityDelegatorRegistry::GetArguments()
 {
     return abilityDelegatorArgs_;
