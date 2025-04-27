@@ -138,7 +138,7 @@ public:
         return static_cast<void*>(aceView_);
     }
 
-    RefPtr<AceView> GetAceView() const
+    RefPtr<AceView> GetAceView() const override
     {
         RefPtr<AceView> ref_aceView_;
         if (aceView_ != nullptr) {
@@ -246,7 +246,7 @@ public:
         }
     }
 
-    ResourceConfiguration GetResourceConfiguration() const
+    ResourceConfiguration GetResourceConfiguration() const override
     {
         return resourceInfo_.GetResourceConfiguration();
     }

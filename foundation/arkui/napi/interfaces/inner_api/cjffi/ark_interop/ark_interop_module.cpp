@@ -79,7 +79,7 @@ panda::JSValueRef* ARKTS_LoadModule(ARKTS_Env env, const char* dllName)
     auto scope = ARKTS_OpenScope(env);
 
     auto undefined = ARKTS_CreateUndefined();
-    auto runtime = OHOS::CJEnv::LoadInstance();
+    auto runtime = OHOS::CJEnvArkInterop::LoadInstance();
     if (!runtime) {
         return ARKTSInner_Escape(env, scope, undefined);
     }

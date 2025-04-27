@@ -20,7 +20,7 @@
 
 #include "base/log/log.h"
 #include "ffi_remote_data.h"
-#include "cj_environment.h"
+// #include "cj_environment.h"
 
 using namespace OHOS::Ace::Framework;
 
@@ -32,12 +32,12 @@ CJRuntimeDelegate* CJRuntimeDelegate::instance_ = nullptr;
 
 void* CJRuntimeDelegate::LoadCJLibrary(const char* dlName)
 {
-    return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
+    // return CJEnvironment::GetInstance()->LoadCJLibrary(dlName);
 }
 
 void* CJRuntimeDelegate::GetUIScheduler()
 {
-    return CJEnvironment::GetInstance()->GetUIScheduler();
+    // return CJEnvironment::GetInstance()->GetUIScheduler();
 }
 
 void CJRuntimeDelegate::RegisterCJFuncs(AtCPackage funcs)

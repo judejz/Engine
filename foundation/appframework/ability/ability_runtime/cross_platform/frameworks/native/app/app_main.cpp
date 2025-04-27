@@ -157,6 +157,7 @@ bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle)
 #ifdef ANDROID_PLATFORM
     options.appDataLibPath = StageAssetManager::GetInstance()->GetAppDataLibDir();
 #endif
+    HILOG_INFO("AppMain::CreateRuntime options.lang:%{public}d", options.lang);
     auto runtime = AbilityRuntime::Runtime::Create(options);
     if (runtime == nullptr) {
         return false;

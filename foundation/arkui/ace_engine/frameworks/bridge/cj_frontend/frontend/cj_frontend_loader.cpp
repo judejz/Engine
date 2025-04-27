@@ -39,7 +39,7 @@ RefPtr<Frontend> LoadAndCreateCJFrontend(bool useNewPipeline)
     return AceType::MakeRefPtr<CJFrontendNG>();
 }
 
-extern "C" ACE_FORCE_EXPORT void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
+void* OHOS_ACE_CreateCJFrontend(bool useNewPipeline, bool isStageModel)
 {
     if (!useNewPipeline) {
         LOGE("only support new pipeline.");

@@ -506,6 +506,12 @@
       OHOS::Ace::NG::RenderContext::*;
       OHOS::Ace::Recorder::EventRecorder::*;
       OHOS::Ace::Recorder::EventParamsBuilder::*;
+
+      FFIAbility*;
+      FFICJ*;
+      FfiOHOS*;
+      RegisterCJAbilityStageFuncs;
+      RegisterCJAbilityFuncs;
     };
   local:
     *;
