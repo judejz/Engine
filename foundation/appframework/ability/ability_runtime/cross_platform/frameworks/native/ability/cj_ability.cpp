@@ -39,6 +39,11 @@ std::shared_ptr<Ability> CJAbility::Create(const std::unique_ptr<Runtime> &runti
     return std::make_shared<CJAbility>(static_cast<CJRuntime&>(*runtime));
 }
 
+CJAbility::CJAbility(CJRuntime& cjRuntime) : cjRuntime_(cjRuntime)
+{
+    HILOG_INFO("CJAbility::CJAbility called");
+}
+
 void CJAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo)
 {
     HILOG_INFO("CJAbility::Init begin.");
@@ -59,7 +64,7 @@ void CJAbility::Init(const std::shared_ptr<AppExecFwk::AbilityInfo>& abilityInfo
 void CJAbility::OnCreate(const Want& want)
 {
     HILOG_INFO("CJAbility::OnCreate begin.");
-    HILOG_INFO("CJAbility::Oncreate ability name:%{public}s", GetAbilityName().c_str());
+    HILOG_INFO("CJAbility::OnCreate ability name:%{public}s", GetAbilityName().c_str());
     Ability::OnCreate(want);
     if (windowStage_ == nullptr) {
         windowStage_ = std::make_shared<Rosen::WindowStage>();
@@ -87,8 +92,7 @@ void CJAbility::OnForeground(const Want& want)
 {
     HILOG_INFO("CJAbility::OnForeground begin.");
     HILOG_INFO("CJAbility::OnForeground ability name:%{public}s", GetAbilityName().c_str());
-    if (isDispatchOnWindowStageCreated_)
-    {
+    if (isDispatchOnWindowStageCreated_) {
         OnWindowStageCreated();
         isDispatchOnWindowStageCreated_ = false;
     }
@@ -105,7 +109,7 @@ void CJAbility::OnForeground(const Want& want)
 
 void CJAbility::OnWindowStageCreated()
 {
-    HHILOG_INFO("CJAbility::OnWindowStageCreated begin.");
+    HILOG_INFO("CJAbility::OnWindowStageCreated begin.");
     Ability::OnWindowStageCreated();
 
     cjWindowStage_ = CreateCJWindowStage(windowStage_);
