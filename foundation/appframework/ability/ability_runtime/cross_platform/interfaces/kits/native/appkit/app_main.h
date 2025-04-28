@@ -52,7 +52,7 @@ public:
 
 private:
     void ScheduleLaunchApplication(bool isCopyNativeLibs);
-    bool CreateRuntime(const std::string& bundleName, bool isBundle);
+    bool CreateRuntime(const std::string& bundleName, bool isBundle, bool isCJApp);
     void ParseBundleComplete();
     void HandleDispatchOnCreate(const std::string& instanceName, const std::string& params);
     void HandleDispatchOnNewWant(const std::string& instanceName);

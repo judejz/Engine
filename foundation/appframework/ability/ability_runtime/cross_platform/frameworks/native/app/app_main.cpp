@@ -23,6 +23,7 @@
 #include "ability_delegator_args.h"
 #include "application_context.h"
 #include "ability_context_adapter.h"
+#include "cj_runtime.h"
 #include "hilog.h"
 #include "js_runtime.h"
 #include "js_runtime_utils.h"
@@ -145,9 +146,10 @@ void AppMain::CreateAbilityDelegator(const std::string& bundleName, const std::s
     delegator->Prepare();
 }
 
-bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle)
+bool AppMain::CreateRuntime(const std::string& bundleName, bool isBundle, bool isCJApp)
 {
     OHOS::AbilityRuntime::Runtime::Options options;
+    options.lang = isCJApp ? AbilityRuntime::Runtime::Language::CJ : AbilityRuntime::Runtime::Language::JS;
     options.loadAce = true;
     options.eventRunner = runner_;
     options.codePath = StageAssetManager::GetInstance()->GetBundleCodeDir();
@@ -193,7 +195,8 @@ void AppMain::ParseBundleComplete()
     }
 
     if (!CreateRuntime(applicationInfo->bundleName,
-        bundleInfo->hapModuleInfos.back().compileMode != AppExecFwk::CompileMode::ES_MODULE)) {
+        bundleInfo->hapModuleInfos.back().compileMode != AppExecFwk::CompileMode::ES_MODULE),
+        AbilityRuntime::CJRuntime::IsCJAbility(bundleInfo->hapModuleInfos.back().srcEntrance)) {
         HILOG_ERROR("runtime create failed.");
         return;
     }
