@@ -336,7 +336,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
 
     AceTraceBegin("CreateAndInitConatienr");
     bool isCJFrontend = CJUtils::IsCJFrontendContext(context.get());
-    auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE::JS;
+    auto frontendType = isCJFrontend ? FrontendType::DECLARATIVE_CJ : FrontendType::DECLARATIVE_JS;
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType, context_, info,
         std::make_unique<ContentEventCallback>(
             [context = context_] {
@@ -367,7 +367,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         container->GetSettings().SetUsingSharedRuntime(true);
         container->SetSharedRuntime(runtime_);
     } else if (isCJFrontend) {
-        LOGI("settings:cj frontend set UsingSharedRuntime");
+        LOGI("settings:cj frontend set UsingSharedRuntime.");
         container->GetSettings().SetUsingSharedRuntime(true);
     } else {
         LOGI("settings:set not UsingSharedRuntime.");
@@ -818,8 +818,8 @@ void UIContentImpl::InitializeSubWindow()
     std::weak_ptr<OHOS::AbilityRuntime::Platform::Context> runtimeContext;
 
     auto frontendType = CJUtils::IsCJFrontendContext(context_.lock().get())
-        ? FrontendType::DECLARACTIVE_CJ
-        : FrontendType::DECLARACTIVE_JS;
+        ? FrontendType::DECLARATIVE_CJ
+        : FrontendType::DECLARATIVE_JS;
     auto container = AceType::MakeRefPtr<Platform::AceContainerSG>(instanceId_, frontendType,
         runtimeContext, abilityInfo, std::make_unique<ContentEventCallback>([] {
             // Sub-window ,just return.
