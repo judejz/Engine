@@ -63,7 +63,7 @@ enum class DisplayRetCode : int32_t {
     RET_ERR = -1,
     RET_FIND_EXISTS = 0xf0000000,
 };
-}
+} // namespace Rosen
 } // namespace OHOS
 
 #endif // OHOS_DISPLAY_UTILS_H
