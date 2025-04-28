@@ -29,13 +29,15 @@ public:
     // int32_t GetMainWindow(int64_t& windowId);
     // int32_t CreateSubWindow(std::string name, int64_t& windowId);
     // RetStruct GetSubWindow();
-    int32_t OnLoadContent(const std::string& contexUrl, const std::string& storageJson, bool isLoadedByName);
+    int32_t OnLoadContent(const std::string& contextUrl, const std::string& storageJson, bool isLoadedByName);
     // int32_t DisableWindowDecor();
     // int32_t SetShowOnLockScreen(bool showOnLockScreen);
     // static std::shared_ptr<CJWindowStageImpl> CreateCJWindowStage(std::shared_ptr<WindowScene> windowScene);
 private:
     std::weak_ptr<Rosen::WindowStage> windowStage_;
 };
+
+int64_t OHOS_CreateCJWindowStage(const std::shared_ptr<WindowStage>& windowStage);
 }
 }
 #endif // WINDOW_STAGE_IMPL_H

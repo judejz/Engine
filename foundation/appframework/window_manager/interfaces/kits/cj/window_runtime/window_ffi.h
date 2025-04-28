@@ -26,6 +26,7 @@
 #include "ffi_remote_data.h"
 
 extern "C" {
+    // [TODO]
     // // window maneger
     // FFI_EXPORT RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, OHOS::AbilityRuntime::Context* context,
     //     int64_t displayId, int64_t parentId);
@@ -100,6 +101,6 @@ extern "C" {
     // FFI_EXPORT int32_t FfiOHOSLoadContentByName(int64_t id, char* name);
     // FFI_EXPORT int32_t FfiOHOSDisableWindowDecor(int64_t id);
     // FFI_EXPORT int32_t FfiOHOSSetShowOnLockScreen(int64_t id, bool showOnLockScreen);
-}
+} // extern "C"
 
 #endif

@@ -14,6 +14,7 @@
  */
 #include "window_ffi.h"
 #include <transaction/rs_interfaces.h>
+// [TODO]
 // #include "pixel_map_impl.h"
 // #include "window_manager_hilog.h"
 #include "window_hilog.h"
@@ -26,6 +27,7 @@ namespace Rosen {
 extern "C" {
 const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 
+// [TODO]
 // RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, OHOS::AbilityRuntime::Context* context,
 //     int64_t displayId, int64_t parentId)
 // {
@@ -792,11 +794,11 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 // WindowStage
 RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
 {
-    WLOGI("[FfiOHOSBindWindowStage] bind to created WindowStage");
+    WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] bind to created WindowStage");
     RetDataI64 ret;
     auto actualWs = reinterpret_cast<CJWindowStageImpl*>(windowStageImplPtr);
     if (actualWs == nullptr) {
-        WLOGI("[FfiOHOSBindWindowStage] Bind null obj");
+        WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSBindWindowStage] Bind null obj");
         ret.code = static_cast<int32_t>(WMError::WM_ERROR_NULLPTR);
         return ret;
     }
@@ -805,6 +807,7 @@ RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
     return ret;
 }
 
+// [TODO]
 // RetDataI64 FfiOHOSGetMainWindow(int64_t id)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[WindowStage] getMainWindow start");
@@ -845,7 +848,7 @@ RetDataI64 FfiOHOSBindWindowStage(int64_t windowStageImplPtr)
 
 int32_t FfiOHOSLoadContent(int64_t id, char* path)
 {
-    WLOGI("[FfiOHOSLoadContent] loadContent start");
+    WLOGI("WmsLogTag::WMS_DIALOG, [FfiOHOSLoadContent] loadContent start");
     std::string url = path;
     std::string storageJson = " ";
     auto instance = FFIData::GetData<CJWindowStageImpl>(id);
@@ -855,6 +858,7 @@ int32_t FfiOHOSLoadContent(int64_t id, char* path)
     return instance->OnLoadContent(url, storageJson, false);
 }
 
+// [TODO]
 // int32_t FfiOHOSLoadContentByName(int64_t id, char *name)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[WindowStage] loadContentByName start");
@@ -881,5 +885,5 @@ int32_t FfiOHOSLoadContent(int64_t id, char* path)
 //     return instance->SetShowOnLockScreen(showOnLockScreen);
 // }
 } // extern "C"
-}
-}
+} // namespace Rosen
+} // namespace OHOS

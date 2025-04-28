@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef OHOS_ABILITY_RUNTIME_CJ_ABILITY_STAGE_H
-#define OHOS_ABILITY_RUNTIME_CJ_ABILITY_STAGE_H
+#ifndef FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_H
+#define FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_H
 
 #include <utility>
 
@@ -49,6 +49,7 @@ CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilitySta
 
 namespace OHOS {
 namespace AbilityRuntime {
+namespace Platform {
 class CJAbilityStage : public AbilityStage {
 public:
     static std::shared_ptr<CJAbilityStage> Create(
@@ -57,18 +58,18 @@ public:
         std::shared_ptr<CJAbilityStageObject> cjStage) : cjAbilityStageObject_(std::move(cjStage)) {}
     ~CJAbilityStage() override = default;
 
-    void Init(const std::shared_ptr<Context> &context,
-        const std::weak_ptr<AppExecFwk::OHOSApplication> application) override;
-    void OnCreate(const AAFwk::Want& want) const override;
+    void Init(const std::shared_ptr<Context> &context) override;
+    void OnCreate() const override;
 //  std::string OnAcceptWant(const AAFwk::Want& want) override;
-    void OnConfigurationUpdated(const AppExecFwk::Configuration& configuration) override;
+    void OnConfigurationUpdate(const Configuration& configuration) override;
 //  void OnMemoryLevel(int level) override;
 
 private:
     std::shared_ptr<CJAbilityStageObject> cjAbilityStageObject_;
 };
+} // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS
 
-#endif // OHOS_ABILITY_RUNTIME_CJ_ABILITY_STAGE_H
+#endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_H
  

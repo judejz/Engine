@@ -127,11 +127,11 @@ int32_t CJWindowStageImpl::OnLoadContent(const std::string &contextUrl,
     }
     WMError ret = window->SetUIContent(contextUrl, nullptr, nullptr, false, nullptr, isLoadedByName);
     // if (isLoadedByName) {
-    //     ret = window->SetUIContentByName(contexUrl, nullptr, nullptr);
+    //     ret = window->SetUIContentByName(contextUrl, nullptr, nullptr);
     // } else {
-    //     ret = window->NapiSetUIContent(contexUrl, nullptr, nullptr);
+    //     ret = window->NapiSetUIContent(contextUrl, nullptr, nullptr);
     // }
-    WLOGI("[CJWindowStageImpl::OnLoadContent] LoadContent [%{public}u, %{public}s] load content end, ret = %{public}d",
+    WLOGI("[CJWindowStageImpl::OnLoadContent] [%{public}u, %{public}s] load content end, ret = %{public}d",
         window->GetWindowId(), window->GetWindowName().c_str(), ret);
     return static_cast<int32_t>(ret);
 }

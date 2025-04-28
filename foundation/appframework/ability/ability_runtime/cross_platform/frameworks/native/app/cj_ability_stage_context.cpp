@@ -21,7 +21,7 @@
 
 namespace OHOS {
 namespace AbilityRuntime {
-namespace Platform{
+namespace Platform {
 
 std::shared_ptr<AppExecFwk::HapModuleInfo> CJAbilityStageContext::GetHapModuleInfo()
 {
