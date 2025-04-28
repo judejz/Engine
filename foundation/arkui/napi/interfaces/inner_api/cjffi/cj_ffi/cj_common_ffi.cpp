@@ -16,8 +16,9 @@
 #include "cj_common_ffi.h"
 
 extern "C" {
-int64_t FfiGeneralSizeOfPointer()
-{
-    return sizeof(void*);
-}
+// duplicate with "foundation/arkui/ace_engine/frameworks/bridge/cj_frontend/interface/cj_ffi/cj_common_ffi.cpp"
+// int64_t FfiGeneralSizeOfPointer()
+// {
+//     return sizeof(void*);
+// }
 }

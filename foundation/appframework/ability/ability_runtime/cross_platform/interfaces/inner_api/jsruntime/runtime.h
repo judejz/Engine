@@ -36,10 +36,11 @@ class Runtime {
 public:
     enum class Language {
         JS = 0,
+        CJ,
     };
 
     struct Options {
-        Language lang = Language::JS;
+        Language lang = Language::CJ;
         std::shared_ptr<AppExecFwk::EventRunner> eventRunner;
         bool loadAce = true;
         bool preload = false;

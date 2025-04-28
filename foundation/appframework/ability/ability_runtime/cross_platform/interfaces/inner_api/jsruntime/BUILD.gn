@@ -79,6 +79,7 @@ template("ability_runtime_jsruntime") {
       "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_timer.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/js_worker.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/runtime.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/cj_runtime.cpp",
     ]
 
     if (runtime_mode != "release") {
@@ -87,6 +88,7 @@ template("ability_runtime_jsruntime") {
     }
 
     deps = [
+      "${ability_runtime_cross_platform_path}/cj_environment/frameworks/cj_environment:cj_environment_source_set",
       "${ability_runtime_cross_platform_path}/interfaces/inner_api/bundle:cross_platform_bundle_parser",
       "//foundation/appframework/resource_management/interfaces/js/innerkits/core:resmgr_napi_core",
       "//foundation/arkui/napi:ace_napi",

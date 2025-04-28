@@ -19,7 +19,7 @@
 #include <string>
 
 namespace OHOS {
-struct CJEnvMethods {
+struct CJEnvMethodsArkInterop {
     void (*initCJAppNS)(const std::string& path) = nullptr;
     void (*initCJSDKNS)(const std::string& path) = nullptr;
     void (*initCJSysNS)(const std::string& path) = nullptr;
@@ -31,9 +31,9 @@ struct CJEnvMethods {
     void* (*getSymbol)(void* handle, const char* symbol) = nullptr;
 };
 
-class CJEnv {
+class CJEnvArkInterop {
 public:
-    static CJEnvMethods* LoadInstance();
+    static CJEnvMethodsArkInterop* LoadInstance();
 };
 
 }

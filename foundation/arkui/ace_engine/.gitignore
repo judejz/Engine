@@ -3,7 +3,7 @@
 *.iml
 .idea/
 CMakeLists.txt
-adapter/*
+# adapter/*
 !adapter/ohos/
 !adapter/preview/
 cmake-build-debug/
