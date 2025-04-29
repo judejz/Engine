@@ -87,9 +87,9 @@ def extract_file(filename):
 
 def build_arkuix_sdk():
     src_root = find_top()
-    build_android = ['{}/build.sh'.format(src_root), '--product-name', 'arkui-x',
+    build_android = ['{}/build.sh'.format(src_root), '--product-name', 'keels',
                      '--target-os', 'android', '--gn-args', 'enable_auto_pack=true', 'runtime_mode=release']
-    build_ios = ['{}/build.sh'.format(src_root), '--product-name', 'arkui-x',
+    build_ios = ['{}/build.sh'.format(src_root), '--product-name', 'keels',
                      '--target-os', 'ios', '--gn-args', 'enable_auto_pack=true']
     if sys.platform == 'linux':
         proc = subprocess.Popen(build_android)
@@ -104,7 +104,7 @@ def build_arkuix_sdk():
 def merge_sdk(sdk_home):
     host_os = sys.platform
     arkuix_sdk_save_path = os.path.join(sdk_home, 'arkuix-sdk')
-    arkuix_sdk_path = os.path.join(find_top(), 'out/arkui-x/packages/arkui-x')
+    arkuix_sdk_path = os.path.join(find_top(), 'out/keels/packages/keels')
     if os.path.exists(arkuix_sdk_path):
         shutil.copytree(arkuix_sdk_path, arkuix_sdk_save_path, dirs_exist_ok=True)
     sdk_dirs = []
@@ -139,7 +139,7 @@ def npm_install(target_dir):
         if "npm-install.js" in files:
             package_dirs.append(root)
     for package_dir in package_dirs:
-        if 'arkui-x' not in package_dir:
+        if 'keels' not in package_dir:
             os.chdir(package_dir)
             subprocess.run(["node", "npm-install.js"])
 

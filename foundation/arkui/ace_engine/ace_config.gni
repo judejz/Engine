@@ -95,7 +95,7 @@ crossplatform_plugin_root = "//plugins"
 crossplatform_multimedia_root = "//foundation/multimedia"
 skia_root_new = "//third_party/skia"
 
-# arkui-x
+# keels
 flutter_root = "//third_party/flutter"
 ace_flutter_engine_root = "$flutter_root/build"
 ark_toolchain_path = "//arkcompiler/toolchain"

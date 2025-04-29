@@ -16,13 +16,13 @@ build/productdefine/common
 ├── base                          # 最小系统部件集合
 │   └── standard_system.json      # 标准系统最小部件集合
 └── products                      # 系统组件形态配置文件，配置文件名称与product name保持一致
-    └── arkui-x.json              # SDK部件集合
+    └── keels.json              # SDK部件集合
 ```
 
 ## 产品配置示例<a name="section113275517517"></a>
 ```json
 {
-  "product_name": "arkui-x",      # 产品形态名称
+  "product_name": "keels",      # 产品形态名称
   "device_company": "ohos",       # 产品形态厂商
   "target_cpu": "arm64",          # 产品形态支持的指令集
   "version": "3.0",               # 配置文件格式版本
@@ -46,7 +46,7 @@ build/productdefine/common
 ## 添加部件示例<a name="section113275517518"></a>
 ```json
  {
-  "product_name": "arkui-x",
+  "product_name": "keels",
   "device_company": "ohos",
   "target_cpu": "arm64",
   "version": "3.0",

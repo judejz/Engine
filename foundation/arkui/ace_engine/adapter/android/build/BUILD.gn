@@ -45,7 +45,7 @@ ohos_shared_library("libarkui_android") {
   public_configs = [ "//foundation/arkui/napi:ace_napi_config" ]
 
   version_script = "libarkui_android.map"
-  part_name = "arkui-x"
+  part_name = "keels"
   subsystem_name = "arkui"
 }
 
@@ -57,7 +57,7 @@ ohos_combine_jars("ace_android_adapter_java") {
     "$ace_root/adapter/android/stage/ability/java:stage_platform_android_java",
   ]
 
-  part_name = "arkui-x"
+  part_name = "keels"
   subsystem_name = "arkui"
   jar_path = "${root_out_dir}/arkui_android_adapter.jar"
 }

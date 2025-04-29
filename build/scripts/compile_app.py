@@ -77,8 +77,8 @@ def make_env(build_profile: str, cwd: str, ohpm_registry: str, options):
         }
         os.chdir(cwd)
         subprocess.run(['chmod', '+x', 'hvigorw'])
-        if os.path.exists(os.path.join(cwd, '.arkui-x/android/gradlew')):
-            subprocess.run(['chmod', '+x', '.arkui-x/android/gradlew'])
+        if os.path.exists(os.path.join(cwd, '.keels/android/gradlew')):
+            subprocess.run(['chmod', '+x', '.keels/android/gradlew'])
         print(f"[0/0] ohpm_install_cmd:{ohpm_install_cmd}")
         proc = subprocess.Popen(ohpm_install_cmd,
                                 stdout=subprocess.PIPE,
@@ -281,8 +281,8 @@ def main(args):
     os.environ['PATH'] = '{}:{}'.format(os.path.dirname(
         os.path.abspath(options.nodejs)), os.environ.get('PATH'))
 
-    # add arkui-x to PATH
-    os.environ['PATH'] = f'{cwd}/.arkui-x/android:{os.environ.get("PATH")}'
+    # add keels to PATH
+    os.environ['PATH'] = f'{cwd}/.keels/android:{os.environ.get("PATH")}'
 
     # generate unsigned_hap_path_list and run ohpm install
     make_env(options.build_profile, cwd, options.ohpm_registry, options)

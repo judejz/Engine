@@ -42,7 +42,7 @@ ohos_combine_darwin_framework("libarkui_ios") {
   ]
 
   subsystem_name = "arkui"
-  part_name = "arkui-x"
+  part_name = "keels"
 }
 
 # libace target
@@ -85,7 +85,7 @@ ohos_shared_library("arkui_ios") {
   ]
 
   exported_symbols_list = "libarkui_ios.txt"
-  part_name = "arkui-x"
+  part_name = "keels"
   subsystem_name = "arkui"
 }
 
@@ -115,14 +115,14 @@ foreach(module, common_napi_libs) {
     deps = [ "$ace_root/interfaces/napi/kits/${module_path}:${module_name_ext}_static_ios" ]
     deps += [ ":arkui_ios" ]
     subsystem_name = "arkui"
-    part_name = "arkui-x"
+    part_name = "keels"
   }
 
   ohos_combine_darwin_framework(lib_name) {
     deps = [ ":$module_name" ]
 
     subsystem_name = "arkui"
-    part_name = "arkui-x"
+    part_name = "keels"
   }
   common_napi_modules += [ ":${lib_name}" ]
 }

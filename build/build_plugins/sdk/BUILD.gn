@@ -154,7 +154,7 @@ action("verify_sdk_notice_file") {
   args = [
     rebase_path(sdk_notice_txt, root_build_dir),
     rebase_path(_verify_result, root_build_dir),
-    rebase_path("${product_output_dir}/arkui-x", root_build_dir),
+    rebase_path("${product_output_dir}/keels", root_build_dir),
   ]
 }
 
@@ -170,7 +170,7 @@ action_with_pydeps("add_notice_file") {
     "--sdk-notice-file",
     rebase_path(sdk_notice_txt, root_build_dir),
     "--sdk-archive-dir",
-    rebase_path("${product_output_dir}/arkui-x", root_build_dir),
+    rebase_path("${product_output_dir}/keels", root_build_dir),
     "--output",
     rebase_path(_output, root_build_dir),
     "--depfile",
@@ -208,7 +208,7 @@ action_with_pydeps("arkui_cross_sdk_post") {
 action("archive_unstripped_lib") {
   deps = [ "${generated_files_dir}:generated_arkui_cross_sdk" ]
   script = "//build/build_plugins/sdk/archive_unstripped_lib.py"
-  _output = "$arkui_cross_sdk_out_dir/arkui-x-$arch-$arkuix_current_sdk_version-$arkuix_release_type-unstripped.zip"
+  _output = "$arkui_cross_sdk_out_dir/keels-$arch-$arkuix_current_sdk_version-$arkuix_release_type-unstripped.zip"
   args = [
     "--output-file",
     rebase_path(_output, root_build_dir),

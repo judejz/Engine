@@ -1,8 +1,8 @@
 {
-  "product_name": "arkui-x",
+  "product_name": "keels",
   "device_company": "ohos",
   "target_cpu": "arm64",
-  "board": "arkui-x",
+  "board": "keels",
   "version": "3.0",
   "type": "standard",
   "support_jsapi": true,

@@ -138,7 +138,7 @@ def main():
     parser.add_argument('--external-deps-temp-file', required=True)
     parser.add_argument('--use-sdk', dest='use_sdk', action='store_true')
     parser.set_defaults(use_sdk=False)
-    parser.add_argument('--is-arkui-x', dest='is_arkui_x', action='store_true')
+    parser.add_argument('--is-keels', dest='is_arkui_x', action='store_true')
     parser.add_argument('--current-toolchain', required=False, default='')
     parser.add_argument('--component-override-map', default='', required=False)
     parser.add_argument(

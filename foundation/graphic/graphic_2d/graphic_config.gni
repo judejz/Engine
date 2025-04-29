@@ -365,7 +365,7 @@ _graphic_2d_adapter_dir =
     rebase_path("$graphic_2d_root/adapter", root_build_dir)
 
 if (defined(is_arkui_x) && is_arkui_x) {
-  # In case of arkui-x compilation, copy android and ios adapters from ace_engine
+  # In case of keels compilation, copy android and ios adapters from ace_engine
   exec_script("$graphic_2d_root/utils/build/copy_arkui_adapters.py",
               [
                 _ace_adapter_dir,

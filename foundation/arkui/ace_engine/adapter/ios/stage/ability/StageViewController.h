@@ -83,7 +83,7 @@
 - (void)registerPlatformViewFactory:(NSObject<PlatformViewFactory> *)platformViewFactory;
 
 /**
- * destroy arkui-x data in iOS 18 or later
+ * destroy keels data in iOS 18 or later
  */
 - (void)destroyData;
 @end

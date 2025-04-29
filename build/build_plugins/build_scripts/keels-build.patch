@@ -1,7 +1,7 @@
 From 9132c76ee8a507f5605a1403f1c09fb96db52a9e Mon Sep 17 00:00:00 2001
 From: txzhang94 <zhangtianxiang4@huawei.com>
 Date: Tue, 6 Aug 2024 11:54:53 +0000
-Subject: [PATCH 2/2] fix arkui-x build
+Subject: [PATCH 2/2] fix keels build
 
 Change-Id: I8df634999d929b88374e82b0f9fe0afa066077be
 ---

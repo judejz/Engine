@@ -28,7 +28,7 @@ if (product_name == "ohos-sdk") {
       "//build/ohos/sdk:ohos_sdk_verify",
     ]
   }
-} else if (product_name == "arkui-x") {
+} else if (product_name == "keels") {
   group("arkui_targets") {
     deps = [ "//build/build_plugins/sdk:arkui_cross_sdk" ]
   }
