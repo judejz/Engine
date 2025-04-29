@@ -825,6 +825,7 @@ template("ace_core_ng_source_set") {
       "text/text_emoji_processor.cpp",
     ]
     include_dirs = []
+    deps = []
     if (is_arkui_x) {
       include_dirs += [
         "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
@@ -833,7 +834,13 @@ template("ace_core_ng_source_set") {
         "//foundation/multimedia/image_framework/interfaces/innerkits/include",
         "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
       ]
-      sources -= [ "components/declaration/common/declaration.cpp" ]
+      sources -= [
+        "components/declaration/common/declaration.cpp",
+        "pipeline/base/constants.cpp",
+        "pipeline/base/element_register.cpp",
+        "pipeline/base/related_node.cpp",
+        "pipeline/pipeline_base.cpp",
+      ]
       sources += [
         "animation/card_transition_controller.cpp",
         "components/common/properties/animatable_path.cpp",
@@ -849,6 +856,10 @@ template("ace_core_ng_source_set") {
         "components/video/resource/ext_texture.cpp",
         "components/video/resource/resource.cpp",
       ]
+      deps += [
+        "$ace_root/frameworks/core/components/tab_bar:ace_core_components_tab_bar_$platform",
+        "pipeline:ace_core_pipeline_$platform",
+      ]
     }
 
     if (platform == "ohos" || platform == "ohos_ng") {
@@ -857,7 +868,7 @@ template("ace_core_ng_source_set") {
 
     configs = [ "$ace_root:ace_config" ]
 
-    deps = [
+    deps += [
       "$ace_root/frameworks/core/components/theme:build_theme_code",
       "pipeline_ng:ace_core_pipeline_ng_$platform",
     ]

@@ -30,6 +30,10 @@ template("ace_core_pipeline_source_set") {
     }
     defines += invoker.defines
 
+    if (is_arkui_x) {
+      include_dirs = [ "//foundation/graphic/graphic_surface/interfaces/inner_api/surface" ]
+    }
+
     # add common source file needed by all product platform here
     sources = [
       # context
