@@ -507,9 +507,10 @@
       OHOS::Ace::Recorder::EventRecorder::*;
       OHOS::Ace::Recorder::EventParamsBuilder::*;
 
-      FFIAbility*;
-      FFICJ*;
+      FFI*;
       FfiOHOS*;
+      FfiText*;
+      FfiCheck*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
     };
