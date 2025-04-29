@@ -27,9 +27,10 @@
 #include "core/event/ace_event_handler.h"
 #include "core/gestures/click_recognizer.h"
 #ifndef _NON_OHOS_
-#include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
+// [TODO] support pixelMap
+// #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
 
-#include "adapter/ohos/osal/pixel_map_ohos.h"
+// #include "adapter/ohos/osal/pixel_map_ohos.h"
 #endif
 
 using namespace OHOS::Ace;
@@ -58,32 +59,33 @@ RefPtr<AceType> ParseDragNode(void (*builder)())
     return ViewStackModel::GetInstance()->Finish();
 }
 
-RefPtr<PixelMap> ParseDragPixelMap(int64_t pixelMapId)
-{
-#ifndef _NON_OHOS_
-    if (pixelMapId == 0) {
-        return nullptr;
-    }
-    auto pixelMapImpl = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
-    if (pixelMapImpl == nullptr) {
-        LOGE("DragStart error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
-        return nullptr;
-    }
-    auto pixMap = pixelMapImpl->GetRealPixelMap();
-    if (pixMap == nullptr) {
-        LOGE("DragStart error, Cannot get pixMap in PixelMapProxy");
-        return nullptr;
-    }
-    auto pixMapOhos = PixelMap::CreatePixelMap(&pixMap);
-    if (pixMapOhos == nullptr) {
-        LOGE("DragStart error, Cannot create PixelMapOhos by pixMap");
-        return nullptr;
-    }
-    return pixMapOhos;
-#else
-    return nullptr;
-#endif
-}
+// [TODO] support pixelMap
+// RefPtr<PixelMap> ParseDragPixelMap(int64_t pixelMapId)
+// {
+// #ifndef _NON_OHOS_
+//     if (pixelMapId == 0) {
+//         return nullptr;
+//     }
+//     auto pixelMapImpl = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//     if (pixelMapImpl == nullptr) {
+//         LOGE("DragStart error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
+//         return nullptr;
+//     }
+//     auto pixMap = pixelMapImpl->GetRealPixelMap();
+//     if (pixMap == nullptr) {
+//         LOGE("DragStart error, Cannot get pixMap in PixelMapProxy");
+//         return nullptr;
+//     }
+//     auto pixMapOhos = PixelMap::CreatePixelMap(&pixMap);
+//     if (pixMapOhos == nullptr) {
+//         LOGE("DragStart error, Cannot create PixelMapOhos by pixMap");
+//         return nullptr;
+//     }
+//     return pixMapOhos;
+// #else
+//     return nullptr;
+// #endif
+// }
 
 } // namespace OHOS::Ace
 
@@ -302,7 +304,8 @@ void FfiOHOSAceFrameworkInteractableViewOnDragStart(CJDragItemInfo (*callback)(C
         LOGD("piexlMapId: %{public}" PRId64 ", extraInfo: %{public}s", ret.pixelMapId, ret.extraInfo);
         auto node = ParseDragNode(ret.builder);
 #if defined(PIXEL_MAP_SUPPORTED)
-        itemInfo.pixelMap = ParseDragPixelMap(ret.pixelMapId);
+        // [TODO] support pixelMap
+        // itemInfo.pixelMap = ParseDragPixelMap(ret.pixelMapId);
 #endif
         itemInfo.extraInfo = ret.extraInfo;
         itemInfo.node = node;
