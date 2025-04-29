@@ -561,33 +561,33 @@ void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionAlign(int32_t alig
     ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
 }
 
-// void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionXY(double x, int32_t xUnit, double y, int32_t yUnit)
-// {
-//     Dimension xDime(x, static_cast<DimensionUnit>(xUnit));
-//     Dimension yDime(y, static_cast<DimensionUnit>(yUnit));
+void FfiOHOSAceFrameworkViewAbstractSetBackgroundImagePositionXY(double x, int32_t xUnit, double y, int32_t yUnit)
+{
+    Dimension xDime(x, static_cast<DimensionUnit>(xUnit));
+    Dimension yDime(y, static_cast<DimensionUnit>(yUnit));
 
-//     BackgroundImagePosition bgImgPosition;
+    BackgroundImagePosition bgImgPosition;
 
-//     DimensionUnit typeX = xDime.Unit();
-//     DimensionUnit typeY = yDime.Unit();
-//     double valueX = xDime.ConvertToPx();
-//     double valueY = yDime.ConvertToPx();
-//     if (xDime.Unit() == DimensionUnit::LPX) {
-//         valueX = FfiOHOSAceFrameworkLpx2Px(xDime.Value());
-//     }
-//     if (yDime.Unit() == DimensionUnit::LPX) {
-//         valueY = FfiOHOSAceFrameworkLpx2Px(yDime.Value());
-//     }
-//     if (xDime.Unit() == DimensionUnit::PERCENT) {
-//         valueX = xDime.Value();
-//     }
-//     if (yDime.Unit() == DimensionUnit::PERCENT) {
-//         valueY = yDime.Value();
-//     }
-//     UpdateBackgroundImagePosition(typeX, typeY, valueX, valueY, bgImgPosition);
+    DimensionUnit typeX = xDime.Unit();
+    DimensionUnit typeY = yDime.Unit();
+    double valueX = xDime.ConvertToPx();
+    double valueY = yDime.ConvertToPx();
+    if (xDime.Unit() == DimensionUnit::LPX) {
+        valueX = FfiOHOSAceFrameworkLpx2Px(xDime.Value());
+    }
+    if (yDime.Unit() == DimensionUnit::LPX) {
+        valueY = FfiOHOSAceFrameworkLpx2Px(yDime.Value());
+    }
+    if (xDime.Unit() == DimensionUnit::PERCENT) {
+        valueX = xDime.Value();
+    }
+    if (yDime.Unit() == DimensionUnit::PERCENT) {
+        valueY = yDime.Value();
+    }
+    UpdateBackgroundImagePosition(typeX, typeY, valueX, valueY, bgImgPosition);
 
-//     ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
-// }
+    ViewAbstractModel::GetInstance()->SetBackgroundImagePosition(bgImgPosition);
+}
 
 void FfiOHOSAceFrameworkViewAbstractSetScale(CJSetScale value)
 {
