@@ -16,7 +16,7 @@ if (current_cpu == "arm" || current_cpu == "arm64") {
   import("//build/config/arm.gni")
 }
 if (is_android) {
-  import("//build_plugins/config/aosp/config.gni")
+  import("//build/build_plugins/config/aosp/config.gni")
 }
 if (is_ohos) {
   import("//build/config/ohos/config.gni")
@@ -211,9 +211,9 @@ config("compiler") {
   } else if (is_mingw) {
     configs += [ "//build/config/mingw:compiler" ]
   } else if (is_android) {
-    configs += [ "//build_plugins/config/aosp:compiler" ]
+    configs += [ "//build/build_plugins/config/aosp:compiler" ]
   } else if (is_ios) {
-    configs += [ "//build_plugins/config/ios:compiler" ]
+    configs += [ "//build/build_plugins/config/ios:compiler" ]
   }
 
   configs += [
@@ -842,9 +842,9 @@ config("runtime_library") {
   } else if (is_ohos) {
     configs += [ "//build/config/ohos:runtime_library" ]
   } else if (is_android) {
-    configs += [ "//build_plugins/config/aosp:runtime_library" ]
+    configs += [ "//build/build_plugins/config/aosp:runtime_library" ]
   } else if (is_ios) {
-    configs += [ "//build_plugins/config/ios:runtime_library" ]
+    configs += [ "//build/build_plugins/config/ios:runtime_library" ]
   }
 
   if (is_component_build) {
@@ -1037,7 +1037,7 @@ config("chromium_code") {
 
   configs = [ ":default_warnings" ]
   if (is_arkui_x) {
-    configs += [ "//build_plugins/config:arkui_x_warning" ]
+    configs += [ "//build/build_plugins/config:arkui_x_warning" ]
   }
 }
 

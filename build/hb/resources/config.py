@@ -302,7 +302,7 @@ class Config(metaclass=Singleton):
     @property
     def built_in_product_path(self):
         _built_in_product_path = os.path.join(self.root_path,
-                                              'productdefine/common/products')
+                                              'build/productdefine/common/products')
         if not os.path.isdir(_built_in_product_path):
             raise OHOSException(
                 f'Invalid built-in product path: {_built_in_product_path}')

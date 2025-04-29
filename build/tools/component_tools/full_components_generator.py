@@ -29,7 +29,7 @@ from hb.resources.config import Config
 basic:
   cmd1: cd ${repo_root}
   cmd2: python3 ./build/tools/component_tools/full_components_generator.py
-  base_product.json will be created in ./productdefine/common/base
+  base_product.json will be created in ./build/productdefine/common/base
 
 advanced:
   cmd: python3 full_components_generator.py -h
@@ -115,8 +115,8 @@ def main():
                         help='subsystem config file location, default=//build/subsystem_config.json')
     parser.add_argument('--subsys_overlay', type=str, default=subsystem_json_overlay_path,
                         help='subsystem config overlay file location, default={}'.format(subsystem_json_overlay_path))
-    parser.add_argument('--out', type=str, default="./productdefine/common/base/base_product.json",
-                        help='base_config output path default //productdefine/common/base')
+    parser.add_argument('--out', type=str, default="./build/productdefine/common/base/base_product.json",
+                        help='base_config output path default //build/productdefine/common/base')
     args = parser.parse_args()
     # Only for version 3.0 config
     # 'device_name' has been replaced by 'board' in 3.0
