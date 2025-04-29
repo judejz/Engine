@@ -83,7 +83,7 @@ template("ability_runtime_jsruntime") {
     ]
 
     if (runtime_mode != "release") {
-      sources += [ "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/connect_server_manager.cpp" ]
+      # sources += [ "${ability_runtime_cross_platform_path}/frameworks/native/jsruntime/src/connect_server_manager.cpp" ]
       defines += [ "DEBUG_MODE" ]
     }
 
