@@ -66,7 +66,7 @@
     },
     "android": [
         {
-            "install_dir": "arkui-x",
+            "install_dir": "keels",
             "module_label": "//interface/sdk:sdkconfig",
             "target_os": [
                 "linux",
@@ -75,7 +75,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine",
+            "install_dir": "keels/engine",
             "module_label": "//interface/sdk:engine_apiconfig",
             "target_os": [
                 "linux",
@@ -84,7 +84,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine",
+            "install_dir": "keels/engine",
             "module_label": "//interface/sdk:ets",
             "target_os": [
                 "linux",
@@ -93,7 +93,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine",
+            "install_dir": "keels/engine",
             "module_label": "//interface/sdk:systemres",
             "target_os": [
                 "linux",
@@ -102,7 +102,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/engine/lib/arkui/arch_type",
+            "install_dir": "keels/engine/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:libarkui_android",
             "target_os": [
                 "linux",
@@ -111,7 +111,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/arkui",
+            "install_dir": "keels/engine/lib/arkui",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:ace_android_adapter_java",
             "target_os": [
                 "linux",
@@ -120,7 +120,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x",
+            "install_dir": "keels",
             "module_label": "//interface/sdk:license",
             "target_os": [
                 "linux",
@@ -129,7 +129,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include",
+            "install_dir": "keels/engine/lib/include",
             "module_label": "//interface/sdk:node_header",
             "target_os": [
                 "linux",
@@ -138,7 +138,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include",
+            "install_dir": "keels/engine/lib/include",
             "module_label": "//interface/sdk:libuv_header",
             "target_os": [
                 "linux",
@@ -147,7 +147,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include/uv",
+            "install_dir": "keels/engine/lib/include/uv",
             "module_label": "//interface/sdk:libuv_uv_header",
             "target_os": [
                 "linux",
@@ -156,7 +156,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include/napi",
+            "install_dir": "keels/engine/lib/include/napi",
             "module_label": "//interface/sdk:napi_header",
             "target_os": [
                 "linux",
@@ -165,7 +165,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include",
+            "install_dir": "keels/engine/lib/include",
             "module_label": "//interface/sdk:plugin_utils_header",
             "target_os": [
                 "linux",
@@ -174,7 +174,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include/ace/xcomponent",
+            "install_dir": "keels/engine/lib/include/ace/xcomponent",
             "module_label": "//interface/sdk:ace_xcomponent_header",
             "target_os": [
                 "linux",
@@ -183,7 +183,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api",
+            "install_dir": "keels/plugins/api",
             "module_label": "//interface/sdk:api_apiconfig",
             "target_os": [
                 "linux",
@@ -192,7 +192,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/component",
+            "install_dir": "keels/plugins/component",
             "module_label": "//interface/sdk:component_apiconfig",
             "target_os": [
                 "linux",
@@ -201,7 +201,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/animator/arch_type",
+            "install_dir": "keels/plugins/api/lib/animator/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:animator",
             "target_os": [
                 "linux",
@@ -210,7 +210,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_componentsnapshot",
             "target_os": [
                 "linux",
@@ -219,7 +219,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_componentutils",
             "target_os": [
                 "linux",
@@ -228,7 +228,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_performancemonitor",
             "target_os": [
                 "linux",
@@ -237,7 +237,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/configuration/arch_type",
+            "install_dir": "keels/plugins/api/lib/configuration/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:configuration",
             "target_os": [
                 "linux",
@@ -246,7 +246,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/font/arch_type",
+            "install_dir": "keels/plugins/api/lib/font/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:font",
             "target_os": [
                 "linux",
@@ -255,7 +255,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/measure/arch_type",
+            "install_dir": "keels/plugins/api/lib/measure/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:measure",
             "target_os": [
                 "linux",
@@ -264,7 +264,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia",
+            "install_dir": "keels/plugins/api/lib/multimedia",
             "module_label": "//plugins/multimedia/media/android/java:media_java",
             "target_os": [
                 "linux",
@@ -273,7 +273,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia/arch_type",
+            "install_dir": "keels/plugins/api/lib/multimedia/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:multimedia_media",
             "target_os": [
                 "linux",
@@ -282,7 +282,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/mediaquery/arch_type",
+            "install_dir": "keels/plugins/api/lib/mediaquery/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:mediaquery",
             "target_os": [
                 "linux",
@@ -291,7 +291,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/promptaction/arch_type",
+            "install_dir": "keels/plugins/api/lib/promptaction/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:promptaction",
             "target_os": [
                 "linux",
@@ -300,7 +300,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/router/arch_type",
+            "install_dir": "keels/plugins/api/lib/router/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:router",
             "target_os": [
                 "linux",
@@ -309,7 +309,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/ability_access_ctrl/arch_type",
+            "install_dir": "keels/plugins/api/lib/ability_access_ctrl/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:abilityaccessctrl",
             "target_os": [
                 "linux",
@@ -318,7 +318,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/ability_access_ctrl",
+            "install_dir": "keels/plugins/api/lib/ability_access_ctrl",
             "module_label": "//plugins/ability_access_ctrl/android/java:ability_access_ctrl_java",
             "target_os": [
                 "linux",
@@ -327,7 +327,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/bridge/arch_type",
+            "install_dir": "keels/plugins/api/lib/bridge/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:bridge",
             "target_os": [
                 "linux",
@@ -336,7 +336,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/plugins/api/lib/buffer/arch_type",
+            "install_dir": "keels/plugins/api/lib/buffer/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:buffer",
             "target_os": [
                 "linux",
@@ -345,7 +345,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/convertxml/arch_type",
+            "install_dir": "keels/plugins/api/lib/convertxml/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:convertxml",
             "target_os": [
                 "linux",
@@ -354,7 +354,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/data/arch_type",
+            "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_relationalstore",
             "target_os": [
                 "linux",
@@ -363,7 +363,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/data/arch_type",
+            "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_datasharepredicates",
             "target_os": [
                 "linux",
@@ -372,7 +372,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/data/arch_type",
+            "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_preferences",
             "target_os": [
                 "linux",
@@ -381,7 +381,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/data/arch_type",
+            "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_unifieddatachannel",
             "target_os": [
                 "linux",
@@ -390,7 +390,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/data/arch_type",
+            "install_dir": "keels/plugins/api/lib/data/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:data_uniformtypedescriptor",
             "target_os": [
                 "linux",
@@ -399,7 +399,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/plugins/api/lib/device_info",
+            "install_dir": "keels/plugins/api/lib/device_info",
             "module_label": "//plugins/device_info/android/java:device_info_java",
             "target_os": [
                 "linux",
@@ -408,7 +408,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/plugins/api/lib/device_info/arch_type",
+            "install_dir": "keels/plugins/api/lib/device_info/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:deviceinfo",
             "target_os": [
                 "linux",
@@ -417,7 +417,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/display/arch_type",
+            "install_dir": "keels/plugins/api/lib/display/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:display",
             "target_os": [
                 "linux",
@@ -426,7 +426,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/hilog/arch_type",
+            "install_dir": "keels/plugins/api/lib/hilog/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:hilog",
             "target_os": [
                 "linux",
@@ -435,7 +435,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui_node/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui_node/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_node",
             "target_os": [
                 "linux",
@@ -444,7 +444,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui_shape/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui_shape/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_shape",
             "target_os": [
                 "linux",
@@ -453,7 +453,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/hitrace_meter/arch_type",
+            "install_dir": "keels/plugins/api/lib/hitrace_meter/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:hitracemeter",
             "target_os": [
                 "linux",
@@ -462,7 +462,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/i18n/arch_type",
+            "install_dir": "keels/plugins/api/lib/i18n/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:i18n",
             "target_os": [
                 "linux",
@@ -471,7 +471,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/i18n",
+            "install_dir": "keels/plugins/api/lib/i18n",
             "module_label": "//plugins/i18n/android/java:i18n_plugin_java",
             "target_os": [
                 "linux",
@@ -480,7 +480,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/intl/arch_type",
+            "install_dir": "keels/plugins/api/lib/intl/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:intl",
             "target_os": [
                 "linux",
@@ -489,7 +489,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/intl",
+            "install_dir": "keels/plugins/api/lib/intl",
             "module_label": "//plugins/intl/android/java:intl_plugin_java",
             "target_os": [
                 "linux",
@@ -498,7 +498,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/include/rawfile",
+            "install_dir": "keels/engine/lib/include/rawfile",
             "module_label": "//interface/sdk:plugin_rawfile_header",
             "target_os": [
                 "linux",
@@ -507,7 +507,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net",
+            "install_dir": "keels/plugins/api/lib/net",
             "module_label": "//plugins/net/http/android/java:http_java",
             "target_os": [
                 "linux",
@@ -516,7 +516,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net",
+            "install_dir": "keels/plugins/api/lib/net",
             "module_label": "//plugins/net/connection/android/java:netconnclient_java",
             "target_os": [
                 "linux",
@@ -525,7 +525,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net/arch_type",
+            "install_dir": "keels/plugins/api/lib/net/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:net_http",
             "target_os": [
                 "linux",
@@ -534,7 +534,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net/arch_type",
+            "install_dir": "keels/plugins/api/lib/net/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:net_connection",
             "target_os": [
                 "linux",
@@ -543,7 +543,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net/arch_type",
+            "install_dir": "keels/plugins/api/lib/net/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:net_socket",
             "target_os": [
                 "linux",
@@ -552,7 +552,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/net/arch_type",
+            "install_dir": "keels/plugins/api/lib/net/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:net_websocket",
             "target_os": [
                 "linux",
@@ -561,7 +561,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/utils/arch_type",
+            "install_dir": "keels/engine/lib/utils/arch_type",
             "module_label": "//plugins/net/utils:net_utils_android",
             "target_os": [
                 "linux",
@@ -570,7 +570,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/plugins/api/lib/process/arch_type",
+            "install_dir": "keels/plugins/api/lib/process/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:process",
             "target_os": [
                 "linux",
@@ -579,7 +579,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util",
             "target_os": [
                 "linux",
@@ -588,7 +588,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util",
+            "install_dir": "keels/plugins/api/lib/util",
             "module_label": "//plugins/util/plugin/android/java:util_plugin_java",
             "target_os": [
                 "linux",
@@ -597,7 +597,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_arraylist",
             "target_os": [
                 "linux",
@@ -606,7 +606,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_deque",
             "target_os": [
                 "linux",
@@ -615,7 +615,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_hashmap",
             "target_os": [
                 "linux",
@@ -624,7 +624,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_hashset",
             "target_os": [
                 "linux",
@@ -633,7 +633,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_lightweightmap",
             "target_os": [
                 "linux",
@@ -642,7 +642,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_lightweightset",
             "target_os": [
                 "linux",
@@ -651,7 +651,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_linkedlist",
             "target_os": [
                 "linux",
@@ -660,7 +660,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_list",
             "target_os": [
                 "linux",
@@ -669,7 +669,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_plainarray",
             "target_os": [
                 "linux",
@@ -678,7 +678,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_queue",
             "target_os": [
                 "linux",
@@ -687,7 +687,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_stack",
             "target_os": [
                 "linux",
@@ -696,7 +696,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_treeset",
             "target_os": [
                 "linux",
@@ -705,7 +705,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/util/arch_type",
+            "install_dir": "keels/plugins/api/lib/util/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:util_treemap",
             "target_os": [
                 "linux",
@@ -714,7 +714,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/worker/arch_type",
+            "install_dir": "keels/plugins/api/lib/worker/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:worker",
             "target_os": [
                 "linux",
@@ -723,7 +723,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/taskpool/arch_type",
+            "install_dir": "keels/plugins/api/lib/taskpool/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:taskpool",
             "target_os": [
                 "linux",
@@ -732,7 +732,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/request/arch_type",
+            "install_dir": "keels/plugins/api/lib/request/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:request",
             "target_os": [
                 "linux",
@@ -741,7 +741,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/request",
+            "install_dir": "keels/plugins/api/lib/request",
             "module_label": "//plugins/request/core/task/frameworks/android:task_java",
             "target_os": [
                 "linux",
@@ -750,7 +750,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/uri/arch_type",
+            "install_dir": "keels/plugins/api/lib/uri/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:uri",
             "target_os": [
                 "linux",
@@ -759,7 +759,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/url/arch_type",
+            "install_dir": "keels/plugins/api/lib/url/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:url",
             "target_os": [
                 "linux",
@@ -768,7 +768,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/plugins/api/lib/xml/arch_type",
+            "install_dir": "keels/plugins/api/lib/xml/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:xml",
             "target_os": [
                 "linux",
@@ -777,7 +777,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/libxml2:libxml2",
             "target_os": [
                 "linux",
@@ -786,7 +786,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/toolchains",
+            "install_dir": "keels/toolchains",
             "module_label": "//interface/sdk:bin",
             "target_os": [
                 "linux",
@@ -795,7 +795,7 @@
             ]
         },
 	    {
-            "install_dir": "arkui-x/toolchains/ace_tools",
+            "install_dir": "keels/toolchains/ace_tools",
             "module_label": "//interface/sdk:ace_tools",
             "target_os": [
                 "linux",
@@ -804,7 +804,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/zlib:shared_libz",
             "target_os": [
                 "linux",
@@ -813,7 +813,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/openssl:libssl_shared",
             "target_os": [
                 "linux",
@@ -822,7 +822,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/file/arch_type",
+            "install_dir": "keels/plugins/api/lib/file/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:file_fs",
             "target_os": [
                 "linux",
@@ -831,7 +831,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/file/arch_type",
+            "install_dir": "keels/plugins/api/lib/file/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:file_photoaccesshelper",
             "target_os": [
                 "linux",
@@ -840,7 +840,7 @@
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/file",
+            "install_dir": "keels/plugins/api/lib/file",
             "module_label": "//plugins/file/photo_access_helper/android:photo_access_helper_java",
             "target_os": [
                 "linux",
@@ -849,7 +849,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/openssl:libcrypto_shared",
             "target_os": [
                 "linux",
@@ -858,7 +858,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/nghttp2/lib:libnghttp2_shared",
             "target_os": [
                 "linux",
@@ -867,7 +867,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/uitest/arch_type",
+            "install_dir": "keels/plugins/api/lib/uitest/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:uitest",
             "target_os": [
                 "linux",
@@ -876,7 +876,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/web/arch_type",
+            "install_dir": "keels/plugins/api/lib/web/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:web_webview",
             "target_os": [
                 "linux",
@@ -885,7 +885,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/wifi_manager/arch_type",
+            "install_dir": "keels/plugins/api/lib/wifi_manager/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:wifimanager",
             "target_os": [
                 "linux",
@@ -894,7 +894,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/wifi_manager",
+            "install_dir": "keels/plugins/api/lib/wifi_manager",
             "module_label": "//plugins/wifi_manager/android/java:wifi_manager_java",
             "target_os": [
                 "linux",
@@ -903,7 +903,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/notification_manager/arch_type",
+            "install_dir": "keels/plugins/api/lib/notification_manager/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:notificationmanager",
             "target_os": [
                 "linux",
@@ -912,7 +912,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/notification_manager",
+            "install_dir": "keels/plugins/api/lib/notification_manager",
             "module_label": "//plugins/notification_manager/android/java:notification_manager_java",
             "target_os": [
                 "linux",
@@ -921,7 +921,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/common_event_manager/arch_type",
+            "install_dir": "keels/plugins/api/lib/common_event_manager/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:commoneventmanager",
             "target_os": [
                 "linux",
@@ -930,7 +930,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/common_event_manager",
+            "install_dir": "keels/plugins/api/lib/common_event_manager",
             "module_label": "//plugins/common_event_manager/android/java:common_event_manager_java",
             "target_os": [
                 "linux",
@@ -939,7 +939,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/web",
+            "install_dir": "keels/plugins/api/lib/web",
             "module_label": "//plugins/web/webview/android/java:web_webview_java",
             "target_os": [
                 "linux",
@@ -948,7 +948,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/zlib/arch_type",
+            "install_dir": "keels/plugins/api/lib/zlib/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:zlib",
             "target_os": [
                 "linux",
@@ -957,7 +957,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/engine/lib/third_party/arch_type",
+            "install_dir": "keels/engine/lib/third_party/arch_type",
             "module_label": "//third_party/curl:curl_shared",
             "target_os": [
                 "linux",
@@ -966,7 +966,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/security/arch_type",
+            "install_dir": "keels/plugins/api/lib/security/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:security_cryptoframework",
             "target_os": [
                 "linux",
@@ -975,7 +975,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/security/arch_type",
+            "install_dir": "keels/plugins/api/lib/security/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:security_cert",
             "target_os": [
                 "linux",
@@ -984,7 +984,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/events/arch_type",
+            "install_dir": "keels/plugins/api/lib/events/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:events_emitter",
             "target_os": [
                 "linux",
@@ -993,7 +993,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia",
+            "install_dir": "keels/plugins/api/lib/multimedia",
             "module_label": "//plugins/multimedia/audio/android/audiorenderer/java:audio_renderer_java",
             "target_os": [
                 "linux",
@@ -1002,7 +1002,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia",
+            "install_dir": "keels/plugins/api/lib/multimedia",
             "module_label": "//plugins/multimedia/audio/android/audiocapturer/java:audio_capturer_java",
             "target_os": [
                 "linux",
@@ -1011,7 +1011,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia",
+            "install_dir": "keels/plugins/api/lib/multimedia",
             "module_label": "//plugins/multimedia/audio/android/audiomanager/java:audio_manager_java",
             "target_os": [
                 "linux",
@@ -1020,7 +1020,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/multimedia/arch_type",
+            "install_dir": "keels/plugins/api/lib/multimedia/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:multimedia_audio",
             "target_os": [
                 "linux",
@@ -1029,7 +1029,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/file/picker/arch_type",
+            "install_dir": "keels/plugins/api/lib/file/picker/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:file_picker",
             "target_os": [
                 "linux",
@@ -1038,7 +1038,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/file/picker/",
+            "install_dir": "keels/plugins/api/lib/file/picker/",
             "module_label": "//plugins/file/picker/filepicker/android/java:filepicker_java",
             "target_os": [
                 "linux",
@@ -1047,7 +1047,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/arkui/arch_type",
+            "install_dir": "keels/plugins/api/lib/arkui/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:arkui_drawabledescriptor",
             "target_os": [
                 "linux",
@@ -1056,7 +1056,7 @@
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/lib/platformview/arch_type",
+            "install_dir": "keels/plugins/api/lib/platformview/arch_type",
             "module_label": "//foundation/arkui/ace_engine/adapter/android/build:platformview",
             "target_os": [
                 "linux",
@@ -1067,588 +1067,588 @@
     ],
     "ios": [
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_ios",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x",
+            "install_dir": "keels",
             "module_label": "//interface/sdk:license",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
             "module_label": "//interface/sdk:node_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
             "module_label": "//interface/sdk:libuv_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/uv",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/uv",
             "module_label": "//interface/sdk:libuv_uv_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/napi",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/napi",
             "module_label": "//interface/sdk:napi_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include",
             "module_label": "//interface/sdk:plugin_utils_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/ace/xcomponent",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/ace/xcomponent",
             "module_label": "//interface/sdk:ace_xcomponent_header",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libanimator.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libanimator.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libanimator",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_componentsnapshot.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_componentsnapshot.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_componentsnapshot",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_componentutils.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_componentutils.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_componentutils",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_performancemonitor.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_performancemonitor.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_performancemonitor",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libconfiguration.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libconfiguration.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libconfiguration",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libfont.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libfont.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfont",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libmeasure.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libmeasure.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libmeasure",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libmediaquery.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libmediaquery.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libmediaquery",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libpromptaction.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libpromptaction.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libpromptaction",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/librouter.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/librouter.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:librouter",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libabilityaccessctrl.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libabilityaccessctrl.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libabilityaccessctrl",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libworker.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libworker.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libworker",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdata_relationalstore.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdata_relationalstore.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_relationalstore",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdata_datasharepredicates.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdata_datasharepredicates.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_datasharepredicates",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdata_preferences.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdata_preferences.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_preferences",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdata_unifieddatachannel.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdata_unifieddatachannel.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_unifieddatachannel",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdata_uniformtypedescriptor.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdata_uniformtypedescriptor.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdata_uniformtypedescriptor",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/librequest.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/librequest.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:librequest",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libnet_connection.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libnet_connection.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libnet_connection",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libnet_socket.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libnet_socket.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libnet_socket",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libnet_websocket.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libnet_websocket.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libnet_websocket",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libi18n.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libi18n.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libi18n",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libintl.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libintl.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libintl",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/liburi.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/liburi.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:liburi",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libfile_fs.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libfile_fs.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfile_fs",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libfile_picker.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libfile_picker.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfile_picker",
             "target_os": [
                 "darwin"
              ]
         },
 	{
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libfile_photoaccesshelper.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libfile_photoaccesshelper.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libfile_photoaccesshelper",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/liburl.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/liburl.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:liburl",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libbuffer.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libbuffer.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libbuffer",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libconvertxml.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libconvertxml.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libconvertxml",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libprocess.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libprocess.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libprocess",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_arraylist.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_arraylist.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_arraylist",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_deque.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_deque.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_deque",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_hashmap.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_hashmap.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_hashmap",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_hashset.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_hashset.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_hashset",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_linkedlist.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_linkedlist.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_linkedlist",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_list.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_list.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_list",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_plainarray.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_plainarray.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_plainarray",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_queue.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_queue.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_queue",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_stack.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_stack.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_stack",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_treemap.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_treemap.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_treemap",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_treeset.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_treeset.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_treeset",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_lightweightmap.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_lightweightmap.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_lightweightmap",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libutil_lightweightset.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libutil_lightweightset.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libutil_lightweightset",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libxml.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libxml.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libxml",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdisplay.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdisplay.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdisplay",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libhilog.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libhilog.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libhilog",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libbridge.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libbridge.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libbridge",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libnet_http.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libnet_http.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libnet_http",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libtaskpool.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libtaskpool.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libtaskpool",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libdeviceinfo.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libdeviceinfo.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libdeviceinfo",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/rawfile",
+            "install_dir": "keels/engine/framework/arkui/arch_type/libarkui_ios.framework/Headers/include/rawfile",
             "module_label": "//interface/sdk:plugin_rawfile_header",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libuitest.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libuitest.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libuitest",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libweb_webview.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libweb_webview.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libweb_webview",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_node.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_node.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_node",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_shape.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_shape.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_shape",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libhitracemeter.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libhitracemeter.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libhitracemeter",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libcommoneventmanager.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libcommoneventmanager.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libcommoneventmanager",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/utils/arch_type/libnet_utils.framework",
+            "install_dir": "keels/engine/framework/utils/arch_type/libnet_utils.framework",
             "module_label": "//plugins/net/utils:libnet_utils",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libxml2_shared.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libxml2_shared.framework",
             "module_label": "//third_party/libxml2:libxml2_shared",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libnghttp2.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libnghttp2.framework",
             "module_label": "//third_party/nghttp2/lib:libnghttp2",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libcurl_shared.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libcurl_shared.framework",
             "module_label": "//third_party/curl:libcurl_shared",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libcrypto_openssl.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libcrypto_openssl.framework",
             "module_label": "//third_party/openssl:libcrypto_openssl",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libssl_openssl.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libssl_openssl.framework",
             "module_label": "//third_party/openssl:libssl_openssl",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/engine/framework/third_party/arch_type/libshared_libz.framework",
+            "install_dir": "keels/engine/framework/third_party/arch_type/libshared_libz.framework",
             "module_label": "//third_party/zlib:libshared_libz",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libzlib.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libzlib.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libzlib",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libwifimanager.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libwifimanager.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libwifimanager",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libnotificationmanager.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libnotificationmanager.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libnotificationmanager",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libsecurity_cryptoframework.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libsecurity_cryptoframework.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libsecurity_cryptoframework",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libsecurity_cert.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libsecurity_cert.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libsecurity_cert",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libevents_emitter.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libevents_emitter.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libevents_emitter",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libmultimedia_media.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libmultimedia_media.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libmultimedia_media",
             "target_os": [
                 "darwin"
             ]
         },
 	{
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libmultimedia_audio.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libmultimedia_audio.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libmultimedia_audio",
             "target_os": [
                 "darwin"
              ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libarkui_drawabledescriptor.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libarkui_drawabledescriptor.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libarkui_drawabledescriptor",
             "target_os": [
                 "darwin"
             ]
         },
         {
-            "install_dir": "arkui-x/plugins/api/framework/arch_type/libplatformview.framework",
+            "install_dir": "keels/plugins/api/framework/arch_type/libplatformview.framework",
             "module_label": "//foundation/arkui/ace_engine/adapter/ios/build:libplatformview",
             "target_os": [
                 "darwin"

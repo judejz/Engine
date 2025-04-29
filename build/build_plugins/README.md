@@ -106,7 +106,7 @@ ArkUI-X项目编译构建提供了一个基于GN和Ninja的编译构建框架。
 1.  代码根目录下执行ArkUI的跨平台编译命令，示例：
 
     ```shell
-    ./build.sh --product-name arkui-x --target-os android
+    ./build.sh --product-name keels --target-os android
     ```
 
 2.  编译命令支持选项：

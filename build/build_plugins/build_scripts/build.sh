@@ -144,7 +144,7 @@ fi
 
 BUILD_DIRECTORY=${SOURCE_ROOT_DIR}/build
 BUILD_CXX_GNI=${BUILD_DIRECTORY}/templates/cxx/cxx.gni
-BUILD_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/arkui-x-build.patch
+BUILD_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/keels-build.patch
 
 if [ -f ${BUILD_CXX_GNI} ]; then
   rm -f ${BUILD_CXX_GNI}
@@ -159,9 +159,9 @@ PIPELINE_CONTEXT=${ACE_ENGINE_DIRECTORY}//frameworks/core/pipeline_ng/pipeline_c
 CORE_BUILD=${ACE_ENGINE_DIRECTORY}/frameworks/core/BUILD.gn
 DRAWIMAGE_IMAGE_DATA=${ACE_ENGINE_DIRECTORY}/frameworks/core/components_ng/image_provider/adapter/rosen/drawing_image_data.cpp
 SKIA_IMAGE_DATA=${ACE_ENGINE_DIRECTORY}/frameworks/core/components_ng/image_provider/adapter/skia_image_data.cpp
-ACE_ENGINE_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/arkui-x-support-node-shape.patch
-SLIP_RATE_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/arkui-x-slip-rate.patch
-FILLCOLOR_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/arkui-x-fix-fillcolor-issue.patch
+ACE_ENGINE_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/keels-support-node-shape.patch
+SLIP_RATE_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/keels-slip-rate.patch
+FILLCOLOR_PATCH=${SOURCE_ROOT_DIR}/build/build_plugins/build_scripts/keels-fix-fillcolor-issue.patch
 
 if [ -f ${JSI_VIEW_REGISTER_IMPL_NG} ]; then
   rm -f ${JSI_VIEW_REGISTER_IMPL_NG}

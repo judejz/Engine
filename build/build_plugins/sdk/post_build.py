@@ -114,7 +114,7 @@ def main():
     args = parser.parse_args()
 
     current_dir = os.getcwd()
-    sdk_zip_file = os.path.join(current_dir, args.sdk_out_dir, 'darwin/arkui-x-darwin-{}-{}-{}.zip'
+    sdk_zip_file = os.path.join(current_dir, args.sdk_out_dir, 'darwin/keels-darwin-{}-{}-{}.zip'
                                .format(args.arch, args.sdk_version, args.release_type))
     sdk_unzip_dir = 'sdk_unzip_dir'
     os.makedirs(sdk_unzip_dir, exist_ok=True)

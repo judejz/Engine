@@ -89,7 +89,7 @@ foreach(os, sdk_systems) {
         {% set _display_name = sdk_type.capitalize() %}
     {% endif %}
     package_info_file =
-        "$arkui_cross_sdk_copy_dir/$os/{{ sdk_type }}/arkui-x.json"
+        "$arkui_cross_sdk_copy_dir/$os/{{ sdk_type }}/keels.json"
     package_info = {}
     package_info = {
       path = "{{ sdk_type }}"

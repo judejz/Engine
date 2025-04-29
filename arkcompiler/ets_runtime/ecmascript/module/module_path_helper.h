@@ -79,7 +79,7 @@ public:
     static constexpr char REQUIRE_NAITVE_MODULE_PREFIX[] = "@native:";
     static constexpr char REQUIRE_NAPI_OHOS_PREFIX[] = "@ohos:";
     static constexpr char REQUIRE_NAPI_APP_PREFIX[] = "@app:";
-    static constexpr char RAW_ARKUIX_PREFIX[] = "@arkui-x.";
+    static constexpr char RAW_ARKUIX_PREFIX[] = "@keels.";
     static constexpr char NPM_PATH_SEGMENT[] = "node_modules";
     static constexpr char PACKAGE_PATH_SEGMENT[] = "pkg_modules";
     static constexpr char PACKAGE_ENTRY_FILE[] = "/index";

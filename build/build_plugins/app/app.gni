@@ -27,7 +27,7 @@ template("arkui_x_app") {
   }
 
   _project_root_dir = get_path_info("./", "abspath")
-  _arkui_x_app_root = "${_project_root_dir}/.arkui-x"
+  _arkui_x_app_root = "${_project_root_dir}/.keels"
   _hap_out_dir = "//${root_build_dir}/arkui_x_app"
 
   _build_ohos_app = "ohos_${target_name}"
@@ -37,7 +37,7 @@ template("arkui_x_app") {
     certificate_profile = invoker.certificate_profile
     sdk_type_name = [
       "sdk.dir",
-      "arkui-x.dir",
+      "keels.dir",
     ]
     hap_out_dir = "${_hap_out_dir}/ohos"
   }
