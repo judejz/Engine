@@ -200,6 +200,12 @@ void CJFrontendAbstract::Back(const std::string& uri, const std::string& params)
     pageRouterManager_->BackWithTarget({ uri }, params);
 }
 
+void CJFrontendAbstract::Replace(const std::string& url, const std::string& params,
+    CJPageRouterAbstract::RouterMode modeValue)
+{
+    pageRouterManager_->Replace({ url }, params, modeValue);
+}
+
 void CJFrontendAbstract::CallRouterBack()
 {
     pageRouterManager_->Pop();
