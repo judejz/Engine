@@ -176,7 +176,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/font/cj_font_ffi.cpp",
       # "interfaces/cj_ffi/measure/cj_measure_ffi.cpp",
       # "interfaces/cj_ffi/prompt/cj_prompt_ffi.cpp",
-      # "interfaces/cj_ffi/router/cj_router_ffi.cpp",
+      "interfaces/cj_ffi/router/cj_router_ffi.cpp",
       "interfaces/cj_ffi/state_manage/cj_environment.cpp",
       "interfaces/cj_ffi/state_manage/cj_persistent_storage_ffi.cpp",
       "interfaces/cj_ffi/utils.cpp",
