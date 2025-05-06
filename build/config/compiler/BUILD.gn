@@ -1257,12 +1257,12 @@ config("optimize") {
   if (optimize_for_size && !is_nacl) {
     # Favor size over speed.
     if (is_clang) {
-      cflags = [ "-O2" ] + common_optimize_on_cflags
+      cflags = [ "-Oz" ] + common_optimize_on_cflags
     } else {
       cflags = [ "-Os" ] + common_optimize_on_cflags
     }
   } else {
-    cflags = [ "-O2" ] + common_optimize_on_cflags
+    cflags = [ "-Oz" ] + common_optimize_on_cflags
   }
   ldflags = common_optimize_on_ldflags
 }
