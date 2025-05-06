@@ -19,7 +19,7 @@
 
 #include "cj_lambda.h"
 #include "ffi_remote_data.h"
-#include "pixel_map_impl.h"
+// #include "pixel_map_impl.h"  // [TODO] support pixelMap
 
 #include "bridge/cj_frontend/cppview/canvas_path.h"
 #include "bridge/cj_frontend/cppview/canvas_renderer.h"
@@ -765,60 +765,61 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
     context->DrawImage(image);
 }
 
-void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
-    int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo)
-{
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
-        LOGE("canvas imageInfo type error, invalid value for ImageInfoType");
-        return;
-    }
-    auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
-    if (context == nullptr) {
-        LOGE("canvas drawImage error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
-        return;
-    }
-    auto instance = FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
-    if (instance == nullptr) {
-        LOGE("canvas drawImage error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
-        return;
-    }
-    auto pixMap = instance->GetRealPixelMap();
-    if (pixMap == nullptr) {
-        LOGE("canvas drawImage error, Cannot get pixMap in PixelMapProxy");
-        return;
-    }
-    auto pixMapOhos = PixelMap::CreatePixelMap(&pixMap);
-    if (pixMapOhos == nullptr) {
-        LOGE("canvas drawImage error, Cannot create PixelMapOhos by pixMap");
-        return;
-    }
-    CanvasImage image { .flag = imageInfo.flag,
-        .sx = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sx),
-        .sy = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sy),
-        .sWidth = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sWidth),
-        .sHeight = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sHeight),
-        .dx = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dx),
-        .dy = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dy),
-        .dWidth = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dWidth),
-        .dHeight = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dHeight) };
-    context->DrawImage(pixMapOhos, image);
-}
+// [TODO] support pixelMap
+// void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
+//     int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo)
+// {
+//     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
+//         LOGE("canvas imageInfo type error, invalid value for ImageInfoType");
+//         return;
+//     }
+//     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
+//     if (context == nullptr) {
+//         LOGE("canvas drawImage error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
+//         return;
+//     }
+//     auto instance = FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//     if (instance == nullptr) {
+//         LOGE("canvas drawImage error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
+//         return;
+//     }
+//     auto pixMap = instance->GetRealPixelMap();
+//     if (pixMap == nullptr) {
+//         LOGE("canvas drawImage error, Cannot get pixMap in PixelMapProxy");
+//         return;
+//     }
+//     auto pixMapOhos = PixelMap::CreatePixelMap(&pixMap);
+//     if (pixMapOhos == nullptr) {
+//         LOGE("canvas drawImage error, Cannot create PixelMapOhos by pixMap");
+//         return;
+//     }
+//     CanvasImage image { .flag = imageInfo.flag,
+//         .sx = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sx),
+//         .sy = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sy),
+//         .sWidth = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sWidth),
+//         .sHeight = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.sHeight),
+//         .dx = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dx),
+//         .dy = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dy),
+//         .dWidth = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dWidth),
+//         .dHeight = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dHeight) };
+//     context->DrawImage(pixMapOhos, image);
+// }
 
-int64_t FfiOHOSAceFrameworkRenderingContextGetPixelMap(
-    int64_t contextId, double left, double top, double width, double height)
-{
-    auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
-    if (context == nullptr) {
-        LOGE("canvas drawImage error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
-        return 0;
-    }
+// int64_t FfiOHOSAceFrameworkRenderingContextGetPixelMap(
+//     int64_t contextId, double left, double top, double width, double height)
+// {
+//     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
+//     if (context == nullptr) {
+//         LOGE("canvas drawImage error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
+//         return 0;
+//     }
 
-    left = PipelineBase::Vp2PxWithCurrentDensity(left);
-    top = PipelineBase::Vp2PxWithCurrentDensity(top);
-    width = PipelineBase::Vp2PxWithCurrentDensity(width);
-    height = PipelineBase::Vp2PxWithCurrentDensity(height);
-    return context->GetPixelMap(left, top, width, height);
-}
+//     left = PipelineBase::Vp2PxWithCurrentDensity(left);
+//     top = PipelineBase::Vp2PxWithCurrentDensity(top);
+//     width = PipelineBase::Vp2PxWithCurrentDensity(width);
+//     height = PipelineBase::Vp2PxWithCurrentDensity(height);
+//     return context->GetPixelMap(left, top, width, height);
+// }
 
 void FfiOHOSAceFrameworkCanvasGradientAddColorStop(int64_t contextId, double offset, uint32_t color)
 {

@@ -384,14 +384,15 @@ void NativeCanvasRenderer::DrawImage(const CanvasImage& image)
     renderingContext2DModel_->DrawImage(imageInfo);
 }
 
-void NativeCanvasRenderer::DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image)
-{
-    ImageInfo imageInfo;
-    imageInfo.image = image;
-    imageInfo.isImage = false;
-    imageInfo.pixelMap = pixelMap;
-    renderingContext2DModel_->DrawPixelMap(imageInfo);
-}
+// [TODO] support pixelMap
+// void NativeCanvasRenderer::DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image)
+// {
+//     ImageInfo imageInfo;
+//     imageInfo.image = image;
+//     imageInfo.isImage = false;
+//     imageInfo.pixelMap = pixelMap;
+//     renderingContext2DModel_->DrawPixelMap(imageInfo);
+// }
 
 std::unique_ptr<ImageData> NativeCanvasRenderer::GetImageData(
     const double left, const double top, const double width, const double height)
@@ -406,25 +407,26 @@ std::unique_ptr<ImageData> NativeCanvasRenderer::GetImageData(
     return canvasData;
 }
 
-int64_t NativeCanvasRenderer::GetPixelMap(double left, double top, double width, double height)
-{
-    auto finalHeight = static_cast<uint32_t>(std::abs(height));
-    auto finalWidth = static_cast<uint32_t>(std::abs(width));
-    if (finalHeight > 0 && finalWidth > (UINT32_MAX / finalHeight)) {
-        return 0;
-    }
-    ImageSize imageSize;
-    imageSize.left = left;
-    imageSize.top = top;
-    imageSize.width = finalWidth;
-    imageSize.height = finalHeight;
-    auto pixelmap = renderingContext2DModel_->GetPixelMap(imageSize);
-    if (pixelmap) {
-        auto ret = FFIData::Create<OHOS::Media::PixelMapImpl>(pixelmap->GetPixelMapSharedPtr());
-        return ret->GetID();
-    } else {
-        LOGE("NativeCanvasRenderer GetPixelMap failed");
-        return 0;
-    }
-}
+// [TODO] support pixelMap
+// int64_t NativeCanvasRenderer::GetPixelMap(double left, double top, double width, double height)
+// {
+//     auto finalHeight = static_cast<uint32_t>(std::abs(height));
+//     auto finalWidth = static_cast<uint32_t>(std::abs(width));
+//     if (finalHeight > 0 && finalWidth > (UINT32_MAX / finalHeight)) {
+//         return 0;
+//     }
+//     ImageSize imageSize;
+//     imageSize.left = left;
+//     imageSize.top = top;
+//     imageSize.width = finalWidth;
+//     imageSize.height = finalHeight;
+//     auto pixelmap = renderingContext2DModel_->GetPixelMap(imageSize);
+//     if (pixelmap) {
+//         auto ret = FFIData::Create<OHOS::Media::PixelMapImpl>(pixelmap->GetPixelMapSharedPtr());
+//         return ret->GetID();
+//     } else {
+//         LOGE("NativeCanvasRenderer GetPixelMap failed");
+//         return 0;
+//     }
+// }
 } // namespace OHOS::Ace::Framework

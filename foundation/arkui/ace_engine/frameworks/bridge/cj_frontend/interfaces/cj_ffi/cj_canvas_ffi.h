@@ -171,10 +171,11 @@ CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextCreateRadialGradient(
     int64_t selfId, double x0, double y0, double r0, double x1, double y1, double r1);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImage(
     int64_t contextId, const char* src, NativeImageInfo imageInfo);
-CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
-    int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo);
-CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextGetPixelMap(
-    int64_t contextId, double fLeft, double fTop, double fWidth, double fHeight);
+// [TODO] support pixelMap
+// CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextDrawImageWithPixelMap(
+//     int64_t contextId, int64_t pixelMapId, NativeImageInfo imageInfo);
+// CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextGetPixelMap(
+//     int64_t contextId, double fLeft, double fTop, double fWidth, double fHeight);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkRenderingContextTransferToImageBitmap(int64_t selfId);
 CJ_EXPORT void FfiOHOSAceFrameworkRenderingContextTransferFromImageBitmap(int64_t selfId, int64_t id);
 
