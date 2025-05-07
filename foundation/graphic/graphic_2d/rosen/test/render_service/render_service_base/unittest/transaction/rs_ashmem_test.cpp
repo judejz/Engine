@@ -16,12 +16,12 @@
 #include <sys/mman.h>
 
 #include "gtest/gtest.h"
+#include "pixel_map.h"
+
 #include "draw/canvas.h"
 #include "draw/surface.h"
 #include "image/image.h"
 #include "image/image_info.h"
-#include "pixel_map.h"
-
 #include "transaction/rs_ashmem_helper.h"
 #include "transaction/rs_marshalling_helper.h"
 
@@ -269,7 +269,7 @@ HWTEST_F(RSAshmemTest, ParseFromAshmemParcel001, Function | MediumTest | Level2)
     MessageParcel ashmemParcel;
     ASSERT_TRUE(RSAshmemHelper::ParseFromAshmemParcel(&ashmemParcel) == nullptr);
     ashmemParcel.WriteInt32(0);
-    ashmemParcel.WriteBool(true);   
+    ashmemParcel.WriteBool(true);
     size_t size = 1024;
     auto ashmemAllocator = AshmemAllocator::CreateAshmemAllocator(size, PROT_READ | PROT_WRITE);
     int fd = ashmemAllocator->GetFd();

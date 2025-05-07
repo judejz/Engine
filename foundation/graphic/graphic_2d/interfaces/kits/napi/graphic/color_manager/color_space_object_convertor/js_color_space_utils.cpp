@@ -20,13 +20,12 @@ namespace ColorManager {
 napi_value CreateJsError(napi_env env, int32_t errCode, const std::string& message)
 {
     napi_value result = nullptr;
-    NAPI_CALL_DEFAULT(napi_create_error(env, CreateJsValue(env, errCode),
-        CreateJsValue(env, message), &result));
+    NAPI_CALL_DEFAULT(napi_create_error(env, CreateJsValue(env, errCode), CreateJsValue(env, message), &result));
     return result;
 }
 
-napi_status BindNativeFunction(napi_env env, napi_value object, const char* name,
-    const char* moduleName, napi_callback func)
+napi_status BindNativeFunction(
+    napi_env env, napi_value object, const char* name, const char* moduleName, napi_callback func)
 {
     std::string fullName;
     if (moduleName) {
@@ -51,11 +50,10 @@ bool CheckParamMinimumValid(napi_env env, const size_t paramNum, const size_t mi
 {
     if (paramNum <= minNum) {
         CMLOGE("[NAPI]Argc is invalid: %{public}zu", paramNum);
-        std::string errMsg = "BusinessError 401: Parameter error, the type of paramNum must be larger than" +
-            std::to_string(minNum);
+        std::string errMsg =
+            "BusinessError 401: Parameter error, the type of paramNum must be larger than" + std::to_string(minNum);
         napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            errMsg));
+            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)), errMsg));
         return false;
     }
     return true;
@@ -99,10 +97,8 @@ napi_value CMErrorInit(napi_env env)
     napi_value valueErrorInvalidPara = CreateJsValue(env, static_cast<int32_t>(CMError::CM_ERROR_INVALID_PARAM));
     napi_value valueErrorInvalidEnum = CreateJsValue(env, static_cast<int32_t>(CMError::CM_ERROR_INVALID_ENUM_USAGE));
     NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_NULLPTR", valueErrorNullptr));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_INVALID_PARAM", valueErrorInvalidPara));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_INVALID_ENUM_USAGE", valueErrorInvalidEnum));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_INVALID_PARAM", valueErrorInvalidPara));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_INVALID_ENUM_USAGE", valueErrorInvalidEnum));
     return object;
 }
 
@@ -122,18 +118,14 @@ napi_value CMErrorCodeInit(napi_env env)
 
     napi_value valueErrorNoPermission = CreateJsValue(env, static_cast<int32_t>(CMErrorCode::CM_ERROR_NO_PERMISSION));
     napi_value valueErrorInvalidPara = CreateJsValue(env, static_cast<int32_t>(CMErrorCode::CM_ERROR_INVALID_PARAM));
-    napi_value valueErrorDevNotSupport = CreateJsValue(env,
-        static_cast<int32_t>(CMErrorCode::CM_ERROR_DEVICE_NOT_SUPPORT));
-    napi_value valueErrorAbnormalpara = CreateJsValue(env,
-        static_cast<int32_t>(CMErrorCode::CM_ERROR_ABNORMAL_PARAM_VALUE));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_NO_PERMISSION", valueErrorNoPermission));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_INVALID_PARAM", valueErrorInvalidPara));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_DEVICE_NOT_SUPPORT", valueErrorDevNotSupport));
-    NAPI_CALL_DEFAULT(
-        napi_set_named_property(env, object, "CM_ERROR_ABNORMAL_PARAM_VALUE", valueErrorAbnormalpara));
+    napi_value valueErrorDevNotSupport =
+        CreateJsValue(env, static_cast<int32_t>(CMErrorCode::CM_ERROR_DEVICE_NOT_SUPPORT));
+    napi_value valueErrorAbnormalpara =
+        CreateJsValue(env, static_cast<int32_t>(CMErrorCode::CM_ERROR_ABNORMAL_PARAM_VALUE));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_NO_PERMISSION", valueErrorNoPermission));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_INVALID_PARAM", valueErrorInvalidPara));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_DEVICE_NOT_SUPPORT", valueErrorDevNotSupport));
+    NAPI_CALL_DEFAULT(napi_set_named_property(env, object, "CM_ERROR_ABNORMAL_PARAM_VALUE", valueErrorAbnormalpara));
     return object;
 }
 
@@ -160,5 +152,5 @@ bool ParseJsDoubleValue(napi_value jsObject, napi_env env, const std::string& na
     }
     return true;
 }
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS

@@ -17,27 +17,25 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifAuxcBox::ParseContent(HeifStreamReader &reader)
-{
-    ParseFullHeader(reader);
-    auxType_ = reader.ReadString();
-    while (!reader.IsAtEnd()) {
-        auxSubtypes_.push_back(reader.Read8());
-    }
-    return reader.GetError();
+heif_error HeifAuxcBox::ParseContent(HeifStreamReader &reader) {
+  ParseFullHeader(reader);
+  auxType_ = reader.ReadString();
+  while (!reader.IsAtEnd()) {
+    auxSubtypes_.push_back(reader.Read8());
+  }
+  return reader.GetError();
 }
 
-heif_error HeifAuxcBox::Write(HeifStreamWriter &writer) const
-{
-    size_t boxStart = ReserveHeader(writer);
+heif_error HeifAuxcBox::Write(HeifStreamWriter &writer) const {
+  size_t boxStart = ReserveHeader(writer);
 
-    writer.Write(auxType_);
-    for (uint8_t subtype: auxSubtypes_) {
-        writer.Write8(subtype);
-    }
+  writer.Write(auxType_);
+  for (uint8_t subtype : auxSubtypes_) {
+    writer.Write8(subtype);
+  }
 
-    WriteCalculatedHeader(writer, boxStart);
-    return heif_error_ok;
+  WriteCalculatedHeader(writer, boxStart);
+  return heif_error_ok;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

@@ -15,194 +15,184 @@
 
 #include "serializable.h"
 namespace OHOS {
-Serializable::json Serializable::Marshall() const
-{
-    json root;
-    Marshal(root);
-    return root;
+Serializable::json Serializable::Marshall() const {
+  json root;
+  Marshal(root);
+  return root;
 }
 
-bool Serializable::Unmarshall(const std::string &jsonStr)
-{
-    json jsonObj = json::parse(jsonStr, nullptr, false);
+bool Serializable::Unmarshall(const std::string &jsonStr) {
+  json jsonObj = json::parse(jsonStr, nullptr, false);
+  if (jsonObj.is_discarded()) {
+    // if the string size is less than 1, means the string is invalid.
+    if (jsonStr.empty()) {
+      return false;
+    }
+    jsonObj = json::parse(jsonStr.substr(1), nullptr,
+                          false); // drop first char to adapt A's value;
     if (jsonObj.is_discarded()) {
-        // if the string size is less than 1, means the string is invalid.
-        if (jsonStr.empty()) {
-            return false;
-        }
-        jsonObj = json::parse(jsonStr.substr(1), nullptr, false); // drop first char to adapt A's value;
-        if (jsonObj.is_discarded()) {
-            return false;
-        }
+      return false;
     }
-    return Unmarshal(jsonObj);
+  }
+  return Unmarshal(jsonObj);
 }
 
-Serializable::json Serializable::ToJson(const std::string &jsonStr)
-{
-    json jsonObj = json::parse(jsonStr, nullptr, false);
+Serializable::json Serializable::ToJson(const std::string &jsonStr) {
+  json jsonObj = json::parse(jsonStr, nullptr, false);
+  if (jsonObj.is_discarded()) {
+    // if the string size is less than 1, means the string is invalid.
+    if (jsonStr.empty()) {
+      return {};
+    }
+    jsonObj = json::parse(jsonStr.substr(1), nullptr,
+                          false); // drop first char to adapt A's value;
     if (jsonObj.is_discarded()) {
-        // if the string size is less than 1, means the string is invalid.
-        if (jsonStr.empty()) {
-            return {};
-        }
-        jsonObj = json::parse(jsonStr.substr(1), nullptr, false); // drop first char to adapt A's value;
-        if (jsonObj.is_discarded()) {
-            return {};
-        }
+      return {};
     }
-    return jsonObj;
+  }
+  return jsonObj;
 }
 
-bool Serializable::IsJson(const std::string &jsonStr)
-{
-    if (!json::accept(jsonStr)) {
-        return json::accept(jsonStr.begin() + 1, jsonStr.end());
-    }
-    return true;
+bool Serializable::IsJson(const std::string &jsonStr) {
+  if (!json::accept(jsonStr)) {
+    return json::accept(jsonStr.begin() + 1, jsonStr.end());
+  }
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, std::string &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_string()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            std::string &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_string()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, uint32_t &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_number_unsigned()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            uint32_t &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_number_unsigned()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, int32_t &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_number_integer()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            int32_t &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_number_integer()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, uint64_t &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_number_integer()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            uint64_t &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_number_integer()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, int64_t &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_number_integer()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            int64_t &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_number_integer()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, bool &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_boolean()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            bool &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_boolean()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, std::vector<uint8_t> &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_array()) {
-        return false;
-    }
-    subNode.get_to(value);
-    return true;
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            std::vector<uint8_t> &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_array()) {
+    return false;
+  }
+  subNode.get_to(value);
+  return true;
 }
 
-bool Serializable::GetValue(const json &node, const std::string &name, Serializable &value)
-{
-    auto &subNode = GetSubNode(node, name);
-    if (subNode.is_null() || !subNode.is_object()) {
-        return false;
-    }
-    return value.Unmarshal(subNode);
+bool Serializable::GetValue(const json &node, const std::string &name,
+                            Serializable &value) {
+  auto &subNode = GetSubNode(node, name);
+  if (subNode.is_null() || !subNode.is_object()) {
+    return false;
+  }
+  return value.Unmarshal(subNode);
 }
 
-bool Serializable::SetValue(json &node, const std::string &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const std::string &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const uint32_t &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const uint32_t &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const int32_t &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const int32_t &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const uint64_t &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const uint64_t &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const int64_t &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const int64_t &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const bool &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const bool &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const std::vector<uint8_t> &value)
-{
-    node = value;
-    return true;
+bool Serializable::SetValue(json &node, const std::vector<uint8_t> &value) {
+  node = value;
+  return true;
 }
 
-bool Serializable::SetValue(json &node, const Serializable &value)
-{
-    return value.Marshal(node);
+bool Serializable::SetValue(json &node, const Serializable &value) {
+  return value.Marshal(node);
 }
 
-const Serializable::json &Serializable::GetSubNode(const json &node, const std::string &name)
-{
-    static const json jsonNull = json::value_t::null;
-    if (node.is_discarded() || node.is_null()) {
-        return jsonNull;
-    }
+const Serializable::json &Serializable::GetSubNode(const json &node,
+                                                   const std::string &name) {
+  static const json jsonNull = json::value_t::null;
+  if (node.is_discarded() || node.is_null()) {
+    return jsonNull;
+  }
 
-    if (name.empty()) {
-        return node;
-    }
+  if (name.empty()) {
+    return node;
+  }
 
-    auto it = node.find(name);
-    if (it == node.end()) {
-        return jsonNull;
-    }
-    return *it;
+  auto it = node.find(name);
+  if (it == node.end()) {
+    return jsonNull;
+  }
+  return *it;
 }
 } // namespace OHOS

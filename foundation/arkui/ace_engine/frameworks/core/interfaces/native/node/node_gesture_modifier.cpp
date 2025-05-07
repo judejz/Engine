@@ -14,31 +14,33 @@
  */
 
 #include "core/interfaces/native/node/node_gesture_modifier.h"
+
 #include <securec.h>
 
-#include "base/error/error_code.h"
-#include "core/components_ng/base/ui_node.h"
-#include "core/components_ng/gestures/long_press_gesture.h"
-#include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
-#include "core/components_ng/gestures/recognizers/pan_recognizer.h"
-#include "core/components_ng/pattern/gesture/gesture_model_ng.h"
-#include "core/components_ng/gestures/pan_gesture.h"
-#include "core/components_ng/gestures/pinch_gesture.h"
-#include "core/components_ng/gestures/rotation_gesture.h"
-#include "core/components_ng/gestures/swipe_gesture.h"
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
-#include "core/components_ng/pattern/swiper/swiper_pattern.h"
-#include "core/interfaces/native/node/touch_event_convertor.h"
-#include "core/components_ng/base/view_abstract.h"
-#include "core/components_ng/base/view_abstract_model_ng.h"
-#include "core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/native/event/ui_input_event_impl.h"
 #include "interfaces/native/ui_input_event.h"
 
+#include "base/error/error_code.h"
+#include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/ui_node.h"
+#include "core/components_ng/base/view_abstract.h"
+#include "core/components_ng/base/view_abstract_model_ng.h"
+#include "core/components_ng/gestures/long_press_gesture.h"
+#include "core/components_ng/gestures/pan_gesture.h"
+#include "core/components_ng/gestures/pinch_gesture.h"
+#include "core/components_ng/gestures/recognizers/gesture_recognizer.h"
+#include "core/components_ng/gestures/recognizers/pan_recognizer.h"
+#include "core/components_ng/gestures/rotation_gesture.h"
+#include "core/components_ng/gestures/swipe_gesture.h"
+#include "core/components_ng/pattern/gesture/gesture_model_ng.h"
+#include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
+#include "core/components_ng/pattern/swiper/swiper_pattern.h"
+#include "core/interfaces/arkoala/arkoala_api.h"
+#include "core/interfaces/native/node/touch_event_convertor.h"
+
 namespace OHOS::Ace::NG {
 namespace {
-    constexpr int32_t MAX_POINTS = 10;
+constexpr int32_t MAX_POINTS = 10;
 }
 ArkUIGesture* createPanGesture(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 distance, void* userData)
 {
@@ -62,7 +64,7 @@ ArkUIGesture* createPanGesture(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI
         case ArkUI_GESTURE_DIRECTION_UP:
             panDirection.type = panDirection.UP;
             break;
-        case  ArkUI_GESTURE_DIRECTION_DOWN:
+        case ArkUI_GESTURE_DIRECTION_DOWN:
             panDirection.type = panDirection.DOWN;
             break;
         case ArkUI_GESTURE_DIRECTION_VERTICAL:
@@ -122,7 +124,7 @@ ArkUIGesture* createRotationGesture(ArkUI_Int32 fingers, ArkUI_Float64 angle, vo
 
 ArkUIGesture* createSwipeGesture(ArkUI_Int32 fingers, ArkUI_Int32 directions, ArkUI_Float64 speed, void* userData)
 {
-    SwipeDirection swipeDirection{SwipeDirection::NONE};
+    SwipeDirection swipeDirection { SwipeDirection::NONE };
     if (static_cast<uint32_t>(directions) & ArkUI_GESTURE_DIRECTION_HORIZONTAL) {
         swipeDirection.type = SwipeDirection::HORIZONTAL;
     }
@@ -137,7 +139,7 @@ ArkUIGesture* createSwipeGesture(ArkUI_Int32 fingers, ArkUI_Int32 directions, Ar
 
 ArkUIGesture* createSwipeGestureByModifier(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 speed)
 {
-    SwipeDirection swipeDirection{ SwipeDirection::NONE};
+    SwipeDirection swipeDirection { SwipeDirection::NONE };
     switch (direction) {
         case ArkUI_SWIPE_GESTURE_DIRECTION_ALL:
             swipeDirection.type = SwipeDirection::ALL;
@@ -198,8 +200,8 @@ void dispose(ArkUIGesture* recognizer)
     gestureRef->DecRefCount();
 }
 
-void ConvertTouchPointsToPoints(GestureEvent& info, std::vector<TouchPoint>& touchPointes,
-    std::array<ArkUITouchPoint, MAX_POINTS>& points)
+void ConvertTouchPointsToPoints(
+    GestureEvent& info, std::vector<TouchPoint>& touchPointes, std::array<ArkUITouchPoint, MAX_POINTS>& points)
 {
     if (touchPointes.empty()) {
         return;
@@ -230,8 +232,8 @@ void ConvertTouchPointsToPoints(GestureEvent& info, std::vector<TouchPoint>& tou
     }
 }
 
-void ConvertIMMEventToTouchEvent(GestureEvent& info, ArkUITouchEvent& touchEvent,
-    std::array<ArkUITouchPoint, MAX_POINTS>& points)
+void ConvertIMMEventToTouchEvent(
+    GestureEvent& info, ArkUITouchEvent& touchEvent, std::array<ArkUITouchPoint, MAX_POINTS>& points)
 {
     CHECK_NULL_VOID(info.GetPointerEvent());
     auto tempTouchEvent = NG::ConvertToTouchEvent(info.GetPointerEvent());
@@ -250,8 +252,8 @@ void ConvertIMMEventToTouchEvent(GestureEvent& info, ArkUITouchEvent& touchEvent
         touchEvent.actionTouchPoint.screenY = touchEvent.touchPointes[0].screenY;
         touchEvent.actionTouchPoint.toolType = touchEvent.touchPointes[0].toolType;
     }
-    touchEvent.touchPointSize = tempTouchEvent.pointers.size() < MAX_POINTS ?
-    tempTouchEvent.pointers.size() : MAX_POINTS;
+    touchEvent.touchPointSize =
+        tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
 }
 
 void GetGestureEvent(ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& info)
@@ -270,8 +272,8 @@ void GetGestureEvent(ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& info)
     ret.source = static_cast<int32_t>(info.GetSourceDevice());
 }
 
-void GetBaseGestureEvent(ArkUIAPIEventGestureAsyncEvent* ret, ArkUITouchEvent& rawInputEvent,
-    const std::shared_ptr<BaseGestureEvent>& info)
+void GetBaseGestureEvent(
+    ArkUIAPIEventGestureAsyncEvent* ret, ArkUITouchEvent& rawInputEvent, const std::shared_ptr<BaseGestureEvent>& info)
 {
     rawInputEvent.sourceType = static_cast<ArkUI_Int32>(info->GetSourceDevice());
     rawInputEvent.timeStamp = info->GetTimeStamp().time_since_epoch().count();
@@ -297,8 +299,8 @@ void GetBaseGestureEvent(ArkUIAPIEventGestureAsyncEvent* ret, ArkUITouchEvent& r
     ret->rawPointerEvent = &rawInputEvent;
 }
 
-void GetUniqueGestureEvent(ArkUIAPIEventGestureAsyncEvent* ret, GestureTypeName typeName,
-    const std::shared_ptr<BaseGestureEvent>& info)
+void GetUniqueGestureEvent(
+    ArkUIAPIEventGestureAsyncEvent* ret, GestureTypeName typeName, const std::shared_ptr<BaseGestureEvent>& info)
 {
     switch (typeName) {
         case OHOS::Ace::GestureTypeName::LONG_PRESS_GESTURE: {
@@ -438,14 +440,13 @@ void addGestureToNode(ArkUINodeHandle node, ArkUIGesture* gesture, ArkUI_Int32 p
 
     GesturePriority priority = GesturePriority::Low;
     if (priorityNum > static_cast<int32_t>(GesturePriority::Begin) &&
-            priorityNum < static_cast<int32_t>(GesturePriority::End)) {
+        priorityNum < static_cast<int32_t>(GesturePriority::End)) {
         priority = static_cast<GesturePriority>(priorityNum);
     }
     gesturePtr->SetPriority(priority);
 
     GestureMask gestureMask = GestureMask::Normal;
-    if (mask > static_cast<int32_t>(GestureMask::Begin) &&
-        mask < static_cast<int32_t>(GestureMask::End)) {
+    if (mask > static_cast<int32_t>(GestureMask::Begin) && mask < static_cast<int32_t>(GestureMask::End)) {
         gestureMask = static_cast<GestureMask>(mask);
     }
     gesturePtr->SetGestureMask(gestureMask);
@@ -462,14 +463,13 @@ void addGestureToNodeWithRefCountDecrease(
 
     GesturePriority priority = GesturePriority::Low;
     if (priorityNum > static_cast<int32_t>(GesturePriority::Begin) &&
-            priorityNum < static_cast<int32_t>(GesturePriority::End)) {
+        priorityNum < static_cast<int32_t>(GesturePriority::End)) {
         priority = static_cast<GesturePriority>(priorityNum);
     }
     gesturePtr->SetPriority(priority);
 
     GestureMask gestureMask = GestureMask::Normal;
-    if (mask > static_cast<int32_t>(GestureMask::Begin) &&
-        mask < static_cast<int32_t>(GestureMask::End)) {
+    if (mask > static_cast<int32_t>(GestureMask::Begin) && mask < static_cast<int32_t>(GestureMask::End)) {
         gestureMask = static_cast<GestureMask>(mask);
     }
     gesturePtr->SetGestureMask(gestureMask);
@@ -505,9 +505,10 @@ void setGestureInterrupterToNode(
     ArkUINodeHandle node, ArkUI_Int32 (*interrupter)(ArkUIGestureInterruptInfo* interrupterInfo))
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    auto onGestureRecognizerJudgeBegin = [frameNode, interrupter](const std::shared_ptr<BaseGestureEvent>& info,
-                                   const RefPtr<NG::NGGestureRecognizer>& current,
-                                   const std::list<RefPtr<NG::NGGestureRecognizer>>& others) -> GestureJudgeResult {
+    auto onGestureRecognizerJudgeBegin =
+        [frameNode, interrupter](const std::shared_ptr<BaseGestureEvent>& info,
+            const RefPtr<NG::NGGestureRecognizer>& current,
+            const std::list<RefPtr<NG::NGGestureRecognizer>>& others) -> GestureJudgeResult {
         ArkUIAPIEventGestureAsyncEvent gestureEvent;
         ArkUITouchEvent rawInputEvent;
         GetBaseGestureEvent(&gestureEvent, rawInputEvent, info);
@@ -524,7 +525,7 @@ void setGestureInterrupterToNode(
         auto count = static_cast<int32_t>(others.size());
         ArkUIGestureRecognizer** othersRecognizer = nullptr;
         if (count > 0) {
-            othersRecognizer = new ArkUIGestureRecognizer* [count];
+            othersRecognizer = new ArkUIGestureRecognizer*[count];
         }
         int32_t index = 0;
         for (const auto& item : others) {
@@ -533,8 +534,7 @@ void setGestureInterrupterToNode(
         }
         interruptInfo.responseLinkRecognizer = othersRecognizer;
         interruptInfo.count = count;
-        ArkUI_UIInputEvent inputEvent { ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID,
-            &rawInputEvent };
+        ArkUI_UIInputEvent inputEvent { ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID, &rawInputEvent };
         ArkUIGestureEvent arkUIGestureEvent { gestureEvent, nullptr };
         interruptInfo.inputEvent = &inputEvent;
         interruptInfo.gestureEvent = &arkUIGestureEvent;
@@ -556,7 +556,7 @@ ArkUI_Int32 setInnerGestureParallelTo(ArkUINodeHandle node, void* userData,
         auto count = static_cast<int32_t>(others.size());
         ArkUIGestureRecognizer** othersArkUIGestureRecognizer = nullptr;
         if (count > 0) {
-            othersArkUIGestureRecognizer = new ArkUIGestureRecognizer* [count];
+            othersArkUIGestureRecognizer = new ArkUIGestureRecognizer*[count];
         }
         for (auto index = 0; index < count; index++) {
             othersArkUIGestureRecognizer[index] = NodeModifier::CreateGestureRecognizer(others[index]);
@@ -777,7 +777,7 @@ const ArkUIGestureModifier* GetGestureModifier()
         setArkUIGestureRecognizerDisposeNotify,
         addGestureToGestureGroupWithRefCountDecrease,
         addGestureToNodeWithRefCountDecrease,
-        };
+    };
     return &modifier;
 }
 
@@ -826,9 +826,7 @@ ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecogn
         arkUIGestureRecognizer->targetInfo.uiNode = reinterpret_cast<void*>(AceType::RawPtr(attachNode));
     }
     gestureInfo->SetIsCapi(arkUIGestureRecognizer->capi);
-    gestureInfo->SetDisposeJSRecognizerInfoFunc([arkUIGestureRecognizer]() {
-        delete arkUIGestureRecognizer;
-    });
+    gestureInfo->SetDisposeJSRecognizerInfoFunc([arkUIGestureRecognizer]() { delete arkUIGestureRecognizer; });
     return arkUIGestureRecognizer;
 }
 } // namespace NodeModifier

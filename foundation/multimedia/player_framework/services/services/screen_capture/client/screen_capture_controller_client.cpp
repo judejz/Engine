@@ -14,55 +14,58 @@
  */
 
 #include "screen_capture_controller_client.h"
-#include "media_log.h"
 #include "media_errors.h"
+#include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {
+    LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerClient"};
 }
 
 namespace OHOS {
 namespace Media {
 
-std::shared_ptr<ScreenCaptureControllerClient> ScreenCaptureControllerClient::Create(
+std::shared_ptr<ScreenCaptureControllerClient>
+ScreenCaptureControllerClient::Create(
+    const sptr<IStandardScreenCaptureController> &ipcProxy) {
+  MEDIA_LOGI("ScreenCaptureControllerClient::Create() start");
+  std::shared_ptr<ScreenCaptureControllerClient> client =
+      std::make_shared<ScreenCaptureControllerClient>(ipcProxy);
+
+  CHECK_AND_RETURN_RET_LOG(client != nullptr, nullptr,
+                           "failed to new Screen Capture Controller");
+
+  return client;
+}
+
+ScreenCaptureControllerClient::ScreenCaptureControllerClient(
     const sptr<IStandardScreenCaptureController> &ipcProxy)
-{
-    MEDIA_LOGI("ScreenCaptureControllerClient::Create() start");
-    std::shared_ptr<ScreenCaptureControllerClient> client =
-        std::make_shared<ScreenCaptureControllerClient>(ipcProxy);
-
-    CHECK_AND_RETURN_RET_LOG(client != nullptr, nullptr, "failed to new Screen Capture Controller");
-
-    return client;
+    : screenCaptureControllerProxy_(ipcProxy) {
+  MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-ScreenCaptureControllerClient::ScreenCaptureControllerClient(const sptr<IStandardScreenCaptureController> &ipcProxy)
-    : screenCaptureControllerProxy_(ipcProxy)
-{
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+ScreenCaptureControllerClient::~ScreenCaptureControllerClient() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (screenCaptureControllerProxy_ != nullptr) {
+    (void)screenCaptureControllerProxy_->DestroyStub();
+  }
+  MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-ScreenCaptureControllerClient::~ScreenCaptureControllerClient()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    if (screenCaptureControllerProxy_ != nullptr) {
-        (void)screenCaptureControllerProxy_->DestroyStub();
-    }
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+void ScreenCaptureControllerClient::MediaServerDied() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  screenCaptureControllerProxy_ = nullptr;
 }
 
-void ScreenCaptureControllerClient::MediaServerDied()
-{
-    std::lock_guard<std::mutex> lock(mutex_);
-    screenCaptureControllerProxy_ = nullptr;
-}
-
-int32_t ScreenCaptureControllerClient::ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice)
-{
-    MEDIA_LOGI("ScreenCaptureControllerClient::ReportAVScreenCaptureUserChoice start");
-    std::lock_guard<std::mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerProxy_ != nullptr, MSERR_NO_MEMORY, "proxy does not exist.");
-    return screenCaptureControllerProxy_->ReportAVScreenCaptureUserChoice(sessionId, choice);
+int32_t ScreenCaptureControllerClient::ReportAVScreenCaptureUserChoice(
+    int32_t sessionId, std::string choice) {
+  MEDIA_LOGI(
+      "ScreenCaptureControllerClient::ReportAVScreenCaptureUserChoice start");
+  std::lock_guard<std::mutex> lock(mutex_);
+  CHECK_AND_RETURN_RET_LOG(screenCaptureControllerProxy_ != nullptr,
+                           MSERR_NO_MEMORY, "proxy does not exist.");
+  return screenCaptureControllerProxy_->ReportAVScreenCaptureUserChoice(
+      sessionId, choice);
 }
 
 } // namespace Media

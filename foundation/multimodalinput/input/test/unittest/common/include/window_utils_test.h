@@ -24,33 +24,35 @@ namespace OHOS {
 namespace MMI {
 class WindowUtilsTest {
 public:
-    WindowUtilsTest() = default;
-    virtual ~WindowUtilsTest();
-    DISALLOW_COPY_AND_MOVE(WindowUtilsTest);
-    static std::shared_ptr<WindowUtilsTest> GetInstance();
+  WindowUtilsTest() = default;
+  virtual ~WindowUtilsTest();
+  DISALLOW_COPY_AND_MOVE(WindowUtilsTest);
+  static std::shared_ptr<WindowUtilsTest> GetInstance();
+
 public:
-    bool DrawTestWindow();
-    void ClearTestWindow();
-    sptr<Rosen::Window>& GetWindow();
-    uint32_t GetWindowId();
+  bool DrawTestWindow();
+  void ClearTestWindow();
+  sptr<Rosen::Window> &GetWindow();
+  uint32_t GetWindowId();
 
 private:
-    struct TestWindowInfo {
-        std::string name;
-        Rosen::Rect rect;
-        Rosen::WindowType type;
-        Rosen::WindowMode mode;
-        bool needAvoid { false };
-        bool parentLimit { false };
-        uint32_t parentId;
-        bool focusable_ { true };
-        Rosen::Orientation orientation_ { Rosen::Orientation::UNSPECIFIED };
-    };
-    void CreateSmoothWindow();
-    sptr<Rosen::Window> CreateWindow(const TestWindowInfo& info);
+  struct TestWindowInfo {
+    std::string name;
+    Rosen::Rect rect;
+    Rosen::WindowType type;
+    Rosen::WindowMode mode;
+    bool needAvoid{false};
+    bool parentLimit{false};
+    uint32_t parentId;
+    bool focusable_{true};
+    Rosen::Orientation orientation_{Rosen::Orientation::UNSPECIFIED};
+  };
+  void CreateSmoothWindow();
+  sptr<Rosen::Window> CreateWindow(const TestWindowInfo &info);
+
 private:
-    sptr<Rosen::Window> testWindow_ { nullptr };
-    static inline std::shared_ptr<WindowUtilsTest> windowUtils_ { nullptr };
+  sptr<Rosen::Window> testWindow_{nullptr};
+  static inline std::shared_ptr<WindowUtilsTest> windowUtils_{nullptr};
 };
 } // namespace MMI
 } // namespace OHOS

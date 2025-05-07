@@ -16,8 +16,8 @@
 #ifndef OHOS_ACE_FRAMEWORK_CJ_NATIVE_VIEW_FFI_H
 #define OHOS_ACE_FRAMEWORK_CJ_NATIVE_VIEW_FFI_H
 
-#include <cstdio>
 #include <cstdint>
+#include <cstdio>
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"

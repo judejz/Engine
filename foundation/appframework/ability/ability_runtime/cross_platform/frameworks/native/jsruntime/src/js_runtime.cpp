@@ -89,11 +89,11 @@ public:
         HILOG_INFO("LoadJsModule moduleName_ %{public}s", moduleName_.c_str());
         panda::JSNApi::SetAssetPath(vm_, assetPath);
         panda::JSNApi::SetModuleName(vm_, moduleName_);
-        
+
         NativeEngine* engine = reinterpret_cast<NativeEngine*>(env_);
         bool result = engine->RunScriptBuffer(path.c_str(), buffer, false) != nullptr;
         env_ = reinterpret_cast<napi_env>(engine);
-        
+
         if (!result) {
             HILOG_ERROR("RunScriptBuffer failed path: %{public}s", path.c_str());
             return nullptr;
@@ -141,8 +141,8 @@ private:
         if (vm_ == nullptr) {
             return false;
         }
-        env_ =  reinterpret_cast<napi_env>(new ArkNativeEngine(vm_, static_cast<JsRuntime*>(this)));
-        
+        env_ = reinterpret_cast<napi_env>(new ArkNativeEngine(vm_, static_cast<JsRuntime*>(this)));
+
 #ifdef ANDROID_PLATFORM
         std::vector<std::string> paths;
         if (!options.appLibPath.empty()) {
@@ -272,12 +272,12 @@ std::unique_ptr<NativeReference> JsRuntime::LoadSystemModuleByEngine(
     napi_get_global(env, &globalObj);
     napi_value propertyValue = nullptr;
     napi_get_named_property(env, globalObj, "requireNapi", &propertyValue);
-    
+
     std::unique_ptr<NativeReference> methodRequireNapiRef_;
     napi_ref tmpRef = nullptr;
     napi_create_reference(env, propertyValue, 1, &tmpRef);
     methodRequireNapiRef_.reset(reinterpret_cast<NativeReference*>(tmpRef));
-    
+
     if (!methodRequireNapiRef_) {
         HILOG_ERROR("Failed to create reference for global.requireNapi");
         return nullptr;
@@ -316,9 +316,7 @@ bool JsRuntime::Initialize(const Options& options)
     // Simple hook function 'isSystemplugin'
     const char* moduleName = "JsRuntime";
     BindNativeFunction(env_, globalObj, "isSystemplugin", moduleName,
-        [](napi_env env_, napi_callback_info cbinfo) -> napi_value {
-            return CreateJsUndefined(env_);
-        });
+        [](napi_env env_, napi_callback_info cbinfo) -> napi_value { return CreateJsUndefined(env_); });
 
     napi_value propertyValue = nullptr;
     napi_get_named_property(env_, globalObj, "requireNapi", &propertyValue);
@@ -368,7 +366,7 @@ void JsRuntime::Deinitialize()
     }
 
     methodRequireNapiRef_.reset();
-    
+
     uv_loop_s* uvLoop = nullptr;
     napi_get_uv_event_loop(env_, &uvLoop);
     auto fd = uvLoop != nullptr ? uv_backend_fd(uvLoop) : -1;
@@ -387,16 +385,16 @@ napi_value JsRuntime::LoadJsBundle(const std::string& path, std::vector<uint8_t>
     napi_value exports = nullptr;
     napi_create_object(env_, &exports);
     napi_set_named_property(env_, globalObj, "exports", exports);
-    
+
     NativeEngine* engine = reinterpret_cast<NativeEngine*>(env_);
     bool result = engine->RunScriptBuffer(path.c_str(), buffer, isBundle_) != nullptr;
     env_ = reinterpret_cast<napi_env>(engine);
-    
+
     if (!result) {
         HILOG_ERROR("RunScriptBuffer failed path: %{public}s", path.c_str());
         return nullptr;
     }
-    
+
     napi_value exportsObj = nullptr;
     napi_get_named_property(env_, globalObj, "exports", &exportsObj);
     if (exportsObj == nullptr) {
@@ -531,10 +529,10 @@ void JsRuntime::StartDebugMode(bool needBreakPoint)
 bool JsRuntime::StartDebugMode(
     const std::string& bundleName, bool needBreakPoint, uint32_t instanceId, const DebuggerPostTask& debuggerPostTask)
 {
-// #ifdef DEBUG_MODE
-//     ConnectServerManager::Get().StartConnectServer(bundleName);
-//     ConnectServerManager::Get().AddInstance(instanceId);
-// #endif
+    // #ifdef DEBUG_MODE
+    //     ConnectServerManager::Get().StartConnectServer(bundleName);
+    //     ConnectServerManager::Get().AddInstance(instanceId);
+    // #endif
     StartDebuggerInWorkerModule();
     return true;
 }

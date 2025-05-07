@@ -84,27 +84,23 @@ void RosenUniversalPainter::DrawRRectBackground(
 
     auto paintRect = paintRRect.GetRect();
     auto corner = paintRRect.GetCorner();
-    RSRect rect = RSRect(paintRect.Left(), paintRect.Top(),
-        paintRect.Width() + paintRect.Left(), paintRect.Height() + paintRect.Top());
+    RSRect rect = RSRect(
+        paintRect.Left(), paintRect.Top(), paintRect.Width() + paintRect.Left(), paintRect.Height() + paintRect.Top());
     std::vector<RSPoint> fRadii;
-    fRadii.push_back(RSPoint(
-        static_cast<RSScalar>(
-            std::max(RosenUniversalPainter::NormalizeToPx(corner.topLeftRadius.GetX(), dipScale), 0.0)),
+    fRadii.push_back(RSPoint(static_cast<RSScalar>(std::max(
+                                 RosenUniversalPainter::NormalizeToPx(corner.topLeftRadius.GetX(), dipScale), 0.0)),
         static_cast<RSScalar>(
             std::max(RosenUniversalPainter::NormalizeToPx(corner.topLeftRadius.GetY(), dipScale), 0.0))));
-    fRadii.push_back(RSPoint(
-        static_cast<RSScalar>(
-            std::max(RosenUniversalPainter::NormalizeToPx(corner.topRightRadius.GetX(), dipScale), 0.0)),
+    fRadii.push_back(RSPoint(static_cast<RSScalar>(std::max(
+                                 RosenUniversalPainter::NormalizeToPx(corner.topRightRadius.GetX(), dipScale), 0.0)),
         static_cast<RSScalar>(
             std::max(RosenUniversalPainter::NormalizeToPx(corner.topRightRadius.GetY(), dipScale), 0.0))));
-    fRadii.push_back(RSPoint(
-        static_cast<RSScalar>(
-            std::max(RosenUniversalPainter::NormalizeToPx(corner.bottomRightRadius.GetX(), dipScale), 0.0)),
+    fRadii.push_back(RSPoint(static_cast<RSScalar>(std::max(
+                                 RosenUniversalPainter::NormalizeToPx(corner.bottomRightRadius.GetX(), dipScale), 0.0)),
         static_cast<RSScalar>(
             std::max(RosenUniversalPainter::NormalizeToPx(corner.bottomRightRadius.GetY(), dipScale), 0.0))));
-    fRadii.push_back(RSPoint(
-        static_cast<RSScalar>(
-            std::max(RosenUniversalPainter::NormalizeToPx(corner.bottomLeftRadius.GetX(), dipScale), 0.0)),
+    fRadii.push_back(RSPoint(static_cast<RSScalar>(std::max(
+                                 RosenUniversalPainter::NormalizeToPx(corner.bottomLeftRadius.GetX(), dipScale), 0.0)),
         static_cast<RSScalar>(
             std::max(RosenUniversalPainter::NormalizeToPx(corner.bottomLeftRadius.GetY(), dipScale), 0.0))));
     RSRoundRect roundRect = RSRoundRect(rect, fRadii);

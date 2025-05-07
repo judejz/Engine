@@ -27,60 +27,67 @@ namespace Media {
 namespace Pipeline {
 class AudioEncoderFilter : public CodecFilterBase {
 public:
-    explicit AudioEncoderFilter(const std::string& name);
-    ~AudioEncoderFilter() override;
+  explicit AudioEncoderFilter(const std::string &name);
+  ~AudioEncoderFilter() override;
 
-    virtual ErrorCode SetAudioEncoder(int32_t sourceId, std::shared_ptr<Plugin::Meta> encoderMeta);
+  virtual ErrorCode SetAudioEncoder(int32_t sourceId,
+                                    std::shared_ptr<Plugin::Meta> encoderMeta);
 
-    ErrorCode Start() override;
+  ErrorCode Start() override;
 
-    ErrorCode Stop() override;
+  ErrorCode Stop() override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    uint32_t CalculateBufferSize(const std::shared_ptr<const Plugin::Meta>& meta) override;
+  uint32_t
+  CalculateBufferSize(const std::shared_ptr<const Plugin::Meta> &meta) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    /**
-     *
-     * @param inPort
-     * @param buffer
-     * @param offset always ignore this parameter
-     * @return
-     */
-    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
-
-private:
-    ErrorCode ConfigureToStartPluginLocked(const std::shared_ptr<const Plugin::Meta>& meta) override;
-
-    ErrorCode HandleFrame(const std::shared_ptr<AVBuffer>& buffer);
-
-    ErrorCode FinishFrame();
-
-    ErrorCode Release();
-
-    void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer>& input) override;
-
-    void OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer>& output) override;
+  /**
+   *
+   * @param inPort
+   * @param buffer
+   * @param offset always ignore this parameter
+   * @return
+   */
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
 private:
-    std::shared_ptr<BufferPool<AVBuffer>> outBufferPool_ {};
-    Capability capNegWithDownstream_;
-    Capability capNegWithUpstream_;
-    size_t frameSize_ {0};
-    std::string mime_;
-    std::shared_ptr<Plugin::Meta> encoderMeta_ {nullptr};
-    std::unique_ptr<RingBuffer> rb_ {};
-    AVBufferPtr cacheBuffer_ {nullptr};
+  ErrorCode ConfigureToStartPluginLocked(
+      const std::shared_ptr<const Plugin::Meta> &meta) override;
+
+  ErrorCode HandleFrame(const std::shared_ptr<AVBuffer> &buffer);
+
+  ErrorCode FinishFrame();
+
+  ErrorCode Release();
+
+  void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer> &input) override;
+
+  void
+  OnOutputBufferDone(const std::shared_ptr<Plugin::Buffer> &output) override;
+
+private:
+  std::shared_ptr<BufferPool<AVBuffer>> outBufferPool_{};
+  Capability capNegWithDownstream_;
+  Capability capNegWithUpstream_;
+  size_t frameSize_{0};
+  std::string mime_;
+  std::shared_ptr<Plugin::Meta> encoderMeta_{nullptr};
+  std::unique_ptr<RingBuffer> rb_{};
+  AVBufferPtr cacheBuffer_{nullptr};
 };
-} // OHOS
-} // Media
-} // Pipeline
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // HISTREAMER_PIPELINE_FILTER_AUDIO_ENCODER_H

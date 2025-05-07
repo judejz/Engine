@@ -48,20 +48,12 @@ struct SelectHandlePaintInfo {
 
     SelectHandlePaintInfo operator-(const OffsetF& offset) const
     {
-        return {
-            .startPoint = startPoint - offset,
-            .endPoint = endPoint - offset,
-            .width = width
-        };
+        return { .startPoint = startPoint - offset, .endPoint = endPoint - offset, .width = width };
     }
 
     SelectHandlePaintInfo operator+(const OffsetF& offset) const
     {
-        return {
-            .startPoint = startPoint + offset,
-            .endPoint = endPoint + offset,
-            .width = width
-        };
+        return { .startPoint = startPoint + offset, .endPoint = endPoint + offset, .width = width };
     }
 
     bool operator==(const SelectHandlePaintInfo& info) const
@@ -235,13 +227,9 @@ struct CallerFrameNodeInfo {
     OffsetF paintOffset;
 };
 
-enum class SelectOverlayMode {
-    ALL, MENU_ONLY, HANDLE_ONLY
-};
+enum class SelectOverlayMode { ALL, MENU_ONLY, HANDLE_ONLY };
 
-enum class HandleLevelMode {
-    OVERLAY, EMBED
-};
+enum class HandleLevelMode { OVERLAY, EMBED };
 
 struct SelectOverlayInfo {
     WeakPtr<Pattern> pattern;

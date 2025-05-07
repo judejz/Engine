@@ -28,30 +28,29 @@ using namespace testing::ext;
 
 class SecureDataTest : public testing::Test {
 public:
-    static void SetUpTestCase() {}
+  static void SetUpTestCase() {}
 
-    static void TearDownTestCase() {}
+  static void TearDownTestCase() {}
 
-    virtual void SetUp() {}
+  virtual void SetUp() {}
 
-    virtual void TearDown() {}
+  virtual void TearDown() {}
 };
 
-HWTEST_F(SecureDataTest, stringData, TestSize.Level2)
-{
-    std::string testString = "Secure Data string Test";
-    SecureData structureData(testString);
-    EXPECT_STREQ(structureData.Data(), "Secure Data string Test");
+HWTEST_F(SecureDataTest, stringData, TestSize.Level2) {
+  std::string testString = "Secure Data string Test";
+  SecureData structureData(testString);
+  EXPECT_STREQ(structureData.Data(), "Secure Data string Test");
 
-    SecureData copyData = structureData;
-    EXPECT_STREQ(copyData.Data(), "Secure Data string Test");
+  SecureData copyData = structureData;
+  EXPECT_STREQ(copyData.Data(), "Secure Data string Test");
 
-    SecureData equalData;
-    equalData = structureData;
-    EXPECT_STREQ(equalData.Data(), "Secure Data string Test");
+  SecureData equalData;
+  equalData = structureData;
+  EXPECT_STREQ(equalData.Data(), "Secure Data string Test");
 
-    SecureData defaultData;
-    EXPECT_EQ(defaultData.Length(), 0);
+  SecureData defaultData;
+  EXPECT_EQ(defaultData.Length(), 0);
 }
 } // namespace TlsSocket
 } // namespace NetStack

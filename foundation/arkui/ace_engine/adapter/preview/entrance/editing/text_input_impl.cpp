@@ -15,9 +15,9 @@
 
 #include "adapter/preview/entrance/editing/text_input_impl.h"
 
-#include "base/log/log.h"
 #include "adapter/preview/entrance/editing/text_input_client_mgr.h"
 #include "adapter/preview/entrance/editing/text_input_connection_impl.h"
+#include "base/log/log.h"
 
 namespace OHOS::Ace::Platform {
 
@@ -26,10 +26,8 @@ RefPtr<TextInputConnection> TextInputImpl::Attach(const WeakPtr<TextInputClient>
 {
     auto connection = AceType::MakeRefPtr<TextInputConnectionImpl>(client, taskExecutor);
     TextInputClientMgr::GetInstance().SetCurrentConnection(connection);
-    taskExecutor->PostTask(
-        [clientId = connection->GetClientId(), config, instanceId] {
-            TextInputClientMgr::GetInstance().SetClientId(clientId);
-        },
+    taskExecutor->PostTask([clientId = connection->GetClientId(), config,
+                               instanceId] { TextInputClientMgr::GetInstance().SetClientId(clientId); },
         TaskExecutor::TaskType::PLATFORM, "ArkUITextEditingSetClientId");
     return connection;
 }

@@ -16,10 +16,9 @@
 #include "render/rs_path.h"
 
 #include "draw/path.h"
+#include "platform/common/rs_log.h"
 #include "utils/matrix.h"
 #include "utils/scalar.h"
-
-#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {

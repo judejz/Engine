@@ -21,7 +21,6 @@
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 
-
 namespace OHOS {
 namespace Rosen {
 
@@ -45,8 +44,8 @@ bool HpsBlurFilter::ApplyHpsBlur(Drawing::Canvas& canvas, const std::shared_ptr<
         return false;
     }
     std::array<int, 2> dimension = canvas.CalcHpsBluredImageDimension(param); // There are 2 variables
-    if (dimension[0] <= 0 || dimension[1] <= 0 || dimension[0] >= static_cast<int>(MAX_SURFACE_SIZE)
-        || dimension[1] >= static_cast<int>(MAX_SURFACE_SIZE)) {
+    if (dimension[0] <= 0 || dimension[1] <= 0 || dimension[0] >= static_cast<int>(MAX_SURFACE_SIZE) ||
+        dimension[1] >= static_cast<int>(MAX_SURFACE_SIZE)) {
         ROSEN_LOGD("HpsBlurFilter::ApplyHpsBlur CalcHpsBluredImageDimension error");
         return false;
     }
@@ -59,9 +58,9 @@ bool HpsBlurFilter::ApplyHpsBlur(Drawing::Canvas& canvas, const std::shared_ptr<
     if (offscreenCanvas == nullptr) {
         return false;
     }
-    Drawing::Rect dimensionRect = {0, 0, dimension[0], dimension[1]};
-    auto offscreenHpsParam = Drawing::HpsBlurParameter(param.src, dimensionRect, param.sigma,
-        param.saturation, param.brightness);
+    Drawing::Rect dimensionRect = { 0, 0, dimension[0], dimension[1] };
+    auto offscreenHpsParam =
+        Drawing::HpsBlurParameter(param.src, dimensionRect, param.sigma, param.saturation, param.brightness);
     if (!offscreenCanvas->DrawBlurImage(*image, offscreenHpsParam)) {
         return false;
     }
@@ -72,10 +71,10 @@ bool HpsBlurFilter::ApplyHpsBlur(Drawing::Canvas& canvas, const std::shared_ptr<
     }
     auto dst = param.dst;
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    const auto blurMatrix = GetShaderTransform(dst, dst.GetWidth() / imageCache->GetWidth(),
-        dst.GetHeight() / imageCache->GetHeight());
-    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(*imageCache, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, blurMatrix);
+    const auto blurMatrix =
+        GetShaderTransform(dst, dst.GetWidth() / imageCache->GetWidth(), dst.GetHeight() / imageCache->GetHeight());
+    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(
+        *imageCache, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, blurMatrix);
     Drawing::Brush brush;
     brush.SetAlphaF(alpha);
     brush.SetShaderEffect(blurShader);

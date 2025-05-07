@@ -131,9 +131,7 @@ void ImageProvider::FailCallback(const std::string& key, const std::string& erro
             ctx->FailCallback(errorMsg);
         } else {
             // NOTE: contexts may belong to different arkui pipelines
-            auto notifyLoadFailTask = [ctx, errorMsg] {
-                ctx->FailCallback(errorMsg);
-            };
+            auto notifyLoadFailTask = [ctx, errorMsg] { ctx->FailCallback(errorMsg); };
 
             ImageUtils::PostToUI(std::move(notifyLoadFailTask), "ArkUIImageProviderFail", ctx->GetContainerId());
         }
@@ -155,9 +153,7 @@ void ImageProvider::SuccessCallback(
             ctx->SuccessCallback(canvasImage->Clone());
         } else {
             // NOTE: contexts may belong to different arkui pipelines
-            auto notifyLoadSuccess = [ctx, canvasImage] {
-                ctx->SuccessCallback(canvasImage->Clone());
-            };
+            auto notifyLoadSuccess = [ctx, canvasImage] { ctx->SuccessCallback(canvasImage->Clone()); };
             ImageUtils::PostToUI(std::move(notifyLoadSuccess), "ArkUIImageProviderSuccess", ctx->GetContainerId());
         }
     }
@@ -331,9 +327,8 @@ void ImageProvider::MakeCanvasImage(const RefPtr<ImageObject>& obj, const WeakPt
         std::scoped_lock<std::mutex> lock(taskMtx_);
         // wrap with [CancelableCallback] and record in [tasks_] map
         CancelableCallback<void()> task;
-        task.Reset([key, obj, size, imageDecoderOptions] {
-            MakeCanvasImageHelper(obj, size, key, imageDecoderOptions);
-        });
+        task.Reset(
+            [key, obj, size, imageDecoderOptions] { MakeCanvasImageHelper(obj, size, key, imageDecoderOptions); });
         tasks_[key].bgTask_ = task;
         auto ctx = ctxWp.Upgrade();
         CHECK_NULL_VOID(ctx);

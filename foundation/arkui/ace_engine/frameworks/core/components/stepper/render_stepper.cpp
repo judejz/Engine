@@ -97,10 +97,10 @@ void RenderStepper::Update(const RefPtr<Component>& component)
     finishEvent_ = AceAsyncEvent<void(const std::string&)>::Create(stepperComponent_->GetFinishEventId(), context_);
     skipEvent_ = AceAsyncEvent<void(const std::string&)>::Create(stepperComponent_->GetSkipEventId(), context_);
     changeEvent_ = AceAsyncEvent<void(const std::string&)>::Create(stepperComponent_->GetChangeEventId(), context_);
-    nextEvent_ = AceSyncEvent<void(const std::string&, std::string&)>::Create(
-        stepperComponent_->GetNextEventId(), context_);
-    backEvent_ = AceSyncEvent<void(const std::string&, std::string&)>::Create(
-        stepperComponent_->GetBackEventId(), context_);
+    nextEvent_ =
+        AceSyncEvent<void(const std::string&, std::string&)>::Create(stepperComponent_->GetNextEventId(), context_);
+    backEvent_ =
+        AceSyncEvent<void(const std::string&, std::string&)>::Create(stepperComponent_->GetBackEventId(), context_);
     if (!stepperAnimationController_ && totalItemCount_ >= LEAST_STEPPER_ITEM_COUNT) {
         stepperAnimationController_ = AceType::MakeRefPtr<StepperAnimationController>(GetContext());
         stepperAnimationController_->SetRenderStepper(AceType::WeakClaim(this));
@@ -244,8 +244,8 @@ void RenderStepper::InitButton(ControlPanelData& buttonData)
     }
 
     if (!buttonData.flexRender) {
-        auto row = AceType::MakeRefPtr<RowComponent>(FlexAlign::FLEX_START,
-            FlexAlign::CENTER, std::list<RefPtr<Component>>());
+        auto row =
+            AceType::MakeRefPtr<RowComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, std::list<RefPtr<Component>>());
         row->SetMainAxisSize(MainAxisSize::MIN);
         buttonData.flexRender = AceType::DynamicCast<RenderFlex>(row->CreateRenderNode());
         buttonData.hotBoxRender->AddChild(buttonData.flexRender);
@@ -383,9 +383,9 @@ void RenderStepper::UpdateButtonStatus()
     } else {
         LoadDefaultButtonStatus(leftButtonData_, rightButtonData_);
     }
-    
-    UpdateRightButtonStatus(stepperLabels_[currentIndex_].initialStatus,
-        Localization::GetInstance()->GetEntryLetters("stepper.skip"));
+
+    UpdateRightButtonStatus(
+        stepperLabels_[currentIndex_].initialStatus, Localization::GetInstance()->GetEntryLetters("stepper.skip"));
 }
 
 void RenderStepper::UpdateRightButtonStatus(const std::string& status, const std::string& label)
@@ -411,33 +411,33 @@ void RenderStepper::LoadDefaultButtonStatus(ControlPanelData& buttonDataPrev, Co
         buttonDataPrev.buttonType = StepperButtonType::NONE;
         buttonDataNext.buttonType = StepperButtonType::TEXT;
         buttonDataNext.buttonStatus = StepperButtonStatus::NORMAL;
-        buttonDataNext.text = rightLabel.empty() ?
-            Localization::GetInstance()->GetEntryLetters("stepper.start") : rightLabel;
+        buttonDataNext.text =
+            rightLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.start") : rightLabel;
     } else if (totalItemCount_ > 1) {
         if (currentIndex_ == 0) {
             buttonDataPrev.buttonType = StepperButtonType::NONE;
             buttonDataNext.buttonType = StepperButtonType::TEXT_ARROW;
             buttonDataNext.buttonStatus = StepperButtonStatus::NORMAL;
-            buttonDataNext.text = rightLabel.empty() ?
-                Localization::GetInstance()->GetEntryLetters("stepper.next") : rightLabel;
+            buttonDataNext.text =
+                rightLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.next") : rightLabel;
         } else if (currentIndex_ == totalItemCount_ - 1) {
             buttonDataPrev.buttonType = StepperButtonType::TEXT_ARROW;
             buttonDataPrev.buttonStatus = StepperButtonStatus::NORMAL;
-            buttonDataPrev.text = leftLabel.empty() ?
-                Localization::GetInstance()->GetEntryLetters("stepper.back") : leftLabel;
+            buttonDataPrev.text =
+                leftLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.back") : leftLabel;
             buttonDataNext.buttonType = StepperButtonType::TEXT;
-            buttonDataNext.text = rightLabel.empty() ?
-                Localization::GetInstance()->GetEntryLetters("stepper.start") : rightLabel;
+            buttonDataNext.text =
+                rightLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.start") : rightLabel;
             buttonDataNext.buttonStatus = StepperButtonStatus::NORMAL;
         } else {
             buttonDataPrev.buttonType = StepperButtonType::TEXT_ARROW;
             buttonDataPrev.buttonStatus = StepperButtonStatus::NORMAL;
-            buttonDataPrev.text = leftLabel.empty() ?
-                Localization::GetInstance()->GetEntryLetters("stepper.back") : leftLabel;
+            buttonDataPrev.text =
+                leftLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.back") : leftLabel;
             buttonDataNext.buttonType = StepperButtonType::TEXT_ARROW;
             buttonDataNext.buttonStatus = StepperButtonStatus::NORMAL;
-            buttonDataNext.text = rightLabel.empty() ?
-                Localization::GetInstance()->GetEntryLetters("stepper.next") : rightLabel;
+            buttonDataNext.text =
+                rightLabel.empty() ? Localization::GetInstance()->GetEntryLetters("stepper.next") : rightLabel;
         }
     }
 }
@@ -520,8 +520,8 @@ void RenderStepper::LayoutButton(ControlPanelData& buttonData)
     if (buttonData.isLeft) {
         deltaX = defaultPaddingStart_ + controlMargin_;
     } else {
-        deltaX = maxSize.Width() - (defaultPaddingEnd_ + controlMargin_
-            + buttonData.displayRender->GetLayoutSize().Width());
+        deltaX =
+            maxSize.Width() - (defaultPaddingEnd_ + controlMargin_ + buttonData.displayRender->GetLayoutSize().Width());
     }
     auto deltaY = maxSize.Height() - controlMargin_ - buttonData.displayRender->GetLayoutSize().Height();
     buttonData.displayRender->SetPosition(Offset(deltaX, deltaY));
@@ -532,10 +532,10 @@ void RenderStepper::LayoutProgress()
     if (renderProgress_ && rightButtonData_.buttonStatus == StepperButtonStatus::WAITING) {
         renderProgress_->PerformLayout();
         Size maxSize = GetLayoutParam().GetMaxSize().IsInfinite() ? viewPort_ : GetLayoutParam().GetMaxSize();
-        auto deltaX = maxSize.Width() - (
-            defaultPaddingEnd_ + controlMargin_ + controlPadding_ + renderProgress_->GetLayoutSize().Width());
-        auto deltaY = maxSize.Height() - (
-            controlMargin_ + (buttonPressedHeight_ + renderProgress_->GetLayoutSize().Height()) / 2);
+        auto deltaX = maxSize.Width() - (defaultPaddingEnd_ + controlMargin_ + controlPadding_ +
+                                            renderProgress_->GetLayoutSize().Width());
+        auto deltaY = maxSize.Height() -
+                      (controlMargin_ + (buttonPressedHeight_ + renderProgress_->GetLayoutSize().Height()) / 2);
         renderProgress_->SetPosition(Offset(deltaX, deltaY));
     }
 }
@@ -587,10 +587,10 @@ void RenderStepper::FireChangedEvent(int32_t oldIndex, int32_t newIndex) const
 {
     if (changeEvent_) {
         std::string param = std::string("\"change\",{\"prevIndex\":")
-            .append(std::to_string(oldIndex))
-            .append(",\"index\":")
-            .append(std::to_string(newIndex))
-            .append("},null");
+                                .append(std::to_string(oldIndex))
+                                .append(",\"index\":")
+                                .append(std::to_string(newIndex))
+                                .append("},null");
         changeEvent_(param);
     }
     for (const auto& [first, second] : changeEndListeners_) {
@@ -608,10 +608,10 @@ void RenderStepper::FireNextEvent(int32_t currentIndex, int32_t& pendingIndex)
     if (nextEvent_) {
         std::string result;
         std::string param = std::string("\"next\",{\"index\":")
-            .append(std::to_string(currentIndex))
-            .append(",\"pendingIndex\":")
-            .append(std::to_string(pendingIndex))
-            .append("},");
+                                .append(std::to_string(currentIndex))
+                                .append(",\"pendingIndex\":")
+                                .append(std::to_string(pendingIndex))
+                                .append("},");
         nextEvent_(param, result);
         if (!result.empty() && isdigit(result[0])) {
             pendingIndex = StringUtils::StringToInt(result);
@@ -627,10 +627,10 @@ void RenderStepper::FireBackEvent(int32_t currentIndex, int32_t& pendingIndex)
     if (backEvent_) {
         std::string result;
         std::string param = std::string("\"back\",{\"index\":")
-            .append(std::to_string(currentIndex))
-            .append(",\"pendingIndex\":")
-            .append(std::to_string(pendingIndex))
-            .append("},");
+                                .append(std::to_string(currentIndex))
+                                .append(",\"pendingIndex\":")
+                                .append(std::to_string(pendingIndex))
+                                .append("},");
         backEvent_(param, result);
         if (!result.empty() && isdigit(result[0])) {
             pendingIndex = StringUtils::StringToInt(result);
@@ -1012,8 +1012,7 @@ void RenderStepper::UpdateButtonFocus(bool focus, bool isLeft)
         layoutSize -= Size(NormalizeToPx(STEPPER_FOCUS_DEL_SIZE), NormalizeToPx(STEPPER_FOCUS_DEL_SIZE));
         globalOffset += Offset(NormalizeToPx(STEPPER_FOCUS_DEL_OFFSET), NormalizeToPx(STEPPER_FOCUS_DEL_OFFSET));
         Radius radius = Radius(rrectRadius_) - Radius(NormalizeToPx(STEPPER_FOCUS_RADIUS_DEL_SIZE));
-        context->ShowFocusAnimation(RRect::MakeRRect(Rect(offset, layoutSize), radius),
-            focusColor_, globalOffset);
+        context->ShowFocusAnimation(RRect::MakeRRect(Rect(offset, layoutSize), radius), focusColor_, globalOffset);
     } else {
         context->CancelFocusAnimation();
     }

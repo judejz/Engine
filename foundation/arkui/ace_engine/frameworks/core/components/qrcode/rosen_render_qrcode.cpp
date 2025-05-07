@@ -65,14 +65,12 @@ void RosenRenderQrcode::DrawQRCode(
 
         skBitmap = ProcessQrcodeData(smallSquareWidth, qrCode);
         // draw without border around
-        canvas->drawImage(skBitmap.asImage(),
-            topLeft.GetX() + (size - smallSquareWidth) / 2.0,
+        canvas->drawImage(skBitmap.asImage(), topLeft.GetX() + (size - smallSquareWidth) / 2.0,
             topLeft.GetY() + (size - smallSquareWidth) / 2.0, SkSamplingOptions());
     }
 #else
     if (qrcode_->GetType() == QrcodeType::CIRCLE) {
-        RSRect clipRect = { topLeft.GetX(), topLeft.GetY(),
-            topLeft.GetX() + size, topLeft.GetY() + size };
+        RSRect clipRect = { topLeft.GetX(), topLeft.GetY(), topLeft.GetX() + size, topLeft.GetY() + size };
         auto clipLayer = RSRoundRect(clipRect, size / 2.0, size / 2.0);
         canvas->ClipRoundRect(clipLayer, RSClipOp::INTERSECT, true);
     }
@@ -124,8 +122,7 @@ SkBitmap RosenRenderQrcode::ProcessQrcodeData(int32_t width, const qrcodegen::Qr
 RSBitmap RosenRenderQrcode::ProcessQrcodeData(int32_t width, const qrcodegen::QrCode& qrCode)
 {
     // each block width may smaller the width / qrCode.getSize(), because of precision loss.
-    RSBitmapFormat format {RSColorType::COLORTYPE_RGBA_8888,
-        RSAlphaType::ALPHATYPE_OPAQUE};
+    RSBitmapFormat format { RSColorType::COLORTYPE_RGBA_8888, RSAlphaType::ALPHATYPE_OPAQUE };
     RSBitmap bitmap;
     if (!qrcode_) {
         return bitmap;

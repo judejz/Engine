@@ -27,11 +27,11 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/components_ng/pattern/picker/datepicker_accessibility_property.h"
 #include "core/components_ng/pattern/picker/datepicker_column_pattern.h"
+#include "core/components_ng/pattern/picker/datepicker_dialog_view.h"
 #include "core/components_ng/pattern/picker/datepicker_event_hub.h"
 #include "core/components_ng/pattern/picker/datepicker_layout_property.h"
 #include "core/components_ng/pattern/picker/datepicker_row_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
-#include "core/components_ng/pattern/picker/datepicker_dialog_view.h"
 
 namespace OHOS::Ace::NG {
 class InspectorFilter;
@@ -176,9 +176,9 @@ public:
     RefPtr<FrameNode> GetColumn(const int32_t& tag) const
     {
         auto iter = std::find_if(datePickerColumns_.begin(), datePickerColumns_.end(), [&tag](const auto& c) {
-                auto column = c.Upgrade();
-                return column && column->GetId() == tag;
-            });
+            auto column = c.Upgrade();
+            return column && column->GetId() == tag;
+        });
         return (iter == datePickerColumns_.end()) ? nullptr : (*iter).Upgrade();
     }
 
@@ -755,7 +755,7 @@ private:
     static std::unordered_map<uint32_t, std::string> solarDays_;   // solar day from 1 to 31, count is 31
     static std::unordered_map<uint32_t, std::string> lunarMonths_; // lunar month from 1 to 24, count is 24
     static std::unordered_map<uint32_t, std::string> lunarDays_;   // lunar day from 1 to 30, count is 30
-    static std::vector<std::string> tagOrder_;    // year month day tag order
+    static std::vector<std::string> tagOrder_;                     // year month day tag order
     static std::vector<std::string> localizedMonths_;
     WeakPtr<FrameNode> contentRowNode_;
     WeakPtr<FrameNode> buttonTitleNode_;

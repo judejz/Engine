@@ -39,12 +39,11 @@ public:
         std::map<std::string, NG::DialogTextEvent>& dialogEvent,
         std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent);
     static void SetSelected(const RefPtr<TextPickerPattern>& textPickerPattern, uint32_t value = 0);
-    static void SetSelectedValues(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const std::vector<uint32_t>& values);
-    static void SetValues(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const std::vector<std::string>& values);
-    static void SetRange(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const std::vector<NG::RangeContent>& value);
+    static void SetSelectedValues(
+        const RefPtr<TextPickerPattern>& textPickerPattern, const std::vector<uint32_t>& values);
+    static void SetValues(const RefPtr<TextPickerPattern>& textPickerPattern, const std::vector<std::string>& values);
+    static void SetRange(
+        const RefPtr<TextPickerPattern>& textPickerPattern, const std::vector<NG::RangeContent>& value);
     static void SetDialogChange(const RefPtr<FrameNode>& frameNode, DialogTextEvent&& onChange);
     static void SetDefaultPickerItemHeight(const Dimension& value);
     static void SetDialogAcceptEvent(const RefPtr<FrameNode>& frameNode, DialogTextEvent&& onChange);
@@ -52,12 +51,11 @@ public:
         const std::vector<ButtonInfo>& buttonInfos, std::map<std::string, NG::DialogTextEvent> dialogEvent,
         std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent, GestureEventFunc callback);
     static RefPtr<FrameNode> CreateAgingButtonNode(RefPtr<FrameNode>& textPickerNode,
-        const std::vector<ButtonInfo>& buttonInfos,
-        std::map<std::string, NG::DialogTextEvent> dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent>dialogCancelEvent,
-        std::map<std::string, NG::DialogGestureEvent>dialogMoveForwardEvent,
-        std::map<std::string, NG::DialogGestureEvent> dialogMoveBackwardEvent,
-        GestureEventFunc closeCallback, GestureEventFunc nextCallBack, GestureEventFunc previousCallBack);
+        const std::vector<ButtonInfo>& buttonInfos, std::map<std::string, NG::DialogTextEvent> dialogEvent,
+        std::map<std::string, NG::DialogGestureEvent> dialogCancelEvent,
+        std::map<std::string, NG::DialogGestureEvent> dialogMoveForwardEvent,
+        std::map<std::string, NG::DialogGestureEvent> dialogMoveBackwardEvent, GestureEventFunc closeCallback,
+        GestureEventFunc nextCallBack, GestureEventFunc previousCallBack);
     static RefPtr<FrameNode> CreateDividerNode(const RefPtr<FrameNode>& dateNode);
     static RefPtr<FrameNode> CreateConfirmNode(const RefPtr<FrameNode>& dateNode,
         const RefPtr<FrameNode>& textPickerNode, const std::vector<ButtonInfo>& buttonInfos, DialogEvent& acceptEvent);
@@ -72,29 +70,27 @@ private:
     static RefPtr<FrameNode> CreateStackNode(RefPtr<PickerTheme> pickerTheme);
     static RefPtr<FrameNode> CreateColumnNode();
     static RefPtr<FrameNode> CreateButtonNode();
-    static RefPtr<FrameNode> CreateColumnNode(uint32_t columnKind,
-        uint32_t showCount, RefPtr<PickerTheme> pickerTheme);
+    static RefPtr<FrameNode> CreateColumnNode(uint32_t columnKind, uint32_t showCount, RefPtr<PickerTheme> pickerTheme);
     static RefPtr<FrameNode> CreateIconItemNode(RefPtr<PickerTheme> pickerTheme);
     static RefPtr<FrameNode> CreateTextItemNode(RefPtr<PickerTheme> pickerTheme);
     static RefPtr<FrameNode> CreateMixtureItemNode(RefPtr<PickerTheme> pickerTheme);
-    static void SetTextProperties(const RefPtr<PickerTheme>& pickerTheme,
-        const PickerTextProperties& properties);
+    static void SetTextProperties(const RefPtr<PickerTheme>& pickerTheme, const PickerTextProperties& properties);
     static void OptionsCreateNode(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const TextPickerSettingData& settingData, const RefPtr<FrameNode>& textPickerNode,
-        uint32_t showCount, uint32_t columnCount, RefPtr<PickerTheme> pickerTheme);
+        const TextPickerSettingData& settingData, const RefPtr<FrameNode>& textPickerNode, uint32_t showCount,
+        uint32_t columnCount, RefPtr<PickerTheme> pickerTheme);
     static void OptionsShowInternal(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const TextPickerSettingData& settingData, const RefPtr<FrameNode>& textPickerNode,
-        uint32_t showCount, RefPtr<PickerTheme> pickerTheme);
+        const TextPickerSettingData& settingData, const RefPtr<FrameNode>& textPickerNode, uint32_t showCount,
+        RefPtr<PickerTheme> pickerTheme);
     static void InitOnKeyEvent(const RefPtr<FocusHub>& focusHub);
     static bool OnKeyEvent(const KeyEvent& event);
-    static void UpdateButtonConfirmLayoutProperty(const RefPtr<FrameNode>& buttonConfirmNode,
-        RefPtr<PickerTheme> pickerTheme);
-    static void UpdateButtonCancelLayoutProperty(const RefPtr<FrameNode>& buttonCancelNode,
-        const RefPtr<PipelineContext>& pipeline);
-    static void UpdateButtonForwardLayoutProperty(const RefPtr<FrameNode>& buttonCancelNode,
-        const RefPtr<PipelineContext>& pipeline);
-    static void UpdateButtonBackwardLayoutProperty(const RefPtr<FrameNode>& buttonCancelNode,
-        const RefPtr<PipelineContext>& pipeline);
+    static void UpdateButtonConfirmLayoutProperty(
+        const RefPtr<FrameNode>& buttonConfirmNode, RefPtr<PickerTheme> pickerTheme);
+    static void UpdateButtonCancelLayoutProperty(
+        const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<PipelineContext>& pipeline);
+    static void UpdateButtonForwardLayoutProperty(
+        const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<PipelineContext>& pipeline);
+    static void UpdateButtonBackwardLayoutProperty(
+        const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<PipelineContext>& pipeline);
     static void UpdateConfirmButtonTextLayoutProperty(
         const RefPtr<FrameNode>& textConfirmNode, const RefPtr<PickerTheme>& pickerTheme);
     static void UpdateCancelButtonTextLayoutProperty(
@@ -116,42 +112,40 @@ private:
     static void UpdateButtonStyleAndRole(const std::vector<ButtonInfo>& buttonInfos, size_t index,
         const RefPtr<ButtonLayoutProperty>& buttonLayoutProperty, const RefPtr<RenderContext>& buttonRenderContext,
         const RefPtr<ButtonTheme>& buttonTheme);
-    static void UpdateButtonDefaultFocus(const std::vector<ButtonInfo>& buttonInfos,
-        const RefPtr<FrameNode>& buttonNode, bool isConfirm);
+    static void UpdateButtonDefaultFocus(
+        const std::vector<ButtonInfo>& buttonInfos, const RefPtr<FrameNode>& buttonNode, bool isConfirm);
     static void SetDialogNodePageActive(RefPtr<FrameNode>& contentRow, RefPtr<FrameNode>& textPickerNode,
         const uint32_t& dialogNodePage, const uint32_t& showCount);
     static RefPtr<FrameNode> SeparatedOptionsShow(RefPtr<FrameNode>& contentColumn, RefPtr<FrameNode>& textPickerNode,
-        const std::vector<ButtonInfo>& buttonInfos,
-        const TextPickerSettingData& settingData,
+        const std::vector<ButtonInfo>& buttonInfos, const TextPickerSettingData& settingData,
         std::map<std::string, NG::DialogTextEvent>& dialogEvent,
-        std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent,
-        const float& scale, GestureEventFunc closeCallBack, RefPtr<FrameNode>& dialogNode);
-    static void SetDialogButtonActive(RefPtr<FrameNode>& contentColumn,
-        const uint32_t& dialogNodePage, const uint32_t& columnCount);
+        std::map<std::string, NG::DialogGestureEvent>& dialogCancelEvent, const float& scale,
+        GestureEventFunc closeCallBack, RefPtr<FrameNode>& dialogNode);
+    static void SetDialogButtonActive(
+        RefPtr<FrameNode>& contentColumn, const uint32_t& dialogNodePage, const uint32_t& columnCount);
     static void SetFirstDialogButtonActive(RefPtr<UINode>& contentRow);
     static void SetSecondDialogButtonActive(RefPtr<UINode>& contentRow);
     static void SetThirdDialogButtonActive(RefPtr<UINode>& contentRow);
-    static std::function<void()> CloseDiaglogEvent(const RefPtr<TextPickerPattern>& textPickerPattern,
-        const RefPtr<FrameNode>& dialogNode);
+    static std::function<void()> CloseDiaglogEvent(
+        const RefPtr<TextPickerPattern>& textPickerPattern, const RefPtr<FrameNode>& dialogNode);
 
-    static void SetDividerNodeActive(RefPtr<UINode>& contentRow, bool firstDivider,
-        bool secondDivider, bool thirdDivider);
+    static void SetDividerNodeActive(
+        RefPtr<UINode>& contentRow, bool firstDivider, bool secondDivider, bool thirdDivider);
     static void SetSingleDividerNodeActive(RefPtr<FrameNode>& dividerNode, bool dividerActive);
-    static const Dimension ConvertFontSizeLimit(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit, bool isUserSetFont = false);
-    static const Dimension ConvertFontScaleValue(const Dimension& fontSizeValue,
-        const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
+    static const Dimension ConvertFontSizeLimit(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit, bool isUserSetFont = false);
+    static const Dimension ConvertFontScaleValue(
+        const Dimension& fontSizeValue, const Dimension& fontSizeLimit = 0.0_vp, bool isUserSetFont = false);
     static const Dimension AdjustFontSizeScale(const Dimension& fontSizeValue, double fontScale);
     static void GetUserSettingLimit();
     static bool NeedAdaptForAging();
-    static void SetTextDisappearProperties(const RefPtr<PickerTheme>& pickerTheme,
-        const PickerTextProperties& properties);
+    static void SetTextDisappearProperties(
+        const RefPtr<PickerTheme>& pickerTheme, const PickerTextProperties& properties);
     static WeakPtr<FrameNode> dialogNode_;
     static uint32_t dialogNodePage_;
     static Dimension selectedTextStyleFont_;
     static Dimension normalTextStyleFont_;
     static Dimension disappearTextStyleFont_;
-
 };
 } // namespace OHOS::Ace::NG
 

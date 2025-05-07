@@ -26,11 +26,11 @@ const std::string BETA_VERSION = "beta";
 const std::string DEFAULT_DUMP_TYPE = "R_AND_D";
 const std::string BETA_DUMP_TYPE = "BETA";
 
-bool IsRealPath(const std::string& inputPath);
+bool IsRealPath(const std::string &inputPath);
 
 class TimeUtils {
 public:
-    static uint64_t GetCurSec();
+  static uint64_t GetCurSec();
 };
 
 } // namespace MediaMonitor

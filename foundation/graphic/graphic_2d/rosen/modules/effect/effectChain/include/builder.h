@@ -19,15 +19,16 @@
 #include <memory>
 #include <unordered_map>
 #include <vector>
+
+#include "brightness_filter.h"
 #include "cJSON.h"
-#include "image_chain.h"
+#include "contrast_filter.h"
+#include "filter_factory.h"
 #include "gaussian_blur_filter.h"
+#include "image_chain.h"
 #include "input.h"
 #include "output.h"
 #include "saturation_filter.h"
-#include "contrast_filter.h"
-#include "brightness_filter.h"
-#include "filter_factory.h"
 
 namespace OHOS {
 namespace Rosen {

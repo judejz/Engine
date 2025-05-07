@@ -126,8 +126,7 @@ void ParseButtonObj(const JsiExecutionContext& execContext, DialogProperties& pr
     }
 
     if (!buttonInfo.defaultFocus && isPrimaryButtonValid) {
-        if (strcmp(property.c_str(), "confirm") == 0 ||
-        strcmp(property.c_str(), "primaryButton") == 0) {
+        if (strcmp(property.c_str(), "confirm") == 0 || strcmp(property.c_str(), "primaryButton") == 0) {
             buttonInfo.isPrimary = true;
         } else {
             auto primaryButton = objInner->GetProperty("primary");
@@ -388,26 +387,25 @@ void JSAlertDialog::Show(const JSCallbackInfo& args)
         ParseAlertOffset(properties, obj);
         ParseAlertMaskRect(properties, obj);
 
-        auto onLanguageChange = [execContext, obj, parseContent = ParseDialogTitleAndMessage,
-                                    parseButton = ParseButtons, parseShadow = ParseAlertShadow,
-                                    parseBorderProps = ParseAlertBorderWidthAndColor,
-                                    parseRadius = ParseAlertRadius, parseAlignment = ParseAlertAlignment,
-                                    parseOffset = ParseAlertOffset, parseMaskRect = ParseAlertMaskRect,
-                                    node = dialogNode](DialogProperties& dialogProps) {
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execContext);
-            ACE_SCORING_EVENT("AlertDialog.property.onLanguageChange");
-            auto pipelineContext = PipelineContext::GetCurrentContextSafely();
-            CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->UpdateCurrentActiveNode(node);
-            parseContent(dialogProps, obj);
-            parseButton(execContext, dialogProps, obj);
-            parseShadow(dialogProps, obj);
-            parseBorderProps(dialogProps, obj);
-            parseRadius(dialogProps, obj);
-            parseAlignment(dialogProps, obj);
-            parseOffset(dialogProps, obj);
-            parseMaskRect(dialogProps, obj);
-        };
+        auto onLanguageChange =
+            [execContext, obj, parseContent = ParseDialogTitleAndMessage, parseButton = ParseButtons,
+                parseShadow = ParseAlertShadow, parseBorderProps = ParseAlertBorderWidthAndColor,
+                parseRadius = ParseAlertRadius, parseAlignment = ParseAlertAlignment, parseOffset = ParseAlertOffset,
+                parseMaskRect = ParseAlertMaskRect, node = dialogNode](DialogProperties& dialogProps) {
+                JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execContext);
+                ACE_SCORING_EVENT("AlertDialog.property.onLanguageChange");
+                auto pipelineContext = PipelineContext::GetCurrentContextSafely();
+                CHECK_NULL_VOID(pipelineContext);
+                pipelineContext->UpdateCurrentActiveNode(node);
+                parseContent(dialogProps, obj);
+                parseButton(execContext, dialogProps, obj);
+                parseShadow(dialogProps, obj);
+                parseBorderProps(dialogProps, obj);
+                parseRadius(dialogProps, obj);
+                parseAlignment(dialogProps, obj);
+                parseOffset(dialogProps, obj);
+                parseMaskRect(dialogProps, obj);
+            };
         properties.onLanguageChange = std::move(onLanguageChange);
 
         // Parses gridCount.

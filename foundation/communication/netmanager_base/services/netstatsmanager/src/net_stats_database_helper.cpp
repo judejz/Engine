@@ -437,8 +437,8 @@ int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string &tableName, T
         oldVersion = Version_2;
     }
     if (oldVersion != newVersion) {
-        NETMGR_LOG_E("ExecTableUpgrade error. oldVersion = %{public}d, newVersion = %{public}d",
-                     oldVersion, newVersion);
+        NETMGR_LOG_E("ExecTableUpgrade error. oldVersion = %{public}d, newVersion = %{public}d", oldVersion,
+                     newVersion);
         return NETMANAGER_ERROR;
     }
     ret = UpdateTableVersion(oldVersion, tableName);
@@ -477,8 +477,8 @@ int32_t NetStatsDatabaseHelper::GetTableVersion(TableVersion &version, const std
 
 int32_t NetStatsDatabaseHelper::UpdateTableVersion(TableVersion version, const std::string &tableName)
 {
-    std::string sql = "INSERT OR REPLACE INTO "+ std::string(VERSION_TABLE) + "(Name, Version) VALUES('" +
-                      tableName + "', " + std::to_string(version) + ");";
+    std::string sql = "INSERT OR REPLACE INTO " + std::string(VERSION_TABLE) + "(Name, Version) VALUES('" + tableName +
+                      "', " + std::to_string(version) + ");";
     return ExecSql(sql, nullptr, sqlCallback);
 }
 } // namespace NetManagerStandard

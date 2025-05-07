@@ -19,43 +19,46 @@
 namespace DistributedDB {
 class SingleVerRelationalSyncer final : public SingleVerSyncer {
 public:
-    SingleVerRelationalSyncer() = default;
-    ~SingleVerRelationalSyncer() override = default;
+  SingleVerRelationalSyncer() = default;
+  ~SingleVerRelationalSyncer() override = default;
 
-    int Initialize(ISyncInterface *syncInterface, bool isNeedActive) override;
+  int Initialize(ISyncInterface *syncInterface, bool isNeedActive) override;
 
-    // Sync function. use SyncParma to reduce parameter.
-    int Sync(const SyncParma &param, uint64_t connectionId) override;
+  // Sync function. use SyncParma to reduce parameter.
+  int Sync(const SyncParma &param, uint64_t connectionId) override;
 
-    void EnableAutoSync(bool enable) override;
+  void EnableAutoSync(bool enable) override;
 
-    void LocalDataChanged(int notifyEvent) override;
+  void LocalDataChanged(int notifyEvent) override;
 
 protected:
+  int PrepareSync(const SyncParma &param, uint32_t syncId,
+                  uint64_t connectionId) override;
 
-    int PrepareSync(const SyncParma &param, uint32_t syncId, uint64_t connectionId) override;
-
-    int SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine, ISyncInterface *storage) const override;
+  int SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine,
+                         ISyncInterface *storage) const override;
 
 private:
+  int GenerateEachSyncTask(const SyncParma &param, uint32_t syncId,
+                           const std::vector<QuerySyncObject> &tablesQuery,
+                           uint64_t connectionId,
+                           std::set<uint32_t> &subSyncIdSet);
 
-    int GenerateEachSyncTask(const SyncParma &param, uint32_t syncId,
-        const std::vector<QuerySyncObject> &tablesQuery, uint64_t connectionId, std::set<uint32_t> &subSyncIdSet);
+  void DoRollBack(std::set<uint32_t> &subSyncIdSet);
 
-    void DoRollBack(std::set<uint32_t> &subSyncIdSet);
+  void DoOnComplete(const SyncParma &param, uint32_t syncId);
+  void DoOnSubSyncComplete(const uint32_t subSyncId, const uint32_t syncId,
+                           const SyncParma &param,
+                           const std::map<std::string, int> &devicesMap);
 
-    void DoOnComplete(const SyncParma &param, uint32_t syncId);
-    void DoOnSubSyncComplete(const uint32_t subSyncId, const uint32_t syncId,
-        const SyncParma &param, const std::map<std::string, int> &devicesMap);
+  void SchemaChangeCallback();
 
-    void SchemaChangeCallback();
+  int QuerySyncPreCheck(const SyncParma &param) const;
 
-    int QuerySyncPreCheck(const SyncParma &param) const;
-
-    mutable std::mutex syncMapLock_;
-    std::map<uint32_t, std::set<uint32_t>> fullSyncIdMap_;
-    std::map<uint32_t, std::map<std::string, std::map<std::string, int>>> resMap_;
+  mutable std::mutex syncMapLock_;
+  std::map<uint32_t, std::set<uint32_t>> fullSyncIdMap_;
+  std::map<uint32_t, std::map<std::string, std::map<std::string, int>>> resMap_;
 };
-}
+} // namespace DistributedDB
 #endif
 #endif // RELATIONAL_SYNCER_H

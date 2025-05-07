@@ -15,22 +15,22 @@
 
 #include "conn_manager.h"
 
+#include <ifaddrs.h>
 #include <linux/if_ether.h>
 #include <net/if.h>
-#include <ifaddrs.h>
 #include <string>
 
 #include "bpf_def.h"
 #include "bpf_mapper.h"
 #include "bpf_path.h"
+#include "bpf_ring_buffer.h"
 #include "local_network.h"
 #include "net_manager_constants.h"
 #include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "physical_network.h"
-#include "virtual_network.h"
 #include "securec.h"
-#include "bpf_ring_buffer.h"
+#include "virtual_network.h"
 
 namespace OHOS {
 namespace nmd {
@@ -208,20 +208,20 @@ int32_t ConnManager::GetNetworkForInterface(int32_t netId, std::string &interfac
     std::map<int32_t, std::shared_ptr<NetsysNetwork>>::iterator it;
     int32_t InterfaceId = INTERFACE_UNSET;
     bool isInternalNetId = IsInternalNetId(netId);
-    networks_.Iterate([&InterfaceId, &interfaceName, isInternalNetId]
-        (int32_t id, std::shared_ptr<NetsysNetwork> &NetsysNetworkPtr) {
-        if (IsInternalNetId(id) != isInternalNetId) {
-            return;
-        }
-        if (InterfaceId != INTERFACE_UNSET) {
-            return;
-        }
-        if (NetsysNetworkPtr != nullptr) {
-            if (NetsysNetworkPtr->ExistInterface(interfaceName)) {
-                InterfaceId = id;
+    networks_.Iterate(
+        [&InterfaceId, &interfaceName, isInternalNetId](int32_t id, std::shared_ptr<NetsysNetwork> &NetsysNetworkPtr) {
+            if (IsInternalNetId(id) != isInternalNetId) {
+                return;
             }
-        }
-    });
+            if (InterfaceId != INTERFACE_UNSET) {
+                return;
+            }
+            if (NetsysNetworkPtr != nullptr) {
+                if (NetsysNetworkPtr->ExistInterface(interfaceName)) {
+                    InterfaceId = id;
+                }
+            }
+        });
     return InterfaceId;
 }
 
@@ -254,7 +254,7 @@ int32_t ConnManager::AddInterfaceToNetwork(int32_t netId, std::string &interface
 
             if (netIdAndIfaceMap.Write(netId, v, 0) != 0) {
                 NETNATIVE_LOGE("netIdAndIfaceMap add error: netId:%{public}d, interfaceName:%{public}s", netId,
-                    interfaceName.c_str());
+                               interfaceName.c_str());
             }
         }
         std::shared_ptr<NetsysNetwork> nw = std::get<1>(net);
@@ -465,7 +465,7 @@ int32_t ConnManager::NotifyNetBearerTypeChange(std::set<NetManagerStandard::NetB
 
     // -1 means invalid
     int32_t netbearerType = -1;
-    for (const auto& bearerType : bearerTypes) {
+    for (const auto &bearerType : bearerTypes) {
         if (bearerType == BEARER_CELLULAR) {
             netbearerType = NETWORK_BEARER_TYPE_CELLULAR;
         }

@@ -15,19 +15,20 @@
 
 #include "boot_animation_strategy.h"
 
-#include "log.h"
 #include <parameters.h>
+
+#include "log.h"
 #include "util.h"
 
 namespace OHOS {
 namespace {
-    constexpr const char* DUE_UPDATE_TYPE_PARAM = "persist.dupdate_engine.update_type";
-    const std::string DUE_UPDATE_TYPE_MANUAL = "manual";
-    const std::string DUE_UPDATE_TYPE_NIGHT = "night";
-    constexpr const char* OTA_BMS_COMPILE_SWITCH = "const.bms.optimizing_apps.switch";
-    const std::string OTA_BMS_COMPILE_SWITCH_OFF = "off";
-    const std::string OTA_BMS_COMPILE_SWITCH_ON = "on";
-}
+constexpr const char* DUE_UPDATE_TYPE_PARAM = "persist.dupdate_engine.update_type";
+const std::string DUE_UPDATE_TYPE_MANUAL = "manual";
+const std::string DUE_UPDATE_TYPE_NIGHT = "night";
+constexpr const char* OTA_BMS_COMPILE_SWITCH = "const.bms.optimizing_apps.switch";
+const std::string OTA_BMS_COMPILE_SWITCH_OFF = "off";
+const std::string OTA_BMS_COMPILE_SWITCH_ON = "on";
+} // namespace
 
 bool BootAnimationStrategy::CheckExitAnimation()
 {
@@ -57,7 +58,7 @@ bool BootAnimationStrategy::CheckNeedOtaCompile() const
     LOGI("dueUpdateType is: %{public}s", dueUpdateType.c_str());
     bool isOtaUpdate = dueUpdateType == DUE_UPDATE_TYPE_MANUAL || dueUpdateType == DUE_UPDATE_TYPE_NIGHT;
 
-    std::string bmsCompileStatus  = system::GetParameter(BMS_COMPILE_STATUS, "-1");
+    std::string bmsCompileStatus = system::GetParameter(BMS_COMPILE_STATUS, "-1");
     LOGI("bmsCompileStatus is: %{public}s", bmsCompileStatus.c_str());
     bool isCompileDone = bmsCompileStatus == BMS_COMPILE_STATUS_END;
 

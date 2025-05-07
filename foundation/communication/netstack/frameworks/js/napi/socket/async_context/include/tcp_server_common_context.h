@@ -28,29 +28,29 @@
 namespace OHOS::NetStack::Socket {
 class TcpServerCommonContext : public BaseContext {
 public:
-    DISALLOW_COPY_AND_MOVE(TcpServerCommonContext);
+  DISALLOW_COPY_AND_MOVE(TcpServerCommonContext);
 
-    TcpServerCommonContext() = delete;
+  TcpServerCommonContext() = delete;
 
-    explicit TcpServerCommonContext(napi_env env, EventManager *manager);
+  explicit TcpServerCommonContext(napi_env env, EventManager *manager);
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    [[nodiscard]] int GetSocketFd() const;
+  [[nodiscard]] int GetSocketFd() const;
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    SocketStateBase state_;
+  SocketStateBase state_;
 
-    NetAddress address_;
-    NetAddress localAddress_;
-    int32_t errorNumber_ = 0;
-    int32_t clientId_ = 0;
+  NetAddress address_;
+  NetAddress localAddress_;
+  int32_t errorNumber_ = 0;
+  int32_t clientId_ = 0;
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 typedef TcpServerCommonContext TcpServerGetStateContext;

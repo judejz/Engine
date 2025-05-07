@@ -12,15 +12,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <string>
-#include <sys/stat.h>
-#include <fcntl.h>
-#include <cinttypes>
-#include "gtest/gtest.h"
+#include "file_source_plugin_unit_test.h"
 #include "avcodec_errors.h"
 #include "avcodec_info.h"
 #include "media_description.h"
-#include "file_source_plugin_unit_test.h"
+#include "gtest/gtest.h"
+#include <cinttypes>
+#include <fcntl.h>
+#include <string>
+#include <sys/stat.h>
 
 using namespace OHOS;
 using namespace OHOS::Media;
@@ -31,97 +31,85 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 namespace FileSource {
-void OHOS::Media::Plugins::FileSource::FileSourceUnitTest::SetUpTestCase(void)
-{
+void OHOS::Media::Plugins::FileSource::FileSourceUnitTest::SetUpTestCase(void) {
 }
 
-void FileSourceUnitTest::TearDownTestCase(void)
-{
+void FileSourceUnitTest::TearDownTestCase(void) {}
+
+void FileSourceUnitTest::SetUp(void) {
+  fileSourcePlugin_ = std::make_shared<FileSourcePlugin>("SourceTest");
 }
 
-void FileSourceUnitTest::SetUp(void)
-{
-    fileSourcePlugin_ = std::make_shared<FileSourcePlugin>("SourceTest");
-}
-
-void FileSourceUnitTest::TearDown(void)
-{
-    fileSourcePlugin_ = nullptr;
-}
+void FileSourceUnitTest::TearDown(void) { fileSourcePlugin_ = nullptr; }
 
 /**
  * @tc.name: FileSource_Prepare_0100
  * @tc.desc: FileSource_Prepare_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_Prepare_0100, TestSize.Level1)
-{
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Prepare());
+HWTEST_F(FileSourceUnitTest, FileSource_Prepare_0100, TestSize.Level1) {
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Prepare());
 }
 /**
  * @tc.name: FileSource_Reset_0100
  * @tc.desc: FileSource_Reset_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_Reset_0100, TestSize.Level1)
-{
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Reset());
+HWTEST_F(FileSourceUnitTest, FileSource_Reset_0100, TestSize.Level1) {
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Reset());
 }
 /**
  * @tc.name: FileSource_GetParameter_0100
  * @tc.desc: FileSource_GetParameter_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_GetParameter_0100, TestSize.Level1)
-{
-    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
-    fileSourcePlugin_->GetParameter(meta);
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
+HWTEST_F(FileSourceUnitTest, FileSource_GetParameter_0100, TestSize.Level1) {
+  std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+  fileSourcePlugin_->GetParameter(meta);
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
 }
 /**
  * @tc.name: FileSource_GetAllocator_0100
  * @tc.desc: FileSource_GetAllocator_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_GetAllocator_0100, TestSize.Level1)
-{
-    fileSourcePlugin_->GetAllocator();
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
+HWTEST_F(FileSourceUnitTest, FileSource_GetAllocator_0100, TestSize.Level1) {
+  fileSourcePlugin_->GetAllocator();
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
 }
 /**
  * @tc.name: FileSource_SetSource_0100
  * @tc.desc: FileSource_SetSource_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_SetSource_0100, TestSize.Level1)
-{
-    std::shared_ptr<MediaSource> source = std::make_shared<MediaSource>("file:////");
-    EXPECT_NE(Status::OK, fileSourcePlugin_->SetSource(source));
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
+HWTEST_F(FileSourceUnitTest, FileSource_SetSource_0100, TestSize.Level1) {
+  std::shared_ptr<MediaSource> source =
+      std::make_shared<MediaSource>("file:////");
+  EXPECT_NE(Status::OK, fileSourcePlugin_->SetSource(source));
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
 }
 /**
  * @tc.name: FileSource_ParseFileName_0100
  * @tc.desc: FileSource_ParseFileName_0100
  * @tc.type: FUNC
  */
-HWTEST_F(FileSourceUnitTest, FileSource_ParseFileName_0100, TestSize.Level1)
-{
-    std::string uri = "";
-    std::shared_ptr<MediaSource> source = std::make_shared<MediaSource>(uri);
-    fileSourcePlugin_->SetSource(source);
-    uri = "file://#test";
-    source = std::make_shared<MediaSource>(uri);
-    fileSourcePlugin_->SetSource(source);
-    uri = "file://#";
-    source = std::make_shared<MediaSource>(uri);
-    fileSourcePlugin_->SetSource(source);
-    uri = "file://#";
-    source = std::make_shared<MediaSource>(uri);
-    fileSourcePlugin_->SetSource(source);
-    uri = "file:///////////#";
-    source = std::make_shared<MediaSource>(uri);
-    fileSourcePlugin_->SetSource(source);
-    EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
+HWTEST_F(FileSourceUnitTest, FileSource_ParseFileName_0100, TestSize.Level1) {
+  std::string uri = "";
+  std::shared_ptr<MediaSource> source = std::make_shared<MediaSource>(uri);
+  fileSourcePlugin_->SetSource(source);
+  uri = "file://#test";
+  source = std::make_shared<MediaSource>(uri);
+  fileSourcePlugin_->SetSource(source);
+  uri = "file://#";
+  source = std::make_shared<MediaSource>(uri);
+  fileSourcePlugin_->SetSource(source);
+  uri = "file://#";
+  source = std::make_shared<MediaSource>(uri);
+  fileSourcePlugin_->SetSource(source);
+  uri = "file:///////////#";
+  source = std::make_shared<MediaSource>(uri);
+  fileSourcePlugin_->SetSource(source);
+  EXPECT_EQ(Status::OK, fileSourcePlugin_->Deinit());
 }
 } // namespace FileSource
 } // namespace Plugins

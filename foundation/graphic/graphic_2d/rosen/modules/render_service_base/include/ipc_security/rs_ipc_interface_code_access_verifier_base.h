@@ -16,24 +16,24 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_IPC_INTERFACE_CODE_ACCESS_VERIFIER_BASE_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_IPC_INTERFACE_CODE_ACCESS_VERIFIER_BASE_H
 
+#include <algorithm>
 #include <memory>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <algorithm>
 
 #ifdef ENABLE_IPC_SECURITY
-#include "accesstoken_kit.h"
 #include "access_token.h"
+#include "accesstoken_kit.h"
 #include "ipc_skeleton.h"
 #include "tokenid_kit.h"
 #endif
 
-#include "common/rs_macros.h"
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
 #include "ipc_security/rs_ipc_interface_permission_type.h"
-
 #include "nocopyable.h"
+
+#include "common/rs_macros.h"
 #include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
@@ -47,6 +47,7 @@ public:
     static void GetAccessType(bool& isTokenTypeValid, bool& isNonSystemAppCalling);
 
     static bool IsSystemCalling(const std::string& callingCode);
+
 protected:
     /* this class cannot be instantiated */
     RSInterfaceCodeAccessVerifierBase() = default;
@@ -76,7 +77,6 @@ private:
     /* specify the communal verification rules in the base class */
     bool IsCommonVerificationPassed(CodeUnderlyingType code);
     std::unordered_map<CodeUnderlyingType, std::vector<std::string>> interfacePermissions_;
-
 };
 } // namespace Rosen
 } // namespace OHOS

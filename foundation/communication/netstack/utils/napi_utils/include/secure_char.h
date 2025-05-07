@@ -23,19 +23,19 @@
 namespace OHOS::NetStack::Secure {
 class SecureChar {
 public:
-    SecureChar();
-    ~SecureChar();
-    explicit SecureChar(const std::string &SecureChar);
-    SecureChar(const uint8_t *SecureChar, size_t length);
-    SecureChar(const SecureChar &SecureChar);
-    SecureChar &operator=(const SecureChar &SecureChar);
+  SecureChar();
+  ~SecureChar();
+  explicit SecureChar(const std::string &SecureChar);
+  SecureChar(const uint8_t *SecureChar, size_t length);
+  SecureChar(const SecureChar &SecureChar);
+  SecureChar &operator=(const SecureChar &SecureChar);
 
-    const char *Data() const;
-    size_t Length() const;
+  const char *Data() const;
+  size_t Length() const;
 
 private:
-    size_t length_ = 0;
-    std::unique_ptr<char[]> data_ = nullptr;
+  size_t length_ = 0;
+  std::unique_ptr<char[]> data_ = nullptr;
 };
 } // namespace OHOS::NetStack::Secure
 #endif // COMMUNICATION_NETSTACK_SECURE_CHAR_H

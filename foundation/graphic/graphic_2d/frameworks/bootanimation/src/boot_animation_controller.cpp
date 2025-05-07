@@ -14,18 +14,19 @@
  */
 #include "boot_animation_controller.h"
 
-#include "boot_animation_factory.h"
-#include "config_policy_utils.h"
 #include <if_system_ability_manager.h>
 #include <ipc_skeleton.h>
 #include <iremote_object.h>
 #include <iservice_registry.h>
 #include <system_ability_definition.h>
+
+#include "boot_animation_factory.h"
+#include "config_policy_utils.h"
 #include "util.h"
 
 namespace OHOS {
 namespace {
-    const std::string BOOT_CUSTOM_CONFIG_PATH_SUFFIX = "etc/bootanimation/bootanimation_custom_config.json";
+const std::string BOOT_CUSTOM_CONFIG_PATH_SUFFIX = "etc/bootanimation/bootanimation_custom_config.json";
 }
 
 void BootAnimationController::Start()
@@ -69,8 +70,8 @@ void BootAnimationController::WaitRenderServiceInit() const
 
 std::string BootAnimationController::GetConfigFilePath()
 {
-    char buf[MAX_PATH_LEN] = {0};
-    char *path = GetOneCfgFile(BOOT_CUSTOM_CONFIG_PATH_SUFFIX.c_str(), buf, MAX_PATH_LEN);
+    char buf[MAX_PATH_LEN] = { 0 };
+    char* path = GetOneCfgFile(BOOT_CUSTOM_CONFIG_PATH_SUFFIX.c_str(), buf, MAX_PATH_LEN);
     if (path != nullptr) {
         LOGI("boot config path: %{public}s", path);
         return path;

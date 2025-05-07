@@ -36,9 +36,7 @@ HWTEST_F(TextInputUpdateTestNg, HandleLongPress001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::NUMBER_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::NUMBER_PASSWORD); });
     GetFocus();
     GestureEvent gestureEvent;
 
@@ -61,9 +59,7 @@ HWTEST_F(TextInputUpdateTestNg, DeleteBackwardWhenHasMaxLength001, TestSize.Leve
     /**
      * @tc.steps: Initialize text input node and call delete backward
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(1000023);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(1000023); });
 
     GetFocus();
     pattern_->DeleteBackward(5);
@@ -72,8 +68,7 @@ HWTEST_F(TextInputUpdateTestNg, DeleteBackwardWhenHasMaxLength001, TestSize.Leve
     /**
      * @tc.expected: Check if the new text and cursor position are correct
      */
-    EXPECT_EQ(pattern_->GetTextValue().compare("abcdefghijklmnopqrstu"),
-        0) << "Text is " + pattern_->GetTextValue();
+    EXPECT_EQ(pattern_->GetTextValue().compare("abcdefghijklmnopqrstu"), 0) << "Text is " + pattern_->GetTextValue();
     EXPECT_EQ(pattern_->GetCaretIndex(), static_cast<int>(DEFAULT_TEXT.length() - 5));
 }
 
@@ -219,8 +214,8 @@ HWTEST_F(TextInputUpdateTestNg, CursorMoveLeftAfterSelected001, TestSize.Level1)
     pattern_->HandleSetSelection(5, 10, false);
     auto ret = pattern_->CursorMoveLeft();
     EXPECT_TRUE(ret);
-    EXPECT_EQ(pattern_->GetCaretIndex(), 5) << "Text is " + pattern_->GetTextValue() +
-        ", CaretIndex is " + std::to_string(pattern_->GetCaretIndex());
+    EXPECT_EQ(pattern_->GetCaretIndex(), 5)
+        << "Text is " + pattern_->GetTextValue() + ", CaretIndex is " + std::to_string(pattern_->GetCaretIndex());
 }
 
 /**
@@ -268,8 +263,8 @@ HWTEST_F(TextInputUpdateTestNg, CursorMoveRightAfterSelected001, TestSize.Level1
     pattern_->HandleSetSelection(5, 10, false);
     auto ret = pattern_->CursorMoveRight();
     EXPECT_FALSE(ret);
-    EXPECT_EQ(pattern_->GetCaretIndex(), 10) << "Text is " + pattern_->GetTextValue() +
-        ", CaretIndex is " + std::to_string(pattern_->GetCaretIndex());
+    EXPECT_EQ(pattern_->GetCaretIndex(), 10)
+        << "Text is " + pattern_->GetTextValue() + ", CaretIndex is " + std::to_string(pattern_->GetCaretIndex());
 }
 
 /**
@@ -283,9 +278,7 @@ HWTEST_F(TextInputUpdateTestNg, HandleCounterBorder001, TestSize.Level1)
      * @tc.steps: Create Text filed node with set maxLength 0
      * @tc.expected: maxLength is 0
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetMaxLength(26);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetMaxLength(26); });
     GetFocus();
 
     /**
@@ -307,9 +300,7 @@ HWTEST_F(TextInputUpdateTestNg, GetShowPasswordIconString001, TestSize.Level1)
     /**
      * @tc.steps: step1. show password icon string.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordIcon(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowPasswordIcon(true); });
 
     EXPECT_EQ(pattern_->GetShowPasswordIconString(), "true");
 }
@@ -324,9 +315,7 @@ HWTEST_F(TextInputUpdateTestNg, GetShowPasswordIconString002, TestSize.Level1)
     /**
      * @tc.steps: step1. show password icon string.
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetShowPasswordIcon(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetShowPasswordIcon(false); });
 
     EXPECT_EQ(pattern_->GetShowPasswordIconString(), "false");
 }
@@ -358,9 +347,7 @@ HWTEST_F(TextInputUpdateTestNg, GetBarStateString001, TestSize.Level1)
      * @tc.steps: Create Text field node
      * @tc.expected: barState is DisplayMode::ON
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBarState(DisplayMode::ON);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetBarState(DisplayMode::ON); });
 
     /**
      * @tc.step: step2. Test barState
@@ -380,9 +367,7 @@ HWTEST_F(TextInputUpdateTestNg, GetBarStateString002, TestSize.Level1)
      * @tc.steps: Create Text field node
      * @tc.expected: barState is DisplayMode::OFF
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetBarState(DisplayMode::OFF);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetBarState(DisplayMode::OFF); });
 
     /**
      * @tc.step: step2. Test barState
@@ -490,7 +475,7 @@ HWTEST_F(TextInputUpdateTestNg, AdjustTextInReasonableArea002, TestSize.Level1)
      */
     RectF textRect = RectF(5.0f, 5.0f, 800.0f, 60.0f);
     pattern_->SetTextRect(textRect);
-    std::cout<<pattern_->textRect_.GetY()<<", "<<pattern_->contentRect_.GetY()<<std::endl;
+    std::cout << pattern_->textRect_.GetY() << ", " << pattern_->contentRect_.GetY() << std::endl;
     pattern_->AdjustTextInReasonableArea();
     EXPECT_EQ(pattern_->GetTextRect().GetOffset(), OffsetF(0.0f, 0.0f));
 }
@@ -536,8 +521,7 @@ HWTEST_F(TextInputUpdateTestNg, OnDragStart, TestSize.Level1)
     /**
      * @tc.steps: step3. mock drag start.
      */
-    auto gestureHub = pattern_->
-        GetHost()->GetEventHub<EventHub>()->GetOrCreateGestureEventHub();
+    auto gestureHub = pattern_->GetHost()->GetEventHub<EventHub>()->GetOrCreateGestureEventHub();
     gestureHub->SetIsTextDraggable(true);
     pattern_->OnDragStart().operator()(dragEvent, "");
     EXPECT_FALSE(pattern_->showSelect_);
@@ -771,9 +755,7 @@ HWTEST_F(TextInputUpdateTestNg, UpdateRectByTextAlign002, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize textInput and focusHub
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetTextAlign(TextAlign::START);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetTextAlign(TextAlign::START); });
     GetFocus();
 
     RectF textRect = RectF(0.0f, 0.0f, 0.0f, 0.0f);
@@ -792,9 +774,7 @@ HWTEST_F(TextInputUpdateTestNg, UpdateRectByTextAlign003, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize textInput and focusHub
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetTextAlign(TextAlign::CENTER);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetTextAlign(TextAlign::CENTER); });
     GetFocus();
 
     RectF textRect = RectF(0.0f, 0.0f, 0.0f, 0.0f);
@@ -813,9 +793,7 @@ HWTEST_F(TextInputUpdateTestNg, UpdateRectByTextAlign004, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize textInput and focusHub
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetTextAlign(TextAlign::END);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetTextAlign(TextAlign::END); });
     GetFocus();
 
     RectF textRect = RectF(0.0f, 0.0f, 0.0f, 0.0f);
@@ -831,9 +809,7 @@ HWTEST_F(TextInputUpdateTestNg, UpdateRectByTextAlign004, TestSize.Level1)
  */
 HWTEST_F(TextInputAutoFillTest, NotifyFillRequestSuccess, TestSize.Level1)
 {
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::VISIBLE_PASSWORD); });
 
     pattern_->SetFillRequestFinish(false);
     pattern_->NotifyFillRequestSuccess(nullptr, nullptr, AceAutoFillType::ACE_PASSWORD);
@@ -847,9 +823,7 @@ HWTEST_F(TextInputAutoFillTest, NotifyFillRequestSuccess, TestSize.Level1)
  */
 HWTEST_F(TextInputAutoFillTest, NotifyFillRequestFailed, TestSize.Level1)
 {
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetType(TextInputType::VISIBLE_PASSWORD);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetType(TextInputType::VISIBLE_PASSWORD); });
 
     pattern_->SetFillRequestFinish(false);
     pattern_->NotifyFillRequestFailed(1);
@@ -880,12 +854,9 @@ HWTEST_F(TextInputAutoFillTest, ConvertToAceAutoFillType, TestSize.Level1)
 {
     CreateTextField(DEFAULT_TEXT);
 
-    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::VISIBLE_PASSWORD),
-        AceAutoFillType::ACE_PASSWORD);
-    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::USER_NAME),
-        AceAutoFillType::ACE_USER_NAME);
-    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::NEW_PASSWORD),
-        AceAutoFillType::ACE_NEW_PASSWORD);
+    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::VISIBLE_PASSWORD), AceAutoFillType::ACE_PASSWORD);
+    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::USER_NAME), AceAutoFillType::ACE_USER_NAME);
+    EXPECT_EQ(pattern_->ConvertToAceAutoFillType(TextInputType::NEW_PASSWORD), AceAutoFillType::ACE_NEW_PASSWORD);
 }
 
 /**

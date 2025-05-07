@@ -44,7 +44,7 @@ constexpr int32_t SOURCE_TOOL_PEN = 1;
 constexpr int32_t SOURCE_TYPE_TOUCH = 2;
 constexpr int32_t PEN_POINTER_ID = 102;
 constexpr int32_t SOURCE_TYPE_MOUSE = 1;
-}
+} // namespace
 
 static bool CheckInternalDragging(const RefPtr<Container>& container)
 {
@@ -362,8 +362,7 @@ void DragDropFuncWrapper::UpdatePreviewOptionDefaultAttr(DragPreviewOption& opti
     }
 }
 
-void DragDropFuncWrapper::UpdateExtraInfo(std::unique_ptr<JsonValue>& arkExtraInfoJson,
-    DragPreviewOption& option)
+void DragDropFuncWrapper::UpdateExtraInfo(std::unique_ptr<JsonValue>& arkExtraInfoJson, DragPreviewOption& option)
 {
     CHECK_NULL_VOID(arkExtraInfoJson);
     double opacity = option.options.opacity;
@@ -375,8 +374,8 @@ void DragDropFuncWrapper::UpdateExtraInfo(std::unique_ptr<JsonValue>& arkExtraIn
     PrepareRadiusParametersForDragData(arkExtraInfoJson, option);
 }
 
-void DragDropFuncWrapper::PrepareRadiusParametersForDragData(std::unique_ptr<JsonValue>& arkExtraInfoJson,
-    DragPreviewOption& option)
+void DragDropFuncWrapper::PrepareRadiusParametersForDragData(
+    std::unique_ptr<JsonValue>& arkExtraInfoJson, DragPreviewOption& option)
 {
     CHECK_NULL_VOID(arkExtraInfoJson);
     auto borderRadius = option.options.borderRadius;
@@ -396,8 +395,8 @@ void DragDropFuncWrapper::PrepareRadiusParametersForDragData(std::unique_ptr<Jso
     }
 }
 
-void DragDropFuncWrapper::PrepareShadowParametersForDragData(std::unique_ptr<JsonValue>& arkExtraInfoJson,
-    DragPreviewOption& option)
+void DragDropFuncWrapper::PrepareShadowParametersForDragData(
+    std::unique_ptr<JsonValue>& arkExtraInfoJson, DragPreviewOption& option)
 {
     CHECK_NULL_VOID(arkExtraInfoJson);
     auto shadow = option.options.shadow;
@@ -450,8 +449,7 @@ float DragDropFuncWrapper::RadiusToSigma(float radius)
     return GreatNotEqual(radius, 0.0f) ? BLUR_SIGMA_SCALE * radius + SCALE_HALF : 0.0f;
 }
 
-std::optional<EffectOption> DragDropFuncWrapper::BrulStyleToEffection(
-    const std::optional<BlurStyleOption>& blurStyleOp)
+std::optional<EffectOption> DragDropFuncWrapper::BrulStyleToEffection(const std::optional<BlurStyleOption>& blurStyleOp)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipeline, std::nullopt);
@@ -473,8 +471,8 @@ std::optional<EffectOption> DragDropFuncWrapper::BrulStyleToEffection(
     auto saturation = (blurParam->saturation - 1) * ratio + 1.0;
     auto brightness = (blurParam->brightness - 1) * ratio + 1.0;
     Dimension dimen(radiusBlur);
-    EffectOption bgEffection = {dimen, saturation, brightness, maskColor,
-        blurStyleOp->adaptiveColor, blurStyleOp->blurOption};
+    EffectOption bgEffection = { dimen, saturation, brightness, maskColor, blurStyleOp->adaptiveColor,
+        blurStyleOp->blurOption };
     return std::optional<EffectOption>(bgEffection);
 }
 
@@ -494,4 +492,4 @@ void DragDropFuncWrapper::SetExtraInfo(int32_t containerId, std::string extraInf
     manager->SetExtraInfo(extraInfo);
 }
 
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::NG

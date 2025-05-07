@@ -24,59 +24,58 @@
 namespace OHOS {
 namespace ImagePlugin {
 
-RawStream::RawStream(InputDataStream &sourceStream)
-{
-    IMAGE_LOGD("create IN");
+RawStream::RawStream(InputDataStream &sourceStream) {
+  IMAGE_LOGD("create IN");
 
-    inputStream_ = &sourceStream;
+  inputStream_ = &sourceStream;
 
-    IMAGE_LOGD("create OUT");
+  IMAGE_LOGD("create OUT");
 }
 
-RawStream::~RawStream()
-{
-    IMAGE_LOGD("release IN");
+RawStream::~RawStream() {
+  IMAGE_LOGD("release IN");
 
-    inputStream_ = nullptr;
+  inputStream_ = nullptr;
 
-    IMAGE_LOGD("release OUT");
+  IMAGE_LOGD("release OUT");
 }
 
 // api for piex::StreamInterface
-piex::Error RawStream::GetData(const size_t offset, const size_t length, uint8_t* data)
-{
-    if (inputStream_ == nullptr) {
-        IMAGE_LOGE("GetData, InputStream is null");
-        return piex::kUnsupported;
-    }
+piex::Error RawStream::GetData(const size_t offset, const size_t length,
+                               uint8_t *data) {
+  if (inputStream_ == nullptr) {
+    IMAGE_LOGE("GetData, InputStream is null");
+    return piex::kUnsupported;
+  }
 
-    uint32_t u32Offset = static_cast<uint32_t>(offset);
-    uint32_t u32Length = static_cast<uint32_t>(length);
+  uint32_t u32Offset = static_cast<uint32_t>(offset);
+  uint32_t u32Length = static_cast<uint32_t>(length);
+
+  if (inputStream_->Tell() != u32Offset) {
+    if (!inputStream_->Seek(u32Offset)) {
+      IMAGE_LOGE("GetData, seek fail");
+      return piex::kFail;
+    }
 
     if (inputStream_->Tell() != u32Offset) {
-        if (!inputStream_->Seek(u32Offset)) {
-            IMAGE_LOGE("GetData, seek fail");
-            return piex::kFail;
-        }
-
-        if (inputStream_->Tell() != u32Offset) {
-            IMAGE_LOGE("GetData, seeked fail");
-            return piex::kFail;
-        }
+      IMAGE_LOGE("GetData, seeked fail");
+      return piex::kFail;
     }
+  }
 
-    uint32_t readSize = 0;
-    if (!inputStream_->Read(u32Length, data, u32Length, readSize)) {
-        IMAGE_LOGD("GetData, read fail");
-        return piex::kFail;
-    }
+  uint32_t readSize = 0;
+  if (!inputStream_->Read(u32Length, data, u32Length, readSize)) {
+    IMAGE_LOGD("GetData, read fail");
+    return piex::kFail;
+  }
 
-    if (readSize != u32Length) {
-        IMAGE_LOGE("GetData, read want:%{public}u, real:%{public}u", u32Length, readSize);
-        return piex::kFail;
-    }
+  if (readSize != u32Length) {
+    IMAGE_LOGE("GetData, read want:%{public}u, real:%{public}u", u32Length,
+               readSize);
+    return piex::kFail;
+  }
 
-    return piex::kOk;
+  return piex::kOk;
 }
 } // namespace ImagePlugin
 } // namespace OHOS

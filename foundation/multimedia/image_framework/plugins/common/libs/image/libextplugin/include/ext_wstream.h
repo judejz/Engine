@@ -16,44 +16,42 @@
 #ifndef PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_WSTREAM_H
 #define PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_EXT_WSTREAM_H
 
+#include "buffer_metadata_stream.h"
+#include "include/core/SkStream.h"
+#include "nocopyable.h"
+#include "output_data_stream.h"
 #include <cstddef>
 #include <vector>
-#include "include/core/SkStream.h"
-#include "output_data_stream.h"
-#include "nocopyable.h"
-#include "buffer_metadata_stream.h"
 
 namespace OHOS {
 namespace ImagePlugin {
 class ExtWStream : public SkWStream, NoCopyable {
 public:
-    ExtWStream() = default;
-    explicit ExtWStream(OutputDataStream *stream);
-    virtual ~ExtWStream() override
-    {
-        stream_ = nullptr;
-    }
-    bool write(const void* buffer, size_t size) override;
-    void flush() override;
-    size_t bytesWritten() const override;
+  ExtWStream() = default;
+  explicit ExtWStream(OutputDataStream *stream);
+  virtual ~ExtWStream() override { stream_ = nullptr; }
+  bool write(const void *buffer, size_t size) override;
+  void flush() override;
+  size_t bytesWritten() const override;
+
 private:
-    ImagePlugin::OutputDataStream *stream_;
+  ImagePlugin::OutputDataStream *stream_;
 };
 
 class MetadataWStream : public SkWStream, NoCopyable {
 public:
-    MetadataWStream() {stream_ = new Media::BufferMetadataStream();};
-    virtual ~MetadataWStream() override
-    {
-        delete stream_;
-        stream_ = nullptr;
-    }
-    bool write(const void* buffer, size_t size) override;
-    void flush() override{};
-    size_t bytesWritten() const override;
-    uint8_t* GetAddr();
+  MetadataWStream() { stream_ = new Media::BufferMetadataStream(); };
+  virtual ~MetadataWStream() override {
+    delete stream_;
+    stream_ = nullptr;
+  }
+  bool write(const void *buffer, size_t size) override;
+  void flush() override{};
+  size_t bytesWritten() const override;
+  uint8_t *GetAddr();
+
 private:
-    Media::BufferMetadataStream *stream_;
+  Media::BufferMetadataStream *stream_;
 };
 
 } // namespace ImagePlugin

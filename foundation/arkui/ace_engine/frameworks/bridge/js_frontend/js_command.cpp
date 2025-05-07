@@ -61,19 +61,9 @@ inline void TrySaveTargetAndIdNode(const std::string& id, const std::string& tar
     }
 }
 
-std::vector<std::string> g_declarationNodes = {
-    DOM_NODE_TAG_BADGE,
-    DOM_NODE_TAG_BUTTON,
-    DOM_NODE_TAG_LABEL,
-    DOM_NODE_TAG_PIECE,
-    DOM_NODE_TAG_QRCODE,
-    DOM_NODE_TAG_SPAN,
-    DOM_NODE_TAG_SWIPER,
-    DOM_NODE_TAG_TEXT,
-    DOM_NODE_TAG_WEB,
-    DOM_NODE_TAG_CLOCK,
-    DOM_NODE_TAG_XCOMPONENT
-};
+std::vector<std::string> g_declarationNodes = { DOM_NODE_TAG_BADGE, DOM_NODE_TAG_BUTTON, DOM_NODE_TAG_LABEL,
+    DOM_NODE_TAG_PIECE, DOM_NODE_TAG_QRCODE, DOM_NODE_TAG_SPAN, DOM_NODE_TAG_SWIPER, DOM_NODE_TAG_TEXT,
+    DOM_NODE_TAG_WEB, DOM_NODE_TAG_CLOCK, DOM_NODE_TAG_XCOMPONENT };
 
 } // namespace
 
@@ -287,7 +277,6 @@ RefPtr<DOMNode> JsCommandDomElementCreator::CreateDomElement(const RefPtr<JsAceP
     node->AddEvent(pageId, events_);
     return node;
 }
-
 
 void JsCommandDomElementCreator::MountDomNode(
     const RefPtr<DOMNode>& node, const RefPtr<DOMDocument>& domDocument, NodeId parentNodeId) const
@@ -605,7 +594,7 @@ void JsCommandUpdateDomElementStyles::Execute(const RefPtr<JsAcePage>& page) con
     }
     DisplayType displayType = node->GetDisplay();
     if (displayType == DisplayType::INLINE) {
-        std::vector < std::pair < std::string, std::string >> stylesTemp;
+        std::vector<std::pair<std::string, std::string>> stylesTemp;
         for (int32_t i = 0; i < static_cast<int32_t>(styles_.size()); i++) {
             std::string key = styles_[i].first;
             std::string value = styles_[i].second;

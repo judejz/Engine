@@ -111,8 +111,8 @@ public:
     using RouterPushCallback = std::function<void(const std::string& url)>;
     using GetWebPageUrlCallback = std::function<void(std::string& url, int32_t& id)>;
     using IsPagePathInvalidCallback = std::function<void(bool& isPageInvalid)>;
-    DelegateClient &operator = (const DelegateClient &) = delete;
-    DelegateClient(const DelegateClient &) = delete;
+    DelegateClient& operator=(const DelegateClient&) = delete;
+    DelegateClient(const DelegateClient&) = delete;
     ~DelegateClient() = default;
 
     static DelegateClient& GetInstance()
@@ -121,7 +121,7 @@ public:
         return instance;
     }
 
-    void RegisterRouterPushCallback(RouterPushCallback &&callback)
+    void RegisterRouterPushCallback(RouterPushCallback&& callback)
     {
         routerPushCallback_ = callback;
     }
@@ -133,7 +133,7 @@ public:
         }
     }
 
-    void RegisterGetWebPageUrlCallback(GetWebPageUrlCallback &&callback)
+    void RegisterGetWebPageUrlCallback(GetWebPageUrlCallback&& callback)
     {
         getWebPageUrlCallback_ = callback;
     }
@@ -145,7 +145,7 @@ public:
         }
     }
 
-    void RegisterIsPagePathInvalidCallback(IsPagePathInvalidCallback &&callback)
+    void RegisterIsPagePathInvalidCallback(IsPagePathInvalidCallback&& callback)
     {
         isPagePathInvalidCallback_ = callback;
     }

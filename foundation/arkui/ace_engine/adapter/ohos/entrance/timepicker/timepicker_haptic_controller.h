@@ -16,19 +16,20 @@
 #ifndef FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_CONTROLLER_H
 #define FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_CONTROLLER_H
 
-#include <condition_variable>
 #include <cmath>
+#include <condition_variable>
 #include <mutex>
 #include <thread>
 
-#include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
-#include "core/components/common/layout/screen_system_manager.h"
-#include "core/gestures/velocity_tracker.h"
-#include "frameworks/base/memory/ace_type.h"
+#include "audio_group_manager.h"
 #include "audio_haptic_manager.h"
 #include "audio_haptic_player.h"
-#include "audio_group_manager.h"
 #include "audio_system_manager.h"
+
+#include "core/components/common/layout/screen_system_manager.h"
+#include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
+#include "core/gestures/velocity_tracker.h"
+#include "frameworks/base/memory/ace_type.h"
 
 namespace OHOS::Ace::NG {
 

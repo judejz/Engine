@@ -14,96 +14,97 @@
  */
 
 #include "buffer/avbuffer_common.h"
-#include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/surface/surface_type.h
 #include "log.h"
+#include "surface_type.h" // foundation/graphic/graphic_2d/interfaces/surface/surface_type.h
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "AVBufferCommon" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "AVBufferCommon"};
 }
 
 namespace OHOS {
 namespace Media {
-AVBufferConfig::AVBufferConfig()
-{
-    this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
+AVBufferConfig::AVBufferConfig() {
+  this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
 }
 
-AVBufferConfig::AVBufferConfig(const AVBufferConfig &rhs)
-{
-    FALSE_RETURN_W(&rhs != this);
-    this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
-    *(this->surfaceBufferConfig) = *(rhs.surfaceBufferConfig);
-    this->size = rhs.size;
-    this->align = rhs.align;
-    this->dmaFd = rhs.dmaFd;
-    this->capacity = rhs.capacity;
-    this->memoryFlag = rhs.memoryFlag;
-    this->memoryType = rhs.memoryType;
+AVBufferConfig::AVBufferConfig(const AVBufferConfig &rhs) {
+  FALSE_RETURN_W(&rhs != this);
+  this->surfaceBufferConfig = std::make_unique<BufferRequestConfig>();
+  *(this->surfaceBufferConfig) = *(rhs.surfaceBufferConfig);
+  this->size = rhs.size;
+  this->align = rhs.align;
+  this->dmaFd = rhs.dmaFd;
+  this->capacity = rhs.capacity;
+  this->memoryFlag = rhs.memoryFlag;
+  this->memoryType = rhs.memoryType;
 }
 
-AVBufferConfig::AVBufferConfig(AVBufferConfig &&rhs) noexcept
-{
-    this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
-    this->size = rhs.size;
-    this->align = rhs.align;
-    this->dmaFd = rhs.dmaFd;
-    this->capacity = rhs.capacity;
-    this->memoryFlag = rhs.memoryFlag;
-    this->memoryType = rhs.memoryType;
+AVBufferConfig::AVBufferConfig(AVBufferConfig &&rhs) noexcept {
+  this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
+  this->size = rhs.size;
+  this->align = rhs.align;
+  this->dmaFd = rhs.dmaFd;
+  this->capacity = rhs.capacity;
+  this->memoryFlag = rhs.memoryFlag;
+  this->memoryType = rhs.memoryType;
 }
 
-AVBufferConfig &AVBufferConfig::operator=(const AVBufferConfig &rhs)
-{
-    if (&rhs == this) {
-        return *this;
-    }
-    *(this->surfaceBufferConfig) = *(rhs.surfaceBufferConfig);
-    this->size = rhs.size;
-    this->align = rhs.align;
-    this->dmaFd = rhs.dmaFd;
-    this->capacity = rhs.capacity;
-    this->memoryFlag = rhs.memoryFlag;
-    this->memoryType = rhs.memoryType;
+AVBufferConfig &AVBufferConfig::operator=(const AVBufferConfig &rhs) {
+  if (&rhs == this) {
     return *this;
+  }
+  *(this->surfaceBufferConfig) = *(rhs.surfaceBufferConfig);
+  this->size = rhs.size;
+  this->align = rhs.align;
+  this->dmaFd = rhs.dmaFd;
+  this->capacity = rhs.capacity;
+  this->memoryFlag = rhs.memoryFlag;
+  this->memoryType = rhs.memoryType;
+  return *this;
 }
 
-AVBufferConfig &AVBufferConfig::operator=(AVBufferConfig &&rhs) noexcept
-{
-    FALSE_RETURN_V(&rhs != this, *this);
-    this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
-    this->size = rhs.size;
-    this->align = rhs.align;
-    this->dmaFd = rhs.dmaFd;
-    this->capacity = rhs.capacity;
-    this->memoryFlag = rhs.memoryFlag;
-    this->memoryType = rhs.memoryType;
-    return *this;
+AVBufferConfig &AVBufferConfig::operator=(AVBufferConfig &&rhs) noexcept {
+  FALSE_RETURN_V(&rhs != this, *this);
+  this->surfaceBufferConfig = std::move(rhs.surfaceBufferConfig);
+  this->size = rhs.size;
+  this->align = rhs.align;
+  this->dmaFd = rhs.dmaFd;
+  this->capacity = rhs.capacity;
+  this->memoryFlag = rhs.memoryFlag;
+  this->memoryType = rhs.memoryType;
+  return *this;
 }
 
-bool AVBufferConfig::operator<=(const struct AVBufferConfig &rhs) const
-{
-    FALSE_RETURN_V(memoryType == rhs.memoryType, false);
-    int32_t configAllocSize = rhs.align ? (rhs.capacity + rhs.align - 1) : rhs.capacity;
-    switch (memoryType) {
-        case MemoryType::VIRTUAL_MEMORY:
-            return size <= configAllocSize;
-        case MemoryType::SHARED_MEMORY:
-            return size <= configAllocSize &&
-                   (memoryFlag == rhs.memoryFlag || rhs.memoryFlag == MemoryFlag::MEMORY_READ_WRITE);
-        case MemoryType::HARDWARE_MEMORY:
-            return size <= configAllocSize &&
-                   (memoryFlag == rhs.memoryFlag || rhs.memoryFlag == MemoryFlag::MEMORY_READ_WRITE);
-        case MemoryType::SURFACE_MEMORY:
-            return (surfaceBufferConfig->width == rhs.surfaceBufferConfig->width) &&
-                   (surfaceBufferConfig->height == rhs.surfaceBufferConfig->height) &&
-                   (surfaceBufferConfig->strideAlignment == rhs.surfaceBufferConfig->strideAlignment) &&
-                   (surfaceBufferConfig->format == rhs.surfaceBufferConfig->format) &&
-                   (surfaceBufferConfig->usage == rhs.surfaceBufferConfig->usage) &&
-                   (surfaceBufferConfig->transform == rhs.surfaceBufferConfig->transform) &&
-                   (surfaceBufferConfig->colorGamut == rhs.surfaceBufferConfig->colorGamut); // ignore timeout
-        default:
-            return false;
-    }
+bool AVBufferConfig::operator<=(const struct AVBufferConfig &rhs) const {
+  FALSE_RETURN_V(memoryType == rhs.memoryType, false);
+  int32_t configAllocSize =
+      rhs.align ? (rhs.capacity + rhs.align - 1) : rhs.capacity;
+  switch (memoryType) {
+  case MemoryType::VIRTUAL_MEMORY:
+    return size <= configAllocSize;
+  case MemoryType::SHARED_MEMORY:
+    return size <= configAllocSize &&
+           (memoryFlag == rhs.memoryFlag ||
+            rhs.memoryFlag == MemoryFlag::MEMORY_READ_WRITE);
+  case MemoryType::HARDWARE_MEMORY:
+    return size <= configAllocSize &&
+           (memoryFlag == rhs.memoryFlag ||
+            rhs.memoryFlag == MemoryFlag::MEMORY_READ_WRITE);
+  case MemoryType::SURFACE_MEMORY:
+    return (surfaceBufferConfig->width == rhs.surfaceBufferConfig->width) &&
+           (surfaceBufferConfig->height == rhs.surfaceBufferConfig->height) &&
+           (surfaceBufferConfig->strideAlignment ==
+            rhs.surfaceBufferConfig->strideAlignment) &&
+           (surfaceBufferConfig->format == rhs.surfaceBufferConfig->format) &&
+           (surfaceBufferConfig->usage == rhs.surfaceBufferConfig->usage) &&
+           (surfaceBufferConfig->transform ==
+            rhs.surfaceBufferConfig->transform) &&
+           (surfaceBufferConfig->colorGamut ==
+            rhs.surfaceBufferConfig->colorGamut); // ignore timeout
+  default:
+    return false;
+  }
 }
 
 } // namespace Media

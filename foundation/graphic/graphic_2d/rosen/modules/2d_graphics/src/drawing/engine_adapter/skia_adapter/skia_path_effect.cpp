@@ -14,7 +14,6 @@
  */
 
 #include "skia_path_effect.h"
-#include "skia_helper.h"
 
 #include <memory>
 
@@ -23,6 +22,7 @@
 #include "include/effects/SkCornerPathEffect.h"
 #include "include/effects/SkDashPathEffect.h"
 #include "include/effects/SkDiscretePathEffect.h"
+#include "skia_helper.h"
 #include "skia_path.h"
 
 #include "effect/path_effect.h"

@@ -19,30 +19,30 @@
 #include "event_loop_impl.h"
 
 #ifdef EVENT_LOOP_USE_SELECT
-#include <mutex>
 #include <condition_variable>
+#include <mutex>
 
 namespace DistributedDB {
 class EventLoopSelect : public EventLoopImpl {
 public:
-    EventLoopSelect();
-    ~EventLoopSelect();
+  EventLoopSelect();
+  ~EventLoopSelect();
 
-    int Initialize() override;
+  int Initialize() override;
 
 private:
-    int Prepare(const std::set<EventImpl *> &polling) override;
-    int Poll(EventTime sleepTime) override;
-    int WakeUp() override;
-    int Exit(const std::set<EventImpl *> &polling) override;
-    int AddEvent(EventImpl *event) override;
-    int RemoveEvent(EventImpl *event) override;
-    int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
+  int Prepare(const std::set<EventImpl *> &polling) override;
+  int Poll(EventTime sleepTime) override;
+  int WakeUp() override;
+  int Exit(const std::set<EventImpl *> &polling) override;
+  int AddEvent(EventImpl *event) override;
+  int RemoveEvent(EventImpl *event) override;
+  int ModifyEvent(EventImpl *event, bool isAdd, EventsMask events) override;
 
-    DECLARE_OBJECT_TAG(EventLoopSelect);
+  DECLARE_OBJECT_TAG(EventLoopSelect);
 
-    std::mutex wakeUpMutex_;
-    std::condition_variable wakeUpCondition_;
+  std::mutex wakeUpMutex_;
+  std::condition_variable wakeUpCondition_;
 };
 } // namespace DistributedDB
 #endif // EVENT_LOOP_USE_SELECT

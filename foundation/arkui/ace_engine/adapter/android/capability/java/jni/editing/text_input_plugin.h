@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_EDITING_TEXT_INPUT_PLUGIN_H
 
 #include "base/utils/noncopyable.h"
-
 #include "core/common/ime/text_input.h"
 
 namespace OHOS::Ace::Platform {
@@ -28,8 +27,8 @@ public:
     ~TextInputPlugin() = default;
 
     // Implement TextInput
-    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client,
-        const TextInputConfiguration& config, const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
+    RefPtr<TextInputConnection> Attach(const WeakPtr<TextInputClient>& client, const TextInputConfiguration& config,
+        const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
 
 private:
     ACE_DISALLOW_COPY_AND_MOVE(TextInputPlugin);

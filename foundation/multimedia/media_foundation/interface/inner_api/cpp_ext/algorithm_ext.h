@@ -18,18 +18,20 @@
 namespace OHOS {
 namespace Media {
 namespace CppExt {
-template<class Iterator, class UnaryPredicate>
-inline bool AnyOf(Iterator first, Iterator last, UnaryPredicate p) // implementation of std::any_of used on c++11
+template <class Iterator, class UnaryPredicate>
+inline bool
+AnyOf(Iterator first, Iterator last,
+      UnaryPredicate p) // implementation of std::any_of used on c++11
 {
-    while (first != last) {
-        if (p(*first)) {
-            return true;
-        }
-        ++first;
+  while (first != last) {
+    if (p(*first)) {
+      return true;
     }
-    return false;
+    ++first;
+  }
+  return false;
 }
-} // CppExt
-} // Media
-} // OHOS
+} // namespace CppExt
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_CPP_EXT_ALGO_EXT_H

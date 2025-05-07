@@ -28,7 +28,7 @@ const std::string DRAG_EXTENSION_SO_PATH = "system/lib64/module/autorun/libhmos_
 #else
 const std::string DRAG_EXTENSION_SO_PATH = "system/lib/module/autorun/libhmos_drag_drop.z.so";
 #endif
-}
+} // namespace
 
 void CallDragExtFunc()
 {

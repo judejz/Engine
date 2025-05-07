@@ -13,14 +13,15 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
-#include "animation/rs_animation.h"
 #include "core/transaction/rs_interfaces.h"
-#include "ui/rs_canvas_node.h"
-#include "ui/rs_ui_director.h"
+#include "gtest/gtest.h"
+
+#include "animation/rs_animation.h"
 #include "modifier/rs_modifier_manager.h"
 #include "modifier/rs_property.h"
 #include "modifier/rs_property_modifier.h"
+#include "ui/rs_canvas_node.h"
+#include "ui/rs_ui_director.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -31,9 +32,12 @@ constexpr static float FLOAT_DATA_INIT = 0.5f;
 class RSModifierTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        -34.4f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
@@ -57,7 +61,6 @@ HWTEST_F(RSModifierTest, Modifier001, TestSize.Level1)
     ASSERT_TRUE(modifier != nullptr);
     ASSERT_EQ(modifier->GetPropertyId(), prop->GetId());
 }
-
 
 /**
  * @tc.name: Modifier002

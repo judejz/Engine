@@ -18,11 +18,12 @@
 
 #include <memory>
 
-#include "common/rs_macros.h"
 #include "font_collection.h"
 #include "text_style.h"
 #include "typography.h"
 #include "typography_style.h"
+
+#include "common/rs_macros.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -45,8 +46,8 @@ struct PlaceholderSpan {
 
 class RS_EXPORT TypographyCreate {
 public:
-    static std::unique_ptr<TypographyCreate> Create(const TypographyStyle& style,
-        std::shared_ptr<FontCollection> collection);
+    static std::unique_ptr<TypographyCreate> Create(
+        const TypographyStyle& style, std::shared_ptr<FontCollection> collection);
     virtual ~TypographyCreate() = default;
     virtual void PushStyle(const TextStyle& style) = 0;
     virtual void PopStyle() = 0;

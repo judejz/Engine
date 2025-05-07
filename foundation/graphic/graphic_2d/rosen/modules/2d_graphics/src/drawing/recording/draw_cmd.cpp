@@ -14,6 +14,7 @@
  */
 
 #include "recording/draw_cmd.h"
+
 #include <cstdint>
 
 #include "platform/common/rs_system_properties.h"
@@ -21,6 +22,7 @@
 #include "recording/draw_cmd_list.h"
 #include "recording/mem_allocator.h"
 #include "recording/op_item.h"
+#include "sandbox_utils.h"
 
 #include "draw/brush.h"
 #include "draw/path.h"
@@ -34,76 +36,74 @@
 #include "utils/log.h"
 #include "utils/scalar.h"
 #include "utils/system_properties.h"
-#include "sandbox_utils.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 std::unordered_map<uint32_t, std::string> typeOpDes = {
-    { DrawOpItem::OPITEM_HEAD,              "OPITEM_HEAD"},
-    { DrawOpItem::POINT_OPITEM,             "POINT_OPITEM" },
-    { DrawOpItem::POINTS_OPITEM,            "POINTS_OPITEM" },
-    { DrawOpItem::LINE_OPITEM,              "LINE_OPITEM" },
-    { DrawOpItem::RECT_OPITEM,              "RECT_OPITEM" },
-    { DrawOpItem::ROUND_RECT_OPITEM,        "ROUND_RECT_OPITEM" },
+    { DrawOpItem::OPITEM_HEAD, "OPITEM_HEAD" },
+    { DrawOpItem::POINT_OPITEM, "POINT_OPITEM" },
+    { DrawOpItem::POINTS_OPITEM, "POINTS_OPITEM" },
+    { DrawOpItem::LINE_OPITEM, "LINE_OPITEM" },
+    { DrawOpItem::RECT_OPITEM, "RECT_OPITEM" },
+    { DrawOpItem::ROUND_RECT_OPITEM, "ROUND_RECT_OPITEM" },
     { DrawOpItem::NESTED_ROUND_RECT_OPITEM, "NESTED_ROUND_RECT_OPITEM" },
-    { DrawOpItem::ARC_OPITEM,               "ARC_OPITEM" },
-    { DrawOpItem::PIE_OPITEM,               "PIE_OPITEM" },
-    { DrawOpItem::OVAL_OPITEM,              "OVAL_OPITEM" },
-    { DrawOpItem::CIRCLE_OPITEM,            "CIRCLE_OPITEM" },
-    { DrawOpItem::PATH_OPITEM,              "PATH_OPITEM" },
-    { DrawOpItem::BACKGROUND_OPITEM,        "BACKGROUND_OPITEM" },
-    { DrawOpItem::SHADOW_OPITEM,            "SHADOW_OPITEM" },
-    { DrawOpItem::SHADOW_STYLE_OPITEM,      "SHADOW_STYLE_OPITEM" },
-    { DrawOpItem::COLOR_OPITEM,             "COLOR_OPITEM" },
-    { DrawOpItem::IMAGE_NINE_OPITEM,        "IMAGE_NINE_OPITEM" },
-    { DrawOpItem::IMAGE_LATTICE_OPITEM,     "IMAGE_LATTICE_OPITEM" },
-    { DrawOpItem::ATLAS_OPITEM,             "ATLAS_OPITEM" },
-    { DrawOpItem::BITMAP_OPITEM,            "BITMAP_OPITEM" },
-    { DrawOpItem::IMAGE_OPITEM,             "IMAGE_OPITEM" },
-    { DrawOpItem::IMAGE_RECT_OPITEM,        "IMAGE_RECT_OPITEM" },
-    { DrawOpItem::PICTURE_OPITEM,           "PICTURE_OPITEM" },
-    { DrawOpItem::TEXT_BLOB_OPITEM,         "TEXT_BLOB_OPITEM" },
-    { DrawOpItem::SYMBOL_OPITEM,            "SYMBOL_OPITEM" },
-    { DrawOpItem::CLIP_RECT_OPITEM,         "CLIP_RECT_OPITEM" },
-    { DrawOpItem::CLIP_IRECT_OPITEM,        "CLIP_IRECT_OPITEM" },
-    { DrawOpItem::CLIP_ROUND_RECT_OPITEM,   "CLIP_ROUND_RECT_OPITEM" },
-    { DrawOpItem::CLIP_PATH_OPITEM,         "CLIP_PATH_OPITEM" },
-    { DrawOpItem::CLIP_REGION_OPITEM,       "CLIP_REGION_OPITEM" },
-    { DrawOpItem::SET_MATRIX_OPITEM,        "SET_MATRIX_OPITEM" },
-    { DrawOpItem::RESET_MATRIX_OPITEM,      "RESET_MATRIX_OPITEM" },
-    { DrawOpItem::CONCAT_MATRIX_OPITEM,     "CONCAT_MATRIX_OPITEM" },
-    { DrawOpItem::TRANSLATE_OPITEM,         "TRANSLATE_OPITEM" },
-    { DrawOpItem::SCALE_OPITEM,             "SCALE_OPITEM" },
-    { DrawOpItem::ROTATE_OPITEM,            "ROTATE_OPITEM" },
-    { DrawOpItem::SHEAR_OPITEM,             "SHEAR_OPITEM" },
-    { DrawOpItem::FLUSH_OPITEM,             "FLUSH_OPITEM" },
-    { DrawOpItem::CLEAR_OPITEM,             "CLEAR_OPITEM" },
-    { DrawOpItem::SAVE_OPITEM,              "SAVE_OPITEM" },
-    { DrawOpItem::SAVE_LAYER_OPITEM,        "SAVE_LAYER_OPITEM" },
-    { DrawOpItem::RESTORE_OPITEM,           "RESTORE_OPITEM" },
-    { DrawOpItem::DISCARD_OPITEM,           "DISCARD_OPITEM" },
-    { DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM,  "CLIP_ADAPTIVE_ROUND_RECT_OPITEM" },
-    { DrawOpItem::IMAGE_WITH_PARM_OPITEM,   "IMAGE_WITH_PARM_OPITEM" },
+    { DrawOpItem::ARC_OPITEM, "ARC_OPITEM" },
+    { DrawOpItem::PIE_OPITEM, "PIE_OPITEM" },
+    { DrawOpItem::OVAL_OPITEM, "OVAL_OPITEM" },
+    { DrawOpItem::CIRCLE_OPITEM, "CIRCLE_OPITEM" },
+    { DrawOpItem::PATH_OPITEM, "PATH_OPITEM" },
+    { DrawOpItem::BACKGROUND_OPITEM, "BACKGROUND_OPITEM" },
+    { DrawOpItem::SHADOW_OPITEM, "SHADOW_OPITEM" },
+    { DrawOpItem::SHADOW_STYLE_OPITEM, "SHADOW_STYLE_OPITEM" },
+    { DrawOpItem::COLOR_OPITEM, "COLOR_OPITEM" },
+    { DrawOpItem::IMAGE_NINE_OPITEM, "IMAGE_NINE_OPITEM" },
+    { DrawOpItem::IMAGE_LATTICE_OPITEM, "IMAGE_LATTICE_OPITEM" },
+    { DrawOpItem::ATLAS_OPITEM, "ATLAS_OPITEM" },
+    { DrawOpItem::BITMAP_OPITEM, "BITMAP_OPITEM" },
+    { DrawOpItem::IMAGE_OPITEM, "IMAGE_OPITEM" },
+    { DrawOpItem::IMAGE_RECT_OPITEM, "IMAGE_RECT_OPITEM" },
+    { DrawOpItem::PICTURE_OPITEM, "PICTURE_OPITEM" },
+    { DrawOpItem::TEXT_BLOB_OPITEM, "TEXT_BLOB_OPITEM" },
+    { DrawOpItem::SYMBOL_OPITEM, "SYMBOL_OPITEM" },
+    { DrawOpItem::CLIP_RECT_OPITEM, "CLIP_RECT_OPITEM" },
+    { DrawOpItem::CLIP_IRECT_OPITEM, "CLIP_IRECT_OPITEM" },
+    { DrawOpItem::CLIP_ROUND_RECT_OPITEM, "CLIP_ROUND_RECT_OPITEM" },
+    { DrawOpItem::CLIP_PATH_OPITEM, "CLIP_PATH_OPITEM" },
+    { DrawOpItem::CLIP_REGION_OPITEM, "CLIP_REGION_OPITEM" },
+    { DrawOpItem::SET_MATRIX_OPITEM, "SET_MATRIX_OPITEM" },
+    { DrawOpItem::RESET_MATRIX_OPITEM, "RESET_MATRIX_OPITEM" },
+    { DrawOpItem::CONCAT_MATRIX_OPITEM, "CONCAT_MATRIX_OPITEM" },
+    { DrawOpItem::TRANSLATE_OPITEM, "TRANSLATE_OPITEM" },
+    { DrawOpItem::SCALE_OPITEM, "SCALE_OPITEM" },
+    { DrawOpItem::ROTATE_OPITEM, "ROTATE_OPITEM" },
+    { DrawOpItem::SHEAR_OPITEM, "SHEAR_OPITEM" },
+    { DrawOpItem::FLUSH_OPITEM, "FLUSH_OPITEM" },
+    { DrawOpItem::CLEAR_OPITEM, "CLEAR_OPITEM" },
+    { DrawOpItem::SAVE_OPITEM, "SAVE_OPITEM" },
+    { DrawOpItem::SAVE_LAYER_OPITEM, "SAVE_LAYER_OPITEM" },
+    { DrawOpItem::RESTORE_OPITEM, "RESTORE_OPITEM" },
+    { DrawOpItem::DISCARD_OPITEM, "DISCARD_OPITEM" },
+    { DrawOpItem::CLIP_ADAPTIVE_ROUND_RECT_OPITEM, "CLIP_ADAPTIVE_ROUND_RECT_OPITEM" },
+    { DrawOpItem::IMAGE_WITH_PARM_OPITEM, "IMAGE_WITH_PARM_OPITEM" },
     { DrawOpItem::PIXELMAP_WITH_PARM_OPITEM, "PIXELMAP_WITH_PARM_OPITEM" },
-    { DrawOpItem::PIXELMAP_RECT_OPITEM,     "PIXELMAP_RECT_OPITEM" },
-    { DrawOpItem::REGION_OPITEM,            "REGION_OPITEM" },
-    { DrawOpItem::PATCH_OPITEM,             "PATCH_OPITEM" },
-    { DrawOpItem::EDGEAAQUAD_OPITEM,        "EDGEAAQUAD_OPITEM" },
-    { DrawOpItem::VERTICES_OPITEM,          "VERTICES_OPITEM" },
-    { DrawOpItem::IMAGE_SNAPSHOT_OPITEM,    "IMAGE_SNAPSHOT_OPITEM" },
-    { DrawOpItem::SURFACEBUFFER_OPITEM,     "SURFACEBUFFER_OPITEM"},
-    { DrawOpItem::DRAW_FUNC_OPITEM,         "DRAW_FUNC_OPITEM"},
+    { DrawOpItem::PIXELMAP_RECT_OPITEM, "PIXELMAP_RECT_OPITEM" },
+    { DrawOpItem::REGION_OPITEM, "REGION_OPITEM" },
+    { DrawOpItem::PATCH_OPITEM, "PATCH_OPITEM" },
+    { DrawOpItem::EDGEAAQUAD_OPITEM, "EDGEAAQUAD_OPITEM" },
+    { DrawOpItem::VERTICES_OPITEM, "VERTICES_OPITEM" },
+    { DrawOpItem::IMAGE_SNAPSHOT_OPITEM, "IMAGE_SNAPSHOT_OPITEM" },
+    { DrawOpItem::SURFACEBUFFER_OPITEM, "SURFACEBUFFER_OPITEM" },
+    { DrawOpItem::DRAW_FUNC_OPITEM, "DRAW_FUNC_OPITEM" },
 };
 
 namespace {
 constexpr int TEXT_BLOB_CACHE_MARGIN = 10;
 constexpr float HIGH_CONTRAST_OFFSCREEN_THREASHOLD = 0.99f;
-}
+} // namespace
 
-std::function<void (std::shared_ptr<Drawing::Image> image)> DrawOpItem::holdDrawingImagefunc_ = nullptr;
-void DrawOpItem::SetBaseCallback(
-    std::function<void (std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc)
+std::function<void(std::shared_ptr<Drawing::Image> image)> DrawOpItem::holdDrawingImagefunc_ = nullptr;
+void DrawOpItem::SetBaseCallback(std::function<void(std::shared_ptr<Drawing::Image> image)> holdDrawingImagefunc)
 {
     holdDrawingImagefunc_ = holdDrawingImagefunc;
 }
@@ -124,7 +124,7 @@ void DrawOpItem::BrushHandleToBrush(const BrushHandle& brushHandle, const DrawCm
     if (brushHandle.colorSpaceHandle.size) {
         auto colorSpace = CmdListHelper::GetColorSpaceFromCmdList(cmdList, brushHandle.colorSpaceHandle);
         const Color4f color4f = { brushHandle.color.GetRedF(), brushHandle.color.GetGreenF(),
-                                  brushHandle.color.GetBlueF(), brushHandle.color.GetAlphaF() };
+            brushHandle.color.GetBlueF(), brushHandle.color.GetAlphaF() };
         brush.SetColor(color4f, colorSpace);
     } else {
         brush.SetColor(brushHandle.color);
@@ -184,7 +184,7 @@ void DrawOpItem::GeneratePaintFromHandle(const PaintHandle& paintHandle, const D
     if (paintHandle.colorSpaceHandle.size) {
         auto colorSpace = CmdListHelper::GetColorSpaceFromCmdList(cmdList, paintHandle.colorSpaceHandle);
         const Color4f color4f = { paintHandle.color.GetRedF(), paintHandle.color.GetGreenF(),
-                                  paintHandle.color.GetBlueF(), paintHandle.color.GetAlphaF() };
+            paintHandle.color.GetBlueF(), paintHandle.color.GetAlphaF() };
         paint.SetColor(color4f, colorSpace);
     } else {
         paint.SetColor(paintHandle.color);
@@ -219,8 +219,7 @@ void DrawOpItem::GeneratePaintFromHandle(const PaintHandle& paintHandle, const D
     }
 
     if (paintHandle.blurDrawLooperHandle.size) {
-        auto blurDrawLooper = CmdListHelper::GetBlurDrawLooperFromCmdList(cmdList,
-            paintHandle.blurDrawLooperHandle);
+        auto blurDrawLooper = CmdListHelper::GetBlurDrawLooperFromCmdList(cmdList, paintHandle.blurDrawLooperHandle);
         paint.SetLooper(blurDrawLooper);
     }
 
@@ -263,8 +262,7 @@ void DrawOpItem::GenerateHandleFromPaint(CmdList& cmdList, const Paint& paint, P
     }
 
     if (paint.GetLooper()) {
-        paintHandle.blurDrawLooperHandle = CmdListHelper::AddBlurDrawLooperToCmdList(cmdList,
-            paint.GetLooper());
+        paintHandle.blurDrawLooperHandle = CmdListHelper::AddBlurDrawLooperToCmdList(cmdList, paint.GetLooper());
     }
 
     if (!paint.HasStrokeStyle()) {
@@ -290,8 +288,9 @@ void DrawOpItem::Dump(std::string& out)
     out += typeOpDes[GetType()];
 }
 
-GenerateCachedOpItemPlayer::GenerateCachedOpItemPlayer(DrawCmdList &cmdList, Canvas* canvas, const Rect* rect)
-    : canvas_(canvas), rect_(rect), cmdList_(cmdList) {}
+GenerateCachedOpItemPlayer::GenerateCachedOpItemPlayer(DrawCmdList& cmdList, Canvas* canvas, const Rect* rect)
+    : canvas_(canvas), rect_(rect), cmdList_(cmdList)
+{}
 
 bool GenerateCachedOpItemPlayer::GenerateCachedOpItem(uint32_t type, void* handle)
 {
@@ -307,8 +306,8 @@ bool GenerateCachedOpItemPlayer::GenerateCachedOpItem(uint32_t type, void* handl
 }
 
 /* UnmarshallingPlayer */
-std::unordered_map<uint32_t, UnmarshallingPlayer::UnmarshallingFunc>*
-    UnmarshallingPlayer::opUnmarshallingFuncLUT_ = nullptr;
+std::unordered_map<uint32_t, UnmarshallingPlayer::UnmarshallingFunc>* UnmarshallingPlayer::opUnmarshallingFuncLUT_ =
+    nullptr;
 
 bool UnmarshallingPlayer::RegisterUnmarshallingFunc(uint32_t type, UnmarshallingPlayer::UnmarshallingFunc func)
 {
@@ -348,7 +347,8 @@ DrawWithPaintOpItem::DrawWithPaintOpItem(const DrawCmdList& cmdList, const Paint
 REGISTER_UNMARSHALLING_FUNC(DrawPoint, DrawOpItem::POINT_OPITEM, DrawPointOpItem::Unmarshalling);
 
 DrawPointOpItem::DrawPointOpItem(const DrawCmdList& cmdList, DrawPointOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, POINT_OPITEM), point_(handle->point) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, POINT_OPITEM), point_(handle->point)
+{}
 
 std::shared_ptr<DrawOpItem> DrawPointOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -400,8 +400,8 @@ void DrawPointsOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawLine, DrawOpItem::LINE_OPITEM, DrawLineOpItem::Unmarshalling);
 
 DrawLineOpItem::DrawLineOpItem(const DrawCmdList& cmdList, DrawLineOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, LINE_OPITEM),
-      startPt_(handle->startPt), endPt_(handle->endPt) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, LINE_OPITEM), startPt_(handle->startPt), endPt_(handle->endPt)
+{}
 
 std::shared_ptr<DrawOpItem> DrawLineOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -425,7 +425,8 @@ void DrawLineOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawRect, DrawOpItem::RECT_OPITEM, DrawRectOpItem::Unmarshalling);
 
 DrawRectOpItem::DrawRectOpItem(const DrawCmdList& cmdList, DrawRectOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, RECT_OPITEM), rect_(handle->rect) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, RECT_OPITEM), rect_(handle->rect)
+{}
 
 std::shared_ptr<DrawOpItem> DrawRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -449,7 +450,8 @@ void DrawRectOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawRoundRect, DrawOpItem::ROUND_RECT_OPITEM, DrawRoundRectOpItem::Unmarshalling);
 
 DrawRoundRectOpItem::DrawRoundRectOpItem(const DrawCmdList& cmdList, DrawRoundRectOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ROUND_RECT_OPITEM), rrect_(handle->rrect) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ROUND_RECT_OPITEM), rrect_(handle->rrect)
+{}
 
 std::shared_ptr<DrawOpItem> DrawRoundRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -476,7 +478,9 @@ REGISTER_UNMARSHALLING_FUNC(
 DrawNestedRoundRectOpItem::DrawNestedRoundRectOpItem(
     const DrawCmdList& cmdList, DrawNestedRoundRectOpItem::ConstructorHandle* handle)
     : DrawWithPaintOpItem(cmdList, handle->paintHandle, NESTED_ROUND_RECT_OPITEM),
-      outerRRect_(handle->outerRRect), innerRRect_(handle->innerRRect) {}
+      outerRRect_(handle->outerRRect),
+      innerRRect_(handle->innerRRect)
+{}
 
 std::shared_ptr<DrawOpItem> DrawNestedRoundRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -501,8 +505,11 @@ void DrawNestedRoundRectOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawArc, DrawOpItem::ARC_OPITEM, DrawArcOpItem::Unmarshalling);
 
 DrawArcOpItem::DrawArcOpItem(const DrawCmdList& cmdList, DrawArcOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ARC_OPITEM), rect_(handle->rect),
-      startAngle_(handle->startAngle), sweepAngle_(handle->sweepAngle) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ARC_OPITEM),
+      rect_(handle->rect),
+      startAngle_(handle->startAngle),
+      sweepAngle_(handle->sweepAngle)
+{}
 
 std::shared_ptr<DrawOpItem> DrawArcOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -526,8 +533,11 @@ void DrawArcOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawPie, DrawOpItem::PIE_OPITEM, DrawPieOpItem::Unmarshalling);
 
 DrawPieOpItem::DrawPieOpItem(const DrawCmdList& cmdList, DrawPieOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, PIE_OPITEM), rect_(handle->rect),
-      startAngle_(handle->startAngle), sweepAngle_(handle->sweepAngle) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, PIE_OPITEM),
+      rect_(handle->rect),
+      startAngle_(handle->startAngle),
+      sweepAngle_(handle->sweepAngle)
+{}
 
 std::shared_ptr<DrawOpItem> DrawPieOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -551,7 +561,8 @@ void DrawPieOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawOval, DrawOpItem::OVAL_OPITEM, DrawOvalOpItem::Unmarshalling);
 
 DrawOvalOpItem::DrawOvalOpItem(const DrawCmdList& cmdList, DrawOvalOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, OVAL_OPITEM), rect_(handle->rect) {}
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, OVAL_OPITEM), rect_(handle->rect)
+{}
 
 std::shared_ptr<DrawOpItem> DrawOvalOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -576,7 +587,9 @@ REGISTER_UNMARSHALLING_FUNC(DrawCircle, DrawOpItem::CIRCLE_OPITEM, DrawCircleOpI
 
 DrawCircleOpItem::DrawCircleOpItem(const DrawCmdList& cmdList, DrawCircleOpItem::ConstructorHandle* handle)
     : DrawWithPaintOpItem(cmdList, handle->paintHandle, CIRCLE_OPITEM),
-      centerPt_(handle->centerPt), radius_(handle->radius) {}
+      centerPt_(handle->centerPt),
+      radius_(handle->radius)
+{}
 
 std::shared_ptr<DrawOpItem> DrawCircleOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -705,9 +718,13 @@ void DrawShadowStyleOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawShadow, DrawOpItem::SHADOW_OPITEM, DrawShadowOpItem::Unmarshalling);
 
 DrawShadowOpItem::DrawShadowOpItem(const DrawCmdList& cmdList, DrawShadowOpItem::ConstructorHandle* handle)
-    : DrawOpItem(SHADOW_OPITEM), planeParams_(handle->planeParams), devLightPos_(handle->devLightPos),
-    lightRadius_(handle->lightRadius), ambientColor_(handle->ambientColor),
-    spotColor_(handle->spotColor), flag_(handle->flag)
+    : DrawOpItem(SHADOW_OPITEM),
+      planeParams_(handle->planeParams),
+      devLightPos_(handle->devLightPos),
+      lightRadius_(handle->lightRadius),
+      ambientColor_(handle->ambientColor),
+      spotColor_(handle->spotColor),
+      flag_(handle->flag)
 {
     path_ = CmdListHelper::GetPathFromCmdList(cmdList, handle->path);
 }
@@ -733,8 +750,7 @@ void DrawShadowOpItem::Playback(Canvas* canvas, const Rect* rect)
         LOGD("DrawShadowOpItem path is null!");
         return;
     }
-    canvas->DrawShadow(*path_, planeParams_, devLightPos_, lightRadius_,
-                       ambientColor_, spotColor_, flag_);
+    canvas->DrawShadow(*path_, planeParams_, devLightPos_, lightRadius_, ambientColor_, spotColor_, flag_);
 }
 
 /* DrawRegionOpItem */
@@ -811,7 +827,8 @@ void DrawVerticesOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawColor, DrawOpItem::COLOR_OPITEM, DrawColorOpItem::Unmarshalling);
 
 DrawColorOpItem::DrawColorOpItem(DrawColorOpItem::ConstructorHandle* handle)
-    : DrawOpItem(COLOR_OPITEM), color_(handle->color), mode_(handle->mode) {}
+    : DrawOpItem(COLOR_OPITEM), color_(handle->color), mode_(handle->mode)
+{}
 
 std::shared_ptr<DrawOpItem> DrawColorOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -832,8 +849,11 @@ void DrawColorOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawImageNine, DrawOpItem::IMAGE_NINE_OPITEM, DrawImageNineOpItem::Unmarshalling);
 
 DrawImageNineOpItem::DrawImageNineOpItem(const DrawCmdList& cmdList, DrawImageNineOpItem::ConstructorHandle* handle)
-    : DrawOpItem(IMAGE_NINE_OPITEM), center_(handle->center), dst_(handle->dst), filter_(handle->filter),
-    hasBrush_(handle->hasBrush)
+    : DrawOpItem(IMAGE_NINE_OPITEM),
+      center_(handle->center),
+      dst_(handle->dst),
+      filter_(handle->filter),
+      hasBrush_(handle->hasBrush)
 {
     image_ = CmdListHelper::GetImageFromCmdList(cmdList, handle->image);
     if (DrawOpItem::holdDrawingImagefunc_) {
@@ -879,7 +899,8 @@ REGISTER_UNMARSHALLING_FUNC(DrawImageLattice, DrawOpItem::IMAGE_LATTICE_OPITEM, 
 DrawImageLatticeOpItem::DrawImageLatticeOpItem(
     const DrawCmdList& cmdList, DrawImageLatticeOpItem::ConstructorHandle* handle)
     : DrawWithPaintOpItem(cmdList, handle->paintHandle, IMAGE_LATTICE_OPITEM),
-    dst_(handle->dst), filter_(handle->filter)
+      dst_(handle->dst),
+      filter_(handle->filter)
 {
     image_ = CmdListHelper::GetImageFromCmdList(cmdList, handle->image);
     if (DrawOpItem::holdDrawingImagefunc_) {
@@ -902,7 +923,7 @@ void DrawImageLatticeOpItem::Marshalling(DrawCmdList& cmdList)
     if (image_) {
         imageHandle = CmdListHelper::AddImageToCmdList(cmdList, *image_);
     }
-    auto latticeHandle =  CmdListHelper::AddLatticeToCmdList(cmdList, lattice_);
+    auto latticeHandle = CmdListHelper::AddLatticeToCmdList(cmdList, lattice_);
     cmdList.AddOp<ConstructorHandle>(imageHandle, latticeHandle, dst_, filter_, paintHandle);
 }
 
@@ -920,8 +941,11 @@ void DrawImageLatticeOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawAtlas, DrawOpItem::ATLAS_OPITEM, DrawAtlasOpItem::Unmarshalling);
 
 DrawAtlasOpItem::DrawAtlasOpItem(const DrawCmdList& cmdList, DrawAtlasOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ATLAS_OPITEM), mode_(handle->mode),
-      samplingOptions_(handle->samplingOptions), hasCullRect_(handle->hasCullRect), cullRect_(handle->cullRect)
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, ATLAS_OPITEM),
+      mode_(handle->mode),
+      samplingOptions_(handle->samplingOptions),
+      hasCullRect_(handle->hasCullRect),
+      cullRect_(handle->cullRect)
 {
     atlas_ = CmdListHelper::GetImageFromCmdList(cmdList, handle->atlas);
     if (DrawOpItem::holdDrawingImagefunc_) {
@@ -948,8 +972,8 @@ void DrawAtlasOpItem::Marshalling(DrawCmdList& cmdList)
     auto xformData = CmdListHelper::AddVectorToCmdList<RSXform>(cmdList, xform_);
     auto texData = CmdListHelper::AddVectorToCmdList<Rect>(cmdList, tex_);
     auto colorData = CmdListHelper::AddVectorToCmdList<ColorQuad>(cmdList, colors_);
-    cmdList.AddOp<ConstructorHandle>(imageHandle, xformData, texData, colorData, mode_, samplingOptions_,
-        hasCullRect_, cullRect_, paintHandle);
+    cmdList.AddOp<ConstructorHandle>(
+        imageHandle, xformData, texData, colorData, mode_, samplingOptions_, hasCullRect_, cullRect_, paintHandle);
 }
 
 void DrawAtlasOpItem::Playback(Canvas* canvas, const Rect* rect)
@@ -960,8 +984,8 @@ void DrawAtlasOpItem::Playback(Canvas* canvas, const Rect* rect)
     }
     canvas->AttachPaint(paint_);
     Rect* rectPtr = hasCullRect_ ? &cullRect_ : nullptr;
-    canvas->DrawAtlas(atlas_.get(), xform_.data(), tex_.data(), colors_.data(), xform_.size(), mode_,
-        samplingOptions_, rectPtr);
+    canvas->DrawAtlas(
+        atlas_.get(), xform_.data(), tex_.data(), colors_.data(), xform_.size(), mode_, samplingOptions_, rectPtr);
 }
 
 /* DrawBitmapOpItem */
@@ -1003,7 +1027,9 @@ void DrawBitmapOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawImage, DrawOpItem::IMAGE_OPITEM, DrawImageOpItem::Unmarshalling);
 
 DrawImageOpItem::DrawImageOpItem(const DrawCmdList& cmdList, DrawImageOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, IMAGE_OPITEM), px_(handle->px), py_(handle->py),
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, IMAGE_OPITEM),
+      px_(handle->px),
+      py_(handle->py),
       samplingOptions_(handle->samplingOptions)
 {
     image_ = CmdListHelper::GetImageFromCmdList(cmdList, handle->image);
@@ -1042,8 +1068,12 @@ void DrawImageOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(DrawImageRect, DrawOpItem::IMAGE_RECT_OPITEM, DrawImageRectOpItem::Unmarshalling);
 
 DrawImageRectOpItem::DrawImageRectOpItem(const DrawCmdList& cmdList, DrawImageRectOpItem::ConstructorHandle* handle)
-    : DrawWithPaintOpItem(cmdList, handle->paintHandle, IMAGE_RECT_OPITEM), src_(handle->src), dst_(handle->dst),
-      sampling_(handle->sampling), constraint_(handle->constraint), isForeground_(handle->isForeground)
+    : DrawWithPaintOpItem(cmdList, handle->paintHandle, IMAGE_RECT_OPITEM),
+      src_(handle->src),
+      dst_(handle->dst),
+      sampling_(handle->sampling),
+      constraint_(handle->constraint),
+      isForeground_(handle->isForeground)
 {
     image_ = CmdListHelper::GetImageFromCmdList(cmdList, handle->image);
     if (DrawOpItem::holdDrawingImagefunc_) {
@@ -1051,11 +1081,15 @@ DrawImageRectOpItem::DrawImageRectOpItem(const DrawCmdList& cmdList, DrawImageRe
     }
 }
 
-DrawImageRectOpItem::DrawImageRectOpItem(const Image& image, const Rect& src,
-    const Rect& dst, const SamplingOptions& sampling,
-    SrcRectConstraint constraint, const Paint& paint, bool isForeground)
-    : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_RECT_OPITEM), src_(src), dst_(dst), sampling_(sampling),
-    constraint_(constraint), image_(std::make_shared<Image>(image)), isForeground_(isForeground)
+DrawImageRectOpItem::DrawImageRectOpItem(const Image& image, const Rect& src, const Rect& dst,
+    const SamplingOptions& sampling, SrcRectConstraint constraint, const Paint& paint, bool isForeground)
+    : DrawWithPaintOpItem(paint, DrawOpItem::IMAGE_RECT_OPITEM),
+      src_(src),
+      dst_(dst),
+      sampling_(sampling),
+      constraint_(constraint),
+      image_(std::make_shared<Image>(image)),
+      isForeground_(isForeground)
 {
     if (DrawOpItem::holdDrawingImagefunc_) {
         DrawOpItem::holdDrawingImagefunc_(image_);
@@ -1137,7 +1171,7 @@ REGISTER_UNMARSHALLING_FUNC(DrawTextBlob, DrawOpItem::TEXT_BLOB_OPITEM, DrawText
 
 void SimplifyPaint(ColorQuad colorQuad, Paint& paint)
 {
-    Color color{colorQuad};
+    Color color { colorQuad };
     paint.SetColor(color);
     paint.SetShaderEffect(nullptr);
     if (paint.HasFilter()) {
@@ -1167,7 +1201,7 @@ void DrawTextBlobOpItem::Marshalling(DrawCmdList& cmdList)
     static uint64_t shiftedPid = static_cast<uint64_t>(GetRealPid()) << 32; // 32 for 64-bit unsignd number shift
     PaintHandle paintHandle;
     GenerateHandleFromPaint(cmdList, paint_, paintHandle);
-    TextBlob::Context ctx {nullptr, false};
+    TextBlob::Context ctx { nullptr, false };
     auto textBlobHandle = CmdListHelper::AddTextBlobToCmdList(cmdList, textBlob_.get(), &ctx);
     uint64_t globalUniqueId = 0;
     if (ctx.GetTypeface() != nullptr) {
@@ -1253,8 +1287,8 @@ void DrawTextBlobOpItem::DrawHighContrastEnabled(Canvas* canvas) const
             canvas->AttachBrush(paint);
             Drawing::SamplingOptions sampling =
                 Drawing::SamplingOptions(Drawing::FilterMode::NEAREST, Drawing::MipmapMode::NEAREST);
-            canvas->DrawImage(*image, x_ + textBlob_->Bounds()->GetLeft(),
-                y_ + textBlob_->Bounds()->GetTop(), sampling);
+            canvas->DrawImage(
+                *image, x_ + textBlob_->Bounds()->GetLeft(), y_ + textBlob_->Bounds()->GetTop(), sampling);
             canvas->DetachBrush();
             return;
         }
@@ -1265,8 +1299,8 @@ void DrawTextBlobOpItem::DrawHighContrastEnabled(Canvas* canvas) const
 void DrawTextBlobOpItem::DrawHighContrast(Canvas* canvas, bool offScreen) const
 {
     ColorQuad colorQuad = paint_.GetColor().CastToColorQuad();
-    uint32_t channelSum = Color::ColorQuadGetR(colorQuad) + Color::ColorQuadGetG(colorQuad) +
-        Color::ColorQuadGetB(colorQuad);
+    uint32_t channelSum =
+        Color::ColorQuadGetR(colorQuad) + Color::ColorQuadGetG(colorQuad) + Color::ColorQuadGetB(colorQuad);
     bool flag = channelSum < 594; // 594 is empirical value
 
     // draw outline stroke with pen
@@ -1299,8 +1333,8 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(
     bounds->Offset(x, y);
     bounds->MakeOutset(TEXT_BLOB_CACHE_MARGIN, TEXT_BLOB_CACHE_MARGIN);
     // create CPU raster surface
-    Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(),
-        Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL, nullptr};
+    Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(), Drawing::COLORTYPE_RGBA_8888,
+        Drawing::ALPHATYPE_PREMUL, nullptr };
     std::shared_ptr<Surface> offscreenSurface = Surface::MakeRaster(offscreenInfo);
     if (offscreenSurface == nullptr) {
         return false;
@@ -1313,7 +1347,7 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(
         offscreenCanvas->Translate(-bounds->GetLeft(), -bounds->GetTop());
     }
 
-    //OffscreenCanvas used once, detach is unnecessary, FakeBrush/Pen avoid affecting ImageRectOp, attach is necessary.
+    // OffscreenCanvas used once, detach is unnecessary, FakeBrush/Pen avoid affecting ImageRectOp, attach is necessary.
     bool isForeground = false;
     if (p.GetColor() == Drawing::Color::COLOR_FOREGROUND) {
         isForeground = true;
@@ -1327,8 +1361,8 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(
         return false;
     }
     Drawing::Rect src(0, 0, image->GetWidth(), image->GetHeight());
-    Drawing::Rect dst(bounds->GetLeft(), bounds->GetTop(),
-        bounds->GetLeft() + image->GetWidth(), bounds->GetTop() + image->GetHeight());
+    Drawing::Rect dst(bounds->GetLeft(), bounds->GetTop(), bounds->GetLeft() + image->GetWidth(),
+        bounds->GetTop() + image->GetHeight());
     SamplingOptions sampling(FilterMode::LINEAR, MipmapMode::LINEAR);
     auto imageHandle = CmdListHelper::AddImageToCmdList(cmdList, image);
     PaintHandle fakePaintHandle;
@@ -1360,8 +1394,8 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(DrawCmdList& cm
         offscreenSurface = surface->MakeSurface(bounds->GetWidth(), bounds->GetHeight());
     } else {
         // create CPU raster surface
-        Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(),
-            Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL, nullptr};
+        Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(), Drawing::COLORTYPE_RGBA_8888,
+            Drawing::ALPHATYPE_PREMUL, nullptr };
         offscreenSurface = Surface::MakeRaster(offscreenInfo);
     }
     if (offscreenSurface == nullptr) {
@@ -1388,15 +1422,15 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(DrawCmdList& cm
         return false;
     }
     Drawing::Rect src(0, 0, image->GetWidth(), image->GetHeight());
-    Drawing::Rect dst(bounds->GetLeft(), bounds->GetTop(),
-        bounds->GetLeft() + image->GetWidth(), bounds->GetTop() + image->GetHeight());
+    Drawing::Rect dst(bounds->GetLeft(), bounds->GetTop(), bounds->GetLeft() + image->GetWidth(),
+        bounds->GetTop() + image->GetHeight());
     SamplingOptions sampling;
     auto imageHandle = CmdListHelper::AddImageToCmdList(cmdList, image);
     PaintHandle fakePaintHandle;
     fakePaintHandle.isAntiAlias = true;
     fakePaintHandle.style = Paint::PaintStyle::PAINT_FILL;
-    cmdList.AddOp<DrawImageRectOpItem::ConstructorHandle>(imageHandle, src, dst, sampling,
-        SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaintHandle);
+    cmdList.AddOp<DrawImageRectOpItem::ConstructorHandle>(
+        imageHandle, src, dst, sampling, SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaintHandle);
     return true;
 }
 
@@ -1420,8 +1454,8 @@ std::shared_ptr<DrawImageRectOpItem> DrawTextBlobOpItem::GenerateCachedOpItem(Ca
         offscreenSurface = surface->MakeSurface(bounds->GetWidth(), bounds->GetHeight());
     } else {
         // create CPU raster surface
-        Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(),
-            Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_PREMUL, nullptr};
+        Drawing::ImageInfo offscreenInfo { bounds->GetWidth(), bounds->GetHeight(), Drawing::COLORTYPE_RGBA_8888,
+            Drawing::ALPHATYPE_PREMUL, nullptr };
         offscreenSurface = Surface::MakeRaster(offscreenInfo);
     }
     if (offscreenSurface == nullptr) {
@@ -1449,8 +1483,8 @@ std::shared_ptr<DrawImageRectOpItem> DrawTextBlobOpItem::GenerateCachedOpItem(Ca
     Paint fakePaint;
     fakePaint.SetStyle(Paint::PaintStyle::PAINT_FILL);
     fakePaint.SetAntiAlias(true);
-    return std::make_shared<DrawImageRectOpItem>(*image, src, dst, SamplingOptions(),
-        SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaint);
+    return std::make_shared<DrawImageRectOpItem>(
+        *image, src, dst, SamplingOptions(), SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaint);
 }
 
 /* DrawSymbolOpItem */
@@ -1546,7 +1580,8 @@ void DrawSymbolOpItem::MergeDrawingPath(
 REGISTER_UNMARSHALLING_FUNC(ClipRect, DrawOpItem::CLIP_RECT_OPITEM, ClipRectOpItem::Unmarshalling);
 
 ClipRectOpItem::ClipRectOpItem(ClipRectOpItem::ConstructorHandle* handle)
-    : DrawOpItem(CLIP_RECT_OPITEM), rect_(handle->rect), clipOp_(handle->clipOp), doAntiAlias_(handle->doAntiAlias) {}
+    : DrawOpItem(CLIP_RECT_OPITEM), rect_(handle->rect), clipOp_(handle->clipOp), doAntiAlias_(handle->doAntiAlias)
+{}
 
 std::shared_ptr<DrawOpItem> ClipRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1567,7 +1602,8 @@ void ClipRectOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(ClipIRect, DrawOpItem::CLIP_IRECT_OPITEM, ClipIRectOpItem::Unmarshalling);
 
 ClipIRectOpItem::ClipIRectOpItem(ClipIRectOpItem::ConstructorHandle* handle)
-    : DrawOpItem(CLIP_IRECT_OPITEM), rect_(handle->rect), clipOp_(handle->clipOp) {}
+    : DrawOpItem(CLIP_IRECT_OPITEM), rect_(handle->rect), clipOp_(handle->clipOp)
+{}
 
 std::shared_ptr<DrawOpItem> ClipIRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1588,8 +1624,11 @@ void ClipIRectOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(ClipRoundRect, DrawOpItem::CLIP_ROUND_RECT_OPITEM, ClipRoundRectOpItem::Unmarshalling);
 
 ClipRoundRectOpItem::ClipRoundRectOpItem(ClipRoundRectOpItem::ConstructorHandle* handle)
-    : DrawOpItem(CLIP_ROUND_RECT_OPITEM), rrect_(handle->rrect), clipOp_(handle->clipOp),
-    doAntiAlias_(handle->doAntiAlias) {}
+    : DrawOpItem(CLIP_ROUND_RECT_OPITEM),
+      rrect_(handle->rrect),
+      clipOp_(handle->clipOp),
+      doAntiAlias_(handle->doAntiAlias)
+{}
 
 std::shared_ptr<DrawOpItem> ClipRoundRectOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1744,7 +1783,8 @@ void ConcatMatrixOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(Translate, DrawOpItem::TRANSLATE_OPITEM, TranslateOpItem::Unmarshalling);
 
 TranslateOpItem::TranslateOpItem(TranslateOpItem::ConstructorHandle* handle)
-    : DrawOpItem(TRANSLATE_OPITEM), dx_(handle->dx), dy_(handle->dy) {}
+    : DrawOpItem(TRANSLATE_OPITEM), dx_(handle->dx), dy_(handle->dy)
+{}
 
 std::shared_ptr<DrawOpItem> TranslateOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1765,7 +1805,8 @@ void TranslateOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(Scale, DrawOpItem::SCALE_OPITEM, ScaleOpItem::Unmarshalling);
 
 ScaleOpItem::ScaleOpItem(ScaleOpItem::ConstructorHandle* handle)
-    : DrawOpItem(SCALE_OPITEM), sx_(handle->sx), sy_(handle->sy) {}
+    : DrawOpItem(SCALE_OPITEM), sx_(handle->sx), sy_(handle->sy)
+{}
 
 std::shared_ptr<DrawOpItem> ScaleOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1786,7 +1827,8 @@ void ScaleOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(Rotate, DrawOpItem::ROTATE_OPITEM, RotateOpItem::Unmarshalling);
 
 RotateOpItem::RotateOpItem(RotateOpItem::ConstructorHandle* handle)
-    : DrawOpItem(ROTATE_OPITEM), deg_(handle->deg), sx_(handle->sx), sy_(handle->sy) {}
+    : DrawOpItem(ROTATE_OPITEM), deg_(handle->deg), sx_(handle->sx), sy_(handle->sy)
+{}
 
 std::shared_ptr<DrawOpItem> RotateOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1807,7 +1849,8 @@ void RotateOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(Shear, DrawOpItem::SHEAR_OPITEM, ShearOpItem::Unmarshalling);
 
 ShearOpItem::ShearOpItem(ShearOpItem::ConstructorHandle* handle)
-    : DrawOpItem(SHEAR_OPITEM), sx_(handle->sx), sy_(handle->sy) {}
+    : DrawOpItem(SHEAR_OPITEM), sx_(handle->sx), sy_(handle->sy)
+{}
 
 std::shared_ptr<DrawOpItem> ShearOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1847,8 +1890,7 @@ void FlushOpItem::Playback(Canvas* canvas, const Rect* rect)
 /* ClearOpItem */
 REGISTER_UNMARSHALLING_FUNC(Clear, DrawOpItem::CLEAR_OPITEM, ClearOpItem::Unmarshalling);
 
-ClearOpItem::ClearOpItem(ClearOpItem::ConstructorHandle* handle)
-    : DrawOpItem(CLEAR_OPITEM), color_(handle->color) {}
+ClearOpItem::ClearOpItem(ClearOpItem::ConstructorHandle* handle) : DrawOpItem(CLEAR_OPITEM), color_(handle->color) {}
 
 std::shared_ptr<DrawOpItem> ClearOpItem::Unmarshalling(const DrawCmdList& cmdList, void* handle)
 {
@@ -1889,8 +1931,10 @@ void SaveOpItem::Playback(Canvas* canvas, const Rect* rect)
 REGISTER_UNMARSHALLING_FUNC(SaveLayer, DrawOpItem::SAVE_LAYER_OPITEM, SaveLayerOpItem::Unmarshalling);
 
 SaveLayerOpItem::SaveLayerOpItem(const DrawCmdList& cmdList, SaveLayerOpItem::ConstructorHandle* handle)
-    : DrawOpItem(SAVE_LAYER_OPITEM), saveLayerFlags_(handle->saveLayerFlags), rect_(handle->rect),
-    hasBrush_(handle->hasBrush)
+    : DrawOpItem(SAVE_LAYER_OPITEM),
+      saveLayerFlags_(handle->saveLayerFlags),
+      rect_(handle->rect),
+      hasBrush_(handle->hasBrush)
 {
     if (hasBrush_) {
         BrushHandleToBrush(handle->brushHandle, cmdList, brush_);

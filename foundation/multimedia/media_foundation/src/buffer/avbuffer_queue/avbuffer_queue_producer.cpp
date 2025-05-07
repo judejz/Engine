@@ -15,83 +15,80 @@
 
 #include "avbuffer_queue_producer_impl.h"
 
-
 namespace OHOS {
 namespace Media {
 
-AVBufferQueueProducerImpl::AVBufferQueueProducerImpl(std::shared_ptr<AVBufferQueueImpl>& bufferQueue)
-    : AVBufferQueueProducerStub(), bufferQueue_(bufferQueue) {
+AVBufferQueueProducerImpl::AVBufferQueueProducerImpl(
+    std::shared_ptr<AVBufferQueueImpl> &bufferQueue)
+    : AVBufferQueueProducerStub(), bufferQueue_(bufferQueue) {}
+
+uint32_t AVBufferQueueProducerImpl::GetQueueSize() {
+  return bufferQueue_->GetQueueSize();
 }
 
-uint32_t AVBufferQueueProducerImpl::GetQueueSize()
-{
-    return bufferQueue_->GetQueueSize();
+Status AVBufferQueueProducerImpl::SetQueueSize(uint32_t size) {
+  return bufferQueue_->SetQueueSize(size);
 }
 
-Status AVBufferQueueProducerImpl::SetQueueSize(uint32_t size)
-{
-    return bufferQueue_->SetQueueSize(size);
+Status
+AVBufferQueueProducerImpl::RequestBuffer(std::shared_ptr<AVBuffer> &buffer,
+                                         const AVBufferConfig &config,
+                                         int32_t timeoutMs) {
+  return bufferQueue_->RequestBuffer(buffer, config, timeoutMs);
 }
 
-Status AVBufferQueueProducerImpl::RequestBuffer(std::shared_ptr<AVBuffer>& buffer,
-                                                const AVBufferConfig& config, int32_t timeoutMs)
-{
-    return bufferQueue_->RequestBuffer(buffer, config, timeoutMs);
+Status AVBufferQueueProducerImpl::PushBuffer(uint64_t uniqueId,
+                                             bool available) {
+  return bufferQueue_->PushBuffer(uniqueId, available);
 }
 
-Status AVBufferQueueProducerImpl::PushBuffer(uint64_t uniqueId, bool available)
-{
-    return bufferQueue_->PushBuffer(uniqueId, available);
+Status
+AVBufferQueueProducerImpl::PushBuffer(const std::shared_ptr<AVBuffer> &buffer,
+                                      bool available) {
+  return bufferQueue_->PushBuffer(buffer, available);
 }
 
-Status AVBufferQueueProducerImpl::PushBuffer(const std::shared_ptr<AVBuffer>& buffer, bool available)
-{
-    return bufferQueue_->PushBuffer(buffer, available);
+Status AVBufferQueueProducerImpl::ReturnBuffer(uint64_t uniqueId,
+                                               bool available) {
+  return bufferQueue_->ReturnBuffer(uniqueId, available);
 }
 
-Status AVBufferQueueProducerImpl::ReturnBuffer(uint64_t uniqueId, bool available)
-{
-    return bufferQueue_->ReturnBuffer(uniqueId, available);
+Status
+AVBufferQueueProducerImpl::ReturnBuffer(const std::shared_ptr<AVBuffer> &buffer,
+                                        bool available) {
+  return bufferQueue_->ReturnBuffer(buffer, available);
 }
 
-Status AVBufferQueueProducerImpl::ReturnBuffer(const std::shared_ptr<AVBuffer>& buffer, bool available)
-{
-    return bufferQueue_->ReturnBuffer(buffer, available);
+Status
+AVBufferQueueProducerImpl::AttachBuffer(std::shared_ptr<AVBuffer> &buffer,
+                                        bool isFilled) {
+  return bufferQueue_->AttachBuffer(buffer, isFilled);
 }
 
-Status AVBufferQueueProducerImpl::AttachBuffer(std::shared_ptr<AVBuffer>& buffer, bool isFilled)
-{
-    return bufferQueue_->AttachBuffer(buffer, isFilled);
+Status AVBufferQueueProducerImpl::DetachBuffer(uint64_t uniqueId) {
+  return bufferQueue_->DetachBuffer(uniqueId);
 }
 
-Status AVBufferQueueProducerImpl::DetachBuffer(uint64_t uniqueId)
-{
-    return bufferQueue_->DetachBuffer(uniqueId);
+Status AVBufferQueueProducerImpl::DetachBuffer(
+    const std::shared_ptr<AVBuffer> &buffer) {
+  return bufferQueue_->DetachBuffer(buffer);
 }
 
-Status AVBufferQueueProducerImpl::DetachBuffer(const std::shared_ptr<AVBuffer>& buffer)
-{
-    return bufferQueue_->DetachBuffer(buffer);
+Status AVBufferQueueProducerImpl::SetBufferFilledListener(
+    sptr<IBrokerListener> &listener) {
+  return bufferQueue_->SetBrokerListener(listener);
 }
 
-Status AVBufferQueueProducerImpl::SetBufferFilledListener(sptr<IBrokerListener>& listener)
-{
-    return bufferQueue_->SetBrokerListener(listener);
+Status AVBufferQueueProducerImpl::Clear() { return bufferQueue_->Clear(); }
+
+Status AVBufferQueueProducerImpl::RemoveBufferFilledListener(
+    sptr<IBrokerListener> &listener) {
+  return bufferQueue_->RemoveBrokerListener(listener);
 }
 
-Status AVBufferQueueProducerImpl::Clear()
-{
-    return bufferQueue_->Clear();
-}
-
-Status AVBufferQueueProducerImpl::RemoveBufferFilledListener(sptr<IBrokerListener>& listener)
-{
-    return bufferQueue_->RemoveBrokerListener(listener);
-}
-
-Status AVBufferQueueProducerImpl::SetBufferAvailableListener(sptr<IProducerListener>& listener)
-{
-    return bufferQueue_->SetProducerListener(listener);
+Status AVBufferQueueProducerImpl::SetBufferAvailableListener(
+    sptr<IProducerListener> &listener) {
+  return bufferQueue_->SetProducerListener(listener);
 }
 
 } // namespace Media

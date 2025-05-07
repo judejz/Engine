@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include <string>
-#include "meta/meta.h"
 #include "meta/format.h"
+#include "meta/meta.h"
 #include "unittest_log.h"
 #include <cstdlib>
+#include <gtest/gtest.h>
 #include <string>
 
 using namespace std;
@@ -31,40 +30,39 @@ namespace Media {
 namespace MetaFuncUT {
 class MetaInnerUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
+  static void SetUpTestCase(void);
 
-    static void TearDownTestCase(void);
+  static void TearDownTestCase(void);
 
-    void SetUp(void);
+  void SetUp(void);
 
-    void TearDown(void);
+  void TearDown(void);
 
-    std::shared_ptr<Meta> metaIn = nullptr;
-    std::shared_ptr<Meta> metaOut = nullptr;
-    std::shared_ptr<MessageParcel> parcel = nullptr;
+  std::shared_ptr<Meta> metaIn = nullptr;
+  std::shared_ptr<Meta> metaOut = nullptr;
+  std::shared_ptr<MessageParcel> parcel = nullptr;
 };
 
 void MetaInnerUnitTest::SetUpTestCase(void) {}
 
 void MetaInnerUnitTest::TearDownTestCase(void) {}
 
-void MetaInnerUnitTest::SetUp(void)
-{
-    std::cout << "[SetUp]: SetUp!!!, test: ";
-    const ::testing::TestInfo *testInfo_ = ::testing::UnitTest::GetInstance()->current_test_info();
-    std::string testName = testInfo_->name();
-    std::cout << testName << std::endl;
-    parcel = std::make_shared<MessageParcel>();
-    metaIn = std::make_shared<Meta>();
-    metaOut = std::make_shared<Meta>();
+void MetaInnerUnitTest::SetUp(void) {
+  std::cout << "[SetUp]: SetUp!!!, test: ";
+  const ::testing::TestInfo *testInfo_ =
+      ::testing::UnitTest::GetInstance()->current_test_info();
+  std::string testName = testInfo_->name();
+  std::cout << testName << std::endl;
+  parcel = std::make_shared<MessageParcel>();
+  metaIn = std::make_shared<Meta>();
+  metaOut = std::make_shared<Meta>();
 }
 
-void MetaInnerUnitTest::TearDown(void)
-{
-    metaIn->Clear();
-    metaOut->Clear();
-    parcel = nullptr;
-    std::cout << "[TearDown]: over!!!" << std::endl;
+void MetaInnerUnitTest::TearDown(void) {
+  metaIn->Clear();
+  metaOut->Clear();
+  parcel = nullptr;
+  std::cout << "[TearDown]: over!!!" << std::endl;
 }
 
 /**
@@ -72,13 +70,12 @@ void MetaInnerUnitTest::TearDown(void)
  * @tc.desc: SetGet_PlainStringKey_Int
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_PlainStringKey_Int, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    SetMetaData(*metaIn, "width", valueIn);
-    GetMetaData(*metaIn, "width", valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_PlainStringKey_Int, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  SetMetaData(*metaIn, "width", valueIn);
+  GetMetaData(*metaIn, "width", valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -86,13 +83,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_PlainStringKey_Int, TestSize.Level1)
  * @tc.desc: SetGet_Int32
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Int32, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    metaIn->Set<Tag::APP_PID>(valueIn);
-    metaIn->Get<Tag::APP_PID>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Int32, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  metaIn->Set<Tag::APP_PID>(valueIn);
+  metaIn->Get<Tag::APP_PID>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -100,24 +96,23 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Int32, TestSize.Level1)
  * @tc.desc: SetGet_null
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_null, TestSize.Level1)
-{
-    bool valueOut = false;
-    bool valueIn = true;
-    bool ret = metaIn->Set<Tag::VIDEO_COLOR_RANGE>(nullptr);
-    EXPECT_EQ(ret, false);
-    ret &= metaIn->Set<Tag::MEDIA_TITLE>(nullptr);
-    EXPECT_EQ(ret, false);
-    ret &= metaIn->Set<Tag::USER_PUSH_DATA_TIME>(nullptr);
-    EXPECT_EQ(ret, false);
-    ret &= metaIn->Set<Tag::VIDEO_CROP_LEFT>(nullptr);
-    EXPECT_EQ(ret, false);
-    ret &= metaIn->Set<Tag::VIDEO_BIT_STREAM_FORMAT>(nullptr);
-    EXPECT_EQ(ret, false);
-    ret &= metaIn->Set<Tag::MEDIA_FILE_TYPE>(nullptr);
-    metaIn->Get<Tag::VIDEO_COLOR_RANGE>(valueOut);
-    EXPECT_NE(valueOut, valueIn);
-    EXPECT_EQ(ret, false);
+HWTEST_F(MetaInnerUnitTest, SetGet_null, TestSize.Level1) {
+  bool valueOut = false;
+  bool valueIn = true;
+  bool ret = metaIn->Set<Tag::VIDEO_COLOR_RANGE>(nullptr);
+  EXPECT_EQ(ret, false);
+  ret &= metaIn->Set<Tag::MEDIA_TITLE>(nullptr);
+  EXPECT_EQ(ret, false);
+  ret &= metaIn->Set<Tag::USER_PUSH_DATA_TIME>(nullptr);
+  EXPECT_EQ(ret, false);
+  ret &= metaIn->Set<Tag::VIDEO_CROP_LEFT>(nullptr);
+  EXPECT_EQ(ret, false);
+  ret &= metaIn->Set<Tag::VIDEO_BIT_STREAM_FORMAT>(nullptr);
+  EXPECT_EQ(ret, false);
+  ret &= metaIn->Set<Tag::MEDIA_FILE_TYPE>(nullptr);
+  metaIn->Get<Tag::VIDEO_COLOR_RANGE>(valueOut);
+  EXPECT_NE(valueOut, valueIn);
+  EXPECT_EQ(ret, false);
 }
 
 /**
@@ -125,13 +120,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_null, TestSize.Level1)
  * @tc.desc: SetGet_Bool
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Bool, TestSize.Level1)
-{
-    bool valueOut = false;
-    bool valueIn = true;
-    metaIn->Set<Tag::VIDEO_COLOR_RANGE>(valueIn);
-    metaIn->Get<Tag::VIDEO_COLOR_RANGE>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Bool, TestSize.Level1) {
+  bool valueOut = false;
+  bool valueIn = true;
+  metaIn->Set<Tag::VIDEO_COLOR_RANGE>(valueIn);
+  metaIn->Get<Tag::VIDEO_COLOR_RANGE>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -139,13 +133,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Bool, TestSize.Level1)
  * @tc.desc: SetGet_Double
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Double, TestSize.Level1)
-{
-    double valueOut = 0;
-    double valueIn = 1.59261111;
-    metaIn->Set<Tag::VIDEO_FRAME_RATE>(valueIn);
-    metaIn->Get<Tag::VIDEO_FRAME_RATE>(valueOut);
-    ASSERT_DOUBLE_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Double, TestSize.Level1) {
+  double valueOut = 0;
+  double valueIn = 1.59261111;
+  metaIn->Set<Tag::VIDEO_FRAME_RATE>(valueIn);
+  metaIn->Get<Tag::VIDEO_FRAME_RATE>(valueOut);
+  ASSERT_DOUBLE_EQ(valueOut, valueIn);
 }
 
 /**
@@ -153,13 +146,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Double, TestSize.Level1)
  * @tc.desc: SetGet_Long
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Long, TestSize.Level1)
-{
-    int64_t valueOut = 0;
-    int64_t valueIn = 17592186044673;
-    metaIn->Set<Tag::MEDIA_DURATION>(valueIn);
-    metaIn->Get<Tag::MEDIA_DURATION>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Long, TestSize.Level1) {
+  int64_t valueOut = 0;
+  int64_t valueIn = 17592186044673;
+  metaIn->Set<Tag::MEDIA_DURATION>(valueIn);
+  metaIn->Get<Tag::MEDIA_DURATION>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -167,13 +159,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Long, TestSize.Level1)
  * @tc.desc: SetGet_String
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_String, TestSize.Level1)
-{
-    std::string valueOut = "";
-    std::string valueIn = "STRING_TESTVALUE";
-    metaIn->Set<Tag::MEDIA_FILE_URI>(valueIn);
-    metaIn->Get<Tag::MEDIA_FILE_URI>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_String, TestSize.Level1) {
+  std::string valueOut = "";
+  std::string valueIn = "STRING_TESTVALUE";
+  metaIn->Set<Tag::MEDIA_FILE_URI>(valueIn);
+  metaIn->Get<Tag::MEDIA_FILE_URI>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -181,13 +172,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_String, TestSize.Level1)
  * @tc.desc: SetGet_Data_Int32
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    metaIn->SetData(Tag::APP_PID, valueIn);
-    metaIn->GetData(Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  metaIn->SetData(Tag::APP_PID, valueIn);
+  metaIn->GetData(Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -195,13 +185,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32, TestSize.Level1)
  * @tc.desc: SetGet_Data_Int32_PlainInput
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_PlainInput, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    std::shared_ptr<Meta> meta_ = std::make_shared<Meta>();
-    metaIn->SetData(Tag::APP_PID, 111);
-    metaIn->GetData(Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, 111);
+HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_PlainInput, TestSize.Level1) {
+  int32_t valueOut = 0;
+  std::shared_ptr<Meta> meta_ = std::make_shared<Meta>();
+  metaIn->SetData(Tag::APP_PID, 111);
+  metaIn->GetData(Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, 111);
 }
 
 /**
@@ -209,12 +198,11 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_PlainInput, TestSize.Level1)
  * @tc.desc: SetGet_Data_String_PlainInput
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Data_String_PlainInput, TestSize.Level1)
-{
-    std::string valueOut = "";
-    metaIn->SetData(Tag::MEDIA_LYRICS, "Test Input");
-    metaIn->GetData(Tag::MEDIA_LYRICS, valueOut);
-    EXPECT_EQ(valueOut, "Test Input");
+HWTEST_F(MetaInnerUnitTest, SetGet_Data_String_PlainInput, TestSize.Level1) {
+  std::string valueOut = "";
+  metaIn->SetData(Tag::MEDIA_LYRICS, "Test Input");
+  metaIn->GetData(Tag::MEDIA_LYRICS, valueOut);
+  EXPECT_EQ(valueOut, "Test Input");
 }
 
 /**
@@ -222,15 +210,14 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_String_PlainInput, TestSize.Level1)
  * @tc.desc: SetGet_Data_Int32_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Int32_Using_Parcel, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    metaIn->Set<Tag::APP_PID>(valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->Get<Tag::APP_PID>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Int32_Using_Parcel, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  metaIn->Set<Tag::APP_PID>(valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->Get<Tag::APP_PID>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -238,15 +225,14 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Int32_Using_Parcel, TestSize.Level1)
  * @tc.desc: SetGet_Data_Int32_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_Using_Parcel, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    metaIn->SetData(Tag::APP_PID, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->GetData(Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_Using_Parcel, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  metaIn->SetData(Tag::APP_PID, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->GetData(Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -254,13 +240,12 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_Int32_Using_Parcel, TestSize.Level1)
  * @tc.desc: SetGet_MetaData_Int32
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    SetMetaData(*metaIn, Tag::APP_PID, valueIn);
-    GetMetaData(*metaIn, Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  SetMetaData(*metaIn, Tag::APP_PID, valueIn);
+  GetMetaData(*metaIn, Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -268,12 +253,11 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32, TestSize.Level1)
  * @tc.desc: SetGet_MetaData_Int32_PlainInput
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_PlainInput, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    SetMetaData(*metaIn, Tag::APP_PID, 141);
-    GetMetaData(*metaIn, Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, 141);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_PlainInput, TestSize.Level1) {
+  int32_t valueOut = 0;
+  SetMetaData(*metaIn, Tag::APP_PID, 141);
+  GetMetaData(*metaIn, Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, 141);
 }
 
 /**
@@ -281,13 +265,13 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_PlainInput, TestSize.Level1)
  * @tc.desc: SetGet_MetaData_Enum_As_Int32
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90);
-    SetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueIn);
-    GetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn =
+      static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90);
+  SetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueIn);
+  GetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -295,18 +279,18 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32, TestSize.Level1)
  * @tc.desc: SetGet_MetaData_Int32_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_Using_Parcel, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    SetMetaData(*metaIn, Tag::APP_PID, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->Get<Tag::APP_PID>(valueOut);
-    EXPECT_EQ(valueOut, valueIn);
-    valueOut = 0;
-    GetMetaData(*metaOut, Tag::APP_PID, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_Using_Parcel,
+         TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  SetMetaData(*metaIn, Tag::APP_PID, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->Get<Tag::APP_PID>(valueOut);
+  EXPECT_EQ(valueOut, valueIn);
+  valueOut = 0;
+  GetMetaData(*metaOut, Tag::APP_PID, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -314,18 +298,19 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Int32_Using_Parcel, TestSize.Level1)
  * @tc.desc: SetGet_MetaData_Enum_As_Int32_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32_Using_Parcel, TestSize.Level1)
-{
-    Plugins::VideoRotation valueOut;
-    int32_t valueIn = static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90);
-    SetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->Get<Tag::VIDEO_ROTATION>(valueOut);
-    EXPECT_EQ(static_cast<int32_t>(valueOut), valueIn);
-    int32_t valueIntOut = 0;
-    GetMetaData(*metaOut, Tag::VIDEO_ROTATION, valueIntOut);
-    EXPECT_EQ(valueIntOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32_Using_Parcel,
+         TestSize.Level1) {
+  Plugins::VideoRotation valueOut;
+  int32_t valueIn =
+      static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90);
+  SetMetaData(*metaIn, Tag::VIDEO_ROTATION, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->Get<Tag::VIDEO_ROTATION>(valueOut);
+  EXPECT_EQ(static_cast<int32_t>(valueOut), valueIn);
+  int32_t valueIntOut = 0;
+  GetMetaData(*metaOut, Tag::VIDEO_ROTATION, valueIntOut);
+  EXPECT_EQ(valueIntOut, valueIn);
 }
 
 /**
@@ -333,18 +318,19 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int32_Using_Parcel, TestSize
  * @tc.desc: SetGet_MetaData_Enum_As_Int64_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int64_Using_Parcel, TestSize.Level1)
-{
-    Plugins::AudioChannelLayout valueOut;
-    int64_t valueIn = static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER1_FUMA);
-    SetMetaData(*metaIn, Tag::AUDIO_CHANNEL_LAYOUT, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->Get<Tag::AUDIO_CHANNEL_LAYOUT>(valueOut);
-    EXPECT_EQ(static_cast<int64_t>(valueOut), valueIn);
-    int64_t valueInt64Out = 0;
-    GetMetaData(*metaOut, Tag::AUDIO_CHANNEL_LAYOUT, valueInt64Out);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_Enum_As_Int64_Using_Parcel,
+         TestSize.Level1) {
+  Plugins::AudioChannelLayout valueOut;
+  int64_t valueIn =
+      static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER1_FUMA);
+  SetMetaData(*metaIn, Tag::AUDIO_CHANNEL_LAYOUT, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->Get<Tag::AUDIO_CHANNEL_LAYOUT>(valueOut);
+  EXPECT_EQ(static_cast<int64_t>(valueOut), valueIn);
+  int64_t valueInt64Out = 0;
+  GetMetaData(*metaOut, Tag::AUDIO_CHANNEL_LAYOUT, valueInt64Out);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 map<TagType, int32_t> testInt32Data = {
@@ -441,20 +427,32 @@ map<TagType, int32_t> testInt32Data = {
     {Tag::AV_PLAYER_LAG_TIMES, 14},
     {Tag::TIMED_METADATA_SRC_TRACK, 1},
     {Tag::SRC_INPUT_TYPE, static_cast<int32_t>(Plugins::SrcInputType::AUD_ES)},
-    {Tag::AUDIO_SAMPLE_FORMAT, static_cast<int32_t>(Plugins::AudioSampleFormat::SAMPLE_S16LE)},
-    {Tag::VIDEO_PIXEL_FORMAT, static_cast<int32_t>(Plugins::VideoPixelFormat::YUV411P)},
+    {Tag::AUDIO_SAMPLE_FORMAT,
+     static_cast<int32_t>(Plugins::AudioSampleFormat::SAMPLE_S16LE)},
+    {Tag::VIDEO_PIXEL_FORMAT,
+     static_cast<int32_t>(Plugins::VideoPixelFormat::YUV411P)},
     {Tag::MEDIA_TYPE, static_cast<int32_t>(Plugins::MediaType::AUDIO)},
-    {Tag::VIDEO_H264_PROFILE, static_cast<int32_t>(Plugins::VideoH264Profile::BASELINE)},
-    {Tag::VIDEO_ROTATION, static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90)},
-    {Tag::VIDEO_ORIENTATION_TYPE, static_cast<int32_t>(Plugins::VideoOrientationType::FLIP_H_ROT90)},
-    {Tag::VIDEO_COLOR_PRIMARIES, static_cast<int32_t>(Plugins::ColorPrimary::BT2020)},
-    {Tag::VIDEO_COLOR_TRC, static_cast<int32_t>(Plugins::TransferCharacteristic::BT1361)},
-    {Tag::VIDEO_COLOR_MATRIX_COEFF, static_cast<int32_t>(Plugins::MatrixCoefficient::BT2020_CL)},
-    {Tag::VIDEO_H265_PROFILE, static_cast<int32_t>(Plugins::HEVCProfile::HEVC_PROFILE_MAIN_10_HDR10)},
-    {Tag::VIDEO_H265_LEVEL, static_cast<int32_t>(Plugins::HEVCLevel::HEVC_LEVEL_41)},
-    {Tag::VIDEO_CHROMA_LOCATION, static_cast<int32_t>(Plugins::ChromaLocation::BOTTOM)},
+    {Tag::VIDEO_H264_PROFILE,
+     static_cast<int32_t>(Plugins::VideoH264Profile::BASELINE)},
+    {Tag::VIDEO_ROTATION,
+     static_cast<int32_t>(Plugins::VideoRotation::VIDEO_ROTATION_90)},
+    {Tag::VIDEO_ORIENTATION_TYPE,
+     static_cast<int32_t>(Plugins::VideoOrientationType::FLIP_H_ROT90)},
+    {Tag::VIDEO_COLOR_PRIMARIES,
+     static_cast<int32_t>(Plugins::ColorPrimary::BT2020)},
+    {Tag::VIDEO_COLOR_TRC,
+     static_cast<int32_t>(Plugins::TransferCharacteristic::BT1361)},
+    {Tag::VIDEO_COLOR_MATRIX_COEFF,
+     static_cast<int32_t>(Plugins::MatrixCoefficient::BT2020_CL)},
+    {Tag::VIDEO_H265_PROFILE,
+     static_cast<int32_t>(Plugins::HEVCProfile::HEVC_PROFILE_MAIN_10_HDR10)},
+    {Tag::VIDEO_H265_LEVEL,
+     static_cast<int32_t>(Plugins::HEVCLevel::HEVC_LEVEL_41)},
+    {Tag::VIDEO_CHROMA_LOCATION,
+     static_cast<int32_t>(Plugins::ChromaLocation::BOTTOM)},
     {Tag::MEDIA_FILE_TYPE, static_cast<int32_t>(Plugins::FileType::AMR)},
-    {Tag::VIDEO_ENCODE_BITRATE_MODE, static_cast<int32_t>(Plugins::VideoEncodeBitrateMode::CBR)},
+    {Tag::VIDEO_ENCODE_BITRATE_MODE,
+     static_cast<int32_t>(Plugins::VideoEncodeBitrateMode::CBR)},
     {Tag::VIDEO_ENCODER_TEMPORAL_GOP_REFERENCE_MODE,
      static_cast<int32_t>(Plugins::TemporalGopReferenceMode::JUMP_REFERENCE)},
     {Tag::VIDEO_COORDINATE_X, 10},
@@ -465,8 +463,10 @@ map<TagType, int32_t> testInt32Data = {
     {Tag::VIDEO_ENCODER_REPEAT_PREVIOUS_MAX_COUNT, 10},
     {Tag::VIDEO_DECODER_OUTPUT_COLOR_SPACE, 8},
     // UINT8_T
-    {Tag::AUDIO_AAC_PROFILE, static_cast<int32_t>(Plugins::AudioAacProfile::ELD)},
-    {Tag::AUDIO_AAC_STREAM_FORMAT, static_cast<int32_t>(Plugins::AudioAacStreamFormat::ADIF)}};
+    {Tag::AUDIO_AAC_PROFILE,
+     static_cast<int32_t>(Plugins::AudioAacProfile::ELD)},
+    {Tag::AUDIO_AAC_STREAM_FORMAT,
+     static_cast<int32_t>(Plugins::AudioAacStreamFormat::ADIF)}};
 
 map<TagType, bool> testBoolData = {
     // Bool
@@ -494,27 +494,27 @@ map<TagType, bool> testBoolData = {
     {Tag::VIDEO_ENCODER_PER_FRAME_DISCARD, true},
     {Tag::VIDEO_ENCODER_ENABLE_WATERMARK, true}};
 
-
 /**
  * @tc.name: SetGet_MetaData_All_As_Bool_Using_ParcelPackage
  * @tc.desc: SetGet_MetaData_All_As_Bool_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Bool_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testBoolData) {
-        int32_t valueIn = item.second;
-        SetMetaData(*metaIn, item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testBoolData) {
-        int32_t valueIn = item.second;
-        int32_t valueOut = 0;
-        ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
-        EXPECT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Bool_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testBoolData) {
+    int32_t valueIn = item.second;
+    SetMetaData(*metaIn, item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testBoolData) {
+    int32_t valueIn = item.second;
+    int32_t valueOut = 0;
+    ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
+    std::cout << item.first << " , " << valueOut << " , " << valueIn
+              << std::endl;
+    EXPECT_EQ(valueOut, valueIn);
+  }
 }
 
 /**
@@ -522,21 +522,22 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Bool_Using_ParcelPackage, Tes
  * @tc.desc: SetGet_MetaData_All_As_Int32_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int32_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testInt32Data) {
-        int32_t valueIn = item.second;
-        SetMetaData(*metaIn, item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testInt32Data) {
-        int32_t valueIn = item.second;
-        int32_t valueOut = 0;
-        ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
-        EXPECT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int32_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testInt32Data) {
+    int32_t valueIn = item.second;
+    SetMetaData(*metaIn, item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testInt32Data) {
+    int32_t valueIn = item.second;
+    int32_t valueOut = 0;
+    ASSERT_TRUE(GetMetaData(*metaOut, item.first, valueOut));
+    std::cout << item.first << " , " << valueOut << " , " << valueIn
+              << std::endl;
+    EXPECT_EQ(valueOut, valueIn);
+  }
 }
 
 map<TagType, int64_t> testInt64Data = {
@@ -553,58 +554,59 @@ map<TagType, int64_t> testInt64Data = {
     {Tag::MEDIA_CONTAINER_START_TIME, 1234567890010},
     {Tag::BUFFER_DECODING_TIMESTAMP, 1234567890011},
     {Tag::BUFFER_DURATION, 1234567890012},
-    {Tag::AUDIO_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::CH_10POINT2)},
-    {Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT, static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER3_FUMA)}
-};
+    {Tag::AUDIO_CHANNEL_LAYOUT,
+     static_cast<int64_t>(Plugins::AudioChannelLayout::CH_10POINT2)},
+    {Tag::AUDIO_OUTPUT_CHANNEL_LAYOUT,
+     static_cast<int64_t>(Plugins::AudioChannelLayout::HOA_ORDER3_FUMA)}};
 
 /**
  * @tc.name: SetGet_MetaData_All_As_Int64_Using_ParcelPackage
  * @tc.desc: SetGet_MetaData_All_As_Int64_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int64_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testInt64Data) {
-        int64_t valueIn = item.second;
-        SetMetaData(*metaIn, item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testInt64Data) {
-        int64_t valueIn = item.second;
-        int64_t valueOut = 0;
-        GetMetaData(*metaOut, item.first, valueOut);
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
-        EXPECT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Int64_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testInt64Data) {
+    int64_t valueIn = item.second;
+    SetMetaData(*metaIn, item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testInt64Data) {
+    int64_t valueIn = item.second;
+    int64_t valueOut = 0;
+    GetMetaData(*metaOut, item.first, valueOut);
+    std::cout << item.first << " , " << valueOut << " , " << valueIn
+              << std::endl;
+    EXPECT_EQ(valueOut, valueIn);
+  }
 }
 
 map<TagType, float> testFloatData = {
     // Float
     {Tag::MEDIA_LATITUDE, 1.01f},
     {Tag::MEDIA_LONGITUDE, 1.02f},
-    {Tag::AV_PLAYER_VIDEO_FRAMERATE, 1.03f}
-};
+    {Tag::AV_PLAYER_VIDEO_FRAMERATE, 1.03f}};
 
 /**
  * @tc.name: SetGet_MetaData_All_As_Float_Using_ParcelPackage
  * @tc.desc: SetGet_MetaData_All_As_Float_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Float_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testFloatData) {
-        float valueIn = item.second;
-        metaIn->SetData(item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testFloatData) {
-        float valueIn = item.second;
-        float valueOut = 0.0f;
-        metaOut->GetData(item.first, valueOut);
-        ASSERT_FLOAT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Float_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testFloatData) {
+    float valueIn = item.second;
+    metaIn->SetData(item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testFloatData) {
+    float valueIn = item.second;
+    float valueOut = 0.0f;
+    metaOut->GetData(item.first, valueOut);
+    ASSERT_FLOAT_EQ(valueOut, valueIn);
+  }
 }
 
 map<TagType, double> testDoubleData = {
@@ -612,28 +614,27 @@ map<TagType, double> testDoubleData = {
     {Tag::VIDEO_FRAME_RATE, 1.01},
     {Tag::VIDEO_CAPTURE_RATE, 1.02},
     {Tag::VIDEO_SAR, 1.03},
-    {Tag::VIDEO_ENCODER_MSE, 29.01}
-};
+    {Tag::VIDEO_ENCODER_MSE, 29.01}};
 
 /**
  * @tc.name: SetGet_MetaData_All_As_Double_Using_ParcelPackage
  * @tc.desc: SetGet_MetaData_All_As_Double_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Double_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testDoubleData) {
-        double valueIn = item.second;
-        metaIn->SetData(item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testDoubleData) {
-        double valueIn = item.second;
-        double valueOut = 0.0;
-        metaOut->GetData(item.first, valueOut);
-        ASSERT_DOUBLE_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Double_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testDoubleData) {
+    double valueIn = item.second;
+    metaIn->SetData(item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testDoubleData) {
+    double valueIn = item.second;
+    double valueOut = 0.0;
+    metaOut->GetData(item.first, valueOut);
+    ASSERT_DOUBLE_EQ(valueOut, valueIn);
+  }
 }
 
 map<TagType, std::string> testStringData = {
@@ -661,7 +662,8 @@ map<TagType, std::string> testStringData = {
     {Tag::PROCESS_NAME, "String PROCESS_NAME"},
     {Tag::MEDIA_CREATION_TIME, "String MEDIA_CREATION_TIME"},
     {Tag::SCREEN_CAPTURE_ERR_MSG, "String SCREEN_CAPTURE_ERR_MSG"},
-    {Tag::SCREEN_CAPTURE_VIDEO_RESOLUTION, "String SCREEN_CAPTURE_VIDEO_RESOLUTION"},
+    {Tag::SCREEN_CAPTURE_VIDEO_RESOLUTION,
+     "String SCREEN_CAPTURE_VIDEO_RESOLUTION"},
     {Tag::DRM_APP_NAME, "String DRM_APP_NAME"},
     {Tag::DRM_INSTANCE_ID, "String DRM_INSTANCE_ID"},
     {Tag::DRM_ERROR_MESG, "String DRM_ERROR_MESG"},
@@ -675,7 +677,8 @@ map<TagType, std::string> testStringData = {
     {Tag::AV_PLAYER_VIDEO_MIME, "String AV_PLAYER_VIDEO_MIME"},
     {Tag::AV_PLAYER_VIDEO_RESOLUTION, "String AV_PLAYER_VIDEO_RESOLUTION"},
     {Tag::AV_PLAYER_AUDIO_MIME, "String AV_PLAYER_AUDIO_MIME"},
-    {Tag::TIMED_METADATA_SRC_TRACK_MIME, "String TIMED_METADATA_SRC_TRACK_MIME"},
+    {Tag::TIMED_METADATA_SRC_TRACK_MIME,
+     "String TIMED_METADATA_SRC_TRACK_MIME"},
     {Tag::TIMED_METADATA_KEY, "String TIMED_METADATA_KEY"},
     {Tag::TIMED_METADATA_LOCALE, "String TIMED_METADATA_LOCALE"},
     {Tag::TIMED_METADATA_SETUP, "String TIMED_METADATA_SETUP"},
@@ -686,21 +689,22 @@ map<TagType, std::string> testStringData = {
  * @tc.desc: SetGet_MetaData_All_As_String_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_String_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testStringData) {
-        std::string valueIn = item.second;
-        metaIn->SetData(item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testStringData) {
-        std::string valueIn = item.second;
-        std::string valueOut = "String Value";
-        metaOut->GetData(item.first, valueOut);
-        std::cout <<  item.first << " , " << valueOut << " , " << valueIn << std::endl;
-        EXPECT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_String_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testStringData) {
+    std::string valueIn = item.second;
+    metaIn->SetData(item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testStringData) {
+    std::string valueIn = item.second;
+    std::string valueOut = "String Value";
+    metaOut->GetData(item.first, valueOut);
+    std::cout << item.first << " , " << valueOut << " , " << valueIn
+              << std::endl;
+    EXPECT_EQ(valueOut, valueIn);
+  }
 }
 
 std::vector<uint8_t> vectorUint8MediaCodec{1, 2, 3};
@@ -719,78 +723,77 @@ map<TagType, std::vector<uint8_t>> testVetcorInt8Data = {
  * @tc.desc: SetGet_MetaData_All_As_VectorUint8_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_VectorUint8_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testVetcorInt8Data) {
-        std::vector<uint8_t> valueIn = item.second;
-        metaIn->SetData(item.first, valueIn);
-    }
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    for (auto item : testVetcorInt8Data) {
-        std::vector<uint8_t> valueIn = item.second;
-        std::vector<uint8_t> valueOut;
-        metaOut->GetData(item.first, valueOut);
-        EXPECT_EQ(valueOut, valueIn);
-    }
+HWTEST_F(MetaInnerUnitTest,
+         SetGet_MetaData_All_As_VectorUint8_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testVetcorInt8Data) {
+    std::vector<uint8_t> valueIn = item.second;
+    metaIn->SetData(item.first, valueIn);
+  }
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  for (auto item : testVetcorInt8Data) {
+    std::vector<uint8_t> valueIn = item.second;
+    std::vector<uint8_t> valueOut;
+    metaOut->GetData(item.first, valueOut);
+    EXPECT_EQ(valueOut, valueIn);
+  }
 }
 
-void PrepareInMeta(std::shared_ptr<Meta>& inMeta)
-{
-    for (auto item : testVetcorInt8Data) {
-        std::vector<uint8_t> valueInVecInt8 = item.second;
-        inMeta->SetData(item.first, valueInVecInt8);
-    }
-    for (auto item : testFloatData) {
-        float valueInFloat = item.second;
-        inMeta->SetData(item.first, valueInFloat);
-    }
-    for (auto item : testDoubleData) {
-        double valueInDouble = item.second;
-        inMeta->SetData(item.first, valueInDouble);
-    }
-    for (auto item : testStringData) {
-        std::string valueInStr = item.second;
-        inMeta->SetData(item.first, valueInStr);
-    }
-    for (auto item : testInt32Data) {
-        int32_t valueInInt32 = item.second;
-        SetMetaData(*inMeta, item.first, valueInInt32);
-    }
+void PrepareInMeta(std::shared_ptr<Meta> &inMeta) {
+  for (auto item : testVetcorInt8Data) {
+    std::vector<uint8_t> valueInVecInt8 = item.second;
+    inMeta->SetData(item.first, valueInVecInt8);
+  }
+  for (auto item : testFloatData) {
+    float valueInFloat = item.second;
+    inMeta->SetData(item.first, valueInFloat);
+  }
+  for (auto item : testDoubleData) {
+    double valueInDouble = item.second;
+    inMeta->SetData(item.first, valueInDouble);
+  }
+  for (auto item : testStringData) {
+    std::string valueInStr = item.second;
+    inMeta->SetData(item.first, valueInStr);
+  }
+  for (auto item : testInt32Data) {
+    int32_t valueInInt32 = item.second;
+    SetMetaData(*inMeta, item.first, valueInInt32);
+  }
 }
 
-void CheckOutMeta(const std::shared_ptr<Meta>& outMeta)
-{
-    for (auto item : testInt32Data) {
-        int32_t valueInInt32 = item.second;
-        int32_t valueOutInt32 = 0;
-        GetMetaData(*outMeta, item.first, valueOutInt32);
-        EXPECT_EQ(valueOutInt32, valueInInt32);
-    }
-    for (auto item : testStringData) {
-        std::string valueInStr = item.second;
-        std::string valueOutStr = "String Value";
-        outMeta->GetData(item.first, valueOutStr);
-        EXPECT_EQ(valueOutStr, valueInStr);
-    }
-    for (auto item : testFloatData) {
-        float valueInFloat = item.second;
-        float valueOutFloat = 0.0f;
-        outMeta->GetData(item.first, valueOutFloat);
-        ASSERT_FLOAT_EQ(valueOutFloat, valueInFloat);
-    }
-    for (auto item : testDoubleData) {
-        double valueInDouble = item.second;
-        double valueOutDouble = 0.0;
-        outMeta->GetData(item.first, valueOutDouble);
-        ASSERT_DOUBLE_EQ(valueOutDouble, valueInDouble);
-    }
-    for (auto item : testVetcorInt8Data) {
-        std::vector<uint8_t> valueInVecInt8 = item.second;
-        std::vector<uint8_t> valueOutVecInt8;
-        outMeta->GetData(item.first, valueOutVecInt8);
-        EXPECT_EQ(valueOutVecInt8, valueInVecInt8);
-    }
+void CheckOutMeta(const std::shared_ptr<Meta> &outMeta) {
+  for (auto item : testInt32Data) {
+    int32_t valueInInt32 = item.second;
+    int32_t valueOutInt32 = 0;
+    GetMetaData(*outMeta, item.first, valueOutInt32);
+    EXPECT_EQ(valueOutInt32, valueInInt32);
+  }
+  for (auto item : testStringData) {
+    std::string valueInStr = item.second;
+    std::string valueOutStr = "String Value";
+    outMeta->GetData(item.first, valueOutStr);
+    EXPECT_EQ(valueOutStr, valueInStr);
+  }
+  for (auto item : testFloatData) {
+    float valueInFloat = item.second;
+    float valueOutFloat = 0.0f;
+    outMeta->GetData(item.first, valueOutFloat);
+    ASSERT_FLOAT_EQ(valueOutFloat, valueInFloat);
+  }
+  for (auto item : testDoubleData) {
+    double valueInDouble = item.second;
+    double valueOutDouble = 0.0;
+    outMeta->GetData(item.first, valueOutDouble);
+    ASSERT_DOUBLE_EQ(valueOutDouble, valueInDouble);
+  }
+  for (auto item : testVetcorInt8Data) {
+    std::vector<uint8_t> valueInVecInt8 = item.second;
+    std::vector<uint8_t> valueOutVecInt8;
+    outMeta->GetData(item.first, valueOutVecInt8);
+    EXPECT_EQ(valueOutVecInt8, valueInVecInt8);
+  }
 }
 
 /**
@@ -798,12 +801,12 @@ void CheckOutMeta(const std::shared_ptr<Meta>& outMeta)
  * @tc.desc: SetGet_MetaData_All_As_VectorUint8_Using_ParcelPackage
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_ParcelPackage, TestSize.Level1)
-{
-    PrepareInMeta(metaIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    CheckOutMeta(metaOut);
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_ParcelPackage,
+         TestSize.Level1) {
+  PrepareInMeta(metaIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  CheckOutMeta(metaOut);
 }
 
 /**
@@ -811,15 +814,15 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_ParcelPackage, Test
  * @tc.desc: SetGet_MetaData_All_As_Mix_Using_AssignCopy
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_AssignCopy, TestSize.Level1)
-{
-    PrepareInMeta(metaIn);
-    Meta metaCopy = std::move(*metaIn);
-    for (auto item : testInt32Data) {
-        int32_t valueOutInt32 = 0;
-        ASSERT_FALSE(GetMetaData(*metaIn, item.first, valueOutInt32));
-    }
-    CheckOutMeta(make_shared<Meta>(metaCopy));
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_AssignCopy,
+         TestSize.Level1) {
+  PrepareInMeta(metaIn);
+  Meta metaCopy = std::move(*metaIn);
+  for (auto item : testInt32Data) {
+    int32_t valueOutInt32 = 0;
+    ASSERT_FALSE(GetMetaData(*metaIn, item.first, valueOutInt32));
+  }
+  CheckOutMeta(make_shared<Meta>(metaCopy));
 }
 
 /**
@@ -827,15 +830,15 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_AssignCopy, TestSiz
  * @tc.desc: SetGet_MetaData_All_As_Mix_Using_SwapCopy
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_SwapCopy, TestSize.Level1)
-{
-    PrepareInMeta(metaIn);
-    Meta metaCopy(std::move(*metaIn));
-    for (auto item : testInt32Data) {
-        int32_t valueOutInt32 = 0;
-        ASSERT_FALSE(GetMetaData(*metaIn, item.first, valueOutInt32));
-    }
-    CheckOutMeta(make_shared<Meta>(metaCopy));
+HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_SwapCopy,
+         TestSize.Level1) {
+  PrepareInMeta(metaIn);
+  Meta metaCopy(std::move(*metaIn));
+  for (auto item : testInt32Data) {
+    int32_t valueOutInt32 = 0;
+    ASSERT_FALSE(GetMetaData(*metaIn, item.first, valueOutInt32));
+  }
+  CheckOutMeta(make_shared<Meta>(metaCopy));
 }
 
 /**
@@ -843,48 +846,54 @@ HWTEST_F(MetaInnerUnitTest, SetGet_MetaData_All_As_Mix_Using_SwapCopy, TestSize.
  * @tc.desc: SetGet_Data_DrmStruct_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel, TestSize.Level1)
-{
-    uint8_t iv[META_DRM_IV_SIZE] = {
-        0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2c
-    };
-    uint8_t keyId[META_DRM_KEY_ID_SIZE] = {
-        0x3a, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2a
-    };
-    Plugins::MetaDrmCencInfo *drmCencInfoIn = (Plugins::MetaDrmCencInfo *)malloc(sizeof(Plugins::MetaDrmCencInfo));
-    drmCencInfoIn->algo = Plugins::MetaDrmCencAlgorithm::META_DRM_ALG_CENC_SM4_CBC;
-    drmCencInfoIn->keyIdLen = META_DRM_KEY_ID_SIZE;
-    auto error = memcpy_s(drmCencInfoIn->keyId, sizeof(drmCencInfoIn->keyId), keyId, META_DRM_KEY_ID_SIZE);
-    ASSERT_EQ(error, EOK);
-    drmCencInfoIn->ivLen = META_DRM_IV_SIZE;
-    error = memcpy_s(drmCencInfoIn->iv, sizeof(drmCencInfoIn->iv), iv, META_DRM_IV_SIZE);
-    ASSERT_EQ(error, EOK);
-    drmCencInfoIn->encryptBlocks = 0;
-    drmCencInfoIn->skipBlocks = 0;
-    drmCencInfoIn->firstEncryptOffset = 0;
-    drmCencInfoIn->subSampleNum = 1;
-    for (uint32_t i = 0; i < drmCencInfoIn->subSampleNum; i++) {
-        drmCencInfoIn->subSamples[i].clearHeaderLen = 0x10;
-        drmCencInfoIn->subSamples[i].payLoadLen = 0;
-    }
-    std::vector<uint8_t> drmCencVecIn((uint8_t *)drmCencInfoIn,
-        ((uint8_t *)drmCencInfoIn) + sizeof(Plugins::MetaDrmCencInfo));
-    std::shared_ptr<Meta> metaIn = nullptr;
-    std::shared_ptr<Meta> metaOut = nullptr;
-    std::shared_ptr<MessageParcel> parcel = nullptr;
-    parcel = std::make_shared<MessageParcel>();
-    metaIn = std::make_shared<Meta>();
-    metaOut = std::make_shared<Meta>();
-    metaIn->SetData(Tag::DRM_CENC_INFO, drmCencVecIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
+HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel,
+         TestSize.Level1) {
+  uint8_t iv[META_DRM_IV_SIZE] = {0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a,
+                                  0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c,
+                                  0x6e, 0x72, 0xc4, 0x2c};
+  uint8_t keyId[META_DRM_KEY_ID_SIZE] = {0x3a, 0x5e, 0x6d, 0x35, 0x9b, 0x9a,
+                                         0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c,
+                                         0x6e, 0x72, 0xc4, 0x2a};
+  Plugins::MetaDrmCencInfo *drmCencInfoIn =
+      (Plugins::MetaDrmCencInfo *)malloc(sizeof(Plugins::MetaDrmCencInfo));
+  drmCencInfoIn->algo =
+      Plugins::MetaDrmCencAlgorithm::META_DRM_ALG_CENC_SM4_CBC;
+  drmCencInfoIn->keyIdLen = META_DRM_KEY_ID_SIZE;
+  auto error = memcpy_s(drmCencInfoIn->keyId, sizeof(drmCencInfoIn->keyId),
+                        keyId, META_DRM_KEY_ID_SIZE);
+  ASSERT_EQ(error, EOK);
+  drmCencInfoIn->ivLen = META_DRM_IV_SIZE;
+  error = memcpy_s(drmCencInfoIn->iv, sizeof(drmCencInfoIn->iv), iv,
+                   META_DRM_IV_SIZE);
+  ASSERT_EQ(error, EOK);
+  drmCencInfoIn->encryptBlocks = 0;
+  drmCencInfoIn->skipBlocks = 0;
+  drmCencInfoIn->firstEncryptOffset = 0;
+  drmCencInfoIn->subSampleNum = 1;
+  for (uint32_t i = 0; i < drmCencInfoIn->subSampleNum; i++) {
+    drmCencInfoIn->subSamples[i].clearHeaderLen = 0x10;
+    drmCencInfoIn->subSamples[i].payLoadLen = 0;
+  }
+  std::vector<uint8_t> drmCencVecIn((uint8_t *)drmCencInfoIn,
+                                    ((uint8_t *)drmCencInfoIn) +
+                                        sizeof(Plugins::MetaDrmCencInfo));
+  std::shared_ptr<Meta> metaIn = nullptr;
+  std::shared_ptr<Meta> metaOut = nullptr;
+  std::shared_ptr<MessageParcel> parcel = nullptr;
+  parcel = std::make_shared<MessageParcel>();
+  metaIn = std::make_shared<Meta>();
+  metaOut = std::make_shared<Meta>();
+  metaIn->SetData(Tag::DRM_CENC_INFO, drmCencVecIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
 
-    std::vector<uint8_t> drmCencVecOut;
-    metaOut->GetData(Tag::DRM_CENC_INFO, drmCencVecOut);
-    Plugins::MetaDrmCencInfo *drmCencInfoOut = reinterpret_cast<Plugins::MetaDrmCencInfo *>(&drmCencVecOut[0]);
+  std::vector<uint8_t> drmCencVecOut;
+  metaOut->GetData(Tag::DRM_CENC_INFO, drmCencVecOut);
+  Plugins::MetaDrmCencInfo *drmCencInfoOut =
+      reinterpret_cast<Plugins::MetaDrmCencInfo *>(&drmCencVecOut[0]);
 
-    EXPECT_EQ(drmCencInfoIn->keyIdLen, drmCencInfoOut->keyIdLen);
-    free(drmCencInfoIn);
+  EXPECT_EQ(drmCencInfoIn->keyIdLen, drmCencInfoOut->keyIdLen);
+  free(drmCencInfoIn);
 }
 
 /**
@@ -892,16 +901,16 @@ HWTEST_F(MetaInnerUnitTest, SetGet_Data_DrmStruct_Using_Parcel, TestSize.Level1)
  * @tc.desc: SetGet_self_Data_String_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_String_Using_Parcel, TestSize.Level1)
-{
-    std::string valueOut = "123";
-    std::string valueIn = "123abc";
-    std::string key = "myself";
-    metaIn->SetData(key, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_String_Using_Parcel,
+         TestSize.Level1) {
+  std::string valueOut = "123";
+  std::string valueIn = "123abc";
+  std::string key = "myself";
+  metaIn->SetData(key, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -909,16 +918,16 @@ HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_String_Using_Parcel, TestSize.Level
  * @tc.desc: SetGet_self_Data_float_Using_Parcel
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_float_Using_Parcel, TestSize.Level1)
-{
-    float valueOut = 0.0f;
-    float valueIn = 1.01f;
-    std::string key = "myself";
-    metaIn->SetData(key, valueIn);
-    ASSERT_TRUE(metaIn->ToParcel(*parcel));
-    ASSERT_TRUE(metaOut->FromParcel(*parcel));
-    metaOut->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_float_Using_Parcel,
+         TestSize.Level1) {
+  float valueOut = 0.0f;
+  float valueIn = 1.01f;
+  std::string key = "myself";
+  metaIn->SetData(key, valueIn);
+  ASSERT_TRUE(metaIn->ToParcel(*parcel));
+  ASSERT_TRUE(metaOut->FromParcel(*parcel));
+  metaOut->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -926,16 +935,15 @@ HWTEST_F(MetaInnerUnitTest, SetGet_self_Data_float_Using_Parcel, TestSize.Level1
  * @tc.desc: GetValueType_Data_Boolean
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Boolean, TestSize.Level1)
-{
-    bool valueOut = true;
-    bool valueIn = false;
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::BOOL);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Boolean, TestSize.Level1) {
+  bool valueOut = true;
+  bool valueIn = false;
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::BOOL);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -943,16 +951,15 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Boolean, TestSize.Level1)
  * @tc.desc: GetValueType_Data_Int32
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int32, TestSize.Level1)
-{
-    int32_t valueOut = 0;
-    int32_t valueIn = 141;
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::INT32_T);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int32, TestSize.Level1) {
+  int32_t valueOut = 0;
+  int32_t valueIn = 141;
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::INT32_T);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -960,16 +967,15 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int32, TestSize.Level1)
  * @tc.desc: GetValueType_Data_Int64
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int64, TestSize.Level1)
-{
-    int64_t valueOut = 0;
-    int64_t valueIn = 141;
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::INT64_T);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int64, TestSize.Level1) {
+  int64_t valueOut = 0;
+  int64_t valueIn = 141;
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::INT64_T);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -977,16 +983,15 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_Int64, TestSize.Level1)
  * @tc.desc: GetValueType_Data_FLOAT
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_FLOAT, TestSize.Level1)
-{
-    float valueOut = 0;
-    float valueIn = 1.01;
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::FLOAT);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_FLOAT, TestSize.Level1) {
+  float valueOut = 0;
+  float valueIn = 1.01;
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::FLOAT);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -994,16 +999,15 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_FLOAT, TestSize.Level1)
  * @tc.desc: GetValueType_Data_DOUBLE
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_DOUBLE, TestSize.Level1)
-{
-    double valueOut = 0;
-    double valueIn = 1.01;
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::DOUBLE);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_DOUBLE, TestSize.Level1) {
+  double valueOut = 0;
+  double valueIn = 1.01;
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::DOUBLE);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -1011,16 +1015,15 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_DOUBLE, TestSize.Level1)
  * @tc.desc: GetValueType_Data_VECTOR_UINT8
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, GetValueType_Data_VECTOR_UINT8, TestSize.Level1)
-{
-    vector<uint8_t> valueOut{1, 2, 3};
-    vector<uint8_t> valueIn{1, 2, 3, 4};
-    std::string key = "test";
-    metaIn->SetData(key, valueIn);
-    AnyValueType type = metaIn->GetValueType(key);
-    ASSERT_TRUE(type == AnyValueType::VECTOR_UINT8);
-    metaIn->GetData(key, valueOut);
-    EXPECT_EQ(valueOut, valueIn);
+HWTEST_F(MetaInnerUnitTest, GetValueType_Data_VECTOR_UINT8, TestSize.Level1) {
+  vector<uint8_t> valueOut{1, 2, 3};
+  vector<uint8_t> valueIn{1, 2, 3, 4};
+  std::string key = "test";
+  metaIn->SetData(key, valueIn);
+  AnyValueType type = metaIn->GetValueType(key);
+  ASSERT_TRUE(type == AnyValueType::VECTOR_UINT8);
+  metaIn->GetData(key, valueOut);
+  EXPECT_EQ(valueOut, valueIn);
 }
 
 /**
@@ -1031,25 +1034,25 @@ HWTEST_F(MetaInnerUnitTest, GetValueType_Data_VECTOR_UINT8, TestSize.Level1)
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Bool_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testBoolData) {
-        bool valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Bool_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testBoolData) {
+    bool valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
 
-        EXPECT_TRUE(format->PutIntValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
+    EXPECT_TRUE(format->PutIntValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
 
-        bool valueOut = !valueIn;
-        int32_t intValue = -1;
-        EXPECT_FALSE(meta->GetData(item.first, intValue));
-        EXPECT_TRUE(meta->GetData(item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
-    }
+    bool valueOut = !valueIn;
+    int32_t intValue = -1;
+    EXPECT_FALSE(meta->GetData(item.first, intValue));
+    EXPECT_TRUE(meta->GetData(item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1060,29 +1063,30 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Bool_Using_ParcelPackage, TestSi
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int32_Using_ParcelPackage, TestSize.Level1)
-{
-    std::vector<TagType> skipList = {Tag::AUDIO_AAC_PROFILE, Tag::AUDIO_AAC_STREAM_FORMAT};
-    for (auto item : testInt32Data) {
-        auto iter = std::find(skipList.begin(), skipList.end(), item.first);
-        if (iter != skipList.end()) {
-            continue;
-        }
-
-        int32_t valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
-
-        EXPECT_TRUE(format->PutIntValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
-
-        int32_t valueOut = -1;
-        EXPECT_TRUE(GetMetaData(*meta, item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int32_Using_ParcelPackage,
+         TestSize.Level1) {
+  std::vector<TagType> skipList = {Tag::AUDIO_AAC_PROFILE,
+                                   Tag::AUDIO_AAC_STREAM_FORMAT};
+  for (auto item : testInt32Data) {
+    auto iter = std::find(skipList.begin(), skipList.end(), item.first);
+    if (iter != skipList.end()) {
+      continue;
     }
+
+    int32_t valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+
+    EXPECT_TRUE(format->PutIntValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
+
+    int32_t valueOut = -1;
+    EXPECT_TRUE(GetMetaData(*meta, item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1093,29 +1097,29 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int32_Using_ParcelPackage, TestS
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int64_Using_ParcelPackage, TestSize.Level1)
-{
-    std::vector<TagType> skipList = {Tag::MEDIA_FILE_SIZE, Tag::MEDIA_POSITION};
-    for (auto item : testInt64Data) {
-        auto iter = std::find(skipList.begin(), skipList.end(), item.first);
-        if (iter != skipList.end()) {
-            continue;
-        }
-
-        int64_t valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
-
-        EXPECT_TRUE(format->PutLongValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
-
-        int64_t valueOut = -1;
-        EXPECT_TRUE(GetMetaData(*meta, item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int64_Using_ParcelPackage,
+         TestSize.Level1) {
+  std::vector<TagType> skipList = {Tag::MEDIA_FILE_SIZE, Tag::MEDIA_POSITION};
+  for (auto item : testInt64Data) {
+    auto iter = std::find(skipList.begin(), skipList.end(), item.first);
+    if (iter != skipList.end()) {
+      continue;
     }
+
+    int64_t valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+
+    EXPECT_TRUE(format->PutLongValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
+
+    int64_t valueOut = -1;
+    EXPECT_TRUE(GetMetaData(*meta, item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1126,23 +1130,23 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Int64_Using_ParcelPackage, TestS
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Float_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testFloatData) {
-        float valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Float_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testFloatData) {
+    float valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
 
-        EXPECT_TRUE(format->PutFloatValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
+    EXPECT_TRUE(format->PutFloatValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
 
-        float valueOut = 0.0f;
-        ASSERT_TRUE(meta->GetData(item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
-    }
+    float valueOut = 0.0f;
+    ASSERT_TRUE(meta->GetData(item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1153,23 +1157,23 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Float_Using_ParcelPackage, TestS
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Double_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testDoubleData) {
-        double valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Double_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testDoubleData) {
+    double valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
 
-        EXPECT_TRUE(format->PutDoubleValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
+    EXPECT_TRUE(format->PutDoubleValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
 
-        double valueOut = 0.0;
-        ASSERT_TRUE(meta->GetData(item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
-    }
+    double valueOut = 0.0;
+    ASSERT_TRUE(meta->GetData(item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1180,23 +1184,23 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_Double_Using_ParcelPackage, Test
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_String_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testStringData) {
-        string valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_String_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testStringData) {
+    string valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
 
-        EXPECT_TRUE(format->PutStringValue(item.first, valueIn));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
+    EXPECT_TRUE(format->PutStringValue(item.first, valueIn));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
 
-        string valueOut = "String Value";
-        EXPECT_TRUE(meta->GetData(item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
-    }
+    string valueOut = "String Value";
+    EXPECT_TRUE(meta->GetData(item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 
 /**
@@ -1207,23 +1211,23 @@ HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_String_Using_ParcelPackage, Test
  *     3. get meta value type;
  * @tc.type: FUNC
  */
-HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_VectorUint8_Using_ParcelPackage, TestSize.Level1)
-{
-    for (auto item : testVetcorInt8Data) {
-        std::vector<uint8_t> valueIn = item.second;
-        MessageParcel parcel;
-        std::shared_ptr<Format> format = std::make_shared<Format>();
-        std::shared_ptr<Meta> meta = std::make_shared<Meta>();
+HWTEST_F(MetaInnerUnitTest, Meta_GetData_All_As_VectorUint8_Using_ParcelPackage,
+         TestSize.Level1) {
+  for (auto item : testVetcorInt8Data) {
+    std::vector<uint8_t> valueIn = item.second;
+    MessageParcel parcel;
+    std::shared_ptr<Format> format = std::make_shared<Format>();
+    std::shared_ptr<Meta> meta = std::make_shared<Meta>();
 
-        EXPECT_TRUE(format->PutBuffer(item.first, valueIn.data(), valueIn.size()));
-        meta = format->GetMeta();
-        ASSERT_TRUE(meta->ToParcel(parcel));
-        ASSERT_TRUE(meta->FromParcel(parcel));
+    EXPECT_TRUE(format->PutBuffer(item.first, valueIn.data(), valueIn.size()));
+    meta = format->GetMeta();
+    ASSERT_TRUE(meta->ToParcel(parcel));
+    ASSERT_TRUE(meta->FromParcel(parcel));
 
-        std::vector<uint8_t> valueOut;
-        EXPECT_TRUE(meta->GetData(item.first, valueOut));
-        EXPECT_EQ(valueIn, valueOut);
-    }
+    std::vector<uint8_t> valueOut;
+    EXPECT_TRUE(meta->GetData(item.first, valueOut));
+    EXPECT_EQ(valueIn, valueOut);
+  }
 }
 } // namespace MetaFuncUT
 } // namespace Media

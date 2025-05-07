@@ -20,10 +20,10 @@
 #include "animation/rs_render_curve_animation.h"
 #include "animation/rs_render_interpolating_spring_animation.h"
 #include "animation/rs_render_keyframe_animation.h"
+#include "animation/rs_render_particle_animation.h"
 #include "animation/rs_render_path_animation.h"
 #include "animation/rs_render_spring_animation.h"
 #include "animation/rs_render_transition.h"
-#include "animation/rs_render_particle_animation.h"
 #include "command/rs_command_templates.h"
 #include "common/rs_macros.h"
 #include "pipeline/rs_render_node.h"
@@ -115,28 +115,27 @@ public:
     }
     static void CreateAnimation(
         RSContext& context, NodeId targetId, const std::shared_ptr<RSRenderAnimation>& animation);
-    static void CreateParticleAnimation(RSContext& context, NodeId targetId,
-        const std::shared_ptr<RSRenderParticleAnimation>& animation);
+    static void CreateParticleAnimation(
+        RSContext& context, NodeId targetId, const std::shared_ptr<RSRenderParticleAnimation>& animation);
 
     using AnimationCallbackProcessor = void (*)(NodeId, AnimationId, AnimationCallbackEvent);
-    static void AnimationCallback(RSContext& context,
-                                  NodeId targetId, AnimationId animId, AnimationCallbackEvent event);
+    static void AnimationCallback(
+        RSContext& context, NodeId targetId, AnimationId animId, AnimationCallbackEvent event);
     static RSB_EXPORT void SetAnimationCallbackProcessor(AnimationCallbackProcessor processor);
     static void CancelAnimation(RSContext& context, NodeId targetId, PropertyId propertyId);
 
-    static void CreateInteractiveAnimator(RSContext& context,
-        InteractiveImplictAnimatorId targetId, std::vector<std::pair<NodeId, AnimationId>> animations,
-        bool startImmediately);
+    static void CreateInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId,
+        std::vector<std::pair<NodeId, AnimationId>> animations, bool startImmediately);
     static void DestoryInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId);
-    static void InteractiveAnimatorAddAnimations(RSContext& context,
-        InteractiveImplictAnimatorId targetId, std::vector<std::pair<NodeId, AnimationId>> animations);
+    static void InteractiveAnimatorAddAnimations(RSContext& context, InteractiveImplictAnimatorId targetId,
+        std::vector<std::pair<NodeId, AnimationId>> animations);
     static void PauseInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId);
     static void ContinueInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId);
-    static void FinishInteractiveAnimator(RSContext& context,
-        InteractiveImplictAnimatorId targetId, RSInteractiveAnimationPosition finishPos);
+    static void FinishInteractiveAnimator(
+        RSContext& context, InteractiveImplictAnimatorId targetId, RSInteractiveAnimationPosition finishPos);
     static void ReverseInteractiveAnimator(RSContext& context, InteractiveImplictAnimatorId targetId);
-    static void SetFractionInteractiveAnimator(RSContext& context,
-        InteractiveImplictAnimatorId targetId, float fraction);
+    static void SetFractionInteractiveAnimator(
+        RSContext& context, InteractiveImplictAnimatorId targetId, float fraction);
 };
 
 // animation operation
@@ -154,16 +153,15 @@ ADD_COMMAND(RSAnimationReverse,
 ADD_COMMAND(RSAnimationSetFraction,
     ARG(ANIMATION, ANIMATION_SET_FRACTION, AnimationCommandHelper::AnimOp<float, &RSRenderAnimation::SetFraction>,
         NodeId, AnimationId, float))
-ADD_COMMAND(RSAnimationCancel,
-    ARG(ANIMATION, ANIMATION_CANCEL, AnimationCommandHelper::CancelAnimation, NodeId, PropertyId))
+ADD_COMMAND(
+    RSAnimationCancel, ARG(ANIMATION, ANIMATION_CANCEL, AnimationCommandHelper::CancelAnimation, NodeId, PropertyId))
 
-ADD_COMMAND(RSAnimationCallback,
-    ARG(ANIMATION, ANIMATION_CALLBACK,
-        AnimationCommandHelper::AnimationCallback, NodeId, AnimationId, AnimationCallbackEvent))
+ADD_COMMAND(RSAnimationCallback, ARG(ANIMATION, ANIMATION_CALLBACK, AnimationCommandHelper::AnimationCallback, NodeId,
+                                     AnimationId, AnimationCallbackEvent))
 
 // create curve animation
 ADD_COMMAND(RSAnimationCreateCurve, ARG(ANIMATION, ANIMATION_CREATE_CURVE, AnimationCommandHelper::CreateAnimation,
-    NodeId, std::shared_ptr<RSRenderCurveAnimation>))
+                                        NodeId, std::shared_ptr<RSRenderCurveAnimation>))
 
 // create particle animation
 ADD_COMMAND(RSAnimationCreateParticle,
@@ -171,20 +169,22 @@ ADD_COMMAND(RSAnimationCreateParticle,
         std::shared_ptr<RSRenderParticleAnimation>))
 
 // create keyframe animation
-ADD_COMMAND(RSAnimationCreateKeyframe, ARG(ANIMATION, ANIMATION_CREATE_KEYFRAME,
-    AnimationCommandHelper::CreateAnimation, NodeId, std::shared_ptr<RSRenderKeyframeAnimation>))
+ADD_COMMAND(
+    RSAnimationCreateKeyframe, ARG(ANIMATION, ANIMATION_CREATE_KEYFRAME, AnimationCommandHelper::CreateAnimation,
+                                   NodeId, std::shared_ptr<RSRenderKeyframeAnimation>))
 
 // create path animation
-ADD_COMMAND(RSAnimationCreatePath, ARG(ANIMATION, ANIMATION_CREATE_PATH,
-    AnimationCommandHelper::CreateAnimation, NodeId, std::shared_ptr<RSRenderPathAnimation>))
+ADD_COMMAND(RSAnimationCreatePath, ARG(ANIMATION, ANIMATION_CREATE_PATH, AnimationCommandHelper::CreateAnimation,
+                                       NodeId, std::shared_ptr<RSRenderPathAnimation>))
 
 // create transition animation
-ADD_COMMAND(RSAnimationCreateTransition, ARG(ANIMATION, ANIMATION_CREATE_TRANSITION,
-    AnimationCommandHelper::CreateAnimation, NodeId, std::shared_ptr<RSRenderTransition>))
+ADD_COMMAND(
+    RSAnimationCreateTransition, ARG(ANIMATION, ANIMATION_CREATE_TRANSITION, AnimationCommandHelper::CreateAnimation,
+                                     NodeId, std::shared_ptr<RSRenderTransition>))
 
 // create spring animation
-ADD_COMMAND(RSAnimationCreateSpring, ARG(ANIMATION, ANIMATION_CREATE_SPRING,
-    AnimationCommandHelper::CreateAnimation, NodeId, std::shared_ptr<RSRenderSpringAnimation>))
+ADD_COMMAND(RSAnimationCreateSpring, ARG(ANIMATION, ANIMATION_CREATE_SPRING, AnimationCommandHelper::CreateAnimation,
+                                         NodeId, std::shared_ptr<RSRenderSpringAnimation>))
 
 // create interpolating spring animation
 ADD_COMMAND(RSAnimationCreateInterpolatingSpring,
@@ -192,21 +192,27 @@ ADD_COMMAND(RSAnimationCreateInterpolatingSpring,
         std::shared_ptr<RSRenderInterpolatingSpringAnimation>))
 
 // interactive implict animator operation
-ADD_COMMAND(RSInteractiveAnimatorCreate, ARG(ANIMATION, INTERACTIVE_ANIMATOR_CREATE,
-    AnimationCommandHelper::CreateInteractiveAnimator, InteractiveImplictAnimatorId,
-    std::vector<std::pair<NodeId, AnimationId>>, bool))
-ADD_COMMAND(RSInteractiveAnimatorDestory, ARG(ANIMATION, INTERACTIVE_ANIMATOR_DESTORY,
-    AnimationCommandHelper::DestoryInteractiveAnimator, InteractiveImplictAnimatorId))
-ADD_COMMAND(RSInteractiveAnimatorPause, ARG(ANIMATION, INTERACTIVE_ANIMATOR_PAUSE,
-    AnimationCommandHelper::PauseInteractiveAnimator, InteractiveImplictAnimatorId))
-ADD_COMMAND(RSInteractiveAnimatorContinue, ARG(ANIMATION, INTERACTIVE_ANIMATOR_CONTINUE,
-    AnimationCommandHelper::ContinueInteractiveAnimator, InteractiveImplictAnimatorId))
-ADD_COMMAND(RSInteractiveAnimatorFinish, ARG(ANIMATION, INTERACTIVE_ANIMATOR_FINISH,
-    AnimationCommandHelper::FinishInteractiveAnimator, InteractiveImplictAnimatorId, RSInteractiveAnimationPosition))
-ADD_COMMAND(RSInteractiveAnimatorReverse, ARG(ANIMATION, INTERACTIVE_ANIMATOR_REVERSE,
-    AnimationCommandHelper::ReverseInteractiveAnimator, InteractiveImplictAnimatorId))
-ADD_COMMAND(RSInteractiveAnimatorSetFraction, ARG(ANIMATION, INTERACTIVE_ANIMATOR_SET_FRACTION,
-    AnimationCommandHelper::SetFractionInteractiveAnimator, InteractiveImplictAnimatorId, float))
+ADD_COMMAND(RSInteractiveAnimatorCreate,
+    ARG(ANIMATION, INTERACTIVE_ANIMATOR_CREATE, AnimationCommandHelper::CreateInteractiveAnimator,
+        InteractiveImplictAnimatorId, std::vector<std::pair<NodeId, AnimationId>>, bool))
+ADD_COMMAND(
+    RSInteractiveAnimatorDestory, ARG(ANIMATION, INTERACTIVE_ANIMATOR_DESTORY,
+                                      AnimationCommandHelper::DestoryInteractiveAnimator, InteractiveImplictAnimatorId))
+ADD_COMMAND(
+    RSInteractiveAnimatorPause, ARG(ANIMATION, INTERACTIVE_ANIMATOR_PAUSE,
+                                    AnimationCommandHelper::PauseInteractiveAnimator, InteractiveImplictAnimatorId))
+ADD_COMMAND(RSInteractiveAnimatorContinue,
+    ARG(ANIMATION, INTERACTIVE_ANIMATOR_CONTINUE, AnimationCommandHelper::ContinueInteractiveAnimator,
+        InteractiveImplictAnimatorId))
+ADD_COMMAND(RSInteractiveAnimatorFinish,
+    ARG(ANIMATION, INTERACTIVE_ANIMATOR_FINISH, AnimationCommandHelper::FinishInteractiveAnimator,
+        InteractiveImplictAnimatorId, RSInteractiveAnimationPosition))
+ADD_COMMAND(
+    RSInteractiveAnimatorReverse, ARG(ANIMATION, INTERACTIVE_ANIMATOR_REVERSE,
+                                      AnimationCommandHelper::ReverseInteractiveAnimator, InteractiveImplictAnimatorId))
+ADD_COMMAND(RSInteractiveAnimatorSetFraction,
+    ARG(ANIMATION, INTERACTIVE_ANIMATOR_SET_FRACTION, AnimationCommandHelper::SetFractionInteractiveAnimator,
+        InteractiveImplictAnimatorId, float))
 } // namespace Rosen
 } // namespace OHOS
 

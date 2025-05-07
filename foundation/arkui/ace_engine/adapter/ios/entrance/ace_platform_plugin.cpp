@@ -42,7 +42,7 @@ void AcePlatformPlugin::RegisterSurface(int32_t instanceId, int64_t texture_id, 
 {
     auto iter = g_nativeLayerMaps.find(static_cast<int32_t>(instanceId));
     if (iter != g_nativeLayerMaps.end()) {
-        iter->second[texture_id] = surface;       
+        iter->second[texture_id] = surface;
     } else {
         std::unordered_map<int64_t, void*> nativeLayerMap;
         nativeLayerMap.emplace(static_cast<int64_t>(texture_id), surface);
@@ -65,7 +65,7 @@ void* AcePlatformPlugin::GetNativeWindow(int32_t instanceId, int64_t textureId)
 {
     auto iter = g_nativeLayerMaps.find(static_cast<int32_t>(instanceId));
     if (iter != g_nativeLayerMaps.end()) {
-        auto map =  iter->second;
+        auto map = iter->second;
         auto nativeWindowIter = map.find(static_cast<int64_t>(textureId));
         if (nativeWindowIter != map.end()) {
             return nativeWindowIter->second;
@@ -80,4 +80,4 @@ void AcePlatformPlugin::ReleaseInstance(int32_t instanceId)
     g_resRegisters.erase(instanceId);
 }
 
-}
+} // namespace OHOS::Ace::Platform

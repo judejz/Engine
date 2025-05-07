@@ -23,13 +23,13 @@
 #include <vector>
 
 #include "native_engine/native_value.h"
+#include "securec.h"
 
 #include "base/log/log.h"
 #include "bridge/common/utils/utils.h"
 #include "core/common/container.h"
 #include "core/common/resource/resource_wrapper.h"
 #include "core/components/common/properties/color.h"
-#include "securec.h"
 
 namespace OHOS::Ace::Napi {
 

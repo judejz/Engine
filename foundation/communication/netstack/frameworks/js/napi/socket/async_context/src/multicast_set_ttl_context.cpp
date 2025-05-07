@@ -22,100 +22,95 @@
 #include "socket_constant.h"
 
 namespace OHOS::NetStack::Socket {
-MulticastSetTTLContext::MulticastSetTTLContext(napi_env env, EventManager *manager) : BaseContext(env, manager) {}
+MulticastSetTTLContext::MulticastSetTTLContext(napi_env env,
+                                               EventManager *manager)
+    : BaseContext(env, manager) {}
 
-void MulticastSetTTLContext::ParseParams(napi_value *params, size_t paramsCount)
-{
-    if (!CheckParamsType(params, paramsCount)) {
-        return;
-    }
+void MulticastSetTTLContext::ParseParams(napi_value *params,
+                                         size_t paramsCount) {
+  if (!CheckParamsType(params, paramsCount)) {
+    return;
+  }
 
-    ttl_ = NapiUtils::GetInt32FromValue(GetEnv(), params[0]);
+  ttl_ = NapiUtils::GetInt32FromValue(GetEnv(), params[0]);
 
-    if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        SetParseOK(SetCallback(params[1]) == napi_ok);
-        return;
-    }
-    SetParseOK(true);
+  if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    SetParseOK(SetCallback(params[1]) == napi_ok);
+    return;
+  }
+  SetParseOK(true);
 }
 
-bool MulticastSetTTLContext::CheckParamsType(napi_value *params, size_t paramsCount)
-{
-    if (paramsCount == PARAM_JUST_OPTIONS) {
-        if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_number) {
-            NETSTACK_LOGE("first param is not ttl");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
-            return false;
-        }
-    } else if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
-        if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_number) {
-            NETSTACK_LOGE("first param is not ttl");
-            SetNeedThrowException(true);
-            SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
-            return false;
-        }
-        if (NapiUtils::GetValueType(GetEnv(), params[1]) != napi_function) {
-            NETSTACK_LOGE("second param is not function");
-            return false;
-        }
-    } else {
-        NETSTACK_LOGE("invalid param count");
-        return false;
+bool MulticastSetTTLContext::CheckParamsType(napi_value *params,
+                                             size_t paramsCount) {
+  if (paramsCount == PARAM_JUST_OPTIONS) {
+    if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_number) {
+      NETSTACK_LOGE("first param is not ttl");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
+      return false;
     }
-    return true;
-}
-
-void MulticastSetTTLContext::SetMulticastTTL(int ttl)
-{
-    ttl_ = ttl;
-}
-
-int MulticastSetTTLContext::GetMulticastTTL() const
-{
-    return ttl_;
-}
-
-int MulticastSetTTLContext::GetSocketFd() const
-{
-    return manager_->GetData() ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData())) : -1;
-}
-
-int32_t MulticastSetTTLContext::GetErrorCode() const
-{
-    auto err = BaseContext::GetErrorCode();
-    if (err == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_CODE;
+  } else if (paramsCount == PARAM_OPTIONS_AND_CALLBACK) {
+    if (NapiUtils::GetValueType(GetEnv(), params[0]) != napi_number) {
+      NETSTACK_LOGE("first param is not ttl");
+      SetNeedThrowException(true);
+      SetError(PARSE_ERROR_CODE, PARSE_ERROR_MSG);
+      return false;
     }
-
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_CODE;
+    if (NapiUtils::GetValueType(GetEnv(), params[1]) != napi_function) {
+      NETSTACK_LOGE("second param is not function");
+      return false;
     }
+  } else {
+    NETSTACK_LOGE("invalid param count");
+    return false;
+  }
+  return true;
+}
+
+void MulticastSetTTLContext::SetMulticastTTL(int ttl) { ttl_ = ttl; }
+
+int MulticastSetTTLContext::GetMulticastTTL() const { return ttl_; }
+
+int MulticastSetTTLContext::GetSocketFd() const {
+  return manager_->GetData()
+             ? static_cast<int>(reinterpret_cast<uint64_t>(manager_->GetData()))
+             : -1;
+}
+
+int32_t MulticastSetTTLContext::GetErrorCode() const {
+  auto err = BaseContext::GetErrorCode();
+  if (err == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_CODE;
+  }
+
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_CODE;
+  }
 
 #if defined(IOS_PLATFORM)
-    err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
+  err = ErrCodePlatformAdapter::GetOHOSErrCode(err);
 #endif
-    return err + SOCKET_ERROR_CODE_BASE;
+  return err + SOCKET_ERROR_CODE_BASE;
 }
 
-std::string MulticastSetTTLContext::GetErrorMessage() const
-{
-    if (BaseContext::IsPermissionDenied()) {
-        return PERMISSION_DENIED_MSG;
-    }
+std::string MulticastSetTTLContext::GetErrorMessage() const {
+  if (BaseContext::IsPermissionDenied()) {
+    return PERMISSION_DENIED_MSG;
+  }
 
-    auto errCode = BaseContext::GetErrorCode();
-    if (errCode == PARSE_ERROR_CODE) {
-        return PARSE_ERROR_MSG;
-    }
+  auto errCode = BaseContext::GetErrorCode();
+  if (errCode == PARSE_ERROR_CODE) {
+    return PARSE_ERROR_MSG;
+  }
 #if defined(IOS_PLATFORM)
-    std::string errMessage;
-    ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
-    return errMessage;
+  std::string errMessage;
+  ErrCodePlatformAdapter::GetOHOSErrMessage(errCode, errMessage);
+  return errMessage;
 #else
-    char err[MAX_ERR_NUM] = {0};
-    (void)strerror_r(errCode, err, MAX_ERR_NUM);
-    return err;
+  char err[MAX_ERR_NUM] = {0};
+  (void)strerror_r(errCode, err, MAX_ERR_NUM);
+  return err;
 #endif
 }
 } // namespace OHOS::NetStack::Socket

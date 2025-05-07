@@ -24,31 +24,33 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioProcessProxy : public IRemoteProxy<IAudioProcess> {
 public:
-    explicit AudioProcessProxy(const sptr<IRemoteObject> &impl);
-    virtual ~AudioProcessProxy();
+  explicit AudioProcessProxy(const sptr<IRemoteObject> &impl);
+  virtual ~AudioProcessProxy();
 
-    // override for AudioProcess
-    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) override;
+  // override for AudioProcess
+  int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer) override;
 
-    int32_t GetSessionId(uint32_t &sessionId) override;
+  int32_t GetSessionId(uint32_t &sessionId) override;
 
-    int32_t Start() override;
+  int32_t Start() override;
 
-    int32_t Pause(bool isFlush) override;
+  int32_t Pause(bool isFlush) override;
 
-    int32_t Resume() override;
+  int32_t Resume() override;
 
-    int32_t Stop() override;
+  int32_t Stop() override;
 
-    int32_t RequestHandleInfo(bool isAsync = true) override;
+  int32_t RequestHandleInfo(bool isAsync = true) override;
 
-    int32_t Release() override;
+  int32_t Release() override;
 
-    int32_t RegisterProcessCb(sptr<IRemoteObject> object) override;
+  int32_t RegisterProcessCb(sptr<IRemoteObject> object) override;
 
-    int32_t RegisterThreadPriority(uint32_t tid, const std::string &bundleName) override;
+  int32_t RegisterThreadPriority(uint32_t tid,
+                                 const std::string &bundleName) override;
+
 private:
-    static inline BrokerDelegator<AudioProcessProxy> delegator_;
+  static inline BrokerDelegator<AudioProcessProxy> delegator_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

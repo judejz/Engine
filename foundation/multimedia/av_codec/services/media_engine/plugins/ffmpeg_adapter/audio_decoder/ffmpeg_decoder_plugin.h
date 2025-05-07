@@ -15,16 +15,16 @@
 #ifndef FFMPEG_DECODER_PLUGIN_H
 #define FFMPEG_DECODER_PLUGIN_H
 
-#include <functional>
-#include <memory>
-#include "plugin/codec_plugin.h"
-#include "plugin/plugin_definition.h"
 #include "aac/ffmpeg_aac_decoder_plugin.h"
-#include "flac/ffmpeg_flac_decoder_plugin.h"
-#include "mp3/ffmpeg_mp3_decoder_plugin.h"
-#include "vorbis/ffmpeg_vorbis_decoder_plugin.h"
 #include "amrnb/ffmpeg_amrnb_decoder_plugin.h"
 #include "amrwb/ffmpeg_amrwb_decoder_plugin.h"
 #include "ape/ffmpeg_ape_decoder_plugin.h"
+#include "flac/ffmpeg_flac_decoder_plugin.h"
+#include "mp3/ffmpeg_mp3_decoder_plugin.h"
+#include "plugin/codec_plugin.h"
+#include "plugin/plugin_definition.h"
+#include "vorbis/ffmpeg_vorbis_decoder_plugin.h"
+#include <functional>
+#include <memory>
 
 #endif // FFMPEG_DECODER_PLUGIN_H

@@ -24,6 +24,7 @@
 #include "multicast_membership_context.h"
 #include "multicast_set_loopback_context.h"
 #include "multicast_set_ttl_context.h"
+#include "napi_utils.h"
 #include "safe_map.h"
 #include "tcp_extra_context.h"
 #include "tcp_send_context.h"
@@ -33,7 +34,6 @@
 #include "tcp_server_send_context.h"
 #include "udp_extra_context.h"
 #include "udp_send_context.h"
-#include "napi_utils.h"
 
 #include <set>
 
@@ -81,7 +81,8 @@ bool ExecUdpGetSocketFd(GetSocketFdContext *context);
 
 bool ExecTcpConnectionSend(TcpServerSendContext *context);
 
-bool ExecTcpConnectionGetRemoteAddress(TcpServerGetRemoteAddressContext *context);
+bool ExecTcpConnectionGetRemoteAddress(
+    TcpServerGetRemoteAddressContext *context);
 
 bool ExecTcpConnectionGetLocalAddress(TcpServerGetLocalAddressContext *context);
 
@@ -134,150 +135,148 @@ napi_value TcpConnectionSendCallback(TcpServerSendContext *context);
 
 napi_value TcpConnectionCloseCallback(TcpServerCloseContext *context);
 
-napi_value TcpConnectionGetRemoteAddressCallback(TcpServerGetRemoteAddressContext *context);
+napi_value TcpConnectionGetRemoteAddressCallback(
+    TcpServerGetRemoteAddressContext *context);
 
-napi_value TcpConnectionGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
+napi_value
+TcpConnectionGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
 
 napi_value ListenCallback(TcpServerListenContext *context);
 
-napi_value TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext *context);
+napi_value
+TcpServerSetExtraOptionsCallback(TcpServerSetExtraOptionsContext *context);
 
 napi_value TcpServerGetStateCallback(TcpServerGetStateContext *context);
 
-napi_value TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
+napi_value
+TcpServerGetLocalAddressCallback(TcpServerGetLocalAddressContext *context);
 
 napi_value UdpGetSocketFdCallback(GetSocketFdContext *context);
 
-template <napi_value (*MakeJsValue)(napi_env, void *)> static void CallbackTemplate(uv_work_t *work, int status)
-{
-    (void)status;
+template <napi_value (*MakeJsValue)(napi_env, void *)>
+static void CallbackTemplate(uv_work_t *work, int status) {
+  (void)status;
 
-    auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
-    napi_env env = workWrapper->env;
-    auto closeScope = [env](napi_handle_scope scope) { NapiUtils::CloseScope(env, scope); };
-    std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(NapiUtils::OpenScope(env), closeScope);
+  auto workWrapper = static_cast<UvWorkWrapper *>(work->data);
+  napi_env env = workWrapper->env;
+  auto closeScope = [env](napi_handle_scope scope) {
+    NapiUtils::CloseScope(env, scope);
+  };
+  std::unique_ptr<napi_handle_scope__, decltype(closeScope)> scope(
+      NapiUtils::OpenScope(env), closeScope);
 
-    napi_value obj = MakeJsValue(env, workWrapper->data);
+  napi_value obj = MakeJsValue(env, workWrapper->data);
 
-    std::pair<napi_value, napi_value> arg = {NapiUtils::GetUndefined(workWrapper->env), obj};
-    workWrapper->manager->Emit(workWrapper->type, arg);
+  std::pair<napi_value, napi_value> arg = {
+      NapiUtils::GetUndefined(workWrapper->env), obj};
+  workWrapper->manager->Emit(workWrapper->type, arg);
 
-    delete workWrapper;
-    delete work;
+  delete workWrapper;
+  delete work;
 }
 
 struct MessageData {
-    MessageData() = delete;
-    MessageData(void *d, size_t l, const SocketRemoteInfo &info) : data(d), len(l), remoteInfo(info) {}
-    ~MessageData()
-    {
-        if (data) {
-            free(data);
-        }
+  MessageData() = delete;
+  MessageData(void *d, size_t l, const SocketRemoteInfo &info)
+      : data(d), len(l), remoteInfo(info) {}
+  ~MessageData() {
+    if (data) {
+      free(data);
     }
+  }
 
-    void *data;
-    size_t len;
-    SocketRemoteInfo remoteInfo;
+  void *data;
+  size_t len;
+  SocketRemoteInfo remoteInfo;
 };
 
 struct TcpConnection {
-    TcpConnection() = delete;
-    explicit TcpConnection(int32_t clientid) : clientId(clientid) {}
-    ~TcpConnection() = default;
+  TcpConnection() = delete;
+  explicit TcpConnection(int32_t clientid) : clientId(clientid) {}
+  ~TcpConnection() = default;
 
-    int32_t clientId;
+  int32_t clientId;
 };
 
 class SingletonSocketConfig {
 public:
-    static SingletonSocketConfig& GetInstance()
-    {
-        static SingletonSocketConfig instance;
-        return instance;
-    }
+  static SingletonSocketConfig &GetInstance() {
+    static SingletonSocketConfig instance;
+    return instance;
+  }
 
-    void SetTcpExtraOptions(int listenFd, const TCPExtraOptions& option)
-    {
-        tcpExtraOptions_.EnsureInsert(listenFd, option);
-    }
+  void SetTcpExtraOptions(int listenFd, const TCPExtraOptions &option) {
+    tcpExtraOptions_.EnsureInsert(listenFd, option);
+  }
 
-    bool GetTcpExtraOptions(int listenFd, TCPExtraOptions& option)
-    {
-        return tcpExtraOptions_.Find(listenFd, option);
-    }
+  bool GetTcpExtraOptions(int listenFd, TCPExtraOptions &option) {
+    return tcpExtraOptions_.Find(listenFd, option);
+  }
 
-    void AddNewListenSocket(int listenFd)
-    {
-        tcpClients_.Insert(listenFd, {});
-    }
+  void AddNewListenSocket(int listenFd) { tcpClients_.Insert(listenFd, {}); }
 
-    void AddNewAcceptSocket(int listenFd, int acceptFd)
-    {
-        std::set<int> fdSet;
-        auto fn = [&](std::set<int> &value) -> void {
-            value.emplace(acceptFd);
-        };
-        if (tcpClients_.Find(listenFd, fdSet)) {
-            tcpClients_.ChangeValueByLambda(listenFd, fn);
-        }
+  void AddNewAcceptSocket(int listenFd, int acceptFd) {
+    std::set<int> fdSet;
+    auto fn = [&](std::set<int> &value) -> void { value.emplace(acceptFd); };
+    if (tcpClients_.Find(listenFd, fdSet)) {
+      tcpClients_.ChangeValueByLambda(listenFd, fn);
     }
+  }
 
-    void RemoveAcceptSocket(int acceptFd)
-    {
-        tcpClients_.Iterate([acceptFd](int listenFd, std::set<int> fdSet) {
-            if (auto ite = fdSet.find(acceptFd); ite != fdSet.end()) {
-                fdSet.erase(ite);
-            }
-        });
-    }
+  void RemoveAcceptSocket(int acceptFd) {
+    tcpClients_.Iterate([acceptFd](int listenFd, std::set<int> fdSet) {
+      if (auto ite = fdSet.find(acceptFd); ite != fdSet.end()) {
+        fdSet.erase(ite);
+      }
+    });
+  }
 
-    std::set<int> GetClients(int listenFd)
-    {
-        std::set<int> fdSet;
-        tcpClients_.Find(listenFd, fdSet);
-        return fdSet;
-    }
+  std::set<int> GetClients(int listenFd) {
+    std::set<int> fdSet;
+    tcpClients_.Find(listenFd, fdSet);
+    return fdSet;
+  }
 
-    void RemoveServerSocket(int listenFd)
-    {
-        tcpExtraOptions_.Erase(listenFd);
-        tcpClients_.Erase(listenFd);
-    }
+  void RemoveServerSocket(int listenFd) {
+    tcpExtraOptions_.Erase(listenFd);
+    tcpClients_.Erase(listenFd);
+  }
 
 private:
-    SingletonSocketConfig() {}
-    ~SingletonSocketConfig() {}
+  SingletonSocketConfig() {}
+  ~SingletonSocketConfig() {}
 
-    SingletonSocketConfig(const SingletonSocketConfig& singleton) = delete;
-    SingletonSocketConfig& operator=(const SingletonSocketConfig& singleton) = delete;
+  SingletonSocketConfig(const SingletonSocketConfig &singleton) = delete;
+  SingletonSocketConfig &
+  operator=(const SingletonSocketConfig &singleton) = delete;
 
-    SafeMap<int, TCPExtraOptions> tcpExtraOptions_;
-    SafeMap<int, std::set<int>> tcpClients_;
+  SafeMap<int, TCPExtraOptions> tcpExtraOptions_;
+  SafeMap<int, std::set<int>> tcpClients_;
 };
 
 class MessageCallback {
 public:
-    MessageCallback() = delete;
+  MessageCallback() = delete;
 
-    virtual ~MessageCallback() = default;
+  virtual ~MessageCallback() = default;
 
-    explicit MessageCallback(EventManager *manager) : manager_(manager) {}
+  explicit MessageCallback(EventManager *manager) : manager_(manager) {}
 
-    virtual void OnError(int err) const = 0;
+  virtual void OnError(int err) const = 0;
 
-    virtual void OnCloseMessage(EventManager *manager) const = 0;
+  virtual void OnCloseMessage(EventManager *manager) const = 0;
 
-    virtual bool OnMessage(void *data, size_t dataLen, sockaddr *addr) const = 0;
+  virtual bool OnMessage(void *data, size_t dataLen, sockaddr *addr) const = 0;
 
-    virtual bool OnMessage(int sock, void *data, size_t dataLen, sockaddr *addr, EventManager *manager) const = 0;
+  virtual bool OnMessage(int sock, void *data, size_t dataLen, sockaddr *addr,
+                         EventManager *manager) const = 0;
 
-    virtual void OnTcpConnectionMessage(int32_t id) const = 0;
+  virtual void OnTcpConnectionMessage(int32_t id) const = 0;
 
-    [[nodiscard]] EventManager *GetEventManager() const;
+  [[nodiscard]] EventManager *GetEventManager() const;
 
 protected:
-    EventManager *manager_;
+  EventManager *manager_;
 };
 } // namespace OHOS::NetStack::Socket::SocketExec
 #endif /* COMMUNICATIONNETSTACK_SOCKET_EXEC_H */

@@ -416,7 +416,7 @@ public:
      * @return Returns the parameter value.
      */
 
-    const std::map<std::string, std::shared_ptr<void>> &GetParams() const
+    const std::map<std::string, std::shared_ptr<void>>& GetParams() const
     {
         return params_;
     }

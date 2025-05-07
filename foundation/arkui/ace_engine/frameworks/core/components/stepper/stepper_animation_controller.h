@@ -30,8 +30,8 @@ class StepperAnimation : public AceType {
     DECLARE_ACE_TYPE(StepperAnimation, AceType);
 
 public:
-    StepperAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay,
-        int duration, const RefPtr<Curve>& curve, const AnimationCallback& callback);
+    StepperAnimation(const WeakPtr<PipelineContext>& context, double start, double end, int delay, int duration,
+        const RefPtr<Curve>& curve, const AnimationCallback& callback);
     ~StepperAnimation() override = default;
     void Play();
     void Stop();

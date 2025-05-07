@@ -17,6 +17,7 @@
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_SURFACE_H
 
 #include <EGL/egl.h>
+
 #include "egl_wrapper_object.h"
 #include "external_window.h"
 #include "surface.h"
@@ -27,8 +28,8 @@ class EglWrapperDisplay;
 
 class EglWrapperSurface : public EglWrapperObject {
 public:
-    EglWrapperSurface(EglWrapperDisplay *disp, EGLSurface surf, NativeWindowType window = nullptr);
-    static EglWrapperSurface *GetWrapperSurface(EGLSurface surf);
+    EglWrapperSurface(EglWrapperDisplay* disp, EGLSurface surf, NativeWindowType window = nullptr);
+    static EglWrapperSurface* GetWrapperSurface(EGLSurface surf);
     inline EGLSurface GetEglSurface() const
     {
         return surf_;
@@ -39,10 +40,11 @@ public:
         return window_;
     };
 
-    static void Disconnect(OHNativeWindow *window);
+    static void Disconnect(OHNativeWindow* window);
 
 protected:
     ~EglWrapperSurface() override;
+
 private:
     EGLSurface surf_;
     NativeWindowType window_;

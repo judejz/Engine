@@ -14,10 +14,11 @@
  */
 #ifndef ADD_ARC_H
 #define ADD_ARC_H
-#include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
+
+#include "test_base.h"
 
 class AddArcMeas : public TestBase {
 public:
@@ -25,7 +26,7 @@ public:
     ~AddArcMeas() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
 };
 
 class AddArc : public TestBase {
@@ -34,7 +35,7 @@ public:
     ~AddArc() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
     bool OnAnimate();
     float fRotate;
 };

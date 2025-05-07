@@ -15,29 +15,29 @@
 
 #include "hello_composer.h"
 
-#include <vsync_generator.h>
-#include <vsync_controller.h>
-#include <vsync_distributor.h>
-#include <vsync_receiver.h>
 #include <securec.h>
 #include <sync_fence.h>
+#include <vsync_controller.h>
+#include <vsync_distributor.h>
+#include <vsync_generator.h>
+#include <vsync_receiver.h>
 
 using namespace OHOS;
 using namespace OHOS::Rosen;
 
 namespace {
-#define LOGI(fmt, ...) ::OHOS::HiviewDFX::HiLog::Info(            \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloComposer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGI(fmt, ...)              \
+    ::OHOS::HiviewDFX::HiLog::Info( \
+        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
-#define LOGE(fmt, ...) ::OHOS::HiviewDFX::HiLog::Error(           \
-    ::OHOS::HiviewDFX::HiLogLabel {LOG_CORE, 0, "HelloComposer"}, \
-    "%{public}s: " fmt, __func__, ##__VA_ARGS__)
+#define LOGE(fmt, ...)               \
+    ::OHOS::HiviewDFX::HiLog::Error( \
+        ::OHOS::HiviewDFX::HiLogLabel { LOG_CORE, 0, "HelloComposer" }, "%{public}s: " fmt, __func__, ##__VA_ARGS__)
 
 sptr<VSyncReceiver> g_receiver = nullptr;
-}
+} // namespace
 
-void HelloComposer::Run(const std::vector<std::string> &runArgs)
+void HelloComposer::Run(const std::vector<std::string>& runArgs)
 {
     auto generator = CreateVSyncGenerator();
     sptr<VSyncController> vsyncController = new VSyncController(generator, 0);
@@ -80,9 +80,9 @@ void HelloComposer::Run(const std::vector<std::string> &runArgs)
     runner->Run();
 }
 
-void HelloComposer::ParseArgs(const std::vector<std::string> &runArgs)
+void HelloComposer::ParseArgs(const std::vector<std::string>& runArgs)
 {
-    for (const std::string &arg : runArgs) {
+    for (const std::string& arg : runArgs) {
         if (arg == "--dump") {
             dump_ = true;
         } else if (arg == "--testClient") {
@@ -97,15 +97,14 @@ void HelloComposer::ParseArgs(const std::vector<std::string> &runArgs)
     }
 }
 
-void HelloComposer::OnScreenPlug(std::shared_ptr<HdiOutput> &output, bool connected, void* data)
+void HelloComposer::OnScreenPlug(std::shared_ptr<HdiOutput>& output, bool connected, void* data)
 {
     LOGI("enter OnScreenPlug, connected is %{public}d", connected);
-    auto* thisPtr = static_cast<HelloComposer *>(data);
+    auto* thisPtr = static_cast<HelloComposer*>(data);
     thisPtr->OnHotPlugEvent(output, connected);
 }
 
-void HelloComposer::OnPrepareCompleted(
-    sptr<Surface> &surface, const struct PrepareCompleteParam &param, void* data)
+void HelloComposer::OnPrepareCompleted(sptr<Surface>& surface, const struct PrepareCompleteParam& param, void* data)
 {
     if (!param.needFlushFramebuffer) {
         return;
@@ -121,7 +120,7 @@ void HelloComposer::OnPrepareCompleted(
         return;
     }
 
-    auto* thisPtr = static_cast<HelloComposer *>(data);
+    auto* thisPtr = static_cast<HelloComposer*>(data);
     thisPtr->DoPrepareCompleted(surface, param);
 }
 
@@ -158,48 +157,42 @@ void HelloComposer::InitLayers(uint32_t screenId)
     uint32_t displayWidth = displayWidthsMap_[screenId];
     uint32_t displayHeight = displayHeightsMap_[screenId];
 
-    std::vector<std::unique_ptr<LayerContext>> &drawLayers = drawLayersMap_[screenId];
+    std::vector<std::unique_ptr<LayerContext>>& drawLayers = drawLayersMap_[screenId];
 
-    uint32_t statusHeight = displayHeight / 10; // statusHeight is 1 / 10 displayHeight
+    uint32_t statusHeight = displayHeight / 10;                 // statusHeight is 1 / 10 displayHeight
     uint32_t launcherHeight = displayHeight - statusHeight * 2; // index 1, cal launcher height 2
     uint32_t navigationY = displayHeight - statusHeight;
     LOGI("displayWidth[%{public}d], displayHeight[%{public}d], statusHeight[%{public}d], "
-         "launcherHeight[%{public}d], navigationY[%{public}d]", displayWidth, displayHeight,
-         statusHeight, launcherHeight, navigationY);
+         "launcherHeight[%{public}d], navigationY[%{public}d]",
+        displayWidth, displayHeight, statusHeight, launcherHeight, navigationY);
 
     // status bar
-    drawLayers.emplace_back(std::make_unique<LayerContext>(
-        GraphicIRect { 0, 0, displayWidth, statusHeight },
-        GraphicIRect { 0, 0, displayWidth, statusHeight },
-        1, LayerType::LAYER_STATUS));
+    drawLayers.emplace_back(std::make_unique<LayerContext>(GraphicIRect { 0, 0, displayWidth, statusHeight },
+        GraphicIRect { 0, 0, displayWidth, statusHeight }, 1, LayerType::LAYER_STATUS));
 
     // launcher
-    drawLayers.emplace_back(std::make_unique<LayerContext>(
-        GraphicIRect { 0, statusHeight, displayWidth, launcherHeight },
-        GraphicIRect { 0, 0, displayWidth, launcherHeight },
-        0, LayerType::LAYER_LAUNCHER));
+    drawLayers.emplace_back(
+        std::make_unique<LayerContext>(GraphicIRect { 0, statusHeight, displayWidth, launcherHeight },
+            GraphicIRect { 0, 0, displayWidth, launcherHeight }, 0, LayerType::LAYER_LAUNCHER));
 
     // navigation bar
-    drawLayers.emplace_back(std::make_unique<LayerContext>(
-        GraphicIRect { 0, navigationY, displayWidth, statusHeight },
-        GraphicIRect { 0, 0, displayWidth, statusHeight },
-        1, LayerType::LAYER_NAVIGATION));
+    drawLayers.emplace_back(std::make_unique<LayerContext>(GraphicIRect { 0, navigationY, displayWidth, statusHeight },
+        GraphicIRect { 0, 0, displayWidth, statusHeight }, 1, LayerType::LAYER_NAVIGATION));
 
-    uint32_t layerWidth = displayWidth / 4; // layer width is 1/4 displayWidth
-    uint32_t layerHeight = displayHeight / 4; // layer height is 1/4 of displayHeight
-    uint32_t layerPositionX = displayWidth / 2 - layerWidth / 2; // x is (displayWidth - layerWidth) / 2
+    uint32_t layerWidth = displayWidth / 4;                        // layer width is 1/4 displayWidth
+    uint32_t layerHeight = displayHeight / 4;                      // layer height is 1/4 of displayHeight
+    uint32_t layerPositionX = displayWidth / 2 - layerWidth / 2;   // x is (displayWidth - layerWidth) / 2
     uint32_t layerPositionY = displayHeight / 2 - layerHeight / 2; // y is (displayHeight - layerHeight) / 2
-    LOGI("Layer position is: [x, y, w, h: [%{public}d, %{public}d, %{public}d, %{public}d]]",
-          layerPositionX, layerPositionY, layerWidth, layerHeight);
+    LOGI("Layer position is: [x, y, w, h: [%{public}d, %{public}d, %{public}d, %{public}d]]", layerPositionX,
+        layerPositionY, layerWidth, layerHeight);
 
     // extra layer 1
-    drawLayers.emplace_back(std::make_unique<LayerContext>(
-        GraphicIRect { layerPositionX, layerPositionY, layerWidth, layerHeight },
-        GraphicIRect { 0, 0, layerWidth, layerHeight },
-        1, LayerType::LAYER_EXTRA)); // 2 is zorder
+    drawLayers.emplace_back(
+        std::make_unique<LayerContext>(GraphicIRect { layerPositionX, layerPositionY, layerWidth, layerHeight },
+            GraphicIRect { 0, 0, layerWidth, layerHeight }, 1, LayerType::LAYER_EXTRA)); // 2 is zorder
 }
 
-void HelloComposer::Sync(int64_t, void *data)
+void HelloComposer::Sync(int64_t, void* data)
 {
     VSyncReceiver::FrameCallback fcb = {
         .userData_ = data,
@@ -218,13 +211,13 @@ void HelloComposer::Sync(int64_t, void *data)
     Draw();
 }
 
-void HelloComposer::SetRunArgs(const std::unique_ptr<LayerContext> &drawLayer) const
+void HelloComposer::SetRunArgs(const std::unique_ptr<LayerContext>& drawLayer) const
 {
     LayerType type = drawLayer->GetLayerType();
     if (testLayerColor_) {
         drawLayer->SetTestLayerColor(true);
     }
-    
+
     if (type < LayerType::LAYER_EXTRA) {
         return;
     }
@@ -246,14 +239,14 @@ void HelloComposer::Draw()
 {
     for (auto iter = drawLayersMap_.begin(); iter != drawLayersMap_.end(); ++iter) {
         uint32_t screenId = iter->first;
-        std::vector<std::unique_ptr<LayerContext>> &drawLayers = drawLayersMap_[screenId];
+        std::vector<std::unique_ptr<LayerContext>>& drawLayers = drawLayersMap_[screenId];
         std::vector<LayerInfoPtr> layerVec;
-        for (auto &drawLayer : drawLayers) { // producer
+        for (auto& drawLayer : drawLayers) { // producer
             SetRunArgs(drawLayer);
             drawLayer->DrawBufferColor();
         }
 
-        for (auto &drawLayer : drawLayers) { // consumer
+        for (auto& drawLayer : drawLayers) { // consumer
             drawLayer->FillHDIBuffer();
             drawLayer->FillHDILayer();
             layerVec.emplace_back(drawLayer->GetHdiLayer());
@@ -302,9 +295,8 @@ uint32_t HelloComposer::CreatePhysicalScreen()
         screen->GetScreenMode(currentModeIndex);
         LOGI("currentModeIndex:%{public}d", currentModeIndex);
         for (size_t i = 0; i < supportModeNum; i++) {
-            LOGI("modes(%{public}d) %{public}dx%{public}d freq:%{public}d",
-                displayModeInfos[i].id, displayModeInfos[i].width,
-                displayModeInfos[i].height, displayModeInfos[i].freshRate);
+            LOGI("modes(%{public}d) %{public}dx%{public}d freq:%{public}d", displayModeInfos[i].id,
+                displayModeInfos[i].width, displayModeInfos[i].height, displayModeInfos[i].freshRate);
             if (displayModeInfos[i].id == static_cast<int32_t>(currentModeIndex)) {
                 freq_ = 30; // 30 freq
                 displayWidthsMap_[screenId] = static_cast<uint32_t>(displayModeInfos[i].width);
@@ -324,10 +316,11 @@ uint32_t HelloComposer::CreatePhysicalScreen()
     GraphicDisplayCapability info;
     screen->GetScreenCapability(info);
     LOGI("ScreenCapability: name(%{public}s), type(%{public}d), phyWidth(%{public}d), "
-         "phyHeight(%{public}d)", info.name.c_str(), info.type, info.phyWidth, info.phyHeight);
+         "phyHeight(%{public}d)",
+        info.name.c_str(), info.type, info.phyWidth, info.phyHeight);
     LOGI("ScreenCapability: supportLayers(%{public}d), virtualDispCount(%{public}d), "
-         "supportWriteBack(%{public}d), propertyCount(%{public}d)", info.supportLayers,
-         info.virtualDispCount, info.supportWriteBack, info.propertyCount);
+         "supportWriteBack(%{public}d), propertyCount(%{public}d)",
+        info.supportLayers, info.virtualDispCount, info.supportWriteBack, info.propertyCount);
 
     ready_ = true;
 
@@ -338,7 +331,7 @@ uint32_t HelloComposer::CreatePhysicalScreen()
     return screenId;
 }
 
-void HelloComposer::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool connected)
+void HelloComposer::OnHotPlugEvent(std::shared_ptr<HdiOutput>& output, bool connected)
 {
     if (mainThreadHandler_ == nullptr) {
         LOGI("In main thread, call OnHotPlug directly");
@@ -349,7 +342,7 @@ void HelloComposer::OnHotPlugEvent(std::shared_ptr<HdiOutput> &output, bool conn
     }
 }
 
-void HelloComposer::OnHotPlug(std::shared_ptr<HdiOutput> &output, bool connected)
+void HelloComposer::OnHotPlug(std::shared_ptr<HdiOutput>& output, bool connected)
 {
     /*
      * Currently, IPC communication cannot be nested. Therefore, Vblank registration can be
@@ -431,28 +424,28 @@ void HelloComposer::RemoveOffScreenData(uint32_t offScreenId)
 }
 
 namespace {
-void DrawFrameBufferData(void *image, uint32_t width, uint32_t height)
+void DrawFrameBufferData(void* image, uint32_t width, uint32_t height)
 {
     static uint32_t value = 0x00;
     value++;
 
-    uint32_t *pixel = static_cast<uint32_t *>(image);
+    uint32_t* pixel = static_cast<uint32_t*>(image);
     for (uint32_t x = 0; x < width; x++) {
-        for (uint32_t y = 0;  y < height; y++) {
+        for (uint32_t y = 0; y < height; y++) {
             *pixel++ = value;
         }
     }
 }
-}
+} // namespace
 
-void HelloComposer::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam &param)
+void HelloComposer::DoPrepareCompleted(sptr<Surface> surface, const struct PrepareCompleteParam& param)
 {
     uint32_t screenId = curOutput_->GetScreenId();
     uint32_t displayWidth = displayWidthsMap_[screenId];
     uint32_t displayHeight = displayHeightsMap_[screenId];
 
     BufferRequestConfig requestConfig = {
-        .width = displayWidth,  // need display width
+        .width = displayWidth,   // need display width
         .height = displayHeight, // need display height
         .strideAlignment = 0x8,
         .format = GRAPHIC_PIXEL_FMT_BGRA_8888,
@@ -472,17 +465,17 @@ void HelloComposer::DoPrepareCompleted(sptr<Surface> surface, const struct Prepa
     tempFence->Wait(100); // 100 ms
 
     bool hasClient = false;
-    const std::vector<LayerInfoPtr> &layers = param.layers;
-    for (const LayerInfoPtr &layer : layers) {
+    const std::vector<LayerInfoPtr>& layers = param.layers;
+    for (const LayerInfoPtr& layer : layers) {
         if (layer->GetCompositionType() == GraphicCompositionType::GRAPHIC_COMPOSITION_CLIENT) {
             hasClient = true;
         }
     }
 
-    auto addr = static_cast<uint8_t *>(fbBuffer->GetVirAddr());
+    auto addr = static_cast<uint8_t*>(fbBuffer->GetVirAddr());
     if (hasClient) {
-        DrawFrameBufferData(addr, static_cast<uint32_t>(fbBuffer->GetWidth()),
-            static_cast<uint32_t>(fbBuffer->GetHeight()));
+        DrawFrameBufferData(
+            addr, static_cast<uint32_t>(fbBuffer->GetWidth()), static_cast<uint32_t>(fbBuffer->GetHeight()));
     } else {
         int32_t memsetRet = memset_s(addr, fbBuffer->GetSize(), 0, fbBuffer->GetSize());
         if (memsetRet != 0) {
@@ -490,12 +483,10 @@ void HelloComposer::DoPrepareCompleted(sptr<Surface> surface, const struct Prepa
         }
     }
 
-    BufferFlushConfig flushConfig = {
-        .damage = {
-            .w = displayWidth,
-            .h = displayHeight,
-        }
-    };
+    BufferFlushConfig flushConfig = { .damage = {
+                                          .w = displayWidth,
+                                          .h = displayHeight,
+                                      } };
 
     /*
      * if use GPU produce data, flush with gpu fence

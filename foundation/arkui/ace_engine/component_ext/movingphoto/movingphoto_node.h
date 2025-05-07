@@ -17,6 +17,7 @@
 #define COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_NODE_H
 
 #include "movingphoto_pattern.h"
+
 #include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {

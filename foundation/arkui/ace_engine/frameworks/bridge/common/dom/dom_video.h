@@ -37,8 +37,7 @@ public:
         return videoChild_;
     }
 
-    RefPtr<Component> FireFullscreen(
-        bool isFullScreen, const WeakPtr<Player>& player, const WeakPtr<Texture>& texture);
+    RefPtr<Component> FireFullscreen(bool isFullScreen, const WeakPtr<Player>& player, const WeakPtr<Texture>& texture);
 
     bool OnFullScreen() const
     {

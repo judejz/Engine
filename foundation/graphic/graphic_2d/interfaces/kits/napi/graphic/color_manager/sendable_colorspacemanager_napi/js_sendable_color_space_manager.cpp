@@ -24,7 +24,7 @@
 namespace {
 constexpr size_t ARGC_ONE = 1;
 constexpr size_t PRIMARIES_PARAMS_NUM = 8;
-}
+} // namespace
 namespace OHOS {
 namespace ColorManager {
 
@@ -43,19 +43,18 @@ bool CheckColorSpaceTypeRange(napi_env env, const ApiColorSpaceType csType)
 {
     if (csType >= ApiColorSpaceType::TYPE_END) {
         CMLOGE("[NAPI]ColorSpaceType is invalid: %{public}u", csType);
-        napi_throw(env,
-            CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-            "BusinessError 401: Parameter error, csType value is out of range."));
+        napi_throw(
+            env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                     "BusinessError 401: Parameter error, csType value is out of range."));
         return false;
     }
     if (csType == ApiColorSpaceType::UNKNOWN || csType == ApiColorSpaceType::CUSTOM) {
         CMLOGE("[NAPI]ColorSpaceType is invalid: %{public}u", csType);
         std::string errMsg = "Parameter value is abnormal. Cannot create color"
-            " manager object using ApiColorSpaceType " +
-            std::to_string(static_cast<int32_t>(ApiColorSpaceType::CUSTOM));
-        napi_throw(env,
-            CreateJsError(env, static_cast<int>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_ENUM_USAGE)),
-            errMsg));
+                             " manager object using ApiColorSpaceType " +
+                             std::to_string(static_cast<int32_t>(ApiColorSpaceType::CUSTOM));
+        napi_throw(env, CreateJsError(env,
+                            static_cast<int>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_ENUM_USAGE)), errMsg));
         return false;
     }
     return true;
@@ -73,7 +72,7 @@ napi_value JsSendableColorSpaceManager::OnCreateColorSpace(napi_env env, napi_ca
     ApiColorSpaceType csType = ApiColorSpaceType::UNKNOWN;
     napi_value object = nullptr;
     NAPI_CALL_WITH_ERRCODE_DEFAULT(env, napi_get_undefined(env, &object));
-    
+
     if (ConvertFromJsValue(env, argvArr[0], csType)) {
         if (!CheckColorSpaceTypeRange(env, csType)) {
             return object;
@@ -81,24 +80,25 @@ napi_value JsSendableColorSpaceManager::OnCreateColorSpace(napi_env env, napi_ca
         colorSpace = std::make_shared<ColorSpace>(JS_TO_NATIVE_COLOR_SPACE_NAME_MAP.at(csType));
     } else {
         if (argvSize == ARGC_ONE) {
-            napi_throw(env,
-                CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-                "BusinessError 401: Parameter error, the type of info must be ApiColorSpaceType"));
+            napi_throw(
+                env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                         "BusinessError 401: Parameter error, the type of info must be ApiColorSpaceType"));
             return object;
         }
         ColorSpacePrimaries primaries;
         double gamma = 0.0;
         napi_value nativePrimaries = argvArr[0];
         if (!ParseColorSpacePrimaries(env, nativePrimaries, primaries)) {
-            napi_throw(env,
-                CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-                "BusinessError 401: Parameter error, the first parameter cannot be convert to ColorSpacePrimaries."));
+            napi_throw(
+                env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
+                         "BusinessError 401: Parameter error, the first parameter cannot be convert to "
+                         "ColorSpacePrimaries."));
             return object;
         }
         if (!ConvertFromJsValue(env, argvArr[1], gamma)) {
             napi_throw(env,
                 CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_INVALID_PARAM)),
-                "BusinessError 401: Parameter error, the second parameter cannot be convert to gamma(float)."));
+                    "BusinessError 401: Parameter error, the second parameter cannot be convert to gamma(float)."));
             return object;
         }
         colorSpace = std::make_shared<ColorSpace>(primaries, static_cast<float>(gamma));
@@ -108,10 +108,9 @@ napi_value JsSendableColorSpaceManager::OnCreateColorSpace(napi_env env, napi_ca
         CMLOGI("[NAPI]OnCreateColorSpace CreateJsColorSpaceObject is called");
         return CreateJsSendableColorSpaceObject(env, colorSpace);
     }
-    napi_throw(env,
-        CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_NULLPTR)),
-        "Parameter value is abnormal. Fail to create JsColorSpaceObject with input parameter(s)."));
-    
+    napi_throw(env, CreateJsError(env, static_cast<int32_t>(JS_TO_ERROR_CODE_MAP.at(CMError::CM_ERROR_NULLPTR)),
+                        "Parameter value is abnormal. Fail to create JsColorSpaceObject with input parameter(s)."));
+
     return object;
 }
 
@@ -163,13 +162,13 @@ napi_value JsSendableColorSpaceManagerInit(napi_env env, napi_value exportObj)
     }
 
     std::unique_ptr<JsSendableColorSpaceManager> jsColorSpaceManager = std::make_unique<JsSendableColorSpaceManager>();
-    NAPI_CALL_DEFAULT(napi_wrap(env, exportObj, jsColorSpaceManager.release(),
-        JsSendableColorSpaceManager::Finalizer, nullptr, nullptr));
-    if (BindNativeFunction(env, exportObj, "create", nullptr,
-        JsSendableColorSpaceManager::CreateSendableColorSpace) != napi_ok) {
+    NAPI_CALL_DEFAULT(napi_wrap(
+        env, exportObj, jsColorSpaceManager.release(), JsSendableColorSpaceManager::Finalizer, nullptr, nullptr));
+    if (BindNativeFunction(env, exportObj, "create", nullptr, JsSendableColorSpaceManager::CreateSendableColorSpace) !=
+        napi_ok) {
         return nullptr;
     }
     return exportObj;
 }
-}  // namespace ColorManager
-}  // namespace OHOS
+} // namespace ColorManager
+} // namespace OHOS

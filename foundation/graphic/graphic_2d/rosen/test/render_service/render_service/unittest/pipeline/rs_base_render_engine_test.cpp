@@ -14,10 +14,11 @@
  */
 
 #include "gtest/gtest.h"
-#include "pipeline/rs_base_render_engine.h"
-#include "pipeline/rs_render_engine.h"
 #include "recording/recording_canvas.h"
 #include "rs_test_util.h"
+
+#include "pipeline/rs_base_render_engine.h"
+#include "pipeline/rs_render_engine.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -244,4 +245,4 @@ HWTEST(RSBaseRenderEngineUnitTest, ConvertColorGamutToDrawingColorSpace, TestSiz
     ASSERT_EQ(colorSpace, nullptr);
 }
 #endif
-}
+} // namespace OHOS::Rosen

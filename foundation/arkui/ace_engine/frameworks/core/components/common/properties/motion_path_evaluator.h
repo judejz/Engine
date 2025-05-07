@@ -103,7 +103,8 @@ private:
 class DoubleEvaluator final : public Evaluator<double> {
 public:
     DoubleEvaluator(const RefPtr<MotionPathEvaluator>& evaluator, bool isXAxis)
-        : motionPathEvaluator_(evaluator), isXAxis_(isXAxis) {}
+        : motionPathEvaluator_(evaluator), isXAxis_(isXAxis)
+    {}
     ~DoubleEvaluator() override = default;
 
     double Evaluate(const double& start, const double& end, float fraction) override;
@@ -140,7 +141,8 @@ private:
 class TransformOperationsEvaluator final : public Evaluator<TransformOperations> {
 public:
     explicit TransformOperationsEvaluator(const RefPtr<MotionPathEvaluator>& evaluator)
-        : motionPathEvaluator_(evaluator) {}
+        : motionPathEvaluator_(evaluator)
+    {}
     ~TransformOperationsEvaluator() override = default;
 
     TransformOperations Evaluate(

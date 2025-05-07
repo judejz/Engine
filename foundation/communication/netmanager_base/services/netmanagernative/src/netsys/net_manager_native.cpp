@@ -23,8 +23,8 @@
 #include "network_permission.h"
 #include "route_manager.h"
 #include "traffic_manager.h"
-#include "vpn_manager.h"
 #include "vnic_manager.h"
+#include "vpn_manager.h"
 
 using namespace OHOS::NetManagerStandard::CommonUtils;
 
@@ -520,8 +520,7 @@ void NetManagerNative::GetDumpInfo(std::string &infos)
     dnsManager_->GetDumpInfo(infos);
 }
 
-int32_t NetManagerNative::AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetManagerNative::AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     if (interfaceManager_ == nullptr) {
         NETNATIVE_LOGE("interfaceManager_ is nullptr");
@@ -531,8 +530,7 @@ int32_t NetManagerNative::AddStaticArp(const std::string &ipAddr, const std::str
     return interfaceManager_->AddStaticArp(ipAddr, macAddr, ifName);
 }
 
-int32_t NetManagerNative::DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                       const std::string &ifName)
+int32_t NetManagerNative::DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName)
 {
     if (interfaceManager_ == nullptr) {
         NETNATIVE_LOGE("interfaceManager_ is nullptr");

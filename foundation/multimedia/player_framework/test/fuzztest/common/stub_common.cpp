@@ -18,25 +18,27 @@
 
 namespace OHOS {
 namespace Media {
-sptr<IRemoteObject> MediaServiceProxyFuzzer::GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-    const sptr<IRemoteObject> &listener)
-{
-    MessageParcel data;
-    MessageParcel reply;
-    MessageOption option;
+sptr<IRemoteObject> MediaServiceProxyFuzzer::GetSubSystemAbility(
+    IStandardMediaService::MediaSystemAbility subSystemId,
+    const sptr<IRemoteObject> &listener) {
+  MessageParcel data;
+  MessageParcel reply;
+  MessageOption option;
 
-    bool token = data.WriteInterfaceToken(MediaServiceProxyFuzzer::GetDescriptor());
-    if (!token) {
-        std::cout << "Failed to write descriptor!" << std::endl;
-        return nullptr;
-    }
-    (void)data.WriteInt32(static_cast<int32_t>(subSystemId));
-    (void)data.WriteRemoteObject(listener);
-    if (Remote()->SendRequest(MediaServiceMsg::GET_SUBSYSTEM, data, reply, option) != 0) {
-        std::cout << "Failed to SendRequest" << std::endl;
-        return nullptr;
-    }
-    return reply.ReadRemoteObject();
+  bool token =
+      data.WriteInterfaceToken(MediaServiceProxyFuzzer::GetDescriptor());
+  if (!token) {
+    std::cout << "Failed to write descriptor!" << std::endl;
+    return nullptr;
+  }
+  (void)data.WriteInt32(static_cast<int32_t>(subSystemId));
+  (void)data.WriteRemoteObject(listener);
+  if (Remote()->SendRequest(MediaServiceMsg::GET_SUBSYSTEM, data, reply,
+                            option) != 0) {
+    std::cout << "Failed to SendRequest" << std::endl;
+    return nullptr;
+  }
+  return reply.ReadRemoteObject();
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

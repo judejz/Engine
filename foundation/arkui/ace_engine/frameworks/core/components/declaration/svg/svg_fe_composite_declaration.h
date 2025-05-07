@@ -20,15 +20,7 @@
 
 namespace OHOS::Ace {
 
-enum class FeOperatorType {
-    FE_ARITHMETIC,
-    FE_ATOP,
-    FE_IN,
-    FE_LIGHTER,
-    FE_OUT,
-    FE_OVER,
-    FE_XOR
-};
+enum class FeOperatorType { FE_ARITHMETIC, FE_ATOP, FE_IN, FE_LIGHTER, FE_OUT, FE_OVER, FE_XOR };
 
 struct SvgFeCompositeAttribute : SvgFeAttribute {
     FeIn in2;

@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
+
 #include <string>
 
 #include "base/geometry/dimension.h"
@@ -26,8 +27,8 @@
 #include "core/common/manager_interface.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/pattern/navigation/nav_bar_layout_property.h"
-#include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
+#include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_model_data.h"
 #include "core/components_ng/pattern/navigation/title_bar_pattern.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
@@ -163,7 +164,6 @@ void NavigationPattern::OnDetachFromFrameNode(FrameNode* frameNode)
     pipeline->RemoveWindowSizeChangeCallback(id);
 }
 
-
 void NavigationPattern::DoNavbarHideAnimation(const RefPtr<NavigationGroupNode>& hostNode)
 {
     AnimationOption option;
@@ -217,8 +217,7 @@ void NavigationPattern::OnModifyDone()
     if (opts) {
         TAG_LOGI(AceLogTag::ACE_NAVIGATION, "Navigation SafArea expand as %{public}s", opts->ToString().c_str());
         uint8_t ignoreExpandKeyboard = 0x11;
-        SafeAreaExpandOpts optsExceptKeyboard = { .type = opts->type & ignoreExpandKeyboard,
-            .edges = opts->edges };
+        SafeAreaExpandOpts optsExceptKeyboard = { .type = opts->type & ignoreExpandKeyboard, .edges = opts->edges };
         navBarNode->GetLayoutProperty()->UpdateSafeAreaExpandOpts(optsExceptKeyboard);
         navBarNode->MarkModifyDone();
 
@@ -265,8 +264,8 @@ void NavigationPattern::SetSystemBarStyle(const RefPtr<SystemBarStyle>& style)
         if (!topPath.has_value()) {
             break;
         }
-        auto topNavDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-            NavigationGroupNode::GetNavDestinationNode(topPath->second));
+        auto topNavDestination =
+            AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(topPath->second));
         if (topNavDestination) {
             return;
         }
@@ -325,8 +324,8 @@ bool NavigationPattern::IsTopNavDestination(const RefPtr<UINode>& node) const
     if (!topPath.has_value()) {
         return false;
     }
-    auto navDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        NavigationGroupNode::GetNavDestinationNode(topPath->second));
+    auto navDestination =
+        AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(topPath->second));
     return navDestination == node;
 }
 
@@ -404,8 +403,8 @@ void NavigationPattern::UpdateSystemBarStyleOnTopNavPathChange(
     UpdateSystemBarStyleWithTopNavPath(windowManager, newTopNavPath);
 }
 
-void NavigationPattern::UpdateSystemBarStyleWithTopNavPath(const RefPtr<WindowManager>& windowManager,
-    const std::optional<std::pair<std::string, RefPtr<UINode>>>& topNavPath)
+void NavigationPattern::UpdateSystemBarStyleWithTopNavPath(
+    const RefPtr<WindowManager>& windowManager, const std::optional<std::pair<std::string, RefPtr<UINode>>>& topNavPath)
 {
     if (ApplyTopNavPathSystemBarStyleOrRestore(windowManager, topNavPath)) {
         return;
@@ -464,15 +463,14 @@ void NavigationPattern::RegisterPageVisibilityChangeCallback()
 }
 
 bool NavigationPattern::ApplyTopNavPathSystemBarStyleOrRestore(
-    const RefPtr<WindowManager>& windowManager,
-    const std::optional<std::pair<std::string, RefPtr<UINode>>>& topNavPath)
+    const RefPtr<WindowManager>& windowManager, const std::optional<std::pair<std::string, RefPtr<UINode>>>& topNavPath)
 {
     if (!topNavPath.has_value()) {
         return false;
     }
 
-    auto topNavDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-        NavigationGroupNode::GetNavDestinationNode(topNavPath->second));
+    auto topNavDestination =
+        AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(topNavPath->second));
     if (!topNavDestination) {
         return false;
     }
@@ -535,8 +533,8 @@ void NavigationPattern::OnLanguageConfigurationUpdate()
 void NavigationPattern::SyncWithJsStackIfNeeded()
 {
     if (!needSyncWithJsStack_ || !isFinishInteractiveAnimation_) {
-        TAG_LOGI(AceLogTag::ACE_NAVIGATION,
-            "not need SyncWithJsStack, interactive animation: %{public}d", isFinishInteractiveAnimation_);
+        TAG_LOGI(AceLogTag::ACE_NAVIGATION, "not need SyncWithJsStack, interactive animation: %{public}d",
+            isFinishInteractiveAnimation_);
         return;
     }
     CHECK_NULL_VOID(navigationStack_);
@@ -568,8 +566,7 @@ void NavigationPattern::SyncWithJsStackIfNeeded()
         UpdateIsAnimation(preTopNavPath_);
         lastPreIndex_ = 0;
         if (preTopNavPath_.has_value()) {
-            lastPreIndex_ = navigationStack_->FindIndex(preTopNavPath_->first,
-            preTopNavPath_->second, true);
+            lastPreIndex_ = navigationStack_->FindIndex(preTopNavPath_->first, preTopNavPath_->second, true);
         }
         FireInterceptionEvent(true, newTopNavPath);
         if (needSyncWithJsStack_) {
@@ -611,7 +608,8 @@ void NavigationPattern::UpdateNavPathList()
             uiNode = navigationStack_->Get(pathIndex);
         }
         if (uiNode) {
-            TAG_LOGD(AceLogTag::ACE_NAVIGATION, "find in list, navigation stack reserve node, "
+            TAG_LOGD(AceLogTag::ACE_NAVIGATION,
+                "find in list, navigation stack reserve node, "
                 "old index: %{public}d, index: %{public}d, name: %{public}s.",
                 pathIndex, index, pathName.c_str());
             /**
@@ -621,8 +619,8 @@ void NavigationPattern::UpdateNavPathList()
              * then wee need to update the NavDestination's parameters.
              */
             navigationStack_->UpdatePathInfoIfNeeded(uiNode, index);
-            auto navDestinationGroupNode = AceType::DynamicCast<NavDestinationGroupNode>(
-                NavigationGroupNode::GetNavDestinationNode(uiNode));
+            auto navDestinationGroupNode =
+                AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(uiNode));
             if (navDestinationGroupNode && navDestinationGroupNode->GetCanReused()) {
                 navPathList.emplace_back(std::make_pair(pathName, uiNode));
                 continue;
@@ -630,14 +628,18 @@ void NavigationPattern::UpdateNavPathList()
         }
         uiNode = navigationStack_->GetFromCacheNode(cacheNodes, pathName);
         if (uiNode) {
-            TAG_LOGD(AceLogTag::ACE_NAVIGATION, "find in cached node, navigation stack reserve node, "
-                "index: %{public}d, name: %{public}s.", index, pathName.c_str());
+            TAG_LOGD(AceLogTag::ACE_NAVIGATION,
+                "find in cached node, navigation stack reserve node, "
+                "index: %{public}d, name: %{public}s.",
+                index, pathName.c_str());
             navPathList.emplace_back(std::make_pair(pathName, uiNode));
             navigationStack_->RemoveCacheNode(cacheNodes, pathName, uiNode);
             continue;
         }
-        TAG_LOGI(AceLogTag::ACE_NAVIGATION, "find in nowhere, navigation stack create new node, "
-            "index: %{public}d, name: %{public}s.", index, pathName.c_str());
+        TAG_LOGI(AceLogTag::ACE_NAVIGATION,
+            "find in nowhere, navigation stack create new node, "
+            "index: %{public}d, name: %{public}s.",
+            index, pathName.c_str());
         uiNode = GenerateUINodeByIndex(index);
         navPathList.emplace_back(std::make_pair(pathName, uiNode));
     }
@@ -664,9 +666,10 @@ void NavigationPattern::RefreshNavDestination()
 
     // close keyboard
 #if defined(ENABLE_STANDARD_INPUT)
-    RefPtr<FrameNode> targetNode = newTopNavPath.has_value() ? AceType::DynamicCast<FrameNode>(
-            NavigationGroupNode::GetNavDestinationNode(newTopNavPath->second)) :
-            AceType::DynamicCast<FrameNode>(hostNode->GetNavBarNode());
+    RefPtr<FrameNode> targetNode =
+        newTopNavPath.has_value()
+            ? AceType::DynamicCast<FrameNode>(NavigationGroupNode::GetNavDestinationNode(newTopNavPath->second))
+            : AceType::DynamicCast<FrameNode>(hostNode->GetNavBarNode());
     if (isChanged_ && GetIsFocusable(targetNode)) {
         InputMethodManager::GetInstance()->CloseKeyboard();
     }
@@ -683,23 +686,22 @@ void NavigationPattern::RefreshNavDestination()
     if (newTopNavPath.has_value()) {
         navDestinationName = newTopNavPath->first;
     }
-    pipeline->AddPredictTask([weak = WeakClaim(this), weakNode = WeakPtr<FrameNode>(hostNode),
-        navDestinationName](int64_t deadline, bool canUseLongPredictTask) {
-            auto navigationPattern = weak.Upgrade();
-            CHECK_NULL_VOID(navigationPattern);
-            auto navigationNode = weakNode.Upgrade();
-            CHECK_NULL_VOID(navigationNode);
-            int32_t count = 0;
-            int32_t depth = 0;
-            navigationNode->GetPageNodeCountAndDepth(&count, &depth);
-            navigationPattern->PerformanceEventReport(count, depth, navDestinationName);
-        });
+    pipeline->AddPredictTask([weak = WeakClaim(this), weakNode = WeakPtr<FrameNode>(hostNode), navDestinationName](
+                                 int64_t deadline, bool canUseLongPredictTask) {
+        auto navigationPattern = weak.Upgrade();
+        CHECK_NULL_VOID(navigationPattern);
+        auto navigationNode = weakNode.Upgrade();
+        CHECK_NULL_VOID(navigationNode);
+        int32_t count = 0;
+        int32_t depth = 0;
+        navigationNode->GetPageNodeCountAndDepth(&count, &depth);
+        navigationPattern->PerformanceEventReport(count, depth, navDestinationName);
+    });
 }
 
 void NavigationPattern::CheckTopNavPathChange(
     const std::optional<std::pair<std::string, RefPtr<UINode>>>& preTopNavPath,
-    const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath,
-    int32_t preLastStandardIndex)
+    const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopNavPath, int32_t preLastStandardIndex)
 {
     auto hostNode = AceType::DynamicCast<NavigationGroupNode>(GetHost());
     CHECK_NULL_VOID(hostNode);
@@ -895,8 +897,8 @@ void NavigationPattern::FireNavigationInner(const RefPtr<UINode>& node, bool isO
         }
         for (int32_t index = start; index < end; index++) {
             const auto& curPath = navDestinationNodes[index];
-            auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-                navigationNode->GetNavDestinationNode(curPath.second));
+            auto curDestination =
+                AceType::DynamicCast<NavDestinationGroupNode>(navigationNode->GetNavDestinationNode(curPath.second));
             if (!curDestination || !curDestination->GetLayoutProperty()) {
                 continue;
             }
@@ -909,8 +911,9 @@ void NavigationPattern::FireNavigationInner(const RefPtr<UINode>& node, bool isO
             }
             auto eventHub = curDestination->GetEventHub<NavDestinationEventHub>();
             CHECK_NULL_VOID(eventHub);
-            auto param = Recorder::EventRecorder::Get().IsPageParamRecordEnable() ?
-                navigationPattern->navigationStack_->GetRouteParam() : "";
+            auto param = Recorder::EventRecorder::Get().IsPageParamRecordEnable()
+                             ? navigationPattern->navigationStack_->GetRouteParam()
+                             : "";
             eventHub->FireOnShownEvent(navDestinationPattern->GetName(), param);
             navDestinationPattern->SetIsOnShow(true);
             NavigationPattern::FireNavigationChange(curDestination, true, false);
@@ -920,16 +923,16 @@ void NavigationPattern::FireNavigationInner(const RefPtr<UINode>& node, bool isO
     }
     for (int32_t index = end - 1; index >= 0 && index >= start; index--) {
         const auto& curPath = navDestinationNodes[index];
-        auto curDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-            navigationNode->GetNavDestinationNode(curPath.second));
+        auto curDestination =
+            AceType::DynamicCast<NavDestinationGroupNode>(navigationNode->GetNavDestinationNode(curPath.second));
         if (!curDestination || !curDestination->GetLayoutProperty()) {
             continue;
         }
         auto navDestinationPattern = curDestination->GetPattern<NavDestinationPattern>();
         CHECK_NULL_VOID(navDestinationPattern);
         auto property = curDestination->GetLayoutProperty();
-        if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE ||
-            !curDestination->IsActive() || navDestinationPattern->GetIsOnShow() == isOnShow) {
+        if (property->GetVisibilityValue(VisibleType::VISIBLE) != VisibleType::VISIBLE || !curDestination->IsActive() ||
+            navDestinationPattern->GetIsOnShow() == isOnShow) {
             continue;
         }
         auto eventHub = curDestination->GetEventHub<NavDestinationEventHub>();
@@ -1426,8 +1429,8 @@ bool NavigationPattern::UpdateTitleModeChangeEventHub(const RefPtr<NavigationGro
 RefPtr<UINode> NavigationPattern::GenerateUINodeByIndex(int32_t index)
 {
     auto node = navigationStack_->CreateNodeByIndex(index, parentNode_);
-    auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(
-        NavigationGroupNode::GetNavDestinationNode(node));
+    auto navDestinationNode =
+        AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(node));
     CHECK_NULL_RETURN(navDestinationNode, node);
     // set navigation id
     auto navigationNode = AceType::DynamicCast<NavigationGroupNode>(GetHost());
@@ -1672,8 +1675,8 @@ void NavigationPattern::AddDividerHotZoneRect()
     dividerGestureHub->SetResponseRegion(responseRegion);
 }
 
-void NavigationPattern::NotifyDialogChange(NavDestinationLifecycle lifecycle, bool isNavigationChanged,
-    bool isFromStandardIndex)
+void NavigationPattern::NotifyDialogChange(
+    NavDestinationLifecycle lifecycle, bool isNavigationChanged, bool isFromStandardIndex)
 {
     auto hostNode = AceType::DynamicCast<NavigationGroupNode>(GetHost());
     const auto& navDestinationNodes = navigationStack_->GetAllNavDestinationNodes();
@@ -1735,9 +1738,9 @@ bool NavigationPattern::TriggerCustomAnimation(const RefPtr<NavDestinationGroupN
     PerfMonitor::GetPerfMonitor()->Start(PerfConstants::ABILITY_OR_PAGE_SWITCH, PerfActionType::LAST_UP, "");
     if (navigationTransition.interactive) {
         auto finishCallback = [weakNavigation = WeakClaim(this),
-                                        weakPreNavDestination = WeakPtr<NavDestinationGroupNode>(preTopNavDestination),
-                                        weakNewNavDestination = WeakPtr<NavDestinationGroupNode>(newTopNavDestination),
-                                        isPopPage, proxy]() {
+                                  weakPreNavDestination = WeakPtr<NavDestinationGroupNode>(preTopNavDestination),
+                                  weakNewNavDestination = WeakPtr<NavDestinationGroupNode>(newTopNavDestination),
+                                  isPopPage, proxy]() {
             TAG_LOGI(AceLogTag::ACE_NAVIGATION, "interactive animation is finish: %{public}d", proxy->GetIsSuccess());
             if (proxy == nullptr || !proxy->GetInteractive()) {
                 return;
@@ -1765,8 +1768,8 @@ bool NavigationPattern::TriggerCustomAnimation(const RefPtr<NavDestinationGroupN
         auto navigationManager = pipelineContext->GetNavigationManager();
         CHECK_NULL_RETURN(navigationManager, false);
         navigationManager->SetInteractive(hostNode->GetId());
-        proxy->SetInteractiveAnimation(AnimationUtils::CreateInteractiveAnimation(
-            nullptr, finishCallback), finishCallback);
+        proxy->SetInteractiveAnimation(
+            AnimationUtils::CreateInteractiveAnimation(nullptr, finishCallback), finishCallback);
         navigationTransition.transition(proxy);
         isFinishInteractiveAnimation_ = false;
         navigationManager->FinishInteractiveAnimation();
@@ -1934,8 +1937,8 @@ NavigationTransition NavigationPattern::ExecuteTransition(const RefPtr<NavDestin
     return onTransition_(preInfo, topInfo, operation);
 }
 
-void NavigationPattern::UpdatePreNavDesZIndex(const RefPtr<FrameNode> &preTopNavDestination,
-    const RefPtr<FrameNode> &newTopNavDestination, int32_t preLastStandardIndex)
+void NavigationPattern::UpdatePreNavDesZIndex(const RefPtr<FrameNode>& preTopNavDestination,
+    const RefPtr<FrameNode>& newTopNavDestination, int32_t preLastStandardIndex)
 {
     auto replaceVal = navigationStack_->GetReplaceValue();
     if (replaceVal != 0 && preTopNavDestination && newTopNavDestination) {
@@ -2114,8 +2117,8 @@ void NavigationPattern::RemoveFromDumpManager()
     }
 }
 
-void NavigationPattern::FireInterceptionEvent(bool isBefore,
-    const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopPath)
+void NavigationPattern::FireInterceptionEvent(
+    bool isBefore, const std::optional<std::pair<std::string, RefPtr<UINode>>>& newTopPath)
 {
     auto hostNode = AceType::DynamicCast<NavigationGroupNode>(GetHost());
     RefPtr<NavDestinationContext> to;
@@ -2135,12 +2138,12 @@ void NavigationPattern::FireInterceptionEvent(bool isBefore,
     }
     auto layoutProperty = hostNode->GetLayoutProperty<NavigationLayoutProperty>();
     // mode is split and stack size is one,don't need to do animation.
-    if ((layoutProperty->GetUsrNavigationModeValue(NavigationMode::AUTO) == NavigationMode::SPLIT
-        || navigationMode_ == NavigationMode::SPLIT) && !preContext_) {
+    if ((layoutProperty->GetUsrNavigationModeValue(NavigationMode::AUTO) == NavigationMode::SPLIT ||
+            navigationMode_ == NavigationMode::SPLIT) &&
+        !preContext_) {
         isAnimated_ = false;
     }
-    navigationStack_->FireNavigationInterception(isBefore, preContext_, to, operation,
-        isAnimated_);
+    navigationStack_->FireNavigationInterception(isBefore, preContext_, to, operation, isAnimated_);
 
     if (!isBefore) {
         NotifyNavDestinationSwitch(preContext_, to, operation);
@@ -2167,8 +2170,8 @@ void NavigationPattern::UpdateIsAnimation(const std::optional<std::pair<std::str
     }
     auto topNode = navigationStack_->Get();
     if (topNode) {
-        auto newTopDestination = AceType::DynamicCast<NavDestinationGroupNode>(
-            NavigationGroupNode::GetNavDestinationNode(topNode));
+        auto newTopDestination =
+            AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(topNode));
         if (newTopDestination) {
             isDialog = isDialog || (newTopDestination->GetNavDestinationMode() == NavDestinationMode::DIALOG);
         }
@@ -2180,12 +2183,11 @@ void NavigationPattern::UpdateIsAnimation(const std::optional<std::pair<std::str
     isAnimated_ = isCustomAnimation_;
 }
 
-void NavigationPattern::NotifyNavDestinationSwitch(const RefPtr<NavDestinationContext>& from,
-    const RefPtr<NavDestinationContext>& to, NavigationOperation operation)
+void NavigationPattern::NotifyNavDestinationSwitch(
+    const RefPtr<NavDestinationContext>& from, const RefPtr<NavDestinationContext>& to, NavigationOperation operation)
 {
     auto host = GetHost();
-    auto NavdestinationSwitchFunc =
-        UIObserverHandler::GetInstance().GetHandleNavDestinationSwitchFunc();
+    auto NavdestinationSwitchFunc = UIObserverHandler::GetInstance().GetHandleNavDestinationSwitchFunc();
     if (!host || !NavdestinationSwitchFunc) {
         return;
     }
@@ -2195,13 +2197,11 @@ void NavigationPattern::NotifyNavDestinationSwitch(const RefPtr<NavDestinationCo
     std::optional<NavDestinationInfo> toInfo;
     BuildNavDestinationInfoFromContext(navigationId, NavDestinationState::ON_HIDDEN, from, true, fromInfo);
     BuildNavDestinationInfoFromContext(navigationId, NavDestinationState::ON_SHOWN, to, false, toInfo);
-    UIObserverHandler::GetInstance().NotifyNavDestinationSwitch(
-        std::move(fromInfo), std::move(toInfo), operation);
+    UIObserverHandler::GetInstance().NotifyNavDestinationSwitch(std::move(fromInfo), std::move(toInfo), operation);
 }
 
 void NavigationPattern::StartTransition(const RefPtr<NavDestinationGroupNode>& preDestination,
-    const RefPtr<NavDestinationGroupNode>& topDestination,
-    bool isAnimated, bool isPopPage, bool isNeedVisible)
+    const RefPtr<NavDestinationGroupNode>& topDestination, bool isAnimated, bool isPopPage, bool isNeedVisible)
 {
     std::string fromPathInfo;
     std::string toPathInfo;
@@ -2238,8 +2238,8 @@ void NavigationPattern::StartTransition(const RefPtr<NavDestinationGroupNode>& p
         auto navBarNode = AceType::DynamicCast<FrameNode>(hostNode->GetNavBarNode());
         ProcessAutoSave(navBarNode);
     }
-    if (isPopPage || (preDestination &&
-        (hostNode->GetLastStandardIndex() > preDestination->GetIndex() || preDestination->NeedRemoveInPush()))) {
+    if (isPopPage || (preDestination && (hostNode->GetLastStandardIndex() > preDestination->GetIndex() ||
+                                            preDestination->NeedRemoveInPush()))) {
         NotifyDestinationLifecycle(preDestination, NavDestinationLifecycle::ON_WILL_HIDE);
     }
     hostNode->FireHideNodeChange(NavDestinationLifecycle::ON_WILL_HIDE);
@@ -2255,17 +2255,17 @@ void NavigationPattern::StartTransition(const RefPtr<NavDestinationGroupNode>& p
         TransitionWithOutAnimation(preDestination, topDestination, isPopPage, isNeedVisible);
         return;
     }
-    pipeline->AddAfterLayoutTask([weakNavigation = WeakClaim(this),
-        weakPreDestination = WeakPtr<NavDestinationGroupNode>(preDestination),
-        weakTopDestination = WeakPtr<NavDestinationGroupNode>(topDestination),
-        isPopPage, isAnimated, isNeedVisible]() {
-        auto navigationPattern = AceType::DynamicCast<NavigationPattern>(weakNavigation.Upgrade());
-        CHECK_NULL_VOID(navigationPattern);
-        auto preDestination = weakPreDestination.Upgrade();
-        auto topDestination = weakTopDestination.Upgrade();
-        navigationPattern->FireShowAndHideLifecycle(preDestination, topDestination, isPopPage, true);
-        navigationPattern->TransitionWithAnimation(preDestination, topDestination, isPopPage, isNeedVisible);
-    });
+    pipeline->AddAfterLayoutTask(
+        [weakNavigation = WeakClaim(this), weakPreDestination = WeakPtr<NavDestinationGroupNode>(preDestination),
+            weakTopDestination = WeakPtr<NavDestinationGroupNode>(topDestination), isPopPage, isAnimated,
+            isNeedVisible]() {
+            auto navigationPattern = AceType::DynamicCast<NavigationPattern>(weakNavigation.Upgrade());
+            CHECK_NULL_VOID(navigationPattern);
+            auto preDestination = weakPreDestination.Upgrade();
+            auto topDestination = weakTopDestination.Upgrade();
+            navigationPattern->FireShowAndHideLifecycle(preDestination, topDestination, isPopPage, true);
+            navigationPattern->TransitionWithAnimation(preDestination, topDestination, isPopPage, isNeedVisible);
+        });
 }
 
 void NavigationPattern::ProcessAutoSave(const RefPtr<FrameNode>& node)
@@ -2279,8 +2279,7 @@ void NavigationPattern::ProcessAutoSave(const RefPtr<FrameNode>& node)
     container->RequestAutoSave(node);
 }
 
-void NavigationPattern::NotifyDestinationLifecycle(const RefPtr<UINode>& uiNode,
-    NavDestinationLifecycle lifecycle)
+void NavigationPattern::NotifyDestinationLifecycle(const RefPtr<UINode>& uiNode, NavDestinationLifecycle lifecycle)
 {
     auto curDestination =
         AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(uiNode));
@@ -2293,10 +2292,10 @@ void NavigationPattern::NotifyDestinationLifecycle(const RefPtr<UINode>& uiNode,
         return;
     }
     auto navDestinationPattern = curDestination->GetPattern<NavDestinationPattern>();
-    if ((navDestinationPattern->GetIsOnShow() && (lifecycle == NavDestinationLifecycle::ON_SHOW ||
-            lifecycle == NavDestinationLifecycle::ON_WILL_SHOW)) ||
-        (!navDestinationPattern->GetIsOnShow() && (lifecycle == NavDestinationLifecycle::ON_HIDE ||
-            lifecycle == NavDestinationLifecycle::ON_WILL_HIDE))) {
+    if ((navDestinationPattern->GetIsOnShow() &&
+            (lifecycle == NavDestinationLifecycle::ON_SHOW || lifecycle == NavDestinationLifecycle::ON_WILL_SHOW)) ||
+        (!navDestinationPattern->GetIsOnShow() &&
+            (lifecycle == NavDestinationLifecycle::ON_HIDE || lifecycle == NavDestinationLifecycle::ON_WILL_HIDE))) {
         return;
     }
     if (lifecycle == NavDestinationLifecycle::ON_WILL_SHOW) {
@@ -2365,7 +2364,7 @@ void NavigationPattern::FireShowAndHideLifecycle(const RefPtr<NavDestinationGrou
     FireInterceptionEvent(false, navigationStack_->GetTopNavPath());
 }
 
-void NavigationPattern::OnWindowSizeChanged(int32_t  /*width*/, int32_t  /*height*/, WindowSizeChangeReason type)
+void NavigationPattern::OnWindowSizeChanged(int32_t /*width*/, int32_t /*height*/, WindowSizeChangeReason type)
 {
     if (WindowSizeChangeReason::ROTATION == type) {
         auto hostNode = AceType::DynamicCast<NavigationGroupNode>(GetHost());
@@ -2432,8 +2431,7 @@ void NavigationPattern::RefreshFocusToDestination()
 }
 
 void NavigationPattern::RecoveryToLastStack(
-    const RefPtr<NavDestinationGroupNode>& preTopDestination,
-    const RefPtr<NavDestinationGroupNode>& newTopDestination)
+    const RefPtr<NavDestinationGroupNode>& preTopDestination, const RefPtr<NavDestinationGroupNode>& newTopDestination)
 {
     if (preTopDestination) {
         preTopDestination->SetIsOnAnimation(false);
@@ -2454,8 +2452,8 @@ void NavigationPattern::RecoveryToLastStack(
         if (!childNode.second) {
             continue;
         }
-        auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(
-            NavigationGroupNode::GetNavDestinationNode(childNode.second));
+        auto navDestinationNode =
+            AceType::DynamicCast<NavDestinationGroupNode>(NavigationGroupNode::GetNavDestinationNode(childNode.second));
         if (!navDestinationNode) {
             continue;
         }
@@ -2482,9 +2480,8 @@ void NavigationPattern::RecoveryToLastStack(
 }
 
 bool NavigationPattern::ExecuteAddAnimation(const RefPtr<NavDestinationGroupNode>& preTopNavDestination,
-    const RefPtr<NavDestinationGroupNode>& newTopNavDestination,
-    bool isPopPage, const RefPtr<NavigationTransitionProxy>& proxy,
-    NavigationTransition navigationTransition)
+    const RefPtr<NavDestinationGroupNode>& newTopNavDestination, bool isPopPage,
+    const RefPtr<NavigationTransitionProxy>& proxy, NavigationTransition navigationTransition)
 {
     // custom animation return undefined,finish this transition
     if (!navigationTransition.isValid) {
@@ -2501,25 +2498,25 @@ bool NavigationPattern::ExecuteAddAnimation(const RefPtr<NavDestinationGroupNode
     proxy->SetInteractive(navigationTransition.interactive);
     // set on transition end callback
     proxy->SetEndCallback(std::move(navigationTransition.endCallback));
-    proxy->SetFinishTransitionEvent([weakNavigation = WeakClaim(this),
-                                        weakPreNavDestination = WeakPtr<NavDestinationGroupNode>(preTopNavDestination),
-                                        weakNewNavDestination = WeakPtr<NavDestinationGroupNode>(newTopNavDestination),
-                                        isPopPage, proxy]() {
-        // to avoid call finishTransition many times
-        if (proxy == nullptr) {
-            TAG_LOGW(AceLogTag::ACE_NAVIGATION, "custom animation proxy is empty or is finished");
-            return;
-        }
-        auto pattern = weakNavigation.Upgrade();
-        CHECK_NULL_VOID(pattern);
-        auto preDestination = weakPreNavDestination.Upgrade();
-        auto topDestination = weakNewNavDestination.Upgrade();
-        TAG_LOGI(AceLogTag::ACE_NAVIGATION, "custom animation finish end");
-        proxy->SetIsFinished(true);
-        // update pre navigation stack
-        pattern->GetNavigationStack()->ClearRecoveryList();
-        pattern->OnCustomAnimationFinish(preDestination, topDestination, isPopPage);
-    });
+    proxy->SetFinishTransitionEvent(
+        [weakNavigation = WeakClaim(this),
+            weakPreNavDestination = WeakPtr<NavDestinationGroupNode>(preTopNavDestination),
+            weakNewNavDestination = WeakPtr<NavDestinationGroupNode>(newTopNavDestination), isPopPage, proxy]() {
+            // to avoid call finishTransition many times
+            if (proxy == nullptr) {
+                TAG_LOGW(AceLogTag::ACE_NAVIGATION, "custom animation proxy is empty or is finished");
+                return;
+            }
+            auto pattern = weakNavigation.Upgrade();
+            CHECK_NULL_VOID(pattern);
+            auto preDestination = weakPreNavDestination.Upgrade();
+            auto topDestination = weakNewNavDestination.Upgrade();
+            TAG_LOGI(AceLogTag::ACE_NAVIGATION, "custom animation finish end");
+            proxy->SetIsFinished(true);
+            // update pre navigation stack
+            pattern->GetNavigationStack()->ClearRecoveryList();
+            pattern->OnCustomAnimationFinish(preDestination, topDestination, isPopPage);
+        });
     // add timeout callback
     auto timeout = navigationTransition.timeout;
     auto pipeline = GetHost()->GetContext();

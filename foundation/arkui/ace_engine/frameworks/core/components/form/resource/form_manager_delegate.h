@@ -55,8 +55,8 @@ public:
     using OnGetRectRelativeToWindowCallback = std::function<void(int32_t&, int32_t&)>;
     using OnFormErrorCallback = std::function<void(const std::string&, const std::string&)>;
     using OnFormUninstallCallback = std::function<void(int64_t)>;
-    using OnFormSurfaceNodeCallback = std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&,
-        const AAFwk::Want&)>;
+    using OnFormSurfaceNodeCallback =
+        std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&, const AAFwk::Want&)>;
     using OnFormSurfaceChangeCallback = std::function<void(float width, float height, float borderWidth)>;
     using OnFormSurfaceDetachCallback = std::function<void()>;
     using ActionEventHandle = std::function<void(const std::string&)>;
@@ -85,8 +85,8 @@ public:
     {}
 
 #if OHOS_STANDARD_SYSTEM
-    void AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info,
-        const AppExecFwk::FormInfo& formInfo);
+    void AddForm(
+        const WeakPtr<PipelineBase>& context, const RequestFormInfo& info, const AppExecFwk::FormInfo& formInfo);
 #else
     void AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info);
 #endif
@@ -108,17 +108,17 @@ public:
     void OnActionEventHandle(const std::string& action);
     void SetAllowUpdate(bool allowUpdate);
     void OnActionEvent(const std::string& action);
-    void DispatchPointerEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture);
+    void DispatchPointerEvent(
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture);
     void AddRenderDelegate();
     void RegisterRenderDelegateEvent();
     void OnFormError(const std::string& code, const std::string& msg);
     void OnFormLinkInfoUpdate(const std::vector<std::string>& formLinkInfos);
-    void OnGetRectRelativeToWindow(int32_t &top, int32_t &left);
+    void OnGetRectRelativeToWindow(int32_t& top, int32_t& left);
     void ReleaseRenderer();
     void SetObscured(bool isObscured);
-    void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs);
+    void OnAccessibilityTransferHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs);
     void OnAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId);
     void OnAccessibilityChildTreeDeregister();
     void OnAccessibilityDumpChildInfo(const std::vector<std::string>& params, std::vector<std::string>& info);
@@ -135,8 +135,8 @@ public:
     void ResetForm();
     void ReleaseForm();
     void NotifySurfaceChange(float width, float height, float borderWidth = 0.0);
-    static bool GetFormInfo(const std::string& bundleName, const std::string& moduleName,
-        const std::string& cardName, AppExecFwk::FormInfo& formInfo);
+    static bool GetFormInfo(const std::string& bundleName, const std::string& moduleName, const std::string& cardName,
+        AppExecFwk::FormInfo& formInfo);
     void ProcessRecycleForm();
     void ProcessEnableForm(bool enable);
 #endif

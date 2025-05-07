@@ -14,10 +14,13 @@
  */
 
 #include "rs_surface_ohos_gl.h"
-#include "platform/common/rs_log.h"
-#include "window.h"
+
 #include <hilog/log.h>
+
+#include "window.h"
+
 #include "pipeline/rs_render_thread.h"
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -47,8 +50,8 @@ RSSurfaceOhosGl::~RSSurfaceOhosGl()
     mEglSurface = EGL_NO_SURFACE;
 }
 
-std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosGl::RequestFrame(int32_t width, int32_t height,
-    uint64_t uiTimestamp, bool useAFBC, bool isProtected)
+std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosGl::RequestFrame(
+    int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC, bool isProtected)
 {
     RenderContext* context = GetRenderContext();
     if (context == nullptr) {
@@ -89,8 +92,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosGl::RequestFrame(int32_t width, int
 
     context->MakeCurrent(mEglSurface);
 
-    ROSEN_LOGD("RSSurfaceOhosGl:RequestFrame, width is %d, height is %d",
-        mWidth, mHeight);
+    ROSEN_LOGD("RSSurfaceOhosGl:RequestFrame, width is %d, height is %d", mWidth, mHeight);
 
     frame->SetRenderContext(context);
 
@@ -101,7 +103,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosGl::RequestFrame(int32_t width, int
 
 void RSSurfaceOhosGl::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
 {
-    struct timespec curTime = {0, 0};
+    struct timespec curTime = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &curTime);
     // 1000000000 is used for transfer second to nsec
     uint64_t duration = static_cast<uint64_t>(curTime.tv_sec) * 1000000000 + static_cast<uint64_t>(curTime.tv_nsec);

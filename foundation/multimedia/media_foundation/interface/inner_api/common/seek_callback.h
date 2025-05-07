@@ -23,14 +23,16 @@ namespace Media {
 
 class VideoStreamReadyCallback {
 public:
-    virtual ~VideoStreamReadyCallback() = default;
-    virtual bool IsVideoStreamDiscardable(const std::shared_ptr<AVBuffer> buffer) = 0;
+  virtual ~VideoStreamReadyCallback() = default;
+  virtual bool
+  IsVideoStreamDiscardable(const std::shared_ptr<AVBuffer> buffer) = 0;
 };
 
 class VideoFrameReadyCallback {
 public:
-    virtual ~VideoFrameReadyCallback() = default;
-    virtual void ConsumeVideoFrame(const std::shared_ptr<AVBuffer> buffer, uint32_t bufferIndex) = 0;
+  virtual ~VideoFrameReadyCallback() = default;
+  virtual void ConsumeVideoFrame(const std::shared_ptr<AVBuffer> buffer,
+                                 uint32_t bufferIndex) = 0;
 };
 
 } // namespace Media

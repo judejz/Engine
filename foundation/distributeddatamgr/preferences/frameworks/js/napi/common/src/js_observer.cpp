@@ -16,63 +16,55 @@
 #include "js_observer.h"
 
 namespace OHOS::PreferencesJsKit {
-JSObserver::JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback, bool sendable)
-    : uvQueue_(uvQueue), sendabel_(sendable)
-{
-    napi_create_reference(uvQueue->GetEnv(), callback, 1, &callback_);
+JSObserver::JSObserver(std::shared_ptr<UvQueue> uvQueue, napi_value callback,
+                       bool sendable)
+    : uvQueue_(uvQueue), sendabel_(sendable) {
+  napi_create_reference(uvQueue->GetEnv(), callback, 1, &callback_);
 }
 
-JSObserver::~JSObserver()
-{
+JSObserver::~JSObserver() {}
+
+napi_ref JSObserver::GetCallback() { return callback_; }
+
+void JSObserver::ClearCallback() {
+  if (callback_ == nullptr) {
+    return;
+  }
+  auto uvQueue = uvQueue_.lock();
+  if (uvQueue != nullptr) {
+    napi_delete_reference(uvQueue->GetEnv(), callback_);
+    callback_ = nullptr;
+  }
 }
 
-napi_ref JSObserver::GetCallback()
-{
-    return callback_;
+napi_env JSObserver::GetEnv() {
+  auto uvQueue = uvQueue_.lock();
+  if (uvQueue != nullptr) {
+    return uvQueue->GetEnv();
+  }
+
+  return nullptr;
 }
 
-void JSObserver::ClearCallback()
-{
-    if (callback_ == nullptr) {
-        return;
-    }
-    auto uvQueue = uvQueue_.lock();
-    if (uvQueue != nullptr) {
-        napi_delete_reference(uvQueue->GetEnv(), callback_);
-        callback_ = nullptr;
-    }
+void JSObserver::AsyncCall(UvQueue::NapiArgsGenerator genArgs) {
+  if (callback_ == nullptr) {
+    return;
+  }
+  auto uvQueue = uvQueue_.lock();
+  if (uvQueue == nullptr) {
+    return;
+  }
+  uvQueue->AsyncCall(
+      [observer = shared_from_this()](napi_env env) -> napi_value {
+        // the lambda run in js main thread, so it serial run with Clear(), so
+        // we can use no lock.
+        if (observer->callback_ == nullptr) {
+          return nullptr;
+        }
+        napi_value callback = nullptr;
+        napi_get_reference_value(env, observer->callback_, &callback);
+        return callback;
+      },
+      genArgs, sendabel_);
 }
-
-
-napi_env JSObserver::GetEnv()
-{
-    auto uvQueue = uvQueue_.lock();
-    if (uvQueue != nullptr) {
-        return uvQueue->GetEnv();
-    }
-
-    return nullptr;
-}
-
-void JSObserver::AsyncCall(UvQueue::NapiArgsGenerator genArgs)
-{
-    if (callback_ == nullptr) {
-        return;
-    }
-    auto uvQueue = uvQueue_.lock();
-    if (uvQueue == nullptr) {
-        return;
-    }
-    uvQueue->AsyncCall(
-        [observer = shared_from_this()](napi_env env) -> napi_value {
-            // the lambda run in js main thread, so it serial run with Clear(), so we can use no lock.
-            if (observer->callback_ == nullptr) {
-                return nullptr;
-            }
-            napi_value callback = nullptr;
-            napi_get_reference_value(env, observer->callback_, &callback);
-            return callback;
-        },
-        genArgs, sendabel_);
-}
-} // namespace OHOS::DistributedKVStore
+} // namespace OHOS::PreferencesJsKit

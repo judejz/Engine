@@ -16,8 +16,8 @@
 #ifndef HISTREAMER_PLUGIN_MANAGER_V_H
 #define HISTREAMER_PLUGIN_MANAGER_V_H
 
-#include <vector>
 #include "cached_plugin_package.h"
+#include <vector>
 
 namespace OHOS {
 namespace Media {
@@ -25,21 +25,22 @@ namespace Plugins {
 
 class PluginManagerV2 {
 public:
-    PluginManagerV2(const PluginManagerV2&) = delete;
-    PluginManagerV2 operator=(const PluginManagerV2&) = delete;
-    ~PluginManagerV2() = default;
-    static PluginManagerV2& Instance()
-    {
-        static PluginManagerV2 impl;
-        return impl;
-    }
-    std::shared_ptr<PluginBase> CreatePluginByMime(PluginType pluginType, std::string mime);
-    std::shared_ptr<PluginBase> CreatePluginByName(std::string name);
-    std::string SnifferPlugin(PluginType pluginType, std::shared_ptr<DataSource> dataSource);
+  PluginManagerV2(const PluginManagerV2 &) = delete;
+  PluginManagerV2 operator=(const PluginManagerV2 &) = delete;
+  ~PluginManagerV2() = default;
+  static PluginManagerV2 &Instance() {
+    static PluginManagerV2 impl;
+    return impl;
+  }
+  std::shared_ptr<PluginBase> CreatePluginByMime(PluginType pluginType,
+                                                 std::string mime);
+  std::shared_ptr<PluginBase> CreatePluginByName(std::string name);
+  std::string SnifferPlugin(PluginType pluginType,
+                            std::shared_ptr<DataSource> dataSource);
 
 private:
-    PluginManagerV2();
-    std::shared_ptr<CachedPluginPackage> cachedPluginPackage_;
+  PluginManagerV2();
+  std::shared_ptr<CachedPluginPackage> cachedPluginPackage_;
 };
 } // namespace Plugins
 } // namespace Media

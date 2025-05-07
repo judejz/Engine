@@ -76,8 +76,7 @@ void NavigationBarElement::BindMoreButtonClickEvent(const RefPtr<NavigationBarCo
                 morePopupOffsetX = context->GetStageRect().Width();
             }
             showMenuFunc(navigationBar->GetId(),
-                Offset(morePopupOffsetX,
-                       context->NormalizeToPx(Dimension(MENU_DEFAULT_HEIGHT, DimensionUnit::VP))));
+                Offset(morePopupOffsetX, context->NormalizeToPx(Dimension(MENU_DEFAULT_HEIGHT, DimensionUnit::VP))));
         });
     moreButton->SetClickedEventId(moreClickMarker_);
 }

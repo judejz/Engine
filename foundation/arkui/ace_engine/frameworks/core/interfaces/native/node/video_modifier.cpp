@@ -101,7 +101,7 @@ void ResetVideoMuted(ArkUINodeHandle node)
 
 void SetVideoOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if ((LessNotEqual(opacity, 0.0)) || opacity > 1) {
         opacity = 1.0f;
@@ -111,7 +111,7 @@ void SetVideoOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
 
 void ResetVideoOpacity(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetOpacity(frameNode, 1.0f);
 }
@@ -119,40 +119,18 @@ void ResetVideoOpacity(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIVideoModifier* GetVideoModifier()
 {
-    static const ArkUIVideoModifier modifier = {
-        SetAutoPlay,
-        ResetAutoPlay,
-        SetVideoObjectFit,
-        ResetVideoObjectFit,
-        SetVideoControls,
-        ResetVideoControls,
-        SetVideoLoop,
-        ResetVideoLoop,
-        SetVideoMuted,
-        ResetVideoMuted,
-        SetVideoOpacity,
-        ResetVideoOpacity
-    };
+    static const ArkUIVideoModifier modifier = { SetAutoPlay, ResetAutoPlay, SetVideoObjectFit, ResetVideoObjectFit,
+        SetVideoControls, ResetVideoControls, SetVideoLoop, ResetVideoLoop, SetVideoMuted, ResetVideoMuted,
+        SetVideoOpacity, ResetVideoOpacity };
 
     return &modifier;
 }
 
 const CJUIVideoModifier* GetCJUIVideoModifier()
 {
-    static const CJUIVideoModifier modifier = {
-        SetAutoPlay,
-        ResetAutoPlay,
-        SetVideoObjectFit,
-        ResetVideoObjectFit,
-        SetVideoControls,
-        ResetVideoControls,
-        SetVideoLoop,
-        ResetVideoLoop,
-        SetVideoMuted,
-        ResetVideoMuted,
-        SetVideoOpacity,
-        ResetVideoOpacity
-    };
+    static const CJUIVideoModifier modifier = { SetAutoPlay, ResetAutoPlay, SetVideoObjectFit, ResetVideoObjectFit,
+        SetVideoControls, ResetVideoControls, SetVideoLoop, ResetVideoLoop, SetVideoMuted, ResetVideoMuted,
+        SetVideoOpacity, ResetVideoOpacity };
 
     return &modifier;
 }

@@ -79,8 +79,8 @@ protected:
     void AnimationForItemUpdate();
 
 private:
-    void CalculateCachedRange(int32_t viewBegin, int32_t viewEnd, int32_t cachedCount, int32_t& cachedBegin,
-        int32_t& cachedEnd) override;
+    void CalculateCachedRange(
+        int32_t viewBegin, int32_t viewEnd, int32_t cachedCount, int32_t& cachedBegin, int32_t& cachedEnd) override;
     bool CalculateStartPosition(double& start);
     bool CheckNeedAnimation();
     void InitChainAnimation(int32_t nodeCount);

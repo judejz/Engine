@@ -361,7 +361,7 @@ void ThreadWatcher::RawReport(RawEventType type) const
             std::lock_guard lk(*m);
             auto engine = EngineHelper::GetEngine(instanceId_);
             message = engine ? engine->GetStacktraceMessage() : "";
-                
+
             taskExecutor->PostTask(
                 [engine, m]() mutable {
                     std::lock_guard lk(*m);
@@ -371,7 +371,7 @@ void ThreadWatcher::RawReport(RawEventType type) const
         }
         tid = taskExecutor->GetTid(type_);
     }
-    
+
     std::string threadInfo = "Blocked thread id = " + std::to_string(tid) + "\n";
     threadInfo += "JSVM instance id = " + std::to_string(instanceId_) + "\n";
     message = threadInfo + message;

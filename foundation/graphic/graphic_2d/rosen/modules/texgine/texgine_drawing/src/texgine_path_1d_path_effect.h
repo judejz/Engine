@@ -19,7 +19,6 @@
 #include <memory>
 
 #include "drawing.h"
-
 #include "texgine_path.h"
 #include "texgine_path_effect.h"
 

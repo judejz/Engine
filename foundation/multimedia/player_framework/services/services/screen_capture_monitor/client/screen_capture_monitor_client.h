@@ -22,28 +22,34 @@
 
 namespace OHOS {
 namespace Media {
-class ScreenCaptureMonitorClient : public IScreenCaptureMonitorService, public NoCopyable {
+class ScreenCaptureMonitorClient : public IScreenCaptureMonitorService,
+                                   public NoCopyable {
 public:
-    static std::shared_ptr<ScreenCaptureMonitorClient> Create(
-        const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
-    explicit ScreenCaptureMonitorClient(const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
-    ~ScreenCaptureMonitorClient();
+  static std::shared_ptr<ScreenCaptureMonitorClient>
+  Create(const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
+  explicit ScreenCaptureMonitorClient(
+      const sptr<IStandardScreenCaptureMonitorService> &ipcProxy);
+  ~ScreenCaptureMonitorClient();
 
-    int32_t IsScreenCaptureWorking() override;
-    void RegisterScreenCaptureMonitorListener(
-        sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) override;
-    void UnregisterScreenCaptureMonitorListener(
-        sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) override;
-    void MediaServerDied();
+  int32_t IsScreenCaptureWorking() override;
+  void RegisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener)
+      override;
+  void UnregisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener)
+      override;
+  void MediaServerDied();
 
 private:
-    int32_t CreateListenerObject();
-    int32_t CloseListenerObject();
-    sptr<IStandardScreenCaptureMonitorService> screenCaptureMonitorProxy_ = nullptr;
-    sptr<ScreenCaptureMonitorListenerStub> listenerStub_ = nullptr;
-    std::mutex mutex_;
-    bool listenerStubIPCExist_ = false;
-    std::set<sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener>> screenCaptureMonitorClientCallbacks_;
+  int32_t CreateListenerObject();
+  int32_t CloseListenerObject();
+  sptr<IStandardScreenCaptureMonitorService> screenCaptureMonitorProxy_ =
+      nullptr;
+  sptr<ScreenCaptureMonitorListenerStub> listenerStub_ = nullptr;
+  std::mutex mutex_;
+  bool listenerStubIPCExist_ = false;
+  std::set<sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener>>
+      screenCaptureMonitorClientCallbacks_;
 };
 } // namespace Media
 } // namespace OHOS

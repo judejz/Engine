@@ -19,16 +19,16 @@
 #include <chrono>
 #include <thread>
 
-#include "test.h"
-#include "test_common.h"
 #include "gtest/gtest.h"
 #include "napi/native_api.h"
-#include "napi/native_node_api.h"
 #include "napi/native_common.h"
+#include "napi/native_node_api.h"
 #include "securec.h"
+#include "test.h"
+#include "test_common.h"
 #include "utils/log.h"
 
-static constexpr int THREAD_PAUSE_ONE = 100 * 1000; // 100 ms
+static constexpr int THREAD_PAUSE_ONE = 100 * 1000;         // 100 ms
 static constexpr int THREAD_PAUSE_ONE_SECOND = 1000 * 1000; // 1s
 static constexpr int MAX_BUFFER_SIZE = 2;
 static constexpr int BUFFER_SIZE_FIVE = 5;
@@ -43,7 +43,7 @@ static constexpr int INT_ONE = 1;
 static constexpr int INT_TWO = 2;
 static constexpr int INT_THREE = 3;
 static constexpr int THREAD_SIZE = 5;
-static constexpr int RUN_LOOP_THREAD_SLEEP = 3; // 3s
+static constexpr int RUN_LOOP_THREAD_SLEEP = 3;  // 3s
 static constexpr int STOP_LOOP_THREAD_SLEEP = 5; // 5s
 
 class NapiBasicTest : public NativeEngineTest {
@@ -71,16 +71,18 @@ public:
         napi_get_and_clear_last_exception(env, &exception);
         napi_close_handle_scope(env, scope_);
     }
+
 private:
     napi_handle_scope scope_ = nullptr;
 };
 
-static const napi_type_tag typeTags[5] = { // 5:array element size is 5.
-    {0xdaf987b3cc62481a, 0xb745b0497f299531},
-    {0xbb7936c374084d9b, 0xa9548d0762eeedb9},
-    {0xa5ed9ce2e4c00c38, 0},
-    {0, 0},
-    {0xa5ed9ce2e4c00c34, 0xdaf987b3cc62481a},
+static const napi_type_tag typeTags[5] = {
+    // 5:array element size is 5.
+    { 0xdaf987b3cc62481a, 0xb745b0497f299531 },
+    { 0xbb7936c374084d9b, 0xa9548d0762eeedb9 },
+    { 0xa5ed9ce2e4c00c38, 0 },
+    { 0, 0 },
+    { 0xa5ed9ce2e4c00c34, 0xdaf987b3cc62481a },
 };
 
 static void* TestDetachCallback(napi_env env, void* nativeObject, void* hint)
@@ -118,8 +120,8 @@ HWTEST_F(NapiBasicTest, ToNativeBindingObjectTest001, testing::ext::TestSize.Lev
     napi_env env = (napi_env)engine_;
     napi_value object = nullptr;
     napi_create_object(env, &object);
-    napi_status status = napi_coerce_to_native_binding_object(
-        env, object, TestDetachCallback, TestAttachCallback, reinterpret_cast<void*>(object), nullptr);
+    napi_status status = napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback,
+                                                              reinterpret_cast<void*>(object), nullptr);
     ASSERT_EQ(status, napi_status::napi_ok);
 }
 
@@ -133,8 +135,8 @@ HWTEST_F(NapiBasicTest, ToNativeBindingObjectTest002, testing::ext::TestSize.Lev
     napi_env env = (napi_env)engine_;
     napi_value object = nullptr;
     napi_create_object(env, &object);
-    napi_coerce_to_native_binding_object(
-        env, object, TestDetachCallback, TestAttachCallback, reinterpret_cast<void*>(object), nullptr);
+    napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback,
+                                         reinterpret_cast<void*>(object), nullptr);
     napi_value undefined = nullptr;
     napi_get_undefined(env, &undefined);
     void* data = nullptr;
@@ -162,11 +164,11 @@ HWTEST_F(NapiBasicTest, ToNativeBindingObjectTest003, testing::ext::TestSize.Lev
     napi_env env = (napi_env)engine_;
     napi_value object = nullptr;
     napi_create_object(env, &object);
-    napi_status status = napi_coerce_to_native_binding_object(
-        env, object, TestDetachCallback, TestAttachCallback, nullptr, nullptr);
+    napi_status status =
+        napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback, nullptr, nullptr);
     ASSERT_EQ(status, napi_status::napi_invalid_arg);
-    status = napi_coerce_to_native_binding_object(
-        env, object, nullptr, nullptr, reinterpret_cast<void*>(object), nullptr);
+    status =
+        napi_coerce_to_native_binding_object(env, object, nullptr, nullptr, reinterpret_cast<void*>(object), nullptr);
     ASSERT_EQ(status, napi_status::napi_invalid_arg);
 }
 
@@ -182,8 +184,9 @@ HWTEST_F(NapiBasicTest, ToNativeBindingObjectTest004, testing::ext::TestSize.Lev
     napi_create_object(env, &object);
     napi_value hint = nullptr;
     napi_create_object(env, &hint);
-    napi_status status = napi_coerce_to_native_binding_object(env, object,
-        TestDetachCallback, TestAttachCallback, reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
+    napi_status status =
+        napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback,
+                                             reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
     ASSERT_EQ(status, napi_status::napi_ok);
     napi_value undefined = nullptr;
     napi_get_undefined(env, &undefined);
@@ -314,11 +317,11 @@ HWTEST_F(NapiBasicTest, StringTest001, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     ASSERT_CHECK_CALL(napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize));
     ASSERT_GT(bufferSize, static_cast<size_t>(0));
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     ASSERT_CHECK_CALL(napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength));
     ASSERT_STREQ(testStr, buffer);
     ASSERT_EQ(testStrLength, strLength);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -365,13 +368,13 @@ HWTEST_F(NapiBasicTest, StringTest003, testing::ext::TestSize.Level1)
     size_t copied = 0;
     ASSERT_CHECK_CALL(napi_get_value_string_utf16(env, res, nullptr, 0, &bufSize));
     ASSERT_EQ(bufSize, 6);
-    buffer = new char16_t[bufSize]{ 0 };
+    buffer = new char16_t[bufSize] { 0 };
     ASSERT_CHECK_CALL(napi_get_value_string_utf16(env, res, buffer, bufSize, &copied));
     for (size_t i = 0; i < copied; i++) {
         ASSERT_TRUE(testStr[i] == buffer[i]);
     }
     ASSERT_EQ(testStrLength - 1, copied);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -389,7 +392,7 @@ HWTEST_F(NapiBasicTest, StringTest004, testing::ext::TestSize.Level1)
     ASSERT_CHECK_CALL(napi_create_string_utf16(env, testStr, testStrLength, &result));
     ASSERT_CHECK_VALUE_TYPE(env, result, napi_string);
 
-    char16_t buffer[4]; // 4: char16_t type of array size
+    char16_t buffer[4];    // 4: char16_t type of array size
     size_t bufferSize = 4; // 4: char16_t type of array size
     size_t copied;
 
@@ -591,9 +594,7 @@ HWTEST_F(NapiBasicTest, ObjectTest003, testing::ext::TestSize.Level1)
     napi_value result = nullptr;
     napi_create_object(env, &result);
 
-    auto func = [](napi_env env, napi_callback_info info) -> napi_value {
-        return nullptr;
-    };
+    auto func = [](napi_env env, napi_callback_info info) -> napi_value { return nullptr; };
     napi_value funcAttribute = nullptr;
     napi_create_function(env, "testFunc", NAPI_AUTO_LENGTH, func, nullptr, &funcAttribute);
 
@@ -651,7 +652,7 @@ HWTEST_F(NapiBasicTest, FunctionTest001, testing::ext::TestSize.Level1)
         napi_set_property(env, result, messageKey, messageValue);
 
         if (argv != nullptr) {
-            delete []argv;
+            delete[] argv;
         }
 
         return result;
@@ -694,9 +695,7 @@ HWTEST_F(NapiBasicTest, FunctionTest002, testing::ext::TestSize.Level1)
 {
     napi_env env = reinterpret_cast<napi_env>(engine_);
 
-    auto func = [](napi_env env, napi_callback_info info) -> napi_value {
-        return nullptr;
-    };
+    auto func = [](napi_env env, napi_callback_info info) -> napi_value { return nullptr; };
     napi_value fn;
     const char data[] = "data";
     napi_status status = napi_create_function(nullptr, nullptr, 0, nullptr, nullptr, &fn);
@@ -836,8 +835,9 @@ HWTEST_F(NapiBasicTest, FunctionTest005, testing::ext::TestSize.Level1)
  * @tc.desc: Test array type.
  * @tc.type: FUNC
  */
-HWTEST_F(NapiBasicTest, ArrayTest001, testing::ext::TestSize.Level1) {
-    napi_env env = (napi_env) engine_;
+HWTEST_F(NapiBasicTest, ArrayTest001, testing::ext::TestSize.Level1)
+{
+    napi_env env = (napi_env)engine_;
 
     napi_value array = nullptr;
     napi_create_array(env, &array);
@@ -1211,7 +1211,7 @@ HWTEST_F(NapiBasicTest, CustomClassTest001, testing::ext::TestSize.Level1)
             napi_throw_error(env, nullptr, "is not new instance");
         }
         if (argv != nullptr) {
-            delete []argv;
+            delete[] argv;
         }
         return thisVar;
     };
@@ -2134,33 +2134,28 @@ HWTEST_F(NapiBasicTest, AsyncWorkTest003, testing::ext::TestSize.Level1)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "AsyncWorkTest", NAPI_AUTO_LENGTH, &resourceName);
     napi_status status = napi_create_async_work(
-        env, nullptr, nullptr, [](napi_env env, void* data) {},
-        [](napi_env env, napi_status status, void* data) {},
+        env, nullptr, nullptr, [](napi_env env, void* data) {}, [](napi_env env, napi_status status, void* data) {},
         asyncWorkContext.get(), &asyncWorkContext->work);
     ASSERT_EQ(status, napi_invalid_arg);
 
     status = napi_create_async_work(
-        env, nullptr, resourceName, nullptr,
-        [](napi_env env, napi_status status, void* data) {},
+        env, nullptr, resourceName, nullptr, [](napi_env env, napi_status status, void* data) {},
         asyncWorkContext.get(), &asyncWorkContext->work);
+    ASSERT_EQ(status, napi_invalid_arg);
+
+    status = napi_create_async_work(
+        env, nullptr, resourceName, [](napi_env env, void* data) {}, nullptr, asyncWorkContext.get(),
+        &asyncWorkContext->work);
     ASSERT_EQ(status, napi_invalid_arg);
 
     status = napi_create_async_work(
         env, nullptr, resourceName, [](napi_env env, void* data) {},
-        nullptr,
-        asyncWorkContext.get(), &asyncWorkContext->work);
-    ASSERT_EQ(status, napi_invalid_arg);
-
-    status = napi_create_async_work(
-        env, nullptr, resourceName, [](napi_env env, void* data) {},
-        [](napi_env env, napi_status status, void* data) {},
-        nullptr, &asyncWorkContext->work);
+        [](napi_env env, napi_status status, void* data) {}, nullptr, &asyncWorkContext->work);
     ASSERT_EQ(status, napi_ok);
 
     status = napi_create_async_work(
         env, nullptr, resourceName, [](napi_env env, void* data) {},
-        [](napi_env env, napi_status status, void* data) {},
-        asyncWorkContext.get(), nullptr);
+        [](napi_env env, napi_status status, void* data) {}, asyncWorkContext.get(), nullptr);
     ASSERT_EQ(status, napi_invalid_arg);
 }
 
@@ -2401,8 +2396,9 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeTest003, testing::ext::TestSize.Leve
     napi_create_object(env, &object);
     napi_value hint = nullptr;
     napi_create_object(env, &hint);
-    napi_status status = napi_coerce_to_native_binding_object(env, object,
-        TestDetachCallback, TestAttachCallback, reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
+    napi_status status =
+        napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback,
+                                             reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
     ASSERT_EQ(status, napi_status::napi_ok);
     napi_value undefined = nullptr;
     napi_get_undefined(env, &undefined);
@@ -2553,8 +2549,9 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeTest007, testing::ext::TestSize.Leve
     napi_create_object(env, &object);
     napi_value hint = nullptr;
     napi_create_object(env, &hint);
-    napi_status status = napi_coerce_to_native_binding_object(env, object,
-        TestDetachCallback, TestAttachCallback, reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
+    napi_status status =
+        napi_coerce_to_native_binding_object(env, object, TestDetachCallback, TestAttachCallback,
+                                             reinterpret_cast<void*>(object), reinterpret_cast<void*>(hint));
     ASSERT_EQ(status, napi_status::napi_ok);
     napi_value undefined = nullptr;
     napi_get_undefined(env, &undefined);
@@ -2662,7 +2659,7 @@ HWTEST_F(NapiBasicTest, IsCallableTest001, testing::ext::TestSize.Level1)
         napi_set_property(env, result, messageKey, messageValue);
 
         if (argv != nullptr) {
-            delete []argv;
+            delete[] argv;
         }
         return result;
     };
@@ -2785,7 +2782,6 @@ HWTEST_F(NapiBasicTest, WrapWithSizeTest001, testing::ext::TestSize.Level1)
     char* tempTestStr1 = nullptr;
     napi_remove_wrap(env, instanceValue, (void**)&tempTestStr1);
     ASSERT_STREQ(testWrapStr, tempTestStr1);
-
 }
 
 HWTEST_F(NapiBasicTest, WrapSendableWithSizeTest001, testing::ext::TestSize.Level1)
@@ -2847,8 +2843,9 @@ HWTEST_F(NapiBasicTest, CreateExternalWithSizeTest001, testing::ext::TestSize.Le
  * @tc.desc: Test is big int64 array and big uint64 array.
  * @tc.type: FUNC
  */
-HWTEST_F(NapiBasicTest, BigArrayTest001, testing::ext::TestSize.Level1) {
-    napi_env env = (napi_env) engine_;
+HWTEST_F(NapiBasicTest, BigArrayTest001, testing::ext::TestSize.Level1)
+{
+    napi_env env = (napi_env)engine_;
 
     napi_value array = nullptr;
     napi_create_array(env, &array);
@@ -2871,8 +2868,9 @@ HWTEST_F(NapiBasicTest, BigArrayTest001, testing::ext::TestSize.Level1) {
  * @tc.desc: Test is shared array buffer.
  * @tc.type: FUNC
  */
-HWTEST_F(NapiBasicTest, SharedArrayBufferTest001, testing::ext::TestSize.Level1) {
-    napi_env env = (napi_env) engine_;
+HWTEST_F(NapiBasicTest, SharedArrayBufferTest001, testing::ext::TestSize.Level1)
+{
+    napi_env env = (napi_env)engine_;
 
     napi_value arrayBuffer = nullptr;
     void* arrayBufferPtr = nullptr;
@@ -3088,7 +3086,7 @@ HWTEST_F(NapiBasicTest, SealObjectTest001, testing::ext::TestSize.Level1)
 
     napi_value strAttribute2 = nullptr;
     napi_get_named_property(env, object, "strAttribute", &strAttribute2);
-    char buffer[TEST_STR_LENGTH] = {0};
+    char buffer[TEST_STR_LENGTH] = { 0 };
     size_t length = 0;
     napi_status status = napi_get_value_string_utf8(env, strAttribute2, buffer, sizeof(buffer) - 1, &length);
     ASSERT_EQ(status, napi_ok);
@@ -3218,15 +3216,11 @@ HWTEST_F(NapiBasicTest, AllPropertyNamesTest002, testing::ext::TestSize.Level1)
     napi_create_int32(env, 789, &configurAble);
 
     napi_property_descriptor descriptors[] = {
-        {"unenumerable",
-         nullptr, nullptr, nullptr, nullptr, unenumerAble,
-         napi_default_method, nullptr},
-        {"writable",
-         nullptr, nullptr, nullptr, nullptr, writAble,
-         static_cast<napi_property_attributes>(napi_enumerable | napi_writable), nullptr},
-        {"configurable",
-         nullptr, nullptr, nullptr, nullptr, configurAble,
-         static_cast<napi_property_attributes>(napi_enumerable | napi_configurable), nullptr}
+        { "unenumerable", nullptr, nullptr, nullptr, nullptr, unenumerAble, napi_default_method, nullptr },
+        { "writable", nullptr, nullptr, nullptr, nullptr, writAble,
+          static_cast<napi_property_attributes>(napi_enumerable | napi_writable), nullptr },
+        { "configurable", nullptr, nullptr, nullptr, nullptr, configurAble,
+          static_cast<napi_property_attributes>(napi_enumerable | napi_configurable), nullptr }
     };
 
     ASSERT_CHECK_CALL(napi_create_object(env, &result));
@@ -3521,11 +3515,11 @@ HWTEST_F(NapiBasicTest, StringLatin1Test001, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     ASSERT_CHECK_CALL(napi_get_value_string_latin1(env, result, nullptr, 0, &bufferSize));
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     ASSERT_CHECK_CALL(napi_get_value_string_latin1(env, result, buffer, bufferSize + 1, &strLength));
     ASSERT_STREQ(testStr, buffer);
     ASSERT_EQ(testStrLength, strLength);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3548,11 +3542,11 @@ HWTEST_F(NapiBasicTest, StringLatin1Test002, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     ASSERT_CHECK_CALL(napi_get_value_string_latin1(env, result, nullptr, 0, &bufferSize));
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     ASSERT_CHECK_CALL(napi_get_value_string_latin1(env, result, buffer, bufferSize + 1, &strLength));
     ASSERT_STRNE(testStr, buffer);
     ASSERT_GT(testStrLength, strLength);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3670,11 +3664,11 @@ HWTEST_F(NapiBasicTest, ToStringTest001, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     ASSERT_CHECK_CALL(napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize));
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     ASSERT_CHECK_CALL(napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength));
     ASSERT_STREQ(testStr, buffer);
     ASSERT_EQ(testStrLength, strLength);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3700,11 +3694,11 @@ HWTEST_F(NapiBasicTest, ToStringTest002, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize);
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength);
     ASSERT_EQ(expectedLength, strLength);
     ASSERT_STREQ(expected, buffer);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3730,11 +3724,11 @@ HWTEST_F(NapiBasicTest, ToStringTest003, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize);
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength);
     ASSERT_EQ(expectedLength, strLength);
     ASSERT_STREQ(expected, buffer);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3760,11 +3754,11 @@ HWTEST_F(NapiBasicTest, ToStringTest004, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize);
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength);
     ASSERT_EQ(expectedLength, strLength);
     ASSERT_STREQ(expected, buffer);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3788,8 +3782,7 @@ HWTEST_F(NapiBasicTest, ToStringTest005, testing::ext::TestSize.Level1)
     napi_get_value_double(env, argument, &numberValue);
     std::string expected = std::to_string(numberValue);
     // Remove excess '0' after delimiter
-    while (!expected.empty() && expected.back() == '0')
-    {
+    while (!expected.empty() && expected.back() == '0') {
         expected.pop_back();
     }
 
@@ -3799,11 +3792,11 @@ HWTEST_F(NapiBasicTest, ToStringTest005, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize);
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength);
     ASSERT_EQ(expectedLength, strLength);
     ASSERT_STREQ(expected.c_str(), buffer);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3836,11 +3829,11 @@ HWTEST_F(NapiBasicTest, ToStringTest006, testing::ext::TestSize.Level1)
     size_t strLength = 0;
     napi_get_value_string_utf8(env, result, nullptr, 0, &bufferSize);
     ASSERT_GT(bufferSize, 0);
-    buffer = new char[bufferSize + 1]{ 0 };
+    buffer = new char[bufferSize + 1] { 0 };
     napi_get_value_string_utf8(env, result, buffer, bufferSize + 1, &strLength);
     ASSERT_EQ(expectedLength, strLength);
     ASSERT_STREQ(expected.c_str(), buffer);
-    delete []buffer;
+    delete[] buffer;
     buffer = nullptr;
 }
 
@@ -3936,9 +3929,7 @@ static napi_value ObjectWithFinalizer(napi_env env, napi_callback_info info)
     napi_value jsCb;
     size_t argc = 1;
 
-    auto func = [](napi_env env, napi_callback_info info) -> napi_value {
-        return nullptr;
-    };
+    auto func = [](napi_env env, napi_callback_info info) -> napi_value { return nullptr; };
 
     napi_create_function(env, "testFunc", NAPI_AUTO_LENGTH, func, nullptr, &jsCb);
 
@@ -3983,8 +3974,7 @@ HWTEST_F(NapiBasicTest, AsyncInitTest001, testing::ext::TestSize.Level1)
     napi_env env = reinterpret_cast<napi_env>(engine_);
 
     napi_value name;
-    NAPI_CALL_RETURN_VOID(env, napi_create_string_utf8(env, "ACE_napi_async_init_Test_001",
-        NAPI_AUTO_LENGTH, &name));
+    NAPI_CALL_RETURN_VOID(env, napi_create_string_utf8(env, "ACE_napi_async_init_Test_001", NAPI_AUTO_LENGTH, &name));
 
     napi_async_context context = nullptr;
     napi_status ret = napi_async_init(env, nullptr, name, &context);
@@ -4085,7 +4075,7 @@ HWTEST_F(NapiBasicTest, OpenCallbackScopeTest002, testing::ext::TestSize.Level1)
 
     // Open a internal callback scope
     panda::Local<panda::ObjectRef> obj = panda::ObjectRef::New(engine_->GetEcmaVm());
-    auto scopeTwo = callbackScopeManager->Open(engine_, obj, {0, 0});
+    auto scopeTwo = callbackScopeManager->Open(engine_, obj, { 0, 0 });
     int openCallbackScopesTwo = callbackScopeManager->GetOpenCallbackScopes();
     int asyncCallbackScopeDepthTwo = callbackScopeManager->GetAsyncCallbackScopeDepth();
 
@@ -4666,7 +4656,7 @@ HWTEST_F(NapiBasicTest, AsyncCleanupHook0011, testing::ext::TestSize.Level2)
  */
 HWTEST_F(NapiBasicTest, nodeApiGetModuleFileName0001, testing::ext::TestSize.Level1)
 {
-    const char *fileName;
+    const char* fileName;
     napi_env testEnv = reinterpret_cast<napi_env>(engine_);
     napi_value result;
     node_api_get_module_file_name(testEnv, &fileName);
@@ -4690,7 +4680,8 @@ HWTEST_F(NapiBasicTest, AsyncWorkTest002, testing::ext::TestSize.Level1)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "AsyncWorkTest", NAPI_AUTO_LENGTH, &resourceName);
     napi_create_async_work(
-        env, nullptr, resourceName, [](napi_env value, void* data) {
+        env, nullptr, resourceName,
+        [](napi_env value, void* data) {
             AsyncWorkContext* asyncWorkContext = (AsyncWorkContext*)data;
             asyncWorkContext->executed = true;
         },
@@ -4755,7 +4746,7 @@ HWTEST_F(NapiBasicTest, CreateObjectWithPropertiesTest001, testing::ext::TestSiz
     ASSERT_CHECK_CALL(napi_create_object_with_properties(env, &obj2, 3, desc2));
     ASSERT_CHECK_VALUE_TYPE(env, obj1, napi_object);
     ASSERT_CHECK_VALUE_TYPE(env, obj2, napi_object);
-    auto checkPropertyEqualsTo = [env] (napi_value obj, const char *keyStr, napi_value expect) -> bool {
+    auto checkPropertyEqualsTo = [env](napi_value obj, const char* keyStr, napi_value expect) -> bool {
         napi_value result;
         napi_get_named_property(env, obj, keyStr, &result);
         bool equal = false;
@@ -4862,13 +4853,13 @@ static napi_value Func(napi_env env, napi_callback_info info)
         return boolFalse;
     }
 
-    char *data = nullptr;
+    char* data = nullptr;
     napi_value thisVar = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
     napi_unwrap_sendable(env, thisVar, reinterpret_cast<void**>(&data));
     if (*data == 'a') {
         g_funcCalled = true;
-        delete [] data;
+        delete[] data;
     }
 
     return boolTrue;
@@ -4919,7 +4910,7 @@ HWTEST_F(NapiBasicTest, CreateObjectWithNamedPropertiesTest001, testing::ext::Te
     napi_value val_true;
     ASSERT_CHECK_CALL(napi_get_boolean(env, false, &val_false));
     ASSERT_CHECK_CALL(napi_get_boolean(env, true, &val_true));
-    const char *keys1[] = {
+    const char* keys1[] = {
         "x",
     };
     const napi_value values1[] = {
@@ -4928,7 +4919,7 @@ HWTEST_F(NapiBasicTest, CreateObjectWithNamedPropertiesTest001, testing::ext::Te
     napi_value obj1;
     ASSERT_CHECK_CALL(napi_create_object_with_named_properties(env, &obj1, 1, keys1, values1));
     napi_value obj2;
-    const char *keys2[] = {
+    const char* keys2[] = {
         "a",
         "b",
     };
@@ -4939,7 +4930,7 @@ HWTEST_F(NapiBasicTest, CreateObjectWithNamedPropertiesTest001, testing::ext::Te
     ASSERT_CHECK_CALL(napi_create_object_with_named_properties(env, &obj2, 2, keys2, values2));
     ASSERT_CHECK_VALUE_TYPE(env, obj1, napi_object);
     ASSERT_CHECK_VALUE_TYPE(env, obj2, napi_object);
-    auto checkPropertyEqualsTo = [env] (napi_value obj, const char *keyStr, napi_value expect) -> bool {
+    auto checkPropertyEqualsTo = [env](napi_value obj, const char* keyStr, napi_value expect) -> bool {
         napi_value result;
         napi_get_named_property(env, obj, keyStr, &result);
         bool equal = false;
@@ -5231,7 +5222,7 @@ HWTEST_F(NapiBasicTest, multipleThreadRunEventLoopTest001, testing::ext::TestSiz
     napi_env env = (napi_env)engine_;
 
     // 1. create five child threads to call napi_run_event_loop
-    auto runFunc = [](const napi_env &env, napi_event_mode mode) {
+    auto runFunc = [](const napi_env& env, napi_event_mode mode) {
         std::this_thread::sleep_for(std::chrono::seconds(RUN_LOOP_THREAD_SLEEP));
         napi_status res = napi_run_event_loop(env, mode);
         ASSERT_EQ(res, napi_ok);
@@ -5249,9 +5240,8 @@ HWTEST_F(NapiBasicTest, multipleThreadRunEventLoopTest001, testing::ext::TestSiz
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "AsyncWorkTest", NAPI_AUTO_LENGTH, &resourceName);
     napi_create_async_work(
-        env, nullptr, resourceName, [](napi_env env, void* data) {
-            std::this_thread::sleep_for(std::chrono::seconds(STOP_LOOP_THREAD_SLEEP));
-        },
+        env, nullptr, resourceName,
+        [](napi_env env, void* data) { std::this_thread::sleep_for(std::chrono::seconds(STOP_LOOP_THREAD_SLEEP)); },
         [](napi_env env, napi_status status, void* data) {
             AsyncWorkContext* asyncWorkContext = (AsyncWorkContext*)data;
             napi_delete_async_work(env, asyncWorkContext->work);
@@ -5497,7 +5487,7 @@ HWTEST_F(NapiBasicTest, CreateSendableArrayBuffer001, testing::ext::TestSize.Lev
     res = napi_create_sendable_arraybuffer(env, LENGTH, nullptr, &result);
     ASSERT_EQ(res, napi_invalid_arg);
 
-    void *data;
+    void* data;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &data, nullptr);
     ASSERT_EQ(res, napi_invalid_arg);
 
@@ -5517,7 +5507,7 @@ HWTEST_F(NapiBasicTest, CreateSendableArrayBuffer002, testing::ext::TestSize.Lev
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *data;
+    void* data;
     napi_value result = nullptr;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &data, &result);
     ASSERT_EQ(res, napi_ok);
@@ -5532,7 +5522,7 @@ HWTEST_F(NapiBasicTest, CreateSendableArrayBuffer002, testing::ext::TestSize.Lev
     ASSERT_EQ(res, napi_ok);
     ASSERT_EQ(isArrayBuffer, true);
 
-    void *getData = nullptr;
+    void* getData = nullptr;
     size_t length = 0;
     res = napi_get_arraybuffer_info(env, result, &getData, &length);
     ASSERT_EQ(res, napi_ok);
@@ -5552,7 +5542,7 @@ HWTEST_F(NapiBasicTest, CreateSendableTypedArray001, testing::ext::TestSize.Leve
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *data;
+    void* data;
     napi_value arraybuffer = nullptr;
     napi_value result = nullptr;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &data, &arraybuffer);
@@ -5586,7 +5576,7 @@ HWTEST_F(NapiBasicTest, CreateSendableTypedArray002, testing::ext::TestSize.Leve
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *data;
+    void* data;
     napi_value arraybuffer = nullptr;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &data, &arraybuffer);
     ASSERT_EQ(res, napi_ok);
@@ -5607,7 +5597,7 @@ HWTEST_F(NapiBasicTest, CreateSendableTypedArray002, testing::ext::TestSize.Leve
 
     napi_typedarray_type type = napi_int8_array;
     size_t length = 0;
-    void *getData = nullptr;
+    void* getData = nullptr;
     napi_value getArrayBuffer = nullptr;
     size_t byteOffset = 0;
     res = napi_get_typedarray_info(env, result, &type, &length, &getData, &getArrayBuffer, &byteOffset);
@@ -5636,7 +5626,7 @@ HWTEST_F(NapiBasicTest, CreateSendableTypedArray003, testing::ext::TestSize.Leve
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *data;
+    void* data;
     napi_value arraybuffer = nullptr;
     napi_value result = nullptr;
     res = napi_create_arraybuffer(env, LENGTH, &data, &arraybuffer);
@@ -5730,7 +5720,8 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest001, testing::ext::T
     res = napi_deserialize(env, data, &result1);
     ASSERT_CHECK_VALUE_TYPE(env, result1, napi_object);
 
-    napi_value number1 = nullptr;;
+    napi_value number1 = nullptr;
+    ;
     napi_get_named_property(env, result1, "a", &number1);
     ASSERT_CHECK_VALUE_TYPE(env, number1, napi_number);
 
@@ -5744,7 +5735,7 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest001, testing::ext::T
  */
 HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest002, testing::ext::TestSize.Level1)
 {
-    napi_env env = (napi_env) engine_;
+    napi_env env = (napi_env)engine_;
 
     napi_status res = napi_ok;
     napi_value sendableArray = nullptr;
@@ -5851,7 +5842,7 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest004, testing::ext::T
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *tmpData;
+    void* tmpData;
     napi_value sendableArraybuffer = nullptr;
     napi_value sendableTypedarray = nullptr;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &tmpData, &sendableArraybuffer);
@@ -5862,8 +5853,8 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest004, testing::ext::T
     ASSERT_EQ(res, napi_ok);
     ASSERT_EQ(isShared, true);
 
-    res = napi_create_sendable_typedarray(env, napi_int8_array, LENGTH / 2,
-                                          sendableArraybuffer, OFFSET, &sendableTypedarray);
+    res = napi_create_sendable_typedarray(env, napi_int8_array, LENGTH / 2, sendableArraybuffer, OFFSET,
+                                          &sendableTypedarray);
     ASSERT_EQ(res, napi_ok);
 
     isShared = false;
@@ -5889,7 +5880,7 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest004, testing::ext::T
 
     napi_typedarray_type type = napi_uint8_array;
     size_t length = 0;
-    void *getData = nullptr;
+    void* getData = nullptr;
     napi_value getArrayBuffer = nullptr;
     size_t byteOffset = 0;
     res = napi_get_typedarray_info(env, result, &type, &length, &getData, &getArrayBuffer, &byteOffset);
@@ -5915,7 +5906,7 @@ HWTEST_F(NapiBasicTest, SerializeDeSerializeSendableDataTest005, testing::ext::T
     napi_env env = reinterpret_cast<napi_env>(engine_);
     napi_status res = napi_ok;
 
-    void *tmpData;
+    void* tmpData;
     napi_value sendableBuffer = nullptr;
     res = napi_create_sendable_arraybuffer(env, LENGTH, &tmpData, &sendableBuffer);
     ASSERT_EQ(res, napi_ok);

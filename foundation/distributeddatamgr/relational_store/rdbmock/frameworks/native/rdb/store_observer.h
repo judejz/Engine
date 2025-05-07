@@ -24,22 +24,22 @@ namespace DistributedDB {
 using Type = std::variant<std::monostate, std::string, int64_t, double>;
 
 enum ChangeType : uint32_t {
-    OP_INSERT = 0,
-    OP_UPDATE,
-    OP_DELETE,
-    OP_BUTT,
+  OP_INSERT = 0,
+  OP_UPDATE,
+  OP_DELETE,
+  OP_BUTT,
 };
 
 struct ChangedData {
-    std::string tableName;
-    std::vector<std::vector<Type>> primaryData[OP_BUTT];
+  std::string tableName;
+  std::vector<std::vector<Type>> primaryData[OP_BUTT];
 };
 
 class StoreObserver {
 public:
-    using StoreChangedInfo = std::vector<ChangedData>;
-    virtual void OnChange(StoreChangedInfo &&data) {};
+  using StoreChangedInfo = std::vector<ChangedData>;
+  virtual void OnChange(StoreChangedInfo &&data){};
 };
-}
+} // namespace DistributedDB
 
-#endif //RELATIONAL_STORE_OBSERVER_H
+#endif // RELATIONAL_STORE_OBSERVER_H

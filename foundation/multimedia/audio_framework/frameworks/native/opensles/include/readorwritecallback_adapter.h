@@ -18,24 +18,26 @@
 
 #include <OpenSLES.h>
 #include <OpenSLES_Platform.h>
-#include <iostream>
-#include <audio_renderer.h>
 #include <audio_capturer.h>
+#include <audio_renderer.h>
+#include <iostream>
 
 namespace OHOS {
 namespace AudioStandard {
-class ReadOrWriteCallbackAdapter : public AudioRendererWriteCallback, public AudioCapturerReadCallback {
+class ReadOrWriteCallbackAdapter : public AudioRendererWriteCallback,
+                                   public AudioCapturerReadCallback {
 public:
-    ReadOrWriteCallbackAdapter (SlOHBufferQueueCallback callback, SLOHBufferQueueItf itf, void *pContext);
-    ~ReadOrWriteCallbackAdapter();
-    void OnWriteData(size_t length) override;
-    void OnReadData(size_t length) override;
+  ReadOrWriteCallbackAdapter(SlOHBufferQueueCallback callback,
+                             SLOHBufferQueueItf itf, void *pContext);
+  ~ReadOrWriteCallbackAdapter();
+  void OnWriteData(size_t length) override;
+  void OnReadData(size_t length) override;
 
 private:
-    SlOHBufferQueueCallback callback_;
-    SLOHBufferQueueItf itf_;
-    void *context_;
+  SlOHBufferQueueCallback callback_;
+  SLOHBufferQueueItf itf_;
+  void *context_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // READORWRITECALLBACK_ADAPTER_H

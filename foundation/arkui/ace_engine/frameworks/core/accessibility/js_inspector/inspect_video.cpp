@@ -18,8 +18,7 @@
 #include "frameworks/bridge/common/utils/utils.h"
 
 namespace OHOS::Ace::Framework {
-InspectVideo::InspectVideo(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {
-}
+InspectVideo::InspectVideo(NodeId nodeId, const std::string& nodeName) : InspectNode(nodeId, nodeName) {}
 
 void InspectVideo::PackAttrAndStyle()
 {

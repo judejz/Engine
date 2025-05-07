@@ -18,85 +18,96 @@
 
 #include <atomic>
 
-#include "media_sync_manager.h"
-#include "subtitle_sink.h"
-#include "plugin/plugin_info.h"
 #include "filter/filter.h"
+#include "media_sync_manager.h"
+#include "plugin/plugin_info.h"
+#include "subtitle_sink.h"
 
 namespace OHOS {
 namespace Media {
 namespace Pipeline {
-class SubtitleSinkFilter : public Filter, public std::enable_shared_from_this<SubtitleSinkFilter> {
+class SubtitleSinkFilter
+    : public Filter,
+      public std::enable_shared_from_this<SubtitleSinkFilter> {
 public:
-    explicit SubtitleSinkFilter(const std::string& name, FilterType filterType = FilterType::FILTERTYPE_SSINK);
-    ~SubtitleSinkFilter() override;
+  explicit SubtitleSinkFilter(
+      const std::string &name,
+      FilterType filterType = FilterType::FILTERTYPE_SSINK);
+  ~SubtitleSinkFilter() override;
 
-    void Init(const std::shared_ptr<EventReceiver>& receiver, const std::shared_ptr<FilterCallback>& callback) override;
+  void Init(const std::shared_ptr<EventReceiver> &receiver,
+            const std::shared_ptr<FilterCallback> &callback) override;
 
-    Status DoInitAfterLink() override;
+  Status DoInitAfterLink() override;
 
-    Status DoPrepare() override;
+  Status DoPrepare() override;
 
-    Status DoStart() override;
+  Status DoStart() override;
 
-    Status DoPause() override;
+  Status DoPause() override;
 
-    Status DoResume() override;
+  Status DoResume() override;
 
-    Status DoFlush() override;
+  Status DoFlush() override;
 
-    Status DoStop() override;
+  Status DoStop() override;
 
-    Status DoRelease() override;
+  Status DoRelease() override;
 
-    Status DoProcessInputBuffer(int recvArg, bool dropFrame) override;
+  Status DoProcessInputBuffer(int recvArg, bool dropFrame) override;
 
-    void SetParameter(const std::shared_ptr<Meta>& meta) override;
+  void SetParameter(const std::shared_ptr<Meta> &meta) override;
 
-    void GetParameter(std::shared_ptr<Meta>& meta) override;
+  void GetParameter(std::shared_ptr<Meta> &meta) override;
 
-    Status OnLinked(StreamType inType, const std::shared_ptr<Meta>& meta,
-        const std::shared_ptr<FilterLinkCallback>& callback) override;
+  Status OnLinked(StreamType inType, const std::shared_ptr<Meta> &meta,
+                  const std::shared_ptr<FilterLinkCallback> &callback) override;
 
-    void SetSyncCenter(std::shared_ptr<MediaSyncManager> syncCenter);
+  void SetSyncCenter(std::shared_ptr<MediaSyncManager> syncCenter);
 
-    Status SetIsTransitent(bool isTransitent);
+  Status SetIsTransitent(bool isTransitent);
 
-    void NotifySeek();
+  void NotifySeek();
 
-    Status SetSpeed(float speed);
+  Status SetSpeed(float speed);
+
 protected:
-    Status OnUpdated(StreamType inType, const std::shared_ptr<Meta>& meta,
-        const std::shared_ptr<FilterLinkCallback>& callback) override;
+  Status
+  OnUpdated(StreamType inType, const std::shared_ptr<Meta> &meta,
+            const std::shared_ptr<FilterLinkCallback> &callback) override;
 
-    Status OnUnLinked(StreamType inType, const std::shared_ptr<FilterLinkCallback>& callback) override;
+  Status
+  OnUnLinked(StreamType inType,
+             const std::shared_ptr<FilterLinkCallback> &callback) override;
 
-    class AVBufferAvailableListener : public IConsumerListener {
-    public:
-	    AVBufferAvailableListener(std::shared_ptr<SubtitleSinkFilter> subtitleSinkFilter);
+  class AVBufferAvailableListener : public IConsumerListener {
+  public:
+    AVBufferAvailableListener(
+        std::shared_ptr<SubtitleSinkFilter> subtitleSinkFilter);
 
-        void OnBufferAvailable() override;
-    private:
-	    std::weak_ptr<SubtitleSinkFilter> subtitleSinkFilter_;
-    };
+    void OnBufferAvailable() override;
+
+  private:
+    std::weak_ptr<SubtitleSinkFilter> subtitleSinkFilter_;
+  };
 
 private:
-    std::shared_ptr<SubtitleSink> subtitleSink_;
-    std::string name_;
-    FilterType filterType_ = FilterType::FILTERTYPE_SSINK;
-    FilterState state_ = FilterState::CREATED;
-    std::shared_ptr<Meta> trackMeta_;
-    std::shared_ptr<Meta> globalMeta_;
+  std::shared_ptr<SubtitleSink> subtitleSink_;
+  std::string name_;
+  FilterType filterType_ = FilterType::FILTERTYPE_SSINK;
+  FilterState state_ = FilterState::CREATED;
+  std::shared_ptr<Meta> trackMeta_;
+  std::shared_ptr<Meta> globalMeta_;
 
-    std::shared_ptr<EventReceiver> eventReceiver_;
-    std::shared_ptr<FilterCallback> filterCallback_;
+  std::shared_ptr<EventReceiver> eventReceiver_;
+  std::shared_ptr<FilterCallback> filterCallback_;
 
-    std::shared_ptr<FilterLinkCallback> onLinkedResultCallback_;
-    sptr<AVBufferQueueConsumer> inputBufferQueueConsumer_;
-    int64_t frameCnt_ {0};
+  std::shared_ptr<FilterLinkCallback> onLinkedResultCallback_;
+  sptr<AVBufferQueueConsumer> inputBufferQueueConsumer_;
+  int64_t frameCnt_{0};
 
-    float volume_ {-1.0f}; // default invalid value
-    std::atomic<bool> isThreadExit_ = true;
+  float volume_{-1.0f}; // default invalid value
+  std::atomic<bool> isThreadExit_ = true;
 };
 } // namespace Pipeline
 } // namespace Media

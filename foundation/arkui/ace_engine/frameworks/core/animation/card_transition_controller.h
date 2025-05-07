@@ -27,7 +27,7 @@ namespace OHOS::Ace {
 class Animator;
 
 class CardTransitionController : public AceType {
-DECLARE_ACE_TYPE(CardTransitionController, AceType);
+    DECLARE_ACE_TYPE(CardTransitionController, AceType);
 
 public:
     explicit CardTransitionController(const WeakPtr<PipelineContext>& context);
@@ -44,8 +44,8 @@ private:
     void PrepareTransition();
     void CreateCardAnimation(const RefPtr<Element>& cardComposeElement, const Offset& globalOffset, const RRect& rrect);
     void CreateCardOpacityAnimation(RefPtr<RenderNode>& displayRender);
-    void CreateCardTranslateAnimation(const WeakPtr<RenderTransform>& weakTransform, const Offset& globalOffset,
-        const Offset& marginOffset);
+    void CreateCardTranslateAnimation(
+        const WeakPtr<RenderTransform>& weakTransform, const Offset& globalOffset, const Offset& marginOffset);
     void CreateCardScaleAnimation(const WeakPtr<RenderTransform>& weakTransform, const RRect& rrect);
     void CreateCardListAnimation(const RefPtr<RenderNode>& renderNode);
     void CreateExternalAnimation(double height, double cardOffsetY);

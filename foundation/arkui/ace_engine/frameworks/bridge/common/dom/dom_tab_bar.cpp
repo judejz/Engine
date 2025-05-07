@@ -56,10 +56,7 @@ bool DOMTabBar::SetSpecializedAttr(const std::pair<std::string, std::string>& at
 bool DOMTabBar::SetSpecializedStyle(const std::pair<std::string, std::string>& style)
 {
     static const std::unordered_map<std::string, void (*)(const std::string&, DOMTabBar&)> styleOperators = {
-        { DOM_PADDING,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_ = node.ParseEdge(val);
-            } },
+        { DOM_PADDING, [](const std::string& val, DOMTabBar& node) { node.padding_ = node.ParseEdge(val); } },
         { DOM_PADDING_END,
             [](const std::string& val, DOMTabBar& node) {
                 if (node.IsRightToLeft()) {
@@ -69,13 +66,9 @@ bool DOMTabBar::SetSpecializedStyle(const std::pair<std::string, std::string>& s
                 }
             } },
         { DOM_PADDING_LEFT,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_.SetLeft(node.ParseDimension(val));
-            } },
+            [](const std::string& val, DOMTabBar& node) { node.padding_.SetLeft(node.ParseDimension(val)); } },
         { DOM_PADDING_RIGHT,
-            [](const std::string& val, DOMTabBar& node) {
-                node.padding_.SetRight(node.ParseDimension(val));
-            } },
+            [](const std::string& val, DOMTabBar& node) { node.padding_.SetRight(node.ParseDimension(val)); } },
         { DOM_PADDING_START,
             [](const std::string& val, DOMTabBar& node) {
                 if (node.IsRightToLeft()) {
@@ -85,9 +78,7 @@ bool DOMTabBar::SetSpecializedStyle(const std::pair<std::string, std::string>& s
                 }
             } },
         { DOM_INDICATOR_COLOR,
-            [](const std::string& val, DOMTabBar& node) {
-               node.indicatorColor_= node.ParseColor(val);
-            }},    
+            [](const std::string& val, DOMTabBar& node) { node.indicatorColor_ = node.ParseColor(val); } },
     };
     auto operatorIter = styleOperators.find(style.first);
     if (operatorIter != styleOperators.end()) {

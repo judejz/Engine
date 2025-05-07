@@ -32,11 +32,11 @@
 #include "cJSON.h"
 #include "singleton.h"
 
-#include "netmanager_base_common_utils.h"
 #include "net_policy_constants.h"
 #include "net_policy_file_event_handler.h"
 #include "net_policy_inner_define.h"
 #include "net_quota_policy.h"
+#include "netmanager_base_common_utils.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -150,16 +150,16 @@ private:
     void AddQuotaPolicy(cJSON *root);
     void AddFirewallRule(cJSON *root);
 
-    void ParseUidPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseBackgroundPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseQuotaPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseFirewallRule(const cJSON* const root, NetPolicy &netPolicy);
+    void ParseUidPolicy(const cJSON *const root, NetPolicy &netPolicy);
+    void ParseBackgroundPolicy(const cJSON *const root, NetPolicy &netPolicy);
+    void ParseQuotaPolicy(const cJSON *const root, NetPolicy &netPolicy);
+    void ParseFirewallRule(const cJSON *const root, NetPolicy &netPolicy);
 
     bool UpdateQuotaPolicyExist(const NetQuotaPolicy &quotaPolicy);
     uint32_t ArbitrationWritePolicyToFile(uint32_t uid, uint32_t policy);
     void WritePolicyByUid(uint32_t netUidPolicyOpType, uint32_t uid, uint32_t policy);
 
-    inline void ToQuotaPolicy(const NetPolicyQuota& netPolicyQuota, NetQuotaPolicy &quotaPolicy)
+    inline void ToQuotaPolicy(const NetPolicyQuota &netPolicyQuota, NetQuotaPolicy &quotaPolicy)
     {
         quotaPolicy.quotapolicy.lastLimitRemind = CommonUtils::StrToLong(netPolicyQuota.lastLimitSnooze, REMIND_NEVER);
         quotaPolicy.quotapolicy.limitBytes = CommonUtils::StrToLong(netPolicyQuota.limitBytes, DATA_USAGE_UNKNOWN);

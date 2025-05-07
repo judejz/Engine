@@ -39,7 +39,7 @@ public:
     }
 #ifdef RS_ENABLE_VK
     static GrBackendTexture ConvertToGrBackendVKTexture(const TextureInfo& info);
-    
+
     static void ConvertToVKTexture(const GrBackendTexture& backendTexture, TextureInfo& info);
 #endif
 

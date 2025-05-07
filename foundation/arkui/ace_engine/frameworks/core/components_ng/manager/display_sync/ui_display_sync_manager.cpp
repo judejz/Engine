@@ -34,8 +34,7 @@ void UIDisplaySyncManager::DispatchFunc(int64_t nanoTimestamp)
         if (displaySync) {
             displaySync->CheckRate(sourceVsyncRate_, refreshRateMode_);
             displaySync->UpdateData(nanoTimestamp, VSyncPeriod);
-            if (IsAutoRefreshRateMode() ||
-                (IsNonAutoRefreshRateMode() && IsSupportSkip())) {
+            if (IsAutoRefreshRateMode() || (IsNonAutoRefreshRateMode() && IsSupportSkip())) {
                 displaySync->JudgeWhetherSkip();
             }
             displaySync->OnFrame();
@@ -44,7 +43,8 @@ void UIDisplaySyncManager::DispatchFunc(int64_t nanoTimestamp)
             if (rateRange->IsValid()) {
                 displaySyncRange_->Merge(*rateRange);
             }
-            TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC, "UIDisplaySyncMapSize:%{public}d Id:%{public}d"
+            TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC,
+                "UIDisplaySyncMapSize:%{public}d Id:%{public}d"
                 "FrameRateRange: {%{public}d, %{public}d, %{public}d}",
                 static_cast<int32_t>(uiDisplaySyncMap_.size()), static_cast<int32_t>(displaySync->GetId()),
                 rateRange->min_, rateRange->max_, rateRange->preferred_);
@@ -85,8 +85,7 @@ bool UIDisplaySyncManager::RemoveDisplaySync(const RefPtr<UIDisplaySync>& displa
         ACE_SCOPED_TRACE("RemoveDisplaySync Id:%d", static_cast<int32_t>(displaySync->GetId()));
         uiDisplaySyncMap_.erase(displaySync->GetId());
         TAG_LOGD(AceLogTag::ACE_DISPLAY_SYNC, "RemoveDisplaySync MapSize: %{public}d expected: %{public}d.",
-            static_cast<int32_t>(uiDisplaySyncMap_.size()),
-            displaySync->GetDisplaySyncData()->rateRange_->preferred_);
+            static_cast<int32_t>(uiDisplaySyncMap_.size()), displaySync->GetDisplaySyncData()->rateRange_->preferred_);
         return true;
     }
     return false;
@@ -166,9 +165,8 @@ IdToDisplaySyncMap UIDisplaySyncManager::GetUIDisplaySyncMap() const
 
 void UIDisplaySyncManager::CheckSkipEnableProperty()
 {
-    std::call_once(isEnablePropertyFlag_, [this] () {
-        supportSkipEnabled_ = SystemProperties::GetDisplaySyncSkipEnabled();
-    });
+    std::call_once(
+        isEnablePropertyFlag_, [this]() { supportSkipEnabled_ = SystemProperties::GetDisplaySyncSkipEnabled(); });
 }
 
 bool UIDisplaySyncManager::IsSupportSkip() const
@@ -241,7 +239,7 @@ int32_t UIDisplaySyncManager::GetAnimatorRate()
             uiDisplaySyncMap_.erase(Id);
         }
     }
-    
+
     if (maxAnimatorRateHap_.empty()) {
         return INVALID_ANIMATOR_EXPECTED_RATE;
     }

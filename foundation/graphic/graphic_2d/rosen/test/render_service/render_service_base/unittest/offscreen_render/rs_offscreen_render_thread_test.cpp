@@ -15,6 +15,7 @@
 
 #include "gtest/gtest.h"
 #include "include/offscreen_render/rs_offscreen_render_thread.h"
+
 #include "render_context/render_context.h"
 
 using namespace testing;

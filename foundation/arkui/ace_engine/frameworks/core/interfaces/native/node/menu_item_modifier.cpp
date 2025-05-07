@@ -244,5 +244,5 @@ const CJUIMenuItemModifier* GetCJUIMenuItemModifier()
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

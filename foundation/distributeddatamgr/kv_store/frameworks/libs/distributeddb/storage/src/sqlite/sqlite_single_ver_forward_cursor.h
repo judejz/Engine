@@ -18,45 +18,47 @@
 
 #include <mutex>
 
-#include "macro_utils.h"
 #include "ikvdb_raw_cursor.h"
-#include "sqlite_single_ver_storage_executor.h"
+#include "macro_utils.h"
 #include "sqlite_single_ver_natural_store.h"
+#include "sqlite_single_ver_storage_executor.h"
 
 namespace DistributedDB {
 class SQLiteSingleVerForwardCursor : public IKvDBRawCursor {
 public:
-    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix);
-    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB, const QueryObject &queryObj);
-    ~SQLiteSingleVerForwardCursor() override;
+  SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB,
+                               const Key &keyPrefix);
+  SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB,
+                               const QueryObject &queryObj);
+  ~SQLiteSingleVerForwardCursor() override;
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerForwardCursor);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteSingleVerForwardCursor);
 
-    // Open the raw cursor.
-    int Open() override;
+  // Open the raw cursor.
+  int Open() override;
 
-    // Close the raw cursor before invoking operator delete.
-    void Close() override;
+  // Close the raw cursor before invoking operator delete.
+  void Close() override;
 
-    // Reload all data.
-    int Reload() override;
+  // Reload all data.
+  int Reload() override;
 
-    // Get total entries count.
-    int GetCount() const override;
+  // Get total entries count.
+  int GetCount() const override;
 
-    // Get next entry, return errCode if it fails.
-    int GetNext(Entry &entry, bool isCopy) const override;
+  // Get next entry, return errCode if it fails.
+  int GetNext(Entry &entry, bool isCopy) const override;
 
 private:
-    SQLiteSingleVerNaturalStore *kvDB_;
-    Key keyPrefix_;
-    QueryObject queryObj_;
-    mutable SQLiteSingleVerStorageExecutor *handle_;
-    int count_;
-    mutable bool isOpen_;
-    bool isQueryMode_;
-    mutable std::mutex isOpenMutex_;
+  SQLiteSingleVerNaturalStore *kvDB_;
+  Key keyPrefix_;
+  QueryObject queryObj_;
+  mutable SQLiteSingleVerStorageExecutor *handle_;
+  int count_;
+  mutable bool isOpen_;
+  bool isQueryMode_;
+  mutable std::mutex isOpenMutex_;
 };
 } // namespace DistributedDB
 

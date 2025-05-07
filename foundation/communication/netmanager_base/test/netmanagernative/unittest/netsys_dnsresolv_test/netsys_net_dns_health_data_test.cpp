@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "netnative_log_wrapper.h"
 #include "netsys_net_dns_health_data.h"
@@ -25,7 +25,7 @@ namespace {
 using namespace testing::ext;
 using ::testing::_;
 using ::testing::Return;
-}  // namespace
+} // namespace
 
 class ParcelMock : public Parcel {
 public:
@@ -156,5 +156,5 @@ HWTEST_F(NetDnsHealthReportTest, Unmarshalling_ShouldReturnFalse_WhenAllReadBool
     EXPECT_CALL(parcel, ReadBool(_)).WillOnce(Return(false));
     EXPECT_EQ(report.Unmarshalling(parcel, report), false);
 }
-}  // namespace NetsysNative
-}  // namespace OHOS
+} // namespace NetsysNative
+} // namespace OHOS

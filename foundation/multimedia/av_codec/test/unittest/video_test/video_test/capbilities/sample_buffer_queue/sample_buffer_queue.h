@@ -16,29 +16,29 @@
 #ifndef AVCODEC_SAMPLE_SAMPLE_BUFFER_QUEUE_H
 #define AVCODEC_SAMPLE_SAMPLE_BUFFER_QUEUE_H
 
-#include <optional>
-#include <condition_variable>
-#include <atomic>
 #include "sample_info.h"
+#include <atomic>
+#include <condition_variable>
+#include <optional>
 
 namespace OHOS {
 namespace MediaAVCodec {
 namespace Sample {
 class SampleBufferQueue {
 public:
-    virtual int32_t QueueBuffer(const CodecBufferInfo& bufferInfo);
-    virtual std::optional<CodecBufferInfo> DequeueBuffer();
-    virtual int32_t Clear();
-    virtual uint32_t GetFrameCount();
-    virtual uint32_t IncFrameCount();
+  virtual int32_t QueueBuffer(const CodecBufferInfo &bufferInfo);
+  virtual std::optional<CodecBufferInfo> DequeueBuffer();
+  virtual int32_t Clear();
+  virtual uint32_t GetFrameCount();
+  virtual uint32_t IncFrameCount();
 
 protected:
-    std::atomic<uint32_t> frameCount_ = 0;
-    std::mutex mutex_;
-    std::condition_variable cond_;
-    std::queue<CodecBufferInfo> bufferQueue_;
+  std::atomic<uint32_t> frameCount_ = 0;
+  std::mutex mutex_;
+  std::condition_variable cond_;
+  std::queue<CodecBufferInfo> bufferQueue_;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_BUFFER_QUEUE_H

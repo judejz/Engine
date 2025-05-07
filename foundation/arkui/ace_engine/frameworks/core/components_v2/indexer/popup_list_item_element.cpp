@@ -14,6 +14,7 @@
  */
 
 #include "core/components_v2/indexer/popup_list_item_element.h"
+
 #include "core/components_v2/indexer/popup_list_item_component.h"
 #include "core/pipeline/base/composed_component.h"
 

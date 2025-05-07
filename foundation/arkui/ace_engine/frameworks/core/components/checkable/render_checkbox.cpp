@@ -25,12 +25,10 @@ constexpr double DEFAULT_MAX_CHECKBOX_SHAPE_SCALE = 1.0;
 constexpr double DEFAULT_MID_CHECKBOX_SHAPE_SCALE = 0.5;
 constexpr double DEFAULT_MIN_CHECKBOX_SHAPE_SCALE = 0.0;
 
-const std::vector<double> CHECKBOX_SCALE = {
-    DEFAULT_MAX_CHECKBOX_SHAPE_SCALE, DEFAULT_MID_CHECKBOX_SHAPE_SCALE, DEFAULT_MIN_CHECKBOX_SHAPE_SCALE
-};
-const std::vector<CheckableStatus> CHECKABLE_STATUS = {
-    CheckableStatus::ALL, CheckableStatus::PART, CheckableStatus::NONE
-};
+const std::vector<double> CHECKBOX_SCALE = { DEFAULT_MAX_CHECKBOX_SHAPE_SCALE, DEFAULT_MID_CHECKBOX_SHAPE_SCALE,
+    DEFAULT_MIN_CHECKBOX_SHAPE_SCALE };
+const std::vector<CheckableStatus> CHECKABLE_STATUS = { CheckableStatus::ALL, CheckableStatus::PART,
+    CheckableStatus::NONE };
 } // namespace
 
 void RenderCheckbox::Update(const RefPtr<Component>& component)
@@ -70,8 +68,8 @@ void RenderCheckbox::Update(const RefPtr<Component>& component)
             }
         });
 
-        onGroupChange_ = AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(
-            checkbox->GetOnGroupChange(), context_);
+        onGroupChange_ =
+            AceAsyncEvent<void(const std::shared_ptr<BaseEventInfo>&)>::Create(checkbox->GetOnGroupChange(), context_);
     }
 
     if (!controller_) {
@@ -165,8 +163,8 @@ void RenderCheckbox::HandleClick()
     if (isDeclarative_) {
         if (!(component_->GetGroupName().empty())) {
             lastStatus_ = status_;
-            auto value = (component_->GetGroupValue() ==
-                CheckableStatus::NONE) ? CheckableStatus::ALL : CheckableStatus::NONE;
+            auto value =
+                (component_->GetGroupValue() == CheckableStatus::NONE) ? CheckableStatus::ALL : CheckableStatus::NONE;
             component_->SetGroupValue(value);
             component_->SetMember(value == CheckableStatus::ALL);
             UpdateGroupStatus();

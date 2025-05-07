@@ -20,35 +20,29 @@ namespace FileManagement {
 namespace LibN {
 NRef::NRef() {}
 
-NRef::NRef(NVal val)
-{
-    if (val) {
-        env_ = val.env_;
-        napi_create_reference(val.env_, val.val_, 1, &ref_);
-    }
+NRef::NRef(NVal val) {
+  if (val) {
+    env_ = val.env_;
+    napi_create_reference(val.env_, val.val_, 1, &ref_);
+  }
 }
 
-NRef::~NRef()
-{
-    if (ref_) {
-        napi_delete_reference(env_, ref_);
-    }
+NRef::~NRef() {
+  if (ref_) {
+    napi_delete_reference(env_, ref_);
+  }
 }
 
-NRef::operator bool() const
-{
-    return ref_ != nullptr;
-}
+NRef::operator bool() const { return ref_ != nullptr; }
 
-NVal NRef::Deref(napi_env env)
-{
-    if (!ref_) {
-        return NVal();
-    }
+NVal NRef::Deref(napi_env env) {
+  if (!ref_) {
+    return NVal();
+  }
 
-    napi_value val = nullptr;
-    napi_get_reference_value(env, ref_, &val);
-    return {env, val};
+  napi_value val = nullptr;
+  napi_get_reference_value(env, ref_, &val);
+  return {env, val};
 }
 } // namespace LibN
 } // namespace FileManagement

@@ -16,7 +16,6 @@
 #include "gtest/gtest.h"
 
 #include "common/rs_thread_handler.h"
-
 #include "common/rs_thread_handler_generic.h"
 
 using namespace testing;

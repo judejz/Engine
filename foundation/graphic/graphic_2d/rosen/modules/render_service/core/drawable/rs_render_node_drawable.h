@@ -68,18 +68,17 @@ public:
     bool IsOpincRealDrawCacheEnable();
     bool IsAutoCacheDebugEnable();
 
-    void OpincCalculateBefore(Drawing::Canvas& canvas,
-        const RSRenderParams& params, bool& isOpincDropNodeExt);
+    void OpincCalculateBefore(Drawing::Canvas& canvas, const RSRenderParams& params, bool& isOpincDropNodeExt);
     void OpincCalculateAfter(Drawing::Canvas& canvas, bool& isOpincDropNodeExt);
-    void BeforeDrawCache(NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params,
-        bool& isOpincDropNodeExt);
+    void BeforeDrawCache(
+        NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params, bool& isOpincDropNodeExt);
     void AfterDrawCache(NodeStrategyType& cacheStragy, Drawing::Canvas& canvas, RSRenderParams& params,
         bool& isOpincDropNodeExt, int& opincRootTotalCount);
 
     bool DrawAutoCache(RSPaintFilterCanvas& canvas, Drawing::Image& image,
         const Drawing::SamplingOptions& samplingOption, Drawing::SrcRectConstraint constraint);
-    void DrawAutoCacheDfx(RSPaintFilterCanvas& canvas,
-        std::vector<std::pair<RectI, std::string>>& autoCacheRenderNodeInfos);
+    void DrawAutoCacheDfx(
+        RSPaintFilterCanvas& canvas, std::vector<std::pair<RectI, std::string>>& autoCacheRenderNodeInfos);
     void DrawableCacheStateReset(RSRenderParams& params);
     bool PreDrawableCacheState(RSRenderParams& params, bool& isOpincDropNodeExt);
     void OpincCanvasUnionTranslate(RSPaintFilterCanvas& canvas);
@@ -150,8 +149,8 @@ protected:
     void InitCachedSurface(Drawing::GPUContext* gpuContext, const Vector2f& cacheSize, pid_t threadId);
     bool NeedInitCachedSurface(const Vector2f& newSize);
     std::shared_ptr<Drawing::Image> GetCachedImage(RSPaintFilterCanvas& canvas);
-    void DrawCachedImage(RSPaintFilterCanvas& canvas, const Vector2f& boundSize,
-    const std::shared_ptr<RSFilter>& rsFilter = nullptr);
+    void DrawCachedImage(
+        RSPaintFilterCanvas& canvas, const Vector2f& boundSize, const std::shared_ptr<RSFilter>& rsFilter = nullptr);
     void ClearCachedSurface();
 
     bool CheckIfNeedUpdateCache(RSRenderParams& params, int32_t& updateTimes);
@@ -198,8 +197,7 @@ private:
     void CheckRegionAndDrawWithFilter(std::vector<FilterNodeInfo>::const_iterator& begin,
         const std::vector<FilterNodeInfo>& filterInfoVec, Drawing::Canvas& canvas, const RSRenderParams& params);
     bool IsIntersectedWithFilter(std::vector<FilterNodeInfo>::const_iterator& begin,
-        const std::vector<FilterNodeInfo>& filterInfoVec,
-        Drawing::RectI& dstRect);
+        const std::vector<FilterNodeInfo>& filterInfoVec, Drawing::RectI& dstRect);
     NodeRecordState recordState_ = NodeRecordState::RECORD_NONE;
     NodeStrategyType rootNodeStragyType_ = NodeStrategyType::CACHE_NONE;
     NodeStrategyType temNodeStragyType_ = NodeStrategyType::CACHE_NONE;

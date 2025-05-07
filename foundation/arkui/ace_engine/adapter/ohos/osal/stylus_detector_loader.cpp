@@ -55,7 +55,7 @@ bool StylusDetectorLoader::Init()
         return false;
     }
     createStylusDetectorInstance_ =
-        (StylusDetectorInterface* (*)()) dlsym(libraryHandle_, "CreateStylusDetectorInstance");
+        (StylusDetectorInterface * (*)()) dlsym(libraryHandle_, "CreateStylusDetectorInstance");
     destroyStylusDetectorInstance_ =
         (void (*)(StylusDetectorInterface*))dlsym(libraryHandle_, "DestroyStylusDetectorInstance");
     if (createStylusDetectorInstance_ == nullptr || destroyStylusDetectorInstance_ == nullptr) {

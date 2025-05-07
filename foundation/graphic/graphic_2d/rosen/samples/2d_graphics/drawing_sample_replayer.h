@@ -17,17 +17,16 @@
 #define DRAWING_SAMPLE_REPLAYER_H
 
 #include "display_manager.h"
-#include "ui/rs_surface_extractor.h"
-#include "ui/rs_surface_node.h"
-#include "render_context/render_context.h"
-#include "transaction/rs_transaction.h"
-
-#include "skia_adapter/skia_canvas.h"
-
-#include "include/core/SkPictureRecorder.h"
 #include "include/core/SkPicture.h"
+#include "include/core/SkPictureRecorder.h"
 #include "include/core/SkSerialProcs.h"
 #include "include/utils/SkNWayCanvas.h"
+#include "skia_adapter/skia_canvas.h"
+
+#include "render_context/render_context.h"
+#include "transaction/rs_transaction.h"
+#include "ui/rs_surface_extractor.h"
+#include "ui/rs_surface_node.h"
 
 namespace OHOS::Rosen {
 
@@ -41,9 +40,15 @@ class EmptyAllocator : public DefaultAllocator {
 public:
     EmptyAllocator() = default;
     ~EmptyAllocator() = default;
-    void* Realloc(void *data, size_t newSize) override { return nullptr; }
-    void* Alloc(size_t size) override { return nullptr; }
-    void Dealloc(void *data) override { }
+    void* Realloc(void* data, size_t newSize) override
+    {
+        return nullptr;
+    }
+    void* Alloc(size_t size) override
+    {
+        return nullptr;
+    }
+    void Dealloc(void* data) override {}
 };
 
 class DrawingSampleReplayer {
@@ -54,10 +59,11 @@ public:
     bool PrepareNativeEGLSetup();
     bool RenderLoop();
     void SetCaptureMode(CaptureMode mode);
+
 private:
     bool ReadCmds(const std::string path);
     bool PrepareFrame(Drawing::Canvas* canvas);
-    
+
     bool InitCapturingSKP(Drawing::Canvas* canvas);
     void FinilizeCapturingSKP(Drawing::Canvas* canvas);
 

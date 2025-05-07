@@ -15,6 +15,7 @@
  */
 
 #include "vsync_system_ability_listener.h"
+
 #include "vsync_log.h"
 
 #ifdef COMPOSER_SCHED_ENABLE
@@ -29,8 +30,8 @@ void VSyncSystemAbilityListener::OnAddSystemAbility(int32_t systemAbilityId, con
 {
 #ifdef COMPOSER_SCHED_ENABLE
     if (systemAbilityId == RES_SCHED_SYS_ABILITY_ID) {
-        VLOGD("%{public}s: threadName=%{public}s, pid=%{public}s, tid=%{public}s, uid=%{public}s.",
-            __func__, threadName.c_str(), pid_.c_str(), tid_.c_str(), uid_.c_str());
+        VLOGD("%{public}s: threadName=%{public}s, pid=%{public}s, tid=%{public}s, uid=%{public}s.", __func__,
+            threadName.c_str(), pid_.c_str(), tid_.c_str(), uid_.c_str());
         std::unordered_map<std::string, std::string> mapPayload;
         int32_t userInteraction = 0;
         mapPayload["uid"] = uid_;
@@ -52,4 +53,3 @@ void VSyncSystemAbilityListener::OnRemoveSystemAbility(int32_t systemAbilityId, 
 }
 } // namespace Rosen
 } // namespace OHOS
-

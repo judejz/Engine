@@ -34,11 +34,11 @@ struct MockVars {
     std::unique_ptr<hb_buffer_t> retvalBufferCreate = std::make_unique<hb_buffer_t>();
     std::unique_ptr<hb_unicode_funcs_t> retvalUnicodeFuncsCreate = std::make_unique<hb_unicode_funcs_t>();
     size_t calledUnicodeScript = 0;
-    std::vector<hb_script_t> retvalUnicodeScript = {HB_SCRIPT_INVALID};
+    std::vector<hb_script_t> retvalUnicodeScript = { HB_SCRIPT_INVALID };
     std::unique_ptr<hb_font_t> retvalFontCreate = std::make_unique<hb_font_t>();
     std::unique_ptr<hb_face_t> retvalFaceCreate = std::make_unique<hb_face_t>();
-    std::vector<hb_glyph_info_t> retvalGetGlyphInfo = {{}};
-    std::vector<hb_glyph_position_t> retvalGetGlyphPosition = {{}};
+    std::vector<hb_glyph_info_t> retvalGetGlyphInfo = { {} };
+    std::vector<hb_glyph_position_t> retvalGetGlyphPosition = { {} };
     int retvalGetUnitsPerEm = 1;
     bool retvalHBFeatureFromString = true;
     bool retvalIsWhitespace = false;
@@ -52,91 +52,73 @@ struct MockVars {
 
 std::list<TextEngine::MeasuringRun> mRuns = {};
 
-hb_blob_t *hb_blob_create(const char *, unsigned int, hb_memory_mode_t, void *, hb_destroy_func_t)
+hb_blob_t* hb_blob_create(const char*, unsigned int, hb_memory_mode_t, void*, hb_destroy_func_t)
 {
     return hb_blob_get_empty();
 }
 
-hb_unicode_funcs_t *hb_unicode_funcs_create(hb_unicode_funcs_t *)
+hb_unicode_funcs_t* hb_unicode_funcs_create(hb_unicode_funcs_t*)
 {
     return g_measurerMockvars.retvalUnicodeFuncsCreate.get();
 }
 
-hb_script_t hb_unicode_script(hb_unicode_funcs_t *, hb_codepoint_t)
+hb_script_t hb_unicode_script(hb_unicode_funcs_t*, hb_codepoint_t)
 {
     assert(g_measurerMockvars.retvalUnicodeScript.size() > g_measurerMockvars.calledUnicodeScript);
     return g_measurerMockvars.retvalUnicodeScript[g_measurerMockvars.calledUnicodeScript++];
 }
 
-hb_bool_t hb_feature_from_string(const char *, int, hb_feature_t *)
+hb_bool_t hb_feature_from_string(const char*, int, hb_feature_t*)
 {
     return g_measurerMockvars.retvalHBFeatureFromString;
 }
 
-hb_buffer_t *hb_buffer_create()
+hb_buffer_t* hb_buffer_create()
 {
     return g_measurerMockvars.retvalBufferCreate.get();
 }
 
-void hb_buffer_destroy(hb_buffer_t *)
-{
-}
+void hb_buffer_destroy(hb_buffer_t*) {}
 
-void hb_font_destroy(hb_font_t *)
-{
-}
+void hb_font_destroy(hb_font_t*) {}
 
-void hb_face_destroy (hb_face_t *)
-{
-}
+void hb_face_destroy(hb_face_t*) {}
 
-void hb_buffer_add_utf16(hb_buffer_t *, const uint16_t *, int32_t, uint32_t, int32_t)
-{
-}
+void hb_buffer_add_utf16(hb_buffer_t*, const uint16_t*, int32_t, uint32_t, int32_t) {}
 
-void hb_buffer_set_direction(hb_buffer_t *, hb_direction_t)
-{
-}
+void hb_buffer_set_direction(hb_buffer_t*, hb_direction_t) {}
 
-void hb_buffer_set_unicode_funcs(hb_buffer_t *, hb_unicode_funcs_t*)
-{
-}
+void hb_buffer_set_unicode_funcs(hb_buffer_t*, hb_unicode_funcs_t*) {}
 
-hb_unicode_funcs_t *hb_icu_get_unicode_funcs()
+hb_unicode_funcs_t* hb_icu_get_unicode_funcs()
 {
     return nullptr;
 }
 
-void hb_buffer_set_script(hb_buffer_t *, hb_script_t)
-{
-}
+void hb_buffer_set_script(hb_buffer_t*, hb_script_t) {}
 
-void hb_buffer_set_language(hb_buffer_t *, hb_language_t)
-{
-}
+void hb_buffer_set_language(hb_buffer_t*, hb_language_t) {}
 
-hb_face_t *hb_face_create_for_tables(hb_reference_table_func_t, void *, hb_destroy_func_t)
+hb_face_t* hb_face_create_for_tables(hb_reference_table_func_t, void*, hb_destroy_func_t)
 {
     return g_measurerMockvars.retvalFaceCreate.get();
 }
 
-hb_font_t *hb_font_create(hb_face_t *face)
+hb_font_t* hb_font_create(hb_face_t* face)
 {
     g_measurerMockvars.calledHBFontCreate++;
     return g_measurerMockvars.retvalFontCreate.get();
 }
 
-void hb_shape(hb_font_t *, hb_buffer_t *, const hb_feature_t *, unsigned int)
-{
-}
+void hb_shape(hb_font_t*, hb_buffer_t*, const hb_feature_t*, unsigned int) {}
 
-hb_glyph_info_t *hb_buffer_get_glyph_infos(hb_buffer_t *buffer, unsigned int *length)
+hb_glyph_info_t* hb_buffer_get_glyph_infos(hb_buffer_t* buffer, unsigned int* length)
 {
     *length = g_measurerMockvars.retvalGetGlyphInfo.size();
     return g_measurerMockvars.retvalGetGlyphInfo.data();
 }
 
-hb_glyph_position_t *hb_buffer_get_glyph_positions(hb_buffer_t *buffer, unsigned int *length)
+hb_glyph_position_t* hb_buffer_get_glyph_positions(hb_buffer_t* buffer, unsigned int* length)
 {
     return g_measurerMockvars.retvalGetGlyphPosition.data();
 }
@@ -150,7 +132,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 
-std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t> &u16str, bool)
+std::vector<Boundary> WordBreaker::GetBoundary(const std::vector<uint16_t>& u16str, bool)
 {
     return {};
 }
@@ -160,8 +142,8 @@ bool Typeface::Has(uint32_t ch)
     return g_measurerMockvars.retvalTypefaceHas;
 }
 
-std::shared_ptr<Typeface> FontCollection::GetTypefaceForChar(const uint32_t &ch,
-    FontStyles &style, const std::string &script, const std::string &locale) const
+std::shared_ptr<Typeface> FontCollection::GetTypefaceForChar(
+    const uint32_t& ch, FontStyles& style, const std::string& script, const std::string& locale) const
 {
     return g_measurerMockvars.typeface;
 }
@@ -180,8 +162,8 @@ public:
         normalff_.SetFeature("ftag", 1);
     }
 
-    std::vector<uint16_t> text_ = {0};
-    FontCollection fontCollection_ = std::vector<std::shared_ptr<VariantFontStyleSet>>{};
+    std::vector<uint16_t> text_ = { 0 };
+    FontCollection fontCollection_ = std::vector<std::shared_ptr<VariantFontStyleSet>> {};
     FontFeatures emptyff_;
     FontFeatures normalff_;
     CharGroups charGroups_;
@@ -215,9 +197,9 @@ HWTEST_F(MeasurerImplTest, Create, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Measure1, TestSize.Level1)
 {
     size_t ret = 0;
-    InitMiMockVars({.retvalBufferCreate = nullptr}, {});
+    InitMiMockVars({ .retvalBufferCreate = nullptr }, {});
     uint16_t testText = 2;
-    text_ = {testText};
+    text_ = { testText };
     MeasurerImpl mi(text_, fontCollection_);
     int begin = 0;
     int end = 1;
@@ -238,7 +220,7 @@ HWTEST_F(MeasurerImplTest, Measure2, TestSize.Level1)
     size_t ret = 1;
     InitMiMockVars({}, {});
     uint16_t testText = 2;
-    text_ = {testText};
+    text_ = { testText };
     MeasurerImpl mi(text_, fontCollection_);
     int begin = 0;
     int end = 1;
@@ -261,7 +243,7 @@ HWTEST_F(MeasurerImplTest, Measure3, TestSize.Level1)
 {
     size_t ret = 1;
     InitMiMockVars({}, {});
-    text_ = {3};
+    text_ = { 3 };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 1);
     mi.SetFontFeatures(normalff_);
@@ -277,8 +259,8 @@ HWTEST_F(MeasurerImplTest, Measure3, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekTypeface1, TestSize.Level1)
 {
-    InitMiMockVars({.typeface = nullptr}, {{.start = 0, .end = 1}});
-    text_ = {'a'};
+    InitMiMockVars({ .typeface = nullptr }, { { .start = 0, .end = 1 } });
+    text_ = { 'a' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 1);
 
@@ -295,8 +277,10 @@ HWTEST_F(MeasurerImplTest, SeekTypeface1, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekTypeface2, TestSize.Level1)
 {
-    InitMiMockVars({}, {{.start = 0, .end = 2},});
-    text_ = {'a', 'b'};
+    InitMiMockVars({}, {
+                           { .start = 0, .end = 2 },
+                       });
+    text_ = { 'a', 'b' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 2);
 
@@ -312,8 +296,10 @@ HWTEST_F(MeasurerImplTest, SeekTypeface2, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekTypeface3, TestSize.Level1)
 {
-    InitMiMockVars({.retvalTypefaceHas = false}, {{.start = 0, .end = 2},});
-    text_ = {'a', 'b'};
+    InitMiMockVars({ .retvalTypefaceHas = false }, {
+                                                       { .start = 0, .end = 2 },
+                                                   });
+    text_ = { 'a', 'b' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 2);
     mi.SeekTypeface(mRuns);
@@ -328,8 +314,10 @@ HWTEST_F(MeasurerImplTest, SeekTypeface3, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekTypeface4, TestSize.Level1)
 {
-    InitMiMockVars({.retvalTypefaceHas = false}, {{.start = 0, .end = 2},});
-    text_ = {'a'};
+    InitMiMockVars({ .retvalTypefaceHas = false }, {
+                                                       { .start = 0, .end = 2 },
+                                                   });
+    text_ = { 'a' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 2);
     mi.SeekTypeface(mRuns);
@@ -344,7 +332,7 @@ HWTEST_F(MeasurerImplTest, SeekTypeface4, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekScript1, TestSize.Level1)
 {
-    InitMiMockVars({.retvalUnicodeFuncsCreate = nullptr}, {});
+    InitMiMockVars({ .retvalUnicodeFuncsCreate = nullptr }, {});
     MeasurerImpl mi(text_, fontCollection_);
     ASSERT_EXCEPTION(ExceptionType::API_FAILED, mi.SeekScript(mRuns));
 }
@@ -356,7 +344,9 @@ HWTEST_F(MeasurerImplTest, SeekScript1, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekScript2, TestSize.Level1)
 {
-    InitMiMockVars({.retvalUnicodeScript = {HB_SCRIPT_HAN}}, {{.start = 0, .end = 1},});
+    InitMiMockVars({ .retvalUnicodeScript = { HB_SCRIPT_HAN } }, {
+                                                                     { .start = 0, .end = 1 },
+                                                                 });
     MeasurerImpl mi(text_, fontCollection_);
 
     ASSERT_EXCEPTION(ExceptionType::ERROR_STATUS, mi.SeekScript(mRuns));
@@ -369,8 +359,8 @@ HWTEST_F(MeasurerImplTest, SeekScript2, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekScript3, TestSize.Level1)
 {
-    InitMiMockVars({.retvalUnicodeScript = {HB_SCRIPT_HAN}}, {});
-    text_ = {'a'};
+    InitMiMockVars({ .retvalUnicodeScript = { HB_SCRIPT_HAN } }, {});
+    text_ = { 'a' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 1);
 
@@ -387,8 +377,8 @@ HWTEST_F(MeasurerImplTest, SeekScript3, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, SeekScript4, TestSize.Level1)
 {
-    InitMiMockVars({.retvalUnicodeScript = {HB_SCRIPT_HAN, HB_SCRIPT_INHERITED}}, {});
-    text_ = {'a', 'b'};
+    InitMiMockVars({ .retvalUnicodeScript = { HB_SCRIPT_HAN, HB_SCRIPT_INHERITED } }, {});
+    text_ = { 'a', 'b' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetRange(0, 2);
 
@@ -396,7 +386,7 @@ HWTEST_F(MeasurerImplTest, SeekScript4, TestSize.Level1)
     EXPECT_EQ(mRuns.size(), 1);
     EXPECT_EQ(mRuns.front().script, HB_SCRIPT_HAN);
 
-    InitMiMockVars({.retvalUnicodeScript = {HB_SCRIPT_HAN, HB_SCRIPT_COMMON}}, {});
+    InitMiMockVars({ .retvalUnicodeScript = { HB_SCRIPT_HAN, HB_SCRIPT_COMMON } }, {});
     mi.SeekScript(mRuns);
     EXPECT_EQ(mRuns.size(), 1);
     EXPECT_EQ(mRuns.front().script, HB_SCRIPT_HAN);
@@ -429,7 +419,7 @@ HWTEST_F(MeasurerImplTest, Shape2, TestSize.Level1)
     MeasurerImpl mi(text_, fontCollection_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 0});
+    runs.push_back({ .start = 0, .end = 0 });
     ASSERT_EXCEPTION(ExceptionType::ERROR_STATUS, mi.Shape(charGroups_, runs, {}));
 }
 
@@ -445,7 +435,7 @@ HWTEST_F(MeasurerImplTest, Shape3, TestSize.Level1)
     MeasurerImpl mi(text_, fontCollection_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = nullptr});
+    runs.push_back({ .start = 0, .end = 1, .typeface = nullptr });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 1);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -458,11 +448,11 @@ HWTEST_F(MeasurerImplTest, Shape3, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape4, TestSize.Level1)
 {
     size_t ret = 0;
-    InitMiMockVars({.retvalBufferCreate = nullptr}, {});
+    InitMiMockVars({ .retvalBufferCreate = nullptr }, {});
     MeasurerImpl mi(text_, fontCollection_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 1);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -475,11 +465,11 @@ HWTEST_F(MeasurerImplTest, Shape4, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape5, TestSize.Level1)
 {
     size_t ret = 0;
-    InitMiMockVars({.retvalFaceCreate = nullptr}, {});
+    InitMiMockVars({ .retvalFaceCreate = nullptr }, {});
     MeasurerImpl mi(text_, fontCollection_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 1);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -492,11 +482,11 @@ HWTEST_F(MeasurerImplTest, Shape5, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape6, TestSize.Level1)
 {
     size_t ret = 1;
-    InitMiMockVars({.retvalFontCreate = nullptr}, {});
+    InitMiMockVars({ .retvalFontCreate = nullptr }, {});
     MeasurerImpl mi(text_, fontCollection_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 1);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -509,12 +499,12 @@ HWTEST_F(MeasurerImplTest, Shape6, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape8, TestSize.Level1)
 {
     size_t ret = 1;
-    InitMiMockVars({.retvalGetGlyphPosition = {}}, {});
+    InitMiMockVars({ .retvalGetGlyphPosition = {} }, {});
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetFontFeatures(normalff_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 1);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -527,12 +517,12 @@ HWTEST_F(MeasurerImplTest, Shape8, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape9, TestSize.Level1)
 {
     size_t ret = 1;
-    InitMiMockVars({.retvalGetUnitsPerEm = 0}, {});
+    InitMiMockVars({ .retvalGetUnitsPerEm = 0 }, {});
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetFontFeatures(normalff_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 0);
     EXPECT_EQ(g_measurerMockvars.calledHBFontCreate, ret);
 }
@@ -544,14 +534,14 @@ HWTEST_F(MeasurerImplTest, Shape9, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, Shape10, TestSize.Level1)
 {
-    InitMiMockVars({.retvalIsWhitespace = true}, {});
+    InitMiMockVars({ .retvalIsWhitespace = true }, {});
     g_measurerMockvars.retvalGetGlyphPosition[0].x_advance = 10;
-    text_ = {'a'};
+    text_ = { 'a' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetFontFeatures(normalff_);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 0);
     EXPECT_EQ(charGroups_.GetSize(), 1);
     EXPECT_GT(charGroups_.Get(0).invisibleWidth, charGroups_.Get(0).visibleWidth);
@@ -565,14 +555,14 @@ HWTEST_F(MeasurerImplTest, Shape10, TestSize.Level1)
 HWTEST_F(MeasurerImplTest, Shape11, TestSize.Level1)
 {
     InitMiMockVars({}, {});
-    text_ = {'a', 'b'};
+    text_ = { 'a', 'b' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetFontFeatures(normalff_);
     mi.SetRTL(true);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 1, .typeface = g_measurerMockvars.typeface});
-    runs.push_back({.start = 1, .end = 2, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 1, .typeface = g_measurerMockvars.typeface });
+    runs.push_back({ .start = 1, .end = 2, .typeface = g_measurerMockvars.typeface });
     EXPECT_EQ(mi.Shape(charGroups_, runs, {}), 0);
     EXPECT_EQ(charGroups_.GetSize(), 2);
 }
@@ -584,15 +574,15 @@ HWTEST_F(MeasurerImplTest, Shape11, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, Shape12, TestSize.Level1)
 {
-    InitMiMockVars({.retvalGetGlyphInfo = {{.cluster = 0}, {.cluster = 1}},
-                  .retvalGetGlyphPosition = {{}, {}}}, {});
-    text_ = {'a', 'b'};
+    InitMiMockVars(
+        { .retvalGetGlyphInfo = { { .cluster = 0 }, { .cluster = 1 } }, .retvalGetGlyphPosition = { {}, {} } }, {});
+    text_ = { 'a', 'b' };
     MeasurerImpl mi(text_, fontCollection_);
     mi.SetFontFeatures(normalff_);
     mi.SetSpacing(5, 10);
 
     std::list<struct MeasuringRun> runs;
-    runs.push_back({.start = 0, .end = 2, .typeface = g_measurerMockvars.typeface});
+    runs.push_back({ .start = 0, .end = 2, .typeface = g_measurerMockvars.typeface });
     std::vector<Boundary> boundaries;
     boundaries.emplace_back(0, 2);
     EXPECT_EQ(mi.Shape(charGroups_, runs, boundaries), 0);
@@ -638,7 +628,7 @@ HWTEST_F(MeasurerImplTest, GenerateHBFeatures2, TestSize.Level1)
  */
 HWTEST_F(MeasurerImplTest, GenerateHBFeatures3, TestSize.Level1)
 {
-    InitMiMockVars({.retvalHBFeatureFromString = false}, {});
+    InitMiMockVars({ .retvalHBFeatureFromString = false }, {});
     MeasurerImpl mi(text_, fontCollection_);
     std::vector<hb_feature_t> features;
     mi.GenerateHBFeatures(features, &normalff_);

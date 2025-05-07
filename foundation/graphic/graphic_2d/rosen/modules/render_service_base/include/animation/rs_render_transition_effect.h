@@ -16,10 +16,10 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_TRANSITION_RS_RENDER_TRANSITION_EFFECT_H
 #define RENDER_SERVICE_CLIENT_CORE_TRANSITION_RS_RENDER_TRANSITION_EFFECT_H
 
+#include <cinttypes>
+#include <memory>
 #include <parcel.h>
 #include <refbase.h>
-#include <memory>
-#include <cinttypes>
 
 #include "animation/rs_animation_common.h"
 #include "animation/rs_value_estimator.h"
@@ -40,6 +40,7 @@ public:
         return false;
     }
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     std::shared_ptr<RSRenderModifier> modifier_;
     virtual const std::shared_ptr<RSRenderModifier> CreateModifier() = 0;
@@ -53,6 +54,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float alpha_ { 0.0 };
     std::shared_ptr<RSRenderAnimatableProperty<float>> property_;
@@ -69,6 +71,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float scaleX_ { 0.0 };
     float scaleY_ { 0.0 };
@@ -87,6 +90,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float translateX_ { 0.0 };
     float translateY_ { 0.0 };
@@ -104,6 +108,7 @@ public:
 
     bool Marshalling(Parcel& parcel) const override;
     [[nodiscard]] static RSRenderTransitionEffect* Unmarshalling(Parcel& parcel);
+
 private:
     float dx_ { 0.0 };
     float dy_ { 0.0 };

@@ -15,38 +15,32 @@
 
 #define HST_LOG_TAG "JobUtils"
 #include "osal/task/jobutils.h"
-#include <unistd.h>
 #include "common/log.h"
+#include <unistd.h>
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "JobUtils" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION,
+                                               "JobUtils"};
 }
 
 namespace OHOS {
 namespace Media {
-void SleepInJob(unsigned ms)
-{
-    constexpr int factor = 1000; // to us
-    usleep(ms * factor);
+void SleepInJob(unsigned ms) {
+  constexpr int factor = 1000; // to us
+  usleep(ms * factor);
 }
 
-void WaitForFinish(JobHandle)
-{
-    MEDIA_LOG_E("JobHandle WaitForFinish has not been implemented.");
+void WaitForFinish(JobHandle) {
+  MEDIA_LOG_E("JobHandle WaitForFinish has not been implemented.");
 }
 
-void SubmitJobOnce(std::function<void()> job)
-{
-    job();
-}
+void SubmitJobOnce(std::function<void()> job) { job(); }
 
-
-JobHandle SubmitJobOnceAsync(std::function<void()> job)
-{
-    // pthread async submit has not been implemented
-    job();
-    JobHandle h = 0;
-    return h;
+JobHandle SubmitJobOnceAsync(std::function<void()> job) {
+  // pthread async submit has not been implemented
+  job();
+  JobHandle h = 0;
+  return h;
 }
 } // namespace Media
 } // namespace OHOS

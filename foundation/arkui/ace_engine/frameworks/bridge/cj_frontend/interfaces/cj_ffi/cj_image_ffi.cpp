@@ -19,6 +19,7 @@
 // #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
 // #endif
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
 #include "core/components_ng/pattern/image/image_model_ng.h"
@@ -27,30 +28,13 @@ using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
 namespace {
-const std::vector<ImageFit> IMAGE_FITS = {
-    ImageFit::FILL,
-    ImageFit::CONTAIN,
-    ImageFit::COVER,
-    ImageFit::NONE,
-    ImageFit::SCALE_DOWN,
-    ImageFit::FITWIDTH
-};
-const std::vector<ImageRepeat> OBJECT_REPEATS = {
-    ImageRepeat::NO_REPEAT,
-    ImageRepeat::REPEAT_X,
-    ImageRepeat::REPEAT_Y,
-    ImageRepeat::REPEAT
-};
-const std::vector<ImageInterpolation> IMAGE_INTERPOLATIONS = {
-    ImageInterpolation::NONE,
-    ImageInterpolation::HIGH,
-    ImageInterpolation::MEDIUM,
-    ImageInterpolation::LOW
-};
-const std::vector<ImageRenderMode> IMAGE_RENDER_MODES = {
-    ImageRenderMode::ORIGINAL,
-    ImageRenderMode::TEMPLATE
-};
+const std::vector<ImageFit> IMAGE_FITS = { ImageFit::FILL, ImageFit::CONTAIN, ImageFit::COVER, ImageFit::NONE,
+    ImageFit::SCALE_DOWN, ImageFit::FITWIDTH };
+const std::vector<ImageRepeat> OBJECT_REPEATS = { ImageRepeat::NO_REPEAT, ImageRepeat::REPEAT_X, ImageRepeat::REPEAT_Y,
+    ImageRepeat::REPEAT };
+const std::vector<ImageInterpolation> IMAGE_INTERPOLATIONS = { ImageInterpolation::NONE, ImageInterpolation::HIGH,
+    ImageInterpolation::MEDIUM, ImageInterpolation::LOW };
+const std::vector<ImageRenderMode> IMAGE_RENDER_MODES = { ImageRenderMode::ORIGINAL, ImageRenderMode::TEMPLATE };
 } // namespace
 
 extern "C" {
@@ -68,24 +52,24 @@ void FfiOHOSAceFrameworkImageCreateWithUrl(const char* url)
 
 void FfiOHOSAceFrameworkImageCreateWithPixelMap(int64_t id)
 {
-// #ifndef __NON_OHOS__
-//     std::string bundleName;
-//     std::string moduleName;
-//     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(id);
-//     if (!instance) {
-//         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
-//         return;
-//     }
-//     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-//     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
-//     ImageInfoConfig imageInfoConfig;
-//     imageInfoConfig.src = nullptr;
-//     imageInfoConfig.bundleName = "";
-//     imageInfoConfig.moduleName = "";
-//     imageInfoConfig.isUriPureNumber = false;
-//     imageInfoConfig.isImageSpan = false;
-//     ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
-// #endif
+    // #ifndef __NON_OHOS__
+    //     std::string bundleName;
+    //     std::string moduleName;
+    //     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(id);
+    //     if (!instance) {
+    //         LOGE("[PixelMap] instance not exist %{public}" PRId64, id);
+    //         return;
+    //     }
+    //     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+    //     ImageInfoConfig imageInfoConfig;
+    //     imageInfoConfig.src = nullptr;
+    //     imageInfoConfig.bundleName = "";
+    //     imageInfoConfig.moduleName = "";
+    //     imageInfoConfig.isUriPureNumber = false;
+    //     imageInfoConfig.isImageSpan = false;
+    //     ImageModel::GetInstance()->Create(imageInfoConfig, pixelMapRef);
+    // #endif
 }
 
 void FfiOHOSAceFrameworkImageSetAlt(const char* url)
@@ -181,9 +165,7 @@ void FfiOHOSAceFrameworkImageOnError(void (*callback)(CJImageError errorInfo))
 
 void FfiOHOSAceFrameworkImageOnFinish(void (*callback)())
 {
-    auto onFinish = [ffiOnFinish = CJLambda::Create(callback)]() -> void {
-        ffiOnFinish();
-    };
+    auto onFinish = [ffiOnFinish = CJLambda::Create(callback)]() -> void { ffiOnFinish(); };
     ImageModel::GetInstance()->SetSvgAnimatorFinishEvent(onFinish);
 }
 

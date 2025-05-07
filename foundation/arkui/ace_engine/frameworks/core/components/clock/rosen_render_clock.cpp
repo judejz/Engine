@@ -71,7 +71,7 @@ void RosenRenderClock::PerformLayout()
             auto halfDigitWidth = renderDigit->GetLayoutSize().Width() / 2.0;
             auto halfDigitHeight = renderDigit->GetLayoutSize().Height() / 2.0;
             auto digitOffset = Offset(center.GetX() + sin(radians_[i]) * innerRadius - halfDigitWidth,
-                                      center.GetY() - cos(radians_[i]) * innerRadius - halfDigitHeight);
+                center.GetY() - cos(radians_[i]) * innerRadius - halfDigitHeight);
             renderDigit->SetPosition(digitOffset);
             ++i;
         }
@@ -91,8 +91,7 @@ void RosenRenderClock::RenderDigit(RenderContext& context, const Offset& offset)
     }
 }
 
-void RosenRenderClockHand::LayoutHand(const Offset& offset,
-    const RefPtr<RenderImage>& renderHand, double rotateAngle)
+void RosenRenderClockHand::LayoutHand(const Offset& offset, const RefPtr<RenderImage>& renderHand, double rotateAngle)
 {
     renderHand->SetRotate(rotateAngle);
     renderHand->SetPosition(offset);

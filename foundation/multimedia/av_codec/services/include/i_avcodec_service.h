@@ -30,73 +30,76 @@ namespace OHOS {
 namespace MediaAVCodec {
 class IAVCodecService {
 public:
-    virtual ~IAVCodecService() = default;
+  virtual ~IAVCodecService() = default;
 
 #ifdef SUPPORT_CODECLIST
-    /**
-     * @brief Create a codeclist service.
-     *
-     * All player functions must be created and obtained first.
-     *
-     * @return Returns a valid pointer if the setting is successful;
-     * @since 4.0
-     * @version 4.0
-     */
-    virtual std::shared_ptr<ICodecListService> CreateCodecListService() = 0;
+  /**
+   * @brief Create a codeclist service.
+   *
+   * All player functions must be created and obtained first.
+   *
+   * @return Returns a valid pointer if the setting is successful;
+   * @since 4.0
+   * @version 4.0
+   */
+  virtual std::shared_ptr<ICodecListService> CreateCodecListService() = 0;
 
-    /**
-     * @brief Destroy a codeclist service.
-     *
-     * call the API to destroy the codeclist service.
-     *
-     * @param pointer to the codeclist service.
-     * @return Returns a valid pointer if the setting is successful;
-     * @since 4.0
-     * @version 4.0
-     */
-    virtual int32_t DestroyCodecListService(std::shared_ptr<ICodecListService> avCodecList) = 0;
+  /**
+   * @brief Destroy a codeclist service.
+   *
+   * call the API to destroy the codeclist service.
+   *
+   * @param pointer to the codeclist service.
+   * @return Returns a valid pointer if the setting is successful;
+   * @since 4.0
+   * @version 4.0
+   */
+  virtual int32_t
+  DestroyCodecListService(std::shared_ptr<ICodecListService> avCodecList) = 0;
 #endif
 
 #ifdef SUPPORT_CODEC
-    /**
-     * @brief Create an avcodec service.
-     *
-     * All player functions must be created and obtained first.
-     *
-     * @return Returns a valid pointer if the setting is successful;
-     * @since 5.0
-     * @version 5.0
-     */
-    virtual int32_t CreateCodecService(std::shared_ptr<ICodecService> &codecClient) = 0;
+  /**
+   * @brief Create an avcodec service.
+   *
+   * All player functions must be created and obtained first.
+   *
+   * @return Returns a valid pointer if the setting is successful;
+   * @since 5.0
+   * @version 5.0
+   */
+  virtual int32_t
+  CreateCodecService(std::shared_ptr<ICodecService> &codecClient) = 0;
 
-    /**
-     * @brief Destroy a avcodec service.
-     *
-     * call the API to destroy the avcodec service.
-     *
-     * @param pointer to the avcodec service.
-     * @return Returns a valid pointer if the setting is successful;
-     * @since 4.0
-     * @version 4.0
-     */
-    virtual int32_t DestroyCodecService(std::shared_ptr<ICodecService> codec) = 0;
+  /**
+   * @brief Destroy a avcodec service.
+   *
+   * call the API to destroy the avcodec service.
+   *
+   * @param pointer to the avcodec service.
+   * @return Returns a valid pointer if the setting is successful;
+   * @since 4.0
+   * @version 4.0
+   */
+  virtual int32_t DestroyCodecService(std::shared_ptr<ICodecService> codec) = 0;
 #endif
 };
 class __attribute__((visibility("default"))) AVCodecServiceFactory {
 public:
-    /**
-     * @brief IAVCodecService singleton
-     *
-     * Create Muxer and Demuxer Service Through the AVCodec Service.
-     *
-     * @return Returns IAVCodecService singleton;
-     * @since 4.0
-     * @version 4.0
-     */
-    static IAVCodecService &GetInstance();
+  /**
+   * @brief IAVCodecService singleton
+   *
+   * Create Muxer and Demuxer Service Through the AVCodec Service.
+   *
+   * @return Returns IAVCodecService singleton;
+   * @since 4.0
+   * @version 4.0
+   */
+  static IAVCodecService &GetInstance();
+
 private:
-    AVCodecServiceFactory() = delete;
-    ~AVCodecServiceFactory() = delete;
+  AVCodecServiceFactory() = delete;
+  ~AVCodecServiceFactory() = delete;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

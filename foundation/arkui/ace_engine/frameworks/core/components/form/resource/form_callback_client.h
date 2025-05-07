@@ -22,7 +22,7 @@
 namespace OHOS::Ace {
 
 class FormCallbackClient : public OHOS::AppExecFwk::FormCallbackInterface,
-    public std::enable_shared_from_this<FormCallbackClient> {
+                           public std::enable_shared_from_this<FormCallbackClient> {
 public:
     FormCallbackClient() = default;
     virtual ~FormCallbackClient() = default;

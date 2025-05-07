@@ -19,6 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
@@ -34,8 +35,7 @@ enum class CallbackType {
 class DisplaySync final {
 public:
     DisplaySync() = delete;
-    explicit DisplaySync(RefPtr<UIDisplaySync>& uiDisplaySync)
-        : uiDisplaySync_(uiDisplaySync) {}
+    explicit DisplaySync(RefPtr<UIDisplaySync>& uiDisplaySync) : uiDisplaySync_(uiDisplaySync) {}
 
     ~DisplaySync()
     {

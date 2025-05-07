@@ -15,22 +15,21 @@
 
 #include "typography_create.h"
 
-#include "texgine_canvas.h"
-
 #include "convert.h"
+#include "texgine_canvas.h"
 #include "typography.h"
 
 namespace OHOS {
 namespace Rosen {
-std::unique_ptr<TypographyCreate> TypographyCreate::Create(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+std::unique_ptr<TypographyCreate> TypographyCreate::Create(
+    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
 {
     return std::make_unique<AdapterTextEngine::TypographyCreate>(style, collection);
 }
 
 namespace AdapterTextEngine {
-TypographyCreate::TypographyCreate(const TypographyStyle& style,
-    std::shared_ptr<OHOS::Rosen::FontCollection> collection)
+TypographyCreate::TypographyCreate(
+    const TypographyStyle& style, std::shared_ptr<OHOS::Rosen::FontCollection> collection)
 {
     auto paragraphStyle = Convert(style);
     auto fontProviders = Convert(collection)->Get();
@@ -55,15 +54,13 @@ void TypographyCreate::AppendText(const std::u16string& text)
 
 void TypographyCreate::AppendSymbol(const uint32_t& symbolId)
 {
-    std::vector<uint32_t> symbol = {symbolId};
+    std::vector<uint32_t> symbol = { symbolId };
     builder_->AppendSpan(symbol);
 }
 
 class TextEnginePlaceholderRun : public TextEngine::AnySpan {
 public:
-    explicit TextEnginePlaceholderRun(const PlaceholderSpan &span): span_(span)
-    {
-    }
+    explicit TextEnginePlaceholderRun(const PlaceholderSpan& span) : span_(span) {}
 
     double GetWidth() const override
     {
@@ -90,7 +87,7 @@ public:
         return span_.baselineOffset;
     }
 
-    void Paint(TextEngine::TexgineCanvas &canvas, double offsetX, double offsetY) override
+    void Paint(TextEngine::TexgineCanvas& canvas, double offsetX, double offsetY) override
     {
         PaintBackgroundRect(canvas, offsetX, offsetY);
     }

@@ -270,7 +270,7 @@ typedef enum {
      * Draw each pair of points as a line segment.
      */
     POINT_MODE_LINES,
-     /**
+    /**
      * Draw the array of points as a open polygon.
      */
     POINT_MODE_POLYGON,
@@ -301,8 +301,8 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasDrawPoint(OH_Drawing_Canvas* canvas, const
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_CanvasDrawPoints(OH_Drawing_Canvas*, OH_Drawing_PointMode mode,
-    uint32_t count, const OH_Drawing_Point2D*);
+void OH_Drawing_CanvasDrawPoints(
+    OH_Drawing_Canvas*, OH_Drawing_PointMode mode, uint32_t count, const OH_Drawing_Point2D*);
 
 /**
  * @brief Draws a bitmap.
@@ -368,8 +368,8 @@ void OH_Drawing_CanvasDrawCircle(OH_Drawing_Canvas*, const OH_Drawing_Point*, fl
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawColor(OH_Drawing_Canvas* canvas, uint32_t color,
-    OH_Drawing_BlendMode blendMode);
+OH_Drawing_ErrorCode OH_Drawing_CanvasDrawColor(
+    OH_Drawing_Canvas* canvas, uint32_t color, OH_Drawing_BlendMode blendMode);
 
 /**
  * @brief Draws an oval.
@@ -422,8 +422,8 @@ void OH_Drawing_CanvasDrawRoundRect(OH_Drawing_Canvas*, const OH_Drawing_RoundRe
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawSingleCharacter(OH_Drawing_Canvas* canvas, const char* str,
-    const OH_Drawing_Font* font, float x, float y);
+OH_Drawing_ErrorCode OH_Drawing_CanvasDrawSingleCharacter(
+    OH_Drawing_Canvas* canvas, const char* str, const OH_Drawing_Font* font, float x, float y);
 
 /**
  * @brief Draws a textblob.
@@ -466,8 +466,8 @@ typedef enum {
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_CanvasClipRect(OH_Drawing_Canvas*, const OH_Drawing_Rect*,
-    OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
+void OH_Drawing_CanvasClipRect(
+    OH_Drawing_Canvas*, const OH_Drawing_Rect*, OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
 
 /**
  * @brief Clip a round rect.
@@ -480,8 +480,8 @@ void OH_Drawing_CanvasClipRect(OH_Drawing_Canvas*, const OH_Drawing_Rect*,
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_CanvasClipRoundRect(OH_Drawing_Canvas*, const OH_Drawing_RoundRect*,
-    OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
+void OH_Drawing_CanvasClipRoundRect(
+    OH_Drawing_Canvas*, const OH_Drawing_RoundRect*, OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
 
 /**
  * @brief Clip a path.
@@ -494,8 +494,8 @@ void OH_Drawing_CanvasClipRoundRect(OH_Drawing_Canvas*, const OH_Drawing_RoundRe
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_CanvasClipPath(OH_Drawing_Canvas*, const OH_Drawing_Path*,
-    OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
+void OH_Drawing_CanvasClipPath(
+    OH_Drawing_Canvas*, const OH_Drawing_Path*, OH_Drawing_CanvasClipOp clipOp, bool doAntiAlias);
 
 /**
  * @brief Clips a region.
@@ -510,8 +510,8 @@ void OH_Drawing_CanvasClipPath(OH_Drawing_Canvas*, const OH_Drawing_Path*,
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_CanvasClipRegion(OH_Drawing_Canvas* canvas, const OH_Drawing_Region* region,
-    OH_Drawing_CanvasClipOp clipOp);
+OH_Drawing_ErrorCode OH_Drawing_CanvasClipRegion(
+    OH_Drawing_Canvas* canvas, const OH_Drawing_Region* region, OH_Drawing_CanvasClipOp clipOp);
 
 /**
  * @brief Rotates by degrees. Positive degrees rotates clockwise.
@@ -707,9 +707,8 @@ void OH_Drawing_CanvasResetMatrix(OH_Drawing_Canvas*);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas*, const OH_Drawing_Image*,
-    const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, const OH_Drawing_SamplingOptions*,
-    OH_Drawing_SrcRectConstraint);
+void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas*, const OH_Drawing_Image*, const OH_Drawing_Rect* src,
+    const OH_Drawing_Rect* dst, const OH_Drawing_SamplingOptions*, OH_Drawing_SrcRectConstraint);
 
 /**
  * @brief Draws the specified source rectangle of the image onto the canvas,
@@ -723,8 +722,8 @@ void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas*, const OH_Drawing_
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_CanvasDrawImageRect(OH_Drawing_Canvas*, OH_Drawing_Image*,
-    OH_Drawing_Rect* dst, OH_Drawing_SamplingOptions*);
+void OH_Drawing_CanvasDrawImageRect(
+    OH_Drawing_Canvas*, OH_Drawing_Image*, OH_Drawing_Rect* dst, OH_Drawing_SamplingOptions*);
 
 /**
  * @brief Enumerates of vertices flags.
@@ -762,9 +761,9 @@ typedef enum {
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas*, OH_Drawing_VertexMode vertexMmode,
-    int32_t vertexCount, const OH_Drawing_Point2D* positions, const OH_Drawing_Point2D* texs,
-    const uint32_t* colors, int32_t indexCount, const uint16_t* indices, OH_Drawing_BlendMode mode);
+void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas*, OH_Drawing_VertexMode vertexMmode, int32_t vertexCount,
+    const OH_Drawing_Point2D* positions, const OH_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
+    const uint16_t* indices, OH_Drawing_BlendMode mode);
 
 /**
  * @brief Read pixels data from canvas.
@@ -780,8 +779,8 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas*, OH_Drawing_VertexMode ver
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_CanvasReadPixels(OH_Drawing_Canvas*, OH_Drawing_Image_Info*,
-    void* dstPixels, uint32_t dstRowBytes, int32_t srcX, int32_t srcY);
+bool OH_Drawing_CanvasReadPixels(
+    OH_Drawing_Canvas*, OH_Drawing_Image_Info*, void* dstPixels, uint32_t dstRowBytes, int32_t srcX, int32_t srcY);
 
 /**
  * @brief Read pixels data to a bitmap from canvas.

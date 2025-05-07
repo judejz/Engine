@@ -224,8 +224,7 @@ PageTransitionOption JSPageTransition::ParseTransitionOption(const JSRef<JSVal>&
     }
     option.delay = jsObj->GetPropertyValue<int32_t>("delay", 0);
     auto routeTypeTmp = jsObj->GetPropertyValue<int32_t>("type", static_cast<int32_t>(RouteType::NONE));
-    if (routeTypeTmp >= static_cast<int32_t>(RouteType::NONE) &&
-        routeTypeTmp <= static_cast<int32_t>(RouteType::POP)) {
+    if (routeTypeTmp >= static_cast<int32_t>(RouteType::NONE) && routeTypeTmp <= static_cast<int32_t>(RouteType::POP)) {
         option.routeType = static_cast<RouteType>(routeTypeTmp);
     }
     JSRef<JSVal> curveArgs = jsObj->GetProperty("curve");

@@ -17,8 +17,8 @@
 #include <sstream>
 
 #include "dns_quality_diag.h"
-#include "net_handle.h"
 #include "net_conn_client.h"
+#include "net_handle.h"
 
 namespace OHOS::nmd {
 namespace {
@@ -53,8 +53,7 @@ DnsQualityDiag &DnsQualityDiag::GetInstance()
 int32_t DnsQualityDiag::InitHandler()
 {
     if (handler_ == nullptr) {
-        std::shared_ptr<AppExecFwk::EventRunner> runner_ =
-            AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
+        std::shared_ptr<AppExecFwk::EventRunner> runner_ = AppExecFwk::EventRunner::Create(DNS_DIAG_WORK_THREAD);
         if (!runner_) {
             NETNATIVE_LOGE("Create net policy work event runner.");
         } else {
@@ -66,18 +65,18 @@ int32_t DnsQualityDiag::InitHandler()
 
 int32_t DnsQualityDiag::SendHealthReport(NetsysNative::NetDnsHealthReport healthreport)
 {
-    for (auto cb: healthListeners_) {
+    for (auto cb : healthListeners_) {
         cb->OnDnsHealthReport(healthreport);
     }
 
     return 0;
 }
-int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo* addrinfo, NetsysNative::NetDnsResultReport &report)
+int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo *addrinfo, NetsysNative::NetDnsResultReport &report)
 {
     for (uint8_t i = 0; i < size; i++) {
         NetsysNative::NetDnsResultAddrInfo ai;
         AddrInfo *tmp = &(addrinfo[i]);
-        void* addr = NULL;
+        void *addr = NULL;
         char c_addr[INET6_ADDRSTRLEN];
         switch (tmp->aiFamily) {
             case AF_INET:
@@ -100,13 +99,13 @@ int32_t DnsQualityDiag::ParseReportAddr(uint32_t size, AddrInfo* addrinfo, Netsy
     return 0;
 }
 
-int32_t DnsQualityDiag::ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime,
-    char* name, uint32_t size, int32_t failreason, QueryParam queryParam, AddrInfo* addrinfo)
+int32_t DnsQualityDiag::ReportDnsResult(uint16_t netId, uint16_t uid, uint32_t pid, int32_t usedtime, char *name,
+                                        uint32_t size, int32_t failreason, QueryParam queryParam, AddrInfo *addrinfo)
 {
     bool reportSizeReachLimit = (report_.size() >= MAX_RESULT_SIZE);
 
-    NETNATIVE_LOG_D("ReportDnsResult: %{public}d, %{public}d, %{public}d, %{public}d, %{public}d, %{public}d",
-                    netId, uid, pid, usedtime, size, failreason);
+    NETNATIVE_LOG_D("ReportDnsResult: %{public}d, %{public}d, %{public}d, %{public}d, %{public}d, %{public}d", netId,
+                    uid, pid, usedtime, size, failreason);
 
     if (queryParam.type == 1) {
         NETNATIVE_LOG_D("ReportDnsResult: query from Netmanager ignore report");
@@ -162,7 +161,7 @@ int32_t DnsQualityDiag::UnregisterResultListener(const sptr<INetDnsResultCallbac
         handler_started = false;
     }
     NETNATIVE_LOG_D("UnregisterResultListener");
-    
+
     return 0;
 }
 
@@ -171,7 +170,7 @@ int32_t DnsQualityDiag::RegisterHealthListener(const sptr<INetDnsHealthCallback>
     healthListeners_.push_back(callback);
     handler_started = true;
     handler_->SendEvent(DnsQualityEventHandler::MSG_DNS_MONITOR_LOOP, monitor_loop_delay);
-    
+
     return 0;
 }
 
@@ -181,7 +180,7 @@ int32_t DnsQualityDiag::UnregisterHealthListener(const sptr<INetDnsHealthCallbac
     if (healthListeners_.empty()) {
         handler_started = false;
     }
-    
+
     return 0;
 }
 
@@ -245,7 +244,7 @@ int32_t DnsQualityDiag::send_dns_report()
         std::list<NetsysNative::NetDnsResultReport> reportSend(report_);
         report_.clear();
         NETNATIVE_LOG_D("send_dns_report (%{public}zu)", reportSend.size());
-        for (auto cb: resultListeners_) {
+        for (auto cb : resultListeners_) {
             NETNATIVE_LOG_D("send_dns_report cb)");
             cb->OnDnsResultReport(reportSend.size(), reportSend);
         }
@@ -267,7 +266,7 @@ int32_t DnsQualityDiag::add_dns_report(std::shared_ptr<NetsysNative::NetDnsResul
     return 0;
 }
 
-int32_t DnsQualityDiag::load_query_addr(const char* defaultAddr)
+int32_t DnsQualityDiag::load_query_addr(const char *defaultAddr)
 {
     if (!std::filesystem::exists(URL_CFG_FILE)) {
         NETNATIVE_LOGE("File not exist (%{public}s)", URL_CFG_FILE);

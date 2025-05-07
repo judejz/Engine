@@ -18,7 +18,10 @@
 #define private public
 #define protected public
 #include "test/mock/base/mock_task_executor.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_paragraph.h"
+#include "test/mock/core/rosen/mock_canvas.h"
 
 #include "base/geometry/axis.h"
 #include "base/geometry/dimension.h"
@@ -40,10 +43,7 @@
 #include "core/components_ng/pattern/slider/slider_pattern.h"
 #include "core/components_ng/pattern/slider/slider_style.h"
 #include "core/components_ng/render/drawing_mock.h"
-#include "test/mock/core/rosen/mock_canvas.h"
-#include "test/mock/core/common/mock_theme_manager.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -673,7 +673,7 @@ HWTEST_F(SliderExTestNg, SliderPaintMethodTest001, TestSize.Level1)
     EXPECT_EQ(sliderPaintMethod.sliderContentModifier_->selectedBorderRadius_->Get(),
         static_cast<float>(SLIDER_NONE_TRACK_THICKNRESS.ConvertToPx()) * HALF);
 
-    //change sliderMode
+    // change sliderMode
     AceType::DynamicCast<SliderPaintProperty>(paintWrapper->GetPaintProperty())
         ->UpdateSliderMode(SliderModelNG::SliderMode::NONE);
     sliderPaintMethod.UpdateContentModifier(Referenced::RawPtr(paintWrapper));
@@ -1467,7 +1467,7 @@ HWTEST_F(SliderExTestNg, SliderValidRangeTest004, TestSize.Level1)
             EXPECT_EQ(rangeValue->GetFromValue(), checkRangeValue.get()->GetFromValue());
             EXPECT_EQ(rangeValue->GetToValue(), checkRangeValue.get()->GetToValue());
         } else {
-            //should not never call. If you are here test FAILED
+            // should not never call. If you are here test FAILED
             ASSERT_TRUE(sliderPaintProperty->GetValidSlideRange().has_value());
         }
     }
@@ -1645,9 +1645,9 @@ HWTEST_F(SliderExTestNg, SliderTrackBackgroundColor001, TestSize.Level1)
 
     EXPECT_EQ(defaultGradientColors.size(), testGradientColors.size());
     EXPECT_EQ(defaultGradientColors.at(0).GetLinearColor().ToColor().GetValue(),
-    testGradientColors.at(0).GetLinearColor().ToColor().GetValue());
+        testGradientColors.at(0).GetLinearColor().ToColor().GetValue());
     EXPECT_EQ(defaultGradientColors.at(1).GetLinearColor().ToColor().GetValue(),
-    testGradientColors.at(1).GetLinearColor().ToColor().GetValue());
+        testGradientColors.at(1).GetLinearColor().ToColor().GetValue());
     EXPECT_EQ(defaultGradientColors.at(0).GetDimension(), testGradientColors.at(0).GetDimension());
     EXPECT_EQ(defaultGradientColors.at(1).GetDimension(), testGradientColors.at(1).GetDimension());
 }

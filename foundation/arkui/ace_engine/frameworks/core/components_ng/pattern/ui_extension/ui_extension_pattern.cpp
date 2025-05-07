@@ -17,8 +17,6 @@
 
 #include <optional>
 
-#include "core/event/key_event.h"
-#include "core/event/pointer_event.h"
 #include "session/host/include/extension_session.h"
 #include "session/host/include/session.h"
 #include "ui/rs_surface_node.h"
@@ -27,8 +25,8 @@
 #include "adapter/ohos/entrance/ace_extra_input_data.h"
 #include "adapter/ohos/entrance/mmi_event_convertor.h"
 #include "adapter/ohos/osal/want_wrap_ohos.h"
-#include "base/geometry/offset.h"
 #include "base/error/error_code.h"
+#include "base/geometry/offset.h"
 #include "base/utils/utils.h"
 #include "core/common/container.h"
 #include "core/components_ng/event/event_hub.h"
@@ -44,7 +42,9 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/components_ng/render/adapter/rosen_window.h"
 #include "core/event/ace_events.h"
+#include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
+#include "core/event/pointer_event.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -55,10 +55,9 @@ constexpr char ABILITY_KEY_ASYNC[] = "ability.want.params.KeyAsync";
 constexpr char ABILITY_KEY_IS_MODAL[] = "ability.want.params.IsModal";
 constexpr char ATOMIC_SERVICE_PREFIX[] = "com.atomicservice.";
 constexpr char PROHIBIT_NESTING_FAIL_NAME[] = "Prohibit_Nesting_SecurityUIExtensionComponent";
-constexpr char PROHIBIT_NESTING_FAIL_MESSAGE[] =
-    "Prohibit nesting securityUIExtensionComponent in UIExtensionAbility";
+constexpr char PROHIBIT_NESTING_FAIL_MESSAGE[] = "Prohibit nesting securityUIExtensionComponent in UIExtensionAbility";
 
-bool StartWith(const std::string &source, const std::string &prefix)
+bool StartWith(const std::string& source, const std::string& prefix)
 {
     if (source.empty() || prefix.empty()) {
         return false;
@@ -69,7 +68,7 @@ bool StartWith(const std::string &source, const std::string &prefix)
 
 class UIExtensionAccessibilityChildTreeCallback : public AccessibilityChildTreeCallback {
 public:
-    UIExtensionAccessibilityChildTreeCallback(const WeakPtr<UIExtensionPattern> &weakPattern, int64_t accessibilityId)
+    UIExtensionAccessibilityChildTreeCallback(const WeakPtr<UIExtensionPattern>& weakPattern, int64_t accessibilityId)
         : AccessibilityChildTreeCallback(accessibilityId), weakPattern_(weakPattern)
     {}
 
@@ -136,11 +135,11 @@ private:
     bool isReg_ = false;
     WeakPtr<UIExtensionPattern> weakPattern_;
 };
-}
+} // namespace
 UIExtensionPattern::UIExtensionPattern(
     bool isTransferringCaller, bool isModal, bool isAsyncModalBinding, SessionType sessionType)
-    : isTransferringCaller_(isTransferringCaller), isModal_(isModal),
-    isAsyncModalBinding_(isAsyncModalBinding), sessionType_(sessionType)
+    : isTransferringCaller_(isTransferringCaller), isModal_(isModal), isAsyncModalBinding_(isAsyncModalBinding),
+      sessionType_(sessionType)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -149,8 +148,7 @@ UIExtensionPattern::UIExtensionPattern(
     uiExtensionId_ = uiExtensionManager->ApplyExtensionId();
     sessionWrapper_ = SessionWrapperFactory::CreateSessionWrapper(
         sessionType, AceType::WeakClaim(this), instanceId_, isTransferringCaller_);
-    accessibilitySessionAdapter_ =
-        AceType::MakeRefPtr<AccessibilitySessionAdapterUIExtension>(sessionWrapper_);
+    accessibilitySessionAdapter_ = AceType::MakeRefPtr<AccessibilitySessionAdapterUIExtension>(sessionWrapper_);
     UIEXT_LOGI("The %{public}smodal UIExtension is created.", isModal_ ? "" : "non");
 }
 
@@ -253,8 +251,8 @@ bool UIExtensionPattern::CheckConstraint()
     CHECK_NULL_RETURN(container, false);
     if (container->GetUIContentType() == UIContentType::SECURITY_UI_EXTENSION) {
         UIEXT_LOGE("Not allowed nesting in SECURITY_UI_EXTENSION.");
-        FireOnErrorCallback(ERROR_CODE_UIEXTENSION_FORBID_CASCADE,
-            PROHIBIT_NESTING_FAIL_NAME, PROHIBIT_NESTING_FAIL_MESSAGE);
+        FireOnErrorCallback(
+            ERROR_CODE_UIEXTENSION_FORBID_CASCADE, PROHIBIT_NESTING_FAIL_NAME, PROHIBIT_NESTING_FAIL_MESSAGE);
         return false;
     }
 
@@ -287,8 +285,7 @@ void UIExtensionPattern::UpdateWant(const AAFwk::Want& want)
     isKeyAsync_ = want.GetBoolParam(ABILITY_KEY_ASYNC, false);
     UIExtensionUsage uIExtensionUsage = GetUIExtensionUsage(want);
     usage_ = uIExtensionUsage;
-    UIEXT_LOGI("The ability KeyAsync %{public}d, uIExtensionUsage: %{public}u.",
-        isKeyAsync_, uIExtensionUsage);
+    UIEXT_LOGI("The ability KeyAsync %{public}d, uIExtensionUsage: %{public}u.", isKeyAsync_, uIExtensionUsage);
     MountPlaceholderNode();
     SessionConfig config;
     config.isAsyncModalBinding = isAsyncModalBinding_;
@@ -461,14 +458,11 @@ void UIExtensionPattern::OnAttachToFrameNode()
     CHECK_NULL_VOID(host);
     auto eventHub = host->GetEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
-    OnAreaChangedFunc onAreaChangedFunc = [weak = WeakClaim(this)](
-        const RectF& oldRect,
-        const OffsetF& oldOrigin,
-        const RectF& rect,
-        const OffsetF& origin) {
-            auto pattern = weak.Upgrade();
-            CHECK_NULL_VOID(pattern);
-            pattern->DispatchDisplayArea();
+    OnAreaChangedFunc onAreaChangedFunc = [weak = WeakClaim(this)](const RectF& oldRect, const OffsetF& oldOrigin,
+                                              const RectF& rect, const OffsetF& origin) {
+        auto pattern = weak.Upgrade();
+        CHECK_NULL_VOID(pattern);
+        pattern->DispatchDisplayArea();
     };
     eventHub->AddInnerOnAreaChangedCallback(host->GetId(), std::move(onAreaChangedFunc));
     pipeline->AddOnAreaChangeNode(host->GetId());
@@ -1048,8 +1042,8 @@ void UIExtensionPattern::InitializeAccessibility()
     auto frameNode = frameNode_.Upgrade();
     CHECK_NULL_VOID(frameNode);
     int64_t accessibilityId = frameNode->GetAccessibilityId();
-    accessibilityChildTreeCallback_ = std::make_shared<UIExtensionAccessibilityChildTreeCallback>(
-        WeakClaim(this), accessibilityId);
+    accessibilityChildTreeCallback_ =
+        std::make_shared<UIExtensionAccessibilityChildTreeCallback>(WeakClaim(this), accessibilityId);
     CHECK_NULL_VOID(accessibilityChildTreeCallback_);
     if (accessibilityManager->IsRegister()) {
         accessibilityChildTreeCallback_->OnRegister(ngPipeline->GetFocusWindowId(), accessibilityManager->GetTreeId());

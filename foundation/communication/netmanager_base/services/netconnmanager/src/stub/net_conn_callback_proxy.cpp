@@ -19,9 +19,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-NetConnCallbackProxy::NetConnCallbackProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<INetConnCallback>(impl)
-{}
+NetConnCallbackProxy::NetConnCallbackProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<INetConnCallback>(impl) {}
 
 NetConnCallbackProxy::~NetConnCallbackProxy() {}
 
@@ -51,16 +49,16 @@ int32_t NetConnCallbackProxy::NetAvailable(sptr<NetHandle> &netHandle)
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE),
-                                      data, reply, option);
+    int32_t ret =
+        remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_AVAILABLE), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
     return ret;
 }
 
-int32_t NetConnCallbackProxy::NetCapabilitiesChange(
-    sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap)
+int32_t NetConnCallbackProxy::NetCapabilitiesChange(sptr<NetHandle> &netHandle,
+                                                    const sptr<NetAllCapabilities> &netAllCap)
 {
     MessageParcel data;
     if (!WriteInterfaceToken(data)) {
@@ -104,8 +102,8 @@ int32_t NetConnCallbackProxy::NetCapabilitiesChange(
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CAPABILITIES_CHANGE),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CAPABILITIES_CHANGE), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -143,9 +141,8 @@ int32_t NetConnCallbackProxy::NetConnectionPropertiesChange(sptr<NetHandle> &net
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret =
-        remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CONNECTION_PROPERTIES_CHANGE),
-                            data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_CONNECTION_PROPERTIES_CHANGE), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -178,8 +175,7 @@ int32_t NetConnCallbackProxy::NetLost(sptr<NetHandle> &netHandle)
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_LOST),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_LOST), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -203,8 +199,8 @@ int32_t NetConnCallbackProxy::NetUnavailable()
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_UNAVAILABLE),
-                                      data, reply, option);
+    int32_t ret =
+        remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_UNAVAILABLE), data, reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -239,8 +235,8 @@ int32_t NetConnCallbackProxy::NetBlockStatusChange(sptr<NetHandle> &netHandle, b
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_BLOCK_STATUS_CHANGE),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(ConnCallbackInterfaceCode::NET_BLOCK_STATUS_CHANGE), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -258,7 +254,8 @@ bool NetConnCallbackProxy::WriteInterfaceToken(MessageParcel &data)
 
 PreAirplaneCallbackProxy::PreAirplaneCallbackProxy(const sptr<IRemoteObject> &impl)
     : IRemoteProxy<IPreAirplaneCallback>(impl)
-{}
+{
+}
 
 int32_t PreAirplaneCallbackProxy::PreAirplaneStart()
 {
@@ -278,8 +275,8 @@ int32_t PreAirplaneCallbackProxy::PreAirplaneStart()
     MessageParcel reply;
     MessageOption option;
     option.SetFlags(MessageOption::TF_ASYNC);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(PreAirplaneCallbackInterfaceCode::PRE_AIRPLANE_START),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(PreAirplaneCallbackInterfaceCode::PRE_AIRPLANE_START), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }

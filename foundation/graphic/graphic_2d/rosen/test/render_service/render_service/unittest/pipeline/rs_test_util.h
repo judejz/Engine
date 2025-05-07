@@ -18,6 +18,7 @@
 
 #include "iconsumer_surface.h"
 #include "surface.h"
+
 #include "pipeline/rs_base_render_util.h"
 #include "pipeline/rs_render_service_listener.h"
 
@@ -29,6 +30,7 @@ public:
     static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNode();
     static std::shared_ptr<RSSurfaceRenderNode> CreateSurfaceNodeWithBuffer();
     static void InitRenderNodeGC();
+
 private:
     static inline BufferRequestConfig requestConfig = {
         .width = 0x100,
@@ -46,6 +48,6 @@ private:
     static inline sptr<Surface> psurf = nullptr;
     static NodeId id;
 };
-} // namespace ROSEN
+} // namespace Rosen
 } // namespace OHOS
 #endif // RS_TEST_UTIL_H

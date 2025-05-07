@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "hm_symbol_node_build.h"
+
 #include "include/pathops/SkPathOps.h"
 
 namespace OHOS {
@@ -77,17 +78,17 @@ static void MergeMaskPath(const std::vector<size_t>& maskIndexes, std::vector<RS
  * @param pathsColor (output paramer) the result of the merge, where each merged path corresponds to a specific color
  * @param colorGroups the groups informations of static drawing, include color data
  */
-static void MergePathByLayerColor(const std::vector<RSGroupInfo>& groupInfos,
-    std::vector<RSPath>& pathLayers, const std::vector<size_t>& groupIndexes,
-    std::vector<TextEngine::NodeLayerInfo>& pathsColor, const std::vector<RSRenderGroup>& colorGroups)
+static void MergePathByLayerColor(const std::vector<RSGroupInfo>& groupInfos, std::vector<RSPath>& pathLayers,
+    const std::vector<size_t>& groupIndexes, std::vector<TextEngine::NodeLayerInfo>& pathsColor,
+    const std::vector<RSRenderGroup>& colorGroups)
 {
     size_t pathsColorIndex = 0;
-    RSSColor color = {0, 0, 0, 0}; // default color with 0 alpha
+    RSSColor color = { 0, 0, 0, 0 }; // default color with 0 alpha
     for (const auto& groupInfo : groupInfos) {
         TextEngine::NodeLayerInfo tempLayer;
         size_t currentIndex = 0; // the current layerindex, that effective index of tempLayer
         bool isFirst = true;
-        for (size_t layerIndex: groupInfo.layerIndexes) {
+        for (size_t layerIndex : groupInfo.layerIndexes) {
             if (layerIndex >= pathLayers.size() || layerIndex >= groupIndexes.size()) {
                 continue;
             }
@@ -142,13 +143,13 @@ static bool IsMaskLayer(RSPath& multPath, const std::vector<RSGroupInfo>& groupI
     return true;
 }
 
-SymbolNodeBuild::SymbolNodeBuild(const RSAnimationSetting &animationSetting, const RSHMSymbolData &symbolData,
-    const RSEffectStrategy &effectStrategy,
-    const std::pair<float, float> &offset) : animationSetting_(animationSetting),
-    symbolData_(symbolData), effectStrategy_(effectStrategy),
-    offsetX_(offset.first), offsetY_(offset.second) {}
+SymbolNodeBuild::SymbolNodeBuild(const RSAnimationSetting& animationSetting, const RSHMSymbolData& symbolData,
+    const RSEffectStrategy& effectStrategy, const std::pair<float, float>& offset)
+    : animationSetting_(animationSetting), symbolData_(symbolData), effectStrategy_(effectStrategy),
+      offsetX_(offset.first), offsetY_(offset.second)
+{}
 
-void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
+void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
     std::shared_ptr<TextEngine::SymbolAnimationConfig> symbolAnimationConfig)
 {
     TextEngine::SymbolNode symbolNode;
@@ -158,8 +159,8 @@ void SymbolNodeBuild::AddWholeAnimation(const RSHMSymbolData &symbolData, const 
     symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
 }
 
-void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData &symbolData, const Vector4f &nodeBounds,
-    std::vector<RSGroupSetting> &groupSettings,
+void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData& symbolData, const Vector4f& nodeBounds,
+    std::vector<RSGroupSetting>& groupSettings,
     std::shared_ptr<TextEngine::SymbolAnimationConfig> symbolAnimationConfig)
 {
     std::vector<RSPath> paths;
@@ -174,7 +175,7 @@ void SymbolNodeBuild::AddHierarchicalAnimation(RSHMSymbolData &symbolData, const
     }
 
     // Splitting animation nodes information
-    for (auto& groupSetting: groupSettings) {
+    for (auto& groupSetting : groupSettings) {
         TextEngine::SymbolNode symbolNode;
         TextEngine::NodeLayerInfo maskPath;
         bool isMask = IsMaskLayer(maskPath.path, groupSetting.groupInfos, pathLayers);
@@ -238,6 +239,6 @@ bool SymbolNodeBuild::DecomposeSymbolAndDraw()
     symbolAnimationConfig->commonSubType = commonSubType_;
     return animationFunc_(symbolAnimationConfig);
 }
-}
-}
-}
+} // namespace SPText
+} // namespace Rosen
+} // namespace OHOS

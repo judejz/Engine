@@ -21,9 +21,9 @@
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/select/select_theme.h"
 #include "core/components_ng/layout/box_layout_algorithm.h"
+#include "core/components_ng/pattern/menu/menu_pattern.h"
 #include "core/components_ng/pattern/menu/menu_theme.h"
 #include "core/components_ng/property/measure_utils.h"
-#include "core/components_ng/pattern/menu/menu_pattern.h"
 
 namespace OHOS::Ace::NG {
 void MultiMenuLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
@@ -104,8 +104,8 @@ void MultiMenuLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     }
 }
 
-void MultiMenuLayoutAlgorithm::UpdateSelfSize(LayoutWrapper* layoutWrapper,
-    LayoutConstraintF& childConstraint, std::optional<LayoutConstraintF>& layoutConstraint)
+void MultiMenuLayoutAlgorithm::UpdateSelfSize(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint,
+    std::optional<LayoutConstraintF>& layoutConstraint)
 {
     float contentHeight = 0.0f;
     float contentWidth = childConstraint.selfIdealSize.Width().value();

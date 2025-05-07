@@ -15,9 +15,9 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_qrcode.h"
 
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_qrcode_theme.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/models/qrcode_model_impl.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_qrcode_theme.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/qrcode/qrcode_theme.h"
 #include "core/components_ng/base/view_abstract.h"

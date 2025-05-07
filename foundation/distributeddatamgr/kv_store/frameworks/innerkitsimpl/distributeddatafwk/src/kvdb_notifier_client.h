@@ -16,43 +16,49 @@
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_NOTIFIER_CLIENT_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_NOTIFIER_CLIENT_H
 
-#include <mutex>
 #include "concurrent_map.h"
 #include "kvdb_notifier_stub.h"
 #include "kvstore_sync_callback.h"
+#include <mutex>
 
 namespace OHOS {
 namespace DistributedKv {
 class KVDBNotifierClient : public KVDBNotifierStub {
 public:
-    KVDBNotifierClient() = default;
-    virtual ~KVDBNotifierClient();
+  KVDBNotifierClient() = default;
+  virtual ~KVDBNotifierClient();
 
-    void SyncCompleted(const std::map<std::string, Status> &results, uint64_t sequenceId) override;
-    void SyncCompleted(uint64_t seqNum, ProgressDetail &&detail) override;
+  void SyncCompleted(const std::map<std::string, Status> &results,
+                     uint64_t sequenceId) override;
+  void SyncCompleted(uint64_t seqNum, ProgressDetail &&detail) override;
 
-    void OnRemoteChange(const std::map<std::string, bool> &mask, int32_t dataType) override;
+  void OnRemoteChange(const std::map<std::string, bool> &mask,
+                      int32_t dataType) override;
 
-    void OnSwitchChange(const SwitchNotification &notification) override;
+  void OnSwitchChange(const SwitchNotification &notification) override;
 
-    void AddSyncCallback(const std::shared_ptr<KvStoreSyncCallback> callback, uint64_t sequenceId);
+  void AddSyncCallback(const std::shared_ptr<KvStoreSyncCallback> callback,
+                       uint64_t sequenceId);
 
-    void DeleteSyncCallback(uint64_t sequenceId);
+  void DeleteSyncCallback(uint64_t sequenceId);
 
-    void AddSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer);
+  void AddSwitchCallback(const std::string &appId,
+                         std::shared_ptr<KvStoreObserver> observer);
 
-    void DeleteSwitchCallback(const std::string &appId, std::shared_ptr<KvStoreObserver> observer);
+  void DeleteSwitchCallback(const std::string &appId,
+                            std::shared_ptr<KvStoreObserver> observer);
 
-    void AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail &async);
-    void DeleteCloudSyncCallback(uint64_t sequenceId);
+  void AddCloudSyncCallback(uint64_t sequenceId, const AsyncDetail &async);
+  void DeleteCloudSyncCallback(uint64_t sequenceId);
 
-    bool IsChanged(const std::string &deviceId, DataType dataType);
+  bool IsChanged(const std::string &deviceId, DataType dataType);
 
 private:
-    ConcurrentMap<uint64_t, std::shared_ptr<KvStoreSyncCallback>> syncCallbackInfo_;
-    ConcurrentMap<std::string, std::pair<bool, bool>> remotes_;
-    ConcurrentMap<uintptr_t, std::shared_ptr<KvStoreObserver>> switchObservers_;
-    ConcurrentMap<uint64_t, AsyncDetail> cloudSyncCallbacks_;
+  ConcurrentMap<uint64_t, std::shared_ptr<KvStoreSyncCallback>>
+      syncCallbackInfo_;
+  ConcurrentMap<std::string, std::pair<bool, bool>> remotes_;
+  ConcurrentMap<uintptr_t, std::shared_ptr<KvStoreObserver>> switchObservers_;
+  ConcurrentMap<uint64_t, AsyncDetail> cloudSyncCallbacks_;
 };
 } // namespace DistributedKv
 } // namespace OHOS

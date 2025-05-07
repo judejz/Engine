@@ -14,8 +14,9 @@
  */
 
 #include "gtest/gtest.h"
-#include "params/rs_display_render_params.h"
 #include "limit_number.h"
+
+#include "params/rs_display_render_params.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -165,7 +166,6 @@ HWTEST_F(RSDisplayRenderParamsTest, HasProtectedLayer001, TestSize.Level1)
     params.displayHasProtectedSurface_[1] = false;
     EXPECT_FALSE(params.HasProtectedLayer());
 }
-
 
 /**
  * @tc.name: HasCaptureWindow001

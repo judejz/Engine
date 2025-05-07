@@ -37,6 +37,7 @@ public:
     {
         // do nothing. AnimatedImage keeps data in memory.
     }
+
 private:
     ACE_DISALLOW_COPY_AND_MOVE(AnimatedImageObject);
 };

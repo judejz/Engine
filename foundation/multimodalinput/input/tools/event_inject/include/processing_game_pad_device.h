@@ -23,19 +23,27 @@ namespace OHOS {
 namespace MMI {
 class ProcessingGamePadDevice : public DeviceBase {
 public:
-    ProcessingGamePadDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingGamePadDevice);
-    ~ProcessingGamePadDevice() = default;
-    int32_t TransformJsonDataToInputData(const DeviceItem& originalEvent, InputEventArray& inputEventArray);
+  ProcessingGamePadDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingGamePadDevice);
+  ~ProcessingGamePadDevice() = default;
+  int32_t TransformJsonDataToInputData(const DeviceItem &originalEvent,
+                                       InputEventArray &inputEventArray);
+
 private:
-    void TransformPadEventToInputEvent(const std::vector<DeviceEvent>& inputData,
-                                       InputEventArray& inputEventArray);
-    void TransformKeyPressEvent(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
-    void TransformKeyReleaseEvent(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
-    void TransformKeyClickEvent(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
-    void TransformRocker1Event(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
-    void TransformRocker2Event(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
-    void TransformDirectionKeyEvent(const DeviceEvent& padEvent, InputEventArray& inputEventArray);
+  void TransformPadEventToInputEvent(const std::vector<DeviceEvent> &inputData,
+                                     InputEventArray &inputEventArray);
+  void TransformKeyPressEvent(const DeviceEvent &padEvent,
+                              InputEventArray &inputEventArray);
+  void TransformKeyReleaseEvent(const DeviceEvent &padEvent,
+                                InputEventArray &inputEventArray);
+  void TransformKeyClickEvent(const DeviceEvent &padEvent,
+                              InputEventArray &inputEventArray);
+  void TransformRocker1Event(const DeviceEvent &padEvent,
+                             InputEventArray &inputEventArray);
+  void TransformRocker2Event(const DeviceEvent &padEvent,
+                             InputEventArray &inputEventArray);
+  void TransformDirectionKeyEvent(const DeviceEvent &padEvent,
+                                  InputEventArray &inputEventArray);
 };
 } // namespace MMI
 } // namespace OHOS

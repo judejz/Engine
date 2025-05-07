@@ -22,26 +22,25 @@ namespace OHOS {
 namespace AudioStandard {
 class PrivacyPriorityRouter : public RouterBase {
 public:
-    std::string name_ = "privacy_priority_router";
-    PrivacyPriorityRouter() {};
-    ~PrivacyPriorityRouter() {};
-    std::string GetClassName() override
-    {
-        return name_;
-    }
+  std::string name_ = "privacy_priority_router";
+  PrivacyPriorityRouter(){};
+  ~PrivacyPriorityRouter(){};
+  std::string GetClassName() override { return name_; }
 
-    RouterType GetRouterType() override
-    {
-        return ROUTER_TYPE_PRIVACY_PRIORITY;
-    }
+  RouterType GetRouterType() override { return ROUTER_TYPE_PRIVACY_PRIORITY; }
 
-    std::unique_ptr<AudioDeviceDescriptor> GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    vector<std::unique_ptr<AudioDeviceDescriptor>> GetRingRenderDevices(StreamUsage streamUsage,
-        int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
-    std::unique_ptr<AudioDeviceDescriptor> GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetMediaRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetCallCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  vector<std::unique_ptr<AudioDeviceDescriptor>>
+  GetRingRenderDevices(StreamUsage streamUsage, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetRecordCaptureDevice(SourceType sourceType, int32_t clientUID) override;
+  std::unique_ptr<AudioDeviceDescriptor>
+  GetToneRenderDevice(StreamUsage streamUsage, int32_t clientUID) override;
 };
 } // namespace AudioStandard
 } // namespace OHOS

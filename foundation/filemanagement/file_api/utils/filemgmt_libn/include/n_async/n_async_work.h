@@ -23,11 +23,12 @@ namespace FileManagement {
 namespace LibN {
 class NAsyncWork {
 public:
-    NAsyncWork(napi_env env) : env_(env) {}
-    virtual ~NAsyncWork() = default;
-    virtual NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) = 0;
+  NAsyncWork(napi_env env) : env_(env) {}
+  virtual ~NAsyncWork() = default;
+  virtual NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                        NContextCBComplete cbComplete) = 0;
 
-    napi_env env_ = nullptr;
+  napi_env env_ = nullptr;
 };
 } // namespace LibN
 } // namespace FileManagement

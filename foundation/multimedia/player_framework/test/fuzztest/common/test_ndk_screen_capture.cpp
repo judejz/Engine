@@ -14,33 +14,30 @@
  */
 
 #include "test_ndk_screen_capture.h"
-#include <sync_fence.h>
 #include "securec.h"
+#include <sync_fence.h>
 
 using namespace std;
 using namespace OHOS;
 using namespace OHOS::Media;
 
-void TestScreenCaptureNdkCallback::OnError(OH_AVScreenCapture *screenCapture, int32_t errorCode)
-{
-    cout << "Error received, errorCode: " << errorCode << endl;
+void TestScreenCaptureNdkCallback::OnError(OH_AVScreenCapture *screenCapture,
+                                           int32_t errorCode) {
+  cout << "Error received, errorCode: " << errorCode << endl;
 }
 
-void TestScreenCaptureNdkCallback::OnAudioBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady,
-    OH_AudioCaptureSourceType type)
-{
-    cout << "OnAudioBufferAvailable received: " << isReady << ", AudioCaptureSourceType: " << type << endl;
+void TestScreenCaptureNdkCallback::OnAudioBufferAvailable(
+    OH_AVScreenCapture *screenCapture, bool isReady,
+    OH_AudioCaptureSourceType type) {
+  cout << "OnAudioBufferAvailable received: " << isReady
+       << ", AudioCaptureSourceType: " << type << endl;
 }
 
-void TestScreenCaptureNdkCallback::OnVideoBufferAvailable(OH_AVScreenCapture *screenCapture, bool isReady)
-{
-    cout << "OnVideoBufferAvailable received: " << isReady << endl;
+void TestScreenCaptureNdkCallback::OnVideoBufferAvailable(
+    OH_AVScreenCapture *screenCapture, bool isReady) {
+  cout << "OnVideoBufferAvailable received: " << isReady << endl;
 }
 
-TestNdkScreenCapture::TestNdkScreenCapture()
-{
-}
+TestNdkScreenCapture::TestNdkScreenCapture() {}
 
-TestNdkScreenCapture::~TestNdkScreenCapture()
-{
-}
+TestNdkScreenCapture::~TestNdkScreenCapture() {}

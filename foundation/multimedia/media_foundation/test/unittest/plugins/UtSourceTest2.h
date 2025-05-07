@@ -23,29 +23,27 @@ namespace Media {
 namespace Plugin {
 class UtSourceTest2 : public SourcePlugin {
 public:
-    explicit UtSourceTest2(std::string name) : SourcePlugin(std::move(name))
-    {
-    }
+  explicit UtSourceTest2(std::string name) : SourcePlugin(std::move(name)) {}
 
-    ~UtSourceTest2() override = default;
+  ~UtSourceTest2() override = default;
 
-    Status SetSource(std::shared_ptr<MediaSource> source) override;
+  Status SetSource(std::shared_ptr<MediaSource> source) override;
 
-    Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
+  Status Read(std::shared_ptr<Buffer> &buffer, size_t expectedLen) override;
 
-    Status GetSize(uint64_t &size) override;
+  Status GetSize(uint64_t &size) override;
 
-    Status IsSeekable(bool& seekable);
+  Status IsSeekable(bool &seekable);
 
-    Seekable GetSeekable() override;
+  Seekable GetSeekable() override;
 
-    Status SeekToPos(int64_t offset) override;
+  Status SeekToPos(int64_t offset) override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    static bool available;
+  static bool available;
 };
 } // namespace Plugin
 } // namespace Media

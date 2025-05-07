@@ -15,25 +15,32 @@
 
 #ifndef PROCESS_SYSTEM_API_ADAPTER_IMPL_H
 #define PROCESS_SYSTEM_API_ADAPTER_IMPL_H
-#include <memory>
-#include "iprocess_system_api_adapter.h"
 #include "end_point.h"
+#include "iprocess_system_api_adapter.h"
+#include <memory>
 
 namespace OHOS::DistributedKv {
-class ProcessSystemApiAdapterImpl : public DistributedDB::IProcessSystemApiAdapter {
+class ProcessSystemApiAdapterImpl
+    : public DistributedDB::IProcessSystemApiAdapter {
 public:
-    using AccessEventHanle = DistributedDB::OnAccessControlledEvent;
-    using DBStatus = DistributedDB::DBStatus;
-    using DBOption = DistributedDB::SecurityOption;
-    API_EXPORT explicit ProcessSystemApiAdapterImpl(std::shared_ptr<Endpoint> endpoint);
-    API_EXPORT ~ProcessSystemApiAdapterImpl();
-    DBStatus RegOnAccessControlledEvent(const AccessEventHanle &callback) override;
-    bool IsAccessControlled() const override;
-    DBStatus SetSecurityOption(const std::string &filePath, const DBOption &option) override;
-    DBStatus GetSecurityOption(const std::string &filePath, DBOption &option) const override;
-    bool CheckDeviceSecurityAbility(const std::string &devId, const DBOption &option) const override;
+  using AccessEventHanle = DistributedDB::OnAccessControlledEvent;
+  using DBStatus = DistributedDB::DBStatus;
+  using DBOption = DistributedDB::SecurityOption;
+  API_EXPORT explicit ProcessSystemApiAdapterImpl(
+      std::shared_ptr<Endpoint> endpoint);
+  API_EXPORT ~ProcessSystemApiAdapterImpl();
+  DBStatus
+  RegOnAccessControlledEvent(const AccessEventHanle &callback) override;
+  bool IsAccessControlled() const override;
+  DBStatus SetSecurityOption(const std::string &filePath,
+                             const DBOption &option) override;
+  DBStatus GetSecurityOption(const std::string &filePath,
+                             DBOption &option) const override;
+  bool CheckDeviceSecurityAbility(const std::string &devId,
+                                  const DBOption &option) const override;
+
 private:
-    std::shared_ptr<Endpoint> endpoint_;
+  std::shared_ptr<Endpoint> endpoint_;
 };
-}
+} // namespace OHOS::DistributedKv
 #endif // PROCESS_SYSTEM_API_ADAPTER_IMPL_H

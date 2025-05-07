@@ -54,7 +54,7 @@ struct TextEditingValue {
     void MoveToPosition(int32_t position);
     void UpdateSelection(int32_t both);
     void UpdateSelection(int32_t start, int32_t end);
-    
+
 #if defined(IOS_PLATFORM)
     void UpdateCompose(int32_t start, int32_t end);
 #endif

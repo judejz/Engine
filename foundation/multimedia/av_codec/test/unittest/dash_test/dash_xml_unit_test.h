@@ -16,9 +16,9 @@
 #ifndef DASH_XML_UNIT_TEST_H
 #define DASH_XML_UNIT_TEST_H
 
-#include <memory>
-#include "gtest/gtest.h"
 #include "xml_parser.h"
+#include "gtest/gtest.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -26,19 +26,19 @@ namespace Plugins {
 namespace HttpPlugin {
 class DashXmlUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 };
 
 std::shared_ptr<XmlParser> xmlParser_ = std::make_shared<XmlParser>();
-}
-}
-}
-}
-#endif //DASH_XML_UNIT_TEST_H
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
+#endif // DASH_XML_UNIT_TEST_H

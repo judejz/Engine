@@ -23,42 +23,43 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT SystemDefinedAppItem : public SystemDefinedRecord {
 public:
-    SystemDefinedAppItem();
-    SystemDefinedAppItem(UDType type, ValueType value);
+  SystemDefinedAppItem();
+  SystemDefinedAppItem(UDType type, ValueType value);
 
-    int64_t GetSize() override;
+  int64_t GetSize() override;
 
-    std::string GetAppId() const;
-    void SetAppId(const std::string &appId);
-    std::string GetAppName() const;
-    void SetAppName(const std::string &appName);
-    std::string GetAppIconId() const;
-    void SetAppIconId(const std::string &appIconId);
-    std::string GetAppLabelId() const;
-    void SetAppLabelId(const std::string &appLabelId);
-    std::string GetBundleName() const;
-    void SetBundleName(const std::string &bundleName);
-    std::string GetAbilityName() const;
-    void SetAbilityName(const std::string &abilityName);
-    void SetItems(UDDetails &details);
-    UDDetails GetItems();
-    ValueType GetValue() override;
+  std::string GetAppId() const;
+  void SetAppId(const std::string &appId);
+  std::string GetAppName() const;
+  void SetAppName(const std::string &appName);
+  std::string GetAppIconId() const;
+  void SetAppIconId(const std::string &appIconId);
+  std::string GetAppLabelId() const;
+  void SetAppLabelId(const std::string &appLabelId);
+  std::string GetBundleName() const;
+  void SetBundleName(const std::string &bundleName);
+  std::string GetAbilityName() const;
+  void SetAbilityName(const std::string &abilityName);
+  void SetItems(UDDetails &details);
+  UDDetails GetItems();
+  ValueType GetValue() override;
 
-    static bool CheckValue(const ValueType &value);
+  static bool CheckValue(const ValueType &value);
+
 private:
-    void InitObject();
-    constexpr static const char *APPID = "appId";
-    constexpr static const char *APPNAME = "appName";
-    constexpr static const char *APPICONID = "appIconId";
-    constexpr static const char *APPLABELID = "appLabelId";
-    constexpr static const char *BUNDLENAME = "bundleName";
-    constexpr static const char *ABILITYNAME = "abilityName";
-    std::string appId_;
-    std::string appName_;
-    std::string appIconId_;
-    std::string appLabelId_;
-    std::string bundleName_;
-    std::string abilityName_;
+  void InitObject();
+  constexpr static const char *APPID = "appId";
+  constexpr static const char *APPNAME = "appName";
+  constexpr static const char *APPICONID = "appIconId";
+  constexpr static const char *APPLABELID = "appLabelId";
+  constexpr static const char *BUNDLENAME = "bundleName";
+  constexpr static const char *ABILITYNAME = "abilityName";
+  std::string appId_;
+  std::string appName_;
+  std::string appIconId_;
+  std::string appLabelId_;
+  std::string bundleName_;
+  std::string abilityName_;
 };
 } // namespace UDMF
 } // namespace OHOS

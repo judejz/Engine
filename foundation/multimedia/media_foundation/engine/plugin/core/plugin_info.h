@@ -16,62 +16,65 @@
 #ifndef HISTREAMER_PLUGIN_INFO_H
 #define HISTREAMER_PLUGIN_INFO_H
 
-#include "plugin/common/plugin_tags.h"
 #include "plugin/common/plugin_caps.h"
+#include "plugin/common/plugin_tags.h"
 #include "plugin/interface/plugin_definition.h"
 
 namespace OHOS {
 namespace Media {
 namespace Plugin {
 /**
- * PluginInfo, which describes static information for a plugin, including basic plugin information,
- * such as the type, name, rank, and input and output capabilities.
+ * PluginInfo, which describes static information for a plugin, including basic
+ * plugin information, such as the type, name, rank, and input and output
+ * capabilities.
  *
  * Different types of plugins have their own extra information,
  * which is described in the "extra" field in the form of key-value.
  *
- * Note that the type, name, rating, and extra information describes the plugin as a whole;
+ * Note that the type, name, rating, and extra information describes the plugin
+ * as a whole;
  *
- * Typically, plugin have inputs and outputs, those capabilities are described by inCaps and outCaps.
- * (The Source plugin has only output capability, and the Sink plugin has only input capability.)
- * The input/output capability describes the data processing capability by mime-type.
- * To describe mime-type more closely, a detailed tag may be attached to the mime-type.
+ * Typically, plugin have inputs and outputs, those capabilities are described
+ * by inCaps and outCaps. (The Source plugin has only output capability, and the
+ * Sink plugin has only input capability.) The input/output capability describes
+ * the data processing capability by mime-type. To describe mime-type more
+ * closely, a detailed tag may be attached to the mime-type.
  *
  */
 struct PluginInfo {
-    uint32_t apiVersion;
-    PluginType pluginType;
-    std::string name;
-    std::string description;
-    uint32_t rank;
-    CapabilitySet inCaps;
-    CapabilitySet outCaps;
-    std::map<std::string, ValueType> extra;
+  uint32_t apiVersion;
+  PluginType pluginType;
+  std::string name;
+  std::string description;
+  uint32_t rank;
+  CapabilitySet inCaps;
+  CapabilitySet outCaps;
+  std::map<std::string, ValueType> extra;
 };
 
 /**
  * Extra information about the plugin.
  * Describes the protocol types supported by the Source plugin for playback.
  */
-#define PLUGIN_INFO_EXTRA_PROTOCOL          "protocol"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_PROTOCOL "protocol" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the input source types supported by the Source plugin for record.
  */
-#define PLUGIN_INFO_EXTRA_INPUT_TYPE        "inputType"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_INPUT_TYPE "inputType" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the output types supported by the OutputSink plugin.
  */
-#define PLUGIN_INFO_EXTRA_OUTPUT_TYPE        "outputType"  // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_OUTPUT_TYPE "outputType" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
  * Describes the extensions supported by the Demuxer plugin.
  */
-#define PLUGIN_INFO_EXTRA_EXTENSIONS        "extensions" // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_EXTENSIONS "extensions" // NOLINT: macro constant
 
 /**
  * Extra information about the plugin.
@@ -79,7 +82,7 @@ struct PluginInfo {
  *
  * ValueType: enum Plugin::CodecMode
  */
-#define PLUGIN_INFO_EXTRA_CODEC_MODE        "codec_mode" // NOLINT: macro constant
+#define PLUGIN_INFO_EXTRA_CODEC_MODE "codec_mode" // NOLINT: macro constant
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

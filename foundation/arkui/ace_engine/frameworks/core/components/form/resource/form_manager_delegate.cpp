@@ -19,6 +19,7 @@
 #include <iomanip>
 #include <memory>
 #include <sstream>
+
 #include "form_info_base.h"
 
 #include "base/log/log.h"
@@ -83,12 +84,14 @@ void FormManagerDelegate::Stop()
     if (platformTaskExecutor.IsRunOnCurrentThread()) {
         UnregisterEvent();
     } else {
-        platformTaskExecutor.PostTask([weak = WeakClaim(this)] {
-            auto delegate = weak.Upgrade();
-            if (delegate) {
-                delegate->UnregisterEvent();
-            }
-        }, "ArkUIFormUnregisterEvent");
+        platformTaskExecutor.PostTask(
+            [weak = WeakClaim(this)] {
+                auto delegate = weak.Upgrade();
+                if (delegate) {
+                    delegate->UnregisterEvent();
+                }
+            },
+            "ArkUIFormUnregisterEvent");
     }
 }
 
@@ -105,8 +108,8 @@ void FormManagerDelegate::UnregisterEvent()
 }
 
 #if OHOS_STANDARD_SYSTEM
-void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info,
-    const AppExecFwk::FormInfo& formInfo)
+void FormManagerDelegate::AddForm(
+    const WeakPtr<PipelineBase>& context, const RequestFormInfo& info, const AppExecFwk::FormInfo& formInfo)
 #else
 void FormManagerDelegate::AddForm(const WeakPtr<PipelineBase>& context, const RequestFormInfo& info)
 #endif
@@ -285,43 +288,45 @@ void FormManagerDelegate::CreatePlatformResource(const WeakPtr<PipelineBase>& co
         SingleTaskExecutor::Make(pipelineContext->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
     auto resRegister = pipelineContext->GetPlatformResRegister();
     auto weakRes = AceType::WeakClaim(AceType::RawPtr(resRegister));
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), weakRes, info] {
-        auto delegate = weak.Upgrade();
-        if (!delegate) {
-            return;
-        }
-        auto resRegister = weakRes.Upgrade();
-        auto context = delegate->context_.Upgrade();
-        if (!resRegister || !context) {
-            TAG_LOGE(AceLogTag::ACE_FORM, "OnFormError resRegister or context error");
-            delegate->OnFormError("internal error");
-            return;
-        }
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), weakRes, info] {
+            auto delegate = weak.Upgrade();
+            if (!delegate) {
+                return;
+            }
+            auto resRegister = weakRes.Upgrade();
+            auto context = delegate->context_.Upgrade();
+            if (!resRegister || !context) {
+                TAG_LOGE(AceLogTag::ACE_FORM, "OnFormError resRegister or context error");
+                delegate->OnFormError("internal error");
+                return;
+            }
 
-        delegate->id_ = CREATING_ID;
+            delegate->id_ = CREATING_ID;
 
-        std::stringstream paramStream;
-        paramStream << NTC_PARAM_RICH_TEXT << FORM_MANAGER_PARAM_EQUALS << delegate->id_ << FORM_MANAGER_PARAM_AND
-                    << "bundle" << FORM_MANAGER_PARAM_EQUALS << info.bundleName << FORM_MANAGER_PARAM_AND << "ability"
-                    << FORM_MANAGER_PARAM_EQUALS << info.abilityName << FORM_MANAGER_PARAM_AND << "module"
-                    << FORM_MANAGER_PARAM_EQUALS << info.moduleName << FORM_MANAGER_PARAM_AND << "name"
-                    << FORM_MANAGER_PARAM_EQUALS << info.cardName << FORM_MANAGER_PARAM_AND << "dimension"
-                    << FORM_MANAGER_PARAM_EQUALS << info.dimension << FORM_MANAGER_PARAM_AND << "id"
-                    << FORM_MANAGER_PARAM_EQUALS << info.id << FORM_MANAGER_PARAM_AND << "temporary"
-                    << FORM_MANAGER_PARAM_EQUALS << info.temporary << FORM_MANAGER_PARAM_AND << "cardkey"
-                    << FORM_MANAGER_PARAM_EQUALS << info.ToString();
+            std::stringstream paramStream;
+            paramStream << NTC_PARAM_RICH_TEXT << FORM_MANAGER_PARAM_EQUALS << delegate->id_ << FORM_MANAGER_PARAM_AND
+                        << "bundle" << FORM_MANAGER_PARAM_EQUALS << info.bundleName << FORM_MANAGER_PARAM_AND
+                        << "ability" << FORM_MANAGER_PARAM_EQUALS << info.abilityName << FORM_MANAGER_PARAM_AND
+                        << "module" << FORM_MANAGER_PARAM_EQUALS << info.moduleName << FORM_MANAGER_PARAM_AND << "name"
+                        << FORM_MANAGER_PARAM_EQUALS << info.cardName << FORM_MANAGER_PARAM_AND << "dimension"
+                        << FORM_MANAGER_PARAM_EQUALS << info.dimension << FORM_MANAGER_PARAM_AND << "id"
+                        << FORM_MANAGER_PARAM_EQUALS << info.id << FORM_MANAGER_PARAM_AND << "temporary"
+                        << FORM_MANAGER_PARAM_EQUALS << info.temporary << FORM_MANAGER_PARAM_AND << "cardkey"
+                        << FORM_MANAGER_PARAM_EQUALS << info.ToString();
 
-        std::string param = paramStream.str();
-        delegate->id_ = resRegister->CreateResource(FORM_ADAPTOR_RESOURCE_NAME, param);
-        if (delegate->id_ == INVALID_ID) {
-            TAG_LOGE(AceLogTag::ACE_FORM, "OnFormError INVALID_ID");
-            delegate->OnFormError("internal error");
-            return;
-        }
-        delegate->state_ = State::CREATED;
-        delegate->hash_ = delegate->MakeResourceHash();
-        delegate->RegisterEvent();
-    }, "ArkUIFormCreatePlatformResource");
+            std::string param = paramStream.str();
+            delegate->id_ = resRegister->CreateResource(FORM_ADAPTOR_RESOURCE_NAME, param);
+            if (delegate->id_ == INVALID_ID) {
+                TAG_LOGE(AceLogTag::ACE_FORM, "OnFormError INVALID_ID");
+                delegate->OnFormError("internal error");
+                return;
+            }
+            delegate->state_ = State::CREATED;
+            delegate->hash_ = delegate->MakeResourceHash();
+            delegate->RegisterEvent();
+        },
+        "ArkUIFormCreatePlatformResource");
 }
 
 void FormManagerDelegate::RegisterEvent()
@@ -570,7 +575,7 @@ void FormManagerDelegate::RegisterRenderDelegateEvent()
     };
     renderDelegate_->SetFormLinkInfoUpdateHandler(std::move(onFormLinkInfoUpdateHandler));
 
-    auto &&onGetRectRelativeToWindowHandler = [weak = WeakClaim(this)](int32_t &top, int32_t &left) {
+    auto&& onGetRectRelativeToWindowHandler = [weak = WeakClaim(this)](int32_t& top, int32_t& left) {
         auto formManagerDelegate = weak.Upgrade();
         CHECK_NULL_VOID(formManagerDelegate);
         formManagerDelegate->OnGetRectRelativeToWindow(top, left);
@@ -584,7 +589,7 @@ void FormManagerDelegate::OnActionEvent(const std::string& action)
     if (!eventAction->IsValid()) {
         return;
     }
-    
+
     auto actionType = eventAction->GetValue("action");
     if (!actionType->IsValid()) {
         return;
@@ -647,9 +652,8 @@ void FormManagerDelegate::OnActionEvent(const std::string& action)
 #endif
 }
 
-void FormManagerDelegate::DispatchPointerEvent(const
-    std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    SerializedGesture& serializedGesture)
+void FormManagerDelegate::DispatchPointerEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture)
 {
     if (!isDynamic_ || !pointerEvent) {
         return;
@@ -666,7 +670,7 @@ void FormManagerDelegate::DispatchPointerEvent(const
             recycleStatus_ = RecycleStatus::RECOVERING;
             pointerEventCache_.emplace_back(pointerEvent);
 
-            std::vector<int64_t> formIds = {runningCardId_};
+            std::vector<int64_t> formIds = { runningCardId_ };
             AAFwk::Want want;
             want.SetParam(OHOS::AppExecFwk::Constants::FORM_IS_RECOVER_FORM_TO_HANDLE_CLICK_EVENT, true);
             OHOS::AppExecFwk::FormMgr::GetInstance().RecoverForms(formIds, want);
@@ -750,7 +754,7 @@ void FormManagerDelegate::OnFormLinkInfoUpdate(const std::vector<std::string>& f
     }
 }
 
-void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t &top, int32_t &left)
+void FormManagerDelegate::OnGetRectRelativeToWindow(int32_t& top, int32_t& left)
 {
     if (onGetRectRelativeToWindowCallback_) {
         onGetRectRelativeToWindowCallback_(top, left);
@@ -777,8 +781,8 @@ void FormManagerDelegate::OnFormUpdate(const std::string& param)
 void FormManagerDelegate::OnFormError(const std::string& param)
 {
     auto result = ParseMapFromString(param);
-    TAG_LOGI(AceLogTag::ACE_FORM,
-        "OnFormError, code:%{public}s, msg:%{public}s", result["code"].c_str(), result["msg"].c_str());
+    TAG_LOGI(AceLogTag::ACE_FORM, "OnFormError, code:%{public}s, msg:%{public}s", result["code"].c_str(),
+        result["msg"].c_str());
     if (onFormErrorCallback_) {
         onFormErrorCallback_(result["code"], result["msg"]);
     }
@@ -875,8 +879,8 @@ void FormManagerDelegate::OnAccessibilityDumpChildInfo(
     formRendererDispatcher_->OnAccessibilityDumpChildInfo(params, info);
 }
 
-void FormManagerDelegate::OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-    int32_t eventType, int64_t timeMs)
+void FormManagerDelegate::OnAccessibilityTransferHoverEvent(
+    float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
     CHECK_NULL_VOID(formRendererDispatcher_);
     formRendererDispatcher_->OnAccessibilityTransferHoverEvent(pointX, pointY, sourceType, eventType, timeMs);
@@ -1007,8 +1011,7 @@ bool FormManagerDelegate::GetFormInfo(const std::string& bundleName, const std::
 
 void FormManagerDelegate::ProcessRecycleForm()
 {
-    TAG_LOGI(AceLogTag::ACE_FORM, "ProcessRecycleForm, formId is %{public}s",
-        std::to_string(runningCardId_).c_str());
+    TAG_LOGI(AceLogTag::ACE_FORM, "ProcessRecycleForm, formId is %{public}s", std::to_string(runningCardId_).c_str());
     {
         std::lock_guard<std::mutex> lock(recycleMutex_);
         recycleStatus_ = RecycleStatus::RECYCLED;
@@ -1018,8 +1021,7 @@ void FormManagerDelegate::ProcessRecycleForm()
 
 void FormManagerDelegate::ProcessEnableForm(bool enable)
 {
-    TAG_LOGI(AceLogTag::ACE_FORM, "ProcessEnableForm, formId is %{public}s",
-        std::to_string(runningCardId_).c_str());
+    TAG_LOGI(AceLogTag::ACE_FORM, "ProcessEnableForm, formId is %{public}s", std::to_string(runningCardId_).c_str());
     HandleEnableFormCallback(enable);
 }
 #endif

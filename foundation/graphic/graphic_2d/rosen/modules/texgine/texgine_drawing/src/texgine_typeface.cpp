@@ -20,12 +20,13 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineTypeface::TexgineTypeface(): typeface_(RSTypeface::MakeDefault()) {}
+TexgineTypeface::TexgineTypeface() : typeface_(RSTypeface::MakeDefault()) {}
 
-TexgineTypeface::TexgineTypeface(std::shared_ptr<RSTypeface> typeface): typeface_(typeface) {}
+TexgineTypeface::TexgineTypeface(std::shared_ptr<RSTypeface> typeface) : typeface_(typeface) {}
 
-TexgineTypeface::TexgineTypeface(void *context) : typeface_(
-    std::shared_ptr<RSTypeface>{reinterpret_cast<RSTypeface *>(context), [](auto p) {}}) {}
+TexgineTypeface::TexgineTypeface(void* context)
+    : typeface_(std::shared_ptr<RSTypeface> { reinterpret_cast<RSTypeface*>(context), [](auto p) {} })
+{}
 
 std::shared_ptr<RSTypeface> TexgineTypeface::GetTypeface() const
 {
@@ -40,7 +41,7 @@ size_t TexgineTypeface::GetTableSize(uint32_t tag) const
     return typeface_->GetTableSize(tag);
 }
 
-size_t TexgineTypeface::GetTableData(uint32_t tag, size_t offset, size_t length, void *data) const
+size_t TexgineTypeface::GetTableData(uint32_t tag, size_t offset, size_t length, void* data) const
 {
     if (typeface_ == nullptr) {
         return 0;
@@ -56,8 +57,7 @@ int TexgineTypeface::GetUnitsPerEm() const
     return typeface_->GetUnitsPerEm();
 }
 
-std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromStream(
-    std::unique_ptr<TexgineMemoryStream> stream, int index)
+std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromStream(std::unique_ptr<TexgineMemoryStream> stream, int index)
 {
     if (stream == nullptr) {
         return nullptr;
@@ -66,13 +66,13 @@ std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromStream(
     return std::make_shared<TexgineTypeface>(skTypeface);
 }
 
-std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string &path, int index)
+std::shared_ptr<TexgineTypeface> TexgineTypeface::MakeFromFile(const std::string& path, int index)
 {
     auto st = RSTypeface::MakeFromFile(path.c_str(), index);
     return std::make_shared<TexgineTypeface>(st);
 }
 
-void TexgineTypeface::GetFamilyName(TexgineString *name) const
+void TexgineTypeface::GetFamilyName(TexgineString* name) const
 {
     if (typeface_ == nullptr || name == nullptr) {
         return;

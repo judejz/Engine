@@ -15,8 +15,8 @@
 
 #ifndef UDMF_TYPES_UTIL_H
 #define UDMF_TYPES_UTIL_H
-#include "visibility.h"
 #include "itypes_util.h"
+#include "visibility.h"
 
 #include "unified_data.h"
 #include "unified_meta.h"
@@ -32,44 +32,46 @@ using QueryOption = UDMF::QueryOption;
 using UDType = UDMF::UDType;
 using Intention = UDMF::Intention;
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const UnifiedData &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(UnifiedData &output, MessageParcel &parcel);
 
-template<>
-bool API_EXPORT Marshalling(const std::vector<UnifiedData> &input, MessageParcel &parcel);
-template<>
-bool API_EXPORT Unmarshalling(std::vector<UnifiedData> &output, MessageParcel &parcel);
+template <>
+bool API_EXPORT Marshalling(const std::vector<UnifiedData> &input,
+                            MessageParcel &parcel);
+template <>
+bool API_EXPORT Unmarshalling(std::vector<UnifiedData> &output,
+                              MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const Summary &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(Summary &output, MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const Privilege &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(Privilege &output, MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const CustomOption &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(CustomOption &output, MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const QueryOption &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(QueryOption &output, MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const UDType &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(UDType &output, MessageParcel &parcel);
 
-template<>
+template <>
 bool API_EXPORT Marshalling(const Intention &input, MessageParcel &parcel);
-template<>
+template <>
 bool API_EXPORT Unmarshalling(Intention &output, MessageParcel &parcel);
 } // namespace ITypesUtil
 } // namespace OHOS

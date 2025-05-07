@@ -19,16 +19,16 @@
 #include "split_device_log_table_manager.h"
 
 namespace DistributedDB {
-std::unique_ptr<SqliteLogTableManager> LogTableManagerFactory::GetTableManager(DistributedTableMode mode,
-    TableSyncType syncType)
-{
-    if (syncType == CLOUD_COOPERATION) {
-        return std::make_unique<CloudSyncLogTableManager>();
-    } else {
-        if (mode == DistributedTableMode::COLLABORATION) {
-            return std::make_unique<CollaborationLogTableManager>();
-        }
-        return std::make_unique<SplitDeviceLogTableManager>();
+std::unique_ptr<SqliteLogTableManager>
+LogTableManagerFactory::GetTableManager(DistributedTableMode mode,
+                                        TableSyncType syncType) {
+  if (syncType == CLOUD_COOPERATION) {
+    return std::make_unique<CloudSyncLogTableManager>();
+  } else {
+    if (mode == DistributedTableMode::COLLABORATION) {
+      return std::make_unique<CollaborationLogTableManager>();
     }
+    return std::make_unique<SplitDeviceLogTableManager>();
+  }
 }
-}
+} // namespace DistributedDB

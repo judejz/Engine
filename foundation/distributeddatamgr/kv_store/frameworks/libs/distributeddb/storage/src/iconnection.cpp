@@ -17,21 +17,18 @@
 #include "runtime_context.h"
 
 namespace DistributedDB {
-IConnection::IConnection()
-    : connectionId_(0)
-{
-}
+IConnection::IConnection() : connectionId_(0) {}
 
-uint64_t IConnection::GetConnectionId()
-{
-    if (connectionId_ != 0) {
-        return connectionId_;
-    }
-    std::lock_guard<std::mutex> autoLock(connectionIdLock_);
-    // check again here, may be generated after get lock
-    if (connectionId_ == 0) {
-        connectionId_ = static_cast<uint64_t>(RuntimeContext::GetInstance()->GenerateSessionId());
-    }
+uint64_t IConnection::GetConnectionId() {
+  if (connectionId_ != 0) {
     return connectionId_;
+  }
+  std::lock_guard<std::mutex> autoLock(connectionIdLock_);
+  // check again here, may be generated after get lock
+  if (connectionId_ == 0) {
+    connectionId_ = static_cast<uint64_t>(
+        RuntimeContext::GetInstance()->GenerateSessionId());
+  }
+  return connectionId_;
 }
-}
+} // namespace DistributedDB

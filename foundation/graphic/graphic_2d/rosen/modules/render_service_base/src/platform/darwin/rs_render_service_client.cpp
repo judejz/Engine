@@ -15,9 +15,10 @@
 
 #include "transaction/rs_render_service_client.h"
 
-#include "platform/common/rs_log.h"
 #include "rs_surface_darwin.h"
 #include "rs_vsync_client_darwin.h"
+
+#include "platform/common/rs_log.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -27,9 +28,7 @@ std::shared_ptr<RSIRenderClient> RSIRenderClient::CreateRenderServiceClient()
     return client;
 }
 
-void RSRenderServiceClient::CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData)
-{
-}
+void RSRenderServiceClient::CommitTransaction(std::unique_ptr<RSTransactionData>& transactionData) {}
 
 void RSRenderServiceClient::ExecuteSynchronousTask(const std::shared_ptr<RSSyncTask>& task) {}
 
@@ -101,29 +100,26 @@ public:
     }
 };
 
-std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(
-    const std::string& name,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler> &looper,
-    uint64_t id,
-    NodeId windowNodeId)
+std::shared_ptr<VSyncReceiver> RSRenderServiceClient::CreateVSyncReceiver(const std::string& name,
+    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, uint64_t id, NodeId windowNodeId)
 {
     return std::make_shared<VSyncReceiverDarwin>();
 }
 
-std::shared_ptr<Media::PixelMap> RSRenderServiceClient::CreatePixelMapFromSurfaceId(uint64_t surfaceId,
-    const Rect &srcRect)
+std::shared_ptr<Media::PixelMap> RSRenderServiceClient::CreatePixelMapFromSurfaceId(
+    uint64_t surfaceId, const Rect& srcRect)
 {
     return nullptr;
 }
 
-bool RSRenderServiceClient::TakeSurfaceCapture(NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback,
-    const RSSurfaceCaptureConfig& captureConfig)
+bool RSRenderServiceClient::TakeSurfaceCapture(
+    NodeId id, std::shared_ptr<SurfaceCaptureCallback> callback, const RSSurfaceCaptureConfig& captureConfig)
 {
     return false;
 }
 
 int32_t RSRenderServiceClient::SetFocusAppInfo(
-    int32_t pid, int32_t uid, const std::string &bundleName, const std::string &abilityName, uint64_t focusNodeId)
+    int32_t pid, int32_t uid, const std::string& bundleName, const std::string& abilityName, uint64_t focusNodeId)
 {
     return false;
 }
@@ -140,34 +136,25 @@ ScreenId RSRenderServiceClient::GetActiveScreenId()
 
 std::vector<ScreenId> RSRenderServiceClient::GetAllScreenIds()
 {
-    return {0};
+    return { 0 };
 }
 
-void RSRenderServiceClient::RemoveVirtualScreen(ScreenId id)
-{
-}
+void RSRenderServiceClient::RemoveVirtualScreen(ScreenId id) {}
 
-int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback &callback)
+int32_t RSRenderServiceClient::SetScreenChangeCallback(const ScreenChangeCallback& callback)
 {
     return 0;
 }
 
-void RSRenderServiceClient::SetScreenActiveMode(ScreenId id, uint32_t modeId)
-{
-}
+void RSRenderServiceClient::SetScreenActiveMode(ScreenId id, uint32_t modeId) {}
 
-void RSRenderServiceClient::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate)
-{
-}
+void RSRenderServiceClient::SetScreenRefreshRate(ScreenId id, int32_t sceneId, int32_t rate) {}
 
-void RSRenderServiceClient::SetRefreshRateMode(int32_t refreshRateMode)
-{
-}
+void RSRenderServiceClient::SetRefreshRateMode(int32_t refreshRateMode) {}
 
-void RSRenderServiceClient::SyncFrameRateRange(FrameRateLinkerId id,
-    const FrameRateRange& range, int32_t animatorExpectedFrameRate)
-{
-}
+void RSRenderServiceClient::SyncFrameRateRange(
+    FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate)
+{}
 
 uint32_t RSRenderServiceClient::GetScreenCurrentRefreshRate(ScreenId id)
 {
@@ -189,9 +176,7 @@ bool RSRenderServiceClient::GetShowRefreshRateEnabled()
     return false;
 }
 
-void RSRenderServiceClient::SetShowRefreshRateEnabled(bool enable)
-{
-}
+void RSRenderServiceClient::SetShowRefreshRateEnabled(bool enable) {}
 
 std::string RSRenderServiceClient::GetRefreshInfo(pid_t pid)
 {
@@ -208,17 +193,11 @@ RSVirtualScreenResolution RSRenderServiceClient::GetVirtualScreenResolution(Scre
     return {};
 }
 
-void RSRenderServiceClient::MarkPowerOffNeedProcessOneFrame()
-{
-}
+void RSRenderServiceClient::MarkPowerOffNeedProcessOneFrame() {}
 
-void RSRenderServiceClient::SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status)
-{
-}
+void RSRenderServiceClient::SetScreenPowerStatus(ScreenId id, ScreenPowerStatus status) {}
 
-void RSRenderServiceClient::DisablePowerOffRenderControl(ScreenId id)
-{
-}
+void RSRenderServiceClient::DisablePowerOffRenderControl(ScreenId id) {}
 
 RSScreenModeInfo RSRenderServiceClient::GetScreenActiveMode(ScreenId id)
 {
@@ -250,18 +229,15 @@ int32_t RSRenderServiceClient::GetScreenBacklight(ScreenId id)
     return {};
 }
 
-void RSRenderServiceClient::SetScreenBacklight(ScreenId id, uint32_t level)
-{
-}
+void RSRenderServiceClient::SetScreenBacklight(ScreenId id, uint32_t level) {}
 
 bool RSRenderServiceClient::RegisterBufferAvailableListener(
-    NodeId id, const BufferAvailableCallback &callback, bool isFromRenderThread)
+    NodeId id, const BufferAvailableCallback& callback, bool isFromRenderThread)
 {
     return {};
 }
 
-bool RSRenderServiceClient::RegisterBufferClearListener(
-        NodeId id, const BufferClearCallback& callback)
+bool RSRenderServiceClient::RegisterBufferClearListener(NodeId id, const BufferClearCallback& callback)
 {
     return {};
 }
@@ -394,8 +370,7 @@ bool RSRenderServiceClient::UnRegisterTypeface(std::shared_ptr<Drawing::Typeface
 }
 
 int32_t RSRenderServiceClient::SetVirtualScreenSecurityExemptionList(
-    ScreenId id,
-    const std::vector<NodeId>& securityExemptionList)
+    ScreenId id, const std::vector<NodeId>& securityExemptionList)
 {
     return {};
 }
@@ -437,85 +412,52 @@ int32_t RSRenderServiceClient::RegisterHgmRefreshRateModeChangeCallback(
     return {};
 }
 
-int32_t RSRenderServiceClient::RegisterHgmRefreshRateUpdateCallback(
-    const HgmRefreshRateUpdateCallback& callback)
+int32_t RSRenderServiceClient::RegisterHgmRefreshRateUpdateCallback(const HgmRefreshRateUpdateCallback& callback)
 {
     return {};
 }
 
-void RSRenderServiceClient::SetAppWindowNum(uint32_t num)
-{
-}
+void RSRenderServiceClient::SetAppWindowNum(uint32_t num) {}
 
 bool RSRenderServiceClient::SetSystemAnimatedScenes(SystemAnimatedScenes systemAnimatedScenes)
 {
     return {};
 }
 
-void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap> &watermarkImg, bool isShow)
-{
-}
+void RSRenderServiceClient::ShowWatermark(const std::shared_ptr<Media::PixelMap>& watermarkImg, bool isShow) {}
 
 int32_t RSRenderServiceClient::ResizeVirtualScreen(ScreenId id, uint32_t width, uint32_t height)
 {
     return {};
 }
 
-void RSRenderServiceClient::ReportJankStats()
-{
-}
+void RSRenderServiceClient::ReportJankStats() {}
 
-void RSRenderServiceClient::ReportEventResponse(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventResponse(DataBaseRs info) {}
 
-void RSRenderServiceClient::ReportEventComplete(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventComplete(DataBaseRs info) {}
 
-void RSRenderServiceClient::ReportEventJankFrame(DataBaseRs info)
-{
-}
+void RSRenderServiceClient::ReportEventJankFrame(DataBaseRs info) {}
 
-void RSRenderServiceClient::ReportGameStateData(GameStateData info)
-{
-}
+void RSRenderServiceClient::ReportGameStateData(GameStateData info) {}
 
-void RSRenderServiceClient::NotifyLightFactorStatus(bool isSafe)
-{
-}
+void RSRenderServiceClient::NotifyLightFactorStatus(bool isSafe) {}
 
-void RSRenderServiceClient::NotifyPackageEvent(uint32_t listSize, const std::vector<std::string>& packageList)
-{
-}
+void RSRenderServiceClient::NotifyPackageEvent(uint32_t listSize, const std::vector<std::string>& packageList) {}
 
-void RSRenderServiceClient::NotifyRefreshRateEvent(const EventInfo& eventInfo)
-{
-}
+void RSRenderServiceClient::NotifyRefreshRateEvent(const EventInfo& eventInfo) {}
 
-void RSRenderServiceClient::NotifyTouchEvent(int32_t touchStatus, int32_t touchCnt)
-{
-}
+void RSRenderServiceClient::NotifyTouchEvent(int32_t touchStatus, int32_t touchCnt) {}
 
-void RSRenderServiceClient::NotifyDynamicModeEvent(bool enableDynamicMode)
-{
-}
+void RSRenderServiceClient::NotifyDynamicModeEvent(bool enableDynamicMode) {}
 
-void RSRenderServiceClient::SetHardwareEnabled(NodeId id, bool isEnabled, SelfDrawingNodeType selfDrawingType)
-{
-}
+void RSRenderServiceClient::SetHardwareEnabled(NodeId id, bool isEnabled, SelfDrawingNodeType selfDrawingType) {}
 
-void RSRenderServiceClient::SetCacheEnabledForRotation(bool isEnabled)
-{
-}
+void RSRenderServiceClient::SetCacheEnabledForRotation(bool isEnabled) {}
 
-void RSRenderServiceClient::SetDefaultDeviceRotationOffset(uint32_t offset)
-{
-}
+void RSRenderServiceClient::SetDefaultDeviceRotationOffset(uint32_t offset) {}
 
-void RSRenderServiceClient::SetOnRemoteDiedCallback(const OnRemoteDiedCallback& callback)
-{
-}
+void RSRenderServiceClient::SetOnRemoteDiedCallback(const OnRemoteDiedCallback& callback) {}
 
 std::vector<ActiveDirtyRegionInfo> RSRenderServiceClient::GetActiveDirtyRegionInfo()
 {
@@ -537,31 +479,23 @@ HwcDisabledReasonInfos RSRenderServiceClient::GetHwcDisabledReasonInfo()
     return {};
 }
 
-void RSRenderServiceClient::SetVmaCacheStatus(bool flag)
-{
-}
+void RSRenderServiceClient::SetVmaCacheStatus(bool flag) {}
 
 #ifdef TP_FEATURE_ENABLE
-void RSRenderServiceClient::SetTpFeatureConfig(int32_t feature, const char* config)
-{
-}
+void RSRenderServiceClient::SetTpFeatureConfig(int32_t feature, const char* config) {}
 #endif
 
-void RSRenderServiceClient::SetVirtualScreenUsingStatus(bool isVirtualScreenUsingStatus)
-{
-}
+void RSRenderServiceClient::SetVirtualScreenUsingStatus(bool isVirtualScreenUsingStatus) {}
 
-void RSRenderServiceClient::SetCurtainScreenUsingStatus(bool isCurtainScreenOn)
-{
-}
+void RSRenderServiceClient::SetCurtainScreenUsingStatus(bool isCurtainScreenOn) {}
 
 int32_t RSRenderServiceClient::RegisterUIExtensionCallback(uint64_t userId, const UIExtensionCallback& callback)
 {
     return {};
 }
 
-bool RSRenderServiceClient::RegisterSurfaceBufferCallback(pid_t pid, uint64_t uid,
-    std::shared_ptr<SurfaceBufferCallback> callback)
+bool RSRenderServiceClient::RegisterSurfaceBufferCallback(
+    pid_t pid, uint64_t uid, std::shared_ptr<SurfaceBufferCallback> callback)
 {
     return false;
 }

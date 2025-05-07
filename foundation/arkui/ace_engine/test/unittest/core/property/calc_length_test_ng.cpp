@@ -21,7 +21,6 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "frameworks/core/components_ng/property/calc_length.h"
 
-
 using namespace testing;
 using namespace testing::ext;
 

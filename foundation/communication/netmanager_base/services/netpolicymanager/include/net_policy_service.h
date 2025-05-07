@@ -24,6 +24,10 @@
 #include "system_ability.h"
 #include "system_ability_definition.h"
 
+#include "common_event_subscriber.h"
+#include "common_event_support.h"
+#include "net_access_policy.h"
+#include "net_access_policy_rdb.h"
 #include "net_policy_callback.h"
 #include "net_policy_event_handler.h"
 #include "net_policy_firewall.h"
@@ -31,17 +35,13 @@
 #include "net_policy_service_common.h"
 #include "net_policy_service_stub.h"
 #include "net_policy_traffic.h"
-#include "net_access_policy.h"
-#include "net_access_policy_rdb.h"
-#include "common_event_subscriber.h"
-#include "common_event_support.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 class NET_SYMBOL_VISIBLE NetPolicyService : public SystemAbility,
-                         public NetPolicyServiceStub,
-                         public std::enable_shared_from_this<NetPolicyService> {
+                                            public NetPolicyServiceStub,
+                                            public std::enable_shared_from_this<NetPolicyService> {
     DECLARE_DELAYED_SINGLETON(NetPolicyService)
     DECLARE_SYSTEM_ABILITY(NetPolicyService)
 
@@ -217,8 +217,8 @@ public:
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
     int32_t CheckPermission() override;
-	
-	/**
+
+    /**
      * factory reset net policies
      *
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
@@ -242,7 +242,7 @@ public:
      * @param policy The network access policy of application, {@link AccessPolicySave}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy) override;
+    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy) override;
 
     NetAccessPolicyRDB GetNetAccessPolicyDBHandler()
     {
@@ -310,6 +310,7 @@ private:
                 return NETMANAGER_ERR_LOCAL_PTR_NULL;
             }
         }
+
     private:
         std::shared_ptr<NetPolicyService> netPolicy_ = nullptr;
     };

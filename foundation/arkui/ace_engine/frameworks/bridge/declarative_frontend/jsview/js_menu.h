@@ -20,11 +20,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_abstract.h"
 namespace OHOS::Ace::Framework {
 
-enum class SubMenuExpandingMode {
-    SIDE = 0,
-    EMBEDDED,
-    STACK
-};
+enum class SubMenuExpandingMode { SIDE = 0, EMBEDDED, STACK };
 
 class JSMenu : public JSViewAbstract, public JSInteractableView {
 public:

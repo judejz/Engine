@@ -16,24 +16,26 @@
 #ifndef AVBUFFER_UTILS_H
 #define AVBUFFER_UTILS_H
 
-#include <unistd.h>
-#include "message_parcel.h"
 #include "buffer/avbuffer_common.h"
-
+#include "message_parcel.h"
+#include <unistd.h>
 
 namespace OHOS {
 namespace Media {
-[[maybe_unused]] bool MarshallingConfig(MessageParcel &parcel, const AVBufferConfig &config);
-[[maybe_unused]] bool UnmarshallingConfig(MessageParcel &parcel, AVBufferConfig &config);
+[[maybe_unused]] bool MarshallingConfig(MessageParcel &parcel,
+                                        const AVBufferConfig &config);
+[[maybe_unused]] bool UnmarshallingConfig(MessageParcel &parcel,
+                                          AVBufferConfig &config);
 
-template <typename T>
-using MakeUnsigned = typename std::make_unsigned<T>::type;
+template <typename T> using MakeUnsigned = typename std::make_unsigned<T>::type;
 template <typename T, typename U>
-[[maybe_unused]] constexpr T AlignUp(T num, U alignment)
-{
-    return (alignment > 0) ? (static_cast<uint64_t>((num + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
-                              static_cast<uint64_t>((~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
-                           : num;
+[[maybe_unused]] constexpr T AlignUp(T num, U alignment) {
+  return (alignment > 0)
+             ? (static_cast<uint64_t>(
+                    (num + static_cast<MakeUnsigned<T>>(alignment) - 1)) &
+                static_cast<uint64_t>(
+                    (~(static_cast<MakeUnsigned<T>>(alignment) - 1))))
+             : num;
 }
 } // namespace Media
 } // namespace OHOS

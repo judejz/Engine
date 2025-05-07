@@ -25,7 +25,8 @@ namespace Rosen {
 class RSPath;
 
 class RSB_EXPORT RSRenderPathAnimation : public RSRenderPropertyAnimation {
-static constexpr float UNDEFINED_FLOAT = 0.0f;
+    static constexpr float UNDEFINED_FLOAT = 0.0f;
+
 public:
     RSRenderPathAnimation(AnimationId id, const PropertyId& propertyId,
         const std::shared_ptr<RSRenderPropertyBase>& originPosition,

@@ -16,7 +16,6 @@
 #include <optional>
 
 #include "gtest/gtest.h"
-
 #include "test/mock/base/mock_drag_window.h"
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/common/mock_interaction_interface.h"
@@ -421,12 +420,12 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage020
     CHECK_NULL_VOID(taskExecutor);
 
     taskExecutor->PostTask(
-    [instanceId, globalX, globalY, extraParams, pointerId, context = pipelineContext]() {
-        context->OnDragEvent({globalX, globalY }, DragEventAction::DRAG_EVENT_START_FOR_CONTROLLER);
-        NG::DragDropFuncWrapper::DecideWhetherToStopDragging(
-            { globalX, globalY }, extraParams, pointerId, instanceId);
-    },
-    TaskExecutor::TaskType::UI, "ArkUIDragHandleDragEventStart");
+        [instanceId, globalX, globalY, extraParams, pointerId, context = pipelineContext]() {
+            context->OnDragEvent({ globalX, globalY }, DragEventAction::DRAG_EVENT_START_FOR_CONTROLLER);
+            NG::DragDropFuncWrapper::DecideWhetherToStopDragging(
+                { globalX, globalY }, extraParams, pointerId, instanceId);
+        },
+        TaskExecutor::TaskType::UI, "ArkUIDragHandleDragEventStart");
     EXPECT_EQ(instanceId, -1);
 }
 
@@ -443,15 +442,15 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage021
      */
     std::optional<Shadow> shadowVal;
     auto applyOnNodeSync = [shadowVal](WeakPtr<NG::FrameNode> node) {
-    auto frameNode = node.Upgrade();
-    Dimension dimen(2.0);
-    BlurBackGroundInfo bgBackEffect = {{dimen, 1.0f, 1.0f, Color::TRANSPARENT,
-        AdaptiveColor::DEFAULT, {{2.0f, 2.0f}}}};
-    std::optional<BorderRadiusProperty> borderRadiusVal;
-    OptionsAfterApplied optionTmp = {0, shadowVal, "test", borderRadiusVal, {bgBackEffect}};
-    DragPreviewOption dragPreviewInfos;
-    dragPreviewInfos.options = optionTmp;
-    frameNode->SetDragPreviewOptions(dragPreviewInfos);
+        auto frameNode = node.Upgrade();
+        Dimension dimen(2.0);
+        BlurBackGroundInfo bgBackEffect = { { dimen, 1.0f, 1.0f, Color::TRANSPARENT, AdaptiveColor::DEFAULT,
+            { { 2.0f, 2.0f } } } };
+        std::optional<BorderRadiusProperty> borderRadiusVal;
+        OptionsAfterApplied optionTmp = { 0, shadowVal, "test", borderRadiusVal, { bgBackEffect } };
+        DragPreviewOption dragPreviewInfos;
+        dragPreviewInfos.options = optionTmp;
+        frameNode->SetDragPreviewOptions(dragPreviewInfos);
     };
 
     /**
@@ -466,7 +465,6 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage021
     NG::DragDropFuncWrapper::UpdateDragPreviewOptionsFromModifier(applyOnNodeSync, option);
     EXPECT_EQ(1, 1);
 }
-
 
 /**
  * @tc.name: DragDropFuncWrapperTestNgCoverage022
@@ -489,7 +487,6 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage022
 
     EXPECT_TRUE(arkExtraInfoJson->GetValue("shadow_enable"));
 }
-
 
 /**
  * @tc.name: DragDropFuncWrapperTestNgCoverage023
@@ -639,8 +636,6 @@ HWTEST_F(DragDropFuncWrapperTestNgCoverage, DragDropFuncWrapperTestNgCoverage028
         node->GetRenderContext()->UpdateBackShadow(shadow);
         node->GetRenderContext()->UpdateBackBlurStyle(styleOption);
         node->GetRenderContext()->UpdateBackgroundEffect(std::nullopt);
-
-
     };
 
     DragPreviewOption option;

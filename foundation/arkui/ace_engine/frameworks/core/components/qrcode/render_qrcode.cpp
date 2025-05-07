@@ -21,7 +21,7 @@ namespace {
 constexpr uint32_t QRCODE_START_INDEX = 0;
 constexpr uint32_t QRCODE_VALUE_MAX_LENGTH = 256;
 
-}
+} // namespace
 
 void RenderQrcode::Update(const RefPtr<Component>& component)
 {

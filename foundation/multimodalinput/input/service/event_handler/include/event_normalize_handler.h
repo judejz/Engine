@@ -25,42 +25,47 @@ namespace OHOS {
 namespace MMI {
 class EventNormalizeHandler : public IInputEventHandler {
 public:
-    EventNormalizeHandler() = default;
-    ~EventNormalizeHandler() = default;
-    void HandleEvent(libinput_event* event, int64_t frameTime);
+  EventNormalizeHandler() = default;
+  ~EventNormalizeHandler() = default;
+  void HandleEvent(libinput_event *event, int64_t frameTime);
 #ifdef OHOS_BUILD_ENABLE_KEYBOARD
-    void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
+  void HandleKeyEvent(const std::shared_ptr<KeyEvent> keyEvent) override;
 #endif // OHOS_BUILD_ENABLE_KEYBOARD
 #ifdef OHOS_BUILD_ENABLE_POINTER
-    void HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandlePointerEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_POINTER
 #ifdef OHOS_BUILD_ENABLE_TOUCH
-    void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
+  void
+  HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
-    int32_t AddHandleTimer(int32_t timeout = 300);
-private:
-    int32_t OnEventDeviceAdded(libinput_event *event);
-    int32_t OnEventDeviceRemoved(libinput_event *event);
-    int32_t HandleKeyboardEvent(libinput_event* event);
-    void Repeat(const std::shared_ptr<KeyEvent> keyEvent);
-    int32_t HandleTouchPadEvent(libinput_event* event);
-    int32_t HandleGestureEvent(libinput_event* event);
-    int32_t HandleMouseEvent(libinput_event* event);
-    int32_t HandleTouchEvent(libinput_event* event, int64_t frameTime);
-    int32_t HandleSwitchInputEvent(libinput_event* event);
-    int32_t HandleTableToolEvent(libinput_event* event);
-    int32_t HandleJoystickEvent(libinput_event* event);
-    void HandlePalmEvent(libinput_event* event, std::shared_ptr<PointerEvent> pointerEvent);
-    int32_t GestureIdentify(libinput_event* event);
-    void UpdateKeyEventHandlerChain(const std::shared_ptr<KeyEvent> keyEvent);
-    int32_t SetOriginPointerId(std::shared_ptr<PointerEvent> pointerEvent);
+  int32_t AddHandleTimer(int32_t timeout = 300);
 
 private:
-    int32_t timerId_ { -1 };
-    bool isShield_ { false };
-    std::set<int32_t> buttonIds_ {};
-    void ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent, struct libinput_event *event);
-    bool ProcessNullEvent(libinput_event *event, int64_t frameTime);
+  int32_t OnEventDeviceAdded(libinput_event *event);
+  int32_t OnEventDeviceRemoved(libinput_event *event);
+  int32_t HandleKeyboardEvent(libinput_event *event);
+  void Repeat(const std::shared_ptr<KeyEvent> keyEvent);
+  int32_t HandleTouchPadEvent(libinput_event *event);
+  int32_t HandleGestureEvent(libinput_event *event);
+  int32_t HandleMouseEvent(libinput_event *event);
+  int32_t HandleTouchEvent(libinput_event *event, int64_t frameTime);
+  int32_t HandleSwitchInputEvent(libinput_event *event);
+  int32_t HandleTableToolEvent(libinput_event *event);
+  int32_t HandleJoystickEvent(libinput_event *event);
+  void HandlePalmEvent(libinput_event *event,
+                       std::shared_ptr<PointerEvent> pointerEvent);
+  int32_t GestureIdentify(libinput_event *event);
+  void UpdateKeyEventHandlerChain(const std::shared_ptr<KeyEvent> keyEvent);
+  int32_t SetOriginPointerId(std::shared_ptr<PointerEvent> pointerEvent);
+
+private:
+  int32_t timerId_{-1};
+  bool isShield_{false};
+  std::set<int32_t> buttonIds_{};
+  void ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent,
+                         struct libinput_event *event);
+  bool ProcessNullEvent(libinput_event *event, int64_t frameTime);
 };
 } // namespace MMI
 } // namespace OHOS

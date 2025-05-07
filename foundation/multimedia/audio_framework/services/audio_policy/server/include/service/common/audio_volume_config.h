@@ -22,26 +22,28 @@ namespace OHOS {
 namespace AudioStandard {
 
 struct VolumePoint {
-    uint32_t index;
-    int32_t dbValue;
+  uint32_t index;
+  int32_t dbValue;
 };
 
 struct DeviceVolumeInfo {
-    DeviceVolumeType deviceType;
-    std::vector<VolumePoint> volumePoints;
+  DeviceVolumeType deviceType;
+  std::vector<VolumePoint> volumePoints;
 };
 
-typedef std::map<DeviceVolumeType, std::shared_ptr<DeviceVolumeInfo>> DeviceVolumeInfoMap;
+typedef std::map<DeviceVolumeType, std::shared_ptr<DeviceVolumeInfo>>
+    DeviceVolumeInfoMap;
 
 struct StreamVolumeInfo {
-    AudioVolumeType streamType;
-    int minLevel;
-    int maxLevel;
-    int defaultLevel;
-    DeviceVolumeInfoMap deviceVolumeInfos;
+  AudioVolumeType streamType;
+  int minLevel;
+  int maxLevel;
+  int defaultLevel;
+  DeviceVolumeInfoMap deviceVolumeInfos;
 };
 
-typedef std::map<AudioVolumeType, std::shared_ptr<StreamVolumeInfo>> StreamVolumeInfoMap;
+typedef std::map<AudioVolumeType, std::shared_ptr<StreamVolumeInfo>>
+    StreamVolumeInfoMap;
 } // namespace AudioStandard
 } // namespace OHOS
 

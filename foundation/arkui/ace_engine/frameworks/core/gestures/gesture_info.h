@@ -211,7 +211,7 @@ public:
     {
         onPanDistanceIds_.emplace(onPanDistanceId.GetId(), onPanDistanceId);
     }
-    
+
 private:
     PanDirection direction_;
     double distance_ = DEFAULT_PAN_DISTANCE.ConvertToPx();
@@ -244,7 +244,7 @@ struct FingerInfo {
     // current node which has the recognizer.
     Offset localLocation_;
 
-    //screen position at which the touch point contacts the screen.
+    // screen position at which the touch point contacts the screen.
     Offset screenLocation_;
     SourceType sourceType_ = SourceType::NONE;
     SourceTool sourceTool_ = SourceTool::UNKNOWN;

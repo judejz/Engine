@@ -19,9 +19,9 @@
 #define private public
 #endif
 #include "net_manager_constants.h"
+#include "net_policy_service.h"
 #include "net_policy_service_common.h"
 #include "net_settings.h"
-#include "net_policy_service.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

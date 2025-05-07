@@ -14,68 +14,89 @@
  */
 #ifndef WEBP_ENCODER_H
 #define WEBP_ENCODER_H
-#include <vector>
 #include "abs_image_encoder.h"
-#include "plugin_class_base.h"
-#include "webp/encode.h"
-#include "src/images/SkImageEncoderFns.h"
 #include "include/core/SkStream.h"
+#include "plugin_class_base.h"
+#include "src/images/SkImageEncoderFns.h"
+#include "webp/encode.h"
+#include <vector>
 namespace OHOS {
 namespace ImagePlugin {
-class WebpEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class WebpEncoder : public AbsImageEncoder,
+                    public OHOS::MultimediaPlugin::PluginClassBase {
 public:
-    WebpEncoder();
-    ~WebpEncoder() override;
-    uint32_t StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option) override;
-    uint32_t AddImage(Media::PixelMap &pixelMap) override;
-    uint32_t FinalizeEncode() override;
-    bool Write(const uint8_t* data, size_t data_size);
+  WebpEncoder();
+  ~WebpEncoder() override;
+  uint32_t StartEncode(OutputDataStream &outputStream,
+                       PlEncodeOptions &option) override;
+  uint32_t AddImage(Media::PixelMap &pixelMap) override;
+  uint32_t FinalizeEncode() override;
+  bool Write(const uint8_t *data, size_t data_size);
 
 private:
-    DISALLOW_COPY_AND_MOVE(WebpEncoder);
-    bool CheckEncodeFormat(Media::PixelMap &pixelMap);
-    uint32_t SetEncodeConfig(Media::PixelMap &pixelMap, WebPConfig &webpConfig, WebPPicture &webpPicture);
-    uint32_t DoEncode(Media::PixelMap &pixelMap, WebPConfig &webpConfig, WebPPicture &webpPicture);
-    uint32_t DoEncodeForICC(Media::PixelMap &pixelMap);
-    bool DoTransform(Media::PixelMap &pixelMap, char* dst, int componentsNum);
+  DISALLOW_COPY_AND_MOVE(WebpEncoder);
+  bool CheckEncodeFormat(Media::PixelMap &pixelMap);
+  uint32_t SetEncodeConfig(Media::PixelMap &pixelMap, WebPConfig &webpConfig,
+                           WebPPicture &webpPicture);
+  uint32_t DoEncode(Media::PixelMap &pixelMap, WebPConfig &webpConfig,
+                    WebPPicture &webpPicture);
+  uint32_t DoEncodeForICC(Media::PixelMap &pixelMap);
+  bool DoTransform(Media::PixelMap &pixelMap, char *dst, int componentsNum);
 
 private:
-    Media::ColorSpace GetColorSpace(Media::PixelMap &pixelMap);
-    Media::PixelFormat GetPixelFormat(Media::PixelMap &pixelMap);
-    Media::AlphaType GetAlphaType(Media::PixelMap &pixelMap);
-    bool GetIcc(Media::PixelMap &pixelMap);
-    bool IsOpaque(Media::PixelMap &pixelMap);
+  Media::ColorSpace GetColorSpace(Media::PixelMap &pixelMap);
+  Media::PixelFormat GetPixelFormat(Media::PixelMap &pixelMap);
+  Media::AlphaType GetAlphaType(Media::PixelMap &pixelMap);
+  bool GetIcc(Media::PixelMap &pixelMap);
+  bool IsOpaque(Media::PixelMap &pixelMap);
 
 private:
-    static bool DoTransformMemcpy(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformRGBX(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformRgbA(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformBGRX(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformBGRA(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformBgrA(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformF16To8888(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformF16pTo8888(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformArgbToRgb(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformArgbToRgba(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformRGB565(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static bool DoTransformGray(Media::PixelMap &pixelMap, char* dst, int componentsNum);
-    static Media::ImageInfo MakeImageInfo(int width, int height, Media::PixelFormat pf, Media::AlphaType at,
-        Media::ColorSpace cs = Media::ColorSpace::SRGB);
-    static void ShowTransformParam(const Media::ImageInfo &srcInfo, const uint32_t &srcRowBytes,
-        const Media::ImageInfo &dstInfo, const uint32_t &dstRowBytes, const int &componentsNum);
+  static bool DoTransformMemcpy(Media::PixelMap &pixelMap, char *dst,
+                                int componentsNum);
+  static bool DoTransformRGBX(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static bool DoTransformRgbA(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static bool DoTransformBGRX(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static bool DoTransformBGRA(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static bool DoTransformBgrA(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static bool DoTransformF16To8888(Media::PixelMap &pixelMap, char *dst,
+                                   int componentsNum);
+  static bool DoTransformF16pTo8888(Media::PixelMap &pixelMap, char *dst,
+                                    int componentsNum);
+  static bool DoTransformArgbToRgb(Media::PixelMap &pixelMap, char *dst,
+                                   int componentsNum);
+  static bool DoTransformArgbToRgba(Media::PixelMap &pixelMap, char *dst,
+                                    int componentsNum);
+  static bool DoTransformRGB565(Media::PixelMap &pixelMap, char *dst,
+                                int componentsNum);
+  static bool DoTransformGray(Media::PixelMap &pixelMap, char *dst,
+                              int componentsNum);
+  static Media::ImageInfo
+  MakeImageInfo(int width, int height, Media::PixelFormat pf,
+                Media::AlphaType at,
+                Media::ColorSpace cs = Media::ColorSpace::SRGB);
+  static void ShowTransformParam(const Media::ImageInfo &srcInfo,
+                                 const uint32_t &srcRowBytes,
+                                 const Media::ImageInfo &dstInfo,
+                                 const uint32_t &dstRowBytes,
+                                 const int &componentsNum);
 
 private:
-    OutputDataStream *outputStream_ {nullptr};
-    SkDynamicMemoryWStream memoryStream_;
-    std::vector<Media::PixelMap *> pixelMaps_;
-    PlEncodeOptions encodeOpts_;
+  OutputDataStream *outputStream_{nullptr};
+  SkDynamicMemoryWStream memoryStream_;
+  std::vector<Media::PixelMap *> pixelMaps_;
+  PlEncodeOptions encodeOpts_;
 
-    int32_t componentsNum_ {0};
+  int32_t componentsNum_{0};
 
-    // ICC data
-    bool iccValid_ {false};
-    uint8_t* iccBytes_ {nullptr};
-    size_t iccSize_ {0};
+  // ICC data
+  bool iccValid_{false};
+  uint8_t *iccBytes_{nullptr};
+  size_t iccSize_{0};
 };
 } // namespace ImagePlugin
 } // namespace OHOS

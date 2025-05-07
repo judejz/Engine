@@ -17,7 +17,6 @@
 #define FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_DIVIDER_H
 
 #include "core/components/divider/divider_component.h"
-
 #include "frameworks/bridge/common/dom/dom_node.h"
 
 namespace OHOS::Ace::Framework {

@@ -15,9 +15,10 @@
 
 #include "rs_sync_transaction_controller.h"
 
+#include "rs_transaction.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
-#include "rs_transaction.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -30,8 +31,7 @@ RSSyncTransactionController* RSSyncTransactionController::GetInstance()
     return instance_;
 }
 
-RSSyncTransactionController::~RSSyncTransactionController()
-{}
+RSSyncTransactionController::~RSSyncTransactionController() {}
 
 void RSSyncTransactionController::Init()
 {

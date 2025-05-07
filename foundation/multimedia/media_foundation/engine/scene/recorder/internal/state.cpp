@@ -20,133 +20,109 @@
 namespace OHOS {
 namespace Media {
 namespace Record {
-State::State(StateId stateId, std::string name, RecorderExecutor& executor)
-    : stateId_(stateId), name_(std::move(name)), executor_(executor)
-{
+State::State(StateId stateId, std::string name, RecorderExecutor &executor)
+    : stateId_(stateId), name_(std::move(name)), executor_(executor) {}
+
+std::tuple<ErrorCode, Action> State::Enter(Intent intent) {
+  (void)intent;
+  MEDIA_LOG_D("Enter state: " PUBLIC_LOG_S, name_.c_str());
+  return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Enter(Intent intent)
-{
-    (void)intent;
-    MEDIA_LOG_D("Enter state: " PUBLIC_LOG_S, name_.c_str());
-    return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
+void State::Exit() { MEDIA_LOG_D("Exit state: " PUBLIC_LOG_S, name_.c_str()); }
+
+std::tuple<ErrorCode, Action> State::Execute(Intent intent,
+                                             const Plugin::Any &param) {
+  return DispatchIntent(intent, param);
 }
 
-void State::Exit()
-{
-    MEDIA_LOG_D("Exit state: " PUBLIC_LOG_S, name_.c_str());
+const std::string &State::GetName() { return name_; }
+
+StateId State::GetStateId() { return stateId_; }
+
+std::tuple<ErrorCode, Action> State::SetVideoSource(const Plugin::Any &param) {
+  (void)param;
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Execute(Intent intent, const Plugin::Any& param)
-{
-    return DispatchIntent(intent, param);
+std::tuple<ErrorCode, Action> State::SetAudioSource(const Plugin::Any &param) {
+  (void)param;
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-const std::string& State::GetName()
-{
-    return name_;
+std::tuple<ErrorCode, Action> State::Configure(const Plugin::Any &param) {
+  (void)param;
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-StateId State::GetStateId()
-{
-    return stateId_;
+std::tuple<ErrorCode, Action> State::SetOutputFormat(const Plugin::Any &param) {
+  (void)param;
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::SetVideoSource(const Plugin::Any& param)
-{
-    (void)param;
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::SetObs() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::SetAudioSource(const Plugin::Any& param)
-{
-    (void)param;
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::GetSurface() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Configure(const Plugin::Any &param)
-{
-    (void)param;
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Prepare() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::SetOutputFormat(const Plugin::Any& param)
-{
-    (void)param;
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Start() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::SetObs()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Stop(const Plugin::Any &param) {
+  (void)param;
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::GetSurface()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Pause() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Prepare()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Resume() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Start()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::Reset() {
+  FALSE_LOG(executor_.DoReset() == ErrorCode::SUCCESS);
+  return {ErrorCode::SUCCESS, Action::TRANS_TO_INIT};
 }
 
-std::tuple<ErrorCode, Action> State::Stop(const Plugin::Any& param)
-{
-    (void)param;
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::OnReady() {
+  return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Pause()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::OnError(const Plugin::Any &param) {
+  return {ErrorCode::SUCCESS, Action::TRANS_TO_ERROR};
 }
 
-std::tuple<ErrorCode, Action> State::Resume()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
+std::tuple<ErrorCode, Action> State::OnComplete() {
+  return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
 }
 
-std::tuple<ErrorCode, Action> State::Reset()
-{
-    FALSE_LOG(executor_.DoReset() == ErrorCode::SUCCESS);
-    return {ErrorCode::SUCCESS, Action::TRANS_TO_INIT};
-}
+std::tuple<ErrorCode, Action> State::DispatchIntent(Intent intent,
+                                                    const Plugin::Any &param) {
+  ErrorCode rtv = ErrorCode::SUCCESS;
+  Action nextAction = Action::ACTION_BUTT;
 
-std::tuple<ErrorCode, Action> State::OnReady()
-{
-    return {ErrorCode::ERROR_INVALID_OPERATION, Action::ACTION_BUTT};
-}
+  auto iter = intentDispatchersMap_.find(intent);
+  if (iter != intentDispatchersMap_.end()) {
+    std::function<std::tuple<ErrorCode, Action>(const Plugin::Any &param)>
+        updator = iter->second;
+    std::tie(rtv, nextAction) = updator(param);
+  }
 
-std::tuple<ErrorCode, Action> State::OnError(const Plugin::Any& param)
-{
-    return {ErrorCode::SUCCESS, Action::TRANS_TO_ERROR};
-}
-
-std::tuple<ErrorCode, Action> State::OnComplete()
-{
-    return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
-}
-
-std::tuple<ErrorCode, Action> State::DispatchIntent(Intent intent, const Plugin::Any& param)
-{
-    ErrorCode rtv = ErrorCode::SUCCESS;
-    Action nextAction = Action::ACTION_BUTT;
-
-    auto iter = intentDispatchersMap_.find(intent);
-    if (iter != intentDispatchersMap_.end()) {
-        std::function<std::tuple<ErrorCode, Action>(const Plugin::Any &param)> updator = iter->second;
-        std::tie(rtv, nextAction) = updator(param);
-    }
-
-    MEDIA_LOG_D("DispatchIntent " PUBLIC_LOG_S ", curState: " PUBLIC_LOG_S ", nextState: " PUBLIC_LOG_S,
-                intentDesc_.at(intent).c_str(), name_.c_str(), actionDesc_.at(nextAction).c_str());
-    return {rtv, nextAction};
+  MEDIA_LOG_D("DispatchIntent " PUBLIC_LOG_S ", curState: " PUBLIC_LOG_S
+              ", nextState: " PUBLIC_LOG_S,
+              intentDesc_.at(intent).c_str(), name_.c_str(),
+              actionDesc_.at(nextAction).c_str());
+  return {rtv, nextAction};
 }
 } // namespace Record
 } // namespace Media

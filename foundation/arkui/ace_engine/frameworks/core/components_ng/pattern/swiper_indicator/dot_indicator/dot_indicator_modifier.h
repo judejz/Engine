@@ -41,6 +41,7 @@ enum class TouchBottomAnimationStage {
 
 class DotIndicatorModifier : public ContentModifier {
     DECLARE_ACE_TYPE(DotIndicatorModifier, ContentModifier);
+
 public:
     DotIndicatorModifier()
         : backgroundColor_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::TRANSPARENT)),
@@ -111,11 +112,10 @@ public:
     void onDraw(DrawingContext& context) override;
     // paint
     virtual void PaintContent(DrawingContext& context, ContentProperty& contentProperty);
-    void PaintUnselectedIndicator(RSCanvas& canvas, const OffsetF& center,
-        const LinearVector<float>& itemHalfSizes,
+    void PaintUnselectedIndicator(RSCanvas& canvas, const OffsetF& center, const LinearVector<float>& itemHalfSizes,
         bool currentIndexFlag, const LinearColor& indicatorColor);
-    void PaintSelectedIndicator(RSCanvas& canvas, const OffsetF& leftCenter,
-        const OffsetF& rightCenter, const LinearVector<float>& itemHalfSizes);
+    void PaintSelectedIndicator(RSCanvas& canvas, const OffsetF& leftCenter, const OffsetF& rightCenter,
+        const LinearVector<float>& itemHalfSizes);
     void PaintMask(DrawingContext& context);
     void PaintBackground(DrawingContext& context, const ContentProperty& contentProperty);
     virtual LinearVector<float> GetItemHalfSizes(size_t index, ContentProperty& contentProperty);
@@ -313,9 +313,8 @@ protected:
     }
 
     void PlayBlackPointsAnimation(const LinearVector<float>& vectorBlackPointCenterX);
-    void PlayLongPointAnimation(const std::vector<std::pair<float, float>>& longPointCenterX,
-        GestureState gestureState, TouchBottomTypeLoop touchBottomTypeLoop,
-        const LinearVector<float>& vectorBlackPointCenterX);
+    void PlayLongPointAnimation(const std::vector<std::pair<float, float>>& longPointCenterX, GestureState gestureState,
+        TouchBottomTypeLoop touchBottomTypeLoop, const LinearVector<float>& vectorBlackPointCenterX);
     void PlayTouchBottomAnimation(const std::vector<std::pair<float, float>>& longPointCenterX,
         TouchBottomTypeLoop touchBottomTypeLoop, const LinearVector<float>& vectorBlackPointCenterX);
     void PlayOpacityAnimation();

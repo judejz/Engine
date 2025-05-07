@@ -14,8 +14,9 @@
  */
 
 #include "gtest/gtest.h"
-#include "ui/rs_surface_node.h"
 #include "limit_number.h"
+
+#include "ui/rs_surface_node.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -26,9 +27,12 @@ namespace OHOS::Rosen {
 class RSSurfaceNodeTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        -34.4f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
@@ -67,9 +71,8 @@ HWTEST_F(RSSurfaceNodeTest, SetBufferAvailableCallback001, TestSize.Level1)
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     ASSERT_TRUE(surfaceNode != nullptr);
 
-    bool isSuccess = surfaceNode->SetBufferAvailableCallback([]() {
-        std::cout << "SetBufferAvailableCallback" << std::endl;
-    });
+    bool isSuccess =
+        surfaceNode->SetBufferAvailableCallback([]() { std::cout << "SetBufferAvailableCallback" << std::endl; });
     ASSERT_TRUE(isSuccess);
 }
 
@@ -570,8 +573,7 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter001, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
+    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
     surfaceNode->SetBackgroundFilter(backgroundFilter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[0]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[1]);
@@ -587,8 +589,7 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter002, TestSize.Level2)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
+    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
     surfaceNode->SetBackgroundFilter(backgroundFilter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[1]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[2]);
@@ -604,8 +605,7 @@ HWTEST_F(RSSurfaceNodeTest, SetBackgroundFilter003, TestSize.Level3)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
+    std::shared_ptr<RSFilter> backgroundFilter = RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
     surfaceNode->SetBackgroundFilter(backgroundFilter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusX() == floatData[2]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetBackgroundBlurRadiusY() == floatData[3]);
@@ -621,8 +621,7 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter001, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
+    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
     surfaceNode->SetFilter(filter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[0]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[1]);
@@ -638,8 +637,7 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter002, TestSize.Level2)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
+    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
     surfaceNode->SetFilter(filter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[1]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[2]);
@@ -655,8 +653,7 @@ HWTEST_F(RSSurfaceNodeTest, SetFilter003, TestSize.Level3)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
+    std::shared_ptr<RSFilter> filter = RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
     surfaceNode->SetFilter(filter);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusX() == floatData[2]);
     EXPECT_TRUE(surfaceNode->GetStagingProperties().GetForegroundBlurRadiusY() == floatData[3]);
@@ -673,8 +670,7 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter001, TestSize.Level1)
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[0],
-    floatData[1]);
+    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[0], floatData[1]);
     surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
@@ -689,8 +685,7 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter002, TestSize.Level1)
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[1],
-    floatData[2]);
+    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[1], floatData[2]);
     surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
@@ -705,8 +700,7 @@ HWTEST_F(RSSurfaceNodeTest, SetCompositingFilter003, TestSize.Level1)
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     ASSERT_TRUE(surfaceNode != nullptr);
-    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[2],
-    floatData[3]);
+    auto compositingFilter = RSFilter::CreateBlurFilter(floatData[2], floatData[3]);
     surfaceNode->SetCompositingFilter(compositingFilter);
 }
 
@@ -1190,11 +1184,11 @@ HWTEST_F(RSSurfaceNodeTest, SetTextureExport, TestSize.Level1)
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     surfaceNode->SetTextureExport(true);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
     surfaceNode->SetTextureExport(false);
-    //for test
+    // for test
     ret = false;
     ASSERT_EQ(false, ret);
 }
@@ -1210,11 +1204,11 @@ HWTEST_F(RSSurfaceNodeTest, SetHardwareEnabled, TestSize.Level1)
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
     surfaceNode->SetHardwareEnabled(true);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
     surfaceNode->SetHardwareEnabled(false);
-    //for test
+    // for test
     ret = false;
     ASSERT_EQ(false, ret);
 }
@@ -1229,10 +1223,10 @@ HWTEST_F(RSSurfaceNodeTest, DetachToDisplay, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    //for test
+    // for test
     uint64_t screenId = 0;
     surfaceNode->DetachToDisplay(screenId);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
 }
@@ -1247,10 +1241,10 @@ HWTEST_F(RSSurfaceNodeTest, AttachToDisplay, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    //for test
+    // for test
     uint64_t screenId = 0;
     surfaceNode->AttachToDisplay(screenId);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
 }
@@ -1332,7 +1326,7 @@ HWTEST_F(RSSurfaceNodeTest, SetForeground, TestSize.Level1)
     surfaceNode->SetAncoForceDoDirect(true);
     surfaceNode->SetHDRPresent(true, 0);
     ASSERT_NE(RSTransactionProxy::GetInstance()->implicitRemoteTransactionData_, nullptr);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
 }
@@ -1350,7 +1344,7 @@ HWTEST_F(RSSurfaceNodeTest, SetBoundsChangedCallback, TestSize.Level1)
     using BoundsChangedCallback = std::function<void(const Rosen::Vector4f&)>;
     BoundsChangedCallback callback;
     surfaceNode->SetBoundsChangedCallback(callback);
-    //for test
+    // for test
     bool ret = true;
     ASSERT_EQ(true, ret);
 }
@@ -1442,7 +1436,8 @@ HWTEST_F(RSSurfaceNodeTest, CreateNode, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    const RSSurfaceRenderNodeConfig& config = {0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
+    const RSSurfaceRenderNodeConfig& config = { 0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false,
+        false };
     bool res = surfaceNode->CreateNode(config);
     ASSERT_EQ(true, res);
 }
@@ -1457,7 +1452,8 @@ HWTEST_F(RSSurfaceNodeTest, CreateNodeAndSurface, TestSize.Level1)
 {
     RSSurfaceNodeConfig c;
     RSSurfaceNode::SharedPtr surfaceNode = RSSurfaceNode::Create(c);
-    const RSSurfaceRenderNodeConfig& config = {0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false, false};
+    const RSSurfaceRenderNodeConfig& config = { 0, "SurfaceNode", "", RSSurfaceNodeType::DEFAULT, nullptr, false,
+        false };
     SurfaceId surfaceId = 0;
     bool res = surfaceNode->CreateNodeAndSurface(config, surfaceId);
     ASSERT_EQ(true, res);

@@ -26,21 +26,24 @@
 namespace OHOS {
 namespace MMI {
 class KeyMapManager final {
-    DECLARE_DELAYED_SINGLETON(KeyMapManager);
+  DECLARE_DELAYED_SINGLETON(KeyMapManager);
+
 public:
-    DISALLOW_COPY_AND_MOVE(KeyMapManager);
-    void GetConfigKeyValue(const std::string &fileName, int32_t deviceId);
-    void ParseDeviceConfigFile(struct libinput_device *device);
-    void RemoveKeyValue(struct libinput_device *device);
-    std::string GetProFilePath(const std::string &fileName) const;
-    std::string GetKeyEventFileName(struct libinput_device *device);
-    int32_t GetDefaultKeyId();
-    int32_t TransferDefaultKeyValue(int32_t inputKey);
-    int32_t TransferDeviceKeyValue(struct libinput_device *device, int32_t inputKey);
-    std::vector<int32_t> InputTransferKeyValue(int32_t deviceId, int32_t keyCode);
+  DISALLOW_COPY_AND_MOVE(KeyMapManager);
+  void GetConfigKeyValue(const std::string &fileName, int32_t deviceId);
+  void ParseDeviceConfigFile(struct libinput_device *device);
+  void RemoveKeyValue(struct libinput_device *device);
+  std::string GetProFilePath(const std::string &fileName) const;
+  std::string GetKeyEventFileName(struct libinput_device *device);
+  int32_t GetDefaultKeyId();
+  int32_t TransferDefaultKeyValue(int32_t inputKey);
+  int32_t TransferDeviceKeyValue(struct libinput_device *device,
+                                 int32_t inputKey);
+  std::vector<int32_t> InputTransferKeyValue(int32_t deviceId, int32_t keyCode);
+
 private:
-    std::map<int32_t, std::map<int32_t, int32_t>> configKeyValue_;
-    int32_t defaultKeyId_ { -1 };
+  std::map<int32_t, std::map<int32_t, int32_t>> configKeyValue_;
+  int32_t defaultKeyId_{-1};
 };
 
 #define KeyMapMgr ::OHOS::DelayedSingleton<KeyMapManager>::GetInstance()

@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "nocopyable.h"
+
 #include "transaction/rs_render_service_client.h"
 
 namespace OHOS {
@@ -87,7 +88,8 @@ struct JankFrameRecordStats {
     const int64_t recordThreshold_;
     bool isRecorded_ = false;
     JankFrameRecordStats(const std::string& countTraceName, int64_t recordThreshold)
-        : countTraceName_(countTraceName), recordThreshold_(recordThreshold) {}
+        : countTraceName_(countTraceName), recordThreshold_(recordThreshold)
+    {}
 };
 
 struct AnimationTraceStats {
@@ -117,12 +119,12 @@ struct JankDurationParams {
 class RSJankStats {
 public:
     static RSJankStats& GetInstance();
-    void SetOnVsyncStartTime(int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady,
-                             float onVsyncStartTimeSteadyFloat);
+    void SetOnVsyncStartTime(
+        int64_t onVsyncStartTime, int64_t onVsyncStartTimeSteady, float onVsyncStartTimeSteadyFloat);
     void SetStartTime(bool doDirectComposition = false);
     void SetEndTime(bool skipJankAnimatorFrame = false, bool discardJankFrames = false,
-                    uint32_t dynamicRefreshRate = STANDARD_REFRESH_RATE,
-                    bool doDirectComposition = false, bool isReportTaskDelayed = false);
+        uint32_t dynamicRefreshRate = STANDARD_REFRESH_RATE, bool doDirectComposition = false,
+        bool isReportTaskDelayed = false);
     void HandleDirectComposition(const JankDurationParams& rsParams, bool isReportTaskDelayed);
     void ReportJankStats();
     void SetReportEventResponse(const DataBaseRs& info);
@@ -176,10 +178,10 @@ private:
     static inline const std::string ACCUMULATED_BUFFER_COUNT_TRACE_NAME = "ACCUMULATED_BUFFER_COUNT";
     static inline const std::string JANK_FRAME_1_TO_5F_COUNT_TRACE_NAME = "JANK_FRAME_1-5F";
     static inline const std::string JANK_FRAME_6F_COUNT_TRACE_NAME = "JANK_FRAME_6F";
-    std::vector<JankFrameRecordStats> jankExplicitAnimatorFrameRecorder_{ {"JANK_EXPLICIT_ANIMATOR_FRAME_1F", 1},
-                                                                          {"JANK_EXPLICIT_ANIMATOR_FRAME_2F", 2} };
-    std::vector<JankFrameRecordStats> jankImplicitAnimatorFrameRecorder_{ {"JANK_IMPLICIT_ANIMATOR_FRAME_1F", 1},
-                                                                          {"JANK_IMPLICIT_ANIMATOR_FRAME_2F", 2} };
+    std::vector<JankFrameRecordStats> jankExplicitAnimatorFrameRecorder_ { { "JANK_EXPLICIT_ANIMATOR_FRAME_1F", 1 },
+        { "JANK_EXPLICIT_ANIMATOR_FRAME_2F", 2 } };
+    std::vector<JankFrameRecordStats> jankImplicitAnimatorFrameRecorder_ { { "JANK_IMPLICIT_ANIMATOR_FRAME_1F", 1 },
+        { "JANK_IMPLICIT_ANIMATOR_FRAME_2F", 2 } };
     bool isFirstSetStart_ = true;
     bool isFirstSetEnd_ = true;
     bool isNeedReportJankStats_ = false;

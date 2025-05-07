@@ -16,8 +16,8 @@
 #include "cj_lambda.h"
 #include "mutex"
 #include "net_conn_client.h"
-#include "netmanager_base_log.h"
 #include "net_specifier.h"
+#include "netmanager_base_log.h"
 
 namespace OHOS::NetManagerStandard {
 std::map<ConnectionCallbackObserver *, NetConnectionImpl *> NET_CONNECTIONS;

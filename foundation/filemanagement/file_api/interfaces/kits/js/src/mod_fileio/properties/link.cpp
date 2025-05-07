@@ -28,82 +28,87 @@ namespace DistributedFS {
 namespace ModuleFileIO {
 using namespace std;
 
-static tuple<bool, string, string> GetLinkArg(napi_env env, const NFuncArg &funcArg)
-{
-    auto [resGetFirstArg, src, unused] = NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
-    if (!resGetFirstArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid src");
-        return { false, "", "" };
-    }
+static tuple<bool, string, string> GetLinkArg(napi_env env,
+                                              const NFuncArg &funcArg) {
+  auto [resGetFirstArg, src, unused] =
+      NVal(env, funcArg[NARG_POS::FIRST]).ToUTF8StringPath();
+  if (!resGetFirstArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid src");
+    return {false, "", ""};
+  }
 
-    auto [resGetSecondArg, dest, useless] = NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8StringPath();
-    if (!resGetSecondArg) {
-        UniError(EINVAL).ThrowErr(env, "Invalid dest");
-        return { false, "", "" };
-    }
+  auto [resGetSecondArg, dest, useless] =
+      NVal(env, funcArg[NARG_POS::SECOND]).ToUTF8StringPath();
+  if (!resGetSecondArg) {
+    UniError(EINVAL).ThrowErr(env, "Invalid dest");
+    return {false, "", ""};
+  }
 
-    return { true, src.get(), dest.get() };
+  return {true, src.get(), dest.get()};
 }
 
-napi_value Link::Sync(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Link::Sync(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetLinkArg, oldPath, newPath] = GetLinkArg(env, funcArg);
-    if (!resGetLinkArg) {
-        return nullptr;
-    }
+  auto [resGetLinkArg, oldPath, newPath] = GetLinkArg(env, funcArg);
+  if (!resGetLinkArg) {
+    return nullptr;
+  }
 
-    if (link(oldPath.c_str(), newPath.c_str()) == -1) {
-        UniError(errno).ThrowErr(env);
-        return nullptr;
-    }
+  if (link(oldPath.c_str(), newPath.c_str()) == -1) {
+    UniError(errno).ThrowErr(env);
+    return nullptr;
+  }
 
-    return NVal::CreateUndefined(env).val_;
+  return NVal::CreateUndefined(env).val_;
 }
 
-napi_value Link::Async(napi_env env, napi_callback_info info)
-{
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
-        UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
-        return nullptr;
-    }
+napi_value Link::Async(napi_env env, napi_callback_info info) {
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::TWO, NARG_CNT::THREE)) {
+    UniError(EINVAL).ThrowErr(env, "Number of arguments unmatched");
+    return nullptr;
+  }
 
-    auto [resGetLinkArg, oldPath, newPath] = GetLinkArg(env, funcArg);
-    if (!resGetLinkArg) {
-        return nullptr;
-    }
+  auto [resGetLinkArg, oldPath, newPath] = GetLinkArg(env, funcArg);
+  if (!resGetLinkArg) {
+    return nullptr;
+  }
 
-    auto cbExec = [oldPath = move(oldPath), newPath = move(newPath)](napi_env env) -> UniError {
-        int ret = link(oldPath.c_str(), newPath.c_str());
-        if (ret == -1) {
-            return UniError(errno);
-        } else {
-            return UniError(ERRNO_NOERR);
-        }
-    };
-
-    auto cbComplCallback = [](napi_env env, UniError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return { NVal::CreateUndefined(env) };
-    };
-
-    const string procedureName = "FileIOLink";
-    NVal thisVar(env, funcArg.GetThisVar());
-    size_t argc = funcArg.GetArgc();
-    if (argc == NARG_CNT::TWO) {
-        return NAsyncWorkPromise(env, thisVar).Schedule(procedureName, cbExec, cbComplCallback).val_;
+  auto cbExec = [oldPath = move(oldPath),
+                 newPath = move(newPath)](napi_env env) -> UniError {
+    int ret = link(oldPath.c_str(), newPath.c_str());
+    if (ret == -1) {
+      return UniError(errno);
     } else {
-        NVal cb(env, funcArg[NARG_POS::THIRD]);
-        return NAsyncWorkCallback(env, thisVar, cb).Schedule(procedureName, cbExec, cbComplCallback).val_;
+      return UniError(ERRNO_NOERR);
     }
+  };
+
+  auto cbComplCallback = [](napi_env env, UniError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    return {NVal::CreateUndefined(env)};
+  };
+
+  const string procedureName = "FileIOLink";
+  NVal thisVar(env, funcArg.GetThisVar());
+  size_t argc = funcArg.GetArgc();
+  if (argc == NARG_CNT::TWO) {
+    return NAsyncWorkPromise(env, thisVar)
+        .Schedule(procedureName, cbExec, cbComplCallback)
+        .val_;
+  } else {
+    NVal cb(env, funcArg[NARG_POS::THIRD]);
+    return NAsyncWorkCallback(env, thisVar, cb)
+        .Schedule(procedureName, cbExec, cbComplCallback)
+        .val_;
+  }
 }
 } // namespace ModuleFileIO
 } // namespace DistributedFS

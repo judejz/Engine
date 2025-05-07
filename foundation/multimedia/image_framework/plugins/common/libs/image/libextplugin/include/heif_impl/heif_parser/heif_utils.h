@@ -16,19 +16,18 @@
 #ifndef PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_UTILS_H
 #define PLUGINS_COMMON_LIBS_IMAGE_LIBEXTPLUGIN_INCLUDE_HEIF_PARSER_HEIF_UTILS_H
 
-#include <string>
 #include "heif_constant.h"
+#include <string>
 
 namespace OHOS {
 namespace ImagePlugin {
 std::string code_to_fourcc(uint32_t code);
 
-constexpr inline uint32_t fourcc_to_code(const char *string)
-{
-    return (string[BUFFER_INDEX_ZERO] << THREE_BYTES_SHIFT) |
-           (string[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
-           (string[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) |
-           (string[BUFFER_INDEX_THREE]);
+constexpr inline uint32_t fourcc_to_code(const char *string) {
+  return (string[BUFFER_INDEX_ZERO] << THREE_BYTES_SHIFT) |
+         (string[BUFFER_INDEX_ONE] << TWO_BYTES_SHIFT) |
+         (string[BUFFER_INDEX_TWO] << ONE_BYTE_SHIFT) |
+         (string[BUFFER_INDEX_THREE]);
 }
 } // namespace ImagePlugin
 } // namespace OHOS

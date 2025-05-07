@@ -20,7 +20,7 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct StreamEntity {
-    std::unique_ptr<FILE, decltype(&fclose)> fp = { nullptr, fclose };
+  std::unique_ptr<FILE, decltype(&fclose)> fp = {nullptr, fclose};
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

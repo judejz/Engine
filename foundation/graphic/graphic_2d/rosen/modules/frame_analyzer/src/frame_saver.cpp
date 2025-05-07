@@ -21,9 +21,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#include "hilog/log.h"
-
 #include "frame_info.h"
+#include "hilog/log.h"
 #include "sandbox_utils.h"
 
 namespace OHOS {
@@ -54,7 +53,7 @@ FrameSaver::FrameSaver()
 
     std::stringstream ss;
 
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     ss << saveDirectory << "/" << GetRealPid() << ".log";
     if (realpath(ss.str().c_str(), tmpPath) == nullptr) {
         return;
@@ -68,7 +67,7 @@ FrameSaver::~FrameSaver()
     ofs_.close();
 }
 
-void FrameSaver::SaveFrameEvent(const FrameEventType &type, int64_t timeNs)
+void FrameSaver::SaveFrameEvent(const FrameEventType& type, int64_t timeNs)
 {
     if (!ofs_.is_open()) {
         LOGI("%{public}s %{public}s", GetNameByFrameEventType(type).c_str(), std::to_string(timeNs).c_str());

@@ -14,6 +14,7 @@
  */
 
 #include <memory>
+
 #include "gtest/gtest.h"
 
 #include "draw/surface.h"

@@ -16,6 +16,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_richeditor_ffi.h"
 
 #include "cj_lambda.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
@@ -26,18 +27,14 @@ using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
 namespace {
-std::vector<NG::TextResponseType> RESPONSE_TYPES = {
-    NG::TextResponseType::RIGHT_CLICK, NG::TextResponseType::LONG_PRESS
-};
+std::vector<NG::TextResponseType> RESPONSE_TYPES = { NG::TextResponseType::RIGHT_CLICK,
+    NG::TextResponseType::LONG_PRESS };
 
-std::vector<NG::TextSpanType> EDITOR_TYPES = {
-    NG::TextSpanType::TEXT, NG::TextSpanType::IMAGE, NG::TextSpanType::MIXED
-};
+std::vector<NG::TextSpanType> EDITOR_TYPES = { NG::TextSpanType::TEXT, NG::TextSpanType::IMAGE,
+    NG::TextSpanType::MIXED };
 
-std::vector<CopyOptions> COPYOPTIONS_TYPES = {
-    CopyOptions::None, CopyOptions::InApp, CopyOptions::Local
-};
-}
+std::vector<CopyOptions> COPYOPTIONS_TYPES = { CopyOptions::None, CopyOptions::InApp, CopyOptions::Local };
+} // namespace
 
 extern "C" {
 void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controllerId)
@@ -54,14 +51,14 @@ void FfiOHOSAceFrameworkRichEditorCreateWithController(int64_t controllerId)
     }
 }
 
-void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void(*builder)())
+void FfiOHOSAceFrameworkRichEditorCustomKeyboard(void (*builder)())
 {
     auto builderFunc = CJLambda::Create(builder);
     RichEditorModel::GetInstance()->SetCustomKeyboard(std::move(builderFunc));
 }
 
 void FfiOHOSAceFrameworkRichEditorBindSelectionMenu(
-    int32_t spantype, void(*content)(), int32_t responseType, void(*onAppear)(), void(*onDisappear)())
+    int32_t spantype, void (*content)(), int32_t responseType, void (*onAppear)(), void (*onDisappear)())
 {
     if (!Utils::CheckParamsValid(responseType, RESPONSE_TYPES.size())) {
         LOGE("BindSelectionMenu error, invalid value for responseType");
@@ -74,8 +71,7 @@ void FfiOHOSAceFrameworkRichEditorBindSelectionMenu(
     }
 
     NG::SelectMenuParam menuParam;
-    menuParam.onAppear = [onAppear = CJLambda::Create(onAppear)](
-        int32_t start, int32_t end) { onAppear(); };
+    menuParam.onAppear = [onAppear = CJLambda::Create(onAppear)](int32_t start, int32_t end) { onAppear(); };
     menuParam.onDisappear = [onDisappear = CJLambda::Create(onDisappear)]() { onDisappear(); };
 
     std::function<void()> buildFunc = CJLambda::Create(content);
@@ -93,66 +89,51 @@ void FfiOHOSAceFrameworkRichEditorCopyOptions(int32_t copyOptions)
     RichEditorModel::GetInstance()->SetCopyOption(COPYOPTIONS_TYPES[copyOptions]);
 }
 
-void FfiOHOSAceFrameworkRichEditorOnReady(void(*callback)())
+void FfiOHOSAceFrameworkRichEditorOnReady(void (*callback)())
 {
     RichEditorModel::GetInstance()->SetOnReady(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void(*callback)())
+void FfiOHOSAceFrameworkRichEditorOnDeleteComplete(void (*callback)())
 {
     RichEditorModel::GetInstance()->SetOnDeleteComplete(CJLambda::Create(callback));
 }
 
-void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(bool(*callback)(NativeRichEditorInsertValue))
+void FfiOHOSAceFrameworkRichEditorAboutToIMEInput(bool (*callback)(NativeRichEditorInsertValue))
 {
     auto aboutToIMEInputFunc = [cjCallback = CJLambda::Create(callback)](
-        const NG::RichEditorInsertValue& insertValue) -> bool {
-        NativeRichEditorInsertValue result {
-            insertValue.GetInsertOffset(), insertValue.GetInsertValue().c_str()
-        };
+                                   const NG::RichEditorInsertValue& insertValue) -> bool {
+        NativeRichEditorInsertValue result { insertValue.GetInsertOffset(), insertValue.GetInsertValue().c_str() };
         return cjCallback(result);
     };
     RichEditorModel::GetInstance()->SetAboutToIMEInput(std::move(aboutToIMEInputFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(void(*callback)(NativeRichEditorTextSpanResult))
+void FfiOHOSAceFrameworkRichEditorOnIMEInputComplete(void (*callback)(NativeRichEditorTextSpanResult))
 {
     auto onIMEInputCompleteFunc = [cjCallback = CJLambda::Create(callback)](
-        const NG::RichEditorAbstractSpanResult& textSpanResult) {
-        NativeRichEditorSpanPosition spanPosition {
-            textSpanResult.GetSpanIndex(),
-            textSpanResult.GetSpanRangeStart(),
-            textSpanResult.GetSpanRangeEnd()
-        };
+                                      const NG::RichEditorAbstractSpanResult& textSpanResult) {
+        NativeRichEditorSpanPosition spanPosition { textSpanResult.GetSpanIndex(), textSpanResult.GetSpanRangeStart(),
+            textSpanResult.GetSpanRangeEnd() };
 
         NativeTextDecorationResult decoration {
             static_cast<int32_t>(textSpanResult.GetTextDecoration()),
             textSpanResult.GetColor().c_str(),
         };
 
-        NativeRichEditorTextStyleResult textStyle {
-            textSpanResult.GetFontColor().c_str(),
-            textSpanResult.GetFontSize(),
-            static_cast<int32_t>(textSpanResult.GetFontStyle()),
-            textSpanResult.GetFontWeight(),
-            textSpanResult.GetFontFamily().c_str(),
-            decoration
-        };
+        NativeRichEditorTextStyleResult textStyle { textSpanResult.GetFontColor().c_str(), textSpanResult.GetFontSize(),
+            static_cast<int32_t>(textSpanResult.GetFontStyle()), textSpanResult.GetFontWeight(),
+            textSpanResult.GetFontFamily().c_str(), decoration };
 
-        NativeRichEditorTextSpanResult result {
-            spanPosition,
-            textSpanResult.GetValue().c_str(),
-            textStyle,
-            textSpanResult.OffsetInSpan(),
-            textSpanResult.OffsetInSpan() + textSpanResult.GetEraseLength()
-        };
+        NativeRichEditorTextSpanResult result { spanPosition, textSpanResult.GetValue().c_str(), textStyle,
+            textSpanResult.OffsetInSpan(), textSpanResult.OffsetInSpan() + textSpanResult.GetEraseLength() };
 
         cjCallback(result);
     };
     RichEditorModel::GetInstance()->SetOnIMEInputComplete(std::move(onIMEInputCompleteFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnSelect(void(*callback)(NativeRichEditorSelection))
+void FfiOHOSAceFrameworkRichEditorOnSelect(void (*callback)(NativeRichEditorSelection))
 {
     auto onSelectFunc = [cjCallback = CJLambda::Create(callback)](const BaseEventInfo* info) {
         const auto* eventInfo = TypeInfoHelper::DynamicCast<SelectionInfo>(info);
@@ -178,7 +159,7 @@ void FfiOHOSAceFrameworkRichEditorOnSelect(void(*callback)(NativeRichEditorSelec
                 current.imageResult = imageResult;
             }
             spans[idx] = current;
-            idx ++;
+            idx++;
         }
         NativeRichEditorSelection result;
         result.selectionStart = selectionStart;
@@ -192,10 +173,10 @@ void FfiOHOSAceFrameworkRichEditorOnSelect(void(*callback)(NativeRichEditorSelec
     RichEditorModel::GetInstance()->SetOnSelect(std::move(onSelectFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool(*callback)(NativeRichEditorDeleteValue))
+void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool (*callback)(NativeRichEditorDeleteValue))
 {
     auto aboutToDeleteFunc = [cjCallback = CJLambda::Create(callback)](
-            const NG::RichEditorDeleteValue& deleteValue) -> bool {
+                                 const NG::RichEditorDeleteValue& deleteValue) -> bool {
         const std::list<NG::RichEditorAbstractSpanResult>& deleteSpans = deleteValue.GetRichEditorDeleteSpans();
         auto spans = new NativeRichEditorSpanResult[deleteSpans.size()];
         size_t idx = 0;
@@ -213,7 +194,7 @@ void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool(*callback)(NativeRichEditor
                 current.imageResult = imageResult;
             }
             spans[idx] = current;
-            idx ++;
+            idx++;
         }
         NativeRichEditorDeleteValue result;
         result.offset = deleteValue.GetOffset();
@@ -229,7 +210,7 @@ void FfiOHOSAceFrameworkRichEditorAboutToDelete(bool(*callback)(NativeRichEditor
     RichEditorModel::GetInstance()->SetAboutToDelete(std::move(aboutToDeleteFunc));
 }
 
-void FfiOHOSAceFrameworkRichEditorOnPaste(void(*callback)(int64_t))
+void FfiOHOSAceFrameworkRichEditorOnPaste(void (*callback)(int64_t))
 {
     auto onPast = [cjCallback = CJLambda::Create(callback)](NG::TextCommonEvent& info) {
         auto nativePasteEvent = FFIData::Create<NativePasteEvent>(&info);
@@ -244,7 +225,7 @@ void FfiOHOSAceFrameworkRichEditorPreventDefault(int64_t id)
     nativePasteEvent->PreventDefault();
 }
 
-void FfiOHOSAceFrameworkRichEditorOnDidChange(void(*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter))
+void FfiOHOSAceFrameworkRichEditorOnDidChange(void (*callback)(CJTextRange rangeBefore, CJTextRange rangeAfter))
 {
     auto onDidChange = [cjCallback = CJLambda::Create(callback)](const NG::RichEditorChangeValue& changeValue) {
         const auto& rangeBefore = changeValue.GetRangeBefore();

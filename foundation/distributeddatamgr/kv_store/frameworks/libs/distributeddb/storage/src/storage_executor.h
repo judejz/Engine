@@ -22,105 +22,106 @@
 
 namespace DistributedDB {
 enum class EngineState {
-    INVALID = -1, // default value, representative database is not generated
-    CACHEDB,
-    ATTACHING, // main db and cache db attach together
-    MIGRATING, // began to Migrate data
-    MAINDB,
-    ENGINE_BUSY, // In order to change handle during the migration process, it is temporarily unavailable
+  INVALID = -1, // default value, representative database is not generated
+  CACHEDB,
+  ATTACHING, // main db and cache db attach together
+  MIGRATING, // began to Migrate data
+  MAINDB,
+  ENGINE_BUSY, // In order to change handle during the migration process, it is
+               // temporarily unavailable
 };
 
 enum class SingleVerDataType {
-    META_TYPE,
-    LOCAL_TYPE_SQLITE,
-    SYNC_TYPE,
+  META_TYPE,
+  LOCAL_TYPE_SQLITE,
+  SYNC_TYPE,
 };
 
 enum class DataStatus {
-    NOEXISTED,
-    DELETED,
-    EXISTED,
+  NOEXISTED,
+  DELETED,
+  EXISTED,
 };
 
 enum class ExecutorState {
-    INVALID = -1,
-    MAINDB,
-    CACHEDB,
-    MAIN_ATTACH_CACHE, // After process crash and cacheDb existed
-    CACHE_ATTACH_MAIN, // while cacheDb migrating to mainDb
+  INVALID = -1,
+  MAINDB,
+  CACHEDB,
+  MAIN_ATTACH_CACHE, // After process crash and cacheDb existed
+  CACHE_ATTACH_MAIN, // while cacheDb migrating to mainDb
 };
 
 struct DataOperStatus {
-    DataStatus preStatus = DataStatus::NOEXISTED;
-    bool isDeleted = false;
-    bool isDefeated = false; // whether the put data is defeated.
+  DataStatus preStatus = DataStatus::NOEXISTED;
+  bool isDeleted = false;
+  bool isDefeated = false; // whether the put data is defeated.
 };
 
 struct SingleVerRecord {
-    Key key;
-    Value value;
-    Timestamp timestamp = 0;
-    uint64_t flag = 0;
-    std::string device;
-    std::string origDevice;
-    Key hashKey;
-    Timestamp writeTimestamp = 0;
+  Key key;
+  Value value;
+  Timestamp timestamp = 0;
+  uint64_t flag = 0;
+  std::string device;
+  std::string origDevice;
+  Key hashKey;
+  Timestamp writeTimestamp = 0;
 };
 
 struct DeviceInfo {
-    bool isLocal = false;
-    std::string deviceName;
+  bool isLocal = false;
+  std::string deviceName;
 };
 
 struct LocalDataItem {
-    Key key;
-    Value value;
-    Timestamp timestamp = 0;
-    Key hashKey;
-    uint64_t flag = 0;
+  Key key;
+  Value value;
+  Timestamp timestamp = 0;
+  Key hashKey;
+  uint64_t flag = 0;
 };
 
 struct NotifyConflictAndObserverData {
-    SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
-    DataItem getData;
-    Key hashKey;
-    DataOperStatus dataStatus;
+  SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
+  DataItem getData;
+  Key hashKey;
+  DataOperStatus dataStatus;
 };
 
 struct NotifyMigrateSyncData {
-    bool isRemote = false;
-    bool isRemoveDeviceData = false;
-    bool isPermitForceWrite = true;
-    SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
-    std::vector<Entry> entries{};
+  bool isRemote = false;
+  bool isRemoveDeviceData = false;
+  bool isPermitForceWrite = true;
+  SingleVerNaturalStoreCommitNotifyData *committedData = nullptr;
+  std::vector<Entry> entries{};
 };
 
 struct SyncDataDevices {
-    std::string origDev;
-    std::string dev;
+  std::string origDev;
+  std::string dev;
 };
 
 class StorageExecutor {
 public:
-    explicit StorageExecutor(bool writable);
-    virtual ~StorageExecutor();
+  explicit StorageExecutor(bool writable);
+  virtual ~StorageExecutor();
 
-    // Delete the copy and assign constructors
-    DISABLE_COPY_ASSIGN_MOVE(StorageExecutor);
+  // Delete the copy and assign constructors
+  DISABLE_COPY_ASSIGN_MOVE(StorageExecutor);
 
-    virtual bool GetWritable() const;
+  virtual bool GetWritable() const;
 
-    virtual int CheckCorruptedStatus(int errCode) const;
+  virtual int CheckCorruptedStatus(int errCode) const;
 
-    virtual bool GetCorruptedStatus() const;
+  virtual bool GetCorruptedStatus() const;
 
-    virtual void SetCorruptedStatus() const;
+  virtual void SetCorruptedStatus() const;
 
-    virtual int Reset() = 0;
+  virtual int Reset() = 0;
 
 protected:
-    bool writable_;
-    mutable bool isCorrupted_;
+  bool writable_;
+  mutable bool isCorrupted_;
 };
 } // namespace DistributedDB
 

@@ -17,56 +17,56 @@
 #define MULTI_VER_COMMIT_H
 
 #ifndef OMIT_MULTI_VER
-#include <cstddef>
 #include "ikvdb_commit.h"
+#include <cstddef>
 
-#include "multi_ver_def.h"
 #include "macro_utils.h"
+#include "multi_ver_def.h"
 
 namespace DistributedDB {
 class MultiVerCommit final : public IKvDBCommit {
 public:
-    MultiVerCommit();
-    ~MultiVerCommit() override;
+  MultiVerCommit();
+  ~MultiVerCommit() override;
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerCommit);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerCommit);
 
-    Version GetCommitVersion() const override;
-    void SetCommitVersion(const Version &versionInfo) override;
+  Version GetCommitVersion() const override;
+  void SetCommitVersion(const Version &versionInfo) override;
 
-    CommitID GetCommitId() const override;
-    void SetCommitId(const CommitID &id) override;
+  CommitID GetCommitId() const override;
+  void SetCommitId(const CommitID &id) override;
 
-    CommitID GetLeftParentId() const override;
-    void SetLeftParentId(const CommitID &id) override;
+  CommitID GetLeftParentId() const override;
+  void SetLeftParentId(const CommitID &id) override;
 
-    CommitID GetRightParentId() const override;
-    void SetRightParentId(const CommitID &id) override;
+  CommitID GetRightParentId() const override;
+  void SetRightParentId(const CommitID &id) override;
 
-    Timestamp GetTimestamp() const override;
-    void SetTimestamp(Timestamp timestamp) override;
+  Timestamp GetTimestamp() const override;
+  void SetTimestamp(Timestamp timestamp) override;
 
-    bool GetLocalFlag() const override;
-    void SetLocalFlag(bool localFlag) override;
+  bool GetLocalFlag() const override;
+  void SetLocalFlag(bool localFlag) override;
 
-    DeviceID GetDeviceInfo() const override;
-    void SetDeviceInfo(const DeviceID &deviceInfo) override;
+  DeviceID GetDeviceInfo() const override;
+  void SetDeviceInfo(const DeviceID &deviceInfo) override;
 
-    bool CheckCommit() const;
+  bool CheckCommit() const;
 
 private:
-    static const size_t MAX_VERSION_INFO_LENGTH = 4096;
-    static const size_t MAX_COMMIT_ID_LENGTH = 128;
-    static const size_t MAX_COMMIT_DEV_LENGTH = 256;
-    Version versionInfo_;
-    CommitID commitID_;
-    CommitID leftParentID_;
-    CommitID rightParentID_;
-    Timestamp timestamp_;
-    bool localFlag_;
-    DeviceID deviceInfo_;
+  static const size_t MAX_VERSION_INFO_LENGTH = 4096;
+  static const size_t MAX_COMMIT_ID_LENGTH = 128;
+  static const size_t MAX_COMMIT_DEV_LENGTH = 256;
+  Version versionInfo_;
+  CommitID commitID_;
+  CommitID leftParentID_;
+  CommitID rightParentID_;
+  Timestamp timestamp_;
+  bool localFlag_;
+  DeviceID deviceInfo_;
 };
-}
+} // namespace DistributedDB
 
 #endif
 #endif

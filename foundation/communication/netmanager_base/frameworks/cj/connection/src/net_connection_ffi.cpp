@@ -329,7 +329,7 @@ RetDataCArrI32 CJ_GetAllNets()
 {
     std::list<sptr<NetHandle>> netList;
     auto code = NetConnClient::GetInstance().GetAllNets(netList);
-    CArrI32 data = {.head = nullptr, .size = 0 };
+    CArrI32 data = {.head = nullptr, .size = 0};
     RetDataCArrI32 ret = {.code = code, .data = data};
     if (code != NETMANAGER_SUCCESS) {
         return ret;

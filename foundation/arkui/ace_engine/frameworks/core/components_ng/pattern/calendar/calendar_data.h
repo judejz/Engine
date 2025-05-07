@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CALENDAR_CALENDAR_DATA_H
 
 #include <optional>
+
 #include "base/geometry/dimension.h"
 #include "core/components/calendar/calendar_controller_v2.h"
 #include "core/components/common/properties/color.h"

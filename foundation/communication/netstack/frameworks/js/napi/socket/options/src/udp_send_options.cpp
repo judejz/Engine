@@ -16,18 +16,11 @@
 #include "udp_send_options.h"
 
 namespace OHOS::NetStack::Socket {
-void UDPSendOptions::SetData(const std::string &data)
-{
-    data_ = data;
+void UDPSendOptions::SetData(const std::string &data) { data_ = data; }
+
+void UDPSendOptions::SetData(void *data, size_t size) {
+  data_.append(static_cast<char *>(data), size);
 }
 
-void UDPSendOptions::SetData(void *data, size_t size)
-{
-    data_.append(static_cast<char *>(data), size);
-}
-
-const std::string &UDPSendOptions::GetData() const
-{
-    return data_;
-}
+const std::string &UDPSendOptions::GetData() const { return data_; }
 } // namespace OHOS::NetStack::Socket

@@ -43,23 +43,23 @@ public:
 
     void InitWithImage(const Image& image, TileMode tileX, TileMode tileY, const SamplingOptions& sampling,
         const Matrix& matrix) override;
-    
+
     void InitWithPicture(const Picture& picture, TileMode tileX, TileMode tileY, FilterMode mode, const Matrix& matrix,
         const Rect& rect) override;
 
     void InitWithLinearGradient(const Point& startPt, const Point& endPt, const std::vector<ColorQuad>& colors,
-        const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix) override;
+        const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix) override;
 
     void InitWithRadialGradient(const Point& centerPt, scalar radius, const std::vector<ColorQuad>& colors,
-        const std::vector<scalar>& pos, TileMode mode, const Matrix *matrix) override;
+        const std::vector<scalar>& pos, TileMode mode, const Matrix* matrix) override;
 
-    void InitWithTwoPointConical(const Point& startPt, scalar startRadius, const Point& endPt,
-        scalar endRadius, const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode,
-        const Matrix *matrix) override;
+    void InitWithTwoPointConical(const Point& startPt, scalar startRadius, const Point& endPt, scalar endRadius,
+        const std::vector<ColorQuad>& colors, const std::vector<scalar>& pos, TileMode mode,
+        const Matrix* matrix) override;
 
     void InitWithSweepGradient(const Point& centerPt, const std::vector<ColorQuad>& colors,
         const std::vector<scalar>& pos, TileMode mode, scalar startAngle, scalar endAngle,
-        const Matrix *matrix) override;
+        const Matrix* matrix) override;
 
     void InitWithLightUp(const float& lightUpDeg, const ShaderEffect& imageShader) override;
 
@@ -71,6 +71,7 @@ public:
 
     std::shared_ptr<Data> Serialize() const override;
     bool Deserialize(std::shared_ptr<Data> data) override;
+
 private:
     sk_sp<SkShader> shader_;
 };

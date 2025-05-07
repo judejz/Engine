@@ -15,22 +15,23 @@
 #include "core/interfaces/native/node/node_scroll_modifier.h"
 
 #include "interfaces/native/node/node_model.h"
+
 #include "base/geometry/calc_dimension.h"
 #include "base/utils/utils.h"
+#include "core/animation/curves.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/scroll/scroll_bar_theme.h"
+#include "core/components/scroll/scroll_position_controller.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/components_ng/pattern/list/list_model_ng.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/pattern/waterflow/water_flow_model_ng.h"
-#include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/interfaces/native/node/node_api.h"
 #include "frameworks/bridge/common/utils/utils.h"
-#include "core/components/scroll/scroll_position_controller.h"
-#include "core/animation/curves.h"
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -50,10 +51,9 @@ constexpr int32_t SCROLL_TO_INDEX_CURVE = 5;
 
 constexpr int32_t EDGE_NONE = -1;
 
-const std::vector<RefPtr<Curve>> CurvesVector = { Curves::LINEAR, Curves::EASE, Curves::EASE_IN,
-    Curves::EASE_OUT, Curves::EASE_IN_OUT, Curves::FAST_OUT_SLOW_IN, Curves::LINEAR_OUT_SLOW_IN,
-    Curves::FAST_OUT_LINEAR_IN, Curves::EXTREME_DECELERATION, Curves::SHARP, Curves::RHYTHM,
-    Curves::SMOOTH, Curves::FRICTION };
+const std::vector<RefPtr<Curve>> CurvesVector = { Curves::LINEAR, Curves::EASE, Curves::EASE_IN, Curves::EASE_OUT,
+    Curves::EASE_IN_OUT, Curves::FAST_OUT_SLOW_IN, Curves::LINEAR_OUT_SLOW_IN, Curves::FAST_OUT_LINEAR_IN,
+    Curves::EXTREME_DECELERATION, Curves::SHARP, Curves::RHYTHM, Curves::SMOOTH, Curves::FRICTION };
 
 bool CheckSnapPagination(const std::vector<Dimension>& snapPagination)
 {
@@ -373,7 +373,7 @@ void SetScrollTo(ArkUINodeHandle node, const ArkUI_Float32 (*values)[8])
         curve = CurvesVector[static_cast<int>((*values)[SCROLL_TO_INDEX_CURVE])];
     }
     auto smooth = static_cast<bool>((*values)[6]);
-    //index 7 is canOverScroll
+    // index 7 is canOverScroll
     auto canOverScroll = static_cast<bool>((*values)[7]);
     auto direction = scrollControllerBase->GetScrollDirection();
     auto position = direction == Axis::VERTICAL ? yOffset : xOffset;
@@ -450,7 +450,7 @@ ArkUI_Int32 GetScrollEdge(ArkUINodeHandle node)
     return static_cast<ArkUI_Int32>(type);
 }
 
-void SetScrollInitialOffset(ArkUINodeHandle node,  ArkUI_Float32 xOffsetValue, ArkUI_Int32 xOffsetUnit,
+void SetScrollInitialOffset(ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, ArkUI_Int32 xOffsetUnit,
     ArkUI_Float32 yOffsetValue, ArkUI_Int32 yOffsetUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -619,7 +619,8 @@ const CJUIScrollModifier* GetCJUIScrollModifier()
         SetScrollPage,
         SetScrollBy,
         GetScroll,
-        SetScrollBarProxy, SetScrollToIndex,
+        SetScrollBarProxy,
+        SetScrollToIndex,
     };
     return &modifier;
 }
@@ -645,8 +646,8 @@ void SetOnScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
-    auto onScrollFrameBegin = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state) ->
-            ScrollFrameResult {
+    auto onScrollFrameBegin = [nodeId, node, extraParam](
+                                  const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
@@ -667,7 +668,7 @@ void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& xOffset, const Dimension& yOffset,
-        const ScrollState& state, ScrollSource source) -> TwoDimensionScrollResult {
+                            const ScrollState& state, ScrollSource source) -> TwoDimensionScrollResult {
         TwoDimensionScrollResult scrollRes { .xOffset = xOffset, .yOffset = yOffset };
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
@@ -691,7 +692,7 @@ void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
             scrollRes.xOffset = Dimension(event.componentAsyncEvent.data[0].f32, DimensionUnit::VP);
             scrollRes.yOffset = Dimension(event.componentAsyncEvent.data[1].f32, DimensionUnit::VP);
         }
-        
+
         return scrollRes;
     };
     ScrollModelNG::SetOnWillScroll(frameNode, std::move(onWillScroll));
@@ -702,8 +703,8 @@ void SetScrollOnDidScroll(ArkUINodeHandle node, void* extraParam)
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
-    auto onDidScroll = [nodeId, node, extraParam](const Dimension& xOffset, const Dimension& yOffset,
-        const ScrollState& state) -> void {
+    auto onDidScroll = [nodeId, node, extraParam](
+                           const Dimension& xOffset, const Dimension& yOffset, const ScrollState& state) -> void {
         ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);

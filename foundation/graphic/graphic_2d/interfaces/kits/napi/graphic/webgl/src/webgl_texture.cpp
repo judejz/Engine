@@ -218,9 +218,9 @@ bool WebGLTexture::SetTexStorageInfo(const TexStorageArg* arg)
                 levelInfo->valid = true;
                 levelInfo->Dump("SetTexStorageInfo", arg->target, level);
             }
-            levelWidth = std::max(1, levelWidth / 2); // 2 is half the width
+            levelWidth = std::max(1, levelWidth / 2);   // 2 is half the width
             levelHeight = std::max(1, levelHeight / 2); // 2 is half the height
-            levelDepth = std::max(1, levelDepth / 2); // 2 is half the depth
+            levelDepth = std::max(1, levelDepth / 2);   // 2 is half the depth
         }
     }
     immutable_ = true;

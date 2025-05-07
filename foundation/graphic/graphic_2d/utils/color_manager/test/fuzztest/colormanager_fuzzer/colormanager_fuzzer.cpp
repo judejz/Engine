@@ -24,15 +24,15 @@
 namespace OHOS {
 namespace ColorManager {
 namespace {
-    const uint8_t* g_data = nullptr;
-    size_t g_size = 0;
-    size_t g_pos;
+const uint8_t* g_data = nullptr;
+size_t g_size = 0;
+size_t g_pos;
 } // namespace
 
 /*
-* describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
-* tips: only support basic type
-*/
+ * describe: get data from outside untrusted data(g_data) which size is according to sizeof(T)
+ * tips: only support basic type
+ */
 template<class T>
 T GetData()
 {
@@ -62,8 +62,8 @@ bool ColorFuzzTest(const uint8_t* data, size_t size)
 
     Color randomColor = Color(GetData<float>(), GetData<float>(), GetData<float>(), GetData<float>());
     ColorSpace csObject = ColorSpace(GetData<ColorSpaceName>());
-    ColorSpaceConvertor convertor = ColorSpaceConvertor(GetData<ColorSpaceName>(), GetData<ColorSpaceName>(),
-                                        GetData<GamutMappingMode>());
+    ColorSpaceConvertor convertor =
+        ColorSpaceConvertor(GetData<ColorSpaceName>(), GetData<ColorSpaceName>(), GetData<GamutMappingMode>());
     // color test
     Color convertColor = Color();
     (void)randomColor.Convert(GetData<ColorSpaceName>());
@@ -121,8 +121,8 @@ bool ColorSpaceConvertorFuzzTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    ColorSpaceConvertor convertor = ColorSpaceConvertor(GetData<ColorSpaceName>(), GetData<ColorSpaceName>(),
-                                        GetData<GamutMappingMode>());
+    ColorSpaceConvertor convertor =
+        ColorSpaceConvertor(GetData<ColorSpaceName>(), GetData<ColorSpaceName>(), GetData<GamutMappingMode>());
     // convertor test
     Vector3 val = { GetData<float>(), GetData<float>(), GetData<float>() };
     (void)convertor.GetSrcColorSpace();
@@ -145,4 +145,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::ColorManager::ColorSpaceConvertorFuzzTest(data, size);
     return 0;
 }
-

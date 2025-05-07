@@ -22,13 +22,14 @@ namespace OHOS {
 namespace DistributedFS {
 class NAsyncWorkCallback : public NAsyncWorkFactory {
 public:
-    NAsyncWorkCallback(napi_env env, NVal thisPtr, NVal cb);
-    ~NAsyncWorkCallback() = default;
+  NAsyncWorkCallback(napi_env env, NVal thisPtr, NVal cb);
+  ~NAsyncWorkCallback() = default;
 
-    NVal Schedule(std::string procedureName, NContextCBExec cbExec, NContextCBComplete cbComplete) final;
+  NVal Schedule(std::string procedureName, NContextCBExec cbExec,
+                NContextCBComplete cbComplete) final;
 
 private:
-    NAsyncContextCallback *ctx_ = nullptr;
+  NAsyncContextCallback *ctx_ = nullptr;
 };
 } // namespace DistributedFS
 } // namespace OHOS

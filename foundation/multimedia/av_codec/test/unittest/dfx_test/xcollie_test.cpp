@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include <thread>
-#include "gtest/gtest.h"
-#include "avcodec_xcollie.h"
 #include "avcodec_errors.h"
+#include "avcodec_xcollie.h"
+#include "gtest/gtest.h"
+#include <thread>
 
 using namespace testing::ext;
 using namespace OHOS::MediaAVCodec;
@@ -28,31 +28,30 @@ constexpr uint32_t SLEEP_TIME = 1'000'000; // 1s
 namespace OHOS::MediaAVCodec {
 class XCollieTestSuilt : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
-    void SetUp(void) {};
-    void TearDown(void) {};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
-HWTEST_F(XCollieTestSuilt, INTERFACE_TEST, TestSize.Level1)
-{
-    COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest", true, false, 5);
-    CLIENT_COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest");
+HWTEST_F(XCollieTestSuilt, INTERFACE_TEST, TestSize.Level1) {
+  COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest", true, false, 5);
+  CLIENT_COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest");
 }
 
-HWTEST_F(XCollieTestSuilt, DUMP_TEST, TestSize.Level1)
-{
-    // Test for no dumper
-    int32_t ret = AVCodecXCollie::GetInstance().Dump(0);
-    ASSERT_EQ(ret, AVCS_ERR_OK);
+HWTEST_F(XCollieTestSuilt, DUMP_TEST, TestSize.Level1) {
+  // Test for no dumper
+  int32_t ret = AVCodecXCollie::GetInstance().Dump(0);
+  ASSERT_EQ(ret, AVCS_ERR_OK);
 
-    std::thread task([] COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest", true, false, 5));
-    usleep(20'000); // 20'000: 20ms
-    ret = AVCodecXCollie::GetInstance().Dump(0);
-    ASSERT_EQ(ret, AVCS_ERR_OK);
+  std::thread task(
+      [] COLLIE_LISTEN(usleep(SLEEP_TIME), "CollieTest", true, false, 5));
+  usleep(20'000); // 20'000: 20ms
+  ret = AVCodecXCollie::GetInstance().Dump(0);
+  ASSERT_EQ(ret, AVCS_ERR_OK);
 
-    if (task.joinable()) {
-        task.join();
-    }
+  if (task.joinable()) {
+    task.join();
+  }
 }
-}
+} // namespace OHOS::MediaAVCodec

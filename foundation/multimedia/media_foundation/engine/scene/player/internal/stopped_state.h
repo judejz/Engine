@@ -20,14 +20,14 @@ namespace OHOS {
 namespace Media {
 class StoppedState : public State {
 public:
-    explicit StoppedState(StateId stateId, PlayExecutor& executor) : State(stateId, "StoppedState", executor) {}
+  explicit StoppedState(StateId stateId, PlayExecutor &executor)
+      : State(stateId, "StoppedState", executor) {}
 
-    ~StoppedState() override = default;
+  ~StoppedState() override = default;
 
-    std::tuple<ErrorCode, Action> Enter(Intent) override
-    {
-        return {executor_.DoStop(), Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Enter(Intent) override {
+    return {executor_.DoStop(), Action::ACTION_BUTT};
+  }
 };
 } // namespace Media
 } // namespace OHOS

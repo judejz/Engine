@@ -15,10 +15,9 @@
 
 #include "net_stats_callback.h"
 
-#include "netsys_controller.h"
-#include "net_stats_constants.h"
 #include "net_mgr_log_wrapper.h"
 #include "net_stats_constants.h"
+#include "netsys_controller.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

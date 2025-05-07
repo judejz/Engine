@@ -142,8 +142,7 @@ public:
         return isSuccess_;
     }
 
-    void SetInteractiveAnimation(
-        std::shared_ptr<AnimationUtils::InteractiveAnimation> interactiveAnimation,
+    void SetInteractiveAnimation(std::shared_ptr<AnimationUtils::InteractiveAnimation> interactiveAnimation,
         const std::function<void()>& finishCallback)
     {
         interactiveAnimation_ = interactiveAnimation;
@@ -216,14 +215,14 @@ public:
 private:
     RefPtr<NavDestinationContext> preContext_;
     RefPtr<NavDestinationContext> topContext_;
-    std::function<void()> finishCallback_; // finish transition callback to continue animation
+    std::function<void()> finishCallback_;  // finish transition callback to continue animation
     std::function<void()> cancelAnimation_; // cancel transition callback to reverse animation
     std::function<void(bool)> endCallback_;
     std::function<void()> interactiveFinishCallback_;
     NavigationOperation operation_;
     std::shared_ptr<AnimationUtils::InteractiveAnimation> interactiveAnimation_;
     bool hasFinished_ = false; // current transition is finish or not
-    bool isSuccess_ = true; // set current custom transition is start success or not
+    bool isSuccess_ = true;    // set current custom transition is start success or not
     bool interactive_ = false; // set current interactive animation
     bool isStartAnimation_ = false;
 };

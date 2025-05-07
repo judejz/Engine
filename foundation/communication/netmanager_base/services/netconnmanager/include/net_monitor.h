@@ -23,14 +23,14 @@
 
 #include "refbase.h"
 
-#include "system_ability.h"
-#include "system_ability_definition.h"
 #include "i_net_monitor_callback.h"
 #include "net_conn_types.h"
 #include "net_datashare_utils.h"
 #include "net_http_probe.h"
 #include "net_link_info.h"
 #include "probe_thread.h"
+#include "system_ability.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -86,12 +86,13 @@ public:
 
 private:
     void LoadGlobalHttpProxy();
-    void ProcessDetection(NetHttpProbeResult& probeResult, NetDetectionStatus& result);
+    void ProcessDetection(NetHttpProbeResult &probeResult, NetDetectionStatus &result);
     NetHttpProbeResult SendProbe();
-    NetHttpProbeResult ProcessThreadDetectResult(NetHttpProbeResult& httpProbeResult,
-        NetHttpProbeResult& httpsProbeResult, NetHttpProbeResult& fallbackHttpProbeResult,
-        NetHttpProbeResult& fallbackHttpsProbeResult);
-    NetHttpProbeResult GetThreadDetectResult(std::shared_ptr<ProbeThread>& probeThread, ProbeType probeType);
+    NetHttpProbeResult ProcessThreadDetectResult(NetHttpProbeResult &httpProbeResult,
+                                                 NetHttpProbeResult &httpsProbeResult,
+                                                 NetHttpProbeResult &fallbackHttpProbeResult,
+                                                 NetHttpProbeResult &fallbackHttpsProbeResult);
+    NetHttpProbeResult GetThreadDetectResult(std::shared_ptr<ProbeThread> &probeThread, ProbeType probeType);
     void GetHttpProbeUrlFromConfig();
     bool CheckIfSettingsDataReady();
     void GetDetectUrlConfig();

@@ -25,8 +25,7 @@ class JsKeyFunction : public JsFunction {
     DECLARE_ACE_TYPE(JsKeyFunction, JsFunction)
 
 public:
-    explicit JsKeyFunction(const JSRef<JSFunc>& jsFunction)
-        : JsFunction(JSRef<JSObject>(), jsFunction) {}
+    explicit JsKeyFunction(const JSRef<JSFunc>& jsFunction) : JsFunction(JSRef<JSObject>(), jsFunction) {}
     ~JsKeyFunction() override = default;
     void Execute() override
     {

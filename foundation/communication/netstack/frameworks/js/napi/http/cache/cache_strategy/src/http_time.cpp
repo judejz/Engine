@@ -25,41 +25,42 @@ static constexpr const char *GMT_TIME = "%a, %d %b %Y %H:%M:%S GMT";
 static constexpr const int MAX_TIME_LEN = 128;
 
 namespace OHOS::NetStack::Http {
-time_t HttpTime::StrTimeToTimestamp(const std::string &time_str)
-{
-    std::tm tm = {0};
-    std::stringstream ss(time_str);
-    ss >> std::get_time(&tm, GMT_TIME);
+time_t HttpTime::StrTimeToTimestamp(const std::string &time_str) {
+  std::tm tm = {0};
+  std::stringstream ss(time_str);
+  ss >> std::get_time(&tm, GMT_TIME);
 
 #ifdef WINDOWS_PLATFORM
-    return _mkgmtime(&tm);
+  return _mkgmtime(&tm);
 #else
-    return timegm(&tm);
+  return timegm(&tm);
 #endif
 }
 
-time_t HttpTime::GetNowTimeSeconds()
-{
-    auto now = std::chrono::system_clock::now();
-    return std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
+time_t HttpTime::GetNowTimeSeconds() {
+  auto now = std::chrono::system_clock::now();
+  return std::chrono::duration_cast<std::chrono::seconds>(
+             now.time_since_epoch())
+      .count();
 }
 
-std::string HttpTime::GetNowTimeGMT()
-{
-    auto now = std::chrono::system_clock::now();
-    time_t timeSeconds = std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch()).count();
-    std::tm timeInfo = {0};
+std::string HttpTime::GetNowTimeGMT() {
+  auto now = std::chrono::system_clock::now();
+  time_t timeSeconds =
+      std::chrono::duration_cast<std::chrono::seconds>(now.time_since_epoch())
+          .count();
+  std::tm timeInfo = {0};
 #ifdef WINDOWS_PLATFORM
-    if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
+  if (gmtime_s(&timeInfo, &timeSeconds) == 0) {
 #else
-    if (gmtime_r(&timeSeconds, &timeInfo) == nullptr) {
+  if (gmtime_r(&timeSeconds, &timeInfo) == nullptr) {
 #endif
-        return {};
-    }
-    char s[MAX_TIME_LEN] = {0};
-    if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
-        return {};
-    }
-    return s;
+    return {};
+  }
+  char s[MAX_TIME_LEN] = {0};
+  if (strftime(s, sizeof(s), GMT_TIME, &timeInfo) == 0) {
+    return {};
+  }
+  return s;
 }
 } // namespace OHOS::NetStack::Http

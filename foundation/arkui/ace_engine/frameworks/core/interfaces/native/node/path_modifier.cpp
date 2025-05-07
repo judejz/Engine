@@ -14,11 +14,10 @@
  */
 #include "core/interfaces/native/node/path_modifier.h"
 
-#include "core/pipeline/base/element_register.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/shape/path_model_ng.h"
-#include "core/components/common/layout/constants.h"
-
+#include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
 
@@ -40,16 +39,16 @@ void ResetPathCommands(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPathModifier* GetPathModifier()
 {
-    static const ArkUIPathModifier modifier = {SetPathCommands, ResetPathCommands};
+    static const ArkUIPathModifier modifier = { SetPathCommands, ResetPathCommands };
 
     return &modifier;
 }
 
 const CJUIPathModifier* GetCJUIPathModifier()
 {
-    static const CJUIPathModifier modifier = {SetPathCommands, ResetPathCommands};
+    static const CJUIPathModifier modifier = { SetPathCommands, ResetPathCommands };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

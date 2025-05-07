@@ -23,21 +23,23 @@
 #include "message_parcel.h"
 #include "refbase.h"
 
-
 namespace OHOS {
 namespace FileManagement {
 namespace ModuleFileIO {
-class FileDfsListenerStub : public IRemoteStub<Storage::DistributedFile::IFileDfsListener> {
+class FileDfsListenerStub
+    : public IRemoteStub<Storage::DistributedFile::IFileDfsListener> {
 public:
-    FileDfsListenerStub();
-    virtual ~FileDfsListenerStub() = default;
-    int32_t OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+  FileDfsListenerStub();
+  virtual ~FileDfsListenerStub() = default;
+  int32_t OnRemoteRequest(uint32_t code, MessageParcel &data,
+                          MessageParcel &reply, MessageOption &option) override;
 
 private:
-    using FileDfsListenerInterface = int32_t (FileDfsListenerStub::*)(MessageParcel &data, MessageParcel &reply);
-    std::map<uint32_t, FileDfsListenerInterface> opToInterfaceMap_;
+  using FileDfsListenerInterface = int32_t (FileDfsListenerStub::*)(
+      MessageParcel &data, MessageParcel &reply);
+  std::map<uint32_t, FileDfsListenerInterface> opToInterfaceMap_;
 
-    int32_t HandleOnStatus(MessageParcel &data, MessageParcel &reply);
+  int32_t HandleOnStatus(MessageParcel &data, MessageParcel &reply);
 };
 
 } // namespace ModuleFileIO

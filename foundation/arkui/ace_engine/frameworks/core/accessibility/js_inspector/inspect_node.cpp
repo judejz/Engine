@@ -16,9 +16,7 @@
 #include "inspect_node.h"
 
 namespace OHOS::Ace::Framework {
-InspectNode::InspectNode(NodeId nodeId, const std::string& nodeName)
-    : nodeId_(nodeId), tag_(nodeName)
-{}
+InspectNode::InspectNode(NodeId nodeId, const std::string& nodeName) : nodeId_(nodeId), tag_(nodeName) {}
 
 InspectNode::~InspectNode()
 {
@@ -28,8 +26,7 @@ InspectNode::~InspectNode()
     styles_.clear();
 }
 
-void InspectNode::PackAttrAndStyle()
-{}
+void InspectNode::PackAttrAndStyle() {}
 
 void InspectNode::InitCommonStyles()
 {

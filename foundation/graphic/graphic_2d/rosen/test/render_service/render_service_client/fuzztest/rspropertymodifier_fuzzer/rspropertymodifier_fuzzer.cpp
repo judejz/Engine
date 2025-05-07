@@ -20,11 +20,11 @@
 #include <securec.h>
 
 #include "animation/rs_animation.h"
+#include "modifier/rs_property.h"
+#include "modifier/rs_property_modifier.h"
 #include "transaction/rs_interfaces.h"
 #include "ui/rs_canvas_node.h"
 #include "ui/rs_ui_director.h"
-#include "modifier/rs_property.h"
-#include "modifier/rs_property_modifier.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -573,4 +573,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     OHOS::Rosen::DoModifier010(data, size);
     return 0;
 }
-

@@ -276,7 +276,6 @@ HWTEST_F(SkiaImageTest, MakeFromYUVAPixmaps, TestSize.Level1)
     ASSERT_TRUE(image == nullptr);
 }
 
-
 /**
  * @tc.name: BuildFromCompressed
  * @tc.desc: Test BuildFromCompressed

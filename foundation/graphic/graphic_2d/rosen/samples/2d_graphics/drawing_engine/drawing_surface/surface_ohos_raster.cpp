@@ -15,28 +15,23 @@
 
 #include "surface_ohos_raster.h"
 
-#include "sync_fence.h"
-#include "surface_frame_ohos_raster.h"
 #include "drawing_utils.h"
+#include "surface_frame_ohos_raster.h"
+#include "sync_fence.h"
 
 namespace OHOS {
 namespace Rosen {
-SurfaceOhosRaster::SurfaceOhosRaster(const sptr<Surface>& producer)
-    : SurfaceOhos(producer), frame_(nullptr)
-{
-}
+SurfaceOhosRaster::SurfaceOhosRaster(const sptr<Surface>& producer) : SurfaceOhos(producer), frame_(nullptr) {}
 
 SurfaceOhosRaster::~SurfaceOhosRaster()
 {
     frame_ = nullptr;
 }
 
-
 std::unique_ptr<SurfaceFrame> SurfaceOhosRaster::NativeRequestFrame(int32_t width, int32_t height)
 {
     return RequestFrame(width, height);
 }
-
 
 bool SurfaceOhosRaster::NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame)
 {

@@ -15,9 +15,10 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_UI_RS_FRAME_RATE_POLICY_H
 #define RENDER_SERVICE_CLIENT_CORE_UI_RS_FRAME_RATE_POLICY_H
 
+#include <memory>
 #include <mutex>
 #include <unordered_map>
-#include <memory>
+
 #include "transaction/rs_hgm_config_data.h"
 
 namespace OHOS {

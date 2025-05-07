@@ -14,8 +14,8 @@
  */
 
 #include "render_service_client/core/animation/rs_animation.h"
-#include "render_service_client/core/ui/rs_node.h"
 #include "render_service_client/core/animation/rs_interactive_implict_animator.h"
+#include "render_service_client/core/ui/rs_node.h"
 
 #include "core/animation/native_curve_helper.h"
 #include "core/common/container.h"
@@ -233,8 +233,7 @@ std::shared_ptr<AnimationUtils::InteractiveAnimation> AnimationUtils::CreateInte
     auto wrappedOnFinish = GetWrappedCallback(callback);
     Rosen::RSAnimationTimingProtocol timingProtocol;
     Rosen::RSAnimationTimingCurve curve;
-    interactiveAnimation->interactiveAnimation_ =
-        Rosen::RSInteractiveImplictAnimator::Create(timingProtocol, curve);
+    interactiveAnimation->interactiveAnimation_ = Rosen::RSInteractiveImplictAnimator::Create(timingProtocol, curve);
     CHECK_NULL_RETURN(interactiveAnimation->interactiveAnimation_, nullptr);
     if (addCallback) {
         interactiveAnimation->interactiveAnimation_->AddAnimation(addCallback);

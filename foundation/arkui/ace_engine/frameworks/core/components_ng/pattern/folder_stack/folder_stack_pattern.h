@@ -16,6 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FOLDER_STACK_FOLDER_STACK_PATTERN_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_FOLDER_STACK_FOLDER_STACK_PATTERN_H
 
+#include <ctime>
+
 #include "base/thread/cancelable_callback.h"
 #include "core/common/display_info.h"
 #include "core/components/common/layout/constants.h"
@@ -24,7 +26,6 @@
 #include "core/components_ng/pattern/folder_stack/folder_stack_layout_property.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
-#include <ctime>
 
 namespace OHOS::Ace::NG {
 class ACE_EXPORT FolderStackPattern : public StackPattern {

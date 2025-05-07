@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_ANIMATABLE_DIMENSION_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_ANIMATABLE_DIMENSION_H
 
-#include "base/geometry/dimension.h"
 #include "base/geometry/calc_dimension.h"
+#include "base/geometry/dimension.h"
 #include "core/animation/animator.h"
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
@@ -39,8 +39,7 @@ public:
         : CalcDimension(value, unit), animationOption_(option)
     {}
 
-    explicit AnimatableDimension(
-        const std::string& value, DimensionUnit unit = DimensionUnit::CALC,
+    explicit AnimatableDimension(const std::string& value, DimensionUnit unit = DimensionUnit::CALC,
         const AnimationOption& option = AnimationOption())
         : CalcDimension(value, unit), animationOption_(option)
     {}

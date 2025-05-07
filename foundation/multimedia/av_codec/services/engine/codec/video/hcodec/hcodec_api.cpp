@@ -16,20 +16,19 @@
  */
 
 #include "hcodec_api.h"
-#include "hcodec_list.h"
 #include "hcodec.h"
+#include "hcodec_list.h"
 
 namespace OHOS::MediaAVCodec {
 extern "C" {
-int32_t GetHCodecCapabilityList(std::vector<CapabilityData> &caps)
-{
-    HCodecList list;
-    return list.GetCapabilityList(caps);
+int32_t GetHCodecCapabilityList(std::vector<CapabilityData> &caps) {
+  HCodecList list;
+  return list.GetCapabilityList(caps);
 }
 
-void CreateHCodecByName(const std::string& name, std::shared_ptr<CodecBase>& codec)
-{
-    codec = HCodec::Create(name);
+void CreateHCodecByName(const std::string &name,
+                        std::shared_ptr<CodecBase> &codec) {
+  codec = HCodec::Create(name);
 }
 }
-}
+} // namespace OHOS::MediaAVCodec

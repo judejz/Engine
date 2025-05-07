@@ -31,7 +31,7 @@ class ACE_EXPORT ForEachModelNG : public ForEachModel {
 public:
     virtual ~ForEachModelNG() override = default;
     void Pop() override;
-    
+
     void Create(const std::string& compilerGenId, const OHOS::Ace::ForEachFunc& ForEachFunc) override;
     std::list<std::string> GetCurrentIdList(int32_t nodeId) override;
 

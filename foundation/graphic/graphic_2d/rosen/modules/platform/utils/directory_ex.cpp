@@ -13,10 +13,12 @@
  * limitations under the License.
  */
 
-#include <cassert>
 #include "directory_ex.h"
+
+#include <cassert>
 #include <dirent.h>
 #include <errno.h>
+
 #include "securec.h"
 #include "unistd.h"
 #include "utils_log.h"
@@ -27,7 +29,7 @@ namespace OHOS {
 #if !defined(__APPLE__) && !defined(_WIN32)
 string GetCurrentProcFullFileName()
 {
-    char procFile[PATH_MAX + 1] = {0};
+    char procFile[PATH_MAX + 1] = { 0 };
     int ret = readlink("/proc/self/exe", procFile, PATH_MAX);
     if (ret < 0 || ret > PATH_MAX) {
         UTILS_LOGD("Get proc name failed, ret is: %{public}d!", ret);
@@ -95,13 +97,13 @@ string IncludeTrailingPathDelimiter(const std::string& path)
 void GetDirFiles(const string& path, vector<string>& files)
 {
     string pathStringWithDelimiter;
-    DIR *dir = opendir(path.c_str());
+    DIR* dir = opendir(path.c_str());
     if (dir == nullptr) {
         return;
     }
 
     while (true) {
-        struct dirent *ptr = readdir(dir);
+        struct dirent* ptr = readdir(dir);
         if (ptr == nullptr) {
             break;
         }
@@ -160,13 +162,13 @@ bool ForceRemoveDirectory(const string& path)
 {
     string subPath;
     bool ret = true;
-    DIR *dir = opendir(path.c_str());
+    DIR* dir = opendir(path.c_str());
     if (dir == nullptr) {
         return false;
     }
 
     while (true) {
-        struct dirent *ptr = readdir(dir);
+        struct dirent* ptr = readdir(dir);
         if (ptr == nullptr) {
             break;
         }
@@ -219,7 +221,7 @@ bool IsEmptyFolder(const string& path)
 uint64_t GetFolderSize(const string& path)
 {
     vector<string> files;
-    struct stat statbuf = {0};
+    struct stat statbuf = { 0 };
     GetDirFiles(path, files);
     uint64_t totalSize = 0;
     for (auto& file : files) {
@@ -251,13 +253,13 @@ bool ChangeModeDirectory(const string& path, const mode_t& mode)
 {
     string subPath;
     bool ret = true;
-    DIR *dir = opendir(path.c_str());
+    DIR* dir = opendir(path.c_str());
     if (dir == nullptr) {
         return false;
     }
 
     while (true) {
-        struct dirent *ptr = readdir(dir);
+        struct dirent* ptr = readdir(dir);
         if (ptr == nullptr) {
             break;
         }
@@ -303,7 +305,7 @@ bool PathToRealPath(const string& path, string& realPath)
         return false;
     }
 
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
 #ifdef _WIN32
     auto ret = _fullpath(tmpPath, path.c_str(), sizeof(tmpPath));
 #else
@@ -322,4 +324,4 @@ bool PathToRealPath(const string& path, string& realPath)
     return true;
 }
 
-} // OHOS
+} // namespace OHOS

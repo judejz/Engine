@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <securec.h>
 #include <gtest/gtest.h>
+#include <securec.h>
 
 #include "screen_manager/rs_screen_hdr_capability.h"
 
@@ -70,11 +70,11 @@ HWTEST_F(RSScreenHDRCapabilityTest, Unmarshalling001, TestSize.Level1)
  */
 HWTEST_F(RSScreenHDRCapabilityTest, marshallingAndUnmarshallling001, TestSize.Level1)
 {
-    std::vector<ScreenHDRFormat> formats = {ScreenHDRFormat::VIDEO_HDR10, ScreenHDRFormat::VIDEO_HDR_VIVID};
+    std::vector<ScreenHDRFormat> formats = { ScreenHDRFormat::VIDEO_HDR10, ScreenHDRFormat::VIDEO_HDR_VIVID };
     RSScreenHDRCapability rs(1.f, 1.f, 1.f, formats);
     Parcel parcel;
     auto bufferSize = parcel.GetMaxCapacity();
-    char* buffer = static_cast<char *>(malloc(parcel.GetMaxCapacity()));
+    char* buffer = static_cast<char*>(malloc(parcel.GetMaxCapacity()));
     memset_s(buffer, parcel.GetMaxCapacity(), 0, parcel.GetMaxCapacity());
     ASSERT_TRUE(parcel.WriteUnpadBuffer(buffer, parcel.GetMaxCapacity()));
     bool ret = false;

@@ -25,12 +25,12 @@ extern "C" {
  * @brief Defines the ExtData Handle
  */
 typedef struct OHExtDataHandle {
-    /**< Handle fd, -1 if not supported */
-    int32_t fd;
-    /**< the number of reserved integer value */
-    uint32_t reserveInts;
-    /**< the reserved data */
-    int32_t reserve[0];
+  /**< Handle fd, -1 if not supported */
+  int32_t fd;
+  /**< the number of reserved integer value */
+  uint32_t reserveInts;
+  /**< the reserved data */
+  int32_t reserve[0];
 } OHExtDataHandle;
 
 #ifdef __cplusplus

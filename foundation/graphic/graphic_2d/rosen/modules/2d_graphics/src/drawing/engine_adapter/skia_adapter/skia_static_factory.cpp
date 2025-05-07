@@ -24,25 +24,26 @@
 #include "skia_adapter/skia_surface.h"
 #include "skia_adapter/skia_text_blob.h"
 #include "skia_adapter/skia_typeface.h"
+
 #include "utils/system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromText(const void* text, size_t byteLength,
-    const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromText(
+    const void* text, size_t byteLength, const Font& font, TextEncoding encoding)
 {
     return SkiaTextBlob::MakeFromText(text, byteLength, font, encoding);
 }
 
-std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromPosText(const void* text, size_t byteLength,
-    const Point pos[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromPosText(
+    const void* text, size_t byteLength, const Point pos[], const Font& font, TextEncoding encoding)
 {
     return SkiaTextBlob::MakeFromPosText(text, byteLength, pos, font, encoding);
 }
 
-std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromRSXform(const void* text, size_t byteLength,
-    const RSXform xform[], const Font& font, TextEncoding encoding)
+std::shared_ptr<TextBlob> SkiaStaticFactory::MakeFromRSXform(
+    const void* text, size_t byteLength, const RSXform xform[], const Font& font, TextEncoding encoding)
 {
     return SkiaTextBlob::MakeFromRSXform(text, byteLength, xform, font, encoding);
 }
@@ -70,27 +71,27 @@ std::shared_ptr<Typeface> SkiaStaticFactory::MakeFromName(const char familyName[
 #ifdef ACE_ENABLE_GPU
 #ifdef RS_ENABLE_VK
 std::shared_ptr<Surface> SkiaStaticFactory::MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-    void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void*),
+    void* cleanHelper)
 {
     if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
         return nullptr;
     }
-    return SkiaSurface::MakeFromBackendRenderTarget(gpuContext, info, origin,
-        colorType, colorSpace, deleteVkImage, cleanHelper);
+    return SkiaSurface::MakeFromBackendRenderTarget(
+        gpuContext, info, origin, colorType, colorSpace, deleteVkImage, cleanHelper);
 }
 #endif
 std::shared_ptr<Surface> SkiaStaticFactory::MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, int sampleCnt, ColorType colorType,
-    std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+    void (*deleteVkImage)(void*), void* cleanHelper)
 {
-    return SkiaSurface::MakeFromBackendTexture(gpuContext, info, origin, sampleCnt, colorType,
-        colorSpace, deleteVkImage, cleanHelper);
+    return SkiaSurface::MakeFromBackendTexture(
+        gpuContext, info, origin, sampleCnt, colorType, colorSpace, deleteVkImage, cleanHelper);
 }
 
-std::shared_ptr<Surface> SkiaStaticFactory::MakeRenderTarget(GPUContext* gpuContext,
-    bool budgeted, const ImageInfo& imageInfo)
+std::shared_ptr<Surface> SkiaStaticFactory::MakeRenderTarget(
+    GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo)
 {
     return SkiaSurface::MakeRenderTarget(gpuContext, budgeted, imageInfo);
 }
@@ -116,14 +117,14 @@ std::shared_ptr<Surface> SkiaStaticFactory::MakeRasterN32Premul(int32_t width, i
     return SkiaSurface::MakeRasterN32Premul(width, height);
 }
 
-std::shared_ptr<Image> SkiaStaticFactory::MakeFromRaster(const Pixmap& pixmap,
-    RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
+std::shared_ptr<Image> SkiaStaticFactory::MakeFromRaster(
+    const Pixmap& pixmap, RasterReleaseProc rasterReleaseProc, ReleaseContext releaseContext)
 {
     return SkiaImage::MakeFromRaster(pixmap, rasterReleaseProc, releaseContext);
 }
 
-std::shared_ptr<Image> SkiaStaticFactory::MakeRasterData(const ImageInfo& info, std::shared_ptr<Data> pixels,
-    size_t rowBytes)
+std::shared_ptr<Image> SkiaStaticFactory::MakeRasterData(
+    const ImageInfo& info, std::shared_ptr<Data> pixels, size_t rowBytes)
 {
     return SkiaImage::MakeRasterData(info, pixels, rowBytes);
 }
@@ -168,8 +169,8 @@ void SkiaStaticFactory::PathOutlineDecompose(const Path& path, std::vector<Path>
     SkiaHMSymbol::PathOutlineDecompose(path, paths);
 }
 
-void SkiaStaticFactory::MultilayerPath(const std::vector<std::vector<size_t>>& multMap,
-    const std::vector<Path>& paths, std::vector<Path>& multPaths)
+void SkiaStaticFactory::MultilayerPath(
+    const std::vector<std::vector<size_t>>& multMap, const std::vector<Path>& paths, std::vector<Path>& multPaths)
 {
     SkiaHMSymbol::MultilayerPath(multMap, paths, multPaths);
 }

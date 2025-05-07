@@ -707,8 +707,7 @@ void DialogBuilder::BuildTitleAndContent(const RefPtr<DialogComponent>& dialog,
 }
 
 void DialogBuilder::BuildButtons(const RefPtr<ThemeManager>& themeManager, const RefPtr<DialogComponent>& dialog,
-    const std::vector<ButtonInfo>& buttons, const RefPtr<DialogTheme>& dialogTheme,
-    std::string& data)
+    const std::vector<ButtonInfo>& buttons, const RefPtr<DialogTheme>& dialogTheme, std::string& data)
 {
     if (SystemProperties::GetDeviceType() == DeviceType::WATCH) {
         BuildButtonsForWatch(themeManager, dialog, data);

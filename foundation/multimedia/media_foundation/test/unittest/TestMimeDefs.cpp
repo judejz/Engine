@@ -21,24 +21,23 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Media {
 namespace Test {
-HWTEST(TestDefs, check_mime_defs, TestSize.Level1)
-{
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_MPEG, "audio/mpeg");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_FLAC, "audio/flac");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_RAW, "audio/raw");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_APE, "audio/x-ape");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_WAV, "audio/wav");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AAC, "audio/mp4a-latm");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AAC_ADTS, "audio/aac-adts");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_VORBIS, "audio/vorbis");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_OPUS, "audio/opus");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AC3, "audio/ac3");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_EAC3, "audio/eac3");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_EAC3_JOC, "audio/eac3-joc");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AC4, "audio/ac4");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_WMA, "audio/x-ms-wma");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AMR_NB, "audio/3gpp");
-    ASSERT_STREQ(MEDIA_MIME_AUDIO_AMR_WB, "audio/amr-wb");
+HWTEST(TestDefs, check_mime_defs, TestSize.Level1) {
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_MPEG, "audio/mpeg");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_FLAC, "audio/flac");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_RAW, "audio/raw");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_APE, "audio/x-ape");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_WAV, "audio/wav");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AAC, "audio/mp4a-latm");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AAC_ADTS, "audio/aac-adts");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_VORBIS, "audio/vorbis");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_OPUS, "audio/opus");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AC3, "audio/ac3");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_EAC3, "audio/eac3");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_EAC3_JOC, "audio/eac3-joc");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AC4, "audio/ac4");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_WMA, "audio/x-ms-wma");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AMR_NB, "audio/3gpp");
+  ASSERT_STREQ(MEDIA_MIME_AUDIO_AMR_WB, "audio/amr-wb");
 }
 } // namespace Test
 } // namespace Media

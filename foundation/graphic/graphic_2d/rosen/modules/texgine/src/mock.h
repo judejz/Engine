@@ -24,26 +24,25 @@ namespace Rosen {
 namespace TextEngine {
 class MockIFStream : public std::ifstream {
 public:
-    explicit MockIFStream(const std::string &filename,
-                std::ios_base::openmode mode = ios_base::in);
+    explicit MockIFStream(const std::string& filename, std::ios_base::openmode mode = ios_base::in);
 
     bool StdFilesystemIsOpen() const;
 
-    std::istream &StdFilesystemSeekg(pos_type pos);
+    std::istream& StdFilesystemSeekg(pos_type pos);
 
-    std::istream &StdFilesystemSeekg(off_type off, std::ios_base::seekdir dir);
+    std::istream& StdFilesystemSeekg(off_type off, std::ios_base::seekdir dir);
 
     pos_type StdFilesystemTellg();
 
-    std::istream &StdFilesystemRead(char_type *s, std::streamsize count);
+    std::istream& StdFilesystemRead(char_type* s, std::streamsize count);
 
     void StdFilestystemClose();
 };
 
 #ifdef BUILD_NON_SDK_VER
-bool StdFilesystemExists(const std::string &p, std::error_code &ec);
+bool StdFilesystemExists(const std::string& p, std::error_code& ec);
 #else
-bool StdFilesystemExists(const std::string &p);
+bool StdFilesystemExists(const std::string& p);
 #endif
 } // namespace TextEngine
 } // namespace Rosen

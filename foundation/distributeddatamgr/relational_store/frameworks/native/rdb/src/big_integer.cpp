@@ -16,76 +16,52 @@
 #include "big_integer.h"
 
 namespace OHOS::NativeRdb {
-BigInteger::BigInteger(int64_t value)
-{
-    if (value < 0) {
-        sign_ = 1;
-        value *= -1;
-    }
-    value_.push_back(value);
+BigInteger::BigInteger(int64_t value) {
+  if (value < 0) {
+    sign_ = 1;
+    value *= -1;
+  }
+  value_.push_back(value);
 }
 
-BigInteger::BigInteger(int32_t sign, std::vector<uint64_t>&& trueForm)
-    : sign_(sign), value_(std::move(trueForm))
-{
-}
+BigInteger::BigInteger(int32_t sign, std::vector<uint64_t> &&trueForm)
+    : sign_(sign), value_(std::move(trueForm)) {}
 
-BigInteger::BigInteger(const BigInteger& other)
-{
-    operator=(other);
-}
+BigInteger::BigInteger(const BigInteger &other) { operator=(other); }
 
-BigInteger::BigInteger(BigInteger&& other)
-{
-    operator=(std::move(other));
-}
+BigInteger::BigInteger(BigInteger &&other) { operator=(std::move(other)); }
 
-BigInteger& BigInteger::operator=(const BigInteger& other)
-{
-    if (this == &other) {
-        return *this;
-    }
-    sign_ = other.sign_;
-    value_ = other.value_;
+BigInteger &BigInteger::operator=(const BigInteger &other) {
+  if (this == &other) {
     return *this;
+  }
+  sign_ = other.sign_;
+  value_ = other.value_;
+  return *this;
 }
 
-BigInteger& BigInteger::operator=(BigInteger&& other)
-{
-    if (this == &other) {
-        return *this;
-    }
-    sign_ = other.sign_;
-    value_ = std::move(other.value_);
-    other.sign_ = 0;
+BigInteger &BigInteger::operator=(BigInteger &&other) {
+  if (this == &other) {
     return *this;
+  }
+  sign_ = other.sign_;
+  value_ = std::move(other.value_);
+  other.sign_ = 0;
+  return *this;
 }
 
-bool BigInteger::operator==(const BigInteger& other)
-{
-    if (sign_ != other.sign_) {
-        return false;
-    }
-    return value_ == other.value_;
+bool BigInteger::operator==(const BigInteger &other) {
+  if (sign_ != other.sign_) {
+    return false;
+  }
+  return value_ == other.value_;
 }
 
-int32_t BigInteger::Sign() const
-{
-    return sign_;
-}
+int32_t BigInteger::Sign() const { return sign_; }
 
-size_t BigInteger::Size() const
-{
-    return value_.size();
-}
+size_t BigInteger::Size() const { return value_.size(); }
 
-const uint64_t* BigInteger::TrueForm() const
-{
-    return value_.data();
-}
+const uint64_t *BigInteger::TrueForm() const { return value_.data(); }
 
-std::vector<uint64_t> BigInteger::Value() const
-{
-    return value_;
-}
-}
+std::vector<uint64_t> BigInteger::Value() const { return value_; }
+} // namespace OHOS::NativeRdb

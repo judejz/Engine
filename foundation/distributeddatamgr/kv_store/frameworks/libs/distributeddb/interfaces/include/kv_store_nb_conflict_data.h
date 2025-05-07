@@ -20,30 +20,32 @@
 
 namespace DistributedDB {
 enum KvStoreNbConflictType {
-    CONFLICT_FOREIGN_KEY_ONLY = 0x01, // sync conflict for same origin dev
-    CONFIICT_FOREIGN_KEY_ONLY = CONFLICT_FOREIGN_KEY_ONLY, // sync conflict for same origin dev(compatible for mistake)
-    CONFLICT_FOREIGN_KEY_ORIG = 0x02, // sync conflict for different origin dev
-    CONFLICT_NATIVE_ALL = 0x0c,       // native conflict.
+  CONFLICT_FOREIGN_KEY_ONLY = 0x01, // sync conflict for same origin dev
+  CONFIICT_FOREIGN_KEY_ONLY =
+      CONFLICT_FOREIGN_KEY_ONLY, // sync conflict for same origin dev(compatible
+                                 // for mistake)
+  CONFLICT_FOREIGN_KEY_ORIG = 0x02, // sync conflict for different origin dev
+  CONFLICT_NATIVE_ALL = 0x0c,       // native conflict.
 };
 
 class KvStoreNbConflictData {
 public:
-    enum class ValueType {
-        OLD_VALUE = 0,
-        NEW_VALUE,
-    };
+  enum class ValueType {
+    OLD_VALUE = 0,
+    NEW_VALUE,
+  };
 
-    DB_API virtual ~KvStoreNbConflictData() {};
+  DB_API virtual ~KvStoreNbConflictData(){};
 
-    DB_API virtual KvStoreNbConflictType GetType() const = 0;
+  DB_API virtual KvStoreNbConflictType GetType() const = 0;
 
-    DB_API virtual void GetKey(Key &key) const = 0;
+  DB_API virtual void GetKey(Key &key) const = 0;
 
-    DB_API virtual DBStatus GetValue(ValueType type, Value &value) const = 0;
+  DB_API virtual DBStatus GetValue(ValueType type, Value &value) const = 0;
 
-    DB_API virtual bool IsDeleted(ValueType type) const = 0;
+  DB_API virtual bool IsDeleted(ValueType type) const = 0;
 
-    DB_API virtual bool IsNative(ValueType type) const = 0;
+  DB_API virtual bool IsNative(ValueType type) const = 0;
 };
 } // namespace DistributedDB
 

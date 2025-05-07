@@ -18,9 +18,9 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/gestures/gesture_group.h"
 #include "core/components_ng/gestures/long_press_gesture.h"
-#include "core/components_ng/gestures/rotation_gesture.h"
 #include "core/components_ng/gestures/pan_gesture.h"
 #include "core/components_ng/gestures/pinch_gesture.h"
+#include "core/components_ng/gestures/rotation_gesture.h"
 #include "core/components_ng/gestures/swipe_gesture.h"
 #include "core/components_ng/gestures/tap_gesture.h"
 #include "core/gestures/gesture_processor.h"
@@ -32,7 +32,7 @@ bool IsTapClick(const RefPtr<NG::Gesture>& gesture)
     auto tap = AceType::DynamicCast<NG::TapGesture>(gesture);
     return tap && (tap->GetTapCount() == 1) && (tap->GetFingers() == 1);
 }
- 
+
 GestureEventFunc GetTapGestureEventFunc(const RefPtr<NG::Gesture>& gesture)
 {
     if (IsTapClick(gesture)) {

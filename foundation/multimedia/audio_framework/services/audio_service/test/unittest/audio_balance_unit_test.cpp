@@ -13,122 +13,116 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include "audio_system_manager.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 class AudioBalanceUnitTest : public testing::Test {
 public:
-    static void SetUpTestCase(void);
-    static void TearDownTestCase(void);
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase(void);
+  static void TearDownTestCase(void);
+  void SetUp();
+  void TearDown();
 };
 
-void AudioBalanceUnitTest::SetUpTestCase(void)
-{
-    // input testsuit setup step，setup invoked before all testcases
+void AudioBalanceUnitTest::SetUpTestCase(void) {
+  // input testsuit setup step，setup invoked before all testcases
 }
 
-void AudioBalanceUnitTest::TearDownTestCase(void)
-{
-    // input testsuit teardown step，teardown invoked after all testcases
+void AudioBalanceUnitTest::TearDownTestCase(void) {
+  // input testsuit teardown step，teardown invoked after all testcases
 }
 
-void AudioBalanceUnitTest::SetUp(void)
-{
-    // input testcase setup step，setup invoked before each testcases
+void AudioBalanceUnitTest::SetUp(void) {
+  // input testcase setup step，setup invoked before each testcases
 }
 
-void AudioBalanceUnitTest::TearDown(void)
-{
-    // input testcase teardown step，teardown invoked after each testcases
+void AudioBalanceUnitTest::TearDown(void) {
+  // input testcase teardown step，teardown invoked after each testcases
 }
 
 /**
-* @tc.name  : Test SetAudioMonoState API
-* @tc.type  : FUNC
-* @tc.number: SetAudioMonoState_001
-* @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to true
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioMonoState_001, TestSize.Level1)
-{
-    bool audioMonoState = true;
-    AudioSystemManager::GetInstance()->SetAudioMonoState(audioMonoState);
+ * @tc.name  : Test SetAudioMonoState API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioMonoState_001
+ * @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to true
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioMonoState_001, TestSize.Level1) {
+  bool audioMonoState = true;
+  AudioSystemManager::GetInstance()->SetAudioMonoState(audioMonoState);
 }
 
 /**
-* @tc.name  : Test SetAudioMonoState API
-* @tc.type  : FUNC
-* @tc.number: SetAudioMonoState_002
-* @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to false
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioMonoState_002, TestSize.Level1)
-{
-    bool audioMonoState = false;
-    AudioSystemManager::GetInstance()->SetAudioMonoState(audioMonoState);
+ * @tc.name  : Test SetAudioMonoState API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioMonoState_002
+ * @tc.desc  : Test SetAudioMonoState interface. Set audio mono state to false
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioMonoState_002, TestSize.Level1) {
+  bool audioMonoState = false;
+  AudioSystemManager::GetInstance()->SetAudioMonoState(audioMonoState);
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_001
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -1.0f
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_001, TestSize.Level1)
-{
-    float audioBalanceValue = -1.0f;
-    AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_001
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to
+ * -1.0f
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_001, TestSize.Level1) {
+  float audioBalanceValue = -1.0f;
+  AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_002
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to -0.5f
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_002, TestSize.Level1)
-{
-    float audioBalanceValue = -0.5f;
-    AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_002
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to
+ * -0.5f
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_002, TestSize.Level1) {
+  float audioBalanceValue = -0.5f;
+  AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_003
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.5f
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_003, TestSize.Level1)
-{
-    float audioBalanceValue = 0.5f;
-    AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_003
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to
+ * 0.5f
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_003, TestSize.Level1) {
+  float audioBalanceValue = 0.5f;
+  AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_004
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 1.0f
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_004, TestSize.Level1)
-{
-    float audioBalanceValue = 1.0f;
-    AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_004
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value
+ * to 1.0f
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_004, TestSize.Level1) {
+  float audioBalanceValue = 1.0f;
+  AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
 }
 
 /**
-* @tc.name  : Test SetAudioBalanceValue API
-* @tc.type  : FUNC
-* @tc.number: SetAudioBalanceValue_005
-* @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to 0.0f
-*/
-HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_005, TestSize.Level1)
-{
-    float audioBalanceValue = 0.0f;
-    AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
+ * @tc.name  : Test SetAudioBalanceValue API
+ * @tc.type  : FUNC
+ * @tc.number: SetAudioBalanceValue_005
+ * @tc.desc  : Test SetAudioBalanceValue interface. Set audio balance value to
+ * 0.0f
+ */
+HWTEST(AudioBalanceUnitTest, SetAudioBalanceValue_005, TestSize.Level1) {
+  float audioBalanceValue = 0.0f;
+  AudioSystemManager::GetInstance()->SetAudioBalanceValue(audioBalanceValue);
 }
 } // namespace AudioStandard
 } // namespace OHOS

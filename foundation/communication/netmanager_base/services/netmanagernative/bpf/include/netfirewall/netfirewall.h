@@ -17,10 +17,10 @@
 
 #include <linux/bpf.h>
 
-#include "netfirewall_def.h"
-#include "netfirewall_match.h"
 #include "netfirewall_ct.h"
+#include "netfirewall_def.h"
 #include "netfirewall_event.h"
+#include "netfirewall_match.h"
 
 /**
  * @brief if tcp socket was intercepted, need send reset packet to peer
@@ -100,7 +100,7 @@ static __always_inline bool get_ct_tuple(struct match_tuple *match_tpl, struct c
  */
 static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buff *skb)
 {
-    struct match_tuple tuple = { 0 };
+    struct match_tuple tuple = {0};
     if (!get_match_tuple(skb, &tuple, INGRESS)) {
         return SK_PASS;
     }
@@ -122,7 +122,7 @@ static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buf
         return SK_PASS;
     }
 
-    struct bitmap key = { 0 };
+    struct bitmap key = {0};
     if (!match_action_key(&tuple, &key)) {
         return SK_PASS;
     }
@@ -148,7 +148,7 @@ static __always_inline enum sk_action netfirewall_policy_ingress(struct __sk_buf
  */
 static __always_inline enum sk_action netfirewall_policy_egress(struct __sk_buff *skb)
 {
-    struct match_tuple tuple = { 0 };
+    struct match_tuple tuple = {0};
     if (!get_match_tuple(skb, &tuple, EGRESS)) {
         return SK_PASS;
     }
@@ -174,7 +174,7 @@ static __always_inline enum sk_action netfirewall_policy_egress(struct __sk_buff
         return SK_PASS;
     }
 
-    struct bitmap key = { 0 };
+    struct bitmap key = {0};
     if (!match_action_key(&tuple, &key)) {
         return SK_PASS;
     }

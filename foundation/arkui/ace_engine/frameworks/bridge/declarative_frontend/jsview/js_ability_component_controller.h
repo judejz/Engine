@@ -16,9 +16,8 @@
 #ifndef FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ABILITY_COMPONENT_CONTROLLER_H
 #define FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ABILITY_COMPONENT_CONTROLLER_H
 
-#include "bridge/declarative_frontend/engine/bindings.h"
-
 #include "base/memory/referenced.h"
+#include "bridge/declarative_frontend/engine/bindings.h"
 #include "core/components/ability_component/ability_component_controller.h"
 
 namespace OHOS::Ace::Framework {

@@ -57,5 +57,5 @@ private:
     int unmarshalLoad_ = 0;
     std::vector<ffrt::dependence> cachedDeps_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // RS_UNMARSHAL_THREAD_H

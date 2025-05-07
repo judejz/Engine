@@ -22,7 +22,7 @@ namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
 struct DirentEntity {
-    struct dirent dirent_;
+  struct dirent dirent_;
 };
 } // namespace ModuleFileIO
 } // namespace DistributedFS

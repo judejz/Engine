@@ -246,39 +246,47 @@ void VideoElement::RegisterMediaPlayerEvent()
     auto videoElement = WeakClaim(this);
 
     auto&& positionUpdatedEvent = [videoElement, uiTaskExecutor](uint32_t currentPos) {
-        uiTaskExecutor.PostSyncTask([&videoElement, currentPos] {
-            auto video = videoElement.Upgrade();
-            if (video != nullptr) {
-                video->OnCurrentTimeChange(currentPos);
-            }
-        }, "ArkUIVideoCurrentTimeChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, currentPos] {
+                auto video = videoElement.Upgrade();
+                if (video != nullptr) {
+                    video->OnCurrentTimeChange(currentPos);
+                }
+            },
+            "ArkUIVideoCurrentTimeChange");
     };
 
     auto&& stateChangedEvent = [videoElement, uiTaskExecutor](PlaybackStatus status) {
-        uiTaskExecutor.PostSyncTask([&videoElement, status] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnPlayerStatus(status);
-            }
-        }, "ArkUIVideoStatusChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, status] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnPlayerStatus(status);
+                }
+            },
+            "ArkUIVideoStatusChange");
     };
 
     auto&& errorEvent = [videoElement, uiTaskExecutor]() {
-        uiTaskExecutor.PostTask([&videoElement] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnError("", "");
-            }
-        }, "ArkUIVideoError");
+        uiTaskExecutor.PostTask(
+            [&videoElement] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnError("", "");
+                }
+            },
+            "ArkUIVideoError");
     };
 
     auto&& resolutionChangeEvent = [videoElement, uiTaskExecutor]() {
-        uiTaskExecutor.PostSyncTask([&videoElement] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnResolutionChange();
-            }
-        }, "ArkUIVideoResolutionChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnResolutionChange();
+                }
+            },
+            "ArkUIVideoResolutionChange");
     };
 
     mediaPlayerCallback_ = std::make_shared<MediaPlayerCallback>(ContainerScope::CurrentId());
@@ -880,45 +888,55 @@ void VideoElement::SetMethodCall(const RefPtr<VideoComponent>& videoComponent)
         }
         auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
         videoController->SetStartImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->Start();
-                }
-            }, "ArkUIVideoStart");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->Start();
+                    }
+                },
+                "ArkUIVideoStart");
         });
         videoController->SetPausetImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->Pause();
-                }
-            }, "ArkUIVideoPause");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->Pause();
+                    }
+                },
+                "ArkUIVideoPause");
         });
         videoController->SetStopImpl([weak = WeakClaim(this), uiTaskExecutor]() {
-            uiTaskExecutor.PostTask([weak]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->Stop();
-                }
-            }, "ArkUIVideoStop");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->Stop();
+                    }
+                },
+                "ArkUIVideoStop");
         });
         videoController->SetSeekToImpl([weak = WeakClaim(this), uiTaskExecutor](float pos, SeekMode seekMode) {
-            uiTaskExecutor.PostTask([weak, pos, seekMode]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->SetCurrentTime(pos, seekMode);
-                }
-            }, "ArkUIVideoSetCurrentTime");
+            uiTaskExecutor.PostTask(
+                [weak, pos, seekMode]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->SetCurrentTime(pos, seekMode);
+                    }
+                },
+                "ArkUIVideoSetCurrentTime");
         });
         videoController->SetRequestFullscreenImpl([weak = WeakClaim(this), uiTaskExecutor](bool isPortrait) {
-            uiTaskExecutor.PostTask([weak, isPortrait]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->OnPreFullScreen(isPortrait);
-                    videoElement->FullScreen();
-                }
-            }, "ArkUIVideoFullScreen");
+            uiTaskExecutor.PostTask(
+                [weak, isPortrait]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->OnPreFullScreen(isPortrait);
+                        videoElement->FullScreen();
+                    }
+                },
+                "ArkUIVideoFullScreen");
         });
         videoController->SetExitFullscreenImpl([weak = WeakClaim(this), uiTaskExecutor](bool isSync) {
             if (isSync) {
@@ -928,12 +946,14 @@ void VideoElement::SetMethodCall(const RefPtr<VideoComponent>& videoComponent)
                 }
                 return;
             }
-            uiTaskExecutor.PostTask([weak]() {
-                auto videoElement = weak.Upgrade();
-                if (videoElement) {
-                    videoElement->ExitFullScreen();
-                }
-            }, "ArkUIVideoExitFullScreen");
+            uiTaskExecutor.PostTask(
+                [weak]() {
+                    auto videoElement = weak.Upgrade();
+                    if (videoElement) {
+                        videoElement->ExitFullScreen();
+                    }
+                },
+                "ArkUIVideoExitFullScreen");
         });
     }
 }
@@ -985,12 +1005,14 @@ void VideoElement::CreatePlatformResource()
 
     auto errorCallback = [weak = WeakClaim(this), uiTaskExecutor](
                              const std::string& errorId, const std::string& param) {
-        uiTaskExecutor.PostTask([weak, errorId, param] {
-            auto videoElement = weak.Upgrade();
-            if (videoElement) {
-                videoElement->OnError(errorId, param);
-            }
-        }, "ArkUIVideoError");
+        uiTaskExecutor.PostTask(
+            [weak, errorId, param] {
+                auto videoElement = weak.Upgrade();
+                if (videoElement) {
+                    videoElement->OnError(errorId, param);
+                }
+            },
+            "ArkUIVideoError");
     };
     texture_ = AceType::MakeRefPtr<Texture>(context_, errorCallback);
 
@@ -1025,12 +1047,14 @@ void VideoElement::InitListener()
             if (!videoElement.Upgrade()) {
                 return;
             }
-            uiTaskExecutor.PostSyncTask([&videoElement] {
-                auto video = videoElement.Upgrade();
-                if (video) {
-                    video->OnTextureRefresh();
-                }
-            }, "ArkUIVideoTextureRefresh");
+            uiTaskExecutor.PostSyncTask(
+                [&videoElement] {
+                    auto video = videoElement.Upgrade();
+                    if (video) {
+                        video->OnTextureRefresh();
+                    }
+                },
+                "ArkUIVideoTextureRefresh");
         };
         texture_->SetRefreshListener(onTextureRefresh);
     }
@@ -1040,48 +1064,56 @@ void VideoElement::InitListener()
         if (!videoElement.Upgrade()) {
             return;
         }
-        uiTaskExecutor.PostSyncTask([&videoElement, width, height, isPlaying, duration, currentPos, needFireEvent] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnPrepared(width, height, isPlaying, duration, currentPos, needFireEvent);
-            }
-        }, "ArkUIVideoPrepared");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, width, height, isPlaying, duration, currentPos, needFireEvent] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnPrepared(width, height, isPlaying, duration, currentPos, needFireEvent);
+                }
+            },
+            "ArkUIVideoPrepared");
     };
 
     auto onPlayerStatus = [videoElement, uiTaskExecutor](bool isPlaying) {
         if (!videoElement.Upgrade()) {
             return;
         }
-        uiTaskExecutor.PostSyncTask([&videoElement, isPlaying] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnPlayerStatus(isPlaying ? PlaybackStatus::STARTED : PlaybackStatus::NONE);
-            }
-        }, "ArkUIVideoPlayerStatus");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, isPlaying] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnPlayerStatus(isPlaying ? PlaybackStatus::STARTED : PlaybackStatus::NONE);
+                }
+            },
+            "ArkUIVideoPlayerStatus");
     };
 
     auto onCurrentTimeChange = [videoElement, uiTaskExecutor](uint32_t currentPos) {
         if (!videoElement.Upgrade()) {
             return;
         }
-        uiTaskExecutor.PostSyncTask([&videoElement, currentPos] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnCurrentTimeChange(currentPos);
-            }
-        }, "ArkUIVideoCurrentTimeChange");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, currentPos] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnCurrentTimeChange(currentPos);
+                }
+            },
+            "ArkUIVideoCurrentTimeChange");
     };
 
     auto onCompletion = [videoElement, uiTaskExecutor] {
         if (!videoElement.Upgrade()) {
             return;
         }
-        uiTaskExecutor.PostSyncTask([&videoElement] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                video->OnCompletion();
-            }
-        }, "ArkUIVideoCompletion");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    video->OnCompletion();
+                }
+            },
+            "ArkUIVideoCompletion");
     };
 
     player_->AddPreparedListener(onPrepared);
@@ -1142,16 +1174,18 @@ void VideoElement::ReleasePlatformResource()
                     SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::GPU);
                 // Release texture after paint.
                 auto weak = AceType::WeakClaim(AceType::RawPtr(texture_));
-                gpuTaskExecutor.PostTask([weak, platformTaskExecutor]() {
-                    auto texture = weak.Upgrade();
-                    if (texture == nullptr) {
-                        LOGE("texture is nullptr");
-                        return;
-                    }
-                    texture->Release();
-                    // Make sure it's destroyed when it's release task done.
-                    platformTaskExecutor.PostTask([texture]() {}, "ArkUIVideoReleaseTexture");
-                }, "ArkUIVideoReleaseTexture");
+                gpuTaskExecutor.PostTask(
+                    [weak, platformTaskExecutor]() {
+                        auto texture = weak.Upgrade();
+                        if (texture == nullptr) {
+                            LOGE("texture is nullptr");
+                            return;
+                        }
+                        texture->Release();
+                        // Make sure it's destroyed when it's release task done.
+                        platformTaskExecutor.PostTask([texture]() {}, "ArkUIVideoReleaseTexture");
+                    },
+                    "ArkUIVideoReleaseTexture");
             } else {
                 // Make sure it's destroyed when it's release task done.
                 platformTaskExecutor.PostTask([texture = texture_]() {}, "ArkUIVideoReleaseTexture");
@@ -1328,14 +1362,16 @@ void VideoElement::OnPlayerStatus(PlaybackStatus status)
         Size videoSize = Size(mediaPlayer_->GetVideoWidth(), mediaPlayer_->GetVideoHeight());
         int32_t milliSecondDuration = 0;
         mediaPlayer_->GetDuration(milliSecondDuration);
-        uiTaskExecutor.PostSyncTask([&videoElement, videoSize, duration = milliSecondDuration / MILLISECONDS_TO_SECONDS,
-                                        startTime = startTime_] {
-            auto video = videoElement.Upgrade();
-            if (video) {
-                LOGI("Video OnPrepared video size: %{public}s", videoSize.ToString().c_str());
-                video->OnPrepared(videoSize.Width(), videoSize.Height(), false, duration, startTime, true);
-            }
-        }, "ArkUIVideoPlaybackPrepared");
+        uiTaskExecutor.PostSyncTask(
+            [&videoElement, videoSize, duration = milliSecondDuration / MILLISECONDS_TO_SECONDS,
+                startTime = startTime_] {
+                auto video = videoElement.Upgrade();
+                if (video) {
+                    LOGI("Video OnPrepared video size: %{public}s", videoSize.ToString().c_str());
+                    video->OnPrepared(videoSize.Width(), videoSize.Height(), false, duration, startTime, true);
+                }
+            },
+            "ArkUIVideoPlaybackPrepared");
     } else if (status == PlaybackStatus::PLAYBACK_COMPLETE) {
         OnCompletion();
     }

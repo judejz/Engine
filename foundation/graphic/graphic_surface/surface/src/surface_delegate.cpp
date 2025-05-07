@@ -17,42 +17,33 @@
 
 namespace OHOS {
 
-void SurfaceDelegate::AddSurfaceCallback(const sptr<ISurfaceCallback>& callback) {}
+void SurfaceDelegate::AddSurfaceCallback(
+    const sptr<ISurfaceCallback> &callback) {}
 
-void SurfaceDelegate::RemoveSurfaceCallback(const sptr<ISurfaceCallback>& callback) {}
+void SurfaceDelegate::RemoveSurfaceCallback(
+    const sptr<ISurfaceCallback> &callback) {}
 
-SurfaceDelegate::SurfaceDelegate(int windowId)
-{
-    windowId_ = windowId;
-}
-    
-SurfaceDelegateError SurfaceDelegate::CreateSurface(bool isWindowSurface)
-{
-    return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
+SurfaceDelegate::SurfaceDelegate(int windowId) { windowId_ = windowId; }
+
+SurfaceDelegateError SurfaceDelegate::CreateSurface(bool isWindowSurface) {
+  return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
 }
 
-SurfaceDelegateError SurfaceDelegate::SetBounds(int32_t left, int32_t right, int32_t width, int32_t height)
-{
-    return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
+SurfaceDelegateError SurfaceDelegate::SetBounds(int32_t left, int32_t right,
+                                                int32_t width, int32_t height) {
+  return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
 }
 
-SurfaceDelegateError SurfaceDelegate::ReleaseSurface()
-{
-    return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
+SurfaceDelegateError SurfaceDelegate::ReleaseSurface() {
+  return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
 }
 
-SurfaceDelegateError SurfaceDelegate::SetSurfaceSize(uint32_t width, uint32_t height)
-{
-    return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
+SurfaceDelegateError SurfaceDelegate::SetSurfaceSize(uint32_t width,
+                                                     uint32_t height) {
+  return SurfaceDelegateError::SURFACE_DELEGATE_ERROR_DEFAULT;
 }
 
-sptr<Surface> SurfaceDelegate::GetSurface()
-{
-    return nullptr;
-}
+sptr<Surface> SurfaceDelegate::GetSurface() { return nullptr; }
 
-void* SurfaceDelegate::GetNativeWindow()
-{
-    return nullptr;
-}
-}
+void *SurfaceDelegate::GetNativeWindow() { return nullptr; }
+} // namespace OHOS

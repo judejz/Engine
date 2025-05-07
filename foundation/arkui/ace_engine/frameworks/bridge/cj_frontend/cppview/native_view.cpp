@@ -32,12 +32,12 @@ ViewPartialUpdateModel* ViewPartialUpdateModel::GetInstance()
     static NG::ViewPartialUpdateModelNG instance;
     return &instance;
 #else
-  if (Container::IsCurrentUseNewPipeline()) {
-      static NG::ViewPartialUpdateModelNG instance;
-      return &instance;
-  } else {
-      return nullptr;
-  }
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::ViewPartialUpdateModelNG instance;
+        return &instance;
+    } else {
+        return nullptr;
+    }
 #endif
 }
 } // namespace OHOS::Ace
@@ -107,17 +107,19 @@ RefPtr<AceType> NativeView::CreateUI()
             }
             self->pendingUpdateTasks_.clear();
         },
-        .removeFunc = [weakThis]() {
-            auto self = weakThis.promote();
-            CHECK_NULL_VOID(self);
-            self->Destroy();
-        },
-        .reloadFunc = [weakThis](bool deep) {
-            auto self = weakThis.promote();
-            CHECK_NULL_VOID(self);
-            ContainerScope scope(self->instanceId_);
-            self->cjView_->Reload(deep);
-        },
+        .removeFunc =
+            [weakThis]() {
+                auto self = weakThis.promote();
+                CHECK_NULL_VOID(self);
+                self->Destroy();
+            },
+        .reloadFunc =
+            [weakThis](bool deep) {
+                auto self = weakThis.promote();
+                CHECK_NULL_VOID(self);
+                ContainerScope scope(self->instanceId_);
+                self->cjView_->Reload(deep);
+            },
         .completeReloadFunc = [weakThis]() -> RefPtr<AceType> {
             auto view = weakThis.promote();
             CHECK_NULL_RETURN(view, nullptr);

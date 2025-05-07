@@ -16,15 +16,15 @@
 #ifndef MOCK_KV_SYNC_INTERFACE_H
 #define MOCK_KV_SYNC_INTERFACE_H
 
-#include <gmock/gmock.h>
 #include "virtual_single_ver_sync_db_Interface.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockKvSyncInterface : public VirtualSingleVerSyncDBInterface {
 public:
-    MOCK_METHOD0(IncRefCount, void(void));
-    MOCK_METHOD0(DecRefCount, void(void));
-    MOCK_CONST_METHOD1(GetDBInfo, void(DBInfo &));
+  MOCK_METHOD0(IncRefCount, void(void));
+  MOCK_METHOD0(DecRefCount, void(void));
+  MOCK_CONST_METHOD1(GetDBInfo, void(DBInfo &));
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_KV_SYNC_INTERFACE_H
+#endif // #define MOCK_KV_SYNC_INTERFACE_H

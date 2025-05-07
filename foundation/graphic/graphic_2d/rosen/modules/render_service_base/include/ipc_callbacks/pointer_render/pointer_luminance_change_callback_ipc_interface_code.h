@@ -12,12 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_INTERFACE_CODE_H
 #define ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_INTERFACE_CODE_H
- 
+
 #include "ipc_security/rs_ipc_interface_code_underlying_type.h"
- 
+
 namespace OHOS {
 namespace Rosen {
 enum class RSIPointerLuminanceChangeCallbackInterfaceCode : CodeUnderlyingType {
@@ -25,5 +25,5 @@ enum class RSIPointerLuminanceChangeCallbackInterfaceCode : CodeUnderlyingType {
 };
 } // namespace Rosen
 } // namespace OHOS
- 
+
 #endif // ROSEN_RENDER_SERVICE_BASE_IPOINTER_LUMINANCE_CHANGE_CALLBACK_INTERFACE_CODE_H

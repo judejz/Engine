@@ -38,78 +38,86 @@ namespace Media {
 namespace Pipeline {
 class VideoSinkFilter : public MediaSynchronousSink {
 public:
-    explicit VideoSinkFilter(const std::string& name);
-    ~VideoSinkFilter() override;
+  explicit VideoSinkFilter(const std::string &name);
+  ~VideoSinkFilter() override;
 
-    void Init(EventReceiver* receiver, FilterCallback* callback) override;
+  void Init(EventReceiver *receiver, FilterCallback *callback) override;
 
-    ErrorCode SetParameter(int32_t key, const Plugin::Any& value) override;
+  ErrorCode SetParameter(int32_t key, const Plugin::Any &value) override;
 
-    ErrorCode GetParameter(int32_t key, Plugin::Any& value) override;
+  ErrorCode GetParameter(int32_t key, Plugin::Any &value) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+  bool Negotiate(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+                 Plugin::Capability &negotiatedCap,
+                 const Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+  bool Configure(const std::string &inPort,
+                 const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+                 Plugin::Meta &upstreamParams,
+                 Plugin::Meta &downstreamParams) override;
 
-    /**
-     *
-     * @param inPort
-     * @param buffer
-     * @param offset always ignore this parameter
-     * @return
-     */
-    ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) override;
+  /**
+   *
+   * @param inPort
+   * @param buffer
+   * @param offset always ignore this parameter
+   * @return
+   */
+  ErrorCode PushData(const std::string &inPort, const AVBufferPtr &buffer,
+                     int64_t offset) override;
 
-    ErrorCode Start() override;
-    ErrorCode Stop() override;
+  ErrorCode Start() override;
+  ErrorCode Stop() override;
 
-    ErrorCode Pause() override;
-    ErrorCode Resume() override;
+  ErrorCode Pause() override;
+  ErrorCode Resume() override;
 
-    void FlushStart() override;
-    void FlushEnd() override;
+  void FlushStart() override;
+  void FlushEnd() override;
 
 #if !defined(OHOS_LITE) && defined(VIDEO_SUPPORT)
-    ErrorCode SetVideoSurface(sptr<Surface> surface);
+  ErrorCode SetVideoSurface(sptr<Surface> surface);
 #endif
 
 protected:
-    ErrorCode DoSyncWrite(const AVBufferPtr &buffer) override;
+  ErrorCode DoSyncWrite(const AVBufferPtr &buffer) override;
 
-    void ResetSyncInfo() override;
+  void ResetSyncInfo() override;
 
 private:
-    ErrorCode ConfigurePluginParams(const std::shared_ptr<const Plugin::Meta>& meta);
-    ErrorCode ConfigurePluginToStartNoLocked(const std::shared_ptr<const Plugin::Meta>& meta);
-    bool CreateVideoSinkPlugin(const std::shared_ptr<Plugin::PluginInfo>& selectedPluginInfo);
-    void HandleNegotiateParams(const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams);
-    void RenderFrame();
-    bool CheckBufferLatenessMayWait(AVBufferPtr buffer);
-    std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQueue_ {nullptr};
-    std::shared_ptr<OHOS::Media::OSAL::Task> renderTask_ {nullptr};
-    std::atomic<bool> pushThreadIsBlocking_ {false};
-    std::atomic<bool> isFlushing_ {false};
-    OSAL::ConditionVariable startWorkingCondition_ {};
-    OSAL::Mutex mutex_;
+  ErrorCode
+  ConfigurePluginParams(const std::shared_ptr<const Plugin::Meta> &meta);
+  ErrorCode ConfigurePluginToStartNoLocked(
+      const std::shared_ptr<const Plugin::Meta> &meta);
+  bool CreateVideoSinkPlugin(
+      const std::shared_ptr<Plugin::PluginInfo> &selectedPluginInfo);
+  void HandleNegotiateParams(const Plugin::Meta &upstreamParams,
+                             Plugin::Meta &downstreamParams);
+  void RenderFrame();
+  bool CheckBufferLatenessMayWait(AVBufferPtr buffer);
+  std::shared_ptr<OHOS::Media::BlockingQueue<AVBufferPtr>> inBufQueue_{nullptr};
+  std::shared_ptr<OHOS::Media::OSAL::Task> renderTask_{nullptr};
+  std::atomic<bool> pushThreadIsBlocking_{false};
+  std::atomic<bool> isFlushing_{false};
+  OSAL::ConditionVariable startWorkingCondition_{};
+  OSAL::Mutex mutex_;
 #ifndef OHOS_LITE
-    sptr<Surface> surface_;
+  sptr<Surface> surface_;
 #endif
-    std::shared_ptr<Plugin::VideoSink> plugin_ {nullptr};
-    int64_t refreshTime_ {0};
-    bool isFirstFrame_ {true};
-    uint32_t frameRate_ {0};
-    bool forceRenderNextFrame_ {false};
-    Plugin::VideoScaleType videoScaleType_ {Plugin::VideoScaleType::VIDEO_SCALE_TYPE_FIT};
+  std::shared_ptr<Plugin::VideoSink> plugin_{nullptr};
+  int64_t refreshTime_{0};
+  bool isFirstFrame_{true};
+  uint32_t frameRate_{0};
+  bool forceRenderNextFrame_{false};
+  Plugin::VideoScaleType videoScaleType_{
+      Plugin::VideoScaleType::VIDEO_SCALE_TYPE_FIT};
 
-    void CalcFrameRate();
-    std::shared_ptr<OHOS::Media::OSAL::Task> frameRateTask_ {nullptr};
-    std::atomic<uint64_t> renderFrameCnt_ {0};
-    std::atomic<uint64_t> discardFrameCnt_ {0};
+  void CalcFrameRate();
+  std::shared_ptr<OHOS::Media::OSAL::Task> frameRateTask_{nullptr};
+  std::atomic<uint64_t> renderFrameCnt_{0};
+  std::atomic<uint64_t> discardFrameCnt_{0};
 };
 } // namespace Pipeline
 } // namespace Media

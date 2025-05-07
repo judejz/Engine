@@ -27,19 +27,21 @@ namespace OHOS {
 namespace AudioStandard {
 
 #ifdef USE_CONFIG_POLICY
-static constexpr char AUDIO_CONVERTER_CONFIG_FILE[] = "/etc/audio/audio_converter_config.xml";
+static constexpr char AUDIO_CONVERTER_CONFIG_FILE[] =
+    "/etc/audio/audio_converter_config.xml";
 #else
-static constexpr char AUDIO_CONVERTER_CONFIG_FILE[] = "/system/etc/audio/audio_converter_config.xml";
+static constexpr char AUDIO_CONVERTER_CONFIG_FILE[] =
+    "/system/etc/audio/audio_converter_config.xml";
 #endif
 
 static constexpr int32_t FILE_CONTENT_ERROR = -2;
 static constexpr int32_t FILE_PARSE_ERROR = -3;
 
 enum XML_ERROR {
-    XML_PARSE_RECOVER = 1 << 0,   // recover on errors
-    XML_PARSE_NOERROR = 1 << 5,   // suppress error reports
-    XML_PARSE_NOWARNING = 1 << 6, // suppress warning reports
-    XML_PARSE_PEDANTIC = 1 << 7   // pedantic error reporting
+  XML_PARSE_RECOVER = 1 << 0,   // recover on errors
+  XML_PARSE_NOERROR = 1 << 5,   // suppress error reports
+  XML_PARSE_NOWARNING = 1 << 6, // suppress warning reports
+  XML_PARSE_PEDANTIC = 1 << 7   // pedantic error reporting
 };
 
 static std::map<std::string, AudioChannelLayout> str2layout = {
@@ -94,129 +96,140 @@ static std::map<std::string, AudioChannelLayout> str2layout = {
     {"CH_LAYOUT_AMB_ORDER3_FUMA", CH_LAYOUT_HOA_ORDER3_FUMA},
 };
 
-static void WriteConverterConfigError()
-{
-    std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
-        Media::MediaMonitor::FAULT_EVENT);
-    bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_CONVERTER_CONFIG);
-    Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
+static void WriteConverterConfigError() {
+  std::shared_ptr<Media::MediaMonitor::EventBean> bean =
+      std::make_shared<Media::MediaMonitor::EventBean>(
+          Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR,
+          Media::MediaMonitor::FAULT_EVENT);
+  bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_CONVERTER_CONFIG);
+  Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 }
 
-static void ParseEffectConfigFile(xmlDoc* &doc)
-{
-    AUDIO_INFO_LOG("use default audio effect config file path: %{public}s", AUDIO_CONVERTER_CONFIG_FILE);
-    doc = xmlReadFile(AUDIO_CONVERTER_CONFIG_FILE, nullptr, XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
+static void ParseEffectConfigFile(xmlDoc *&doc) {
+  AUDIO_INFO_LOG("use default audio effect config file path: %{public}s",
+                 AUDIO_CONVERTER_CONFIG_FILE);
+  doc = xmlReadFile(AUDIO_CONVERTER_CONFIG_FILE, nullptr,
+                    XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
 }
 
-AudioConverterParser::AudioConverterParser()
-{
-    AUDIO_INFO_LOG("AudioConverterParser created");
+AudioConverterParser::AudioConverterParser() {
+  AUDIO_INFO_LOG("AudioConverterParser created");
 }
 
-static int32_t LoadConfigCheck(xmlDoc *doc, xmlNode *currNode)
-{
-    CHECK_AND_RETURN_RET_LOG(currNode != nullptr, FILE_PARSE_ERROR, "error: could not parse file %{public}s",
-        AUDIO_CONVERTER_CONFIG_FILE);
-    bool ret = xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar *>("audio_converter_conf"));
-    CHECK_AND_RETURN_RET_LOG(!ret, FILE_CONTENT_ERROR, "Missing tag - audio_converter_conf: %{public}s",
-        AUDIO_CONVERTER_CONFIG_FILE);
-    CHECK_AND_RETURN_RET_LOG(currNode->xmlChildrenNode != nullptr, FILE_CONTENT_ERROR,
-        "Missing node - audio_converter_conf: %s", AUDIO_CONVERTER_CONFIG_FILE);
+static int32_t LoadConfigCheck(xmlDoc *doc, xmlNode *currNode) {
+  CHECK_AND_RETURN_RET_LOG(currNode != nullptr, FILE_PARSE_ERROR,
+                           "error: could not parse file %{public}s",
+                           AUDIO_CONVERTER_CONFIG_FILE);
+  bool ret =
+      xmlStrcmp(currNode->name,
+                reinterpret_cast<const xmlChar *>("audio_converter_conf"));
+  CHECK_AND_RETURN_RET_LOG(!ret, FILE_CONTENT_ERROR,
+                           "Missing tag - audio_converter_conf: %{public}s",
+                           AUDIO_CONVERTER_CONFIG_FILE);
+  CHECK_AND_RETURN_RET_LOG(
+      currNode->xmlChildrenNode != nullptr, FILE_CONTENT_ERROR,
+      "Missing node - audio_converter_conf: %s", AUDIO_CONVERTER_CONFIG_FILE);
 
-    return 0;
+  return 0;
 }
 
-static void LoadConfigLibrary(ConverterConfig &result, xmlNode *currNode)
-{
-    if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("name"))) {
-        AUDIO_WARNING_LOG("missing information: library has no name attribute");
-    } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("path"))) {
-        AUDIO_WARNING_LOG("missing information: library has no path attribute");
+static void LoadConfigLibrary(ConverterConfig &result, xmlNode *currNode) {
+  if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("name"))) {
+    AUDIO_WARNING_LOG("missing information: library has no name attribute");
+  } else if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("path"))) {
+    AUDIO_WARNING_LOG("missing information: library has no path attribute");
+  } else {
+    std::string libName = reinterpret_cast<char *>(
+        xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("name")));
+    std::string libPath = reinterpret_cast<char *>(
+        xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("path")));
+    result.library = {libName, libPath};
+  }
+}
+
+static void LoadConfigChannelLayout(ConverterConfig &result,
+                                    xmlNode *currNode) {
+  if (!xmlHasProp(currNode,
+                  reinterpret_cast<const xmlChar *>("out_channel_layout"))) {
+    AUDIO_ERR_LOG("missing information: config has no out_channel_layout "
+                  "attribute, set to default STEREO");
+    result.outChannelLayout = CH_LAYOUT_STEREO;
+  } else {
+    std::string strChannelLayout = reinterpret_cast<char *>(xmlGetProp(
+        currNode, reinterpret_cast<const xmlChar *>("out_channel_layout")));
+    if (str2layout.count(strChannelLayout) == 0) {
+      AUDIO_ERR_LOG(
+          "unsupported format: invalid channel layout, set to STEREO");
+      result.outChannelLayout = CH_LAYOUT_STEREO;
     } else {
-        std::string libName = reinterpret_cast<char *>(xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("name")));
-        std::string libPath = reinterpret_cast<char *>(xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("path")));
-        result.library = {libName, libPath};
+      result.outChannelLayout = str2layout[strChannelLayout];
+      AUDIO_INFO_LOG("AudioVivid MCR output format is %{public}s",
+                     strChannelLayout.c_str());
     }
+  }
 }
 
-static void LoadConfigChannelLayout(ConverterConfig &result, xmlNode *currNode)
-{
-    if (!xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("out_channel_layout"))) {
-        AUDIO_ERR_LOG("missing information: config has no out_channel_layout attribute, set to default STEREO");
-        result.outChannelLayout = CH_LAYOUT_STEREO;
-    } else {
-        std::string strChannelLayout =
-            reinterpret_cast<char *>(xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("out_channel_layout")));
-        if (str2layout.count(strChannelLayout) == 0) {
-            AUDIO_ERR_LOG("unsupported format: invalid channel layout, set to STEREO");
-            result.outChannelLayout = CH_LAYOUT_STEREO;
-        } else {
-            result.outChannelLayout = str2layout[strChannelLayout];
-            AUDIO_INFO_LOG("AudioVivid MCR output format is %{public}s", strChannelLayout.c_str());
-        }
-    }
+static void LoadConfigVersion(ConverterConfig &result, xmlNode *currNode) {
+  bool ret = xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("version"));
+  CHECK_AND_RETURN_LOG(ret, "missing information: audio_converter_conf node "
+                            "has no version attribute");
+
+  result.version = reinterpret_cast<char *>(
+      xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("version")));
 }
 
-static void LoadConfigVersion(ConverterConfig &result, xmlNode *currNode)
-{
-    bool ret = xmlHasProp(currNode, reinterpret_cast<const xmlChar *>("version"));
-    CHECK_AND_RETURN_LOG(ret, "missing information: audio_converter_conf node has no version attribute");
-
-    result.version = reinterpret_cast<char *>(xmlGetProp(currNode, reinterpret_cast<const xmlChar *>("version")));
+AudioConverterParser &AudioConverterParser::GetInstance() {
+  static AudioConverterParser instance;
+  return instance;
 }
 
-AudioConverterParser &AudioConverterParser::GetInstance()
-{
-    static AudioConverterParser instance;
-    return instance;
-}
+ConverterConfig AudioConverterParser::LoadConfig() {
+  std::lock_guard<std::mutex> lock(loadConfigMutex_);
+  int32_t ret = 0;
+  AUDIO_INFO_LOG("AudioConverterParser::LoadConfig");
+  CHECK_AND_RETURN_RET(cfg_ == nullptr, *cfg_);
+  xmlDoc *doc = nullptr;
+  xmlNode *rootElement = nullptr;
+  cfg_ = std::make_unique<ConverterConfig>();
+  ConverterConfig &result = *cfg_;
 
-ConverterConfig AudioConverterParser::LoadConfig()
-{
-    std::lock_guard<std::mutex> lock(loadConfigMutex_);
-    int32_t ret = 0;
-    AUDIO_INFO_LOG("AudioConverterParser::LoadConfig");
-    CHECK_AND_RETURN_RET(cfg_ == nullptr, *cfg_);
-    xmlDoc *doc = nullptr;
-    xmlNode *rootElement = nullptr;
-    cfg_ = std::make_unique<ConverterConfig>();
-    ConverterConfig &result = *cfg_;
+  ParseEffectConfigFile(doc);
+  if (doc == nullptr) {
+    WriteConverterConfigError();
+  }
+  CHECK_AND_RETURN_RET_LOG(doc != nullptr, result,
+                           "error: could not parse file %{public}s",
+                           AUDIO_CONVERTER_CONFIG_FILE);
 
-    ParseEffectConfigFile(doc);
-    if (doc == nullptr) {
-        WriteConverterConfigError();
-    }
-    CHECK_AND_RETURN_RET_LOG(doc != nullptr, result, "error: could not parse file %{public}s",
-        AUDIO_CONVERTER_CONFIG_FILE);
+  rootElement = xmlDocGetRootElement(doc);
+  xmlNode *currNode = rootElement;
 
-    rootElement = xmlDocGetRootElement(doc);
-    xmlNode *currNode = rootElement;
-
-    if ((ret = LoadConfigCheck(doc, currNode)) != 0) {
-        xmlFreeDoc(doc);
-        return result;
-    }
-
-    LoadConfigVersion(result, currNode);
-    currNode = currNode->xmlChildrenNode;
-
-    while (currNode != nullptr) {
-        if (currNode->type != XML_ELEMENT_NODE) {
-            currNode = currNode->next;
-            continue;
-        }
-
-        if (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar *>("library"))) {
-            LoadConfigLibrary(result, currNode);
-        } else if (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar *>("converter_conf"))) {
-            LoadConfigChannelLayout(result, currNode);
-        }
-
-        currNode = currNode->next;
-    }
+  if ((ret = LoadConfigCheck(doc, currNode)) != 0) {
     xmlFreeDoc(doc);
     return result;
+  }
+
+  LoadConfigVersion(result, currNode);
+  currNode = currNode->xmlChildrenNode;
+
+  while (currNode != nullptr) {
+    if (currNode->type != XML_ELEMENT_NODE) {
+      currNode = currNode->next;
+      continue;
+    }
+
+    if (!xmlStrcmp(currNode->name,
+                   reinterpret_cast<const xmlChar *>("library"))) {
+      LoadConfigLibrary(result, currNode);
+    } else if (!xmlStrcmp(currNode->name, reinterpret_cast<const xmlChar *>(
+                                              "converter_conf"))) {
+      LoadConfigChannelLayout(result, currNode);
+    }
+
+    currNode = currNode->next;
+  }
+  xmlFreeDoc(doc);
+  return result;
 }
 } // namespace AudioStandard
 } // namespace OHOS

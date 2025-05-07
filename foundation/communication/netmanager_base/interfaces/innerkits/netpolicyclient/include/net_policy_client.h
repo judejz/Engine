@@ -327,7 +327,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy);
+    int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy);
 
     int32_t NotifyNetAccessPolicyDiag(uint32_t uid);
 

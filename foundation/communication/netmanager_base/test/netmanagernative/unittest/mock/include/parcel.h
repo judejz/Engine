@@ -47,5 +47,5 @@ public:
     virtual ~Parcelable() = default;
     virtual bool Marshalling(Parcel &parcel) const = 0;
 };
-}  // namespace OHOS::NetsysNative
+} // namespace OHOS::NetsysNative
 #endif

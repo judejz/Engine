@@ -15,19 +15,21 @@
 
 #include <iostream>
 
+#include "refbase.h"
+#include "window.h"
 
 #include "property/rs_properties_def.h"
-#include "refbase.h"
 #include "render_context/render_context.h"
 #include "transaction/rs_transaction.h"
 #include "ui/rs_surface_extractor.h"
 #include "ui/rs_surface_node.h"
-#include "window.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Test {
-#define RS_GRAVITY_CASE_STR(value) case value: return #value
+#define RS_GRAVITY_CASE_STR(value) \
+    case value:                    \
+        return #value
 const char* GravityString(Gravity gravity)
 {
     switch (gravity) {
@@ -47,7 +49,8 @@ const char* GravityString(Gravity gravity)
         RS_GRAVITY_CASE_STR(Gravity::RESIZE_ASPECT_FILL);
         RS_GRAVITY_CASE_STR(Gravity::RESIZE_ASPECT_FILL_TOP_LEFT);
         RS_GRAVITY_CASE_STR(Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT);
-        default: return "Unknown";
+        default:
+            return "Unknown";
     }
 }
 
@@ -64,15 +67,15 @@ public:
 #endif // ACE_ENABLE_GPU
 
         sptr<WindowOption> option(new WindowOption());
-        option->SetDisplayId(0); // default displayId is 0
-        option->SetWindowRect({0, 0, 600, 600}); // test window size is 600*600
+        option->SetDisplayId(0);                   // default displayId is 0
+        option->SetWindowRect({ 0, 0, 600, 600 }); // test window size is 600*600
         option->SetWindowType(WindowType::APP_MAIN_WINDOW_BASE);
         option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
         option->SetWindowName("gravity_demo");
         window_ = Window::Create(option->GetWindowName(), option);
         if (window_ != nullptr) {
             surfaceNode_ = window_->GetSurfaceNode();
-            surfaceNode_->SetBounds(0, 0, 600, 600); // surface bounds is window rect.
+            surfaceNode_->SetBounds(0, 0, 600, 600);      // surface bounds is window rect.
             surfaceNode_->SetBackgroundColor(0xffff0000); // set background color to red.
             RSTransaction::FlushImplicitTransaction();
             window_->Show();
@@ -80,12 +83,11 @@ public:
             std::cout << "Failed to create window!" << std::endl;
         }
 
-        availableGravities_ = {
-            Gravity::CENTER, Gravity::TOP, Gravity::BOTTOM, Gravity::LEFT, Gravity::RIGHT, Gravity::TOP_LEFT,
-            Gravity::TOP_RIGHT, Gravity::BOTTOM_LEFT, Gravity::BOTTOM_RIGHT, Gravity::RESIZE, Gravity::RESIZE_ASPECT,
-            Gravity::RESIZE_ASPECT_TOP_LEFT, Gravity::RESIZE_ASPECT_BOTTOM_RIGHT, Gravity::RESIZE_ASPECT_FILL,
-            Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT, Gravity::DEFAULT
-        };
+        availableGravities_ = { Gravity::CENTER, Gravity::TOP, Gravity::BOTTOM, Gravity::LEFT, Gravity::RIGHT,
+            Gravity::TOP_LEFT, Gravity::TOP_RIGHT, Gravity::BOTTOM_LEFT, Gravity::BOTTOM_RIGHT, Gravity::RESIZE,
+            Gravity::RESIZE_ASPECT, Gravity::RESIZE_ASPECT_TOP_LEFT, Gravity::RESIZE_ASPECT_BOTTOM_RIGHT,
+            Gravity::RESIZE_ASPECT_FILL, Gravity::RESIZE_ASPECT_FILL_TOP_LEFT, Gravity::RESIZE_ASPECT_FILL_BOTTOM_RIGHT,
+            Gravity::DEFAULT };
     }
 
     ~RsSurfaceNodeGravityTestDemo() noexcept

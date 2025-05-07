@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/jsview/models/line_model_impl.h"
+
+#include "base/memory/referenced.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
@@ -28,7 +29,7 @@ void LineModelImpl::Create()
     ViewStackProcessor::GetInstance()->Push(lineComponent);
 }
 
-void LineModelImpl::StartPoint(const ShapePoint &value)
+void LineModelImpl::StartPoint(const ShapePoint& value)
 {
     auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     if (!line) {
@@ -38,7 +39,7 @@ void LineModelImpl::StartPoint(const ShapePoint &value)
     line->SetStart(value);
 }
 
-void LineModelImpl::EndPoint(const ShapePoint &value)
+void LineModelImpl::EndPoint(const ShapePoint& value)
 {
     auto line = AceType::DynamicCast<ShapeComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     if (!line) {

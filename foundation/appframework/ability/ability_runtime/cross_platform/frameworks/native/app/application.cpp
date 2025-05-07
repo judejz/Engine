@@ -17,6 +17,7 @@
 
 #include "ability_stage_context.h"
 #include "hilog.h"
+
 #include "base/log/ace_trace.h"
 
 namespace OHOS {

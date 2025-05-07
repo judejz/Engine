@@ -17,11 +17,11 @@
 
 namespace OHOS {
 namespace MMI {
-VirtualKeyboardSysCtrl::VirtualKeyboardSysCtrl() : VirtualDevice("Virtual KeyboardSysCtrl", BUS_USB, 0x24ae, 0x4035)
-{
-    eventTypes_ = { EV_KEY, EV_MSC };
-    keys_ = { KEY_POWER, KEY_SLEEP, KEY_WAKEUP };
-    miscellaneous_ = { MSC_SCAN };
+VirtualKeyboardSysCtrl::VirtualKeyboardSysCtrl()
+    : VirtualDevice("Virtual KeyboardSysCtrl", BUS_USB, 0x24ae, 0x4035) {
+  eventTypes_ = {EV_KEY, EV_MSC};
+  keys_ = {KEY_POWER, KEY_SLEEP, KEY_WAKEUP};
+  miscellaneous_ = {MSC_SCAN};
 }
 } // namespace MMI
 } // namespace OHOS

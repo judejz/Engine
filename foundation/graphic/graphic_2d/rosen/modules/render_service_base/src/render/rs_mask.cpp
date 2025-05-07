@@ -16,11 +16,11 @@
 #include "render/rs_mask.h"
 
 #include "include/core/SkPictureRecorder.h"
-#include "recording/recording_handle.h"
-#include "draw/pen.h"
-
-#include "recording/mask_cmd_list.h"
 #include "recording/cmd_list_helper.h"
+#include "recording/mask_cmd_list.h"
+#include "recording/recording_handle.h"
+
+#include "draw/pen.h"
 #include "effect/shader_effect.h"
 #include "platform/common/rs_log.h"
 #include "render/rs_pixel_map_util.h"
@@ -61,8 +61,8 @@ std::shared_ptr<RSMask> RSMask::CreatePathMask(
     return mask;
 }
 
-std::shared_ptr<RSMask> RSMask::CreateSVGMask(double x, double y, double scaleX, double scaleY,
-    const sk_sp<SkSVGDOM>& svgDom)
+std::shared_ptr<RSMask> RSMask::CreateSVGMask(
+    double x, double y, double scaleX, double scaleY, const sk_sp<SkSVGDOM>& svgDom)
 {
     auto mask = std::make_shared<RSMask>();
     if (mask) {
@@ -91,9 +91,7 @@ RSMask::RSMask()
     maskPath_ = std::make_shared<Drawing::Path>();
 }
 
-RSMask::~RSMask()
-{
-}
+RSMask::~RSMask() {}
 
 void RSMask::SetSvgX(double x)
 {
@@ -224,10 +222,8 @@ bool RSMask::IsPathMask() const
 #ifdef ROSEN_OHOS
 bool RSMask::Marshalling(Parcel& parcel) const
 {
-    if (!(RSMarshallingHelper::Marshalling(parcel, type_) &&
-            RSMarshallingHelper::Marshalling(parcel, svgX_) &&
-            RSMarshallingHelper::Marshalling(parcel, svgY_) &&
-            RSMarshallingHelper::Marshalling(parcel, scaleX_) &&
+    if (!(RSMarshallingHelper::Marshalling(parcel, type_) && RSMarshallingHelper::Marshalling(parcel, svgX_) &&
+            RSMarshallingHelper::Marshalling(parcel, svgY_) && RSMarshallingHelper::Marshalling(parcel, scaleX_) &&
             RSMarshallingHelper::Marshalling(parcel, scaleY_))) {
         ROSEN_LOGE("RSMask::Marshalling failed!");
         return false;
@@ -256,16 +252,11 @@ bool RSMask::MarshallingPathAndBrush(Parcel& parcel) const
         maskBrush_.IsAntiAlias(),
         maskBrush_.GetBlenderEnabled(),
         filter.GetFilterQuality(),
-        Drawing::CmdListHelper::AddColorSpaceToCmdList(*maskCmdList,
-            maskBrush_.GetColorSpace()),
-        Drawing::CmdListHelper::AddShaderEffectToCmdList(*maskCmdList,
-            maskBrush_.GetShaderEffect()),
-        Drawing::CmdListHelper::AddColorFilterToCmdList(*maskCmdList,
-            filter.GetColorFilter()),
-        Drawing::CmdListHelper::AddImageFilterToCmdList(*maskCmdList,
-            filter.GetImageFilter()),
-        Drawing::CmdListHelper::AddMaskFilterToCmdList(*maskCmdList,
-            filter.GetMaskFilter()),
+        Drawing::CmdListHelper::AddColorSpaceToCmdList(*maskCmdList, maskBrush_.GetColorSpace()),
+        Drawing::CmdListHelper::AddShaderEffectToCmdList(*maskCmdList, maskBrush_.GetShaderEffect()),
+        Drawing::CmdListHelper::AddColorFilterToCmdList(*maskCmdList, filter.GetColorFilter()),
+        Drawing::CmdListHelper::AddImageFilterToCmdList(*maskCmdList, filter.GetImageFilter()),
+        Drawing::CmdListHelper::AddMaskFilterToCmdList(*maskCmdList, filter.GetMaskFilter()),
     };
     maskCmdList->AddOp<Drawing::MaskBrushOpItem>(brushHandle);
 
@@ -274,8 +265,7 @@ bool RSMask::MarshallingPathAndBrush(Parcel& parcel) const
         maskPen_.GetMiterLimit(),
         maskPen_.GetCapStyle(),
         maskPen_.GetJoinStyle(),
-        Drawing::CmdListHelper::AddPathEffectToCmdList(*maskCmdList,
-            maskPen_.GetPathEffect()),
+        Drawing::CmdListHelper::AddPathEffectToCmdList(*maskCmdList, maskPen_.GetPathEffect()),
         maskPen_.GetColor(),
     };
     maskCmdList->AddOp<Drawing::MaskPenOpItem>(penHandle);

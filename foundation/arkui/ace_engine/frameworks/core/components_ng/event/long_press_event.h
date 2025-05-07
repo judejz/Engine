@@ -95,6 +95,7 @@ public:
             longPressRecognizer_->SetDuration(originalLongPressRecognizer->GetDuration());
         }
     }
+
 private:
     bool isForDrag_ = false;
     bool isDisableMouseLeft_ = false;

@@ -20,9 +20,9 @@
 
 #include "ability_lifecycle_callback.h"
 #include "application_context.h"
+#include "js_runtime_utils.h"
 #include "napi/native_api.h"
 #include "native_engine/native_engine.h"
-#include "js_runtime_utils.h"
 
 namespace OHOS {
 namespace AbilityRuntime {

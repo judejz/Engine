@@ -185,8 +185,7 @@ void TextClockPattern::InitTextClockController()
 
 void TextClockPattern::OnVisibleChange(bool isVisible)
 {
-    TAG_LOGI(AceLogTag::ACE_TEXT_CLOCK,
-        "Clock is %{public}s and clock %{public}s running",
+    TAG_LOGI(AceLogTag::ACE_TEXT_CLOCK, "Clock is %{public}s and clock %{public}s running",
         isVisible ? "visible" : "invisible", isVisible ? "starts" : "stops");
     if (isVisible && !isSetVisible_) {
         isSetVisible_ = isVisible;
@@ -199,8 +198,7 @@ void TextClockPattern::OnVisibleChange(bool isVisible)
 
 void TextClockPattern::OnVisibleAreaChange(bool visible)
 {
-    TAG_LOGI(AceLogTag::ACE_TEXT_CLOCK,
-        "Clock is %{public}s the visible area and clock %{public}s running",
+    TAG_LOGI(AceLogTag::ACE_TEXT_CLOCK, "Clock is %{public}s the visible area and clock %{public}s running",
         visible ? "in" : "out of", visible ? "starts" : "stops");
     if (visible && !isInVisibleArea_) {
         isInVisibleArea_ = visible;
@@ -224,7 +222,7 @@ void TextClockPattern::RegistVisibleAreaChangeCallback()
         pattern->OnVisibleAreaChange(visible);
     };
     pipeline->RemoveVisibleAreaChangeNode(host->GetId());
-    std::vector<double> ratioList = {0.0};
+    std::vector<double> ratioList = { 0.0 };
     pipeline->AddVisibleAreaChangeNode(host, ratioList, areaCallback, false);
 }
 
@@ -287,8 +285,8 @@ void TextClockPattern::RequestUpdateForNextSecond()
     int32_t delayTime =
         (INTERVAL_OF_U_SECOND - static_cast<int32_t>(currentTime.tv_usec)) / MICROSECONDS_OF_MILLISECOND +
         1; // millisecond
-    auto nextMinuteFlag = isForm_ || (!makeFunc_.has_value() && GetFormat().find('S') == std::string::npos
-            && GetFormat().find('s') == std::string::npos);
+    auto nextMinuteFlag = isForm_ || (!makeFunc_.has_value() && GetFormat().find('S') == std::string::npos &&
+                                         GetFormat().find('s') == std::string::npos);
     if (nextMinuteFlag) {
         time_t current = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         auto* timeZoneTime = std::localtime(&current);
@@ -325,7 +323,7 @@ std::string TextClockPattern::GetCurrentFormatDateTime()
     }
     CHECK_NULL_RETURN(timeZoneTime, "");
     DateTime dateTime; // This is for i18n date time.
-    dateTime.year =static_cast<uint32_t>(timeZoneTime->tm_year + BASE_YEAR);
+    dateTime.year = static_cast<uint32_t>(timeZoneTime->tm_year + BASE_YEAR);
     dateTime.month = static_cast<uint32_t>(timeZoneTime->tm_mon);
     dateTime.day = static_cast<uint32_t>(timeZoneTime->tm_mday);
     dateTime.hour = static_cast<uint32_t>(timeZoneTime->tm_hour);
@@ -357,8 +355,8 @@ std::string TextClockPattern::GetCurrentFormatDateTime()
             dateTimeValue = dateTimeValue.replace(zeroPos, STR_PREFIX_24H.length(), STR_PREFIX_12H);
         }
     }
-    std::string outputDateTime = ParseDateTime(dateTimeValue, timeZoneTime->tm_wday, timeZoneTime->tm_mon,
-        timeZoneTime->tm_hour);
+    std::string outputDateTime =
+        ParseDateTime(dateTimeValue, timeZoneTime->tm_wday, timeZoneTime->tm_mon, timeZoneTime->tm_hour);
     if (timeValue - timeValue_ > LOG_INTERVAL_TIME) {
         timeValue_ = timeValue;
         TAG_LOGI(AceLogTag::ACE_TEXT_CLOCK, "newTime:%{public}s", outputDateTime.c_str());
@@ -366,8 +364,7 @@ std::string TextClockPattern::GetCurrentFormatDateTime()
     return outputDateTime;
 }
 
-std::string TextClockPattern::ParseDateTime(const std::string& dateTimeValue,
-    int32_t week, int32_t month, int32_t hour)
+std::string TextClockPattern::ParseDateTime(const std::string& dateTimeValue, int32_t week, int32_t month, int32_t hour)
 {
     std::string language = Localization::GetInstance()->GetLanguage();
     // parse data time
@@ -578,8 +575,8 @@ std::vector<std::string> TextClockPattern::ParseDateTimeValue(const std::string&
             (curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_YEAR_INDEX)].length() >
                 static_cast<size_t>(TextClockElementLen::YEAR_FORMAT_MIN_LEN))
                 ? curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_YEAR_INDEX)].substr(
-                    static_cast<size_t>(TextClockElementLen::SHORT_YEAR_IN_YEAR_INDEX),
-                    static_cast<size_t>(TextClockElementLen::YEAR_FORMAT_MIN_LEN))
+                      static_cast<size_t>(TextClockElementLen::SHORT_YEAR_IN_YEAR_INDEX),
+                      static_cast<size_t>(TextClockElementLen::YEAR_FORMAT_MIN_LEN))
                 : curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_YEAR_INDEX)];
         if (curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_MONTH_INDEX)].length() >
             static_cast<size_t>(TextClockElementLen::MON_DAY_FORMAT_MIN_LEN)) {
@@ -633,7 +630,7 @@ std::vector<std::string> TextClockPattern::ParseDateTimeValue(const std::string&
             (curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_MILLISECOND_INDEX)].length() >
                 static_cast<size_t>(TextClockElementLen::CENTISECOND_FORMAT_LEN))
                 ? curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_MILLISECOND_INDEX)].substr(
-                    0, static_cast<size_t>(TextClockElementLen::CENTISECOND_FORMAT_LEN))
+                      0, static_cast<size_t>(TextClockElementLen::CENTISECOND_FORMAT_LEN))
                 : curDateTime[static_cast<size_t>(TextClockElementIndex::CUR_MILLISECOND_INDEX)];
     }
     return curDateTime;

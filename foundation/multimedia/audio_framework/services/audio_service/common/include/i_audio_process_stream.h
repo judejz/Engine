@@ -25,24 +25,24 @@ namespace OHOS {
 namespace AudioStandard {
 class IAudioProcessStream {
 public:
-    /**
-     * Get buffer of client for AudioEndpoint.
-    */
-    virtual std::shared_ptr<OHAudioBuffer> GetStreamBuffer() = 0;
+  /**
+   * Get buffer of client for AudioEndpoint.
+   */
+  virtual std::shared_ptr<OHAudioBuffer> GetStreamBuffer() = 0;
 
-    virtual AudioStreamInfo GetStreamInfo() = 0;
+  virtual AudioStreamInfo GetStreamInfo() = 0;
 
-    virtual AudioStreamType GetAudioStreamType() = 0;
+  virtual AudioStreamType GetAudioStreamType() = 0;
 
-    virtual void SetInnerCapState(bool isInnerCapped) = 0;
+  virtual void SetInnerCapState(bool isInnerCapped) = 0;
 
-    virtual bool GetInnerCapState() = 0;
+  virtual bool GetInnerCapState() = 0;
 
-    virtual AppInfo GetAppInfo() = 0;
+  virtual AppInfo GetAppInfo() = 0;
 
-    virtual BufferDesc &GetConvertedBuffer() = 0;
+  virtual BufferDesc &GetConvertedBuffer() = 0;
 
-    virtual ~IAudioProcessStream() = default;
+  virtual ~IAudioProcessStream() = default;
 };
 } // namespace AudioStandard
 } // namespace OHOS

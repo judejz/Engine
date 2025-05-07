@@ -17,6 +17,7 @@
 #define BITMAP_H
 
 #include "drawing/engine_adapter/impl_interface/bitmap_impl.h"
+
 #include "utils/drawing_macros.h"
 
 namespace OHOS {
@@ -75,8 +76,7 @@ public:
      * @param srcY         row index whose absolute value is less than GetHeight()
      * @return             true if pixels are copied to dstPixels
      */
-    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes,
-                    int32_t srcX, int32_t srcY) const;
+    bool ReadPixels(const ImageInfo& dstInfo, void* dstPixels, size_t dstRowBytes, int32_t srcX, int32_t srcY) const;
 
     size_t ComputeByteSize() const;
 
@@ -125,7 +125,7 @@ public:
      * @param srcTop  row index whose absolute value is less than GetHeight()
      */
     void CopyPixels(Bitmap& dst, int srcLeft, int srcTop) const;
-    
+
     /**
      * @brief Sets ImageInfo to info following the rules in setInfo(), and creates PixelRef
      * containing pixels and rowBytes. releaseProc, if not nullptr, is called immediately on failure
@@ -142,8 +142,8 @@ public:
      * @param context      caller state passed to releaseProc; may be nullptr
      * @return             true if ImageInfo is set to info
      */
-    bool InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes,
-                       ReleaseProc releaseProc = nullptr, void* context = nullptr);
+    bool InstallPixels(const ImageInfo& info, void* pixels, size_t rowBytes, ReleaseProc releaseProc = nullptr,
+        void* context = nullptr);
     /**
      * @brief Returns true if pixels can not change. Most
      * immutable Bitmap checks trigger an assert only on debug builds.
@@ -190,7 +190,6 @@ public:
      * @return pixel converted to unpremultiplied color
      */
     ColorQuad GetColor(int x, int y) const;
-
 
     /**
      * @brief Resets to its initial state; all fields are set to zero, as if Bitmap

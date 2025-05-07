@@ -29,11 +29,12 @@ namespace {
 constexpr Dimension DEFAULT_FONT_SIZE = 30.0_px;
 constexpr double DEFAULT_OFFSET = 25;
 constexpr double DEFAULT_HEIGHT = 30;
-}
+} // namespace
 
 class ACE_EXPORT PreviewMockModelImpl : public PreviewMockModel {
 public:
-    void Create(const std::string& content) {
+    void Create(const std::string& content)
+    {
         RefPtr<OHOS::Ace::CustomPaintComponent> mockComponent = AceType::MakeRefPtr<OHOS::Ace::CustomPaintComponent>();
         auto jsContext = Referenced::MakeRefPtr<JSRenderingContext>();
         jsContext->SetAnti(true);

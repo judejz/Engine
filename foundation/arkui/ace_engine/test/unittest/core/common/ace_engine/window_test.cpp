@@ -20,11 +20,11 @@
 
 #define private public
 #define protected public
+#include "test/mock/base/mock_task_executor.h"
 #include "test/mock/core/common/mock_container.h"
 
 #include "base/memory/ace_type.h"
 #include "base/memory/referenced.h"
-#include "test/mock/base/mock_task_executor.h"
 #include "core/common/platform_window.h"
 #include "core/common/watch_dog.h"
 #include "core/common/window.h"

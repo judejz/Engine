@@ -398,4 +398,4 @@ auto FrameLayerInfoStdpHevc = R"([
 	{"frameId": 371, "dts": 12300000, "layer": 0, "discardable": true}
 ])"_json;
 
-#endif //LAYER_INFO_SDTP_HEVC_H
+#endif // LAYER_INFO_SDTP_HEVC_H

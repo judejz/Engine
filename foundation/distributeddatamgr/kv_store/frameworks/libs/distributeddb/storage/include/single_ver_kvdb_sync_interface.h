@@ -17,21 +17,21 @@
 #define SINGLE_VER_KVDB_SYNC_INTERFACE_H
 
 #include "ikvdb_sync_interface.h"
-#include "single_ver_kv_entry.h"
+#include "intercepted_data.h"
 #include "iprocess_system_api_adapter.h"
 #include "query_object.h"
-#include "intercepted_data.h"
+#include "single_ver_kv_entry.h"
 
 namespace DistributedDB {
 using MulDevTimeRanges = std::map<DeviceID, std::pair<Timestamp, Timestamp>>;
 
 class SingleVerKvDBSyncInterface : public IKvDBSyncInterface {
 public:
-    SingleVerKvDBSyncInterface() = default;
-    ~SingleVerKvDBSyncInterface() override = default;
+  SingleVerKvDBSyncInterface() = default;
+  ~SingleVerKvDBSyncInterface() override = default;
 
-    virtual SchemaObject GetSchemaInfo() const = 0;
+  virtual SchemaObject GetSchemaInfo() const = 0;
 };
-}
+} // namespace DistributedDB
 
 #endif // SINGLE_VER_KVDB_SYNC_INTERFACE_H

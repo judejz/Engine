@@ -25,15 +25,15 @@
 namespace DistributedDB {
 class MultiVerKvEntry {
 public:
-    virtual ~MultiVerKvEntry() {};
+  virtual ~MultiVerKvEntry(){};
 
-    virtual int GetSerialData(std::vector<uint8_t> &data) const = 0;
+  virtual int GetSerialData(std::vector<uint8_t> &data) const = 0;
 
-    virtual int GetValueHash(std::vector<ValueSliceHash> &valueHashes) const = 0;
+  virtual int GetValueHash(std::vector<ValueSliceHash> &valueHashes) const = 0;
 
-    virtual void GetTimestamp(uint64_t &timestamp) const = 0;
+  virtual void GetTimestamp(uint64_t &timestamp) const = 0;
 
-    virtual void SetTimestamp(uint64_t timestamp) = 0;
+  virtual void SetTimestamp(uint64_t timestamp) = 0;
 };
 } // namespace DistributedDB
 

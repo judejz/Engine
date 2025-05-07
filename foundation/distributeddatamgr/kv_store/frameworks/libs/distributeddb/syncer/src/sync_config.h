@@ -15,12 +15,12 @@
 #ifndef SYNC_CONFIG_H
 #define SYNC_CONFIG_H
 
-#include <cstdint>
-#include <set>
-#include <map>
 #include "macro_utils.h"
 #include "parcel.h"
 #include "types_export.h"
+#include <cstdint>
+#include <map>
+#include <set>
 
 // db ability config
 namespace DistributedDB {
@@ -35,12 +35,12 @@ current ability format:
 */
 class SyncConfig final {
 public:
-    static const AbilityItem DATABASE_COMPRESSION_ZLIB;
-    static const AbilityItem ALLPREDICATEQUERY;
-    static const AbilityItem SUBSCRIBEQUERY;
-    static const AbilityItem INKEYS_QUERY;
-    static const std::vector<AbilityItem> ABILITYBITS;
-    static const std::map<const uint8_t, const AbilityItem> COMPRESSALGOMAP;
+  static const AbilityItem DATABASE_COMPRESSION_ZLIB;
+  static const AbilityItem ALLPREDICATEQUERY;
+  static const AbilityItem SUBSCRIBEQUERY;
+  static const AbilityItem INKEYS_QUERY;
+  static const std::vector<AbilityItem> ABILITYBITS;
+  static const std::map<const uint8_t, const AbilityItem> COMPRESSALGOMAP;
 };
-}
+} // namespace DistributedDB
 #endif

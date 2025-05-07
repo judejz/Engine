@@ -29,28 +29,28 @@ void FilemangementLibnTest::TearDownTestCase(void) {}
 void FilemangementLibnTest::SetUp() {}
 
 void FilemangementLibnTest::TearDown() {}
-    
-HWTEST_F(FilemangementLibnTest, NClassTest_DefineClass_001, TestSize.Level1)
-{
-    string className = "TestClassAB";
-    napi_callback vlaue = nullptr;
-    vector<napi_property_descriptor> props = {};
-    bool succ = false;
-    napi_value classValue = nullptr;
-    napi_env envTest = nullptr;
-    tie(succ, classValue) = FileManagement::LibN::NClass::DefineClass(envTest, className, vlaue, std::move(props));
-    EXPECT_EQ(succ, false);
-    EXPECT_EQ((classValue == nullptr), true);
+
+HWTEST_F(FilemangementLibnTest, NClassTest_DefineClass_001, TestSize.Level1) {
+  string className = "TestClassAB";
+  napi_callback vlaue = nullptr;
+  vector<napi_property_descriptor> props = {};
+  bool succ = false;
+  napi_value classValue = nullptr;
+  napi_env envTest = nullptr;
+  tie(succ, classValue) = FileManagement::LibN::NClass::DefineClass(
+      envTest, className, vlaue, std::move(props));
+  EXPECT_EQ(succ, false);
+  EXPECT_EQ((classValue == nullptr), true);
 }
 
-HWTEST_F(FilemangementLibnTest, NClassTest_SaveClass_001, TestSize.Level1)
-{
-    string className = "TestClassAB";
-    bool succ = false;
-    napi_value classValue = nullptr;
-    napi_env envTest = nullptr;
-    succ = FileManagement::LibN::NClass::SaveClass(envTest, className, classValue);
-    EXPECT_EQ(succ, false);
+HWTEST_F(FilemangementLibnTest, NClassTest_SaveClass_001, TestSize.Level1) {
+  string className = "TestClassAB";
+  bool succ = false;
+  napi_value classValue = nullptr;
+  napi_env envTest = nullptr;
+  succ =
+      FileManagement::LibN::NClass::SaveClass(envTest, className, classValue);
+  EXPECT_EQ(succ, false);
 }
 } // namespace Media
 } // namespace OHOS

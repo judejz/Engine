@@ -21,38 +21,32 @@
 
 namespace OHOS {
 namespace DistributedKv {
-ChangeNotification::ChangeNotification(std::vector<Entry> &&insertEntries, std::vector<Entry> &&updateEntries,
-                                       std::vector<Entry> &&deleteEntries, const std::string &deviceId, bool isClear)
-    : insertEntries_(std::move(insertEntries)), updateEntries_(std::move(updateEntries)),
-    deleteEntries_(std::move(deleteEntries)), deviceId_(deviceId), isClear_(isClear)
-{}
+ChangeNotification::ChangeNotification(std::vector<Entry> &&insertEntries,
+                                       std::vector<Entry> &&updateEntries,
+                                       std::vector<Entry> &&deleteEntries,
+                                       const std::string &deviceId,
+                                       bool isClear)
+    : insertEntries_(std::move(insertEntries)),
+      updateEntries_(std::move(updateEntries)),
+      deleteEntries_(std::move(deleteEntries)), deviceId_(deviceId),
+      isClear_(isClear) {}
 
-ChangeNotification::~ChangeNotification()
-{}
+ChangeNotification::~ChangeNotification() {}
 
-const std::vector<Entry> &ChangeNotification::GetInsertEntries() const
-{
-    return insertEntries_;
+const std::vector<Entry> &ChangeNotification::GetInsertEntries() const {
+  return insertEntries_;
 }
 
-const std::vector<Entry> &ChangeNotification::GetUpdateEntries() const
-{
-    return updateEntries_;
+const std::vector<Entry> &ChangeNotification::GetUpdateEntries() const {
+  return updateEntries_;
 }
 
-const std::vector<Entry> &ChangeNotification::GetDeleteEntries() const
-{
-    return deleteEntries_;
+const std::vector<Entry> &ChangeNotification::GetDeleteEntries() const {
+  return deleteEntries_;
 }
 
-const std::string &ChangeNotification::GetDeviceId() const
-{
-    return deviceId_;
-}
+const std::string &ChangeNotification::GetDeviceId() const { return deviceId_; }
 
-bool ChangeNotification::IsClear() const
-{
-    return isClear_;
-}
-}  // namespace DistributedKv
-}  // namespace OHOS
+bool ChangeNotification::IsClear() const { return isClear_; }
+} // namespace DistributedKv
+} // namespace OHOS

@@ -25,8 +25,8 @@ namespace OHOS::Rosen {
 namespace Drawing {
 class JsShadowLayer final {
 public:
-    explicit JsShadowLayer(std::shared_ptr<BlurDrawLooper> blurDrawLooper = nullptr)
-        : m_blurDrawLooper(blurDrawLooper) {}
+    explicit JsShadowLayer(std::shared_ptr<BlurDrawLooper> blurDrawLooper = nullptr) : m_blurDrawLooper(blurDrawLooper)
+    {}
     ~JsShadowLayer();
 
     static napi_value Init(napi_env env, napi_value exportObj);

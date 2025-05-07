@@ -44,8 +44,8 @@ RSBlendMode SvgFeBlend::GetBlendMode(SvgFeBlendMode mode) const
     };
 }
 
-void SvgFeBlend::OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter,
-    const SvgColorInterpolationType& srcColor, SvgColorInterpolationType& currentColor,
+void SvgFeBlend::OnAsImageFilter(std::shared_ptr<RSImageFilter>& imageFilter, const SvgColorInterpolationType& srcColor,
+    SvgColorInterpolationType& currentColor,
     std::unordered_map<std::string, std::shared_ptr<RSImageFilter>>& resultHash) const
 {
     auto blendMode = feBlendAttr_.blendMode;
@@ -83,13 +83,9 @@ bool SvgFeBlend::ParseAndSetSpecializedAttr(const std::string& name, const std::
             } },
         { DOM_SVG_FE_MODE,
             [](const std::string& val, SvgFeBlendAttribute& attr) {
-                static const LinearMapNode<SvgFeBlendMode> EDGE_MODE_TABLE[] = {
-                    { "darken", SvgFeBlendMode::DARKEN },
-                    { "lighten", SvgFeBlendMode::LIGHTEN },
-                    { "multiply", SvgFeBlendMode::MULTIPLY },
-                    { "normal", SvgFeBlendMode::NORMAL },
-                    { "screen", SvgFeBlendMode::SCREEN }
-                };
+                static const LinearMapNode<SvgFeBlendMode> EDGE_MODE_TABLE[] = { { "darken", SvgFeBlendMode::DARKEN },
+                    { "lighten", SvgFeBlendMode::LIGHTEN }, { "multiply", SvgFeBlendMode::MULTIPLY },
+                    { "normal", SvgFeBlendMode::NORMAL }, { "screen", SvgFeBlendMode::SCREEN } };
                 int64_t inIndex = BinarySearchFindIndex(EDGE_MODE_TABLE, ArraySize(EDGE_MODE_TABLE), val.c_str());
                 if (inIndex != -1) {
                     attr.blendMode = EDGE_MODE_TABLE[inIndex].value;

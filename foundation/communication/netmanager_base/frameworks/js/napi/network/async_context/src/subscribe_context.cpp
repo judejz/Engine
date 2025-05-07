@@ -15,9 +15,9 @@
 
 #include "subscribe_context.h"
 
-#include "network_constant.h"
-#include "netmanager_base_log.h"
 #include "napi_utils.h"
+#include "netmanager_base_log.h"
+#include "network_constant.h"
 
 static constexpr const int PARAM_NO_OPTIONS = 0;
 

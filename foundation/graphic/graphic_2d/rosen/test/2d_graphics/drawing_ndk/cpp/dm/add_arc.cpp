@@ -13,20 +13,21 @@
  * limitations under the License.
  */
 #include "add_arc.h"
-#include <native_drawing/drawing_color.h>
+
+#include <cmath>
 #include <native_drawing/drawing_brush.h>
+#include <native_drawing/drawing_color.h>
 #include <native_drawing/drawing_matrix.h>
 #include <native_drawing/drawing_path.h>
 #include <native_drawing/drawing_pen.h>
-#include <native_drawing/drawing_round_rect.h>
+#include <native_drawing/drawing_point.h>
 #include <native_drawing/drawing_round_rect.h>
 #include <native_drawing/drawing_shader_effect.h>
-#include <native_drawing/drawing_point.h>
-#include "test_common.h"
-#include "common/log_common.h"
-#include <cmath>
 #include <unistd.h>
 
+#include "test_common.h"
+
+#include "common/log_common.h"
 
 #define R 400
 
@@ -46,7 +47,6 @@ struct RECT {
     }
 };
 
-
 AddArcMeas::AddArcMeas()
 {
     // file gm/addarc.cpp
@@ -57,17 +57,17 @@ AddArcMeas::AddArcMeas()
 
 AddArcMeas::~AddArcMeas() {}
 
-void AddArcMeas::OnTestFunction(OH_Drawing_Canvas *canvas)
+void AddArcMeas::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
     OH_Drawing_CanvasTranslate(canvas, R + 20, R + 20); // 20距离
-    OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
     OH_Drawing_PenSetAntiAlias(pen, true);
 
-    OH_Drawing_Pen *measPen = OH_Drawing_PenCreate();
+    OH_Drawing_Pen* measPen = OH_Drawing_PenCreate();
     OH_Drawing_PenSetAntiAlias(measPen, true);
     OH_Drawing_PenSetColor(measPen, 0xFFFF0000);
 
-    OH_Drawing_Rect *oval = OH_Drawing_RectCreate(-R, -R, R, R);
+    OH_Drawing_Rect* oval = OH_Drawing_RectCreate(-R, -R, R, R);
     OH_Drawing_CanvasAttachPen(canvas, pen);
     OH_Drawing_CanvasDrawOval(canvas, oval);
     OH_Drawing_CanvasDetachPen(canvas);
@@ -102,12 +102,12 @@ AddArc::AddArc()
 
 AddArc::~AddArc() {}
 
-void AddArc::OnTestFunction(OH_Drawing_Canvas *canvas)
+void AddArc::OnTestFunction(OH_Drawing_Canvas* canvas)
 {
     OH_Drawing_CanvasTranslate(canvas, 20, 20); // 20距离
     RECT rc = { 0, 0, 1000, 1000 };
 
-    OH_Drawing_Pen *pen = OH_Drawing_PenCreate();
+    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
     OH_Drawing_PenSetAntiAlias(pen, true);
     OH_Drawing_PenSetWidth(pen, 15); // 15宽度
 
@@ -124,8 +124,8 @@ void AddArc::OnTestFunction(OH_Drawing_Canvas *canvas)
         float speed = sqrtf(16 / rc.w) * 0.5f;
         OnAnimate();
         startAngle += fRotate * 360 * speed * sign; // 360 cout
-        OH_Drawing_Path *path = OH_Drawing_PathCreate();
-        OH_Drawing_Rect *r = OH_Drawing_RectCreate(rc.x, rc.y, rc.x + rc.w, rc.y + rc.h);
+        OH_Drawing_Path* path = OH_Drawing_PathCreate();
+        OH_Drawing_Rect* r = OH_Drawing_RectCreate(rc.x, rc.y, rc.x + rc.w, rc.y + rc.h);
         OH_Drawing_PathAddArc(path, r, startAngle, sweepAngle);
         OH_Drawing_CanvasDrawPath(canvas, path);
         rc.Inset(inset, inset);

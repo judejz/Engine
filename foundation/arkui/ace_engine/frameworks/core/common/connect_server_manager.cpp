@@ -30,8 +30,9 @@
 #include "core/event/ace_event_handler.h"
 
 #if defined(IOS_PLATFORM)
-#include "inspector/connect_inspector.h"
 #include <sys/sysctl.h>
+
+#include "inspector/connect_inspector.h"
 #endif
 
 namespace OHOS::Ace {
@@ -60,10 +61,9 @@ SetSwitchCallBack g_setSwitchCallBack = nullptr;
 SetDebugModeCallBack g_setDebugModeCallBack = nullptr;
 WaitForConnection g_waitForConnection = nullptr;
 
-
 } // namespace
 
-ConnectServerManager::ConnectServerManager(): handlerConnectServerSo_(nullptr)
+ConnectServerManager::ConnectServerManager() : handlerConnectServerSo_(nullptr)
 {
     isDebugVersion_ = AceApplicationInfo::GetInstance().IsDebugVersion();
     if (!isDebugVersion_) {
@@ -160,9 +160,7 @@ void ConnectServerManager::InitConnectServer()
     StartServer startServer = reinterpret_cast<StartServer>(&ArkCompiler::Toolchain::StartServer);
 #endif // IOS_PLATFORM
     startServer(packageName_);
-    g_setDebugModeCallBack([]() {
-        AceApplicationInfo::GetInstance().SetNeedDebugBreakPoint(false);
-    });
+    g_setDebugModeCallBack([]() { AceApplicationInfo::GetInstance().SetNeedDebugBreakPoint(false); });
 }
 
 void ConnectServerManager::StartConnectServerWithSocketPair(int32_t socketFd)
@@ -212,8 +210,7 @@ void ConnectServerManager::StopConnectServer()
     stopServer(packageName_);
 }
 
-void ConnectServerManager::AddInstance(
-    int32_t instanceId, const std::string& language, const std::string& instanceName)
+void ConnectServerManager::AddInstance(int32_t instanceId, const std::string& language, const std::string& instanceName)
 {
     if (!CheckDebugVersion()) {
         return;
@@ -230,15 +227,11 @@ void ConnectServerManager::AddInstance(
 
     g_storeMessage(instanceId, message);
     if (!g_waitForConnection()) { // g_waitForConnection : the res means the connection state of the connect server
-        g_sendMessage(message); // if connected, message will be sent immediately.
+        g_sendMessage(message);   // if connected, message will be sent immediately.
     }
     CHECK_NULL_VOID(createLayoutInfo_);
-    auto setStatus = [this](bool status) {
-        setStatus_(status);
-    };
-    auto createLayoutInfo = [this](int32_t containerId) {
-        createLayoutInfo_(containerId);
-    };
+    auto setStatus = [this](bool status) { setStatus_(status); };
+    auto createLayoutInfo = [this](int32_t containerId) { createLayoutInfo_(containerId); };
     g_setSwitchCallBack(setStatus, createLayoutInfo, instanceId);
 }
 

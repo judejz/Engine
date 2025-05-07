@@ -17,6 +17,8 @@
 
 #include <functional>
 #include <string>
+
+#include "interfaces/include/ws_common.h"
 #include "want_params.h"
 
 #include "base/log/ace_scoring_log.h"
@@ -28,7 +30,6 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_model.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
-#include "interfaces/include/ws_common.h"
 
 namespace OHOS::Ace {
 UIExtensionModel* UIExtensionModel::GetInstance()
@@ -79,7 +80,7 @@ void JSUIExtensionProxy::Send(const JSCallbackInfo& info)
     JSValueWrapper valueWrapper = value;
     ScopeRAII scopeNapi(reinterpret_cast<napi_env>(nativeEngine));
     napi_value nativeValue = nativeEngine->ValueToNapiValue(valueWrapper);
-    
+
     auto wantParams = WantParamsWrap::CreateWantWrap(reinterpret_cast<napi_env>(nativeEngine), nativeValue);
     if (proxy_) {
         proxy_->SendData(wantParams);
@@ -125,11 +126,10 @@ void JSUIExtensionProxy::SendSync(const JSCallbackInfo& info)
     }
 }
 
-CallbackFuncPairList::const_iterator JSUIExtensionProxy::FindCbList(napi_env env, napi_value cb,
-    CallbackFuncPairList& callbackFuncPairList)
+CallbackFuncPairList::const_iterator JSUIExtensionProxy::FindCbList(
+    napi_env env, napi_value cb, CallbackFuncPairList& callbackFuncPairList)
 {
-    return std::find_if(callbackFuncPairList.begin(), callbackFuncPairList.end(),
-        [env, cb](const auto& item) -> bool {
+    return std::find_if(callbackFuncPairList.begin(), callbackFuncPairList.end(), [env, cb](const auto& item) -> bool {
         bool result = false;
         napi_value refItem;
         napi_get_reference_value(env, item.first, &refItem);
@@ -138,8 +138,7 @@ CallbackFuncPairList::const_iterator JSUIExtensionProxy::FindCbList(napi_env env
     });
 }
 
-void JSUIExtensionProxy::AddCallbackToList(napi_env env, napi_value cb,
-    napi_handle_scope scope, RegisterType type,
+void JSUIExtensionProxy::AddCallbackToList(napi_env env, napi_value cb, napi_handle_scope scope, RegisterType type,
     const std::function<void(const RefPtr<NG::UIExtensionProxy>&)>&& onFunc)
 {
     if (type == RegisterType::SYNC) {
@@ -191,8 +190,7 @@ void JSUIExtensionProxy::DeleteCallbackFromList(int argc, napi_env env, napi_val
     }
 }
 
-std::list<std::function<void(const RefPtr<NG::UIExtensionProxy>&)>> JSUIExtensionProxy::GetOnFuncList(
-    RegisterType type)
+std::list<std::function<void(const RefPtr<NG::UIExtensionProxy>&)>> JSUIExtensionProxy::GetOnFuncList(RegisterType type)
 {
     std::list<std::function<void(const RefPtr<NG::UIExtensionProxy>&)>> reList;
     if (type == RegisterType::SYNC) {
@@ -233,8 +231,8 @@ void JSUIExtensionProxy::On(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[1]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onOnFunc = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (const RefPtr<NG::UIExtensionProxy>& session) {
+    auto onOnFunc = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                        const RefPtr<NG::UIExtensionProxy>& session) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -354,7 +352,7 @@ void JSUIExtension::Create(const JSCallbackInfo& info)
         }
         JSRef<JSVal> enableDensityDPI = obj->GetProperty("dpiFollowStrategy");
         if (enableDensityDPI->IsNumber()) {
-            densityDpi = (enableDensityDPI->ToNumber<int32_t>())==0 ? true : false;
+            densityDpi = (enableDensityDPI->ToNumber<int32_t>()) == 0 ? true : false;
         }
         do {
             JSRef<JSVal> componentContent = obj->GetProperty("placeholder");
@@ -391,8 +389,8 @@ void JSUIExtension::OnRemoteReady(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onRemoteReady = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (const RefPtr<NG::UIExtensionProxy>& session) {
+    auto onRemoteReady = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                             const RefPtr<NG::UIExtensionProxy>& session) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         auto pipelineContext = PipelineContext::GetCurrentContext();
@@ -417,8 +415,8 @@ void JSUIExtension::OnReceive(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onReceive = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (const AAFwk::WantParams& wantParams) {
+    auto onReceive = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                         const AAFwk::WantParams& wantParams) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("UIExtensionComponent.UIExtensionDataSession.onReceive");
@@ -445,8 +443,8 @@ void JSUIExtension::OnRelease(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onRelease = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (int32_t releaseCode) {
+    auto onRelease = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                         int32_t releaseCode) {
         ContainerScope scope(instanceId);
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("UIExtensionComponent.onRelease");
@@ -467,26 +465,26 @@ void JSUIExtension::OnResult(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onResult = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (int32_t code, const AAFwk::Want& want) {
-            ContainerScope scope(instanceId);
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("UIExtensionComponent.onResult");
-            auto pipelineContext = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->UpdateCurrentActiveNode(node);
-            auto engine = EngineHelper::GetCurrentEngine();
-            CHECK_NULL_VOID(engine);
-            NativeEngine* nativeEngine = engine->GetNativeEngine();
-            CHECK_NULL_VOID(nativeEngine);
-            auto nativeWant = WantWrap::ConvertToNativeValue(want, reinterpret_cast<napi_env>(nativeEngine));
-            auto wantJSVal = JsConverter::ConvertNapiValueToJsVal(nativeWant);
-            JSRef<JSObject> obj = JSRef<JSObject>::New();
-            obj->SetProperty<int32_t>("code", code);
-            obj->SetPropertyObject("want", wantJSVal);
-            auto returnValue = JSRef<JSVal>::Cast(obj);
-            func->ExecuteJS(1, &returnValue);
-        };
+    auto onResult = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                        int32_t code, const AAFwk::Want& want) {
+        ContainerScope scope(instanceId);
+        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+        ACE_SCORING_EVENT("UIExtensionComponent.onResult");
+        auto pipelineContext = PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(pipelineContext);
+        pipelineContext->UpdateCurrentActiveNode(node);
+        auto engine = EngineHelper::GetCurrentEngine();
+        CHECK_NULL_VOID(engine);
+        NativeEngine* nativeEngine = engine->GetNativeEngine();
+        CHECK_NULL_VOID(nativeEngine);
+        auto nativeWant = WantWrap::ConvertToNativeValue(want, reinterpret_cast<napi_env>(nativeEngine));
+        auto wantJSVal = JsConverter::ConvertNapiValueToJsVal(nativeWant);
+        JSRef<JSObject> obj = JSRef<JSObject>::New();
+        obj->SetProperty<int32_t>("code", code);
+        obj->SetPropertyObject("want", wantJSVal);
+        auto returnValue = JSRef<JSVal>::Cast(obj);
+        func->ExecuteJS(1, &returnValue);
+    };
     UIExtensionModel::GetInstance()->SetOnResult(std::move(onResult));
 }
 
@@ -498,21 +496,21 @@ void JSUIExtension::OnError(const JSCallbackInfo& info)
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto jsFunc = AceType::MakeRefPtr<JsFunction>(JSRef<JSObject>(), JSRef<JSFunc>::Cast(info[0]));
     auto instanceId = ContainerScope::CurrentId();
-    auto onError = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode]
-        (int32_t code, const std::string& name, const std::string& message) {
-            ContainerScope scope(instanceId);
-            JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
-            ACE_SCORING_EVENT("UIExtensionComponent.onError");
-            auto pipelineContext = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(pipelineContext);
-            pipelineContext->UpdateCurrentActiveNode(node);
-            JSRef<JSObject> obj = JSRef<JSObject>::New();
-            obj->SetProperty<int32_t>("code", code);
-            obj->SetProperty<std::string>("name", name);
-            obj->SetProperty<std::string>("message", message);
-            auto returnValue = JSRef<JSVal>::Cast(obj);
-            func->ExecuteJS(1, &returnValue);
-        };
+    auto onError = [execCtx = info.GetExecutionContext(), func = std::move(jsFunc), instanceId, node = frameNode](
+                       int32_t code, const std::string& name, const std::string& message) {
+        ContainerScope scope(instanceId);
+        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
+        ACE_SCORING_EVENT("UIExtensionComponent.onError");
+        auto pipelineContext = PipelineContext::GetCurrentContext();
+        CHECK_NULL_VOID(pipelineContext);
+        pipelineContext->UpdateCurrentActiveNode(node);
+        JSRef<JSObject> obj = JSRef<JSObject>::New();
+        obj->SetProperty<int32_t>("code", code);
+        obj->SetProperty<std::string>("name", name);
+        obj->SetProperty<std::string>("message", message);
+        auto returnValue = JSRef<JSVal>::Cast(obj);
+        func->ExecuteJS(1, &returnValue);
+    };
     UIExtensionModel::GetInstance()->SetOnError(std::move(onError));
 }
 

@@ -16,25 +16,26 @@
 #ifndef IMAGE_PLUGIN_TYPE_H
 #define IMAGE_PLUGIN_TYPE_H
 
-#include <cstdint>
 #include "image_type.h"
+#include <cstdint>
 
 namespace OHOS {
 namespace ImagePlugin {
 
 struct PlImageInfo {
-    OHOS::Media::Size size;
-    OHOS::Media::PixelFormat pixelFormat = OHOS::Media::PixelFormat::UNKNOWN;
-    OHOS::Media::ColorSpace colorSpace = OHOS::Media::ColorSpace::UNKNOWN;
-    OHOS::Media::AlphaType alphaType = OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
-    OHOS::Media::YUVDataInfo yuvDataInfo;
+  OHOS::Media::Size size;
+  OHOS::Media::PixelFormat pixelFormat = OHOS::Media::PixelFormat::UNKNOWN;
+  OHOS::Media::ColorSpace colorSpace = OHOS::Media::ColorSpace::UNKNOWN;
+  OHOS::Media::AlphaType alphaType =
+      OHOS::Media::AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN;
+  OHOS::Media::YUVDataInfo yuvDataInfo;
 };
 
 struct PlImageBuffer {
-    void *buffer = nullptr;
-    uint32_t bufferSize = 0;
-    uint32_t dataSize = 0;
-    void *context = nullptr;
+  void *buffer = nullptr;
+  uint32_t bufferSize = 0;
+  uint32_t dataSize = 0;
+  void *context = nullptr;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

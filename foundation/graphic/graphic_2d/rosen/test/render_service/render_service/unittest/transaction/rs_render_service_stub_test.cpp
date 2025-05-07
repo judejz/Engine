@@ -20,6 +20,7 @@
 #include "gtest/gtest.h"
 #include "limit_number.h"
 #include "rs_irender_service.h"
+
 #include "pipeline/rs_render_service.h"
 #include "transaction/rs_render_service_stub.h"
 
@@ -33,7 +34,7 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
-    
+
     static sptr<RSIConnectionToken> token_;
     static sptr<RSRenderServiceStub> stub_;
 };

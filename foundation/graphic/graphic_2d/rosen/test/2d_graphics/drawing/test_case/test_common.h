@@ -15,7 +15,9 @@
 #ifndef COMMON_H
 #define COMMON_H
 #include <string>
+
 #include "pixel_map.h"
+
 #include "draw/color.h"
 #include "effect/color_space.h"
 

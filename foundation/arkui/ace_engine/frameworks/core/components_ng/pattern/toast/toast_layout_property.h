@@ -79,8 +79,8 @@ public:
         json->PutExtAttr("ToastShowMode",
             GetShowModeValue(ToastShowMode::DEFAULT) == ToastShowMode::DEFAULT ? "DEFAULT" : "TOP_MOST", filter);
         if (HasToastAlignment()) {
-            json->PutExtAttr("alignment", GetToastAlignmentValue(Alignment::BOTTOM_CENTER)
-                .GetAlignmentStr(TextDirection::AUTO).c_str(), filter);
+            json->PutExtAttr("alignment",
+                GetToastAlignmentValue(Alignment::BOTTOM_CENTER).GetAlignmentStr(TextDirection::AUTO).c_str(), filter);
         }
         auto offsetValue = JsonUtil::Create(true);
         offsetValue->Put("dX", propToastOffset_.value_or(DimensionOffset()).GetX().ConvertToVp());

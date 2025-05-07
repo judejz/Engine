@@ -25,31 +25,27 @@ void ListItemGroupPaintMethod::PaintDivider(PaintWrapper* paintWrapper, RSCanvas
     auto frameSize = geometryNode->GetPaddingSize();
     OffsetF paddingOffset = geometryNode->GetPaddingOffset() - geometryNode->GetFrameOffset();
     Axis axis = vertical_ ? Axis::HORIZONTAL : Axis::VERTICAL;
-    DividerGroupInfo dgInfo = {
-        .lanes = lanes_ > 1 ? lanes_ : 1,
+    DividerGroupInfo dgInfo = { .lanes = lanes_ > 1 ? lanes_ : 1,
         .crossSize = frameSize.CrossSize(axis),
         .constrainStrokeWidth = divider_.strokeWidth.ConvertToPx(),
         .halfSpaceWidth = (spaceWidth_ + divider_.strokeWidth.ConvertToPx()) / 2.0f, /* 2.0f half */
         .startMargin = std::max(0.0, divider_.startMargin.ConvertToPx()),
-        .endMargin = std::max(0.0, divider_.endMargin.ConvertToPx())
-    };
+        .endMargin = std::max(0.0, divider_.endMargin.ConvertToPx()) };
     fSpacingTotal_ = (dgInfo.lanes - 1) * laneGutter_;
-    float laneLen = (dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes -
-        dgInfo.startMargin - dgInfo.endMargin;
-    if (NearZero(laneLen)) return;
+    float laneLen = (dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes - dgInfo.startMargin - dgInfo.endMargin;
+    if (NearZero(laneLen))
+        return;
     if (LessNotEqual(laneLen, 0.0f)) {
         dgInfo.startMargin = 0.0f;
         dgInfo.endMargin = 0.0f;
-        laneLen = (dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes -
-            dgInfo.startMargin - dgInfo.endMargin;
+        laneLen = (dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes - dgInfo.startMargin - dgInfo.endMargin;
     }
-    DividerPainter dividerPainter(
-        dgInfo.constrainStrokeWidth, laneLen, vertical_, divider_.color, LineCap::SQUARE);
+    DividerPainter dividerPainter(dgInfo.constrainStrokeWidth, laneLen, vertical_, divider_.color, LineCap::SQUARE);
     UpdateDividerList(dgInfo, dividerPainter, paddingOffset, canvas);
 }
 
-void ListItemGroupPaintMethod::UpdateDividerList(const DividerGroupInfo& dgInfo,
-    DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas)
+void ListItemGroupPaintMethod::UpdateDividerList(
+    const DividerGroupInfo& dgInfo, DividerPainter dividerPainter, OffsetF paddingOffset, RSCanvas& canvas)
 {
     int32_t laneIdx = 0;
     bool isFirstItem = (itemPosition_.begin()->first == 0);
@@ -60,10 +56,11 @@ void ListItemGroupPaintMethod::UpdateDividerList(const DividerGroupInfo& dgInfo,
         nextIsPressed = nextId < 0 ? child.second.isPressed : itemPosition_[nextId].isPressed;
         if (!isFirstItem && !(child.second.isPressed || nextIsPressed)) {
             float mainPos = child.second.startPos - dgInfo.halfSpaceWidth;
-            float crossPos = dgInfo.startMargin +
-                laneIdx * ((dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes + laneGutter_);
-            float verticalX = (layoutDirection_ == TextDirection::RTL) ?
-                (mainSize_ - mainPos - dgInfo.constrainStrokeWidth) : mainPos;
+            float crossPos =
+                dgInfo.startMargin + laneIdx * ((dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes + laneGutter_);
+            float verticalX = (layoutDirection_ == TextDirection::RTL)
+                                  ? (mainSize_ - mainPos - dgInfo.constrainStrokeWidth)
+                                  : mainPos;
             OffsetF offset = vertical_ ? OffsetF(verticalX, crossPos) : OffsetF(crossPos, mainPos);
             dividerPainter.DrawLine(canvas, offset + paddingOffset);
         }
@@ -82,10 +79,11 @@ void ListItemGroupPaintMethod::UpdateDividerList(const DividerGroupInfo& dgInfo,
             }
             if (!itemPosition_.at(index).isPressed) {
                 float mainPos = itemPosition_.at(index).endPos + spaceWidth_ - dgInfo.halfSpaceWidth;
-                float crossPos = dgInfo.startMargin +
-                    laneIdx * ((dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes + laneGutter_);
-                float verticalX = (layoutDirection_ == TextDirection::RTL) ?
-                    (mainSize_ - mainPos - dgInfo.constrainStrokeWidth) : mainPos;
+                float crossPos =
+                    dgInfo.startMargin + laneIdx * ((dgInfo.crossSize - fSpacingTotal_) / dgInfo.lanes + laneGutter_);
+                float verticalX = (layoutDirection_ == TextDirection::RTL)
+                                      ? (mainSize_ - mainPos - dgInfo.constrainStrokeWidth)
+                                      : mainPos;
                 OffsetF offset = vertical_ ? OffsetF(verticalX, crossPos) : OffsetF(crossPos, mainPos);
                 dividerPainter.DrawLine(canvas, offset);
             }

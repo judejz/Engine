@@ -17,11 +17,12 @@
 #define SURFACE_OHOS_H
 
 #include <surface.h>
-#include "surface.h"
-#include "window.h"
-#include "surface_frame_ohos.h"
-#include "drawing_utils.h"
+
 #include "drawing_proxy.h"
+#include "drawing_utils.h"
+#include "surface.h"
+#include "surface_frame_ohos.h"
+#include "window.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -41,6 +42,7 @@ public:
     {
         return producer_;
     }
+
 protected:
     sptr<Surface> producer_;
     GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;

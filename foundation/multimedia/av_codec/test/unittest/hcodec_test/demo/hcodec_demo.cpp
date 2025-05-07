@@ -17,11 +17,10 @@
 
 namespace OHOS::MediaAVCodec {
 extern "C" {
-int main(int argc, char *argv[])
-{
-    CommandOpt opt = Parse(argc, argv);
-    (void)TesterCommon::Run(opt);
-    return 0;
+int main(int argc, char *argv[]) {
+  CommandOpt opt = Parse(argc, argv);
+  (void)TesterCommon::Run(opt);
+  return 0;
 }
 }
-}
+} // namespace OHOS::MediaAVCodec

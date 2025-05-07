@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/jsview/js_swiper.h"
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/components_ng/pattern/swiper/swiper_model.h"
-    
+
 namespace OHOS::Ace::Framework {
 class JSSwiper;
 class JSSwiperTheme : public JSSwiper {
@@ -41,7 +41,7 @@ public:
         SwiperModel::GetInstance()->SetShowIndicator(true);
     }
 
-    static void ApplyThemeToDotIndicator(SwiperParameters &swiperParameters, const JSRef<JSObject>& obj)
+    static void ApplyThemeToDotIndicator(SwiperParameters& swiperParameters, const JSRef<JSObject>& obj)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors.has_value()) {
@@ -56,7 +56,7 @@ public:
         }
     }
 
-    static void ApplyThemeToDotIndicatorForce(SwiperParameters &swiperParameters)
+    static void ApplyThemeToDotIndicatorForce(SwiperParameters& swiperParameters)
     {
         if (auto themeColors = JSThemeUtils::GetThemeColors(); themeColors.has_value()) {
             swiperParameters.colorVal = themeColors->CompBackgroundSecondary();
@@ -65,7 +65,7 @@ public:
         }
     }
 
-    static void ApplyThemeToIndicatorStyle(SwiperParameters &swiperParameters, const JSRef<JSObject>& obj)
+    static void ApplyThemeToIndicatorStyle(SwiperParameters& swiperParameters, const JSRef<JSObject>& obj)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors.has_value()) {
@@ -80,7 +80,7 @@ public:
         }
     }
 
-    static void ApplyThemeToDigitIndicator(SwiperDigitalParameters &swiperParameters, const JSRef<JSObject>& obj)
+    static void ApplyThemeToDigitIndicator(SwiperDigitalParameters& swiperParameters, const JSRef<JSObject>& obj)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors.has_value()) {
@@ -95,7 +95,7 @@ public:
         }
     }
 
-    static void ApplyThemeToDisplayArrow(SwiperArrowParameters &swiperParameters, const JSRef<JSObject>& obj)
+    static void ApplyThemeToDisplayArrow(SwiperArrowParameters& swiperParameters, const JSRef<JSObject>& obj)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (!themeColors.has_value()) {
@@ -106,12 +106,12 @@ public:
             swiperParameters.arrowColor = themeColors->IconPrimary();
         }
         if (!obj->HasProperty("backgroundColorValue") ||
-                !ParseJsColor(obj->GetProperty("backgroundColorValue"), color)) {
+            !ParseJsColor(obj->GetProperty("backgroundColorValue"), color)) {
             swiperParameters.backgroundColor = themeColors->CompBackgroundSecondary();
         }
     }
 
-    static void ApplyThemeToDisplayArrowForce(SwiperArrowParameters &swiperParameters)
+    static void ApplyThemeToDisplayArrowForce(SwiperArrowParameters& swiperParameters)
     {
         auto themeColors = JSThemeUtils::GetThemeColors();
         if (themeColors.has_value()) {

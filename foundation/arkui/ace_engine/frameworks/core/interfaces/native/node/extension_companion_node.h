@@ -25,9 +25,7 @@ class ExtensionCompanionNode : public ExtensionHandler {
     DECLARE_ACE_TYPE(ExtensionCompanionNode, ExtensionHandler);
 
 public:
-    ExtensionCompanionNode(int peerId, int flags, void* peer)
-        : peerId_(peerId), flags_(flags), peer_(peer)
-    {}
+    ExtensionCompanionNode(int peerId, int flags, void* peer) : peerId_(peerId), flags_(flags), peer_(peer) {}
 
     ~ExtensionCompanionNode() = default;
 

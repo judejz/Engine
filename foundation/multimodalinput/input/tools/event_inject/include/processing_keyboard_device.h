@@ -22,24 +22,33 @@
 namespace OHOS {
 namespace MMI {
 class ProcessingKeyboardDevice : public DeviceBase {
-    struct KeyBoardEvent {
-        std::string eventType;
-        int32_t keyValue { 0 };
-        int64_t blockTime { 0 };
-    };
+  struct KeyBoardEvent {
+    std::string eventType;
+    int32_t keyValue{0};
+    int64_t blockTime{0};
+  };
+
 public:
-    ProcessingKeyboardDevice() = default;
-    DISALLOW_COPY_AND_MOVE(ProcessingKeyboardDevice);
-    ~ProcessingKeyboardDevice() = default;
-    int32_t TransformJsonDataToInputData(const DeviceItem& inputEventArrays, InputEventArray& inputEventArray);
+  ProcessingKeyboardDevice() = default;
+  DISALLOW_COPY_AND_MOVE(ProcessingKeyboardDevice);
+  ~ProcessingKeyboardDevice() = default;
+  int32_t TransformJsonDataToInputData(const DeviceItem &inputEventArrays,
+                                       InputEventArray &inputEventArray);
+
 private:
-    int32_t AnalysisKeyBoardEvent(const std::vector<DeviceEvent>& inputData, std::vector<KeyBoardEvent>& keyBoardEvent);
-    void TransformKeyBoardEventToInputEvent(const std::vector<KeyBoardEvent>& keyBoardEventArray,
-        InputEventArray& inputEventArray);
-    void TransformKeyPressEvent(const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray);
-    void TransformKeyLongPressEvent(const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray);
-    void TransformKeyReleaseEvent(const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray);
-    void TransformKeyClickEvent(const KeyBoardEvent& keyBoardEvent, InputEventArray& inputEventArray);
+  int32_t AnalysisKeyBoardEvent(const std::vector<DeviceEvent> &inputData,
+                                std::vector<KeyBoardEvent> &keyBoardEvent);
+  void TransformKeyBoardEventToInputEvent(
+      const std::vector<KeyBoardEvent> &keyBoardEventArray,
+      InputEventArray &inputEventArray);
+  void TransformKeyPressEvent(const KeyBoardEvent &keyBoardEvent,
+                              InputEventArray &inputEventArray);
+  void TransformKeyLongPressEvent(const KeyBoardEvent &keyBoardEvent,
+                                  InputEventArray &inputEventArray);
+  void TransformKeyReleaseEvent(const KeyBoardEvent &keyBoardEvent,
+                                InputEventArray &inputEventArray);
+  void TransformKeyClickEvent(const KeyBoardEvent &keyBoardEvent,
+                              InputEventArray &inputEventArray);
 };
 } // namespace MMI
 } // namespace OHOS

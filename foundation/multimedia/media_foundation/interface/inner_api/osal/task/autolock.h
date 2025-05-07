@@ -22,24 +22,24 @@ namespace OHOS {
 namespace Media {
 
 #ifdef MEDIA_FOUNDATION_FFRT
-    using AutoLock = std::unique_lock<Mutex>;
+using AutoLock = std::unique_lock<Mutex>;
 #else
-    class AutoLock {
-    public:
-        AutoLock() = delete;
+class AutoLock {
+public:
+  AutoLock() = delete;
 
-        explicit AutoLock(Mutex& mutex);
+  explicit AutoLock(Mutex &mutex);
 
-        AutoLock(AutoLock&& other) noexcept;
+  AutoLock(AutoLock &&other) noexcept;
 
-        AutoLock& operator=(AutoLock&& other) noexcept;
+  AutoLock &operator=(AutoLock &&other) noexcept;
 
-        virtual ~AutoLock();
+  virtual ~AutoLock();
 
-    private:
-        Mutex* mutex_;
-        friend class ConditionVariable;
-    };
+private:
+  Mutex *mutex_;
+  friend class ConditionVariable;
+};
 #endif
 } // namespace Media
 } // namespace OHOS

@@ -103,10 +103,11 @@ RSPath SvgRect::AsPath(const Size& viewPort) const
     SkPath path;
     path.addRRect(roundRect);
 #else
-    RSRoundRect roundRect(RSRect(ConvertDimensionToPx(component_->GetX(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetY(), viewPort, SvgLengthType::VERTICAL),
-        ConvertDimensionToPx(component_->GetWidth() + component_->GetX(), viewPort, SvgLengthType::HORIZONTAL),
-        ConvertDimensionToPx(component_->GetHeight() + component_->GetY(), viewPort, SvgLengthType::VERTICAL)),
+    RSRoundRect roundRect(
+        RSRect(ConvertDimensionToPx(component_->GetX(), viewPort, SvgLengthType::HORIZONTAL),
+            ConvertDimensionToPx(component_->GetY(), viewPort, SvgLengthType::VERTICAL),
+            ConvertDimensionToPx(component_->GetWidth() + component_->GetX(), viewPort, SvgLengthType::HORIZONTAL),
+            ConvertDimensionToPx(component_->GetHeight() + component_->GetY(), viewPort, SvgLengthType::VERTICAL)),
         rx, ry);
     RSPath path;
     path.AddRoundRect(roundRect);

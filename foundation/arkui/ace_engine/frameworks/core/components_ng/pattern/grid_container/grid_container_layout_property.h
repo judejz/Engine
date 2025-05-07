@@ -19,9 +19,8 @@
 #include <memory>
 #include <vector>
 
-#include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
-
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/pattern/linear_layout/linear_layout_property.h"
 #include "core/components_ng/property/property.h"
 #include "frameworks/core/components/common/layout/grid_container_info.h"
 

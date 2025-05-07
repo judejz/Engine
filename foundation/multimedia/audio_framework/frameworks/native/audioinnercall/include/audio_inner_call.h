@@ -16,22 +16,24 @@
 #define AUDIO_INNER_CALL_H
 
 #include <atomic>
-#include <iostream>
 #include <chrono>
+#include <iostream>
 namespace OHOS {
 namespace AudioStandard {
 class IAudioServerInnerCall {
 public:
-    virtual int32_t SetSinkRenderEmpty(const std::string &devceClass, int32_t durationUs) = 0;
+  virtual int32_t SetSinkRenderEmpty(const std::string &devceClass,
+                                     int32_t durationUs) = 0;
 };
 class AudioInnerCall {
 public:
-    static AudioInnerCall *GetInstance();
-    IAudioServerInnerCall *GetIAudioServerInnerCall();
-    void RegisterAudioServer(IAudioServerInnerCall *audioServer);
+  static AudioInnerCall *GetInstance();
+  IAudioServerInnerCall *GetIAudioServerInnerCall();
+  void RegisterAudioServer(IAudioServerInnerCall *audioServer);
+
 private:
-    IAudioServerInnerCall *audioServer_ = nullptr;
-    std::atomic<bool> isAudioServerRegistered_ = false;
+  IAudioServerInnerCall *audioServer_ = nullptr;
+  std::atomic<bool> isAudioServerRegistered_ = false;
 };
 } // namespace AudioStandard
 } // namespace OHOS

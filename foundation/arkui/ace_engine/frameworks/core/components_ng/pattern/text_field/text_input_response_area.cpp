@@ -103,8 +103,7 @@ SizeF TextInputResponseArea::GetFrameSize(bool withSafeArea)
 Alignment TextInputResponseArea::GetStackAlignment(const TextDirection& userDirection)
 {
     bool isSysRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
-    if ((isSysRtl && userDirection == TextDirection::LTR) ||
-        (!isSysRtl && userDirection == TextDirection::RTL)) {
+    if ((isSysRtl && userDirection == TextDirection::LTR) || (!isSysRtl && userDirection == TextDirection::RTL)) {
         return Alignment::CENTER_RIGHT;
     }
     return Alignment::CENTER_LEFT;
@@ -169,18 +168,18 @@ RefPtr<FrameNode> PasswordResponseArea::CreateNode()
     imageLayoutProperty->UpdateUserDefinedIdealSize(CalcSize(CalcLength(iconSize), CalcLength(iconSize)));
     auto eventHub = imageNode->GetEventHub<ImageEventHub>();
     CHECK_NULL_RETURN(eventHub, nullptr);
-    eventHub->SetOnError([ weakNode = WeakClaim(AceType::RawPtr(imageNode)), weakArea = WeakClaim(this) ]
-        (const LoadImageFailEvent& info) {
-        auto host = weakNode.Upgrade();
-        CHECK_NULL_VOID(host);
-        auto area = weakArea.Upgrade();
-        CHECK_NULL_VOID(area);
-        auto imagePattern = host->GetPattern<ImagePattern>();
-        CHECK_NULL_VOID(imagePattern);
-        auto layoutProperty = host->GetLayoutProperty<ImageLayoutProperty>();
-        layoutProperty->UpdateImageSourceInfo(area->GetDefaultSourceInfo(area->isObscured_));
-        imagePattern->LoadImageDataIfNeed();
-    });
+    eventHub->SetOnError(
+        [weakNode = WeakClaim(AceType::RawPtr(imageNode)), weakArea = WeakClaim(this)](const LoadImageFailEvent& info) {
+            auto host = weakNode.Upgrade();
+            CHECK_NULL_VOID(host);
+            auto area = weakArea.Upgrade();
+            CHECK_NULL_VOID(area);
+            auto imagePattern = host->GetPattern<ImagePattern>();
+            CHECK_NULL_VOID(imagePattern);
+            auto layoutProperty = host->GetLayoutProperty<ImageLayoutProperty>();
+            layoutProperty->UpdateImageSourceInfo(area->GetDefaultSourceInfo(area->isObscured_));
+            imagePattern->LoadImageDataIfNeed();
+        });
     imageNode->MarkModifyDone();
     imageNode->MountToParent(stackNode);
     passwordNode_ = imageNode;
@@ -199,9 +198,7 @@ void PasswordResponseArea::AddEvent(const RefPtr<FrameNode>& node)
         CHECK_NULL_VOID(button);
         button->OnPasswordIconClicked();
     };
-    auto longPressCallback = [](GestureEvent& info) {
-        LOGD("PasswordResponseArea long press");
-    };
+    auto longPressCallback = [](GestureEvent& info) { LOGD("PasswordResponseArea long press"); };
     auto mouseTask = [id = Container::CurrentId(), weak = hostPattern_](MouseInfo& info) {
         info.SetStopPropagation(true);
         auto pattern = weak.Upgrade();
@@ -210,9 +207,7 @@ void PasswordResponseArea::AddEvent(const RefPtr<FrameNode>& node)
         CHECK_NULL_VOID(textfield);
         textfield->RestoreDefaultMouseState();
     };
-    auto touchTask = [weak = WeakClaim(this)](TouchEventInfo& info) {
-        info.SetStopPropagation(true);
-    };
+    auto touchTask = [weak = WeakClaim(this)](TouchEventInfo& info) { info.SetStopPropagation(true); };
 
     auto inputHub = node->GetOrCreateInputEventHub();
     auto mouseEvent = MakeRefPtr<InputEvent>(std::move(mouseTask));
@@ -448,7 +443,7 @@ bool CleanNodeResponseArea::IsShowClean()
     return textFieldPattern->IsShowCancelButtonMode();
 }
 
-void CleanNodeResponseArea::Layout(LayoutWrapper *layoutWrapper, int32_t index, float &nodeWidth)
+void CleanNodeResponseArea::Layout(LayoutWrapper* layoutWrapper, int32_t index, float& nodeWidth)
 {
     if (!IsShowClean()) {
         return;

@@ -50,7 +50,8 @@ extern "C" {
 
 /**
  * @brief Declare the audio session manager.
- * The handle of audio session manager is used for audio session related functions.
+ * The handle of audio session manager is used for audio session related
+ * functions.
  *
  * @since 12
  */
@@ -62,25 +63,25 @@ typedef struct OH_AudioSessionManager OH_AudioSessionManager;
  * @since 12
  */
 typedef enum {
-    /**
-     * @brief default mode
-     */
-    CONCURRENCY_DEFAULT = 0,
+  /**
+   * @brief default mode
+   */
+  CONCURRENCY_DEFAULT = 0,
 
-    /**
-     * @brief mix with others mode
-     */
-    CONCURRENCY_MIX_WITH_OTHERS = 1,
+  /**
+   * @brief mix with others mode
+   */
+  CONCURRENCY_MIX_WITH_OTHERS = 1,
 
-    /**
-     * @brief duck others mode
-     */
-    CONCURRENCY_DUCK_OTHERS = 2,
+  /**
+   * @brief duck others mode
+   */
+  CONCURRENCY_DUCK_OTHERS = 2,
 
-    /**
-     * @brief pause others mode
-     */
-    CONCURRENCY_PAUSE_OTHERS = 3,
+  /**
+   * @brief pause others mode
+   */
+  CONCURRENCY_PAUSE_OTHERS = 3,
 } OH_AudioSession_ConcurrencyMode;
 
 /**
@@ -89,15 +90,15 @@ typedef enum {
  * @since 12
  */
 typedef enum {
-    /**
-     * @brief deactivated because of lower priority
-     */
-    DEACTIVATED_LOWER_PRIORITY = 0,
+  /**
+   * @brief deactivated because of lower priority
+   */
+  DEACTIVATED_LOWER_PRIORITY = 0,
 
-    /**
-     * @brief deactivated because of timing out
-     */
-    DEACTIVATED_TIMEOUT = 1,
+  /**
+   * @brief deactivated because of timing out
+   */
+  DEACTIVATED_TIMEOUT = 1,
 } OH_AudioSession_DeactivatedReason;
 
 /**
@@ -106,10 +107,10 @@ typedef enum {
  * @since 12
  */
 typedef struct OH_AudioSession_Strategy {
-    /**
-     * @brief audio session concurrency mode
-     */
-    OH_AudioSession_ConcurrencyMode concurrencyMode;
+  /**
+   * @brief audio session concurrency mode
+   */
+  OH_AudioSession_ConcurrencyMode concurrencyMode;
 } OH_AudioSession_Strategy;
 
 /**
@@ -118,25 +119,27 @@ typedef struct OH_AudioSession_Strategy {
  * @since 12
  */
 typedef struct OH_AudioSession_DeactivatedEvent {
-    /**
-     * @brief audio session deactivated reason
-     */
-    OH_AudioSession_DeactivatedReason reason;
+  /**
+   * @brief audio session deactivated reason
+   */
+  OH_AudioSession_DeactivatedReason reason;
 } OH_AudioSession_DeactivatedEvent;
 
 /**
  * @brief This function pointer will point to the callback function that
  * is used to return the audio session deactivated event.
  *
- * @param event the {@link #OH_AudioSession_DeactivatedEvent} deactivated triggering event.
+ * @param event the {@link #OH_AudioSession_DeactivatedEvent} deactivated
+ * triggering event.
  * @since 12
  */
-typedef int32_t (*OH_AudioSession_DeactivatedCallback) (
+typedef int32_t (*OH_AudioSession_DeactivatedCallback)(
     OH_AudioSession_DeactivatedEvent event);
 
 /**
  * @brief Fetch the audio session manager handle.
- * The audio session manager handle should be the first parameter in audio session related functions
+ * The audio session manager handle should be the first parameter in audio
+ * session related functions
  *
  * @param audioSessionManager the {@link #OH_AudioSessionManager}
  * which will be returned as the output parameter
@@ -160,7 +163,8 @@ OH_AudioCommon_Result OH_AudioManager_GetAudioSessionManager(
  * @since 12
  */
 OH_AudioCommon_Result OH_AudioSessionManager_ActivateAudioSession(
-    OH_AudioSessionManager *audioSessionManager, const OH_AudioSession_Strategy *strategy);
+    OH_AudioSessionManager *audioSessionManager,
+    const OH_AudioSession_Strategy *strategy);
 
 /**
  * @brief Deactivate the audio session for the current pid application.
@@ -176,7 +180,8 @@ OH_AudioCommon_Result OH_AudioSessionManager_DeactivateAudioSession(
     OH_AudioSessionManager *audioSessionManager);
 
 /**
- * @brief Querying whether the current pid application has an activated audio session.
+ * @brief Querying whether the current pid application has an activated audio
+ * session.
  *
  * @param audioSessionManager the {@link #OH_AudioSessionManager}
  * returned by the {@link #OH_AudioManager_GetAudioSessionManager}
@@ -192,28 +197,33 @@ bool OH_AudioSessionManager_IsAudioSessionActivated(
  *
  * @param audioSessionManager the {@link #OH_AudioSessionManager}
  * returned by the {@link #OH_AudioManager_GetAudioSessionManager}
- * @param callback the {@link #OH_AudioSession_DeactivatedCallback} which is used
- * to receive the deactivated event
+ * @param callback the {@link #OH_AudioSession_DeactivatedCallback} which is
+ * used to receive the deactivated event
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds
- * or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if parameter validation fails
+ * or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if parameter validation
+ * fails
  * @since 12
  */
 OH_AudioCommon_Result OH_AudioSessionManager_RegisterSessionDeactivatedCallback(
-    OH_AudioSessionManager *audioSessionManager, OH_AudioSession_DeactivatedCallback callback);
+    OH_AudioSessionManager *audioSessionManager,
+    OH_AudioSession_DeactivatedCallback callback);
 
 /**
  * @brief Unregister the audio session deactivated event callback.
  *
  * @param audioSessionManager the {@link #OH_AudioSessionManager}
  * returned by the {@link #OH_AudioManager_GetAudioSessionManager}
- * @param callback the {@link #OH_AudioSession_DeactivatedCallback} which is used
- * to receive the deactivated event
+ * @param callback the {@link #OH_AudioSession_DeactivatedCallback} which is
+ * used to receive the deactivated event
  * @return {@link #AUDIOCOMMON_RESULT_SUCCESS} if execution succeeds
- * or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if parameter validation fails
+ * or {@link #AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM} if parameter validation
+ * fails
  * @since 12
  */
-OH_AudioCommon_Result OH_AudioSessionManager_UnregisterSessionDeactivatedCallback(
-    OH_AudioSessionManager *audioSessionManager, OH_AudioSession_DeactivatedCallback callback);
+OH_AudioCommon_Result
+OH_AudioSessionManager_UnregisterSessionDeactivatedCallback(
+    OH_AudioSessionManager *audioSessionManager,
+    OH_AudioSession_DeactivatedCallback callback);
 #ifdef __cplusplus
 }
 #endif

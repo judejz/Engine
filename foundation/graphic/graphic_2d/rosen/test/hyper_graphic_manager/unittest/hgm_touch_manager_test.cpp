@@ -26,7 +26,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 namespace {
-    constexpr int32_t waitTaskFinishNs = 100000;
+constexpr int32_t waitTaskFinishNs = 100000;
 }
 class HgmTouchManagerTest : public testing::Test {
 public:
@@ -48,10 +48,10 @@ HWTEST_F(HgmTouchManagerTest, QuickTouch, Function | SmallTest | Level1)
     auto touchManager = HgmTouchManager();
     std::vector<std::thread> testThreads;
     for (int i = 0; i < clickNum; i++) {
-        testThreads.push_back(std::thread([&] () { touchManager.ChangeState(TouchState::DOWN_STATE); }));
-        testThreads.push_back(std::thread([&] () { touchManager.ChangeState(TouchState::UP_STATE); }));
+        testThreads.push_back(std::thread([&]() { touchManager.ChangeState(TouchState::DOWN_STATE); }));
+        testThreads.push_back(std::thread([&]() { touchManager.ChangeState(TouchState::UP_STATE); }));
     }
-    for (auto &testThread : testThreads) {
+    for (auto& testThread : testThreads) {
         if (testThread.joinable()) {
             testThread.join();
         }
@@ -68,7 +68,8 @@ HWTEST_F(HgmTouchManagerTest, QuickTouch, Function | SmallTest | Level1)
  */
 HWTEST_F(HgmTouchManagerTest, ChangeState, Function | SmallTest | Level1)
 {
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         auto touchManager = HgmTouchManager();
         ASSERT_EQ(touchManager.GetState(), TouchState::IDLE_STATE);
 
@@ -108,13 +109,15 @@ HWTEST_F(HgmTouchManagerTest, ChangeState, Function | SmallTest | Level1)
  */
 HWTEST_F(HgmTouchManagerTest, Up2IdleState, Function | SmallTest | Level1)
 {
-    PART("CaseDescription") {
+    PART("CaseDescription")
+    {
         auto touchManager = HgmTouchManager();
         const int32_t rsTimeoutUs = 610000;
         const int32_t handleRsFrameTimeUs = 510000;
         const int32_t handleRsFrameNum = 5;
 
-        STEP("1. 600ms timeout") {
+        STEP("1. 600ms timeout")
+        {
             touchManager.ChangeState(TouchState::DOWN_STATE);
             touchManager.ChangeState(TouchState::UP_STATE);
             usleep(waitTaskFinishNs);
@@ -123,7 +126,8 @@ HWTEST_F(HgmTouchManagerTest, Up2IdleState, Function | SmallTest | Level1)
             usleep(rsTimeoutUs);
             ASSERT_EQ(touchManager.GetState(), TouchState::IDLE_STATE);
         }
-        STEP("2. 3s timeout") {
+        STEP("2. 3s timeout")
+        {
             touchManager.ChangeState(TouchState::DOWN_STATE);
             touchManager.ChangeState(TouchState::UP_STATE);
             usleep(waitTaskFinishNs);

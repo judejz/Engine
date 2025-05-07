@@ -17,37 +17,39 @@
 #include "multi_ver_natural_store_transfer_data.h"
 
 #include "db_constant.h"
-#include "log_print.h"
 #include "db_errno.h"
+#include "log_print.h"
 
 namespace DistributedDB {
-int MultiVerNaturalStoreTransferData::SegmentAndTransferValueToHash(const Value &oriValue,
-    std::vector<Value> &partValues) const
-{
-    if (oriValue.size() <= sliceLengthThreshold_) {
-        return -E_UNEXPECTED_DATA;
-    }
+int MultiVerNaturalStoreTransferData::SegmentAndTransferValueToHash(
+    const Value &oriValue, std::vector<Value> &partValues) const {
+  if (oriValue.size() <= sliceLengthThreshold_) {
+    return -E_UNEXPECTED_DATA;
+  }
 
-    const uint32_t sizeByte = blockSizeByte_;
-    if (sizeByte == 0) {
-        return -E_UNEXPECTED_DATA;
-    }
+  const uint32_t sizeByte = blockSizeByte_;
+  if (sizeByte == 0) {
+    return -E_UNEXPECTED_DATA;
+  }
 
-    const size_t partNum = oriValue.size() / sizeByte;
+  const size_t partNum = oriValue.size() / sizeByte;
 
-    for (size_t i = 0; i < partNum; i++) {
-        Value tempValue(sizeByte);
-        // When the hash value is combined, the overlapped part is removed. So not need -1 at tail
-        std::copy(oriValue.begin() + i * sizeByte, oriValue.begin() + sizeByte * (i + 1), tempValue.begin());
-        partValues.push_back(std::move(tempValue));
-    }
-    Value tailValue(oriValue.size() - partNum * sizeByte);
-    std::copy(oriValue.begin() + partNum * sizeByte, oriValue.end(), tailValue.begin());
-    if (!tailValue.empty()) {
-        partValues.push_back(tailValue);
-    }
+  for (size_t i = 0; i < partNum; i++) {
+    Value tempValue(sizeByte);
+    // When the hash value is combined, the overlapped part is removed. So not
+    // need -1 at tail
+    std::copy(oriValue.begin() + i * sizeByte,
+              oriValue.begin() + sizeByte * (i + 1), tempValue.begin());
+    partValues.push_back(std::move(tempValue));
+  }
+  Value tailValue(oriValue.size() - partNum * sizeByte);
+  std::copy(oriValue.begin() + partNum * sizeByte, oriValue.end(),
+            tailValue.begin());
+  if (!tailValue.empty()) {
+    partValues.push_back(tailValue);
+  }
 
-    return E_OK;
+  return E_OK;
 }
 } // namespace DistributedDB
 #endif

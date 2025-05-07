@@ -17,6 +17,7 @@
 #define RUNTIME_SHADER_BUILDER_H
 
 #include "drawing/engine_adapter/impl_interface/runtime_shader_builder_impl.h"
+
 #include "utils/drawing_macros.h"
 #include "utils/matrix44.h"
 
@@ -30,8 +31,8 @@ public:
     virtual ~RuntimeShaderBuilder() = default;
 
     std::shared_ptr<ShaderEffect> MakeShader(const Matrix* localMatrix, bool isOpaque);
-    std::shared_ptr<Image> MakeImage(GPUContext* gpuContext,
-        const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped);
+    std::shared_ptr<Image> MakeImage(
+        GPUContext* gpuContext, const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped);
 
     void SetChild(const std::string& name, std::shared_ptr<ShaderEffect> shader);
     void SetUniform(const std::string& name, float val);
@@ -42,6 +43,7 @@ public:
     void SetUniform(const std::string& name, const Matrix& uniformMatrix33);
     void SetUniform(const std::string& name, const Matrix44& uniformMatrix44);
     void SetUniformVec4(const std::string& name, float x, float y, float z, float w);
+
 private:
     std::shared_ptr<RuntimeShaderBuilderImpl> impl_;
 };

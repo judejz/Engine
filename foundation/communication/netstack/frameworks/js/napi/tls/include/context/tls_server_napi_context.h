@@ -33,23 +33,23 @@ namespace NetStack {
 namespace TlsSocketServer {
 class TLSServerNapiContext final : public BaseContext {
 public:
-    TLSServerNapiContext() = delete;
-    explicit TLSServerNapiContext(napi_env env, EventManager *manager);
+  TLSServerNapiContext() = delete;
+  explicit TLSServerNapiContext(napi_env env, EventManager *manager);
 
 public:
-    int32_t clientId_ = 0;
-    int32_t errorNumber_ = 0;
-    Socket::NetAddress address_;
-    Socket::NetAddress localAddress_;
-    TlsSocket::X509CertRawData remoteCert_;
-    std::vector<std::string> cipherSuites_;
-    std::vector<std::string> signatureAlgorithms_;
+  int32_t clientId_ = 0;
+  int32_t errorNumber_ = 0;
+  Socket::NetAddress address_;
+  Socket::NetAddress localAddress_;
+  TlsSocket::X509CertRawData remoteCert_;
+  std::vector<std::string> cipherSuites_;
+  std::vector<std::string> signatureAlgorithms_;
 
 public:
-    void ParseParams(napi_value *params, size_t paramsCount);
+  void ParseParams(napi_value *params, size_t paramsCount);
 
 private:
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 };
 
 using ServerTLSGetRemoteAddressContext = TLSServerNapiContext;

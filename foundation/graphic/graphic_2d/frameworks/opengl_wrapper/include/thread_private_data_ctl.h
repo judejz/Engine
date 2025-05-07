@@ -16,16 +16,16 @@
 #ifndef FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H
 #define FRAMEWORKS_OPENGL_WRAPPER_THREAD_PRIVATE_DATA_H
 
-#include <pthread.h>
 #include <EGL/egl.h>
+#include <pthread.h>
 
 #include "hook.h"
 namespace OHOS {
 struct ThreadPrivateData {
     ThreadPrivateData() : error(EGL_SUCCESS), ctx(nullptr), table(nullptr) {}
-    EGLint      error;
-    EGLContext  ctx;
-    GlHookTable *table;
+    EGLint error;
+    EGLContext ctx;
+    GlHookTable* table;
 };
 
 class ThreadPrivateDataCtl {
@@ -37,8 +37,9 @@ public:
     static void SetError(EGLint error);
     static void SetContext(EGLContext ctx);
     static EGLContext GetContext();
-    static void SetGlHookTable(GlHookTable *table);
-    static GlHookTable *GetGlHookTable();
+    static void SetGlHookTable(GlHookTable* table);
+    static GlHookTable* GetGlHookTable();
+
 private:
     static void KeyInit();
     static void ValidateKey();

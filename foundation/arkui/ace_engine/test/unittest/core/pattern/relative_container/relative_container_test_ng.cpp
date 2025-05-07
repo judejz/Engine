@@ -1171,22 +1171,11 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest001, TestSize.Level1)
      * set align rules for first node
      */
     firstItemFrameNode->GetLayoutProperty()->UpdateAlignRules(firstItemAlignRules);
-    std::vector<std::pair<float, float>> biasPairs = {
-        std::make_pair(-1.0f, -1.0f),
-        std::make_pair(0.0f, 0.0f),
-        std::make_pair(0.3f, 0.3f),
-        std::make_pair(0.5f, 0.5f),
-        std::make_pair(1.0f, 1.0f),
-        std::make_pair(1.5f, 1.5f)
-    };
-    std::vector<OffsetF> offsets = {
-        OffsetF(75.0f, 75.0f),
-        OffsetF(0.0f, 0.0f),
-        OffsetF(45.0f, 45.0f),
-        OffsetF(75.0f, 75.0f),
-        OffsetF(150.0f, 150.0f),
-        OffsetF(225.0f, 225.0f)
-    };
+    std::vector<std::pair<float, float>> biasPairs = { std::make_pair(-1.0f, -1.0f), std::make_pair(0.0f, 0.0f),
+        std::make_pair(0.3f, 0.3f), std::make_pair(0.5f, 0.5f), std::make_pair(1.0f, 1.0f),
+        std::make_pair(1.5f, 1.5f) };
+    std::vector<OffsetF> offsets = { OffsetF(75.0f, 75.0f), OffsetF(0.0f, 0.0f), OffsetF(45.0f, 45.0f),
+        OffsetF(75.0f, 75.0f), OffsetF(150.0f, 150.0f), OffsetF(225.0f, 225.0f) };
     for (int i = 0; i < 6; i++) {
         firstItemFrameNode->GetLayoutProperty()->UpdateBias(biasPairs[i]);
         auto boxLayoutAlgorithm = firstItemFrameNode->GetPattern<Pattern>()->CreateLayoutAlgorithm();
@@ -1248,7 +1237,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest002, TestSize.Level1)
 
     /**
      * add first child
-    */
+     */
     MeasureProperty layoutConstraint1;
     layoutConstraint1.selfIdealSize = CalcSize(CalcLength(CONTAINER_WIDTH), CalcLength(CONTAINER_HEIGHT));
     firstFrameNode->UpdateLayoutConstraint(layoutConstraint1);
@@ -1345,7 +1334,7 @@ HWTEST_F(RelativeContainerTestNg, BiasRulesTest003, TestSize.Level1)
 
     /**
      * add second child, set align rules
-    */
+     */
     auto secondFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 2, AceType::MakeRefPtr<Pattern>());
     MeasureProperty layoutConstraint2;
     layoutConstraint2.selfIdealSize = CalcSize(CalcLength(CONTAINER_WIDTH), CalcLength(CONTAINER_HEIGHT));
@@ -1594,12 +1583,12 @@ HWTEST_F(RelativeContainerTestNg, ChainTest0017, TestSize.Level1)
         TextModelNG textModelFirst;
         SetComponentParam(textModelFirst, FIRST_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> firstTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START,
-            firstTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::TOP, VerticalAlign::TOP, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::LEFT, HorizontalAlign::START, firstTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, firstTextAlignRules);
         ViewAbstract::SetAlignRules(firstTextAlignRules);
         ChainInfo chainInfo;
         chainInfo.direction = LineDirection::HORIZONTAL;
@@ -1613,20 +1602,20 @@ HWTEST_F(RelativeContainerTestNg, ChainTest0017, TestSize.Level1)
         margin.left = CalcLength(MARGIN_SIZE.ConvertToPx());
         ViewAbstract::SetMargin(margin);
         std::map<AlignDirection, AlignRule> secondTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            secondTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START,
-            secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            FIRST_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, secondTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            THIRD_ITEM_ID, AlignDirection::RIGHT, HorizontalAlign::START, secondTextAlignRules);
         ViewAbstract::SetAlignRules(secondTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
 
         TextModelNG textModelThird;
         SetComponentParam(textModelThird, THIRD_ITEM_ID, 80.0f, 50.0f);
         std::map<AlignDirection, AlignRule> thirdTextAlignRules;
-        RelativeContainerTestUtilsNG::AddAlignRule(SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END,
-            thirdTextAlignRules);
-        RelativeContainerTestUtilsNG::AddAlignRule(CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END,
-            thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            SECOND_ITEM_ID, AlignDirection::LEFT, HorizontalAlign::END, thirdTextAlignRules);
+        RelativeContainerTestUtilsNG::AddAlignRule(
+            CONTAINER_ID, AlignDirection::RIGHT, HorizontalAlign::END, thirdTextAlignRules);
         ViewAbstract::SetAlignRules(thirdTextAlignRules);
         ViewStackProcessor::GetInstance()->Pop();
     });

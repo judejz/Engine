@@ -15,8 +15,8 @@
 
 #ifndef NET_HTTP_PROXY_TRACKER_H
 #define NET_HTTP_PROXY_TRACKER_H
-#include "net_proxy_userinfo.h"
 #include "http_proxy.h"
+#include "net_proxy_userinfo.h"
 #include "uri.h"
 
 namespace OHOS {
@@ -44,7 +44,7 @@ private:
     std::string GetExclusionsAsString(const std::list<std::string> &exclusionList) const;
     void ReadFromSettingsData(HttpProxy &httpProxy, KeyUri keyUri);
     bool WriteToSettingsData(HttpProxy &httpProxy, KeyUri keyUri);
-    std::string ReplaceUserIdForUri(const char* uri, int32_t userId);
+    std::string ReplaceUserIdForUri(const char *uri, int32_t userId);
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

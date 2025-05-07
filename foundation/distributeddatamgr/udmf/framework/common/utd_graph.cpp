@@ -17,94 +17,88 @@
 #include "logger.h"
 namespace OHOS {
 namespace UDMF {
-UtdGraph::UtdGraph()
-{
-    LOG_INFO(UDMF_CLIENT, "construct UtdGraph sucess.");
+UtdGraph::UtdGraph() { LOG_INFO(UDMF_CLIENT, "construct UtdGraph sucess."); }
+
+UtdGraph::~UtdGraph() {}
+
+UtdGraph &UtdGraph::GetInstance() {
+  static auto instance = new UtdGraph();
+  return *instance;
 }
 
-UtdGraph::~UtdGraph()
-{
+bool UtdGraph::IsValidType(const std::string &node) {
+  if (typeIdIndex_.find(node) == typeIdIndex_.end()) {
+    LOG_ERROR(UDMF_CLIENT, "invalid typeId. typeId:%{public}s ", node.c_str());
+    return false;
+  }
+  return true;
 }
 
-UtdGraph &UtdGraph::GetInstance()
-{
-    static auto instance = new UtdGraph();
-    return *instance;
+int32_t UtdGraph::GetIndex(const std::string &node) {
+  auto idx = typeIdIndex_.find(node);
+  if (idx == typeIdIndex_.end()) {
+    return -1;
+  }
+  return idx->second;
 }
 
-bool UtdGraph::IsValidType(const std::string &node)
-{
-    if (typeIdIndex_.find(node) == typeIdIndex_.end()) {
-        LOG_ERROR(UDMF_CLIENT, "invalid typeId. typeId:%{public}s ", node.c_str());
-        return false;
+void UtdGraph::InitUtdGraph(
+    const std::vector<TypeDescriptorCfg> &descriptorCfgs) {
+  typeIdIndex_.clear();
+  uint32_t descriptorsNum = static_cast<uint32_t>(descriptorCfgs.size());
+  std::unique_lock<std::mutex> lock(graphMutex_);
+  graph_ = new Graph(descriptorsNum);
+  for (uint32_t i = 0; i < descriptorsNum; i++) {
+    typeIdIndex_.insert(std::make_pair(descriptorCfgs[i].typeId, i));
+  }
+  for (const auto &descriptorCfg : descriptorCfgs) {
+    std::vector<std::string> belongsTo = descriptorCfg.belongingToTypes;
+    for (auto belongsToType : belongsTo) {
+      AddEdge(belongsToType, descriptorCfg.typeId);
     }
-    return true;
+  }
+  LOG_INFO(UDMF_CLIENT, "InitUtdGraph success, descriptorsNum:%{public}u. ",
+           descriptorsNum);
 }
 
-int32_t UtdGraph::GetIndex(const std::string &node)
-{
-    auto idx = typeIdIndex_.find(node);
-    if (idx == typeIdIndex_.end()) {
-        return -1;
-    }
-    return idx->second;
+void UtdGraph::AddEdge(const std::string &startNode,
+                       const std::string &endNode) {
+  int32_t start = GetIndex(startNode);
+  int32_t end = GetIndex(endNode);
+  if (start < 0 || end < 0) {
+    LOG_WARN(UDMF_CLIENT,
+             "abnormal edge, startNode:%{public}s, endNode:%{public}s. ",
+             startNode.c_str(), endNode.c_str());
+    return;
+  }
+  graph_->AddEdge(start, end);
 }
 
-void UtdGraph::InitUtdGraph(const std::vector<TypeDescriptorCfg> &descriptorCfgs)
-{
-    typeIdIndex_.clear();
-    uint32_t descriptorsNum = static_cast<uint32_t>(descriptorCfgs.size());
-    std::unique_lock<std::mutex> lock(graphMutex_);
-    graph_ = new Graph(descriptorsNum);
-    for (uint32_t i = 0; i < descriptorsNum; i++) {
-        typeIdIndex_.insert(std::make_pair(descriptorCfgs[i].typeId, i));
+bool UtdGraph::IsLowerLevelType(const std::string &lowerLevelType,
+                                const std::string &heigitLevelType) {
+  bool isFind = false;
+  int32_t start = GetIndex(lowerLevelType);
+  int32_t end = GetIndex(heigitLevelType);
+  if (start < 0 || end < 0) {
+    return false;
+  }
+  uint32_t uStart = static_cast<uint32_t>(start);
+  uint32_t uEnd = static_cast<uint32_t>(end);
+  std::unique_lock<std::mutex> lock(graphMutex_);
+  graph_->Dfs(uStart, [&isFind, &uEnd](uint32_t currNode) -> bool {
+    if (uEnd == currNode) {
+      isFind = true;
+      return true;
     }
-    for (const auto &descriptorCfg : descriptorCfgs) {
-        std::vector<std::string> belongsTo = descriptorCfg.belongingToTypes;
-        for (auto belongsToType : belongsTo) {
-            AddEdge(belongsToType, descriptorCfg.typeId);
-        }
-    }
-    LOG_INFO(UDMF_CLIENT, "InitUtdGraph success, descriptorsNum:%{public}u. ", descriptorsNum);
+    return false;
+  });
+  return isFind;
 }
 
-void UtdGraph::AddEdge(const std::string &startNode, const std::string &endNode)
-{
-    int32_t start = GetIndex(startNode);
-    int32_t end = GetIndex(endNode);
-    if (start < 0 || end < 0) {
-        LOG_WARN(UDMF_CLIENT, "abnormal edge, startNode:%{public}s, endNode:%{public}s. ",
-                 startNode.c_str(), endNode.c_str());
-        return;
-    }
-    graph_->AddEdge(start, end);
-}
-
-bool UtdGraph::IsLowerLevelType(const std::string &lowerLevelType, const std::string &heigitLevelType)
-{
-    bool isFind = false;
-    int32_t start = GetIndex(lowerLevelType);
-    int32_t end = GetIndex(heigitLevelType);
-    if (start < 0 || end < 0) {
-        return false;
-    }
-    uint32_t uStart = static_cast<uint32_t>(start);
-    uint32_t uEnd = static_cast<uint32_t>(end);
-    std::unique_lock<std::mutex> lock(graphMutex_);
-    graph_->Dfs(uStart, [&isFind, &uEnd](uint32_t currNode)-> bool {
-        if (uEnd == currNode) {
-            isFind = true;
-            return true;
-        }
-        return false;
-    });
-    return isFind;
-}
-
-bool UtdGraph::IsDAG()
-{
-    std::unique_lock<std::mutex> lock(graphMutex_);
-    return graph_->DfsUnconnectedGraph([&](uint32_t currNode) -> bool {return false; });
+bool UtdGraph::IsDAG() {
+  std::unique_lock<std::mutex> lock(graphMutex_);
+  return graph_->DfsUnconnectedGraph(
+      [&](uint32_t currNode) -> bool { return false; });
 }
 } // namespace UDMF
 } // namespace OHOS

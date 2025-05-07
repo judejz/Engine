@@ -103,8 +103,8 @@ ArkUINativeModuleValue TextClockBridge::SetFontSize(ArkUIRuntimeCallInfo* runtim
     Local<JSValueRef> fontSizeArg = runtimeCallInfo->GetCallArgRef(NUM_1);
     auto nativeNode = nodePtr(nodeArg->ToNativePointer(vm)->Value());
     CalcDimension fontSize;
-    if (!ArkTSUtils::ParseJsDimensionNG(vm, fontSizeArg, fontSize, DimensionUnit::FP, false)
-        || fontSize.Value() < 0 || fontSize.Unit() == DimensionUnit::PERCENT) {
+    if (!ArkTSUtils::ParseJsDimensionNG(vm, fontSizeArg, fontSize, DimensionUnit::FP, false) || fontSize.Value() < 0 ||
+        fontSize.Unit() == DimensionUnit::PERCENT) {
         GetArkUINodeModifiers()->getTextClockModifier()->resetFontSize(nativeNode);
     } else {
         GetArkUINodeModifiers()->getTextClockModifier()->setFontSize(
@@ -265,8 +265,8 @@ ArkUINativeModuleValue TextClockBridge::SetTextShadow(ArkUIRuntimeCallInfo* runt
         vm, runtimeCallInfo->GetCallArgRef(NUM_5), offsetYArray.get(), length, ArkTSUtils::parseShadowOffset);
     bool fillParseResult = ArkTSUtils::ParseArray<uint32_t>(
         vm, runtimeCallInfo->GetCallArgRef(NUM_6), fillArray.get(), length, ArkTSUtils::parseShadowFill);
-    if (!radiusParseResult || !colorParseResult || !offsetXParseResult ||
-        !offsetYParseResult || !fillParseResult || !typeParseResult) {
+    if (!radiusParseResult || !colorParseResult || !offsetXParseResult || !offsetYParseResult || !fillParseResult ||
+        !typeParseResult) {
         return panda::JSValueRef::Undefined(vm);
     }
     auto textShadowArray = std::make_unique<ArkUITextShadowStruct[]>(length);
@@ -357,8 +357,7 @@ ArkUINativeModuleValue TextClockBridge::SetDateTimeOptions(ArkUIRuntimeCallInfo*
             hourType = ZeroPrefixType::HIDE;
         }
     }
-    GetArkUINodeModifiers()->getTextClockModifier()->setDateTimeOptions(
-        nativeNode, static_cast<ArkUI_Int32>(hourType));
+    GetArkUINodeModifiers()->getTextClockModifier()->setDateTimeOptions(nativeNode, static_cast<ArkUI_Int32>(hourType));
     return panda::JSValueRef::Undefined(vm);
 }
 

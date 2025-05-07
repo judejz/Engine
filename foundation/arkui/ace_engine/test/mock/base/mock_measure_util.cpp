@@ -17,9 +17,9 @@
 #include "base/utils/measure_util.h"
 
 namespace {
-    constexpr float TEXT_SIZE_WIDTH = 10.0f;
-    constexpr float TEXT_SIZE_HEIGHT = 10.0f;
-}
+constexpr float TEXT_SIZE_WIDTH = 10.0f;
+constexpr float TEXT_SIZE_HEIGHT = 10.0f;
+} // namespace
 
 namespace OHOS::Ace {
 Size MeasureUtil::MeasureTextSize(const MeasureContext& context)

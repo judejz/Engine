@@ -18,8 +18,8 @@
 #include <string>
 
 #include "base/log/event_report.h"
-#include "base/utils/utils.h"
 #include "base/utils/measure_util.h"
+#include "base/utils/utils.h"
 #include "core/common/thread_checker.h"
 
 namespace OHOS::Ace::Framework {
@@ -76,8 +76,8 @@ void CardFrontendDelegateDeclarative::FireCardAction(const std::string& action)
 }
 
 double CardFrontendDelegateDeclarative::MeasureText(MeasureContext context)
-    {
-        return 0.0;
-    }
+{
+    return 0.0;
+}
 
 } // namespace OHOS::Ace::Framework

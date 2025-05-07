@@ -611,8 +611,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier005, TestSize.Level1)
     ASSERT_NE(paragraph, nullptr);
     textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 1 });
     std::vector<WeakPtr<FrameNode>> imageNodeList;
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-		ElementRegister::GetInstance()->MakeUniqueId(),
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ImagePattern>(); });
     imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     textPattern->SetImageSpanNodeList(imageNodeList);
@@ -700,13 +699,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier007, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -751,13 +749,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier008, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 100; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 100.
@@ -803,7 +800,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier009, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -849,7 +846,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier010, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 100.
@@ -895,7 +892,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier011, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 500.
@@ -937,8 +934,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier012, TestSize.Level1)
     ASSERT_NE(paragraph, nullptr);
     textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 1 });
     std::vector<WeakPtr<FrameNode>> imageNodeList;
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-		ElementRegister::GetInstance()->MakeUniqueId(),
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ImagePattern>(); });
     imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     textPattern->SetImageSpanNodeList(imageNodeList);
@@ -966,9 +962,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier012, TestSize.Level1)
         auto layoutProperty1 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty1->GetVisibility().has_value() &&
-            (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)), 1);
+                                       (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -996,8 +993,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier013, TestSize.Level1)
     ASSERT_NE(paragraph, nullptr);
     textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 1 });
     std::vector<WeakPtr<FrameNode>> imageNodeList;
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-		ElementRegister::GetInstance()->MakeUniqueId(),
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ImagePattern>(); });
     imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     textPattern->SetImageSpanNodeList(imageNodeList);
@@ -1025,9 +1021,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier013, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1055,8 +1052,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier014, TestSize.Level1)
     ASSERT_NE(paragraph, nullptr);
     textPattern->pManager_->AddParagraph({ .paragraph = paragraph, .start = 0, .end = 1 });
     std::vector<WeakPtr<FrameNode>> imageNodeList;
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-		ElementRegister::GetInstance()->MakeUniqueId(),
+    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(),
         []() { return AceType::MakeRefPtr<ImagePattern>(); });
     imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     textPattern->SetImageSpanNodeList(imageNodeList);
@@ -1084,9 +1080,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier014, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::GONE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::GONE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1117,13 +1114,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier015, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1145,9 +1141,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier015, TestSize.Level1)
         auto layoutProperty1 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty1, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty1->GetVisibility().has_value() &&
-            (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)), 1);
+                                       (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1178,13 +1175,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier016, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1198,7 +1194,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier016, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-	
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 10);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1207,9 +1203,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier016, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1240,13 +1237,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier017, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1260,7 +1256,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier017, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-	
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::GONE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 10);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1269,9 +1265,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier017, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::GONE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::GONE)),
+            1);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1302,13 +1299,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier018, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 100; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 100.
@@ -1330,9 +1326,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier018, TestSize.Level1)
         auto layoutProperty1 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty1, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty1->GetVisibility().has_value() &&
-            (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)), 1);
+                                       (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)),
+            1);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -1363,13 +1360,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier019, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 100; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 100.
@@ -1383,7 +1379,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier019, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 100);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1392,7 +1388,8 @@ HWTEST_F(TextTestFourNg, TextContentModifier019, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }
@@ -1424,13 +1421,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier020, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 100; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 100.
@@ -1444,7 +1440,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier020, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::GONE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 100);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1453,7 +1449,8 @@ HWTEST_F(TextTestFourNg, TextContentModifier020, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::GONE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::GONE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }
@@ -1484,12 +1481,11 @@ HWTEST_F(TextTestFourNg, TextContentModifier021, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1509,7 +1505,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier021, TestSize.Level1)
         auto imageNode = imageWeak.Upgrade();
         EXPECT_EQ(imageNode, nullptr);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -1539,12 +1535,11 @@ HWTEST_F(TextTestFourNg, TextContentModifier022, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1564,7 +1559,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier022, TestSize.Level1)
         auto imageNode = imageWeak.Upgrade();
         EXPECT_EQ(imageNode, nullptr);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1594,12 +1589,11 @@ HWTEST_F(TextTestFourNg, TextContentModifier023, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 10; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-            ElementRegister::GetInstance()->MakeUniqueId(),
-			[]() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1619,7 +1613,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier023, TestSize.Level1)
         auto imageNode = imageWeak.Upgrade();
         EXPECT_EQ(imageNode, nullptr);
     }
-	
+
     textPattern->pManager_->Reset();
 }
 
@@ -1651,7 +1645,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier024, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1671,7 +1665,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier024, TestSize.Level1)
         auto imageNode = imageWeak.Upgrade();
         EXPECT_EQ(imageNode, nullptr);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -1703,7 +1697,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier025, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1717,7 +1711,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier025, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-    
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 10);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1755,7 +1749,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier026, TestSize.Level1)
         imageNodeList.emplace_back(nullptr);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 10.
@@ -1769,7 +1763,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier026, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-    
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::GONE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 10);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1806,13 +1800,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier027, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 200; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 200.
@@ -1834,9 +1827,10 @@ HWTEST_F(TextTestFourNg, TextContentModifier027, TestSize.Level1)
         auto layoutProperty1 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty1, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty1->GetVisibility().has_value() &&
-            (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)), 1);
+                                       (layoutProperty1->GetVisibility().value() == VisibleType::INVISIBLE)),
+            1);
     }
-    
+
     textPattern->pManager_->Reset();
 }
 
@@ -1867,13 +1861,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier028, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 200; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 200.
@@ -1887,7 +1880,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier028, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::VISIBLE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 200);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1896,7 +1889,8 @@ HWTEST_F(TextTestFourNg, TextContentModifier028, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::VISIBLE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }
@@ -1928,13 +1922,12 @@ HWTEST_F(TextTestFourNg, TextContentModifier029, TestSize.Level1)
     std::vector<WeakPtr<FrameNode>> imageNodeList;
     for (int i = 0; i < 200; i++) {
         auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG,
-			ElementRegister::GetInstance()->MakeUniqueId(),
-            []() { return AceType::MakeRefPtr<ImagePattern>(); });
+            ElementRegister::GetInstance()->MakeUniqueId(), []() { return AceType::MakeRefPtr<ImagePattern>(); });
         imageNodeList.emplace_back(AceType::WeakClaim(AceType::RawPtr(imageNode)));
         imageNodeLocalList.emplace_back(imageNode);
     }
     textPattern->SetImageSpanNodeList(imageNodeList);
-    
+
     /**
      * @tc.steps: step3. call CreateNodePaintMethod func.
      * @tc.expected: The imageNodeList_ size is equal to 200.
@@ -1948,7 +1941,7 @@ HWTEST_F(TextTestFourNg, TextContentModifier029, TestSize.Level1)
     ASSERT_NE(textPaintMethod, nullptr);
     auto textContentModifier = textPaintMethod->textContentModifier_;
     ASSERT_NE(textContentModifier, nullptr);
-  
+
     textContentModifier->UpdateImageNodeVisible(VisibleType::GONE);
     EXPECT_EQ(textContentModifier->imageNodeList_.size(), 200);
     for (const auto& imageWeak : textContentModifier->imageNodeList_) {
@@ -1957,7 +1950,8 @@ HWTEST_F(TextTestFourNg, TextContentModifier029, TestSize.Level1)
         auto layoutProperty2 = imageNode->GetLayoutProperty();
         ASSERT_NE(layoutProperty2, nullptr);
         EXPECT_EQ(static_cast<int32_t>(layoutProperty2->GetVisibility().has_value() &&
-            (layoutProperty2->GetVisibility().value() == VisibleType::GONE)), 1);
+                                       (layoutProperty2->GetVisibility().value() == VisibleType::GONE)),
+            1);
     }
     textPattern->pManager_->Reset();
 }

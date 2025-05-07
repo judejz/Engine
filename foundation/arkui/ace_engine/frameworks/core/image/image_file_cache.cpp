@@ -14,10 +14,10 @@
  */
 #include "core/image/image_file_cache.h"
 
+#include <cstdio>
 #include <dirent.h>
 #include <fstream>
 #include <sys/stat.h>
-#include <cstdio>
 
 #include "base/image/image_packer.h"
 #include "base/image/image_source.h"
@@ -59,7 +59,7 @@ bool IsAstcFile(const char fileName[])
 
 bool IsFileExists(const char* path)
 {
-    FILE *file = fopen(path, "r");
+    FILE* file = fopen(path, "r");
     if (file) {
         fclose(file);
         return true;
@@ -119,12 +119,11 @@ bool ImageFileCache::WriteFile(const std::string& url, const void* const data, s
         return false;
     }
     outFile.write(reinterpret_cast<const char*>(data), size);
-    TAG_LOGI(
-        AceLogTag::ACE_IMAGE, "write image cache: %{private}s %{private}s", url.c_str(), writeFilePath.c_str());
+    TAG_LOGI(AceLogTag::ACE_IMAGE, "write image cache: %{private}s %{private}s", url.c_str(), writeFilePath.c_str());
 #ifndef WINDOWS_PLATFORM
     if (chmod(writeFilePath.c_str(), CHOWN_RW_UG) != 0) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "write image cache chmod failed: %{private}s %{private}s",
-            url.c_str(), writeFilePath.c_str());
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "write image cache chmod failed: %{private}s %{private}s", url.c_str(),
+            writeFilePath.c_str());
     }
 #endif
     return true;
@@ -169,8 +168,8 @@ RefPtr<NG::ImageData> ImageFileCache::GetDataFromCacheFile(const std::string& ur
 #endif
 }
 
-void ImageFileCache::SaveCacheInner(const std::string& cacheKey, const std::string& suffix, size_t cacheSize,
-    std::vector<std::string>& removeVector)
+void ImageFileCache::SaveCacheInner(
+    const std::string& cacheKey, const std::string& suffix, size_t cacheSize, std::vector<std::string>& removeVector)
 {
     auto cacheFileName = cacheKey + suffix;
     auto iter = fileNameToFileInfoPos_.find(cacheKey);
@@ -187,8 +186,8 @@ void ImageFileCache::SaveCacheInner(const std::string& cacheKey, const std::stri
         infoIter->accessTime = cacheTime;
         infoIter->accessCount = static_cast<uint32_t>(suffix == ASTC_SUFFIX ? convertAstcThreshold : 1);
     } else {
-        cacheFileInfo_.emplace_front(cacheFileName, cacheSize, cacheTime,
-            suffix == ASTC_SUFFIX ? convertAstcThreshold : 1);
+        cacheFileInfo_.emplace_front(
+            cacheFileName, cacheSize, cacheTime, suffix == ASTC_SUFFIX ? convertAstcThreshold : 1);
         fileNameToFileInfoPos_[cacheKey] = cacheFileInfo_.begin();
         cacheFileSize_ += cacheSize;
     }
@@ -208,7 +207,7 @@ void ImageFileCache::SaveCacheInner(const std::string& cacheKey, const std::stri
     }
 }
 
-void ImageFileCache::EraseCacheFile(const std::string &url)
+void ImageFileCache::EraseCacheFile(const std::string& url)
 {
     auto fileCacheKey = std::to_string(std::hash<std::string> {}(url));
     {
@@ -268,8 +267,8 @@ void ImageFileCache::WriteCacheFile(const std::string& url, const void* data, si
     ClearCacheFile(removeVector);
 }
 
-void ImageFileCache::ConvertToAstcAndWriteToFile(const std::string& fileCacheKey, const std::string& filePath,
-    const std::string& url)
+void ImageFileCache::ConvertToAstcAndWriteToFile(
+    const std::string& fileCacheKey, const std::string& filePath, const std::string& url)
 {
     ACE_FUNCTION_TRACE();
     RefPtr<ImageSource> imageSource = ImageSource::Create(filePath);
@@ -279,18 +278,17 @@ void ImageFileCache::ConvertToAstcAndWriteToFile(const std::string& fileCacheKey
         return;
     }
     if (imageSource->GetEncodedFormat() == SVG_FORMAT) {
-        TAG_LOGI(AceLogTag::ACE_IMAGE, "Image is svg, will not convert to astc. %{public}s",
-            fileCacheKey.c_str());
+        TAG_LOGI(AceLogTag::ACE_IMAGE, "Image is svg, will not convert to astc. %{public}s", fileCacheKey.c_str());
         return;
     }
 
     RefPtr<ImagePacker> imagePacker = ImagePacker::Create();
     PackOption option;
     option.format = CONVERT_ASTC_FORMAT;
-    auto pixelMap = imageSource->CreatePixelMap({-1, -1});
+    auto pixelMap = imageSource->CreatePixelMap({ -1, -1 });
     if (pixelMap == nullptr) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "Get pixel map failed, will not convert to astc. %{public}s",
-            fileCacheKey.c_str());
+        TAG_LOGW(
+            AceLogTag::ACE_IMAGE, "Get pixel map failed, will not convert to astc. %{public}s", fileCacheKey.c_str());
         return;
     }
 
@@ -305,8 +303,8 @@ void ImageFileCache::ConvertToAstcAndWriteToFile(const std::string& fileCacheKey
     }
 #if !defined(WINDOWS_PLATFORM) && !defined(ACE_UNITTEST)
     if (chmod(astcFilePath.c_str(), CHOWN_RW_UG) != 0) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "convert to astc chmod failed: %{public}s %{private}s",
-            url.c_str(), astcFilePath.c_str());
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "convert to astc chmod failed: %{public}s %{private}s", url.c_str(),
+            astcFilePath.c_str());
     }
 #endif
 
@@ -358,9 +356,7 @@ std::string ImageFileCache::GetCacheFilePathInner(const std::string& url, const 
         if (SystemProperties::IsImageFileCacheConvertAstcEnabled() &&
             infoIter->accessCount == static_cast<uint32_t>(SystemProperties::GetImageFileCacheConvertAstcThreshold())) {
             BackgroundTaskExecutor::GetInstance().PostTask(
-                [this, fileCacheKey, filePath, url] () {
-                    ConvertToAstcAndWriteToFile(fileCacheKey, filePath, url);
-                },
+                [this, fileCacheKey, filePath, url]() { ConvertToAstcAndWriteToFile(fileCacheKey, filePath, url); },
                 BgTaskPriority::LOW);
         }
         return filePath;
@@ -421,9 +417,9 @@ void ImageFileCache::DumpCacheInfo()
         auto filePath = ConstructCacheFilePath(item.fileName);
         auto fileSize = item.fileSize;
         totalCount += fileSize;
-        DumpLog::GetInstance().Print(
-            "fileCache Obj of filePath: " + filePath + ", fileSize: " + std::to_string(fileSize) + "(B)" +
-            ", accessCount: " + std::to_string(item.accessCount));
+        DumpLog::GetInstance().Print("fileCache Obj of filePath: " + filePath +
+                                     ", fileSize: " + std::to_string(fileSize) + "(B)" +
+                                     ", accessCount: " + std::to_string(item.accessCount));
     }
     DumpLog::GetInstance().Print("FileCache total size: " + std::to_string(totalCount) + "(B)");
 }

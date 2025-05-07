@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef RECORDER_MEDIA_LIBRARY_ADAPTER_H
 #define RECORDER_MEDIA_LIBRARY_ADAPTER_H
- 
+
 #include <cstdint>
 #include <string>
 namespace OHOS {
@@ -24,7 +24,7 @@ namespace MeidaLibraryAdapter {
 using namespace std;
 std::string CreateDisplayName();
 bool CreateMediaLibrary(int32_t &fd, std::string &uri);
-}
+} // namespace MeidaLibraryAdapter
 } // namespace Media
 } // namespace OHOS
 #endif

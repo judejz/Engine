@@ -15,6 +15,7 @@
 
 #include "gtest/gtest.h"
 #include "test_header.h"
+
 #include "pipeline/rs_realtime_refresh_rate_manager.h"
 #include "transaction/rs_interfaces.h"
 
@@ -69,10 +70,10 @@ HWTEST_F(RSRealtimeRefreshRateManagerTest, EnableStatus002, TestSize.Level1)
     uint32_t threadNums = 100;
     std::vector<std::thread> thds;
     for (int i = 0; i < threadNums; i++) {
-        thds.emplace_back(std::thread([&] () { instance.SetShowRefreshRateEnabled(true); }));
-        thds.emplace_back(std::thread([&] () { instance.SetShowRefreshRateEnabled(false); }));
+        thds.emplace_back(std::thread([&]() { instance.SetShowRefreshRateEnabled(true); }));
+        thds.emplace_back(std::thread([&]() { instance.SetShowRefreshRateEnabled(false); }));
     }
-    for (auto &thd : thds) {
+    for (auto& thd : thds) {
         if (thd.joinable()) {
             thd.join();
         }
@@ -105,4 +106,4 @@ HWTEST_F(RSRealtimeRefreshRateManagerTest, RSInterface001, TestSize.Level1)
     ret = instance.GetShowRefreshRateEnabled();
     ASSERT_EQ(ret, false);
 }
-}
+} // namespace OHOS::Rosen

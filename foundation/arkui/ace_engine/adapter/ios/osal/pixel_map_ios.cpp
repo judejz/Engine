@@ -12,10 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+#include "adapter/ios/osal/pixel_map_ios.h"
+
 #include <sstream>
+
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
-#include "adapter/ios/osal/pixel_map_ios.h"
 #include "core/image/image_file_cache.h"
 
 namespace OHOS::Ace {
@@ -187,8 +189,8 @@ RefPtr<PixelMap> PixelMap::GetFromDrawable(void* ptr)
     return nullptr;
 }
 
-bool PixelMap::GetPxielMapListFromAnimatedDrawable(void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps,
-    int32_t& duration, int32_t& iterations)
+bool PixelMap::GetPxielMapListFromAnimatedDrawable(
+    void* ptr, std::vector<RefPtr<PixelMap>>& pixelMaps, int32_t& duration, int32_t& iterations)
 {
     return false;
 }
@@ -220,7 +222,7 @@ void PixelMapIOS::Scale(float xAxis, float yAxis)
     pixmap_->scale(xAxis, yAxis);
 }
 
-void PixelMapIOS::Scale(float xAxis, float yAxis, const AceAntiAliasingOption &option)
+void PixelMapIOS::Scale(float xAxis, float yAxis, const AceAntiAliasingOption& option)
 {
     CHECK_NULL_VOID(pixmap_);
     switch (option) {
@@ -242,7 +244,5 @@ void PixelMapIOS::Scale(float xAxis, float yAxis, const AceAntiAliasingOption &o
     }
 }
 
-void PixelMapIOS::SavePixelMapToFile(const std::string& dst) const
-{
-}
+void PixelMapIOS::SavePixelMapToFile(const std::string& dst) const {}
 } // namespace OHOS::Ace

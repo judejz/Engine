@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "cj_color_manager.h"
 #include "color_mgr_ffi.h"
+
+#include "cj_color_manager.h"
 
 using namespace OHOS::FFI;
 
@@ -26,14 +27,14 @@ RetDataCString CJ_ColorMgrCreateByColorSpace(uint32_t colorSpaceName, int64_t* i
 {
     CMLOGI("[ColorMgr] CJ_ColorMgrCreateByColorSpace start");
     RetDataCString ret = { .code = OK, .data = nullptr };
-    auto&& [errCode, errMsg, ptr]= CjColorManager::create(ApiColorSpaceType(colorSpaceName));
+    auto&& [errCode, errMsg, ptr] = CjColorManager::create(ApiColorSpaceType(colorSpaceName));
     ret.code = errCode;
     ret.data = ::Utils::MallocCString(errMsg);
     if (errCode != OK) {
         *id = 0;
         return ret;
     }
-    
+
     auto native = FFIData::Create<CjColorManager>(ptr);
     if (native == nullptr) {
         *id = 0;
@@ -104,5 +105,5 @@ float CJ_ColorMgrGetGamma(int64_t id, int32_t* errCode)
     return native->GetGamma(errCode);
 }
 }
-}
-}
+} // namespace ColorManager
+} // namespace OHOS

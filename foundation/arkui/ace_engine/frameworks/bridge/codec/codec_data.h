@@ -68,7 +68,8 @@ public:
 
     explicit CodecData(std::string&& val) : type_(BufferDataType::TYPE_STRING), data_(std::move(val)) {}
     explicit CodecData(std::map<std::string, std::string>&& val)
-        : type_(BufferDataType::TYPE_MAP), data_(std::move(val)) {}
+        : type_(BufferDataType::TYPE_MAP), data_(std::move(val))
+    {}
     explicit CodecData(std::set<std::string>&& val) : type_(BufferDataType::TYPE_SET), data_(std::move(val)) {}
     explicit CodecData(std::vector<int8_t>&& val) : type_(BufferDataType::TYPE_INT8_ARRAY), data_(std::move(val)) {}
     explicit CodecData(std::vector<int16_t>&& val) : type_(BufferDataType::TYPE_INT16_ARRAY), data_(std::move(val)) {}
@@ -148,7 +149,9 @@ public:
     double GetDoubleValue(double defValue = 0.0) const
     {
         return IsDouble() ? std::get<double>(data_)
-                          : IsLong() ? std::get<int64_t>(data_) : IsInt() ? std::get<int32_t>(data_) : defValue;
+               : IsLong() ? std::get<int64_t>(data_)
+               : IsInt()  ? std::get<int32_t>(data_)
+                          : defValue;
     }
 
     const std::string& GetStringValue() const

@@ -14,16 +14,13 @@
  */
 
 #include "core/image/apng/apng_image_object.h"
+
 #include "core/image/apng/apng_image_decoder.h"
 
 namespace OHOS::Ace {
-void ApngImageObject::UploadToGpuForRender(
-    const WeakPtr<PipelineBase>& context,
-    const UploadSuccessCallback& successCallback,
-    const FailedCallback& failedCallback,
-    const Size& imageSize,
-    bool forceResize,
-    bool syncMode)
+void ApngImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
+    const UploadSuccessCallback& successCallback, const FailedCallback& failedCallback, const Size& imageSize,
+    bool forceResize, bool syncMode)
 {
     constexpr float SizeOffset = 0.5f;
 
@@ -35,13 +32,8 @@ void ApngImageObject::UploadToGpuForRender(
             dstHeight = static_cast<int32_t>(imageSize.Height() + SizeOffset);
         }
 
-        animatedPlayer_ = MakeRefPtr<APngImagePlayer>(
-                imageSource_,
-                successCallback,
-                context,
-                apngDecoder_,
-                dstWidth,
-                dstHeight);
+        animatedPlayer_ =
+            MakeRefPtr<APngImagePlayer>(imageSource_, successCallback, context, apngDecoder_, dstWidth, dstHeight);
         ClearData();
     } else if (animatedPlayer_ && forceResize && imageSize.IsValid()) {
         LOGI("apng image player has been constructed, forceResize: %{public}s", imageSize.ToString().c_str());

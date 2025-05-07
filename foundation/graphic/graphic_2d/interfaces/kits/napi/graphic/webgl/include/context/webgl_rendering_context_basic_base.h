@@ -16,11 +16,10 @@
 #ifndef WEBGL_RENDERING_CONTEXT_BASIC_BASE_H
 #define WEBGL_RENDERING_CONTEXT_BASIC_BASE_H
 
-#include <map>
-
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
 #include <GLES2/gl2.h>
+#include <map>
 
 #include "canvas_render_context_base.h"
 #include "context/webgl_context_attributes.h"
@@ -49,8 +48,8 @@ public:
     void SetUpdateCallback(std::function<void()>) override;
     bool CreateSurface();
     bool SetWebGLContextAttributes(const std::vector<std::string>& vec);
-    napi_value GetContextInstance(napi_env env, std::string className,
-        napi_callback constructor, napi_finalize finalize_cb);
+    napi_value GetContextInstance(
+        napi_env env, std::string className, napi_callback constructor, napi_finalize finalize_cb);
 
     int GetBufferWidth() const
     {
@@ -76,6 +75,7 @@ public:
     }
     std::function<void()> updateCallback_;
     napi_ref contextRef_ = nullptr;
+
 private:
     std::string GetContextAttr(const std::string& str, const std::string& key, int keyLength, int value);
     char* bitMapPtr_ = nullptr;

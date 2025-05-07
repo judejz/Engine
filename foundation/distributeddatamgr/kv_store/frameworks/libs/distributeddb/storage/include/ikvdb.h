@@ -19,44 +19,45 @@
 #include <functional>
 #include <string>
 
-#include "ref_object.h"
-#include "macro_utils.h"
-#include "kvdb_properties.h"
 #include "ikvdb_connection.h"
+#include "kvdb_properties.h"
+#include "macro_utils.h"
+#include "ref_object.h"
 
 namespace DistributedDB {
 class IKvDB : public virtual RefObject {
 public:
-    IKvDB() = default;
-    ~IKvDB() override {}
-    DISABLE_COPY_ASSIGN_MOVE(IKvDB);
+  IKvDB() = default;
+  ~IKvDB() override {}
+  DISABLE_COPY_ASSIGN_MOVE(IKvDB);
 
-    // Open the database.
-    virtual int Open(const KvDBProperties &kvDBProp) = 0;
+  // Open the database.
+  virtual int Open(const KvDBProperties &kvDBProp) = 0;
 
-    // Get the properties object of this database.
-    virtual const KvDBProperties &GetMyProperties() const = 0;
+  // Get the properties object of this database.
+  virtual const KvDBProperties &GetMyProperties() const = 0;
 
-    // Create a db connection.
-    virtual IKvDBConnection *GetDBConnection(int &errCode) = 0;
+  // Create a db connection.
+  virtual IKvDBConnection *GetDBConnection(int &errCode) = 0;
 
-    // Register callback invoked when all connections released.
-    virtual void OnClose(const std::function<void(void)> &func) = 0;
+  // Register callback invoked when all connections released.
+  virtual void OnClose(const std::function<void(void)> &func) = 0;
 
-    virtual void WakeUpSyncer() = 0;
+  virtual void WakeUpSyncer() = 0;
 
-    virtual void SetCorruptHandler(const DatabaseCorruptHandler &handler) = 0;
+  virtual void SetCorruptHandler(const DatabaseCorruptHandler &handler) = 0;
 
-    virtual int RemoveKvDB(const KvDBProperties &properties) = 0;
-    virtual int GetKvDBSize(const KvDBProperties &properties, uint64_t &size) const = 0;
+  virtual int RemoveKvDB(const KvDBProperties &properties) = 0;
+  virtual int GetKvDBSize(const KvDBProperties &properties,
+                          uint64_t &size) const = 0;
 
-    virtual void EnableAutonomicUpgrade() = 0;
+  virtual void EnableAutonomicUpgrade() = 0;
 
-    virtual int CheckIntegrity() const = 0;
+  virtual int CheckIntegrity() const = 0;
 
-    virtual std::string GetStorePath() const = 0;
+  virtual std::string GetStorePath() const = 0;
 
-    virtual void Dump(int fd) = 0;
+  virtual void Dump(int fd) = 0;
 };
 } // namespace DistributedDB
 

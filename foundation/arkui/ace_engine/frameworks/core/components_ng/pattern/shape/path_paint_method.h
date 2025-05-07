@@ -19,9 +19,9 @@
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/geometry_node.h"
 #include "core/components_ng/pattern/shape/path_paint_property.h"
+#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
 #include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
-#include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/path_painter.h"
 
@@ -32,8 +32,7 @@ class ACE_EXPORT PathPaintMethod : public ShapePaintMethod {
 public:
     PathPaintMethod() = default;
     PathPaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~PathPaintMethod() override = default;
@@ -64,11 +63,11 @@ public:
             return nullptr;
         }
         return [shapePaintProperty, paintWrapper](RSCanvas& canvas) {
-                    PathPainter::DrawPath(canvas, *shapePaintProperty);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            PathPainter::DrawPath(canvas, *shapePaintProperty);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(PathPaintMethod);

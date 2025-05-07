@@ -16,9 +16,9 @@
 #ifndef OHOS_JS_HDR_FORMAT_UTILS_H
 #define OHOS_JS_HDR_FORMAT_UTILS_H
 
+#include <hilog/log.h>
 #include <map>
 #include <string>
-#include <hilog/log.h>
 
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
@@ -29,11 +29,9 @@ namespace HdrCapability {
 #define TITLE __func__
 #endif
 
-constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = {LOG_CORE, 0xD001410, "JsHdrCapability"};
-#define HCLOGE(fmt, args...) \
-    (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
-#define HCLOGI(fmt, args...) \
-    (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+constexpr OHOS::HiviewDFX::HiLogLabel LOG_LABEL = { LOG_CORE, 0xD001410, "JsHdrCapability" };
+#define HCLOGE(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Error(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
+#define HCLOGI(fmt, args...) (void)OHOS::HiviewDFX::HiLog::Info(LOG_LABEL, "%{public}s: " fmt, TITLE, ##args)
 
 enum class ApiHDRFormat : uint32_t {
     NONE = 0,
@@ -58,6 +56,6 @@ const std::map<std::string, ApiHDRFormat> STRING_TO_JS_MAP = {
 };
 
 napi_value HDRFormatInit(napi_env env);
-}  // namespace HdrCapability
-}  // namespace OHOS
+} // namespace HdrCapability
+} // namespace OHOS
 #endif // OHOS_JS_HDR_FORMAT_UTILS_H

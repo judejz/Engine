@@ -14,7 +14,9 @@
  */
 
 #include "utils/vertices.h"
+
 #include "impl_factory.h"
+
 #include "utils/log.h"
 
 namespace OHOS {
@@ -22,22 +24,19 @@ namespace Rosen {
 namespace Drawing {
 Vertices::Vertices() noexcept : verticesImplPtr_(ImplFactory::CreateVerticesImpl()) {}
 
-Vertices::Vertices(std::shared_ptr<VerticesImpl> vertices) noexcept
-    : verticesImplPtr_(vertices) {}
+Vertices::Vertices(std::shared_ptr<VerticesImpl> vertices) noexcept : verticesImplPtr_(vertices) {}
 
-bool Vertices::MakeCopy(VertexMode mode,
-    int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[],
-    int indexCount, const uint16_t indices[])
+bool Vertices::MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+    const ColorQuad colors[], int indexCount, const uint16_t indices[])
 {
     if (verticesImplPtr_ == nullptr) {
         return false;
     }
-    return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors,
-        indexCount, indices);
+    return verticesImplPtr_->MakeCopy(mode, vertexCount, positions, texs, colors, indexCount, indices);
 }
 
-bool Vertices::MakeCopy(VertexMode mode,
-    int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[])
+bool Vertices::MakeCopy(
+    VertexMode mode, int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[])
 {
     if (verticesImplPtr_ == nullptr) {
         return false;

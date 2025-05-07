@@ -32,6 +32,6 @@ public:
     void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
     void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

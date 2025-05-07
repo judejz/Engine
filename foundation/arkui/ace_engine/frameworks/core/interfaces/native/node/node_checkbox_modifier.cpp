@@ -30,46 +30,44 @@ const int32_t ERROR_INT_CODE = -1;
 
 void SetSelect(ArkUINodeHandle node, ArkUI_Bool isSelected)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelect(frameNode, static_cast<bool>(isSelected));
 }
 
 void SetSelectedColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelectedColor(frameNode, Color(color));
 }
 
 void SetUnSelectedColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetUnSelectedColor(frameNode, Color(color));
 }
 
 void SetCheckboxWidth(ArkUINodeHandle node, float value, int unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension width =
-        Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension width = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
     CheckBoxModelNG::SetWidth(frameNode, width);
 }
 
 void SetCheckboxHeight(ArkUINodeHandle node, float value, int unit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension height =
-        Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension height = Dimension(static_cast<double>(value), static_cast<OHOS::Ace::DimensionUnit>(unit));
     CheckBoxModelNG::SetHeight(frameNode, height);
 }
 
 void SetMark(ArkUINodeHandle node, uint32_t color, float sizeValue, int sizeUnit, float widthValue, int widthUnit)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckMarkColor(frameNode, Color(color));
 
@@ -91,10 +89,10 @@ void SetCheckboxPadding(ArkUINodeHandle node, const float* values, const int* un
     CalcLength rightDimen;
     CalcLength bottomDimen;
     CalcLength leftDimen;
-    topDimen = CalcLength(values[0], static_cast<DimensionUnit>(units[0])); // 0: top Dimension
-    rightDimen = CalcLength(values[1], static_cast<DimensionUnit>(units[1])); // 1: right Dimension
+    topDimen = CalcLength(values[0], static_cast<DimensionUnit>(units[0]));    // 0: top Dimension
+    rightDimen = CalcLength(values[1], static_cast<DimensionUnit>(units[1]));  // 1: right Dimension
     bottomDimen = CalcLength(values[2], static_cast<DimensionUnit>(units[2])); // 2: bottom Dimension
-    leftDimen = CalcLength(values[3], static_cast<DimensionUnit>(units[3])); // 3: left Dimension
+    leftDimen = CalcLength(values[3], static_cast<DimensionUnit>(units[3]));   // 3: left Dimension
     NG::PaddingProperty padding;
     padding.top = std::optional<CalcLength>(topDimen);
     padding.bottom = std::optional<CalcLength>(bottomDimen);
@@ -143,14 +141,14 @@ void ResetCheckboxResponseRegion(ArkUINodeHandle node) {}
 
 void ResetSelect(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelect(frameNode, false);
 }
 
 void ResetSelectedColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
 
     auto pipelineContext = frameNode->GetContext();
@@ -161,7 +159,7 @@ void ResetSelectedColor(ArkUINodeHandle node)
 
 void ResetUnSelectedColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = frameNode->GetContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -171,7 +169,7 @@ void ResetUnSelectedColor(ArkUINodeHandle node)
 
 void ResetCheckboxWidth(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = frameNode->GetContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -185,7 +183,7 @@ void ResetCheckboxWidth(ArkUINodeHandle node)
 
 void ResetCheckboxHeight(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = frameNode->GetContext();
     CHECK_NULL_VOID(pipelineContext);
@@ -200,101 +198,120 @@ void ResetCheckboxHeight(ArkUINodeHandle node)
 
 void ResetMark(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto pipelineContext = frameNode->GetContext();
     CHECK_NULL_VOID(pipelineContext);
     auto checkBoxTheme = pipelineContext->GetTheme<CheckboxTheme>();
 
     CheckBoxModelNG::SetCheckMarkColor(frameNode, checkBoxTheme->GetPointColor());
-    CheckBoxModelNG::SetCheckMarkSize(
-        frameNode, Dimension(CHECK_BOX_MARK_SIZE_INVALID_VALUE));
+    CheckBoxModelNG::SetCheckMarkSize(frameNode, Dimension(CHECK_BOX_MARK_SIZE_INVALID_VALUE));
     CheckBoxModelNG::SetCheckMarkWidth(frameNode, checkBoxTheme->GetCheckStroke());
 }
 
 void SetCheckboxShape(ArkUINodeHandle node, ArkUI_Int32 value)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckboxStyle(frameNode, static_cast<CheckBoxStyle>(value));
 }
 
 void ResetCheckboxShape(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckboxStyle(frameNode, CheckBoxStyle::CIRCULAR_STYLE);
 }
 
 ArkUI_Bool GetSelect(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(CheckBoxModelNG::GetSelect(frameNode));
 }
 
 ArkUI_Uint32 GetSelectedColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetSelectedColor(frameNode).GetValue();
 }
 
 ArkUI_Uint32 GetUnSelectedColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetUnSelectedColor(frameNode).GetValue();
 }
 
 ArkUI_Uint32 GetCheckMarkColor(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetCheckMarkColor(frameNode).GetValue();
 }
 
 ArkUI_Float64 GetCheckMarkSize(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return CheckBoxModelNG::GetCheckMarkSize(frameNode).Value();
 }
 
 ArkUI_Float64 GetCheckMarkWidth(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return CheckBoxModelNG::GetCheckMarkWidth(frameNode).Value();
 }
 
 ArkUI_Int32 GetCheckboxShape(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Int32>(CheckBoxModelNG::GetCheckboxStyle(frameNode));
 }
 
 namespace NodeModifier {
-const ArkUICheckboxModifier *GetCheckboxModifier()
+const ArkUICheckboxModifier* GetCheckboxModifier()
 {
-    static const ArkUICheckboxModifier modifier = { SetSelect, SetSelectedColor,
-        SetUnSelectedColor, SetCheckboxWidth, SetCheckboxHeight, SetMark,  SetCheckboxPadding,
-        SetCheckboxResponseRegion, ResetSelect, ResetSelectedColor,
-        ResetUnSelectedColor, ResetCheckboxWidth, ResetCheckboxHeight, ResetMark, SetCheckboxShape,
-        ResetCheckboxShape, ResetCheckboxPadding, ResetCheckboxResponseRegion,
-        GetSelect, GetSelectedColor, GetUnSelectedColor, GetCheckMarkColor, GetCheckMarkSize, GetCheckMarkWidth,
-        GetCheckboxShape };
+    static const ArkUICheckboxModifier modifier = { SetSelect, SetSelectedColor, SetUnSelectedColor, SetCheckboxWidth,
+        SetCheckboxHeight, SetMark, SetCheckboxPadding, SetCheckboxResponseRegion, ResetSelect, ResetSelectedColor,
+        ResetUnSelectedColor, ResetCheckboxWidth, ResetCheckboxHeight, ResetMark, SetCheckboxShape, ResetCheckboxShape,
+        ResetCheckboxPadding, ResetCheckboxResponseRegion, GetSelect, GetSelectedColor, GetUnSelectedColor,
+        GetCheckMarkColor, GetCheckMarkSize, GetCheckMarkWidth, GetCheckboxShape };
     return &modifier;
 }
 
 const CJUICheckboxModifier* GetCJUICheckboxModifier()
 {
-    static const CJUICheckboxModifier modifier = { SetSelect, SetSelectedColor, SetUnSelectedColor, SetCheckboxWidth,
-        SetCheckboxHeight, SetMark, SetCheckboxPadding, SetCheckboxResponseRegion, ResetSelect, ResetSelectedColor,
-        ResetUnSelectedColor, ResetCheckboxWidth, ResetCheckboxHeight, ResetMark, SetCheckboxShape, ResetCheckboxShape,
-        ResetCheckboxPadding, ResetCheckboxResponseRegion, GetSelect, GetSelectedColor, GetUnSelectedColor,
-        GetCheckMarkColor, GetCheckMarkSize, GetCheckMarkWidth, GetCheckboxShape, };
+    static const CJUICheckboxModifier modifier = {
+        SetSelect,
+        SetSelectedColor,
+        SetUnSelectedColor,
+        SetCheckboxWidth,
+        SetCheckboxHeight,
+        SetMark,
+        SetCheckboxPadding,
+        SetCheckboxResponseRegion,
+        ResetSelect,
+        ResetSelectedColor,
+        ResetUnSelectedColor,
+        ResetCheckboxWidth,
+        ResetCheckboxHeight,
+        ResetMark,
+        SetCheckboxShape,
+        ResetCheckboxShape,
+        ResetCheckboxPadding,
+        ResetCheckboxResponseRegion,
+        GetSelect,
+        GetSelectedColor,
+        GetUnSelectedColor,
+        GetCheckMarkColor,
+        GetCheckMarkSize,
+        GetCheckMarkWidth,
+        GetCheckboxShape,
+    };
     return &modifier;
 }
 

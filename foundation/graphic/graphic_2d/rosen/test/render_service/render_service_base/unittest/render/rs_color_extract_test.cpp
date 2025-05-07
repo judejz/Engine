@@ -48,14 +48,14 @@ void RSColorExtractTest::TearDown()
  */
 HWTEST_F(RSColorExtractTest, testInterface, TestSize.Level1)
 {
-    Drawing::ImageInfo imageInfo(1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN,
-        Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
+    Drawing::ImageInfo imageInfo(
+        1, 1, Drawing::ColorType::COLORTYPE_UNKNOWN, Drawing::AlphaType::ALPHATYPE_UNKNOWN, nullptr);
     int addr = 1;
     size_t rowBytes = 1;
     auto pixelmap = std::make_shared<Drawing::Pixmap>(imageInfo, &addr, rowBytes);
     auto colorExtract = std::make_shared<RSColorExtract>(pixelmap);
 
-    double coordinates[4] = {1.f, 1.f, 1.f, 1.f};
+    double coordinates[4] = { 1.f, 1.f, 1.f, 1.f };
     auto ohterColorExtract = std::make_shared<RSColorExtract>(pixelmap, coordinates);
 
     auto nullColorExtract1 = std::make_shared<RSColorExtract>(nullptr);

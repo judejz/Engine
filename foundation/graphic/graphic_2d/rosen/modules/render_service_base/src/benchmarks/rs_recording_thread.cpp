@@ -16,10 +16,12 @@
 #include "benchmarks/rs_recording_thread.h"
 
 #include <thread>
-#include "common/rs_thread_handler.h"
-#include "platform/common/rs_system_properties.h"
-#include "platform/common/rs_log.h"
+
 #include "rs_trace.h"
+
+#include "common/rs_thread_handler.h"
+#include "platform/common/rs_log.h"
+#include "platform/common/rs_system_properties.h"
 #include "transaction/rs_marshalling_helper.h"
 #ifdef RS_ENABLE_VK
 #include "platform/ohos/backend/rs_vulkan_context.h"
@@ -29,12 +31,10 @@ namespace OHOS::Rosen {
 RSRecordingThread::~RSRecordingThread()
 {
     RS_LOGI("RSRecordingThread::~RSRecordingThread()");
-    PostTask([this]() {
-        DestroyShareEglContext();
-    });
+    PostTask([this]() { DestroyShareEglContext(); });
 }
 
-RSRecordingThread &RSRecordingThread::Instance(RenderContext* context)
+RSRecordingThread& RSRecordingThread::Instance(RenderContext* context)
 {
     static RSRecordingThread instance(context);
     return instance;
@@ -44,9 +44,7 @@ void RSRecordingThread::Start()
 {
     runner_ = AppExecFwk::EventRunner::Create("RSRecordingThread");
     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
-    PostTask([this]() {
-        grContext_ = CreateShareGrContext();
-    });
+    PostTask([this]() { grContext_ = CreateShareGrContext(); });
 }
 
 std::shared_ptr<Drawing::GPUContext> RSRecordingThread::CreateShareGrContext()
@@ -126,7 +124,7 @@ bool RSRecordingThread::IsIdle()
     return handler_ && handler_->IsIdle();
 }
 
-void RSRecordingThread::PostTask(const std::function<void()> &task)
+void RSRecordingThread::PostTask(const std::function<void()>& task)
 {
     if (handler_) {
         handler_->PostTask(task, AppExecFwk::EventQueue::Priority::IMMEDIATE);
@@ -140,7 +138,7 @@ bool RSRecordingThread::CheckAndRecording()
     }
     RSTaskMessage::RSTask task = [this]() {
         std::string line = "RSRecordingThread::CheckAndRecording curDumpFrame = " + std::to_string(curDumpFrame_) +
-            ", dumpFrameNum = " + std::to_string(dumpFrameNum_);
+                           ", dumpFrameNum = " + std::to_string(dumpFrameNum_);
         RS_LOGD("%{public}s", line.c_str());
         mode_ = RecordingMode(RSSystemProperties::GetRecordingEnabled());
         // init curDumpFrame
@@ -186,7 +184,7 @@ void RSRecordingThread::FinishRecordingOneFrameTask(RecordingMode modeSubThread)
 void RSRecordingThread::FinishRecordingOneFrame()
 {
     std::string line = "RSRecordingThread::FinishRecordingOneFrame curDumpFrame = " + std::to_string(curDumpFrame_) +
-        ", dumpFrameNum = " + std::to_string(dumpFrameNum_);
+                       ", dumpFrameNum = " + std::to_string(dumpFrameNum_);
     RS_LOGD("%{public}s", line.c_str());
     RS_TRACE_NAME(line);
     if (curDumpFrame_ < dumpFrameNum_) {
@@ -197,9 +195,7 @@ void RSRecordingThread::FinishRecordingOneFrame()
     mode_ = RecordingMode::STOP_RECORDING;
 #ifdef RS_ENABLE_GL
     if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-        RSTaskMessage::RSTask task = [this, modeSubThread]() {
-            FinishRecordingOneFrameTask(modeSubThread);
-        };
+        RSTaskMessage::RSTask task = [this, modeSubThread]() { FinishRecordingOneFrameTask(modeSubThread); };
         PostTask(task);
     } else {
         FinishRecordingOneFrameTask(modeSubThread);
@@ -228,4 +224,4 @@ void RSRecordingThread::RecordingToFile(const std::shared_ptr<Drawing::DrawCmdLi
 
     FinishRecordingOneFrame();
 }
-}
+} // namespace OHOS::Rosen

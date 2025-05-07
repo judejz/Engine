@@ -25,7 +25,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace OHOS::EventFwk;
-constexpr const char* UID = "uid";
+constexpr const char *UID = "uid";
 NetStatsListener::StatsCallback onUidRemove = [](const Want &want) {
     uint32_t uid = want.GetIntParam(UID, 0);
     auto handler = std::make_unique<NetStatsDataHandler>();

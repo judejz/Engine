@@ -14,59 +14,50 @@
  */
 #include "auto_launch_callback.h"
 
-#include <algorithm>
 #include "distributeddb_log_print.h"
+#include <algorithm>
 
 using namespace DistributedDB;
 using namespace std;
 
 #ifdef RELEASE_MODE_V2
-void AutoLaunchCallback::AutoLaunchNotifier(const std::string &userId, const std::string &appId,
-    const std::string &storeId, AutoLaunchStatus status)
-{
-    MST_LOG("The db: %s,%s,%s is set to sync by closed status and comes some data changes now.", userId.c_str(),
-        appId.c_str(), storeId.c_str());
-    this->realStatus_ = status;
+void AutoLaunchCallback::AutoLaunchNotifier(const std::string &userId,
+                                            const std::string &appId,
+                                            const std::string &storeId,
+                                            AutoLaunchStatus status) {
+  MST_LOG("The db: %s,%s,%s is set to sync by closed status and comes some "
+          "data changes now.",
+          userId.c_str(), appId.c_str(), storeId.c_str());
+  this->realStatus_ = status;
 }
 
-int AutoLaunchCallback::GetStatus()
-{
-    return realStatus_;
-}
+int AutoLaunchCallback::GetStatus() { return realStatus_; }
 
-void AutoLaunchCallback::Clear()
-{
-    this->realStatus_ = 0;
-}
+void AutoLaunchCallback::Clear() { this->realStatus_ = 0; }
 
 #ifdef RELEASE_MODE_V3
-bool AutoLaunchCallback::AutoLaunchRequestNotifier(const std::string &identifier, AutoLaunchParam &param)
-{
-    auto iter = find(hashIdentities_.begin(), hashIdentities_.end(), identifier);
-    if (iter != hashIdentities_.end()) {
-        param.userId = autoLaunchParam_.userId;
-        param.appId = autoLaunchParam_.appId;
-        param.storeId = autoLaunchParam_.storeId;
-        param.option = autoLaunchParam_.option;
-        param.notifier = autoLaunchParam_.notifier;
-        return true;
-    }
-    return false;
+bool AutoLaunchCallback::AutoLaunchRequestNotifier(
+    const std::string &identifier, AutoLaunchParam &param) {
+  auto iter = find(hashIdentities_.begin(), hashIdentities_.end(), identifier);
+  if (iter != hashIdentities_.end()) {
+    param.userId = autoLaunchParam_.userId;
+    param.appId = autoLaunchParam_.appId;
+    param.storeId = autoLaunchParam_.storeId;
+    param.option = autoLaunchParam_.option;
+    param.notifier = autoLaunchParam_.notifier;
+    return true;
+  }
+  return false;
 }
 
-void AutoLaunchCallback::AddHashIdentity(const string &hashIdentity)
-{
-    hashIdentities_.push_back(hashIdentity);
+void AutoLaunchCallback::AddHashIdentity(const string &hashIdentity) {
+  hashIdentities_.push_back(hashIdentity);
 }
 
-void AutoLaunchCallback::ClearHashIdentities()
-{
-    hashIdentities_.clear();
-}
+void AutoLaunchCallback::ClearHashIdentities() { hashIdentities_.clear(); }
 
-void AutoLaunchCallback::SetAutoLaunchParam(AutoLaunchParam &autoLaunchParam)
-{
-    autoLaunchParam_ = autoLaunchParam;
+void AutoLaunchCallback::SetAutoLaunchParam(AutoLaunchParam &autoLaunchParam) {
+  autoLaunchParam_ = autoLaunchParam;
 }
 #endif // end of RELEASE_MODE_V3
 #endif // end of RELEASE_MODE_V2

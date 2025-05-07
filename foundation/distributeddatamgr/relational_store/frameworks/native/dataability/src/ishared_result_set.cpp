@@ -16,14 +16,14 @@
 #include "ishared_result_set.h"
 
 namespace OHOS::NativeRdb {
-std::shared_ptr<AbsSharedResultSet> ISharedResultSet::ReadFromParcel(MessageParcel &parcel)
-{
-    return consumerCreator_(parcel);
+std::shared_ptr<AbsSharedResultSet>
+ISharedResultSet::ReadFromParcel(MessageParcel &parcel) {
+  return consumerCreator_(parcel);
 }
 
-sptr<ISharedResultSet> ISharedResultSet::WriteToParcel(std::shared_ptr<AbsSharedResultSet> resultSet,
-    MessageParcel &parcel)
-{
-    return providerCreator_(std::move(resultSet), parcel);
+sptr<ISharedResultSet>
+ISharedResultSet::WriteToParcel(std::shared_ptr<AbsSharedResultSet> resultSet,
+                                MessageParcel &parcel) {
+  return providerCreator_(std::move(resultSet), parcel);
 }
 } // namespace OHOS::NativeRdb

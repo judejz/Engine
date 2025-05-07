@@ -20,102 +20,100 @@
 #include "single_ver_natural_store.h"
 
 namespace DistributedDB {
-SingleVerNaturalStoreConnection::SingleVerNaturalStoreConnection(SyncAbleKvDB *kvDB) : SyncAbleKvDBConnection(kvDB)
-{
+SingleVerNaturalStoreConnection::SingleVerNaturalStoreConnection(
+    SyncAbleKvDB *kvDB)
+    : SyncAbleKvDBConnection(kvDB) {}
+
+SingleVerNaturalStoreConnection::~SingleVerNaturalStoreConnection() {}
+
+int SingleVerNaturalStoreConnection::Put(const IOption &option, const Key &key,
+                                         const Value &value) {
+  std::vector<Entry> entries;
+  Entry entry{key, value};
+  entries.emplace_back(std::move(entry));
+
+  return PutBatch(option, entries);
 }
 
-SingleVerNaturalStoreConnection::~SingleVerNaturalStoreConnection()
-{
+int SingleVerNaturalStoreConnection::PutBatch(
+    const IOption &option, const std::vector<Entry> &entries) {
+  LOGD("[PutBatch] entries size is : %zu, dataType : %d", entries.size(),
+       option.dataType);
+  if (option.dataType != IOption::SYNC_DATA) {
+    return -E_NOT_SUPPORT;
+  }
+  int errCode = CheckSyncEntriesValid(entries);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+  return PutBatchInner(option, entries);
 }
 
-int SingleVerNaturalStoreConnection::Put(const IOption &option, const Key &key, const Value &value)
-{
-    std::vector<Entry> entries;
-    Entry entry{key, value};
-    entries.emplace_back(std::move(entry));
-
-    return PutBatch(option, entries);
+bool SingleVerNaturalStoreConnection::IsExtendedCacheDBMode() const {
+  return false;
 }
 
-int SingleVerNaturalStoreConnection::PutBatch(const IOption &option, const std::vector<Entry> &entries)
-{
-    LOGD("[PutBatch] entries size is : %zu, dataType : %d", entries.size(), option.dataType);
-    if (option.dataType != IOption::SYNC_DATA) {
-        return -E_NOT_SUPPORT;
+bool SingleVerNaturalStoreConnection::CheckAndGetEntryLen(
+    const std::vector<Entry> &entries, uint32_t limit,
+    uint32_t &entryLen) const {
+  uint32_t len = 0;
+  for (const auto &entry : entries) {
+    len += (entry.key.size() + entry.value.size());
+    if (len > limit) {
+      return false; // stop calculate key len when it excced limit.
     }
-    int errCode = CheckSyncEntriesValid(entries);
-    if (errCode != E_OK) {
-        return errCode;
+  }
+  entryLen = len;
+  return true;
+}
+
+bool SingleVerNaturalStoreConnection::CheckAndGetKeyLen(
+    const std::vector<Key> &keys, const uint32_t limit,
+    uint32_t &keyLen) const {
+  uint32_t len = 0;
+  for (const auto &key : keys) {
+    len += key.size();
+    if (len > limit) {
+      return false; // stop calculate key len when it excced limit.
     }
-    return PutBatchInner(option, entries);
+  }
+  keyLen = len;
+  return true;
 }
 
-bool SingleVerNaturalStoreConnection::IsExtendedCacheDBMode() const
-{
-    return false;
+int SingleVerNaturalStoreConnection::CheckSyncEntriesValid(
+    const std::vector<Entry> &entries) const {
+  return E_OK;
 }
 
-bool SingleVerNaturalStoreConnection::CheckAndGetEntryLen(const std::vector<Entry> &entries, uint32_t limit,
-    uint32_t &entryLen) const
-{
-    uint32_t len = 0;
-    for (const auto &entry : entries) {
-        len += (entry.key.size() + entry.value.size());
-        if (len > limit) {
-            return false; // stop calculate key len when it excced limit.
-        }
-    }
-    entryLen = len;
-    return true;
+int SingleVerNaturalStoreConnection::CheckWritePermission() const {
+  return E_OK;
 }
 
-bool SingleVerNaturalStoreConnection::CheckAndGetKeyLen(const std::vector<Key> &keys, const uint32_t limit,
-    uint32_t &keyLen) const
-{
-    uint32_t len = 0;
-    for (const auto &key : keys) {
-        len += key.size();
-        if (len > limit) {
-            return false; // stop calculate key len when it excced limit.
-        }
-    }
-    keyLen = len;
-    return true;
+int SingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key,
+                                         Value &value) const {
+  return E_OK;
 }
 
-int SingleVerNaturalStoreConnection::CheckSyncEntriesValid(const std::vector<Entry> &entries) const
-{
-    return E_OK;
+int SingleVerNaturalStoreConnection::Delete(const IOption &option,
+                                            const Key &key) {
+  std::vector<Key> keys;
+  keys.push_back(key);
+
+  return DeleteBatch(option, keys);
 }
 
-int SingleVerNaturalStoreConnection::CheckWritePermission() const
-{
-    return E_OK;
-}
-
-int SingleVerNaturalStoreConnection::Get(const IOption &option, const Key &key, Value &value) const
-{
-    return E_OK;
-}
-
-int SingleVerNaturalStoreConnection::Delete(const IOption &option, const Key &key)
-{
-    std::vector<Key> keys;
-    keys.push_back(key);
-
-    return DeleteBatch(option, keys);
-}
-
-int SingleVerNaturalStoreConnection::DeleteBatch(const IOption &option, const std::vector<Key> &keys)
-{
-    LOGD("[DeleteBatch] keys size is : %zu, dataType : %d", keys.size(), option.dataType);
-    if (option.dataType != IOption::SYNC_DATA) {
-        return -E_NOT_SUPPORT;
-    }
-    int errCode = CheckSyncKeysValid(keys);
-    if (errCode != E_OK) {
-        return errCode;
-    }
-    return DeleteBatchInner(option, keys);
+int SingleVerNaturalStoreConnection::DeleteBatch(const IOption &option,
+                                                 const std::vector<Key> &keys) {
+  LOGD("[DeleteBatch] keys size is : %zu, dataType : %d", keys.size(),
+       option.dataType);
+  if (option.dataType != IOption::SYNC_DATA) {
+    return -E_NOT_SUPPORT;
+  }
+  int errCode = CheckSyncKeysValid(keys);
+  if (errCode != E_OK) {
+    return errCode;
+  }
+  return DeleteBatchInner(option, keys);
 }
 } // namespace DistributedDB

@@ -164,7 +164,7 @@ std::pair<float, float> DotIndicatorModifier::GetTouchBottomCenterX(ContentPrope
         leftCenterX = contentProperty.vectorBlackPointCenterX[0] - radius;
         rightCenterX = contentProperty.vectorBlackPointCenterX[0] + radius;
     } else if ((animationState_ == TouchBottomAnimationStage::STAGE_EXPAND_TO_LONG_POINT && isLeftTouchBottom) ||
-        (animationState_ == TouchBottomAnimationStage::STAGE_SHRINKT_TO_BLACK_POINT && isRightTouchBottom)) {
+               (animationState_ == TouchBottomAnimationStage::STAGE_SHRINKT_TO_BLACK_POINT && isRightTouchBottom)) {
         leftCenterX = contentProperty.vectorBlackPointCenterX[totalCount - 1] - radius;
         rightCenterX = contentProperty.vectorBlackPointCenterX[totalCount - 1] + radius;
     }
@@ -185,8 +185,8 @@ void DotIndicatorModifier::PaintContent(DrawingContext& context, ContentProperty
             PaintUnselectedIndicator(canvas, center, itemHalfSizes, false, LinearColor(unselectedColor_->Get()));
         } else {
             selectedCenter = center;
-            PaintUnselectedIndicator(canvas, center, itemHalfSizes, isCustomSize_,
-                LinearColor(unselectedColor_->Get()));
+            PaintUnselectedIndicator(
+                canvas, center, itemHalfSizes, isCustomSize_, LinearColor(unselectedColor_->Get()));
         }
     }
 
@@ -198,8 +198,8 @@ void DotIndicatorModifier::PaintContent(DrawingContext& context, ContentProperty
     OffsetF centerDilateDistance = centerDistance * contentProperty.longPointDilateRatio;
     leftCenter -= (centerDilateDistance - centerDistance) * 0.5;
     rightCenter += (centerDilateDistance - centerDistance) * 0.5;
-    PaintSelectedIndicator(canvas, leftCenter, rightCenter,
-        contentProperty.itemHalfSizes * contentProperty.longPointDilateRatio);
+    PaintSelectedIndicator(
+        canvas, leftCenter, rightCenter, contentProperty.itemHalfSizes * contentProperty.longPointDilateRatio);
 
     bool isLeftTouchBottom = (currentIndex_ == static_cast<int32_t>(totalCount) - 1);
     bool isRightTouchBottom = (currentIndex_ == 0);
@@ -265,8 +265,8 @@ void DotIndicatorModifier::PaintUnselectedIndicator(RSCanvas& canvas, const Offs
     canvas.DetachBrush();
 }
 
-void DotIndicatorModifier::PaintSelectedIndicator(RSCanvas& canvas, const OffsetF& leftCenter,
-    const OffsetF& rightCenter, const LinearVector<float>& itemHalfSizes)
+void DotIndicatorModifier::PaintSelectedIndicator(
+    RSCanvas& canvas, const OffsetF& leftCenter, const OffsetF& rightCenter, const LinearVector<float>& itemHalfSizes)
 {
     RSBrush brush;
     brush.SetAntiAlias(true);
@@ -321,9 +321,9 @@ void DotIndicatorModifier::PaintMask(DrawingContext& context)
     canvas.DrawRect({ startPt.GetX(), startPt.GetY(), endPt.GetX(), endPt.GetY() });
 }
 
-void DotIndicatorModifier::UpdateShrinkPaintProperty(
-    const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateShrinkPaintProperty(const OffsetF& margin,
+    const LinearVector<float>& normalItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
+    const std::pair<float, float>& longPointCenterX)
 {
     indicatorMargin_->Set(margin);
     indicatorPadding_->Set(static_cast<float>(INDICATOR_PADDING_DEFAULT.ConvertToPx()));
@@ -342,9 +342,8 @@ void DotIndicatorModifier::UpdateShrinkPaintProperty(
     backgroundHeightDilateRatio_->Set(1.0f);
 }
 
-void DotIndicatorModifier::UpdateDilatePaintProperty(
-    const LinearVector<float>& hoverItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
-    const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateDilatePaintProperty(const LinearVector<float>& hoverItemHalfSizes,
+    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
 {
     indicatorMargin_->Set({ 0, 0 });
     indicatorPadding_->Set(static_cast<float>(INDICATOR_PADDING_HOVER.ConvertToPx()));
@@ -364,21 +363,19 @@ void DotIndicatorModifier::UpdateBackgroundColor(const Color& backgroundColor)
     backgroundColor_->Set(LinearColor(backgroundColor));
 }
 
-void DotIndicatorModifier::UpdateNormalPaintProperty(
-    const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateNormalPaintProperty(const OffsetF& margin,
+    const LinearVector<float>& normalItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
+    const std::pair<float, float>& longPointCenterX)
 {
     auto swiperTheme = GetSwiperIndicatorTheme();
     CHECK_NULL_VOID(swiperTheme);
-    auto backgroundColor = indicatorMask_ ?
-        swiperTheme->GetPressedColor() :
-        swiperTheme->GetHoverColor().ChangeOpacity(0);
+    auto backgroundColor =
+        indicatorMask_ ? swiperTheme->GetPressedColor() : swiperTheme->GetHoverColor().ChangeOpacity(0);
     UpdateShrinkPaintProperty(margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
     UpdateBackgroundColor(backgroundColor);
 }
 
-void DotIndicatorModifier::UpdateHoverPaintProperty(
-    const LinearVector<float>& hoverItemHalfSizes,
+void DotIndicatorModifier::UpdateHoverPaintProperty(const LinearVector<float>& hoverItemHalfSizes,
     const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
 {
     auto swiperTheme = GetSwiperIndicatorTheme();
@@ -388,8 +385,7 @@ void DotIndicatorModifier::UpdateHoverPaintProperty(
     UpdateBackgroundColor(backgroundColor);
 }
 
-void DotIndicatorModifier::UpdatePressPaintProperty(
-    const LinearVector<float>& hoverItemHalfSizes,
+void DotIndicatorModifier::UpdatePressPaintProperty(const LinearVector<float>& hoverItemHalfSizes,
     const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
 {
     auto swiperTheme = GetSwiperIndicatorTheme();
@@ -399,70 +395,68 @@ void DotIndicatorModifier::UpdatePressPaintProperty(
     UpdateBackgroundColor(backgroundColor);
 }
 
-void DotIndicatorModifier::UpdateNormalToHoverPaintProperty(
-    const LinearVector<float>& hoverItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
-    const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateNormalToHoverPaintProperty(const LinearVector<float>& hoverItemHalfSizes,
+    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
 {
     AnimationOption option;
     option.SetDuration(COMPONENT_DILATE_ANIMATION_DURATION);
     option.SetCurve(Curves::SHARP);
     longPointLeftAnimEnd_ = true;
     longPointRightAnimEnd_ = true;
-    AnimationUtils::Animate(option, [weak = WeakClaim(this), hoverItemHalfSizes, vectorBlackPointCenterX,
-        longPointCenterX]() {
-        auto modifier = weak.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->UpdateHoverPaintProperty(hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
-    });
+    AnimationUtils::Animate(
+        option, [weak = WeakClaim(this), hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX]() {
+            auto modifier = weak.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            modifier->UpdateHoverPaintProperty(hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
+        });
 }
 
-void DotIndicatorModifier::UpdateHoverToNormalPaintProperty(
-    const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateHoverToNormalPaintProperty(const OffsetF& margin,
+    const LinearVector<float>& normalItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
+    const std::pair<float, float>& longPointCenterX)
 {
     AnimationOption option;
     option.SetDuration(COMPONENT_SHRINK_ANIMATION_DURATION);
     option.SetCurve(Curves::SHARP);
     longPointLeftAnimEnd_ = true;
     longPointRightAnimEnd_ = true;
-    AnimationUtils::Animate(option, [weak = WeakClaim(this), margin, normalItemHalfSizes, vectorBlackPointCenterX,
-        longPointCenterX]() {
-        auto modifier = weak.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->UpdateNormalPaintProperty(margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
-    });
+    AnimationUtils::Animate(
+        option, [weak = WeakClaim(this), margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX]() {
+            auto modifier = weak.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            modifier->UpdateNormalPaintProperty(margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
+        });
 }
 
-void DotIndicatorModifier::UpdateNormalToPressPaintProperty(
-    const LinearVector<float>& hoverItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
-    const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdateNormalToPressPaintProperty(const LinearVector<float>& hoverItemHalfSizes,
+    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
 {
     AnimationOption option;
     option.SetDuration(COMPONENT_DILATE_ANIMATION_DURATION);
     option.SetCurve(Curves::SHARP);
     longPointLeftAnimEnd_ = true;
     longPointRightAnimEnd_ = true;
-    AnimationUtils::Animate(option, [weak = WeakClaim(this), hoverItemHalfSizes, vectorBlackPointCenterX,
-        longPointCenterX]() {
-        auto modifier = weak.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->UpdatePressPaintProperty(hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
-    });
+    AnimationUtils::Animate(
+        option, [weak = WeakClaim(this), hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX]() {
+            auto modifier = weak.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            modifier->UpdatePressPaintProperty(hoverItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
+        });
 }
 
-void DotIndicatorModifier::UpdatePressToNormalPaintProperty(
-    const OffsetF& margin, const LinearVector<float>& normalItemHalfSizes,
-    const LinearVector<float>& vectorBlackPointCenterX, const std::pair<float, float>& longPointCenterX)
+void DotIndicatorModifier::UpdatePressToNormalPaintProperty(const OffsetF& margin,
+    const LinearVector<float>& normalItemHalfSizes, const LinearVector<float>& vectorBlackPointCenterX,
+    const std::pair<float, float>& longPointCenterX)
 {
     AnimationOption option;
     option.SetDuration(COMPONENT_SHRINK_ANIMATION_DURATION);
     option.SetCurve(Curves::SHARP);
-    AnimationUtils::Animate(option, [weak = WeakClaim(this), margin, normalItemHalfSizes, vectorBlackPointCenterX,
-        longPointCenterX]() {
-        auto modifier = weak.Upgrade();
-        CHECK_NULL_VOID(modifier);
-        modifier->UpdateNormalPaintProperty(margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
-    });
+    AnimationUtils::Animate(
+        option, [weak = WeakClaim(this), margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX]() {
+            auto modifier = weak.Upgrade();
+            CHECK_NULL_VOID(modifier);
+            modifier->UpdateNormalPaintProperty(margin, normalItemHalfSizes, vectorBlackPointCenterX, longPointCenterX);
+        });
 }
 
 void DotIndicatorModifier::UpdateHoverAndPressConversionPaintProperty()
@@ -541,21 +535,27 @@ void DotIndicatorModifier::UpdateAllPointCenterXAnimation(GestureState gestureSt
         longPointLeftAnimEnd_ = false;
         longPointRightAnimEnd_ = false;
         auto weak = WeakClaim(this);
-        AnimationUtils::StartAnimation(optionLeft, [weak, longPointCenterX]() {
+        AnimationUtils::StartAnimation(
+            optionLeft,
+            [weak, longPointCenterX]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointLeftCenterX_->Set(longPointCenterX.first);
-            }, [weak]() {
+            },
+            [weak]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointLeftAnimEnd_ = true;
             });
 
-        AnimationUtils::StartAnimation(optionRight, [weak, longPointCenterX]() {
+        AnimationUtils::StartAnimation(
+            optionRight,
+            [weak, longPointCenterX]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointRightCenterX_->Set(longPointCenterX.second);
-            }, [weak]() {
+            },
+            [weak]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointRightAnimEnd_ = true;
@@ -619,7 +619,9 @@ void DotIndicatorModifier::PlayOpacityAnimation()
     isTouchBottomLoop_ = true;
     selectedColor_->Set(LinearColor(selectedColor_->Get().BlendOpacity(0.0f)));
     auto weak = WeakClaim(this);
-    AnimationUtils::StartAnimation(optionOpacity, [weak]() {
+    AnimationUtils::StartAnimation(
+        optionOpacity,
+        [weak]() {
             auto modifier = weak.Upgrade();
             CHECK_NULL_VOID(modifier);
             auto color = modifier->selectedColor_->Get();
@@ -627,7 +629,8 @@ void DotIndicatorModifier::PlayOpacityAnimation()
                 LinearColor(Color::FromARGB(TARGET_ALPHA, color.GetRed(), color.GetGreen(), color.GetBlue()));
             modifier->selectedColor_->Set(targetColor);
             modifier->touchBottomPointColor_->Set(LinearColor(modifier->touchBottomPointColor_->Get().BlendOpacity(0)));
-        }, [weak]() {
+        },
+        [weak]() {
             auto modifier = weak.Upgrade();
             CHECK_NULL_VOID(modifier);
             modifier->touchBottomPointColor_->Set(LinearColor(modifier->unselectedColor_->Get()));
@@ -685,18 +688,21 @@ void DotIndicatorModifier::PlayTouchBottomAnimation(const std::vector<std::pair<
             modifier->longPointRightCenterX_->Set(vectorBlackPointCenterX[0]);
         }
 
-        AnimationUtils::StartAnimation(optionBottom, [weak, longPointCenterX]() {
-            auto modifier = weak.Upgrade();
-            CHECK_NULL_VOID(modifier);
-            modifier->longPointLeftCenterX_->Set(longPointCenterX[1].first);
-            modifier->longPointRightCenterX_->Set(longPointCenterX[1].second);
-        }, [weak]() {
-            auto modifier = weak.Upgrade();
-            CHECK_NULL_VOID(modifier);
-            modifier->longPointLeftAnimEnd_ = true;
-            modifier->longPointRightAnimEnd_ = true;
-            modifier->animationState_ = TouchBottomAnimationStage::STAGE_NONE;
-        });
+        AnimationUtils::StartAnimation(
+            optionBottom,
+            [weak, longPointCenterX]() {
+                auto modifier = weak.Upgrade();
+                CHECK_NULL_VOID(modifier);
+                modifier->longPointLeftCenterX_->Set(longPointCenterX[1].first);
+                modifier->longPointRightCenterX_->Set(longPointCenterX[1].second);
+            },
+            [weak]() {
+                auto modifier = weak.Upgrade();
+                CHECK_NULL_VOID(modifier);
+                modifier->longPointLeftAnimEnd_ = true;
+                modifier->longPointRightAnimEnd_ = true;
+                modifier->animationState_ = TouchBottomAnimationStage::STAGE_NONE;
+            });
     };
     if (longPointLeftAnimEnd_ && longPointRightAnimEnd_) {
         longPointLeftAnimEnd_ = false;
@@ -704,12 +710,15 @@ void DotIndicatorModifier::PlayTouchBottomAnimation(const std::vector<std::pair<
         ifNeedFinishCallback_ = true;
         animationState_ = TouchBottomAnimationStage::STAGE_SHRINKT_TO_BLACK_POINT;
         touchBottomPointColor_->Set(LinearColor(selectedColor_->Get()));
-        AnimationUtils::StartAnimation(optionBottom, [weak, longPointCenterX]() {
-            auto modifier = weak.Upgrade();
-            CHECK_NULL_VOID(modifier);
-            modifier->longPointLeftCenterX_->Set(longPointCenterX[0].first);
-            modifier->longPointRightCenterX_->Set(longPointCenterX[0].second);
-        }, bottomFinishCallback);
+        AnimationUtils::StartAnimation(
+            optionBottom,
+            [weak, longPointCenterX]() {
+                auto modifier = weak.Upgrade();
+                CHECK_NULL_VOID(modifier);
+                modifier->longPointLeftCenterX_->Set(longPointCenterX[0].first);
+                modifier->longPointRightCenterX_->Set(longPointCenterX[0].second);
+            },
+            bottomFinishCallback);
     }
 }
 
@@ -765,21 +774,27 @@ void DotIndicatorModifier::PlayLongPointAnimation(const std::vector<std::pair<fl
         longPointLeftAnimEnd_ = false;
         longPointRightAnimEnd_ = false;
         auto weak = WeakClaim(this);
-        AnimationUtils::StartAnimation(optionLeft, [weak, longPointCenterX]() {
+        AnimationUtils::StartAnimation(
+            optionLeft,
+            [weak, longPointCenterX]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointLeftCenterX_->Set(longPointCenterX[0].first);
-            }, [weak]() {
+            },
+            [weak]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointLeftAnimEnd_ = true;
             });
 
-        AnimationUtils::StartAnimation(optionRight, [weak, longPointCenterX]() {
+        AnimationUtils::StartAnimation(
+            optionRight,
+            [weak, longPointCenterX]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointRightCenterX_->Set(longPointCenterX[0].second);
-            }, [weak]() {
+            },
+            [weak]() {
                 auto modifier = weak.Upgrade();
                 CHECK_NULL_VOID(modifier);
                 modifier->longPointRightAnimEnd_ = true;

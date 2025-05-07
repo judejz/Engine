@@ -24,10 +24,8 @@
 
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
-
 #include "image/image.h"
 #include "text/hm_symbol.h"
-
 
 namespace OHOS {
 namespace Media {
@@ -43,7 +41,7 @@ class Data;
 class Image;
 class Bitmap;
 class Typeface;
-}
+} // namespace Drawing
 class RSFilter;
 class RSImage;
 class RSImageBase;
@@ -205,8 +203,8 @@ public:
     static RSB_EXPORT bool Marshalling(Parcel& parcel, const std::shared_ptr<Drawing::Image>& val);
     static RSB_EXPORT bool Unmarshalling(Parcel& parcel, std::shared_ptr<Drawing::Image>& val);
     static RSB_EXPORT bool Unmarshalling(Parcel& parcel, std::shared_ptr<Drawing::Image>& val, void*& imagepixelAddr);
-    static RSB_EXPORT bool UnmarshallingNoLazyGeneratedImage(Parcel& parcel,
-    std::shared_ptr<Drawing::Image>& val, void*& imagepixelAddr);
+    static RSB_EXPORT bool UnmarshallingNoLazyGeneratedImage(
+        Parcel& parcel, std::shared_ptr<Drawing::Image>& val, void*& imagepixelAddr);
     static RSB_EXPORT bool ReadColorSpaceFromParcel(Parcel& parcel, std::shared_ptr<Drawing::ColorSpace>& colorSpace);
 
     // reloaded marshalling & unmarshalling function for types
@@ -409,6 +407,7 @@ public:
     static void BeginNoSharedMem(std::thread::id tid);
     static void EndNoSharedMem();
     static bool GetUseSharedMem(std::thread::id tid);
+
 private:
     static bool WriteToParcel(Parcel& parcel, const void* data, size_t size);
     static const void* ReadFromParcel(Parcel& parcel, size_t size, bool& isMalloc);

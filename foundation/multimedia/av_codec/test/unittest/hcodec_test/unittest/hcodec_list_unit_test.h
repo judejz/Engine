@@ -16,31 +16,31 @@
 #ifndef HCODEC_LIST_UNIT_TEST_H
 #define HCODEC_LIST_UNIT_TEST_H
 
-#include <vector>
-#include <string>
-#include "gtest/gtest.h"
 #include "avcodec_info.h"
+#include "gtest/gtest.h"
+#include <string>
+#include <vector>
 
 namespace OHOS {
 namespace MediaAVCodec {
 class HCodecListUnitTest : public testing::Test {
 public:
-    // SetUpTestCase: Called before all test cases
-    static void SetUpTestCase(void);
-    // TearDownTestCase: Called after all test case
-    static void TearDownTestCase(void);
-    // SetUp: Called before each test cases
-    void SetUp(void);
-    // TearDown: Called after each test cases
-    void TearDown(void);
+  // SetUpTestCase: Called before all test cases
+  static void SetUpTestCase(void);
+  // TearDownTestCase: Called after all test case
+  static void TearDownTestCase(void);
+  // SetUp: Called before each test cases
+  void SetUp(void);
+  // TearDown: Called after each test cases
+  void TearDown(void);
 
-    std::string GetPrintInfo(const Range&);
-    std::string GetPrintInfo(const ImgSize&);
-    std::string GetPrintInfo(const std::vector<int32_t>&);
-    std::string GetPrintInfo(const std::map<int32_t, std::vector<int32_t>>&);
-    std::string GetPrintInfo(const std::map<ImgSize, Range>&);
-    static void CheckRange(const Range& range);
-    static void CheckImgSize(const ImgSize& size);
+  std::string GetPrintInfo(const Range &);
+  std::string GetPrintInfo(const ImgSize &);
+  std::string GetPrintInfo(const std::vector<int32_t> &);
+  std::string GetPrintInfo(const std::map<int32_t, std::vector<int32_t>> &);
+  std::string GetPrintInfo(const std::map<ImgSize, Range> &);
+  static void CheckRange(const Range &range);
+  static void CheckImgSize(const ImgSize &size);
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

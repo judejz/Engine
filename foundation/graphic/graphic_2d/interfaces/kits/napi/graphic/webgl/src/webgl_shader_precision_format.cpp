@@ -97,11 +97,10 @@ napi_value WebGLShaderPrecisionFormat::Constructor(napi_env env, napi_callback_i
 
 bool WebGLShaderPrecisionFormat::Export(napi_env env, napi_value exports)
 {
-    vector<napi_property_descriptor> props = {
-        NVal::DeclareNapiGetter("precision", WebGLShaderPrecisionFormat::GetShaderPrecisionFormatPrecision),
+    vector<napi_property_descriptor> props = { NVal::DeclareNapiGetter("precision",
+                                                   WebGLShaderPrecisionFormat::GetShaderPrecisionFormatPrecision),
         NVal::DeclareNapiGetter("rangeMax", WebGLShaderPrecisionFormat::GetShaderPrecisionFormatRangeMax),
-        NVal::DeclareNapiGetter("rangeMin", WebGLShaderPrecisionFormat::GetShaderPrecisionFormatRangeMin)
-    };
+        NVal::DeclareNapiGetter("rangeMin", WebGLShaderPrecisionFormat::GetShaderPrecisionFormatRangeMin) };
 
     string className = GetClassName();
     bool succ = false;

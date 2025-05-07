@@ -34,8 +34,7 @@ public:
     void SetVisible(VisibleType visible) override;
     void SetVisibility(VisibleType visible) override;
     void SetObscured(const std::vector<ObscuredReasons>& reasons) override;
-    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want,
-        const std::string& formBindingDataStr,
+    int32_t RequestPublishFormWithSnapshot(const AAFwk::Want& want, const std::string& formBindingDataStr,
         std::function<void(int32_t, int64_t&, std::string&)> numCallBack) override;
 };
 } // namespace OHOS::Ace::Framework

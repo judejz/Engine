@@ -20,6 +20,7 @@
 #include <securec.h>
 
 #include "get_object.h"
+
 #include "utils/resource_holder.h"
 
 namespace OHOS {

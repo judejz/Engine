@@ -47,7 +47,8 @@ extern "C" {
  * @brief Provides certificate chain verification APIs for external systems.
  *
  * @param cert Certificate to be verified.
- * @param caCert CA certificate specified by the user. If this parameter is left blank, the preset certificate is used.
+ * @param caCert CA certificate specified by the user. If this parameter is left
+ * blank, the preset certificate is used.
  * @return 0 - success.
  * 2305001 - Unspecified error.
  * 2305002 - Unable to get issuer certificate.
@@ -68,11 +69,14 @@ extern "C" {
  * @since 11
  * @version 1.0
  */
-uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob *cert, const struct NetStack_CertBlob *caCert);
+uint32_t OH_NetStack_CertVerification(const struct NetStack_CertBlob *cert,
+                                      const struct NetStack_CertBlob *caCert);
 
-int32_t OH_NetStack_GetPinSetForHostName(const char *hostname, NetStack_CertificatePinning *pin);
+int32_t OH_NetStack_GetPinSetForHostName(const char *hostname,
+                                         NetStack_CertificatePinning *pin);
 
-int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname, NetStack_Certificates *certs);
+int32_t OH_NetStack_GetCertificatesForHostName(const char *hostname,
+                                               NetStack_Certificates *certs);
 
 void OH_Netstack_DestroyCertificatesContent(NetStack_Certificates *certs);
 

@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
-#include "common/avsharedmemorypool.h"
 #include "buffer/avsharedmemorybase.h"
+#include "common/avsharedmemorypool.h"
+#include <gtest/gtest.h>
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -23,16 +23,16 @@ using namespace OHOS::Media;
 namespace {
 const std::string DUMP_PARAM = "w";
 const std::string DUMP_FILE_NAME = "DumpBufferTest.es";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 class AVSharedMemoryPoolTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {};
-    static void TearDownTestCase(void) {};
-    void SetUp(void) {};
-    void TearDown(void) {};
+  static void SetUpTestCase(void){};
+  static void TearDownTestCase(void){};
+  void SetUp(void){};
+  void TearDown(void){};
 };
 
 /**
@@ -40,14 +40,14 @@ public:
  * @tc.desc: ReleaseMemory
  * @tc.type: FUNC
  */
-HWTEST_F(AVSharedMemoryPoolTest, ReleaseMemory, TestSize.Level1)
-{
-    int32_t size = 0;
-    std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("releaseMemory");
-    AVSharedMemory *memory = nullptr;
-    pool->ReleaseMemory(memory);
-    bool result = pool->DoAcquireMemory(size, &memory);
-    EXPECT_EQ(true, result);
+HWTEST_F(AVSharedMemoryPoolTest, ReleaseMemory, TestSize.Level1) {
+  int32_t size = 0;
+  std::shared_ptr<AVSharedMemoryPool> pool =
+      std::make_shared<AVSharedMemoryPool>("releaseMemory");
+  AVSharedMemory *memory = nullptr;
+  pool->ReleaseMemory(memory);
+  bool result = pool->DoAcquireMemory(size, &memory);
+  EXPECT_EQ(true, result);
 }
 
 /**
@@ -55,13 +55,13 @@ HWTEST_F(AVSharedMemoryPoolTest, ReleaseMemory, TestSize.Level1)
  * @tc.desc: DoAcquireMemory
  * @tc.type: FUNC
  */
-HWTEST_F(AVSharedMemoryPoolTest, DoAcquireMemory, TestSize.Level1)
-{
-    int32_t size = 0;
-    std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("doAcquireMemory");
-    AVSharedMemory *memory = nullptr;
-    bool result = pool->DoAcquireMemory(size, &memory);
-    EXPECT_EQ(true, result);
+HWTEST_F(AVSharedMemoryPoolTest, DoAcquireMemory, TestSize.Level1) {
+  int32_t size = 0;
+  std::shared_ptr<AVSharedMemoryPool> pool =
+      std::make_shared<AVSharedMemoryPool>("doAcquireMemory");
+  AVSharedMemory *memory = nullptr;
+  bool result = pool->DoAcquireMemory(size, &memory);
+  EXPECT_EQ(true, result);
 }
 
 /**
@@ -69,12 +69,12 @@ HWTEST_F(AVSharedMemoryPoolTest, DoAcquireMemory, TestSize.Level1)
  * @tc.desc: CheckSize
  * @tc.type: FUNC
  */
-HWTEST_F(AVSharedMemoryPoolTest, CheckSize, TestSize.Level1)
-{
-    std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("checkSize");
-    EXPECT_EQ(false, pool->CheckSize(-2));
-    EXPECT_EQ(false, pool->CheckSize(1));
-    EXPECT_TRUE(pool->CheckSize(-1));
+HWTEST_F(AVSharedMemoryPoolTest, CheckSize, TestSize.Level1) {
+  std::shared_ptr<AVSharedMemoryPool> pool =
+      std::make_shared<AVSharedMemoryPool>("checkSize");
+  EXPECT_EQ(false, pool->CheckSize(-2));
+  EXPECT_EQ(false, pool->CheckSize(1));
+  EXPECT_TRUE(pool->CheckSize(-1));
 }
 
 /**
@@ -82,17 +82,17 @@ HWTEST_F(AVSharedMemoryPoolTest, CheckSize, TestSize.Level1)
  * @tc.desc: AcquireMemory
  * @tc.type: FUNC
  */
-HWTEST_F(AVSharedMemoryPoolTest, AcquireMemory, TestSize.Level1)
-{
-    int32_t size = 0;
-    bool blocking = true;
-    std::shared_ptr<AVSharedMemoryPool> pool = std::make_shared<AVSharedMemoryPool>("acquireMemory");
-    pool->SetNonBlocking(true);
-    std::shared_ptr<AVSharedMemory> memory = pool->AcquireMemory(size, blocking);
-    EXPECT_TRUE(memory == nullptr);
-    pool->SetNonBlocking(false);
-    std::shared_ptr<AVSharedMemory> memory1 = pool->AcquireMemory(size, blocking);
-    EXPECT_TRUE(memory1 == nullptr);
+HWTEST_F(AVSharedMemoryPoolTest, AcquireMemory, TestSize.Level1) {
+  int32_t size = 0;
+  bool blocking = true;
+  std::shared_ptr<AVSharedMemoryPool> pool =
+      std::make_shared<AVSharedMemoryPool>("acquireMemory");
+  pool->SetNonBlocking(true);
+  std::shared_ptr<AVSharedMemory> memory = pool->AcquireMemory(size, blocking);
+  EXPECT_TRUE(memory == nullptr);
+  pool->SetNonBlocking(false);
+  std::shared_ptr<AVSharedMemory> memory1 = pool->AcquireMemory(size, blocking);
+  EXPECT_TRUE(memory1 == nullptr);
 }
 } // namespace Media
 } // namespace OHOS

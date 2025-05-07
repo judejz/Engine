@@ -33,6 +33,7 @@ public:
     WeakPtr<NG::Pattern> GetPatternFromListener() override;
 
     void OnTouchEvent() override;
+
 private:
     WeakPtr<NG::Pattern> pattern_;
 };

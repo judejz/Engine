@@ -19,8 +19,8 @@
 
 #include "utils/log.h"
 #if defined(ENABLE_FFRT)
-#include "ffrt_inner.h"
 #include "c/executor_task.h"
+#include "ffrt_inner.h"
 #endif
 
 namespace panda::ecmascript {
@@ -44,7 +44,7 @@ bool ArkIdleMonitor::ShouldTryTriggerGC(int64_t timestamp)
         recordedIdleNotifyInterval_.Count() != IDLE_CHECK_INTERVAL_LENGTH) {
         return false;
     }
-    int64_t sumInterval = recordedIdleNotifyInterval_.Sum([](int64_t a, int64_t b) {return a + b;}, 0);
+    int64_t sumInterval = recordedIdleNotifyInterval_.Sum([](int64_t a, int64_t b) { return a + b; }, 0);
     int64_t averageInterval = sumInterval / recordedIdleNotifyInterval_.Count();
     if (averageInterval > MIN_TRIGGER_GC_IDLE_INTERVAL && notifyInterval < averageInterval * DOUBLE_INTERVAL_CHECK) {
         return true;
@@ -62,23 +62,25 @@ void ArkIdleMonitor::NotifyLooperIdleEnd(int64_t timestamp)
 bool ArkIdleMonitor::CheckLowNotifyState() const
 {
     int checkCounts = IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
-    HILOG_DEBUG("ArkIdleMonitor: low Notify checkCounts '%{public}d', result '%{public}d' ",
-        checkCounts, static_cast<int>(numberOfLowIdleNotifyCycles_));
+    HILOG_DEBUG("ArkIdleMonitor: low Notify checkCounts '%{public}d', result '%{public}d' ", checkCounts,
+                static_cast<int>(numberOfLowIdleNotifyCycles_));
     return numberOfLowIdleNotifyCycles_ >= static_cast<int64_t>(checkCounts);
 }
 
 bool ArkIdleMonitor::CheckLowRunningDurationState() const
 {
     int checkCounts = IsInBackground() ? IDLE_INBACKGROUND_CHECK_LENGTH : IDLE_CHECK_LENGTH;
-    HILOG_DEBUG("ArkIdleMonitor: low Duration checkCounts '%{public}d', result '%{public}d' ",
-        checkCounts, static_cast<int>(numberOfHighIdleTimeRatio_));
+    HILOG_DEBUG("ArkIdleMonitor: low Duration checkCounts '%{public}d', result '%{public}d' ", checkCounts,
+                static_cast<int>(numberOfHighIdleTimeRatio_));
     return numberOfHighIdleTimeRatio_ >= static_cast<int64_t>(checkCounts);
 }
 
 void ArkIdleMonitor::IntervalMonitor()
 {
-    auto nowTimestamp = std::chrono::time_point_cast<std::chrono::milliseconds>(
-        std::chrono::high_resolution_clock::now()).time_since_epoch().count();
+    auto nowTimestamp =
+        std::chrono::time_point_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now())
+            .time_since_epoch()
+            .count();
     if (IsIdleState()) {
         AddIdleDuration(nowTimestamp - GetNotifyTimestamp());
         SetNotifyTimestamp(nowTimestamp);
@@ -119,9 +121,7 @@ void ArkIdleMonitor::PostMonitorTask(uint64_t delay_us)
     ffrt_task_attr_set_qos(&taskAttr, ffrt_qos_user_initiated);
     ffrt_task_attr_set_delay(&taskAttr, delay_us);
     ffrt_task_attr_set_stack_size(&taskAttr, FFRT_TASK_STACK_SIZE);
-    auto task = [this]() {
-        IntervalMonitor();
-    };
+    auto task = [this]() { IntervalMonitor(); };
     ffrt::submit(task, {}, {}, taskAttr);
 #endif
 }
@@ -139,8 +139,8 @@ void ArkIdleMonitor::NotifyTryCompressGC()
 {
 #if defined(ENABLE_EVENT_HANDLER)
     if (mainThreadHandler_ == nullptr) {
-        mainThreadHandler_ = std::make_shared<OHOS::AppExecFwk::EventHandler>(
-            OHOS::AppExecFwk::EventRunner::GetMainEventRunner());
+        mainThreadHandler_ =
+            std::make_shared<OHOS::AppExecFwk::EventHandler>(OHOS::AppExecFwk::EventRunner::GetMainEventRunner());
     };
     auto task = [this]() {
         JSNApi::TriggerIdleGC(vm_, TRIGGER_IDLE_GC_TYPE::FULL_GC);
@@ -152,9 +152,7 @@ void ArkIdleMonitor::NotifyTryCompressGC()
 
 void ArkIdleMonitor::SetStartTimerCallback()
 {
-    JSNApi::SetStartIdleMonitorCallback([this]() {
-        this->PostMonitorTask();
-    });
+    JSNApi::SetStartIdleMonitorCallback([this]() { this->PostMonitorTask(); });
 }
 
 void ArkIdleMonitor::NotifyChangeBackgroundState(bool inBackground)
@@ -162,5 +160,4 @@ void ArkIdleMonitor::NotifyChangeBackgroundState(bool inBackground)
     inBackground_.store(inBackground, std::memory_order_relaxed);
     ClearIdleStats();
 }
-}
-
+} // namespace panda::ecmascript

@@ -79,7 +79,7 @@ bool TypographyStyle::IsUnlimitedLines() const
 #ifndef USE_GRAPHIC_TEXT_GINE
     return maxLines_ == 1e9;
 #else
-    return maxLines == 1e9;     // maximum number of lines
+    return maxLines == 1e9; // maximum number of lines
 #endif
 }
 

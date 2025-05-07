@@ -32,6 +32,6 @@ void ResetImageAnimatorOnPause(ArkUINodeHandle node);
 void ResetImageAnimatorOnRepeat(ArkUINodeHandle node);
 void ResetImageAnimatorOnCancel(ArkUINodeHandle node);
 void ResetImageAnimatorOnFinish(ArkUINodeHandle node);
-}
+} // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_IMAGE_ANIMATOR_MODIFIER_H

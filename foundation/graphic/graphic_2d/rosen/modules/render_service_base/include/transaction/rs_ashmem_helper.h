@@ -17,6 +17,7 @@
 #define RENDER_SERVICE_BASE_TRANSACTION_RS_ASHMEM_HELPER_H
 
 #include <message_parcel.h>
+
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
 
@@ -27,7 +28,7 @@ public:
     static std::unique_ptr<AshmemAllocator> CreateAshmemAllocator(size_t size, int mapType);
     static std::unique_ptr<AshmemAllocator> CreateAshmemAllocatorWithFd(int fd, size_t size, int mapType);
     bool MapAshmem(int mapType);
-    bool WriteToAshmem(const void *data, size_t size);
+    bool WriteToAshmem(const void* data, size_t size);
     void* CopyFromAshmem(size_t size);
 
     int GetFd() const; // the fd is only valid during the object lifetime
@@ -51,8 +52,7 @@ public:
     static std::shared_ptr<MessageParcel> CreateAshmemParcel(std::shared_ptr<MessageParcel>& dataParcel);
     static std::shared_ptr<MessageParcel> ParseFromAshmemParcel(MessageParcel* ashmemParcel);
 
-    static void CopyFileDescriptor(
-        MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel);
+    static void CopyFileDescriptor(MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel);
     static void InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel);
 };
 } // namespace Rosen

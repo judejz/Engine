@@ -19,10 +19,10 @@
 #include <ipc_types.h>
 #include <iremote_broker.h>
 
+#include "interfaces/inner_api/ace/serialized_gesture.h"
 #include "pointer_event.h"
 
 #include "base/utils/macros.h"
-#include "interfaces/inner_api/ace/serialized_gesture.h"
 
 namespace OHOS {
 namespace Ace {
@@ -41,8 +41,7 @@ public:
      * @param pointerEvent The pointer event info.
      */
     virtual void DispatchPointerEvent(
-        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent,
-        SerializedGesture& serializedGesture) = 0;
+        const std::shared_ptr<OHOS::MMI::PointerEvent>& pointerEvent, SerializedGesture& serializedGesture) = 0;
     /**
      * @brief Set AllowUpdate.
      * @param allowUpdate The allowUpdate.
@@ -56,8 +55,8 @@ public:
     virtual void OnAccessibilityChildTreeDeregister() = 0;
     virtual void OnAccessibilityDumpChildInfo(
         const std::vector<std::string>& params, std::vector<std::string>& info) = 0;
-    virtual void OnAccessibilityTransferHoverEvent(float pointX, float pointY, int32_t sourceType,
-        int32_t eventType, int64_t timeMs) = 0;
+    virtual void OnAccessibilityTransferHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) = 0;
 
     enum Message : uint32_t {
         DISPATCH_POINTER_EVENT = 1,
@@ -70,6 +69,6 @@ public:
         ACCESSIBILITY_TRANSFER_HOVER_EVENT,
     };
 };
-}  // namespace Ace
-}  // namespace OHOS
-#endif  // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_INTERFACE_H
+} // namespace Ace
+} // namespace OHOS
+#endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DISPATCHER_INTERFACE_H

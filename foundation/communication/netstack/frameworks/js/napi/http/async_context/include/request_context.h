@@ -16,186 +16,188 @@
 #ifndef COMMUNICATIONNETSTACK_REQUEST_CONTEXT_H
 #define COMMUNICATIONNETSTACK_REQUEST_CONTEXT_H
 
-#include <queue>
-#include <mutex>
-#include <map>
-#include "curl/curl.h"
 #include "base_context.h"
+#include "curl/curl.h"
 #include "http_request_options.h"
 #include "http_response.h"
 #include "timing.h"
+#include <map>
+#include <mutex>
+#include <queue>
 #if HAS_NETMANAGER_BASE
 #include "netstack_network_profiler.h"
 #endif
 
 namespace OHOS::NetStack::Http {
 struct LoadBytes {
-    LoadBytes() : nLen(0), tLen(0){};
-    LoadBytes(curl_off_t nowLen, curl_off_t totalLen)
-    {
-        nLen = nowLen;
-        tLen = totalLen;
-    };
-    ~LoadBytes() = default;
-    curl_off_t nLen;
-    curl_off_t tLen;
+  LoadBytes() : nLen(0), tLen(0){};
+  LoadBytes(curl_off_t nowLen, curl_off_t totalLen) {
+    nLen = nowLen;
+    tLen = totalLen;
+  };
+  ~LoadBytes() = default;
+  curl_off_t nLen;
+  curl_off_t tLen;
 };
 
 struct CertsPath {
-    CertsPath() = default;
-    ~CertsPath() = default;
-    std::vector<std::string> certPathList;
-    std::string certFile;
+  CertsPath() = default;
+  ~CertsPath() = default;
+  std::vector<std::string> certPathList;
+  std::string certFile;
 };
 
 class RequestContext final : public BaseContext {
 public:
-    RequestContext() = delete;
+  RequestContext() = delete;
 
-    RequestContext(napi_env env, EventManager *manager);
+  RequestContext(napi_env env, EventManager *manager);
 
-    ~RequestContext() override;
+  ~RequestContext() override;
 
-    void StartTiming();
+  void StartTiming();
 
-    void ParseParams(napi_value *params, size_t paramsCount) override;
+  void ParseParams(napi_value *params, size_t paramsCount) override;
 
-    HttpRequestOptions options;
+  HttpRequestOptions options;
 
-    HttpResponse response;
+  HttpResponse response;
 
-    [[nodiscard]] bool IsUsingCache() const;
+  [[nodiscard]] bool IsUsingCache() const;
 
-    void SetCurlHeaderList(curl_slist *curlHeaderList);
+  void SetCurlHeaderList(curl_slist *curlHeaderList);
 
-    curl_slist *GetCurlHeaderList();
+  curl_slist *GetCurlHeaderList();
 
-    void SetCacheResponse(const HttpResponse &cacheResponse);
+  void SetCacheResponse(const HttpResponse &cacheResponse);
 
-    void SetResponseByCache();
+  void SetResponseByCache();
 
-    [[nodiscard]] int32_t GetErrorCode() const override;
+  [[nodiscard]] int32_t GetErrorCode() const override;
 
-    [[nodiscard]] std::string GetErrorMessage() const override;
+  [[nodiscard]] std::string GetErrorMessage() const override;
 
-    void EnableRequestInStream();
+  void EnableRequestInStream();
 
-    [[nodiscard]] bool IsRequestInStream() const;
+  [[nodiscard]] bool IsRequestInStream() const;
 
-    void SetDlLen(curl_off_t nowLen, curl_off_t totalLen);
+  void SetDlLen(curl_off_t nowLen, curl_off_t totalLen);
 
-    LoadBytes GetDlLen();
+  LoadBytes GetDlLen();
 
-    void SetUlLen(curl_off_t nowLen, curl_off_t totalLen);
+  void SetUlLen(curl_off_t nowLen, curl_off_t totalLen);
 
-    LoadBytes GetUlLen();
+  LoadBytes GetUlLen();
 
-    bool CompareWithLastElement(curl_off_t nowLen, curl_off_t totalLen);
+  bool CompareWithLastElement(curl_off_t nowLen, curl_off_t totalLen);
 
-    void SetTempData(const void *data, size_t size);
+  void SetTempData(const void *data, size_t size);
 
-    std::string GetTempData();
+  std::string GetTempData();
 
-    void PopTempData();
+  void PopTempData();
 
-    void ParseClientCert(napi_value optionsValue);
+  void ParseClientCert(napi_value optionsValue);
 
-    void CachePerformanceTimingItem(const std::string &key, double value);
+  void CachePerformanceTimingItem(const std::string &key, double value);
 
-    void StopAndCacheNapiPerformanceTiming(const char *key);
+  void StopAndCacheNapiPerformanceTiming(const char *key);
 
-    void SetPerformanceTimingToResult(napi_value result);
+  void SetPerformanceTimingToResult(napi_value result);
 
-    void SetMultipart(curl_mime *multipart);
+  void SetMultipart(curl_mime *multipart);
 
-    void SetCertsPath(std::vector<std::string> &&certPathList, const std::string &certFile);
+  void SetCertsPath(std::vector<std::string> &&certPathList,
+                    const std::string &certFile);
 
-    const CertsPath &GetCertsPath();
+  const CertsPath &GetCertsPath();
 
-    [[nodiscard]] int32_t GetTaskId() const;
+  [[nodiscard]] int32_t GetTaskId() const;
 
-    void SetModuleId(uint64_t moduleId);
+  void SetModuleId(uint64_t moduleId);
 
-    uint64_t GetModuleId() const;
+  uint64_t GetModuleId() const;
 
-    void SetCurlHostList(curl_slist *curlHostList);
+  void SetCurlHostList(curl_slist *curlHostList);
 
-    [[nodiscard]] curl_slist *GetCurlHostList();
+  [[nodiscard]] curl_slist *GetCurlHostList();
 
-    void SetAtomicService(bool isAtomicService);
+  void SetAtomicService(bool isAtomicService);
 
-    [[nodiscard]] bool IsAtomicService() const;
+  [[nodiscard]] bool IsAtomicService() const;
 
-    void SetBundleName(const std::string &bundleName);
+  void SetBundleName(const std::string &bundleName);
 
-    [[nodiscard]] std::string GetBundleName() const;
+  [[nodiscard]] std::string GetBundleName() const;
 
-    void SetTraceName(const std::string &traceName);
+  void SetTraceName(const std::string &traceName);
 
-    [[nodiscard]] std::string GetTraceName() const;
+  [[nodiscard]] std::string GetTraceName() const;
 
-    void SetCurlHandle(CURL *handle);
+  void SetCurlHandle(CURL *handle);
 
-    void SendNetworkProfiler();
+  void SendNetworkProfiler();
+
 private:
-    int32_t taskId_ = -1;
-    bool usingCache_ = true;
-    bool requestInStream_ = false;
-    std::mutex dlLenLock_;
-    std::mutex ulLenLock_;
-    std::mutex tempDataLock_;
-    std::queue<std::string> tempData_;
-    HttpResponse cacheResponse_;
-    std::queue<LoadBytes> dlBytes_;
-    std::queue<LoadBytes> ulBytes_;
-    curl_slist *curlHeaderList_ = nullptr;
-    Timing::TimerMap timerMap_;
-    std::map<std::string, double> performanceTimingMap_;
-    curl_mime *multipart_ = nullptr;
-    CertsPath certsPath_;
-    uint64_t moduleId_ = 0;
-    curl_slist *curlHostList_ = nullptr;
-    bool isAtomicService_ = false;
-    std::string bundleName_;
-    std::string traceName_;
+  int32_t taskId_ = -1;
+  bool usingCache_ = true;
+  bool requestInStream_ = false;
+  std::mutex dlLenLock_;
+  std::mutex ulLenLock_;
+  std::mutex tempDataLock_;
+  std::queue<std::string> tempData_;
+  HttpResponse cacheResponse_;
+  std::queue<LoadBytes> dlBytes_;
+  std::queue<LoadBytes> ulBytes_;
+  curl_slist *curlHeaderList_ = nullptr;
+  Timing::TimerMap timerMap_;
+  std::map<std::string, double> performanceTimingMap_;
+  curl_mime *multipart_ = nullptr;
+  CertsPath certsPath_;
+  uint64_t moduleId_ = 0;
+  curl_slist *curlHostList_ = nullptr;
+  bool isAtomicService_ = false;
+  std::string bundleName_;
+  std::string traceName_;
 #if HAS_NETMANAGER_BASE
-    std::unique_ptr<NetworkProfilerUtils> networkProfilerUtils_;
+  std::unique_ptr<NetworkProfilerUtils> networkProfilerUtils_;
 #endif
-    CURL *curlHandle_;
+  CURL *curlHandle_;
 
-    bool CheckParamsType(napi_value *params, size_t paramsCount);
+  bool CheckParamsType(napi_value *params, size_t paramsCount);
 
-    void ParseNumberOptions(napi_value optionsValue);
+  void ParseNumberOptions(napi_value optionsValue);
 
-    void ParseHeader(napi_value optionsValue);
+  void ParseHeader(napi_value optionsValue);
 
-    bool ParseExtraData(napi_value optionsValue);
+  bool ParseExtraData(napi_value optionsValue);
 
-    void ParseUsingHttpProxy(napi_value optionsValue);
+  void ParseUsingHttpProxy(napi_value optionsValue);
 
-    void ParseCaPath(napi_value optionsValue);
+  void ParseCaPath(napi_value optionsValue);
 
-    void ParseDnsServers(napi_value optionsValue);
+  void ParseDnsServers(napi_value optionsValue);
 
-    void ParseMultiFormData(napi_value optionsValue);
+  void ParseMultiFormData(napi_value optionsValue);
 
-    void ParseDohUrl(napi_value optionsValue);
+  void ParseDohUrl(napi_value optionsValue);
 
-    void ParseResumeFromToNumber(napi_value optionsValue);
+  void ParseResumeFromToNumber(napi_value optionsValue);
 
-    void ParseCertificatePinning(napi_value optionsValue);
+  void ParseCertificatePinning(napi_value optionsValue);
 
-    bool GetRequestBody(napi_value extraData);
+  bool GetRequestBody(napi_value extraData);
 
-    void UrlAndOptions(napi_value urlValue, napi_value optionsValue);
+  void UrlAndOptions(napi_value urlValue, napi_value optionsValue);
 
-    bool HandleMethodForGet(napi_value extraData);
+  bool HandleMethodForGet(napi_value extraData);
 
-    MultiFormData NapiValue2FormData(napi_value formDataValue);
+  MultiFormData NapiValue2FormData(napi_value formDataValue);
 
-    CertificatePinning NapiValue2CertPinning(napi_value certPIN);
+  CertificatePinning NapiValue2CertPinning(napi_value certPIN);
 
-    void SaveFormData(napi_env env, napi_value dataValue, MultiFormData &multiFormData);
+  void SaveFormData(napi_env env, napi_value dataValue,
+                    MultiFormData &multiFormData);
 };
 } // namespace OHOS::NetStack::Http
 

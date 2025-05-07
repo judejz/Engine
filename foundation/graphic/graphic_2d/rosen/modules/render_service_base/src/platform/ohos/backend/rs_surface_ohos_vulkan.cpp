@@ -16,19 +16,21 @@
 #include "rs_surface_ohos_vulkan.h"
 
 #include <memory>
-#include "memory/rs_tag_tracker.h"
+
 #include "SkColor.h"
-#include "native_buffer_inner.h"
-#include "native_window.h"
-#include "vulkan/vulkan_core.h"
+#include "engine_adapter/skia_adapter/skia_surface.h"
 #include "include/gpu/GrBackendSemaphore.h"
 #include "include/gpu/GrDirectContext.h"
-#include "platform/common/rs_log.h"
-#include "window.h"
-#include "platform/common/rs_system_properties.h"
-#include "drawing/engine_adapter/skia_adapter/skia_gpu_context.h"
-#include "engine_adapter/skia_adapter/skia_surface.h"
+#include "native_buffer_inner.h"
+#include "native_window.h"
 #include "rs_trace.h"
+#include "vulkan/vulkan_core.h"
+#include "window.h"
+
+#include "drawing/engine_adapter/skia_adapter/skia_gpu_context.h"
+#include "memory/rs_tag_tracker.h"
+#include "platform/common/rs_log.h"
+#include "platform/common/rs_system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -42,14 +44,14 @@ public:
         return ts.tv_sec * NANO + ts.tv_nsec;
     }
 
-    explicit RSTimer(const char* tag): tag_(tag), timestamp_(GetNanoSeconds()) {}
+    explicit RSTimer(const char* tag) : tag_(tag), timestamp_(GetNanoSeconds()) {}
 
     ~RSTimer()
     {
         int64_t durationNS = GetNanoSeconds() - timestamp_;
         int64_t durationMS = durationNS / MILLI;
         if (durationMS > THRESHOLD) {
-            RS_LOGE("%{public}s task too long: %{public}" PRIu64" ms", tag_, durationMS);
+            RS_LOGE("%{public}s task too long: %{public}" PRIu64 " ms", tag_, durationMS);
         }
     }
 
@@ -58,7 +60,7 @@ private:
     const int64_t timestamp_;
     static constexpr int64_t NANO = 1000000000LL;
     static constexpr int64_t MILLI = 1000000LL;
-    static constexpr int64_t THRESHOLD = 50; //Jank 6
+    static constexpr int64_t THRESHOLD = 50; // Jank 6
 };
 
 RSSurfaceOhosVulkan::RSSurfaceOhosVulkan(const sptr<Surface>& producer) : RSSurfaceOhos(producer)
@@ -77,7 +79,7 @@ RSSurfaceOhosVulkan::~RSSurfaceOhosVulkan()
 void RSSurfaceOhosVulkan::SetNativeWindowInfo(int32_t width, int32_t height, bool useAFBC, bool isProtected)
 {
     if (width != mWidth || height != mHeight) {
-        for (auto &[key, val] : mSurfaceMap) {
+        for (auto& [key, val] : mSurfaceMap) {
             NativeWindowCancelBuffer(mNativeWindow, key);
         }
         mSurfaceMap.clear();
@@ -106,7 +108,6 @@ void RSSurfaceOhosVulkan::SetNativeWindowInfo(int32_t width, int32_t height, boo
     NativeWindowHandleOpt(mNativeWindow, SET_COLOR_GAMUT, colorSpace_);
     NativeWindowHandleOpt(mNativeWindow, SET_TIMEOUT, timeOut_);
 }
-
 
 void RSSurfaceOhosVulkan::CreateVkSemaphore(
     VkSemaphore& semaphore, RsVulkanContext& vkContext, NativeBufferUtils::NativeSurfaceInfo& nativeSurface)
@@ -141,11 +142,11 @@ void RSSurfaceOhosVulkan::CreateVkSemaphore(
     }
 }
 
-int32_t RSSurfaceOhosVulkan::RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer,
-    int32_t width, int32_t height, int& fenceFd, bool useAFBC, bool isProtected)
+int32_t RSSurfaceOhosVulkan::RequestNativeWindowBuffer(NativeWindowBuffer** nativeWindowBuffer, int32_t width,
+    int32_t height, int& fenceFd, bool useAFBC, bool isProtected)
 {
     SetNativeWindowInfo(width, height, useAFBC, isProtected);
-    struct timespec curTime = {0, 0};
+    struct timespec curTime = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &curTime);
     // 1000000000 is used for transfer second to nsec
     uint64_t duration = static_cast<uint64_t>(curTime.tv_sec) * 1000000000 + static_cast<uint64_t>(curTime.tv_nsec);
@@ -174,8 +175,8 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosVulkan::RequestFrame(
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
     int fenceFd = -1;
-    if (RequestNativeWindowBuffer(&nativeWindowBuffer, width, height,
-        fenceFd, useAFBC, isProtected) != OHOS::GSERROR_OK) {
+    if (RequestNativeWindowBuffer(&nativeWindowBuffer, width, height, fenceFd, useAFBC, isProtected) !=
+        OHOS::GSERROR_OK) {
         return nullptr;
     }
 
@@ -186,8 +187,8 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhosVulkan::RequestFrame(
         nativeSurface.window = mNativeWindow;
         nativeSurface.graphicColorGamut = colorSpace_;
         if (!NativeBufferUtils::MakeFromNativeWindowBuffer(
-            mSkContext, nativeWindowBuffer, nativeSurface, width, height, isProtected)
-            || !nativeSurface.drawingSurface) {
+                mSkContext, nativeWindowBuffer, nativeSurface, width, height, isProtected) ||
+            !nativeSurface.drawingSurface) {
             ROSEN_LOGE("RSSurfaceOhosVulkan: skSurface is null, return");
             mSurfaceList.pop_back();
             NativeWindowCancelBuffer(mNativeWindow, nativeWindowBuffer);
@@ -236,9 +237,7 @@ sptr<SurfaceBuffer> RSSurfaceOhosVulkan::GetCurrentBuffer()
     return mSurfaceList.back()->sfbuffer;
 }
 
-void RSSurfaceOhosVulkan::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
-{
-}
+void RSSurfaceOhosVulkan::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) {}
 
 bool RSSurfaceOhosVulkan::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
 {
@@ -267,7 +266,7 @@ bool RSSurfaceOhosVulkan::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uin
     drawingFlushInfo.backendSurfaceAccess = true;
     drawingFlushInfo.numSemaphores = 1;
     drawingFlushInfo.backendSemaphore = static_cast<void*>(&backendSemaphore);
-    drawingFlushInfo.finishedProc = [](void *context) {
+    drawingFlushInfo.finishedProc = [](void* context) {
         RsVulkanInterface::CallbackSemaphoreInfo::DestroyCallbackRefs(context);
     };
     drawingFlushInfo.finishedContext = callbackInfo;
@@ -281,15 +280,14 @@ bool RSSurfaceOhosVulkan::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uin
         RSTimer timer("Submit");
         mSkContext->Submit();
     }
-    
+
     int fenceFd = -1;
 
     auto queue = vkContext.GetQueue();
     if (vkContext.GetHardWareGrContext().get() == mSkContext.get()) {
         queue = vkContext.GetHardwareQueue();
     }
-    auto err = RsVulkanContext::HookedVkQueueSignalReleaseImageOHOS(
-        queue, 1, &semaphore, surface.image, &fenceFd);
+    auto err = RsVulkanContext::HookedVkQueueSignalReleaseImageOHOS(queue, 1, &semaphore, surface.image, &fenceFd);
     if (err != VK_SUCCESS) {
         if (err == VK_ERROR_DEVICE_LOST) {
             vkContext.DestroyAllSemaphoreFence();
@@ -321,7 +319,7 @@ void RSSurfaceOhosVulkan::SetColorSpace(GraphicColorGamut colorSpace)
 {
     if (colorSpace != colorSpace_) {
         colorSpace_ = colorSpace;
-        for (auto &[key, val] : mSurfaceMap) {
+        for (auto& [key, val] : mSurfaceMap) {
             NativeWindowCancelBuffer(mNativeWindow, key);
         }
         mSurfaceMap.clear();
@@ -337,7 +335,7 @@ void RSSurfaceOhosVulkan::SetSurfaceBufferUsage(uint64_t usage)
 void RSSurfaceOhosVulkan::SetSurfacePixelFormat(int32_t pixelFormat)
 {
     if (pixelFormat != pixelFormat_) {
-        for (auto &[key, val] : mSurfaceMap) {
+        for (auto& [key, val] : mSurfaceMap) {
             NativeWindowCancelBuffer(mNativeWindow, key);
         }
         mSurfaceMap.clear();

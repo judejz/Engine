@@ -24,8 +24,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
-bool TextAdaptFontSizer::AdaptMaxFontSize(TextStyle& textStyle, const std::string& content,
-    const Dimension& stepUnit, const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
+bool TextAdaptFontSizer::AdaptMaxFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
     double maxFontSize = 0.0;
     double minFontSize = 0.0;
@@ -70,8 +70,8 @@ bool TextAdaptFontSizer::AdaptMaxFontSize(TextStyle& textStyle, const std::strin
     return CreateParagraphAndLayout(textStyle, content, contentConstraint, layoutWrapper);
 }
 
-bool TextAdaptFontSizer::AdaptMinFontSize(TextStyle& textStyle, const std::string& content,
-    const Dimension& stepUnit, const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
+bool TextAdaptFontSizer::AdaptMinFontSize(TextStyle& textStyle, const std::string& content, const Dimension& stepUnit,
+    const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
     double maxFontSize = 0.0;
     double minFontSize = 0.0;
@@ -96,17 +96,17 @@ bool TextAdaptFontSizer::AdaptMinFontSize(TextStyle& textStyle, const std::strin
     return true;
 }
 
-void TextAdaptFontSizer::GetAdaptMaxMinFontSize(const TextStyle& textStyle, double& maxFontSize, double& minFontSize,
-    const LayoutConstraintF& contentConstraint)
+void TextAdaptFontSizer::GetAdaptMaxMinFontSize(
+    const TextStyle& textStyle, double& maxFontSize, double& minFontSize, const LayoutConstraintF& contentConstraint)
 {
-    maxFontSize = textStyle.GetAdaptMaxFontSize().ConvertToPxDistribute(
-        textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
-    minFontSize = textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(
-        textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    maxFontSize =
+        textStyle.GetAdaptMaxFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    minFontSize =
+        textStyle.GetAdaptMinFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
 }
 
-void TextAdaptFontSizer::GetAdaptFontSizeStep(const TextStyle& textStyle, double& stepSize, const Dimension& stepUnit,
-    const LayoutConstraintF& contentConstraint)
+void TextAdaptFontSizer::GetAdaptFontSizeStep(
+    const TextStyle& textStyle, double& stepSize, const Dimension& stepUnit, const LayoutConstraintF& contentConstraint)
 {
     Dimension step = stepUnit;
     if (GreatNotEqual(textStyle.GetAdaptFontSizeStep().Value(), 0.0)) {
@@ -137,7 +137,7 @@ bool TextAdaptFontSizer::IsAdaptExceedLimit(const SizeF& maxSize)
     auto paragraph = GetParagraph();
     CHECK_NULL_RETURN(paragraph, false);
     return (paragraph->GetLineCount() > 1) || paragraph->DidExceedMaxLines() ||
-        GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width());
+           GreatNotEqual(paragraph->GetLongestLine(), maxSize.Width());
 }
 
 bool TextAdaptFontSizer::IsNeedAdaptFontSize(const double& maxFontSize, const double& minFontSize)

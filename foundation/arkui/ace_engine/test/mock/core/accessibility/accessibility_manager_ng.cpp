@@ -26,12 +26,8 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNod
     return;
 }
 
-void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
-    const RefPtr<FrameNode>& root,
-    const PointF& point,
-    SourceType sourceType,
-    AccessibilityHoverEventType eventType,
-    TimeStamp time)
+void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(const RefPtr<FrameNode>& root, const PointF& point,
+    SourceType sourceType, AccessibilityHoverEventType eventType, TimeStamp time)
 {
     return;
 }
@@ -41,8 +37,8 @@ void AccessibilityManagerNG::ResetHoverState()
     return;
 }
 
-void AccessibilityManagerNG::HoverTestDebug(const RefPtr<FrameNode>& root, const PointF& point,
-    std::string& summary, std::string& detail) const
+void AccessibilityManagerNG::HoverTestDebug(
+    const RefPtr<FrameNode>& root, const PointF& point, std::string& summary, std::string& detail) const
 {
     return;
 }

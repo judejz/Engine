@@ -16,21 +16,24 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_COLOR_UTILS_H
 #define FRAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_COLOR_UTILS_H
 
-#include <cstdlib>
-#include <cstdio>
-#include <string>
 #include "image_type.h"
+#include <cstdio>
+#include <cstdlib>
+#include <string>
 
 namespace OHOS {
 namespace Media {
 
 class ColorUtils {
 public:
-    static ColorManager::ColorSpaceName CicpToColorSpace(uint16_t primaries, uint16_t transfer,
-        uint16_t matrix, uint8_t range);
-    static void ColorSpaceGetCicp(ColorManager::ColorSpaceName name, uint16_t& primaries, uint16_t& transfer,
-        uint16_t& matrix, uint8_t& range);
-    static uint16_t GetPrimaries(ColorManager::ColorSpaceName name);
+  static ColorManager::ColorSpaceName CicpToColorSpace(uint16_t primaries,
+                                                       uint16_t transfer,
+                                                       uint16_t matrix,
+                                                       uint8_t range);
+  static void ColorSpaceGetCicp(ColorManager::ColorSpaceName name,
+                                uint16_t &primaries, uint16_t &transfer,
+                                uint16_t &matrix, uint8_t &range);
+  static uint16_t GetPrimaries(ColorManager::ColorSpaceName name);
 };
 } // namespace Media
 } // namespace OHOS

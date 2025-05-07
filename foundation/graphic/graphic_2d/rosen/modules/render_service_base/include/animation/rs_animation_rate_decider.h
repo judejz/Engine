@@ -16,9 +16,10 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_ANIMATION_RS_ANIMATION_RATE_DECIDER_H
 #define ROSEN_RENDER_SERVICE_BASE_ANIMATION_RS_ANIMATION_RATE_DECIDER_H
 
+#include "rs_frame_rate_range.h"
+
 #include "common/rs_common_def.h"
 #include "modifier/rs_modifier_type.h"
-#include "rs_frame_rate_range.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -40,6 +41,7 @@ public:
     void AddDecisionElement(PropertyId id, const PropertyValue& velocity, FrameRateRange range);
     void MakeDecision(const FrameRateGetFunc& func);
     const FrameRateRange& GetFrameRateRange() const;
+
 private:
     int32_t CalculatePreferredRate(const PropertyValue& property, const FrameRateGetFunc& func);
     int32_t ProcessVector4f(const PropertyValue& property, const FrameRateGetFunc& func);

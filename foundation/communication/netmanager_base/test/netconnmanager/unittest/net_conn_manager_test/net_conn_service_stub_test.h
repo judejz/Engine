@@ -31,7 +31,7 @@ namespace NetManagerStandard {
 class MockNetConnServiceStub : public NetConnServiceStub {
 public:
     MockNetConnServiceStub() = default;
-    ~MockNetConnServiceStub() override {};
+    ~MockNetConnServiceStub() override{};
 
     int32_t SystemReady() override
     {
@@ -44,7 +44,7 @@ public:
     }
 
     int32_t RegisterNetSupplier(NetBearType bearerType, const std::string &ident, const std::set<NetCap> &netCaps,
-        uint32_t &supplierId) override
+                                uint32_t &supplierId) override
     {
         return 0;
     }
@@ -65,13 +65,13 @@ public:
     }
 
     int32_t RegisterNetConnCallback(const sptr<NetSpecifier> &netSpecifier, const sptr<INetConnCallback> callback,
-        const uint32_t &timeoutMS) override
+                                    const uint32_t &timeoutMS) override
     {
         return 0;
     }
 
-    int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier,
-        const sptr<INetConnCallback> callback, const uint32_t timeoutMS) override
+    int32_t RequestNetConnection(const sptr<NetSpecifier> netSpecifier, const sptr<INetConnCallback> callback,
+                                 const uint32_t timeoutMS) override
     {
         return 0;
     }
@@ -222,14 +222,14 @@ public:
         return 0;
     }
 
-    int32_t AddNetworkRoute(
-        int32_t netId, const std::string &ifName, const std::string &destination, const std::string &nextHop) override
+    int32_t AddNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                            const std::string &nextHop) override
     {
         return 0;
     }
 
-    int32_t RemoveNetworkRoute(
-        int32_t netId, const std::string &ifName, const std::string &destination, const std::string &nextHop) override
+    int32_t RemoveNetworkRoute(int32_t netId, const std::string &ifName, const std::string &destination,
+                               const std::string &nextHop) override
     {
         return 0;
     }
@@ -289,7 +289,7 @@ public:
         return 0;
     }
 
-    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t& supplierId) override
+    int32_t UpdateSupplierScore(NetBearType bearerType, bool isBetter, uint32_t &supplierId) override
     {
         return 0;
     }

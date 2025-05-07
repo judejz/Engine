@@ -19,8 +19,9 @@
 #include "txt/src/minikin/FontFamily.h"
 #include "txt/src/minikin/FontLanguageListCache.h"
 #else
-#include "core/components_ng/render/adapter/txt_font_collection.h"
 #include "rosen_text/font_collection.h"
+
+#include "core/components_ng/render/adapter/txt_font_collection.h"
 #endif
 #ifndef USE_ROSEN_DRAWING
 #include "include/core/SkTypeface.h"
@@ -121,13 +122,13 @@ void RosenFontCollection::InitializeFontCollection()
 {
     std::call_once(fontFlag_, [this]() {
 #ifndef USE_GRAPHIC_TEXT_GINE
-    auto rosenCollection = RSFontCollection::GetInstance(false);
-    auto collectionTxtBase = rosenCollection->GetFontCollection();
-    auto collectionTxt = std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
-    if (collectionTxt) {
-        fontCollection_ = collectionTxt->GetFontCollection();
-        dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
-    }
+        auto rosenCollection = RSFontCollection::GetInstance(false);
+        auto collectionTxtBase = rosenCollection->GetFontCollection();
+        auto collectionTxt = std::static_pointer_cast<rosen::FontCollectionTxt>(collectionTxtBase);
+        if (collectionTxt) {
+            fontCollection_ = collectionTxt->GetFontCollection();
+            dynamicFontManager_ = collectionTxt->GetDynamicFontManager();
+        }
 #else
     auto fontCollection = AceType::DynamicCast<NG::TxtFontCollection>(NG::FontCollection::Current());
     fontCollection_ = fontCollection->GetRawFontCollection();
@@ -211,7 +212,7 @@ void RosenFontCollection::LoadFontFamily(const char* fontFamily, const char* fam
     LoadThemeFont(fontFamily, std::move(buffer), size);
 }
 
-bool RosenFontCollection::StdFilesystemExists(const std::string &path)
+bool RosenFontCollection::StdFilesystemExists(const std::string& path)
 {
     std::ifstream f(path.c_str());
     return f.good();

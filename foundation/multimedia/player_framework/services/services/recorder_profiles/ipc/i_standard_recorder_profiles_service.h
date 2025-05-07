@@ -16,12 +16,12 @@
 #ifndef I_STANDARD_RECORDERPROFILES_SERVICE_H
 #define I_STANDARD_RECORDERPROFILES_SERVICE_H
 
+#include "buffer/avsharedmemory.h"
+#include "i_recorder_profiles_service.h"
 #include "ipc_types.h"
 #include "iremote_broker.h"
 #include "iremote_proxy.h"
 #include "iremote_stub.h"
-#include "i_recorder_profiles_service.h"
-#include "buffer/avsharedmemory.h"
 
 namespace OHOS {
 namespace Media {
@@ -29,25 +29,28 @@ namespace Media {
  * IPC code ID
  */
 enum class RecorderProfilesServiceMsg : uint32_t {
-    RECORDER_PROFILES_IS_AUDIO_RECORDER_SUPPORT = 1,
-    RECORDER_PROFILES_HAS_VIDEO_RECORD_PROFILE,
-    RECORDER_PROFILES_GET_AUDIO_RECORDER_CAPS,
-    RECORDER_PROFILES_GET_VIDEO_RECORDER_CAPS,
-    RECORDER_PROFILES_GET_VIDEO_RECORDER_PROFILE,
-    RECORDER_PROFILES_DESTROY
+  RECORDER_PROFILES_IS_AUDIO_RECORDER_SUPPORT = 1,
+  RECORDER_PROFILES_HAS_VIDEO_RECORD_PROFILE,
+  RECORDER_PROFILES_GET_AUDIO_RECORDER_CAPS,
+  RECORDER_PROFILES_GET_VIDEO_RECORDER_CAPS,
+  RECORDER_PROFILES_GET_VIDEO_RECORDER_PROFILE,
+  RECORDER_PROFILES_DESTROY
 };
 class IStandardRecorderProfilesService : public IRemoteBroker {
 public:
-    virtual ~IStandardRecorderProfilesService() = default;
-    virtual bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) = 0;
-    virtual bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) = 0;
-    virtual std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() = 0;
-    virtual std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() = 0;
-    virtual RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) = 0;
-    virtual int32_t DestroyStub() = 0;
+  virtual ~IStandardRecorderProfilesService() = default;
+  virtual bool
+  IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) = 0;
+  virtual bool HasVideoRecorderProfile(int32_t sourceId,
+                                       int32_t qualityLevel) = 0;
+  virtual std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() = 0;
+  virtual std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() = 0;
+  virtual RecorderProfilesData
+  GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) = 0;
+  virtual int32_t DestroyStub() = 0;
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardRecorderProfilesService");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardRecorderProfilesService");
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // I_STANDARD_RECORDERPROFILES_SERVICE_H
+} // namespace Media
+} // namespace OHOS
+#endif // I_STANDARD_RECORDERPROFILES_SERVICE_H

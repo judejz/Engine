@@ -23,42 +23,44 @@
 namespace DistributedDB {
 class MultiVerSyncer final : public GenericSyncer {
 public:
-    MultiVerSyncer();
-    ~MultiVerSyncer() override;
+  MultiVerSyncer();
+  ~MultiVerSyncer() override;
 
-    // Enable auto sync function
-    void EnableAutoSync(bool enable) override;
+  // Enable auto sync function
+  void EnableAutoSync(bool enable) override;
 
-    // delete specified device's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash) override;
+  // delete specified device's watermark
+  int EraseDeviceWaterMark(const std::string &deviceId,
+                           bool isNeedHash) override;
 
-    // delete specified device's and table's watermark
-    int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
-        const std::string &tableName) override;
+  // delete specified device's and table's watermark
+  int EraseDeviceWaterMark(const std::string &deviceId, bool isNeedHash,
+                           const std::string &tableName) override;
 
-    // Local data changed callback
-    void LocalDataChanged(int notifyEvent) override;
+  // Local data changed callback
+  void LocalDataChanged(int notifyEvent) override;
 
-    // Remote data changed callback
-    void RemoteDataChanged(const std::string &device) override;
+  // Remote data changed callback
+  void RemoteDataChanged(const std::string &device) override;
 
-    void RemoteDeviceOffline(const std::string &device) override;
+  void RemoteDeviceOffline(const std::string &device) override;
 
-    // Set stale data wipe policy
-    int SetStaleDataWipePolicy(WipePolicy policy) override;
+  // Set stale data wipe policy
+  int SetStaleDataWipePolicy(WipePolicy policy) override;
 
 protected:
-    // Create a sync engine, if has memory error, will return nullptr.
-    ISyncEngine *CreateSyncEngine() override;
+  // Create a sync engine, if has memory error, will return nullptr.
+  ISyncEngine *CreateSyncEngine() override;
 
-    // Add a Sync Operation, after call this function, the operation will be start
-    void AddSyncOperation([[gnu::unused]] ISyncEngine *engine, SyncOperation *operation) override;
+  // Add a Sync Operation, after call this function, the operation will be start
+  void AddSyncOperation([[gnu::unused]] ISyncEngine *engine,
+                        SyncOperation *operation) override;
 
-    // Used to set to the SyncOperation Onkill
-    void SyncOperationKillCallbackInner(int syncId) override;
+  // Used to set to the SyncOperation Onkill
+  void SyncOperationKillCallbackInner(int syncId) override;
 
 private:
-    bool autoSyncEnable_;
+  bool autoSyncEnable_;
 };
 } // namespace DistributedDB
 

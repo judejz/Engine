@@ -22,34 +22,34 @@
 #include "platform_specific.h"
 
 namespace {
-    const uint64_t MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS = 1000000;
-    std::atomic<int64_t> g_timeOffset(0);
-}
+const uint64_t MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS = 1000000;
+std::atomic<int64_t> g_timeOffset(0);
+} // namespace
 
 namespace DistributedDB {
 namespace OS {
 
 #ifdef DB_DEBUG_ENV
-int GetCurrentSysTimeInMicrosecond(uint64_t &outTime)
-{
-    struct timeval rawTime;
-    int errCode = gettimeofday(&rawTime, nullptr);
-    if (errCode < 0) {
-        LOGE("[GetSysTime] Fail:%d.", errCode);
-        return errCode;
-    }
-    outTime = static_cast<uint64_t>(rawTime.tv_sec) * MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS +
-        static_cast<uint64_t>(rawTime.tv_usec);
-    outTime = outTime + static_cast<uint64_t>(g_timeOffset.load());
-    return 0;
+int GetCurrentSysTimeInMicrosecond(uint64_t &outTime) {
+  struct timeval rawTime;
+  int errCode = gettimeofday(&rawTime, nullptr);
+  if (errCode < 0) {
+    LOGE("[GetSysTime] Fail:%d.", errCode);
+    return errCode;
+  }
+  outTime = static_cast<uint64_t>(rawTime.tv_sec) *
+                MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS +
+            static_cast<uint64_t>(rawTime.tv_usec);
+  outTime = outTime + static_cast<uint64_t>(g_timeOffset.load());
+  return 0;
 }
 #endif // DB_DEBUG_ENV
 
-void SetOffsetBySecond(int64_t inSecond)
-{
-    int64_t microSecond = static_cast<int64_t>(inSecond) * MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS; // to ms
-    g_timeOffset.store(microSecond);
-    LOGD("[SetTimeOffset] offset : %llds", inSecond);
+void SetOffsetBySecond(int64_t inSecond) {
+  int64_t microSecond = static_cast<int64_t>(inSecond) *
+                        MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS; // to ms
+  g_timeOffset.store(microSecond);
+  LOGD("[SetTimeOffset] offset : %llds", inSecond);
 }
-}
-}
+} // namespace OS
+} // namespace DistributedDB

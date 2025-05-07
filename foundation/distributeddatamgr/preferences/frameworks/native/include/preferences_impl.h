@@ -16,71 +16,77 @@
 #ifndef PREFERENCES_IMPL_H
 #define PREFERENCES_IMPL_H
 
+#include "concurrent_map.h"
+#include "preferences_base.h"
+#include "safe_block_queue.h"
 #include <any>
 #include <condition_variable>
 #include <filesystem>
 #include <list>
 #include <map>
+#include <shared_mutex>
 #include <string>
 #include <vector>
-#include <shared_mutex>
-#include "safe_block_queue.h"
-#include "concurrent_map.h"
-#include "preferences_base.h"
 
 namespace OHOS {
 namespace NativePreferences {
-class PreferencesImpl : public PreferencesBase, public std::enable_shared_from_this<PreferencesImpl> {
+class PreferencesImpl : public PreferencesBase,
+                        public std::enable_shared_from_this<PreferencesImpl> {
 public:
-    static std::shared_ptr<PreferencesImpl> GetPreferences(const Options &options)
-    {
-        return std::shared_ptr<PreferencesImpl>(new PreferencesImpl(options));
-    }
-    virtual ~PreferencesImpl();
+  static std::shared_ptr<PreferencesImpl>
+  GetPreferences(const Options &options) {
+    return std::shared_ptr<PreferencesImpl>(new PreferencesImpl(options));
+  }
+  virtual ~PreferencesImpl();
 
-    int Init();
+  int Init();
 
-    PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) override;
+  PreferencesValue Get(const std::string &key,
+                       const PreferencesValue &defValue) override;
 
-    int Put(const std::string &key, const PreferencesValue &value) override;
+  int Put(const std::string &key, const PreferencesValue &value) override;
 
-    bool HasKey(const std::string &key) override;
+  bool HasKey(const std::string &key) override;
 
-    std::map<std::string, PreferencesValue> GetAll() override;
+  std::map<std::string, PreferencesValue> GetAll() override;
 
-    int Delete(const std::string &key) override;
+  int Delete(const std::string &key) override;
 
-    int Clear() override;
+  int Clear() override;
 
-    void Flush() override;
+  void Flush() override;
 
-    int FlushSync() override;
+  int FlushSync() override;
+
 private:
-    explicit PreferencesImpl(const Options &options);
-    
-    void NotifyPreferencesObserver(const std::list<std::string> &keysModified,
-        const std::map<std::string, PreferencesValue> &writeToDiskMap);
-    bool StartLoadFromDisk();
+  explicit PreferencesImpl(const Options &options);
 
-    /* thread function */
-    static void LoadFromDisk(std::shared_ptr<PreferencesImpl> pref);
-    void AwaitLoadFile();
-    bool WriteSettingXml(const Options &options, const std::map<std::string, PreferencesValue> &writeToDiskMap);
-    static int WriteToDiskFile(std::shared_ptr<PreferencesImpl> pref);
-    static bool ReadSettingXml(std::shared_ptr<PreferencesImpl> pref);
+  void NotifyPreferencesObserver(
+      const std::list<std::string> &keysModified,
+      const std::map<std::string, PreferencesValue> &writeToDiskMap);
+  bool StartLoadFromDisk();
 
-    std::atomic<bool> loaded_;
+  /* thread function */
+  static void LoadFromDisk(std::shared_ptr<PreferencesImpl> pref);
+  void AwaitLoadFile();
+  bool WriteSettingXml(
+      const Options &options,
+      const std::map<std::string, PreferencesValue> &writeToDiskMap);
+  static int WriteToDiskFile(std::shared_ptr<PreferencesImpl> pref);
+  static bool ReadSettingXml(std::shared_ptr<PreferencesImpl> pref);
 
-    /* Current memory state (always increasing) */
-    int64_t currentMemoryStateGeneration_;
-    /* Latest memory state that was committed to disk */
-    int64_t diskStateGeneration_;
+  std::atomic<bool> loaded_;
 
-    std::list<std::string> modifiedKeys_;
+  /* Current memory state (always increasing) */
+  int64_t currentMemoryStateGeneration_;
+  /* Latest memory state that was committed to disk */
+  int64_t diskStateGeneration_;
 
-    ConcurrentMap<std::string, PreferencesValue> valuesCache_;
+  std::list<std::string> modifiedKeys_;
 
-    std::shared_ptr<SafeBlockQueue<uint64_t>> queue_;
+  ConcurrentMap<std::string, PreferencesValue> valuesCache_;
+
+  std::shared_ptr<SafeBlockQueue<uint64_t>> queue_;
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

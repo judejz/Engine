@@ -68,9 +68,7 @@ TextShadow::TextShadow(SkColor color, SkPoint offset, double blurSigma)
 
 bool TextShadow::operator==(const TextShadow& other) const
 {
-    return color == other.color &&
-        offset == other.offset &&
-        blurSigma == other.blurSigma;
+    return color == other.color && offset == other.offset && blurSigma == other.blurSigma;
 }
 
 bool TextShadow::operator!=(const TextShadow& other) const
@@ -88,24 +86,13 @@ TextStyle::TextStyle() : fontFamilies(GetDefaultFontFamilies()) {}
 
 bool TextStyle::operator==(TextStyle const& other) const
 {
-    return color == other.color &&
-        decoration == other.decoration &&
-        decorationColor == other.decorationColor &&
-        decorationStyle == other.decorationStyle &&
-        decorationThicknessMultiplier == other.decorationThicknessMultiplier &&
-        fontWeight == other.fontWeight &&
-        fontStyle == other.fontStyle &&
-        letterSpacing == other.letterSpacing &&
-        wordSpacing == other.wordSpacing &&
-        height == other.height &&
-        heightOverride == other.heightOverride &&
-        halfLeading == other.halfLeading &&
-        locale == other.locale &&
-        styleId == other.styleId &&
-        backgroundRect == other.backgroundRect &&
-        foreground == other.foreground &&
-        fontFamilies == other.fontFamilies &&
-        textShadows == other.textShadows;
+    return color == other.color && decoration == other.decoration && decorationColor == other.decorationColor &&
+           decorationStyle == other.decorationStyle &&
+           decorationThicknessMultiplier == other.decorationThicknessMultiplier && fontWeight == other.fontWeight &&
+           fontStyle == other.fontStyle && letterSpacing == other.letterSpacing && wordSpacing == other.wordSpacing &&
+           height == other.height && heightOverride == other.heightOverride && halfLeading == other.halfLeading &&
+           locale == other.locale && styleId == other.styleId && backgroundRect == other.backgroundRect &&
+           foreground == other.foreground && fontFamilies == other.fontFamilies && textShadows == other.textShadows;
 }
 } // namespace SPText
 } // namespace Rosen

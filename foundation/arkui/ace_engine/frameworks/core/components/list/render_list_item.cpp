@@ -92,8 +92,8 @@ void RenderListItem::PerformLayout()
         if (NeedDivider() && context && context->GetIsDeclarative()) {
             auto layoutParam = GetLayoutParam();
             auto maxSize = layoutParam.GetMaxSize();
-            auto dividerSize = IsListVertical() ? Size(0.0, NormalizeToPx(dividerHeight_))
-                                                : Size(NormalizeToPx(dividerHeight_), 0.0);
+            auto dividerSize =
+                IsListVertical() ? Size(0.0, NormalizeToPx(dividerHeight_)) : Size(NormalizeToPx(dividerHeight_), 0.0);
             maxSize = maxSize - dividerSize;
             layoutParam.SetMaxSize(maxSize);
             child->Layout(layoutParam);
@@ -102,8 +102,8 @@ void RenderListItem::PerformLayout()
         }
         child->SetPosition(Offset::Zero());
         if (NeedDivider()) {
-            auto dividerSize = IsListVertical() ? Size(0.0, NormalizeToPx(dividerHeight_))
-                : Size(NormalizeToPx(dividerHeight_), 0.0);
+            auto dividerSize =
+                IsListVertical() ? Size(0.0, NormalizeToPx(dividerHeight_)) : Size(NormalizeToPx(dividerHeight_), 0.0);
             SetLayoutSize(dividerSize + child->GetLayoutSize());
         } else {
             SetLayoutSize(child->GetLayoutSize());
@@ -659,8 +659,8 @@ RRect RenderListItem::GetRRect() const
                 childNode->GetLayoutSize() - margin.GetLayoutSize()));
             if (childNode->GetBackDecoration()) {
                 auto border = childNode->GetBackDecoration()->GetBorder();
-                rrect.SetCorner({ border.TopLeftRadius(), border.TopRightRadius(),
-                    border.BottomLeftRadius(), border.BottomRightRadius() });
+                rrect.SetCorner({ border.TopLeftRadius(), border.TopRightRadius(), border.BottomLeftRadius(),
+                    border.BottomRightRadius() });
             }
             return rrect;
         }

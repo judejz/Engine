@@ -102,7 +102,7 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        
+
         json->PutExtAttr("label", label_.c_str(), filter);
     }
 

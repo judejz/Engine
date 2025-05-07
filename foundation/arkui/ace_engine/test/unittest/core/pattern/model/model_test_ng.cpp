@@ -18,6 +18,7 @@
 #define private public
 #define protected public
 
+#include "scene_adapter/intf_scene_adapter.h"
 #include "test/mock/core/common/mock_theme_manager.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_render_context.h"
@@ -28,8 +29,8 @@
 #include "core/components_ng/pattern/model/model_adapter_wrapper.h"
 #include "core/components_ng/pattern/model/model_layout_algorithm.h"
 #include "core/components_ng/pattern/model/model_light.h"
-#include "core/components_ng/pattern/model/model_paint_property.h"
 #include "core/components_ng/pattern/model/model_paint_method.h"
+#include "core/components_ng/pattern/model/model_paint_property.h"
 #include "core/components_ng/pattern/model/model_pattern.h"
 #include "core/components_ng/pattern/model/model_position.h"
 #include "core/components_ng/pattern/model/model_property.h"
@@ -37,19 +38,17 @@
 #include "core/components_ng/pattern/model/model_view.h"
 #include "core/components_ng/pattern/model/model_view_ng.h"
 
-#include "scene_adapter/intf_scene_adapter.h"
-
 using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Ace::NG {
 namespace {
-    uint32_t testKey = UINT32_MAX / 2;
-    std::string testPath = "/data/local";
-    constexpr int32_t PLATFORM_VERSION_11 = 11;
-    Render3D::SurfaceType testSurfaceType = OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
-    ModelViewContext testContext { "moudleTest", "moudleTest", testSurfaceType };
-}
+uint32_t testKey = UINT32_MAX / 2;
+std::string testPath = "/data/local";
+constexpr int32_t PLATFORM_VERSION_11 = 11;
+Render3D::SurfaceType testSurfaceType = OHOS::Render3D::SurfaceType::SURFACE_WINDOW;
+ModelViewContext testContext { "moudleTest", "moudleTest", testSurfaceType };
+} // namespace
 
 class TestSceneAdapter : public Render3D::ISceneAdapter {
     bool LoadPluginsAndInit()
@@ -82,6 +81,7 @@ class ModelTestNg : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 private:
     ModelViewNG modelViewNG;
 };
@@ -106,7 +106,7 @@ HWTEST_F(ModelTestNg, ModelViewNgTest001, TestSize.Level1)
     auto pipeline = PipelineContext::GetCurrentContext();
     ASSERT_NE(pipeline, nullptr);
     pipeline->SetMinPlatformVersion(PLATFORM_VERSION_11);
-    
+
     // Create ModelViewNG
     modelViewNG.Create(testContext);
 
@@ -470,4 +470,3 @@ HWTEST_F(ModelTestNg, ModelViewNgTest006, TestSize.Level1)
     EXPECT_EQ(modelTouchHandler.HandleTouchEvent(touchEventInfo, 0, 0), true);
 }
 } // namespace OHOS::Ace::NG
-

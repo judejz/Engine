@@ -19,7 +19,7 @@ namespace OHOS {
 namespace Rosen {
 enum BenchMarkName BenchmarkConfig::benchMarkType_ = BenchMarkName::LASTNAME;
 
-void BenchmarkConfig::SetBenchMarkType(const std::string &type)
+void BenchmarkConfig::SetBenchMarkType(const std::string& type)
 {
     std::cout << "type is " << type << std::endl;
     if (type == "singlethread") {
@@ -34,5 +34,5 @@ void BenchmarkConfig::SetBenchMarkType(const std::string &type)
         benchMarkType_ = BenchMarkName::LASTNAME;
     }
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

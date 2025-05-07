@@ -24,25 +24,21 @@ namespace Media {
 namespace MediaMonitor {
 class MediaMonitorDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    explicit MediaMonitorDeathRecipient(pid_t pid) : pid_(pid) {}
-    virtual ~MediaMonitorDeathRecipient() = default;
-    DISALLOW_COPY_AND_MOVE(MediaMonitorDeathRecipient);
-    void OnRemoteDied(const wptr<IRemoteObject> &remote)
-    {
-        (void)remote;
-        if (diedCb_ != nullptr) {
-            diedCb_(pid_);
-        }
+  explicit MediaMonitorDeathRecipient(pid_t pid) : pid_(pid) {}
+  virtual ~MediaMonitorDeathRecipient() = default;
+  DISALLOW_COPY_AND_MOVE(MediaMonitorDeathRecipient);
+  void OnRemoteDied(const wptr<IRemoteObject> &remote) {
+    (void)remote;
+    if (diedCb_ != nullptr) {
+      diedCb_(pid_);
     }
-    using NotifyCbFunc = std::function<void(pid_t)>;
-    void SetNotifyCb(NotifyCbFunc func)
-    {
-        diedCb_ = func;
-    }
+  }
+  using NotifyCbFunc = std::function<void(pid_t)>;
+  void SetNotifyCb(NotifyCbFunc func) { diedCb_ = func; }
 
 private:
-    pid_t pid_ = 0;
-    NotifyCbFunc diedCb_ = nullptr;
+  pid_t pid_ = 0;
+  NotifyCbFunc diedCb_ = nullptr;
 };
 } // namespace MediaMonitor
 } // namespace Media

@@ -19,8 +19,8 @@
 #include "base/memory/referenced.h"
 #include "base/utils/noncopyable.h"
 #include "base/utils/utils.h"
-#include "core/components_ng/pattern/list/list_item_group_accessibility_property.h"
 #include "core/components_ng/pattern/list/list_children_main_size.h"
+#include "core/components_ng/pattern/list/list_item_group_accessibility_property.h"
 #include "core/components_ng/pattern/list/list_item_group_layout_algorithm.h"
 #include "core/components_ng/pattern/list/list_item_group_layout_property.h"
 #include "core/components_ng/pattern/list/list_layout_property.h"
@@ -40,12 +40,7 @@ struct ListItemGroupPaintInfo {
     int32_t totalItemCount = 0;
 };
 
-enum ListItemGroupArea {
-    NONE_AREA,
-    IN_LIST_ITEM_AREA,
-    IN_HEADER_AREA,
-    IN_FOOTER_AREA
-};
+enum ListItemGroupArea { NONE_AREA, IN_LIST_ITEM_AREA, IN_HEADER_AREA, IN_FOOTER_AREA };
 
 struct VisibleContentInfo {
     int32_t area = -1;

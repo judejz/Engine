@@ -23,15 +23,15 @@
 namespace OHOS {
 namespace Media {
 namespace MetaUtils {
-inline bool CheckFileType(const std::shared_ptr<Meta> meta)
-{
-    if (meta == nullptr) {
-        return false;
-    }
-    FileType fileType = FileType::UNKNOW;
-    return meta->Get<Tag::MEDIA_FILE_TYPE>(fileType) && fileType != FileType::UNKNOW;
+inline bool CheckFileType(const std::shared_ptr<Meta> meta) {
+  if (meta == nullptr) {
+    return false;
+  }
+  FileType fileType = FileType::UNKNOW;
+  return meta->Get<Tag::MEDIA_FILE_TYPE>(fileType) &&
+         fileType != FileType::UNKNOW;
 }
 } // namespace MetaUtils
-}  // namespace Media
-}  // namespace OHOS
-#endif  // META_UTILS
+} // namespace Media
+} // namespace OHOS
+#endif // META_UTILS

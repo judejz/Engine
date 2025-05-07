@@ -19,28 +19,28 @@
 #include <linux/if.h>
 #include <memory>
 #include <netdb.h>
+#include <set>
 #include <string>
 #include <vector>
-#include <set>
 
 #include "dns_config_client.h"
-#include "interface_type.h"
 #include "i_net_diag_callback.h"
-#include "i_net_dns_result_callback.h"
 #include "i_net_dns_health_callback.h"
+#include "i_net_dns_result_callback.h"
+#include "interface_type.h"
 #include "net_stats_info.h"
 #include "netsys_controller_callback.h"
-#include "netsys_dns_report_callback.h"
 #include "netsys_controller_define.h"
+#include "netsys_dns_report_callback.h"
 #include "network_sharing.h"
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-#include "netfirewall_parcel.h"
 #include "i_netfirewall_callback.h"
+#include "netfirewall_parcel.h"
 #endif
-#include "uid_range.h"
-#include "netsys_access_policy.h"
-#include "net_all_capabilities.h"
 #include "i_netsys_service.h"
+#include "net_all_capabilities.h"
+#include "netsys_access_policy.h"
+#include "uid_range.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -827,10 +827,8 @@ public:
      * @return Value the return value of the netsys interface call
      */
     virtual int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) = 0;
-    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
-    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr,
-                                 const std::string &ifName) = 0;
+    virtual int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
+    virtual int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) = 0;
 
     /**
      * Register Dns Result Callback Listener.
@@ -877,7 +875,7 @@ public:
      */
     virtual int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) = 0;
 
-    virtual int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn) = 0;
+    virtual int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) = 0;
 
     virtual int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) = 0;
 

@@ -20,8 +20,8 @@
 
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/shape/line_paint_property.h"
-#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/pattern/shape/shape_overlay_modifier.h"
+#include "core/components_ng/pattern/shape/shape_paint_method.h"
 #include "core/components_ng/render/line_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
@@ -31,8 +31,7 @@ class ACE_EXPORT LinePaintMethod : public ShapePaintMethod {
 public:
     LinePaintMethod() = default;
     LinePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~LinePaintMethod() override = default;
@@ -55,11 +54,11 @@ public:
         }
         auto offset = paintWrapper->GetContentOffset();
         return [linePaintProperty, offset, paintWrapper](RSCanvas& canvas) {
-                    LinePainter::DrawLine(canvas, *linePaintProperty, offset);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            LinePainter::DrawLine(canvas, *linePaintProperty, offset);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(LinePaintMethod);

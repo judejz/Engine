@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLATFORM_RES_REGISTER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_PLATFORM_RES_REGISTER_H
 
-#include <string>
 #include <functional>
+#include <string>
 #include <unordered_map>
 
 #include "base/log/log.h"

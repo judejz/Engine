@@ -64,13 +64,7 @@ struct ScrollableParentInfo {
     std::vector<int32_t> parentIds;
 };
 
-enum class SelectOverlayMenuId {
-    COPY,
-    CUT,
-    PASTE,
-    SELECT_ALL,
-    CAMERA_INPUT
-};
+enum class SelectOverlayMenuId { COPY, CUT, PASTE, SELECT_ALL, CAMERA_INPUT };
 
 class SelectOverlayClient : public SelectionHost {
     DECLARE_ACE_TYPE(SelectOverlayClient, SelectionHost);
@@ -152,7 +146,7 @@ protected:
     {
         originIsMenuShow_ = isShow;
     }
-    
+
     bool GetOriginIsMenuShow()
     {
         return originIsMenuShow_;

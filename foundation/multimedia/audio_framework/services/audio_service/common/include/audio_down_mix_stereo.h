@@ -19,14 +19,14 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioDownMixStereo {
 public:
-    AudioDownMixStereo();
-    ~AudioDownMixStereo();
-    int32_t InitMixer(AudioChannelLayout mode, int32_t channels);
-    int32_t Apply(const int32_t &frameLength, float *input, float *output);
+  AudioDownMixStereo();
+  ~AudioDownMixStereo();
+  int32_t InitMixer(AudioChannelLayout mode, int32_t channels);
+  int32_t Apply(const int32_t &frameLength, float *input, float *output);
 
 private:
-    void *handle_;
-    IntegrationMCR::IAudioMcrMixer *mixer_;
+  void *handle_;
+  IntegrationMCR::IAudioMcrMixer *mixer_;
 };
 } // namespace AudioStandard
 } // namespace OHOS

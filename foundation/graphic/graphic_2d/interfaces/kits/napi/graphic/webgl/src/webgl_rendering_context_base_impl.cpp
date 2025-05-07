@@ -51,8 +51,8 @@ void WebGLRenderingContextBaseImpl::Init()
     maxVertexAttribs_ = static_cast<GLuint>(max);
     arrayVertexAttribs_.resize(maxVertexAttribs_);
 
-    stencilMask_[0] = 0xffffffff; // 0xffffffff: stencilMask_ max value
-    stencilMask_[1] = 0xffffffff; // 0xffffffff: stencilMask_ max value
+    stencilMask_[0] = 0xffffffff;     // 0xffffffff: stencilMask_ max value
+    stencilMask_[1] = 0xffffffff;     // 0xffffffff: stencilMask_ max value
     stencilFuncMask_[0] = 0xffffffff; // 0xffffffff: stencilFuncMask_ max value
     stencilFuncMask_[1] = 0xffffffff; // 0xffffffff: stencilFuncMask_ max value
     stencilFuncRef_[0] = 0;
@@ -69,8 +69,8 @@ void WebGLRenderingContextBaseImpl::Init()
     colorMask_[3] = false; // 3: a
 
     LOGD("WebGL Init maxTextureImageUnits %{public}d, maxTextureSize %{public}d, maxCubeMapTextureSize %{public}d, "
-        "maxRenderBufferSize %{public}d, maxVertexAttribs %{public}d", maxTextureImageUnits_,
-        maxTextureSize_, maxCubeMapTextureSize_, maxRenderBufferSize_, maxVertexAttribs_);
+         "maxRenderBufferSize %{public}d, maxVertexAttribs %{public}d",
+        maxTextureImageUnits_, maxTextureSize_, maxCubeMapTextureSize_, maxRenderBufferSize_, maxVertexAttribs_);
 }
 
 napi_value WebGLRenderingContextBaseImpl::GetContextAttributes(napi_env env)
@@ -151,8 +151,8 @@ napi_value WebGLRenderingContextBaseImpl::BindTexture(napi_env env, GLenum targe
         SET_ERROR(WebGLRenderingContextBase::INVALID_OPERATION);
         return NVal::CreateNull(env).val_;
     }
-    if (boundTexture_[index][activeTextureIndex_] && boundTexture_[index][activeTextureIndex_] !=
-        static_cast<uint32_t>(texture)) {
+    if (boundTexture_[index][activeTextureIndex_] &&
+        boundTexture_[index][activeTextureIndex_] != static_cast<uint32_t>(texture)) {
         LOGD("WebGL bindTexture has been bound to textureId %{public}u", boundTexture_[index][activeTextureIndex_]);
     }
     boundTexture_[index][activeTextureIndex_] = texture;
@@ -255,8 +255,8 @@ napi_value WebGLRenderingContextBaseImpl::BindFrameBuffer(napi_env env, GLenum t
     if (webGlFramebuffer) {
         webGlFramebuffer->SetTarget(target);
     }
-    LOGD("WebGL bindFramebuffer target %{public}u frameBufferId %{public}u result %{public}u",
-        target, frameBufferId, GetError_());
+    LOGD("WebGL bindFramebuffer target %{public}u frameBufferId %{public}u result %{public}u", target, frameBufferId,
+        GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -453,8 +453,8 @@ napi_value WebGLRenderingContextBaseImpl::ShaderSource(napi_env env, napi_value 
     GLchar* str = const_cast<GLchar*>(source.c_str());
     glShaderSource(static_cast<GLuint>(shaderId), 1, &str, &length);
     webGlShader->SetShaderRes(source);
-    LOGD("WebGL shaderSource shaderId %{public}u source: '%{public}s' result %{public}u",
-        shaderId, source.c_str(), GetError_());
+    LOGD("WebGL shaderSource shaderId %{public}u source: '%{public}s' result %{public}u", shaderId, source.c_str(),
+        GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -511,8 +511,8 @@ napi_value WebGLRenderingContextBaseImpl::DeleteFrameBuffer(napi_env env, napi_v
     if (target) {
         glBindFramebuffer(target, 0);
     }
-    LOGD("WebGL deleteFramebuffer target %{public}u framebufferId %{public}u result %{public}u",
-        target, frameBufferId, GetError_());
+    LOGD("WebGL deleteFramebuffer target %{public}u framebufferId %{public}u result %{public}u", target, frameBufferId,
+        GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -682,8 +682,9 @@ napi_value WebGLRenderingContextBaseImpl::GetShaderPrecisionFormat(
     }
     if (!CheckGLenum(precisionType,
             { WebGLRenderingContextBase::LOW_FLOAT, WebGLRenderingContextBase::MEDIUM_FLOAT,
-            WebGLRenderingContextBase::HIGH_FLOAT, WebGLRenderingContextBase::LOW_INT,
-            WebGLRenderingContextBase::MEDIUM_INT, WebGLRenderingContextBase::HIGH_INT }, {})) {
+                WebGLRenderingContextBase::HIGH_FLOAT, WebGLRenderingContextBase::LOW_INT,
+                WebGLRenderingContextBase::MEDIUM_INT, WebGLRenderingContextBase::HIGH_INT },
+            {})) {
         SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_ENUM, "CheckGLenum failed.");
         return NVal::CreateNull(env).val_;
     }
@@ -747,8 +748,8 @@ napi_value WebGLRenderingContextBaseImpl::HandleFrameBufferAttachmentPname(
         case GL_FRAMEBUFFER_ATTACHMENT_OBJECT_NAME: {
             glGetFramebufferAttachmentParameteriv(target, attachment, pname, &params);
             LOGD("WebGL getFramebufferAttachmentParameter objectId %{public}d", params);
-            return (type == WebGLRenderingContextBase::RENDERBUFFER) ? GetObject<WebGLRenderbuffer>(env, params) :
-                GetObject<WebGLTexture>(env, params);
+            return (type == WebGLRenderingContextBase::RENDERBUFFER) ? GetObject<WebGLRenderbuffer>(env, params)
+                                                                     : GetObject<WebGLTexture>(env, params);
         }
         case GL_FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER: {
             if (!IsHighWebGL()) {
@@ -812,8 +813,8 @@ napi_value WebGLRenderingContextBaseImpl::GetFrameBufferAttachmentParameter(
     }
     GLint type = 0;
     glGetFramebufferAttachmentParameteriv(target, attachment, GL_FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE, &type);
-    LOGD("WebGL getFramebufferAttachmentParameter target %{public}u %{public}u %{public}u %{public}d",
-        target, attachment, pname, type);
+    LOGD("WebGL getFramebufferAttachmentParameter target %{public}u %{public}u %{public}u %{public}d", target,
+        attachment, pname, type);
     if ((type != WebGLRenderingContextBase::RENDERBUFFER) && (type != WebGLRenderingContextBase::TEXTURE)) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
         return NVal::CreateNull(env).val_;
@@ -825,12 +826,12 @@ napi_value WebGLRenderingContextBaseImpl::GetFrameBufferAttachmentParameter(
 napi_value WebGLRenderingContextBaseImpl::FrameBufferRenderBuffer(
     napi_env env, GLenum target, GLenum attachment, GLenum renderBufferTarget, napi_value object)
 {
-    LOGD("WebGL framebufferRenderbuffer target %{public}u %{public}u %{public}u",
-        target, attachment, renderBufferTarget);
+    LOGD("WebGL framebufferRenderbuffer target %{public}u %{public}u %{public}u", target, attachment,
+        renderBufferTarget);
     uint32_t frameBufferTargetIdx = 0;
     if (!CheckFrameBufferTarget(env, target, frameBufferTargetIdx)) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_ENUM,
-            "WebGL framebufferRenderbuffer invalid target %{public}u", target);
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_ENUM, "WebGL framebufferRenderbuffer invalid target %{public}u", target);
         return NVal::CreateNull(env).val_;
     }
     if (!CheckAttachment(env, attachment)) {
@@ -999,8 +1000,8 @@ napi_value WebGLRenderingContextBaseImpl::GetUniformLocation(napi_env env, napi_
     }
 
     GLint locationId = glGetUniformLocation(programId, name.c_str());
-    LOGD("WebGL getUniformLocation locationId programId %{public}u name '%{public}s' %{public}d",
-        programId, name.c_str(), locationId);
+    LOGD("WebGL getUniformLocation locationId programId %{public}u name '%{public}s' %{public}d", programId,
+        name.c_str(), locationId);
     if (locationId == -1) {
         return NVal::CreateNull(env).val_;
     }
@@ -1039,13 +1040,13 @@ napi_value WebGLRenderingContextBaseImpl::GetAttribLocation(napi_env env, napi_v
     }
     GLuint programId = webGlProgram->GetProgramId();
     GLint returnValue = glGetAttribLocation(programId, const_cast<char*>(name.c_str()));
-    LOGD("WebGL getAttribLocation programId %{public}u name %{public}s, location %{public}d",
-        programId, name.c_str(), returnValue);
+    LOGD("WebGL getAttribLocation programId %{public}u name %{public}s, location %{public}d", programId, name.c_str(),
+        returnValue);
     return NVal::CreateInt64(env, static_cast<int64_t>(returnValue)).val_;
 }
 
-napi_value WebGLRenderingContextBaseImpl::GetVertexAttrib(napi_env env, GLenum pname, GLuint index,
-    VertexAttribInfo* info)
+napi_value WebGLRenderingContextBaseImpl::GetVertexAttrib(
+    napi_env env, GLenum pname, GLuint index, VertexAttribInfo* info)
 {
     if (info == nullptr) {
         return NVal::CreateNull(env).val_;
@@ -1245,9 +1246,9 @@ napi_value WebGLRenderingContextBaseImpl::ClearColor(
     napi_env env, GLclampf red, GLclampf green, GLclampf blue, GLclampf alpha)
 {
     LOGD("WebGL clearColor [%{public}f, %{public}f, %{public}f, %{public}f]", red, green, blue, alpha);
-    clearColor_[0] = red; // 0:red
+    clearColor_[0] = red;   // 0:red
     clearColor_[1] = green; // 1:green
-    clearColor_[2] = blue; // 2:blue
+    clearColor_[2] = blue;  // 2:blue
     clearColor_[3] = alpha; // 3:alpha
     glClearColor(red, green, blue, alpha);
     return NVal::CreateNull(env).val_;
@@ -1256,9 +1257,9 @@ napi_value WebGLRenderingContextBaseImpl::ClearColor(
 napi_value WebGLRenderingContextBaseImpl::ColorMask(
     napi_env env, GLboolean red, GLboolean green, GLboolean blue, GLboolean alpha)
 {
-    colorMask_[0] = red; // 0:red
+    colorMask_[0] = red;   // 0:red
     colorMask_[1] = green; // 1:green
-    colorMask_[2] = blue; // 2:blue
+    colorMask_[2] = blue;  // 2:blue
     colorMask_[3] = alpha; // 3:alpha
     glColorMask(static_cast<GLboolean>(red), static_cast<GLboolean>(green), static_cast<GLboolean>(blue),
         static_cast<GLboolean>(alpha));
@@ -1268,8 +1269,7 @@ napi_value WebGLRenderingContextBaseImpl::ColorMask(
 napi_value WebGLRenderingContextBaseImpl::Clear(napi_env env, GLbitfield mask)
 {
     if (mask & ~(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT)) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL clear mask %{public}x failed.", mask);
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "WebGL clear mask %{public}x failed.", mask);
         return NVal::CreateNull(env).val_;
     }
     GLenum result = CheckFrameBufferBoundComplete(env);
@@ -1310,8 +1310,7 @@ napi_value WebGLRenderingContextBaseImpl::UseProgram(napi_env env, napi_value ob
     }
     currentProgramId_ = program;
     glUseProgram(static_cast<GLuint>(program));
-    LOGD("WebGL useProgram programId %{public}u %{public}u result %{public}u",
-        program, currentProgramId_, GetError_());
+    LOGD("WebGL useProgram programId %{public}u %{public}u result %{public}u", program, currentProgramId_, GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -1341,8 +1340,8 @@ napi_value WebGLRenderingContextBaseImpl::LinkProgram(napi_env env, napi_value o
 
 napi_value WebGLRenderingContextBaseImpl::RenderBufferStorage(napi_env env, const TexStorageArg& arg)
 {
-    LOGD("WebGL renderbufferStorage target %{public}u %{public}u %{public}d %{public}d",
-        arg.target, arg.internalFormat, arg.width, arg.height);
+    LOGD("WebGL renderbufferStorage target %{public}u %{public}u %{public}d %{public}d", arg.target, arg.internalFormat,
+        arg.width, arg.height);
     WebGLRenderbuffer* renderBuffer = CheckRenderBufferStorage(env, arg);
     if (renderBuffer == nullptr) {
         return NVal::CreateNull(env).val_;
@@ -1386,8 +1385,8 @@ napi_value WebGLRenderingContextBaseImpl::VertexAttribPointer(napi_env env, cons
         SET_ERROR(result);
         return NVal::CreateNull(env).val_;
     }
-    glVertexAttribPointer(vertexInfo.index, vertexInfo.size, vertexInfo.type, vertexInfo.normalized,
-        vertexInfo.stride, reinterpret_cast<GLvoid*>(vertexInfo.offset));
+    glVertexAttribPointer(vertexInfo.index, vertexInfo.size, vertexInfo.type, vertexInfo.normalized, vertexInfo.stride,
+        reinterpret_cast<GLvoid*>(vertexInfo.offset));
     LOGD("WebGL vertexAttribPointer index %{public}u result %{public}u", vertexInfo.index, GetError_());
     return NVal::CreateNull(env).val_;
 }
@@ -1479,25 +1478,24 @@ napi_value WebGLRenderingContextBaseImpl::BindAttribLocation(
     GLuint programId = webGLProgram->GetProgramId();
 
     if (index >= GetMaxVertexAttribs()) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL bindAttribLocation invalid index %{public}u", index);
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_VALUE, "WebGL bindAttribLocation invalid index %{public}u", index);
         return NVal::CreateNull(env).val_;
     }
 
     if (!CheckLocationName(name)) {
         return NVal::CreateNull(env).val_;
     }
-    LOGD("WebGL bindAttribLocation programId %{public}u index %{public}u name %{public}s",
-        programId, index, name.c_str());
+    LOGD("WebGL bindAttribLocation programId %{public}u index %{public}u name %{public}s", programId, index,
+        name.c_str());
     glBindAttribLocation(programId, index, const_cast<char*>(name.c_str()));
     return NVal::CreateNull(env).val_;
 }
 
 napi_value WebGLRenderingContextBaseImpl::GenerateMipmap(napi_env env, GLenum target)
 {
-    if (!CheckGLenum(target,
-        { WebGLRenderingContextBase::TEXTURE_2D, WebGLRenderingContextBase::TEXTURE_CUBE_MAP },
-        { WebGL2RenderingContextBase::TEXTURE_3D, WebGL2RenderingContextBase::TEXTURE_2D_ARRAY })) {
+    if (!CheckGLenum(target, { WebGLRenderingContextBase::TEXTURE_2D, WebGLRenderingContextBase::TEXTURE_CUBE_MAP },
+            { WebGL2RenderingContextBase::TEXTURE_3D, WebGL2RenderingContextBase::TEXTURE_2D_ARRAY })) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
         return NVal::CreateNull(env).val_;
     }
@@ -1540,8 +1538,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformF(
     GLint location = webGLUniformLocation->GetUniformLocationId();
 
     // 0,1,2,3 index for data
-    LOGD("WebGL uniform location %{public}d [%{public}f %{public}f %{public}f %{public}f]",
-        location, data[0], data[1], data[2], data[3]);
+    LOGD("WebGL uniform location %{public}d [%{public}f %{public}f %{public}f %{public}f]", location, data[0], data[1],
+        data[2], data[3]);
     switch (count) {
         case PARAMETERS_NUM_1:
             glUniform1f(location, data[0]);
@@ -1556,7 +1554,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformF(
             glUniform4f(location, data[0], data[1], data[2], data[3]); // 0,1,2,3 index for data
             break;
         default:
-            break;;
+            break;
+            ;
     }
     return NVal::CreateNull(env).val_;
 }
@@ -1571,8 +1570,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformI(
     }
     GLint location = webGLUniformLocation->GetUniformLocationId();
     // 0,1,2,3 index for data
-    LOGD("WebGL uniform location %{public}d [%{public}d %{public}d %{public}d %{public}d]",
-        location, data[0], data[1], data[2], data[3]);
+    LOGD("WebGL uniform location %{public}d [%{public}d %{public}d %{public}d %{public}d]", location, data[0], data[1],
+        data[2], data[3]);
     switch (count) {
         case PARAMETERS_NUM_1:
             glUniform1i(location, data[0]);
@@ -1601,8 +1600,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformUi(
         return NVal::CreateNull(env).val_;
     }
     GLint location = webGLUniformLocation->GetUniformLocationId();
-    LOGD("WebGL uniformXui location %{public}d [%{public}u %{public}u %{public}u %{public}u]",
-        location, data[0], data[1], data[2], data[3]); // 0,1,2,3 index for data
+    LOGD("WebGL uniformXui location %{public}d [%{public}u %{public}u %{public}u %{public}u]", location, data[0],
+        data[1], data[2], data[3]); // 0,1,2,3 index for data
     switch (count) {
         case PARAMETERS_NUM_1:
             glUniform1ui(location, data[0]);
@@ -1630,9 +1629,9 @@ static std::tuple<GLenum, GLsizei, T*> CheckUniformDataInfo(
     GLuint count = static_cast<GLuint>(readData.GetBufferLength() / sizeof(T));
     T* srcData = reinterpret_cast<T*>(readData.GetBuffer());
     LOGD("WebGL CheckUniformDataInfo count %{public}u length %{public}zu %{public}zu Offset %{public}zu %{public}zu",
-         static_cast<unsigned int>(count), static_cast<size_t>(readData.GetBufferLength()),
-         static_cast<size_t>(info->elemCount), static_cast<size_t>(info->srcOffset),
-         static_cast<size_t>(info->srcLength));
+        static_cast<unsigned int>(count), static_cast<size_t>(readData.GetBufferLength()),
+        static_cast<size_t>(info->elemCount), static_cast<size_t>(info->srcOffset),
+        static_cast<size_t>(info->srcLength));
     if (isHighWebGL) {
         if (count <= info->srcOffset || count < info->srcLength) {
             return make_tuple(WebGLRenderingContextBase::INVALID_VALUE, 0, nullptr);
@@ -1717,8 +1716,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformIv(
     }
     readData.DumpBuffer(readData.GetBufferDataType());
     if (readData.GetBufferDataType() != BUFFER_DATA_INT_32) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL UniformIv not support data type %{public}d", readData.GetBufferDataType());
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "WebGL UniformIv not support data type %{public}d",
+            readData.GetBufferDataType());
         return NVal::CreateNull(env).val_;
     }
     GLenum result = 0;
@@ -1784,7 +1783,8 @@ napi_value WebGLRenderingContextBaseImpl::UniformUiv(
             break;
         case PARAMETERS_NUM_2:
             glUniform2uiv(location, count / PARAMETERS_NUM_2, srcData);
-            break;;
+            break;
+            ;
         case PARAMETERS_NUM_3:
             glUniform3uiv(location, count / PARAMETERS_NUM_3, srcData);
             break;
@@ -1846,8 +1846,7 @@ napi_value WebGLRenderingContextBaseImpl::UniformMatrixFv(
     WebGLReadBufferArg readData(env);
     napi_status status = readData.GenBufferData(data, BUFFER_DATA_FLOAT_32);
     if (status != napi_ok) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "WebGL uniformMatrix_fv failed to getbuffer data");
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "WebGL uniformMatrix_fv failed to getbuffer data");
         return NVal::CreateNull(env).val_;
     }
     readData.DumpBuffer(readData.GetBufferDataType());
@@ -1934,10 +1933,11 @@ napi_value WebGLRenderingContextBaseImpl::StencilFunc(napi_env env, GLenum func,
 {
     LOGD("WebGL stencilFunc func %{public}u %{public}d %{public}u", func, ref, mask);
     if (!CheckGLenum(func,
-        { WebGLRenderingContextBase::NEVER, WebGLRenderingContextBase::LESS, WebGLRenderingContextBase::EQUAL,
-            WebGLRenderingContextBase::LEQUAL, WebGLRenderingContextBase::GREATER,
-            WebGLRenderingContextBase::NOTEQUAL, WebGLRenderingContextBase::GEQUAL,
-            WebGLRenderingContextBase::ALWAYS }, {})) {
+            { WebGLRenderingContextBase::NEVER, WebGLRenderingContextBase::LESS, WebGLRenderingContextBase::EQUAL,
+                WebGLRenderingContextBase::LEQUAL, WebGLRenderingContextBase::GREATER,
+                WebGLRenderingContextBase::NOTEQUAL, WebGLRenderingContextBase::GEQUAL,
+                WebGLRenderingContextBase::ALWAYS },
+            {})) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
         return NVal::CreateNull(env).val_;
     }
@@ -1976,10 +1976,11 @@ napi_value WebGLRenderingContextBaseImpl::StencilFuncSeparate(
             return NVal::CreateNull(env).val_;
     }
     if (!CheckGLenum(func,
-        { WebGLRenderingContextBase::NEVER, WebGLRenderingContextBase::LESS, WebGLRenderingContextBase::EQUAL,
-            WebGLRenderingContextBase::LEQUAL, WebGLRenderingContextBase::GREATER,
-            WebGLRenderingContextBase::NOTEQUAL, WebGLRenderingContextBase::GEQUAL,
-            WebGLRenderingContextBase::ALWAYS }, {})) {
+            { WebGLRenderingContextBase::NEVER, WebGLRenderingContextBase::LESS, WebGLRenderingContextBase::EQUAL,
+                WebGLRenderingContextBase::LEQUAL, WebGLRenderingContextBase::GREATER,
+                WebGLRenderingContextBase::NOTEQUAL, WebGLRenderingContextBase::GEQUAL,
+                WebGLRenderingContextBase::ALWAYS },
+            {})) {
         SET_ERROR(WebGLRenderingContextBase::INVALID_ENUM);
         return NVal::CreateNull(env).val_;
     }
@@ -2039,8 +2040,8 @@ napi_value WebGLRenderingContextBaseImpl::TexParameteri(napi_env env, GLenum tar
         return NVal::CreateNull(env).val_;
     }
     glTexParameteri(target, pname, static_cast<GLint>(param));
-    LOGD("WebGL texParameteri target %{public}u %{public}u %{public}d result %{public}u ",
-        target, pname, param, GetError_());
+    LOGD("WebGL texParameteri target %{public}u %{public}u %{public}d result %{public}u ", target, pname, param,
+        GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -2052,8 +2053,8 @@ napi_value WebGLRenderingContextBaseImpl::TexParameterf(napi_env env, GLenum tar
         return NVal::CreateNull(env).val_;
     }
     glTexParameterf(target, pname, static_cast<GLfloat>(param));
-    LOGD("WebGL texParameterf target %{public}u %{public}u %{public}f result %{public}u ",
-        target, pname, param, GetError_());
+    LOGD("WebGL texParameterf target %{public}u %{public}u %{public}f result %{public}u ", target, pname, param,
+        GetError_());
     return NVal::CreateNull(env).val_;
 }
 
@@ -2218,8 +2219,8 @@ napi_value WebGLRenderingContextBaseImpl::GetUniform(napi_env env, napi_value pr
     WebGLProgram* webGLProgram = WebGLProgram::GetObjectInstance(env, programObj);
     WebGLUniformLocation* webGLUniformLocation = WebGLUniformLocation::GetObjectInstance(env, uniformObj);
     if (webGLUniformLocation == nullptr || webGLProgram == nullptr) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE,
-            "webGLUniformLocation or webGLProgram is nullptr.");
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_VALUE, "webGLUniformLocation or webGLProgram is nullptr.");
         return NVal::CreateNull(env).val_;
     }
     GLuint programId = webGLProgram->GetProgramId();
@@ -2342,8 +2343,8 @@ bool WebGLRenderingContextBaseImpl::CheckAttachment(napi_env env, GLenum attachm
     if (!CheckGLenum(attachment, glSupport, {})) {
         if (IsHighWebGL()) {
             if (attachment < WebGLRenderingContextBase::COLOR_ATTACHMENT0 ||
-                attachment > WebGLRenderingContextBase::COLOR_ATTACHMENT0 +
-                static_cast<GLenum>(GetMaxColorAttachments())) {
+                attachment >
+                    WebGLRenderingContextBase::COLOR_ATTACHMENT0 + static_cast<GLenum>(GetMaxColorAttachments())) {
                 return false;
             }
         }
@@ -2434,15 +2435,10 @@ WebGLBuffer* WebGLRenderingContextBaseImpl::GetBoundBuffer(napi_env env, GLenum 
 bool WebGLRenderingContextBaseImpl::CheckDrawMode(napi_env env, GLenum mode)
 {
     return CheckGLenum(mode,
-        {
-            WebGLRenderingContextBase::POINTS,
-            WebGLRenderingContextBase::LINE_STRIP,
-            WebGLRenderingContextBase::LINE_LOOP,
-            WebGLRenderingContextBase::LINES,
-            WebGLRenderingContextBase::TRIANGLE_STRIP,
-            WebGLRenderingContextBase::TRIANGLE_FAN,
-            WebGLRenderingContextBase::TRIANGLES
-        },
+        { WebGLRenderingContextBase::POINTS, WebGLRenderingContextBase::LINE_STRIP,
+            WebGLRenderingContextBase::LINE_LOOP, WebGLRenderingContextBase::LINES,
+            WebGLRenderingContextBase::TRIANGLE_STRIP, WebGLRenderingContextBase::TRIANGLE_FAN,
+            WebGLRenderingContextBase::TRIANGLES },
         {});
 }
 
@@ -2601,16 +2597,15 @@ bool WebGLRenderingContextBaseImpl::CheckPixelsType(napi_env env, GLenum type)
             GL_HALF_FLOAT_OES },
         { GL_UNSIGNED_BYTE, GL_BYTE, GL_HALF_FLOAT, GL_FLOAT, GL_UNSIGNED_SHORT, GL_UNSIGNED_SHORT_5_6_5,
             GL_UNSIGNED_SHORT_4_4_4_4, GL_UNSIGNED_SHORT_5_5_5_1, GL_SHORT, GL_UNSIGNED_INT,
-            GL_UNSIGNED_INT_2_10_10_10_REV, GL_UNSIGNED_INT_10F_11F_11F_REV, GL_UNSIGNED_INT_5_9_9_9_REV, GL_INT
-        });
+            GL_UNSIGNED_INT_2_10_10_10_REV, GL_UNSIGNED_INT_10F_11F_11F_REV, GL_UNSIGNED_INT_5_9_9_9_REV, GL_INT });
 }
 
 bool WebGLRenderingContextBaseImpl::CheckStencil(napi_env env)
 {
     if (stencilMask_[0] != stencilMask_[1] || stencilFuncRef_[0] != stencilFuncRef_[1] ||
         stencilFuncMask_[0] != stencilFuncMask_[1]) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_OPERATION,
-            "front and back stencils settings do not match");
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_OPERATION, "front and back stencils settings do not match");
         return false;
     }
     return true;
@@ -2619,8 +2614,7 @@ bool WebGLRenderingContextBaseImpl::CheckStencil(napi_env env)
 bool WebGLRenderingContextBaseImpl::CheckLocationName(const std::string& name)
 {
     if (name.size() > MAX_LOCATION_LENGTH) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "check name size failed.%{public}zu",
-            name.size());
+        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_VALUE, "check name size failed.%{public}zu", name.size());
         return false;
     }
     if (!WebGLArg::CheckString(name)) {
@@ -2638,8 +2632,8 @@ WebGLRenderbuffer* WebGLRenderingContextBaseImpl::CheckRenderBufferStorage(napi_
 {
     uint32_t index = 0;
     if (!CheckRenderBufferTarget(env, arg.target, index)) {
-        SET_ERROR_WITH_LOG(WebGLRenderingContextBase::INVALID_ENUM,
-            "WebGL renderbufferStorage invalid target %{public}u", arg.target);
+        SET_ERROR_WITH_LOG(
+            WebGLRenderingContextBase::INVALID_ENUM, "WebGL renderbufferStorage invalid target %{public}u", arg.target);
         return nullptr;
     }
     if (!CheckInternalFormat(env, arg.internalFormat)) {
@@ -2805,8 +2799,7 @@ GLenum WebGLRenderingContextBaseImpl::GetBoundFrameBufferColorFormat(napi_env en
 VertexAttribInfo* WebGLRenderingContextBaseImpl::GetVertexAttribInfo(GLint index)
 {
     if (index >= static_cast<GLint>(arrayVertexAttribs_.size())) {
-        LOGE("Invalid index for VertexAttrib %{public}d, max %{public}zu",
-            index, arrayVertexAttribs_.size());
+        LOGE("Invalid index for VertexAttrib %{public}d, max %{public}zu", index, arrayVertexAttribs_.size());
         return nullptr;
     }
     return &arrayVertexAttribs_[index];

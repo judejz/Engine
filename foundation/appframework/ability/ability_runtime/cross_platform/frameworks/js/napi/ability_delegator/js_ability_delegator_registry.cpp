@@ -16,6 +16,7 @@
 #include "js_ability_delegator_registry.h"
 
 #include <memory>
+
 #include "ability_delegator.h"
 #include "ability_delegator_registry.h"
 #include "hilog_wrapper.h"
@@ -34,11 +35,11 @@ public:
     JsAbilityDelegatorRegistry() = default;
     ~JsAbilityDelegatorRegistry() = default;
 
-    static void Finalizer(napi_env env, void *data, void *hint)
+    static void Finalizer(napi_env env, void* data, void* hint)
     {
         RESMGR_HILOGI(RESMGR_TAG, "enter");
         reference.reset();
-        std::unique_ptr<JsAbilityDelegatorRegistry>(static_cast<JsAbilityDelegatorRegistry *>(data));
+        std::unique_ptr<JsAbilityDelegatorRegistry>(static_cast<JsAbilityDelegatorRegistry*>(data));
     }
 
     static napi_value GetAbilityDelegator(napi_env env, napi_callback_info info)
@@ -92,17 +93,16 @@ napi_value JsAbilityDelegatorRegistryInit(napi_env env, napi_value exportObj)
         RESMGR_HILOGE(RESMGR_TAG, "Invalid input parameters");
         return nullptr;
     }
-    
+
     std::unique_ptr<JsAbilityDelegatorRegistry> jsDelegatorManager = std::make_unique<JsAbilityDelegatorRegistry>();
     napi_wrap(env, exportObj, jsDelegatorManager.release(), JsAbilityDelegatorRegistry::Finalizer, nullptr, nullptr);
 
-    const char *moduleName = "JsAbilityDelegatorRegistry";
-    BindNativeFunction(env, exportObj, "getAbilityDelegator", moduleName,
-        JsAbilityDelegatorRegistry::GetAbilityDelegator);
+    const char* moduleName = "JsAbilityDelegatorRegistry";
+    BindNativeFunction(
+        env, exportObj, "getAbilityDelegator", moduleName, JsAbilityDelegatorRegistry::GetAbilityDelegator);
     BindNativeFunction(env, exportObj, "getArguments", moduleName, JsAbilityDelegatorRegistry::GetArguments);
 
-    napi_set_named_property(env, exportObj, "AbilityLifecycleState",
-        AbilityLifecycleStateInit(env));
+    napi_set_named_property(env, exportObj, "AbilityLifecycleState", AbilityLifecycleStateInit(env));
 
     return CreateJsUndefined(env);
 }
@@ -124,18 +124,18 @@ napi_value AbilityLifecycleStateInit(napi_env env)
         return nullptr;
     }
 
-    napi_set_named_property(env, objValue, "UNINITIALIZED",
-        CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::UNINITIALIZED)));
-    napi_set_named_property(env, objValue, "CREATE",
-        CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::CREATE)));
-    napi_set_named_property(env, objValue, "FOREGROUND",
-        CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::FOREGROUND)));
-    napi_set_named_property(env, objValue, "BACKGROUND",
-        CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::BACKGROUND)));
-    napi_set_named_property(env, objValue, "DESTROY",
-        CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::DESTROY)));
+    napi_set_named_property(
+        env, objValue, "UNINITIALIZED", CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::UNINITIALIZED)));
+    napi_set_named_property(
+        env, objValue, "CREATE", CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::CREATE)));
+    napi_set_named_property(
+        env, objValue, "FOREGROUND", CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::FOREGROUND)));
+    napi_set_named_property(
+        env, objValue, "BACKGROUND", CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::BACKGROUND)));
+    napi_set_named_property(
+        env, objValue, "DESTROY", CreateJsValue(env, static_cast<int32_t>(AbilityLifecycleState::DESTROY)));
 
     return objValue;
 }
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
+} // namespace AbilityDelegatorJs
+} // namespace OHOS

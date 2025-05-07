@@ -16,62 +16,56 @@
 #ifndef HISTREAMER_HIPLAYER_PAUSE_STATE_H
 #define HISTREAMER_HIPLAYER_PAUSE_STATE_H
 
-#include <memory>
 #include "foundation/log.h"
 #include "pipeline/core/error_code.h"
 #include "play_executor.h"
 #include "state.h"
+#include <memory>
 
 namespace OHOS {
 namespace Media {
 class PauseState : public State {
 public:
-    explicit PauseState(StateId stateId, PlayExecutor& executor) : State(stateId, "PauseState", executor)
-    {
-    }
+  explicit PauseState(StateId stateId, PlayExecutor &executor)
+      : State(stateId, "PauseState", executor) {}
 
-    ~PauseState() override = default;
+  ~PauseState() override = default;
 
-    std::tuple<ErrorCode, Action> Enter(Intent) override
-    {
-        MEDIA_LOG_D("Pause state entered.");
-        auto ret = executor_.DoPause();
-        return {ret, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Enter(Intent) override {
+    MEDIA_LOG_D("Pause state entered.");
+    auto ret = executor_.DoPause();
+    return {ret, Action::ACTION_BUTT};
+  }
 
-    std::tuple<ErrorCode, Action> Play() override
-    {
-        MEDIA_LOG_D("Play in pause state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
-    }
+  std::tuple<ErrorCode, Action> Play() override {
+    MEDIA_LOG_D("Play in pause state.");
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
+  }
 
-    std::tuple<ErrorCode, Action> Seek(const Plugin::Any& param) override
-    {
-        MEDIA_LOG_D("Seek in pause state.");
-        std::tuple<ErrorCode, Action> err {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT};
-        FALSE_RETURN_V(Plugin::Any::IsSameTypeWith<SeekInfo>(param), err);
-        auto info = Plugin::AnyCast<SeekInfo>(param);
-        auto ret = executor_.DoSeek(info.hstTime, info.mode, true);
-        return {ret, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Seek(const Plugin::Any &param) override {
+    MEDIA_LOG_D("Seek in pause state.");
+    std::tuple<ErrorCode, Action> err{ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
+                                      Action::ACTION_BUTT};
+    FALSE_RETURN_V(Plugin::Any::IsSameTypeWith<SeekInfo>(param), err);
+    auto info = Plugin::AnyCast<SeekInfo>(param);
+    auto ret = executor_.DoSeek(info.hstTime, info.mode, true);
+    return {ret, Action::ACTION_BUTT};
+  }
 
-    std::tuple<ErrorCode, Action> Pause() override
-    {
-        MEDIA_LOG_D("Pause in pause state.");
-        return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
-    }
+  std::tuple<ErrorCode, Action> Pause() override {
+    MEDIA_LOG_D("Pause in pause state.");
+    return {ErrorCode::SUCCESS, Action::ACTION_BUTT};
+  }
 
-    std::tuple<ErrorCode, Action> Resume() override
-    {
-        MEDIA_LOG_D("Resume in pause state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
-    }
+  std::tuple<ErrorCode, Action> Resume() override {
+    MEDIA_LOG_D("Resume in pause state.");
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_PLAYING};
+  }
 
-    std::tuple<ErrorCode, Action> Stop() override
-    {
-        MEDIA_LOG_D("Stop called in pause state.");
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
-    }
+  std::tuple<ErrorCode, Action> Stop() override {
+    MEDIA_LOG_D("Stop called in pause state.");
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
+  }
 };
 } // namespace Media
 } // namespace OHOS

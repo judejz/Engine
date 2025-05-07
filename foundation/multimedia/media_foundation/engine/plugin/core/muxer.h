@@ -24,28 +24,32 @@ namespace Media {
 namespace Plugin {
 struct MuxerPlugin;
 struct DataSinkHelper {
-    virtual ~DataSinkHelper() = default;
-    virtual Status WriteAt(int64_t offset, const std::shared_ptr<Buffer>& buffer) = 0;
+  virtual ~DataSinkHelper() = default;
+  virtual Status WriteAt(int64_t offset,
+                         const std::shared_ptr<Buffer> &buffer) = 0;
 };
 class Muxer : public Base {
 public:
-    Muxer(const Muxer &) = delete;
-    Muxer operator=(const Muxer &) = delete;
-    ~Muxer() override = default;
-    Status SetTrackParameter(uint32_t trackId, Plugin::Tag tag, const Plugin::ValueType& value);
-    Status GetTrackParameter(uint32_t trackId, Plugin::Tag tag, Plugin::ValueType& value);
-    Status AddTrack(uint32_t& trackId);
-    Status SetDataSink(const std::shared_ptr<DataSinkHelper>& dataSink);
-    Status WriteHeader();
-    Status WriteFrame(const std::shared_ptr<Buffer>& buffer);
-    Status WriteTrailer();
-private:
-    friend class PluginManager;
-
-    Muxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<MuxerPlugin> plugin);
+  Muxer(const Muxer &) = delete;
+  Muxer operator=(const Muxer &) = delete;
+  ~Muxer() override = default;
+  Status SetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                           const Plugin::ValueType &value);
+  Status GetTrackParameter(uint32_t trackId, Plugin::Tag tag,
+                           Plugin::ValueType &value);
+  Status AddTrack(uint32_t &trackId);
+  Status SetDataSink(const std::shared_ptr<DataSinkHelper> &dataSink);
+  Status WriteHeader();
+  Status WriteFrame(const std::shared_ptr<Buffer> &buffer);
+  Status WriteTrailer();
 
 private:
-    std::shared_ptr<MuxerPlugin> muxer_;
+  friend class PluginManager;
+
+  Muxer(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<MuxerPlugin> plugin);
+
+private:
+  std::shared_ptr<MuxerPlugin> muxer_;
 };
 } // namespace Plugin
 } // namespace Media

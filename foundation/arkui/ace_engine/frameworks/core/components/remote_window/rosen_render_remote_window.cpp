@@ -21,7 +21,7 @@ namespace OHOS::Ace {
 void RosenRenderRemoteWindow::Update(const RefPtr<Component>& component)
 {
     RenderRemoteWindow::Update(component);
-    
+
     MarkNeedSyncGeometryProperties();
 }
 

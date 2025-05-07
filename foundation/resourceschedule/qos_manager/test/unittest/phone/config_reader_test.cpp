@@ -12,10 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include <memory>
-#include <string>
 #include "config_reader.h"
 #include "gtest/gtest.h"
+#include <memory>
+#include <string>
 
 namespace OHOS {
 namespace FFRT_TEST {
@@ -25,35 +25,25 @@ using namespace OHOS::ConcurrentTask;
 
 class ConfigReaderTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp();
-    void TearDown();
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp();
+  void TearDown();
 };
 
-void ConfigReaderTest::SetUpTestCase()
-{
-}
+void ConfigReaderTest::SetUpTestCase() {}
 
-void ConfigReaderTest::TearDownTestCase()
-{
-}
+void ConfigReaderTest::TearDownTestCase() {}
 
-void ConfigReaderTest::SetUp()
-{
-}
+void ConfigReaderTest::SetUp() {}
 
-void ConfigReaderTest::TearDown()
-{
-}
+void ConfigReaderTest::TearDown() {}
 
 /**
  * @tc.name: ConfigReaderTest
  * @tc.desc: Test whether the ConfigReader interface are normal.
  * @tc.type: FUNC
  */
-HWTEST_F(ConfigReaderTest, ConfigReaderTest, TestSize.Level1)
-{
-}
-}
-}
+HWTEST_F(ConfigReaderTest, ConfigReaderTest, TestSize.Level1) {}
+} // namespace FFRT_TEST
+} // namespace OHOS

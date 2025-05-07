@@ -20,12 +20,13 @@
 #include <vector>
 
 #include "base/geometry/axis.h"
+#include "core/animation/bezier_variable_velocity_motion.h"
 #include "core/animation/select_motion.h"
 #include "core/animation/spring_curve.h"
-#include "core/animation/bezier_variable_velocity_motion.h"
 #include "core/animation/velocity_motion.h"
 #include "core/components_ng/base/frame_scene_status.h"
 #include "core/components_ng/event/drag_event.h"
+#include "core/components_ng/event/scrollable_event.h"
 #include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
 #include "core/components_ng/pattern/overlay/sheet_presentation_pattern.h"
 #include "core/components_ng/pattern/pattern.h"
@@ -40,7 +41,6 @@
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/render/animation_utils.h"
 #include "core/event/mouse_event.h"
-#include "core/components_ng/event/scrollable_event.h"
 namespace OHOS::Ace::NG {
 class InspectorFilter;
 #ifndef WEARABLE_PRODUCT
@@ -169,8 +169,7 @@ public:
         return scrollEffect_;
     }
     bool HandleEdgeEffect(float offset, int32_t source, const SizeF& size);
-    void HandleFadeEffect(float offset, int32_t source, const SizeF& size,
-        bool isNotPositiveScrollableDistance);
+    void HandleFadeEffect(float offset, int32_t source, const SizeF& size, bool isNotPositiveScrollableDistance);
     virtual void SetEdgeEffectCallback(const RefPtr<ScrollEdgeEffect>& scrollEffect) {}
     bool IsRestrictBoundary()
     {
@@ -335,8 +334,8 @@ public:
     {
         scrollAbort_ = abort;
     }
-    void PlaySpringAnimation(float position, float velocity, float mass, float stiffness, float damping,
-                            bool useTotalOffset = true);
+    void PlaySpringAnimation(
+        float position, float velocity, float mass, float stiffness, float damping, bool useTotalOffset = true);
     void PlayCurveAnimation(float position, float duration, const RefPtr<Curve>& curve, bool canOverScroll);
     virtual float GetTotalOffset() const
     {
@@ -349,13 +348,12 @@ public:
     }
     virtual void OnAnimateStop() {}
     virtual void ScrollTo(float position);
-    virtual void AnimateTo(
-        float position, float duration, const RefPtr<Curve>& curve, bool smooth, bool canOverScroll = false,
-        bool useTotalOffset = true);
+    virtual void AnimateTo(float position, float duration, const RefPtr<Curve>& curve, bool smooth,
+        bool canOverScroll = false, bool useTotalOffset = true);
     virtual bool CanOverScroll(int32_t source)
     {
         auto canOverScroll = (IsScrollableSpringEffect() && source != SCROLL_FROM_AXIS && source != SCROLL_FROM_BAR &&
-            IsScrollable() && (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_));
+                              IsScrollable() && (!ScrollableIdle() || animateOverScroll_ || animateCanOverScroll_));
         if (canOverScroll != lastCanOverScroll_) {
             lastCanOverScroll_ = canOverScroll;
             AddScrollableFrameInfo(source);
@@ -580,7 +578,7 @@ public:
     void GetAxisDumpInfo();
 
     void GetPanDirectionDumpInfo();
-    
+
     void GetPaintPropertyDumpInfo();
 
     void GetEventDumpInfo();
@@ -729,7 +727,7 @@ private:
     void OnAnimateFinish();
     void StopAnimation(std::shared_ptr<AnimationUtils::Animation> animation);
     void PauseAnimation(std::shared_ptr<AnimationUtils::Animation> animation);
-    void InitOption(AnimationOption &option, float duration, const RefPtr<Curve>& curve);
+    void InitOption(AnimationOption& option, float duration, const RefPtr<Curve>& curve);
     float GetScrollDelta(float offset, bool& stopAnimation);
 
     void OnAttachToFrameNode() override;

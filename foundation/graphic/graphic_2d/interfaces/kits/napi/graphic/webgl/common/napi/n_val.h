@@ -17,11 +17,12 @@
 
 #pragma once
 
-#include <memory>
-#include <vector>
-#include <GLES2/gl2.h>
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+#include <GLES2/gl2.h>
+#include <memory>
+#include <vector>
+
 #include "napi/uni_header.h"
 
 namespace OHOS {
@@ -32,7 +33,7 @@ public:
 
     NVal(napi_env nEnv, napi_value nVal);
 
-    NVal &operator=(const NVal &) = default;
+    NVal& operator=(const NVal&) = default;
 
     virtual ~NVal() = default;
 
@@ -55,7 +56,7 @@ public:
 
     std::tuple<bool, std::unique_ptr<char[]>, size_t> ToUTF16String() const;
 
-    std::tuple<bool, void *> ToPointer() const;
+    std::tuple<bool, void*> ToPointer() const;
 
     std::tuple<bool, bool> ToBool() const;
 
@@ -73,21 +74,21 @@ public:
 
     std::tuple<bool, GLsizei> ToGLsizei() const;
 
-    std::tuple<bool, void *, size_t> ToArraybuffer() const;
+    std::tuple<bool, void*, size_t> ToArraybuffer() const;
 
-    std::tuple<bool, float *, size_t> ToFloatBuffer() const;
+    std::tuple<bool, float*, size_t> ToFloatBuffer() const;
 
-    std::tuple<bool, napi_typedarray_type, void *, size_t> ToTypedArray() const;
+    std::tuple<bool, napi_typedarray_type, void*, size_t> ToTypedArray() const;
 
     std::tuple<bool, bool> IsTypeArray() const;
 
-    std::tuple<bool, void *, size_t> ToDataview() const;
+    std::tuple<bool, void*, size_t> ToDataview() const;
 
     std::tuple<bool, bool> IsArray() const;
 
     bool IsDataView() const;
 
-    std::tuple<bool, void *, size_t, size_t, napi_typedarray_type> ToTypedArrayInfo() const;
+    std::tuple<bool, void*, size_t, size_t, napi_typedarray_type> ToTypedArrayInfo() const;
 
     /* Static helpers to create js objects */
     static NVal CreateUndefined(napi_env env);
@@ -102,7 +103,7 @@ public:
 
     static NVal CreateUTF8String(napi_env env, std::string str);
 
-    static NVal CreateUint8Array(napi_env env, void *buf, size_t bufLen);
+    static NVal CreateUint8Array(napi_env env, void* buf, size_t bufLen);
 
     static NVal CreateDouble(napi_env env, double val);
 
@@ -111,25 +112,25 @@ public:
 
     NVal GetProp(std::string propName) const;
 
-    bool AddProp(std::vector<napi_property_descriptor> &&propVec) const;
+    bool AddProp(std::vector<napi_property_descriptor>&& propVec) const;
 
     bool AddProp(std::string propName, napi_value val) const;
 
     /* Static helpers to create prop of js objects */
-    static napi_property_descriptor DeclareNapiProperty(const char *name, napi_value val);
+    static napi_property_descriptor DeclareNapiProperty(const char* name, napi_value val);
 
-    static napi_property_descriptor DeclareNapiStaticProperty(const char *name, napi_value val);
+    static napi_property_descriptor DeclareNapiStaticProperty(const char* name, napi_value val);
 
-    static napi_property_descriptor DeclareNapiFunction(const char *name, napi_callback func);
+    static napi_property_descriptor DeclareNapiFunction(const char* name, napi_callback func);
 
-    static napi_property_descriptor DeclareNapiStaticFunction(const char *name, napi_callback func);
+    static napi_property_descriptor DeclareNapiStaticFunction(const char* name, napi_callback func);
 
-    static napi_property_descriptor DeclareNapiGetter(const char *name, napi_callback getter);
+    static napi_property_descriptor DeclareNapiGetter(const char* name, napi_callback getter);
 
-    static napi_property_descriptor DeclareNapiSetter(const char *name, napi_callback setter);
+    static napi_property_descriptor DeclareNapiSetter(const char* name, napi_callback setter);
 
-    static inline napi_property_descriptor DeclareNapiGetterSetter(const char *name,
-        napi_callback getter, napi_callback setter);
+    static inline napi_property_descriptor DeclareNapiGetterSetter(
+        const char* name, napi_callback getter, napi_callback setter);
 };
 } // namespace Rosen
 } // namespace OHOS

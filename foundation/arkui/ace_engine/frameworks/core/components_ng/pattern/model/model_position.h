@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_POSITION_H
 
-#include "base/memory/ace_type.h"
 #include "base/geometry/animatable_float.h"
+#include "base/memory/ace_type.h"
 
 namespace OHOS::Ace::NG {
 class ModelPosition : public virtual AceType {
@@ -34,9 +34,7 @@ public:
     }
 
     using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallbacks(
-        const WeakPtr<PipelineBase>& context,
-        RenderNodeAnimationCallback&& callback)
+    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
     {
         pos_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
         distance_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));

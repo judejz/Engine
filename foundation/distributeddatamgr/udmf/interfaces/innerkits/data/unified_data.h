@@ -23,39 +23,39 @@ namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedData {
 public:
-    UnifiedData();
-    explicit UnifiedData(std::shared_ptr<UnifiedDataProperties> properties);
+  UnifiedData();
+  explicit UnifiedData(std::shared_ptr<UnifiedDataProperties> properties);
 
-    int64_t GetSize();
-    std::string GetGroupId() const;
+  int64_t GetSize();
+  std::string GetGroupId() const;
 
-    std::shared_ptr<Runtime> GetRuntime() const;
-    void SetRuntime(Runtime &runtime);
+  std::shared_ptr<Runtime> GetRuntime() const;
+  void SetRuntime(Runtime &runtime);
 
-    void AddRecord(const std::shared_ptr<UnifiedRecord> &record);
-    void AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>> &records);
-    std::shared_ptr<UnifiedRecord> GetRecordAt(std::size_t index);
-    void SetRecords(std::vector<std::shared_ptr<UnifiedRecord>> records);
-    std::vector<std::shared_ptr<UnifiedRecord>> GetRecords() const;
+  void AddRecord(const std::shared_ptr<UnifiedRecord> &record);
+  void AddRecords(const std::vector<std::shared_ptr<UnifiedRecord>> &records);
+  std::shared_ptr<UnifiedRecord> GetRecordAt(std::size_t index);
+  void SetRecords(std::vector<std::shared_ptr<UnifiedRecord>> records);
+  std::vector<std::shared_ptr<UnifiedRecord>> GetRecords() const;
 
-    std::vector<UDType> GetUDTypes() const;
-    std::string GetTypes();
-    std::vector<std::string> GetTypesLabels() const;
-    bool HasType(const std::string &type) const;
+  std::vector<UDType> GetUDTypes() const;
+  std::string GetTypes();
+  std::vector<std::string> GetTypesLabels() const;
+  bool HasType(const std::string &type) const;
 
-    bool IsEmpty() const;
-    bool IsValid();
-    bool IsComplete();
+  bool IsEmpty() const;
+  bool IsValid();
+  bool IsComplete();
 
-    void SetProperties(std::shared_ptr<UnifiedDataProperties> properties);
-    std::shared_ptr<UnifiedDataProperties> GetProperties() const;
+  void SetProperties(std::shared_ptr<UnifiedDataProperties> properties);
+  std::shared_ptr<UnifiedDataProperties> GetProperties() const;
 
-    static constexpr int64_t MAX_DATA_SIZE = 200 * 1024 * 1024;
+  static constexpr int64_t MAX_DATA_SIZE = 200 * 1024 * 1024;
 
 private:
-    std::shared_ptr<Runtime> runtime_;
-    std::vector<std::shared_ptr<UnifiedRecord>> records_;
-    std::shared_ptr<UnifiedDataProperties> properties_;
+  std::shared_ptr<Runtime> runtime_;
+  std::vector<std::shared_ptr<UnifiedRecord>> records_;
+  std::shared_ptr<UnifiedDataProperties> properties_;
 };
 } // namespace UDMF
 } // namespace OHOS

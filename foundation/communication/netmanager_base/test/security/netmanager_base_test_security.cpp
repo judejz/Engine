@@ -60,9 +60,9 @@ PermissionDef testNetConnInfoPermDef = {
 PermissionStateFull testNetConnInfoState = {
     .permissionName = "ohos.permission.GET_NETWORK_INFO",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 PermissionDef testNetConnInternetPermDef = {
@@ -79,9 +79,9 @@ PermissionDef testNetConnInternetPermDef = {
 PermissionStateFull testNetConnInternetState = {
     .permissionName = "ohos.permission.INTERNET",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 PermissionDef testNetConnInternalPermDef = {
@@ -98,9 +98,9 @@ PermissionDef testNetConnInternalPermDef = {
 PermissionStateFull testNetConnInternalState = {
     .permissionName = "ohos.permission.CONNECTIVITY_INTERNAL",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 PermissionDef testNetPolicyStrategyPermDef = {
@@ -117,9 +117,9 @@ PermissionDef testNetPolicyStrategyPermDef = {
 PermissionStateFull testManageNetStrategyState = {
     .permissionName = "ohos.permission.MANAGE_NET_STRATEGY",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 PermissionDef testNetSysInternalDef = {
@@ -136,9 +136,9 @@ PermissionDef testNetSysInternalDef = {
 PermissionStateFull testNetSysInternalState = {
     .permissionName = "ohos.permission.NETSYS_INTERNAL",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 PermissionDef testNetConnSettingsPermDef = {
@@ -153,11 +153,11 @@ PermissionDef testNetConnSettingsPermDef = {
 };
 
 PermissionStateFull testNetConnSettingsState = {
-    .grantFlags = { 2 },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
+    .grantFlags = {2},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
     .isGeneral = true,
     .permissionName = "ohos.permission.MANAGE_SECURE_SETTINGS",
-    .resDeviceID = { "local" },
+    .resDeviceID = {"local"},
 };
 
 PermissionDef testNetStatsPermDef = {
@@ -174,18 +174,18 @@ PermissionDef testNetStatsPermDef = {
 PermissionStateFull testNetStatsState = {
     .permissionName = "ohos.permission.GET_NETWORK_STATS",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 HapPolicyParams netManagerBasePolicy = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = { testNetConnInfoPermDef, testNetConnInternetPermDef, testNetConnInternalPermDef,
-        testNetPolicyStrategyPermDef, testNetSysInternalDef, testNetStatsPermDef },
-    .permStateList = { testNetConnInfoState, testNetConnInternetState, testNetConnInternalState,
-        testManageNetStrategyState, testNetSysInternalState, testNetStatsState },
+    .permList = {testNetConnInfoPermDef, testNetConnInternetPermDef, testNetConnInternalPermDef,
+                 testNetPolicyStrategyPermDef, testNetSysInternalDef, testNetStatsPermDef},
+    .permStateList = {testNetConnInfoState, testNetConnInternetState, testNetConnInternalState,
+                      testManageNetStrategyState, testNetSysInternalState, testNetStatsState},
 };
 
 PermissionDef testNoPermissionDef = {
@@ -202,23 +202,23 @@ PermissionDef testNoPermissionDef = {
 PermissionStateFull testNoPermissionState = {
     .permissionName = "",
     .isGeneral = true,
-    .resDeviceID = { "local" },
-    .grantStatus = { PermissionState::PERMISSION_GRANTED },
-    .grantFlags = { 2 },
+    .resDeviceID = {"local"},
+    .grantStatus = {PermissionState::PERMISSION_GRANTED},
+    .grantFlags = {2},
 };
 
 HapPolicyParams testNoPermission = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = { testNoPermissionDef },
-    .permStateList = { testNoPermissionState },
+    .permList = {testNoPermissionDef},
+    .permStateList = {testNoPermissionState},
 };
 
 HapPolicyParams netDataSharePolicy = {
     .apl = APL_SYSTEM_BASIC,
     .domain = "test.domain",
-    .permList = { testNetConnSettingsPermDef },
-    .permStateList = { testNetConnSettingsState },
+    .permList = {testNetConnSettingsPermDef},
+    .permStateList = {testNetConnSettingsState},
 };
 } // namespace
 

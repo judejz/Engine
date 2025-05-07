@@ -17,6 +17,7 @@
 #define OHOS_ACE_FRAMEWORK_CJ_DIVIDER_FFI_H
 
 #include <cstdint>
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {

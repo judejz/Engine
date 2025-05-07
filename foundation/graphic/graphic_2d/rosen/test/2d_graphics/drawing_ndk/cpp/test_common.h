@@ -15,12 +15,13 @@
 #ifndef TEST_COMMON_H
 #define TEST_COMMON_H
 
-#include "napi/native_api.h"
+#include <bits/alltypes.h>
 #include <native_drawing/drawing_types.h>
 #include <string>
-#include <bits/alltypes.h>
 
-#define TMUL  1664525
+#include "napi/native_api.h"
+
+#define TMUL 1664525
 #define TADD 1013904223
 
 #define DRAW_COLORWHITE 0xFFFFFFFF
@@ -36,16 +37,23 @@
 
 class TestRend {
 public:
-    TestRend() { init(0); }
-    explicit TestRend(uint32_t seed) { init(seed); }
+    TestRend()
+    {
+        init(0);
+    }
+    explicit TestRend(uint32_t seed)
+    {
+        init(seed);
+    }
     ~TestRend() = default;
-    
+
     uint32_t nextU();
     float_t nextUScalar1();
     uint32_t nextULessThan(uint32_t count);
     float_t nextF();
     float_t nextRangeF(float_t min, float_t max);
     uint32_t nextBits(unsigned bitCount);
+
 protected:
     void init(uint32_t seed);
     uint32_t next(uint32_t seed);
@@ -61,11 +69,26 @@ struct DrawRect {
     float top;
     float right;
     float bottom;
-    bool Contains(float x, float y) const { return x >= left && x < right && y >= top && y < bottom; }
-    float Width(){ return (right - left); }
-    float Height(){ return (bottom - top); }
-    float CenterX(){ return (right - left) / 2; } // 2 for mid
-    float CenterY(){ return (bottom - top) / 2; } // 2 for mid
+    bool Contains(float x, float y) const
+    {
+        return x >= left && x < right && y >= top && y < bottom;
+    }
+    float Width()
+    {
+        return (right - left);
+    }
+    float Height()
+    {
+        return (bottom - top);
+    }
+    float CenterX()
+    {
+        return (right - left) / 2;
+    } // 2 for mid
+    float CenterY()
+    {
+        return (bottom - top) / 2;
+    } // 2 for mid
     bool Inset(float dx, float dy)
     {
         float l = left + dx;
@@ -106,6 +129,6 @@ uint32_t* DrawBitmapGetAddr32(OH_Drawing_Bitmap* bitmap, int x, int y);
 
 void DrawPathGetBound(DrawRect& r, float x, float y);
 
-bool ConvertStringFromJsValue(napi_env env, napi_value jsValue, std::string &value);
-bool ConvertIntFromJsValue(napi_env env, napi_value jsValue, uint32_t &value);
+bool ConvertStringFromJsValue(napi_env env, napi_value jsValue, std::string& value);
+bool ConvertIntFromJsValue(napi_env env, napi_value jsValue, uint32_t& value);
 #endif // TEST_COMMON_H

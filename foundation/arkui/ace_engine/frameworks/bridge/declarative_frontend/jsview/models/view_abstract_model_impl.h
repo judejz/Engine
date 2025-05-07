@@ -71,18 +71,22 @@ public:
     void SetOuterBorderRadius(const Dimension& value) override {}
     void SetOuterBorderRadius(const std::optional<Dimension>& radiusTopLeft,
         const std::optional<Dimension>& radiusTopRight, const std::optional<Dimension>& radiusBottomLeft,
-        const std::optional<Dimension>& radiusBottomRight) override {}
+        const std::optional<Dimension>& radiusBottomRight) override
+    {}
     void SetOuterBorderRadius(const NG::BorderRadiusProperty& borderRadius) override {}
     void SetOuterBorderColor(const Color& value) override {}
     void SetOuterBorderColor(const std::optional<Color>& colorLeft, const std::optional<Color>& colorRight,
-        const std::optional<Color>& colorTop, const std::optional<Color>& colorBottom) override {}
+        const std::optional<Color>& colorTop, const std::optional<Color>& colorBottom) override
+    {}
     void SetOuterBorderColor(const NG::BorderColorProperty& borderColors) override {}
     void SetOuterBorderWidth(const Dimension& value) override {}
     void SetOuterBorderWidth(const std::optional<Dimension>& left, const std::optional<Dimension>& right,
-        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom) override {}
+        const std::optional<Dimension>& top, const std::optional<Dimension>& bottom) override
+    {}
     void SetOuterBorderStyle(const BorderStyle& value) override {}
     void SetOuterBorderStyle(const std::optional<BorderStyle>& styleLeft, const std::optional<BorderStyle>& styleRight,
-        const std::optional<BorderStyle>& styleTop, const std::optional<BorderStyle>& styleBottom) override {}
+        const std::optional<BorderStyle>& styleTop, const std::optional<BorderStyle>& styleBottom) override
+    {}
 
     void SetLayoutPriority(int32_t priority) override;
     void SetPixelRound(uint8_t value) override;
@@ -119,10 +123,10 @@ public:
     void SetChainedTransition(const RefPtr<NG::ChainedTransitionEffect>& effect,
         NG::TransitionFinishCallback&& finishCallback = nullptr) override
     {}
-    void SetOverlay(
-        const std::string& text, std::function<void()> &&buildFunc, const RefPtr<NG::FrameNode>& contentNode,
-        const std::optional<Alignment>& align, const std::optional<Dimension>& offsetX,
-        const std::optional<Dimension>& offsetY, NG::OverlayType type) override;
+    void SetOverlay(const std::string& text, std::function<void()>&& buildFunc,
+        const RefPtr<NG::FrameNode>& contentNode, const std::optional<Alignment>& align,
+        const std::optional<Dimension>& offsetX, const std::optional<Dimension>& offsetY,
+        NG::OverlayType type) override;
     void SetVisibility(VisibleType visible, std::function<void(int32_t)>&& changeEventFunc) override;
     void SetSharedTransition(
         const std::string& shareId, const std::shared_ptr<SharedTransitionOption>& option) override;
@@ -172,8 +176,8 @@ public:
     void SetFreeze(bool) override {}
 
     void SetClickEffectLevel(const ClickEffectLevel& level, float scaleValue) override {}
-    void SetOnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc,
-        double distanceThreshold) override;
+    void SetOnClick(
+        GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc, double distanceThreshold) override;
     void SetOnGestureJudgeBegin(NG::GestureJudgeFunc&& gestureJudgeFunc) override {}
     void SetOnTouchIntercept(NG::TouchInterceptFunc&& touchInterceptFunc) override {}
     void SetShouldBuiltInRecognizerParallelWith(
@@ -268,10 +272,8 @@ public:
         std::function<void()>&& onDisappear, std::function<void()>&& shouldDismiss,
         std::function<void(const int32_t info)>&& onWillDismiss, std::function<void()>&& onWillAppear,
         std::function<void()>&& onWillDisappear, std::function<void(const float)>&& onHeightDidChange,
-        std::function<void(const float)>&& onDetentsDidChange,
-        std::function<void(const float)>&& onWidthDidChange,
-        std::function<void(const float)>&& onTypeDidChange,
-        std::function<void()>&& sheetSpringBack) override
+        std::function<void(const float)>&& onDetentsDidChange, std::function<void(const float)>&& onWidthDidChange,
+        std::function<void(const float)>&& onTypeDidChange, std::function<void()>&& sheetSpringBack) override
     {}
     void DismissSheet() override {}
     void DismissContentCover() override {}
@@ -288,19 +290,22 @@ public:
     void SetForegroundColor(const Color& color) override {}
     void SetForegroundColorStrategy(const ForegroundColorStrategy& strategy) override {}
     void SetDrawModifier(const RefPtr<NG::DrawModifier>& drawModifier) override {}
-    void* GetFrameNode() override { return nullptr; }
+    void* GetFrameNode() override
+    {
+        return nullptr;
+    }
     void SetAllowDrop(const std::set<std::string>& allowDrop) override {}
     void SetDragPreview(const NG::DragDropInfo& info) override {}
 
-    void CreateAnimatablePropertyFloat(const std::string& propertyName, float value,
-        const std::function<void(float)>& onCallbackEvent) override {};
+    void CreateAnimatablePropertyFloat(
+        const std::string& propertyName, float value, const std::function<void(float)>& onCallbackEvent) override {};
     void UpdateAnimatablePropertyFloat(const std::string& propertyName, float value) override {};
 
     void CreateAnimatableArithmeticProperty(const std::string& propertyName,
         RefPtr<NG::CustomAnimatableArithmetic>& value,
         std::function<void(const RefPtr<NG::CustomAnimatableArithmetic>&)>& onCallbackEvent) override {};
-    void UpdateAnimatableArithmeticProperty(const std::string& propertyName,
-        RefPtr<NG::CustomAnimatableArithmetic>& value) override {};
+    void UpdateAnimatableArithmeticProperty(
+        const std::string& propertyName, RefPtr<NG::CustomAnimatableArithmetic>& value) override {};
     void UpdateSafeAreaExpandOpts(const NG::SafeAreaExpandOpts& opts) override {};
     void SetDragEventStrictReportingEnabled(bool dragEventStrictReportingEnabled) override {};
     void SetBackgroundImageResizableSlice(const ImageResizableSlice& Slice) override {};

@@ -15,33 +15,27 @@
 
 #include "variant_font_style_set.h"
 
-#include "texgine_exception.h"
 #include "texgine/utils/exlog.h"
+#include "texgine_exception.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true): tfss_(tfss)
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<TexgineFontStyleSet>& tfss) noexcept(true) : tfss_(tfss)
+{}
 
-VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true): dfss_(dfss)
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(const std::shared_ptr<DynamicFontStyleSet>& dfss) noexcept(true) : dfss_(dfss)
+{}
 
-VariantFontStyleSet::VariantFontStyleSet(
-    std::shared_ptr<TexgineFontStyleSet> &tfss) noexcept(true): tfss_(std::move(tfss))
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(std::shared_ptr<TexgineFontStyleSet>& tfss) noexcept(true)
+    : tfss_(std::move(tfss))
+{}
 
-VariantFontStyleSet::VariantFontStyleSet(
-    std::shared_ptr<DynamicFontStyleSet> &dfss) noexcept(true): dfss_(std::move(dfss))
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(std::shared_ptr<DynamicFontStyleSet>& dfss) noexcept(true)
+    : dfss_(std::move(dfss))
+{}
 
-VariantFontStyleSet::VariantFontStyleSet(std::nullptr_t) noexcept(true)
-{
-}
+VariantFontStyleSet::VariantFontStyleSet(std::nullptr_t) noexcept(true) {}
 
 std::shared_ptr<TexgineFontStyleSet> VariantFontStyleSet::TryToTexgineFontStyleSet() const noexcept(false)
 {
@@ -69,8 +63,8 @@ int VariantFontStyleSet::Count()
     return 0;
 }
 
-void VariantFontStyleSet::GetStyle(int index, std::shared_ptr<TexgineFontStyle> style,
-    std::shared_ptr<TexgineString> name)
+void VariantFontStyleSet::GetStyle(
+    int index, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString> name)
 {
     CheckPointer();
     if (tfss_) {

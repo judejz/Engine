@@ -16,43 +16,44 @@
 #ifndef DB_ABILITY_H
 #define DB_ABILITY_H
 
-#include <cstdint>
-#include <set>
-#include <map>
 #include "macro_utils.h"
 #include "parcel.h"
 #include "sync_config.h"
+#include <cstdint>
+#include <map>
+#include <set>
 
 namespace DistributedDB {
 class DbAbility {
 public:
-    DbAbility();
-    DbAbility(const DbAbility &other);
-    DbAbility& operator=(const DbAbility &other);
-    ~DbAbility() = default;
+  DbAbility();
+  DbAbility(const DbAbility &other);
+  DbAbility &operator=(const DbAbility &other);
+  ~DbAbility() = default;
 
-    bool operator==(const DbAbility &other) const;
-    // translate dbAbility_ to std::vector<uint64_t>
-    static int Serialize(Parcel &parcel, const DbAbility &curAbility);
+  bool operator==(const DbAbility &other) const;
+  // translate dbAbility_ to std::vector<uint64_t>
+  static int Serialize(Parcel &parcel, const DbAbility &curAbility);
 
-    static int DeSerialize(Parcel &parcel, DbAbility &curAbility);
+  static int DeSerialize(Parcel &parcel, DbAbility &curAbility);
 
-    static uint32_t CalculateLen(const DbAbility &curAbility);
+  static uint32_t CalculateLen(const DbAbility &curAbility);
 
-    void SetDbAbilityBuff(const std::vector<bool> &buff);
+  void SetDbAbilityBuff(const std::vector<bool> &buff);
 
-    const std::vector<bool> &GetDbAbilityBuff() const;
+  const std::vector<bool> &GetDbAbilityBuff() const;
 
-    uint32_t GetAbilityBitsLen() const;
+  uint32_t GetAbilityBitsLen() const;
 
-    uint8_t GetAbilityItem(const AbilityItem &abilityType) const;
+  uint8_t GetAbilityItem(const AbilityItem &abilityType) const;
 
-    int SetAbilityItem(const AbilityItem &abilityType, uint8_t data);
+  int SetAbilityItem(const AbilityItem &abilityType, uint8_t data);
+
 private:
-    constexpr static int SERIALIZE_BIT_SIZE = 64; // uint64_t bit size
+  constexpr static int SERIALIZE_BIT_SIZE = 64; // uint64_t bit size
 
-    std::vector<bool> dbAbility_;
-    std::set<AbilityItem> dbAbilityItemSet_;
+  std::vector<bool> dbAbility_;
+  std::set<AbilityItem> dbAbilityItemSet_;
 };
 } // namespace DistributedDB
 

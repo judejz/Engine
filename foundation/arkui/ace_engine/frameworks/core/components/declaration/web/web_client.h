@@ -26,8 +26,8 @@ class WebClient {
 public:
     using ReloadCallback = std::function<bool()>;
     using UpdateUrlCallback = std::function<void(const std::string& url)>;
-    WebClient &operator = (const WebClient &) = delete;
-    WebClient(const WebClient &) = delete;
+    WebClient& operator=(const WebClient&) = delete;
+    WebClient(const WebClient&) = delete;
     ~WebClient() = default;
 
     static WebClient& GetInstance()
@@ -36,12 +36,12 @@ public:
         return instance;
     }
 
-    void RegisterReloadCallback(ReloadCallback &&callback)
+    void RegisterReloadCallback(ReloadCallback&& callback)
     {
         reloadCallback_ = callback;
     }
 
-    void RegisterUpdageUrlCallback(UpdateUrlCallback &&callback)
+    void RegisterUpdageUrlCallback(UpdateUrlCallback&& callback)
     {
         updateUrlCallback_ = callback;
     }

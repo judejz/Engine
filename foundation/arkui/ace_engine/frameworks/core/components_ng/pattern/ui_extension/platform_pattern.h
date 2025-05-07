@@ -32,21 +32,16 @@
 #include "core/event/mouse_event.h"
 #include "core/event/touch_event.h"
 
-#define PLATFORM_LOGD(fmt, ...)                                                 \
-    TAG_LOGD(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, \
-        ##__VA_ARGS__)
-#define PLATFORM_LOGI(fmt, ...)                                                 \
-    TAG_LOGI(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, \
-        ##__VA_ARGS__)
-#define PLATFORM_LOGW(fmt, ...)                                                 \
-    TAG_LOGW(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, \
-        ##__VA_ARGS__)
-#define PLATFORM_LOGE(fmt, ...)                                                 \
-    TAG_LOGE(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, \
-        ##__VA_ARGS__)
-#define PLATFORM_LOGF(fmt, ...)                                                 \
-    TAG_LOGF(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, \
-        ##__VA_ARGS__)
+#define PLATFORM_LOGD(fmt, ...) \
+    TAG_LOGD(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
+#define PLATFORM_LOGI(fmt, ...) \
+    TAG_LOGI(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
+#define PLATFORM_LOGW(fmt, ...) \
+    TAG_LOGW(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
+#define PLATFORM_LOGE(fmt, ...) \
+    TAG_LOGE(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
+#define PLATFORM_LOGF(fmt, ...) \
+    TAG_LOGF(tag_, "[@%{public}d][ID: %{public}d] " fmt, __LINE__, platformId_, ##__VA_ARGS__)
 
 namespace OHOS::MMI {
 class KeyEvent;
@@ -76,10 +71,9 @@ public:
     void OnMountToParentDone() override;
     void HandleDragEvent(const PointerEvent& info) override;
 
-    virtual void SetOnErrorCallback(const std::function<void(int32_t code,
-        const std::string& name, const std::string& message)>&& callback);
-    virtual void FireOnErrorCallback(
-        int32_t code, const std::string& name, const std::string& message);
+    virtual void SetOnErrorCallback(
+        const std::function<void(int32_t code, const std::string& name, const std::string& message)>&& callback);
+    virtual void FireOnErrorCallback(int32_t code, const std::string& name, const std::string& message);
 
     int32_t GetInstanceId();
     int32_t GetNodeId();

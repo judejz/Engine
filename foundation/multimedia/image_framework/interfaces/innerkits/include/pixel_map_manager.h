@@ -22,53 +22,39 @@ namespace OHOS {
 namespace Media {
 class PixelMapManager {
 public:
-    explicit PixelMapManager(PixelMap *pixelMap) : pixelMap_(pixelMap)
-    {}
+  explicit PixelMapManager(PixelMap *pixelMap) : pixelMap_(pixelMap) {}
 
-    void FreePixels()
-    {
-        pixelMap_.clear();
+  void FreePixels() { pixelMap_.clear(); }
+
+  bool Invalid() { return pixelMap_ == nullptr; }
+
+  PixelMap &GetPixelMap() { return *pixelMap_; }
+
+  int32_t GetByteCount() {
+    if (pixelMap_ == nullptr) {
+      return 0;
     }
+    return pixelMap_->GetByteCount();
+  }
 
-    bool Invalid()
-    {
-        return pixelMap_ == nullptr;
+  void Ref() {
+    if (pixelMap_ == nullptr) {
+      return;
     }
+    pixelMap_->IncStrongRef(nullptr);
+  }
 
-    PixelMap &GetPixelMap()
-    {
-        return *pixelMap_;
+  void UnRef() {
+    if (pixelMap_ == nullptr) {
+      return;
     }
+    pixelMap_->DecStrongRef(nullptr);
+  }
 
-    int32_t GetByteCount()
-    {
-        if (pixelMap_ == nullptr) {
-            return 0;
-        }
-        return pixelMap_->GetByteCount();
-    }
-
-    void Ref()
-    {
-        if (pixelMap_ == nullptr) {
-            return;
-        }
-        pixelMap_->IncStrongRef(nullptr);
-    }
-
-    void UnRef()
-    {
-        if (pixelMap_ == nullptr) {
-            return;
-        }
-        pixelMap_->DecStrongRef(nullptr);
-    }
-
-    ~PixelMapManager()
-    {}
+  ~PixelMapManager() {}
 
 private:
-    ::OHOS::sptr<PixelMap> pixelMap_ = nullptr;
+  ::OHOS::sptr<PixelMap> pixelMap_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

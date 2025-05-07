@@ -41,7 +41,7 @@ public:
      * @param nanoseconds Nanoseconds for time out, negative value indicate waiting forever.
      * @return True if succeeded.
      */
-    virtual bool WaitFor(std::unique_lock<std::mutex> &lock, int64_t nanoseconds) = 0;
+    virtual bool WaitFor(std::unique_lock<std::mutex>& lock, int64_t nanoseconds) = 0;
 
     /**
      * Unblocks one of the waiting threads.
@@ -81,9 +81,9 @@ public:
      *
      * @param callback Callback function to handle events from file descriptors.
      */
-    virtual void SetFileDescriptorEventCallback(const FileDescriptorEventCallback &callback) = 0;
+    virtual void SetFileDescriptorEventCallback(const FileDescriptorEventCallback& callback) = 0;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_IO_WAITER_H
+#endif // #ifndef BASE_EVENTHANDLER_FRAMEWORKS_EVENTHANDLER_INCLUDE_IO_WAITER_H

@@ -14,6 +14,7 @@
  */
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_marquee.h"
+
 #include <limits>
 #include <optional>
 #include <string>
@@ -57,7 +58,7 @@ MarqueeModel* MarqueeModel::GetInstance()
 namespace OHOS::Ace::Framework {
 
 const std::vector<MarqueeUpdateStrategy> MARQUEE_UPDATE_STRATEGYS = { MarqueeUpdateStrategy::DEFAULT,
-    MarqueeUpdateStrategy::PRESERVE_POSITION};
+    MarqueeUpdateStrategy::PRESERVE_POSITION };
 
 void JSMarquee::Create(const JSCallbackInfo& info)
 {
@@ -204,11 +205,11 @@ void JSMarquee::SetMarqueeUpdateStrategy(const std::string& value)
         { "default", MarqueeUpdateStrategy::DEFAULT },
         { "preserve_position", MarqueeUpdateStrategy::PRESERVE_POSITION },
     };
-    auto marqueeUpdateStrategyIter = BinarySearchFindIndex(marqueeUpdateStrategyTable,
-        ArraySize(marqueeUpdateStrategyTable), value.c_str());
-    auto marqueeUpdateStrategyValue = marqueeUpdateStrategyIter != -1 ?
-        std::make_optional(MARQUEE_UPDATE_STRATEGYS[marqueeUpdateStrategyIter]) :
-        std::make_optional(MarqueeUpdateStrategy::DEFAULT);
+    auto marqueeUpdateStrategyIter =
+        BinarySearchFindIndex(marqueeUpdateStrategyTable, ArraySize(marqueeUpdateStrategyTable), value.c_str());
+    auto marqueeUpdateStrategyValue = marqueeUpdateStrategyIter != -1
+                                          ? std::make_optional(MARQUEE_UPDATE_STRATEGYS[marqueeUpdateStrategyIter])
+                                          : std::make_optional(MarqueeUpdateStrategy::DEFAULT);
     MarqueeModel::GetInstance()->SetMarqueeUpdateStrategy(marqueeUpdateStrategyValue);
 }
 

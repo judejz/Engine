@@ -28,31 +28,30 @@ namespace OHOS {
 namespace Media {
 class InitState : public State {
 public:
-    explicit InitState(StateId stateId, PlayExecutor &executor) : State(stateId, "InitState", executor) {}
+  explicit InitState(StateId stateId, PlayExecutor &executor)
+      : State(stateId, "InitState", executor) {}
 
-    ~InitState() override = default;
+  ~InitState() override = default;
 
-    std::tuple<ErrorCode, Action> SetSource(const Plugin::Any& param) override
-    {
-        std::shared_ptr<MediaSource> source;
-        if (!Plugin::Any::IsSameTypeWith<std::shared_ptr<MediaSource>>(param) ||
-            !(source = Plugin::AnyCast<std::shared_ptr<MediaSource>>(param))) {
-            return {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT};
-        }
-        auto ret = executor_.DoSetSource(source);
-        Action action = ret == ErrorCode::SUCCESS ? Action::TRANS_TO_INIT : Action::ACTION_BUTT;
-        return {ret, action};
+  std::tuple<ErrorCode, Action> SetSource(const Plugin::Any &param) override {
+    std::shared_ptr<MediaSource> source;
+    if (!Plugin::Any::IsSameTypeWith<std::shared_ptr<MediaSource>>(param) ||
+        !(source = Plugin::AnyCast<std::shared_ptr<MediaSource>>(param))) {
+      return {ErrorCode::ERROR_INVALID_PARAMETER_TYPE, Action::ACTION_BUTT};
     }
+    auto ret = executor_.DoSetSource(source);
+    Action action =
+        ret == ErrorCode::SUCCESS ? Action::TRANS_TO_INIT : Action::ACTION_BUTT;
+    return {ret, action};
+  }
 
-    std::tuple<ErrorCode, Action> Prepare() override
-    {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_PREPARING};
-    }
+  std::tuple<ErrorCode, Action> Prepare() override {
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_PREPARING};
+  }
 
-    std::tuple<ErrorCode, Action> Stop() override
-    {
-        return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
-    }
+  std::tuple<ErrorCode, Action> Stop() override {
+    return {ErrorCode::SUCCESS, Action::TRANS_TO_STOPPED};
+  }
 };
 } // namespace Media
 } // namespace OHOS

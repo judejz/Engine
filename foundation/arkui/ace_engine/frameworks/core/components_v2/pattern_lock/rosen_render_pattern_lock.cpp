@@ -95,21 +95,18 @@ void RosenRenderPatternLock::PaintLockCircle(RSCanvas* canvas, const Offset& off
             if (isMoveEventValid_) {
                 brush.SetColor(activeColor_.GetValue());
                 canvas->AttachBrush(brush);
-                canvas->DrawCircle(
-                    RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToIncrease_));
+                canvas->DrawCircle(RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToIncrease_));
             } else {
                 brush.SetColor(selectedColor_.GetValue());
                 canvas->AttachBrush(brush);
-                canvas->DrawCircle(
-                    RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToDecrease_));
+                canvas->DrawCircle(RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToDecrease_));
             }
             canvas->DetachBrush();
         } else if (CheckChoosePointIsLastIndex(x, y, lastIndexDecrease)) {
             if (isMoveEventValid_) {
                 brush.SetColor(selectedColor_.GetValue());
                 canvas->AttachBrush(brush);
-                canvas->DrawCircle(
-                    RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToDecrease_));
+                canvas->DrawCircle(RSPoint(offsetX, offsetY), NormalizeToPx(circleRadiusAnimatorToDecrease_));
             } else {
                 brush.SetColor(selectedColor_.GetValue());
                 canvas->AttachBrush(brush);
@@ -120,8 +117,7 @@ void RosenRenderPatternLock::PaintLockCircle(RSCanvas* canvas, const Offset& off
         } else {
             brush.SetColor(selectedColor_.GetValue());
             canvas->AttachBrush(brush);
-            canvas->DrawCircle(
-                RSPoint(offsetX, offsetY), NormalizeToPx(circleRadius_ * SCALE_ACTIVE_CIRCLE_RADIUS));
+            canvas->DrawCircle(RSPoint(offsetX, offsetY), NormalizeToPx(circleRadius_ * SCALE_ACTIVE_CIRCLE_RADIUS));
             canvas->DetachBrush();
         }
     } else {
@@ -196,8 +192,8 @@ void RosenRenderPatternLock::PaintLockLine(RSCanvas* canvas, const Offset& offse
     int realSizeInt = static_cast<int>(NormalizeToPx(sideLength_) + half);
     int offsetIntX = static_cast<int>(offset.GetX() - half);
     int offsetIntY = static_cast<int>(offset.GetY() - half);
-    std::unique_ptr<RSRect> rect = std::make_unique<RSRect>(
-        RSRect(offsetIntX, offsetIntY, offsetIntX + realSizeInt, offsetIntY + realSizeInt));
+    std::unique_ptr<RSRect> rect =
+        std::make_unique<RSRect>(RSRect(offsetIntX, offsetIntY, offsetIntX + realSizeInt, offsetIntY + realSizeInt));
     RSBrush tempBrush;
     tempBrush.SetAlpha(pathColor_.GetAlpha());
     RSSaveLayerOps slo(rect.get(), &tempBrush);
@@ -212,8 +208,7 @@ void RosenRenderPatternLock::PaintLockLine(RSCanvas* canvas, const Offset& offse
     for (size_t i = 0; i < count - 1; i++) {
         Offset pointBegin = GetCircleCenterByXY(offset, choosePoint_[i].GetColumn(), choosePoint_[i].GetRow());
         Offset pointEnd = GetCircleCenterByXY(offset, choosePoint_[i + 1].GetColumn(), choosePoint_[i + 1].GetRow());
-        canvas->DrawLine(RSPoint(pointBegin.GetX(), pointBegin.GetY()),
-            RSPoint(pointEnd.GetX(), pointEnd.GetY()));
+        canvas->DrawLine(RSPoint(pointBegin.GetX(), pointBegin.GetY()), RSPoint(pointEnd.GetX(), pointEnd.GetY()));
     }
     canvas->DetachPen();
     if (count > 0 && isMoveEventValid_) {
@@ -232,8 +227,8 @@ void RosenRenderPatternLock::PaintLockLine(RSCanvas* canvas, const Offset& offse
             pathColorAlpha255.ChangeOpacity(0.0).GetValue() };
         std::vector<RSScalar> pos = { 0.0, GRADUAL_CHANGE_POINT, 1.0 };
 
-        penStroke.SetShaderEffect(RSShaderEffect::CreateLinearGradient(
-            points.at(0), points.at(1), colors, pos, RSTileMode::CLAMP));
+        penStroke.SetShaderEffect(
+            RSShaderEffect::CreateLinearGradient(points.at(0), points.at(1), colors, pos, RSTileMode::CLAMP));
 
         canvas->AttachPen(penStroke);
         canvas->DrawLine(RSPoint(x1, y1), RSPoint(x2, y2));

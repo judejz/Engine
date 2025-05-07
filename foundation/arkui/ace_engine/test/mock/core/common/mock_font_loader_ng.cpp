@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "core/common/font_loader.h"
 
 namespace OHOS::Ace {

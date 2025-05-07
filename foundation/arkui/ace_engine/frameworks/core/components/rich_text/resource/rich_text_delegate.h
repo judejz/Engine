@@ -32,7 +32,7 @@ public:
     using ReleasedCallback = std::function<void(bool)>;
     using EventCallback = std::function<void(const std::string&)>;
     using UpdateWebViewLayoutCallback = std::function<void(int32_t, int32_t, int32_t)>;
-    enum class State: char {
+    enum class State : char {
         WAITINGFORSIZE,
         CREATING,
         CREATED,
@@ -42,16 +42,16 @@ public:
 
     RichTextDelegate() = delete;
     ~RichTextDelegate() override;
-    RichTextDelegate(const WeakPtr<RichTextComponent>& webComponent,
-        const WeakPtr<PipelineContext>& context, ErrorCallback&& onError, const std::string& type)
-        : RichTextResource(type, context, std::move(onError)),
-          webComponent_(webComponent),
-          state_(State::WAITINGFORSIZE) {
-            ACE_DCHECK(!type.empty());
+    RichTextDelegate(const WeakPtr<RichTextComponent>& webComponent, const WeakPtr<PipelineContext>& context,
+        ErrorCallback&& onError, const std::string& type)
+        : RichTextResource(type, context, std::move(onError)), webComponent_(webComponent),
+          state_(State::WAITINGFORSIZE)
+    {
+        ACE_DCHECK(!type.empty());
     }
 
-    void CreatePlatformResource(const WeakPtr<PipelineContext>& context,
-        const int32_t top, const int32_t left, const bool visible);
+    void CreatePlatformResource(
+        const WeakPtr<PipelineContext>& context, const int32_t top, const int32_t left, const bool visible);
     void ReleasePlatformResource();
     void AddCreatedCallback(const CreatedCallback& createdCallback);
     void RemoveCreatedCallback();
@@ -65,8 +65,8 @@ public:
     void HideRichText();
 
 private:
-    void CreatePluginResource(const WeakPtr<PipelineContext>& context,
-        const int32_t top, const int32_t left, const bool visible);
+    void CreatePluginResource(
+        const WeakPtr<PipelineContext>& context, const int32_t top, const int32_t left, const bool visible);
     void Stop();
     void InitWebEvent();
     void RegisterWebEvent();

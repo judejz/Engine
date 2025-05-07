@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/loading_progress/loading_progress_modifier.h"
+
 #include <algorithm>
 
 #include "base/geometry/arc.h"
@@ -75,8 +76,7 @@ constexpr float BASE_SCALE = 0.707f; // std::sqrt(2)/2
 constexpr float REFRESH_DARK_MODE_RING_BLUR_RADIUS = 0.4f;
 } // namespace
 LoadingProgressModifier::LoadingProgressModifier(LoadingProgressOwner loadingProgressOwner)
-    : enableLoading_(AceType::MakeRefPtr<PropertyBool>(true)),
-      offset_(AceType::MakeRefPtr<PropertyOffsetF>(OffsetF())),
+    : enableLoading_(AceType::MakeRefPtr<PropertyBool>(true)), offset_(AceType::MakeRefPtr<PropertyOffsetF>(OffsetF())),
       contentSize_(AceType::MakeRefPtr<PropertySizeF>(SizeF())),
       date_(AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0f)),
       color_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::TRANSPARENT)),
@@ -85,8 +85,7 @@ LoadingProgressModifier::LoadingProgressModifier(LoadingProgressOwner loadingPro
       cometSizeScale_(AceType::MakeRefPtr<AnimatablePropertyFloat>(INITIAL_SIZE_SCALE)),
       cometTailLen_(AceType::MakeRefPtr<AnimatablePropertyFloat>(TOTAL_TAIL_LENGTH)),
       sizeScale_(AceType::MakeRefPtr<AnimatablePropertyFloat>(1.0f)),
-      useContentModifier_(AceType::MakeRefPtr<PropertyBool>(false)),
-      loadingProgressOwner_(loadingProgressOwner)
+      useContentModifier_(AceType::MakeRefPtr<PropertyBool>(false)), loadingProgressOwner_(loadingProgressOwner)
 {
     AttachProperty(enableLoading_);
     AttachProperty(offset_);
@@ -170,9 +169,8 @@ void LoadingProgressModifier::DrawRing(DrawingContext& context, const RingParam&
     pen.SetWidth(ringParam.strokeWidth);
     pen.SetAntiAlias(true);
     canvas.AttachPen(pen);
-    canvas.DrawCircle(
-        { offset_->Get().GetX() + contentSize_->Get().Width() * HALF,
-            offset_->Get().GetY() + contentSize_->Get().Height() * HALF + ringParam.movement },
+    canvas.DrawCircle({ offset_->Get().GetX() + contentSize_->Get().Width() * HALF,
+                          offset_->Get().GetY() + contentSize_->Get().Height() * HALF + ringParam.movement },
         ringParam.radius);
     canvas.DetachPen();
     canvas.Restore();

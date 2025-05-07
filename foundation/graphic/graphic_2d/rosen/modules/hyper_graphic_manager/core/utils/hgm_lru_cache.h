@@ -70,12 +70,15 @@ public:
         searchHelper_.clear();
     }
 
-    size_t Size() { return valueCache_.size(); }
+    size_t Size()
+    {
+        return valueCache_.size();
+    }
 
 private:
     uint32_t capacity_;
     typename std::list<Value> valueCache_;
     std::unordered_map<Value, typename std::list<Value>::iterator> searchHelper_;
 };
-}
+} // namespace OHOS::Rosen
 #endif // HGM_LRU_CACHE_H

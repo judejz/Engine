@@ -15,12 +15,10 @@
 
 #include "js_font.h"
 
-#include "src/utils/SkUTF.h"
-
-#include "native_value.h"
-
 #include "js_drawing_utils.h"
 #include "js_typeface.h"
+#include "native_value.h"
+#include "src/utils/SkUTF.h"
 
 namespace OHOS::Rosen {
 namespace Drawing {
@@ -64,7 +62,7 @@ napi_value JsFont::Init(napi_env env, napi_value exportObj)
 {
     napi_value constructor = nullptr;
     napi_status status = napi_define_class(env, CLASS_NAME.c_str(), NAPI_AUTO_LENGTH, Constructor, nullptr,
-                                           sizeof(properties) / sizeof(properties[0]), properties, &constructor);
+        sizeof(properties) / sizeof(properties[0]), properties, &constructor);
     if (status != napi_ok) {
         ROSEN_LOGE("Failed to define Font class");
         return nullptr;
@@ -105,7 +103,7 @@ napi_value JsFont::Constructor(napi_env env, napi_callback_info info)
 
     std::shared_ptr<Font> font = std::make_shared<Font>();
     font->SetTypeface(JsTypeface::LoadZhCnTypeface());
-    JsFont *jsFont = new JsFont(font);
+    JsFont* jsFont = new JsFont(font);
 
     status = napi_wrap_async_finalizer(env, jsThis, jsFont, JsFont::Destructor, nullptr, nullptr, 0);
     if (status != napi_ok) {
@@ -116,11 +114,11 @@ napi_value JsFont::Constructor(napi_env env, napi_callback_info info)
     return jsThis;
 }
 
-void JsFont::Destructor(napi_env env, void *nativeObject, void *finalize)
+void JsFont::Destructor(napi_env env, void* nativeObject, void* finalize)
 {
     (void)finalize;
     if (nativeObject != nullptr) {
-        JsFont *napi = reinterpret_cast<JsFont *>(nativeObject);
+        JsFont* napi = reinterpret_cast<JsFont*>(nativeObject);
         delete napi;
     }
 }
@@ -335,7 +333,7 @@ napi_value JsFont::OnEnableSubpixel(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool isSubpixel = false;
@@ -352,7 +350,7 @@ napi_value JsFont::OnEnableEmbolden(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool isEmbolden = false;
@@ -369,7 +367,7 @@ napi_value JsFont::OnEnableLinearMetrics(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool isLinearMetrics = false;
@@ -386,7 +384,7 @@ napi_value JsFont::OnSetBaselineSnap(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool baselineSnap = false;
@@ -414,7 +412,7 @@ napi_value JsFont::OnSetEmbeddedBitmaps(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool embeddedBitmaps = false;
@@ -442,7 +440,7 @@ napi_value JsFont::OnSetForceAutoHinting(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     bool isForceAutoHinting = false;
@@ -514,7 +512,7 @@ napi_value JsFont::OnSetSize(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     double textSize = 0.0;
@@ -553,10 +551,10 @@ napi_value JsFont::OnSetTypeface(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
-    JsTypeface *jsTypeface = nullptr;
+    JsTypeface* jsTypeface = nullptr;
     GET_UNWRAP_PARAM(ARGC_ZERO, jsTypeface);
 
     m_font->SetTypeface(jsTypeface->GetTypeface());
@@ -581,7 +579,7 @@ napi_value JsFont::OnMeasureSingleCharacter(napi_env env, napi_callback_info inf
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     size_t len = 0;
@@ -614,7 +612,7 @@ napi_value JsFont::OnMeasureText(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_TWO] = {nullptr};
+    napi_value argv[ARGC_TWO] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_TWO);
 
     std::string text = "";
@@ -642,7 +640,7 @@ napi_value JsFont::OnSetScaleX(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     double scaleX = 0.0;
@@ -659,7 +657,7 @@ napi_value JsFont::OnSetSkewX(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     double skewX = 0.0;
@@ -676,7 +674,7 @@ napi_value JsFont::OnSetEdging(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     int32_t fontEdging = 0;
@@ -693,7 +691,7 @@ napi_value JsFont::OnSetHinting(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     int32_t fontHinting = 0;
@@ -710,7 +708,7 @@ napi_value JsFont::OnCountText(napi_env env, napi_callback_info info)
         return NapiThrowError(env, DrawingErrorCode::ERROR_INVALID_PARAM, "Invalid params.");
     }
 
-    napi_value argv[ARGC_ONE] = {nullptr};
+    napi_value argv[ARGC_ONE] = { nullptr };
     CHECK_PARAM_NUMBER_WITHOUT_OPTIONAL_PARAMS(argv, ARGC_ONE);
 
     std::string text = "";

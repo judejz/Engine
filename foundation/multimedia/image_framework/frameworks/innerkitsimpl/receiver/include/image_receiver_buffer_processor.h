@@ -16,27 +16,23 @@
 #ifndef FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_BUFFER_PROCESSOR_H
 #define FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_BUFFER_PROCESSOR_H
 
-#include "native_image.h"
 #include "image_receiver.h"
+#include "native_image.h"
 namespace OHOS {
 namespace Media {
 class ImageReceiverBufferProcessor : public IBufferProcessor {
 public:
-    explicit ImageReceiverBufferProcessor(ImageReceiver* receiver) : receiver_(receiver)
-    {
+  explicit ImageReceiverBufferProcessor(ImageReceiver *receiver)
+      : receiver_(receiver) {}
+  ~ImageReceiverBufferProcessor() { receiver_ = nullptr; }
+  void BufferRelease(sptr<SurfaceBuffer> &buffer) override {
+    if (receiver_ != nullptr) {
+      receiver_->ReleaseBuffer(buffer);
     }
-    ~ImageReceiverBufferProcessor()
-    {
-        receiver_ = nullptr;
-    }
-    void BufferRelease(sptr<SurfaceBuffer>& buffer) override
-    {
-        if (receiver_ != nullptr) {
-            receiver_->ReleaseBuffer(buffer);
-        }
-    }
+  }
+
 private:
-    ImageReceiver* receiver_ = nullptr;
+  ImageReceiver *receiver_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

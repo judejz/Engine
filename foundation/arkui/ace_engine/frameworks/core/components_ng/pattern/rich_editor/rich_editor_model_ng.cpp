@@ -124,8 +124,8 @@ void RichEditorModelNG::SetAboutToIMEInput(std::function<bool(const RichEditorIn
     eventHub->SetAboutToIMEInput(std::move(func));
 }
 
-void RichEditorModelNG::SetAboutToIMEInput(FrameNode* frameNode,
-    std::function<bool(const RichEditorInsertValue&)>&& callback)
+void RichEditorModelNG::SetAboutToIMEInput(
+    FrameNode* frameNode, std::function<bool(const RichEditorInsertValue&)>&& callback)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<RichEditorEventHub>();
@@ -149,8 +149,8 @@ void RichEditorModelNG::SetOnDidIMEInput(std::function<void(const TextRange&)>&&
     eventHub->SetOnDidIMEInput(std::move(func));
 }
 
-void RichEditorModelNG::SetOnIMEInputComplete(FrameNode* frameNode,
-    std::function<void(const RichEditorAbstractSpanResult&)>&& callback)
+void RichEditorModelNG::SetOnIMEInputComplete(
+    FrameNode* frameNode, std::function<void(const RichEditorAbstractSpanResult&)>&& callback)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<RichEditorEventHub>();
@@ -206,8 +206,8 @@ void RichEditorModelNG::SetCopyOption(CopyOptions& copyOptions)
     ACE_UPDATE_LAYOUT_PROPERTY(TextLayoutProperty, CopyOption, copyOptions);
 }
 
-void RichEditorModelNG::BindSelectionMenu(TextSpanType& editorType, TextResponseType& type,
-    std::function<void()>& buildFunc, SelectMenuParam& menuParam)
+void RichEditorModelNG::BindSelectionMenu(
+    TextSpanType& editorType, TextResponseType& type, std::function<void()>& buildFunc, SelectMenuParam& menuParam)
 {
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(frameNode);
@@ -381,8 +381,8 @@ void RichEditorModelNG::SetOnSubmit(std::function<void(int32_t, NG::TextFieldCom
     eventHub->SetOnSubmit(std::move(func));
 }
 
-void RichEditorModelNG::SetOnSubmit(FrameNode* frameNode,
-    std::function<void(int32_t, NG::TextFieldCommonEvent&)>&& callback)
+void RichEditorModelNG::SetOnSubmit(
+    FrameNode* frameNode, std::function<void(int32_t, NG::TextFieldCommonEvent&)>&& callback)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<RichEditorEventHub>();

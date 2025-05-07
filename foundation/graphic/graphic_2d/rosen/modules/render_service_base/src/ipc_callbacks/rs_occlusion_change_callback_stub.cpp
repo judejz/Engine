@@ -48,7 +48,7 @@ int RSOcclusionChangeCallbackStub::OnRemoteRequest(
     return ret;
 }
 
-const RSInterfaceCodeSecurityManager RSOcclusionChangeCallbackStub::securityManager_ = \
+const RSInterfaceCodeSecurityManager RSOcclusionChangeCallbackStub::securityManager_ =
     RSInterfaceCodeSecurityManager::CreateInstance<RSIOcclusionChangeCallbackInterfaceCodeAccessVerifier>();
 } // namespace Rosen
 } // namespace OHOS

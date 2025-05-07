@@ -350,8 +350,8 @@ bool SharedTransitionExchange::CreateAnimation(TweenOption& option, TransitionEv
     return true;
 }
 
-bool SharedTransitionExchange::ApplyAnimation(RefPtr<OverlayElement>& overlay, RefPtr<Animator>& controller,
-    TweenOption& option, TransitionEvent event)
+bool SharedTransitionExchange::ApplyAnimation(
+    RefPtr<OverlayElement>& overlay, RefPtr<Animator>& controller, TweenOption& option, TransitionEvent event)
 {
     if (!SharedTransitionEffect::ApplyAnimation(overlay, controller, option, event)) {
         return false;

@@ -19,136 +19,121 @@
 
 namespace DistributedDB {
 VirtualTimeSyncCommunicator::VirtualTimeSyncCommunicator()
-    : srcTimeSync_(nullptr),
-      dstTimeSync_(nullptr),
-      timeOffset_(0),
-      deviceID_(""),
-      syncTaskcontext_(nullptr),
-      isEnable_(true)
-{
-}
+    : srcTimeSync_(nullptr), dstTimeSync_(nullptr), timeOffset_(0),
+      deviceID_(""), syncTaskcontext_(nullptr), isEnable_(true) {}
 
 VirtualTimeSyncCommunicator::~VirtualTimeSyncCommunicator() {}
 
-int VirtualTimeSyncCommunicator::RegOnMessageCallback(const OnMessageCallback &onMessage, const Finalizer &inOper)
-{
-    return 0;
+int VirtualTimeSyncCommunicator::RegOnMessageCallback(
+    const OnMessageCallback &onMessage, const Finalizer &inOper) {
+  return 0;
 }
 
-int VirtualTimeSyncCommunicator::RegOnConnectCallback(const OnConnectCallback &onConnect, const Finalizer &inOper)
-{
-    return 0;
+int VirtualTimeSyncCommunicator::RegOnConnectCallback(
+    const OnConnectCallback &onConnect, const Finalizer &inOper) {
+  return 0;
 }
 
-int VirtualTimeSyncCommunicator::RegOnSendableCallback(const std::function<void(void)> &onSendable,
-    const Finalizer &inOper)
-{
-    return 0;
+int VirtualTimeSyncCommunicator::RegOnSendableCallback(
+    const std::function<void(void)> &onSendable, const Finalizer &inOper) {
+  return 0;
 }
 
-void VirtualTimeSyncCommunicator::Activate()
-{
-}
+void VirtualTimeSyncCommunicator::Activate() {}
 
 // return maximum allowed data size
-uint32_t VirtualTimeSyncCommunicator::GetCommunicatorMtuSize() const
-{
-    return 0;
+uint32_t VirtualTimeSyncCommunicator::GetCommunicatorMtuSize() const {
+  return 0;
 }
 
-uint32_t VirtualTimeSyncCommunicator::GetCommunicatorMtuSize(const std::string &target) const
-{
-    return GetCommunicatorMtuSize();
+uint32_t VirtualTimeSyncCommunicator::GetCommunicatorMtuSize(
+    const std::string &target) const {
+  return GetCommunicatorMtuSize();
 }
 
-uint32_t VirtualTimeSyncCommunicator::GetTimeout() const
-{
-    return 0;
+uint32_t VirtualTimeSyncCommunicator::GetTimeout() const { return 0; }
+
+uint32_t
+VirtualTimeSyncCommunicator::GetTimeout(const std::string &target) const {
+  return 0;
 }
 
-uint32_t VirtualTimeSyncCommunicator::GetTimeout(const std::string &target) const
-{
-    return 0;
-}
-
-bool VirtualTimeSyncCommunicator::IsDeviceOnline(const std::string &device) const
-{
-    return true;
+bool VirtualTimeSyncCommunicator::IsDeviceOnline(
+    const std::string &device) const {
+  return true;
 }
 
 // Get local target name for identify self
-int VirtualTimeSyncCommunicator::GetLocalIdentity(std::string &outTarget) const
-{
-    return 0;
+int VirtualTimeSyncCommunicator::GetLocalIdentity(
+    std::string &outTarget) const {
+  return 0;
 }
 
-int VirtualTimeSyncCommunicator::SendMessage(const std::string &dstTarget, const Message *inMsg,
-    const SendConfig &config)
-{
-    return SendMessage(dstTarget, inMsg, config, nullptr);
+int VirtualTimeSyncCommunicator::SendMessage(const std::string &dstTarget,
+                                             const Message *inMsg,
+                                             const SendConfig &config) {
+  return SendMessage(dstTarget, inMsg, config, nullptr);
 }
 
-int VirtualTimeSyncCommunicator::SendMessage(const std::string &dstTarget, const Message *inMsg,
-    const SendConfig &config, const OnSendEnd &onEnd)
-{
-    if (!isEnable_) {
-        LOGD("[VirtualTimeSyncCommunicator]the VirtualTimeSyncCommunicator disabled!");
-        return -E_PERIPHERAL_INTERFACE_FAIL;
+int VirtualTimeSyncCommunicator::SendMessage(const std::string &dstTarget,
+                                             const Message *inMsg,
+                                             const SendConfig &config,
+                                             const OnSendEnd &onEnd) {
+  if (!isEnable_) {
+    LOGD("[VirtualTimeSyncCommunicator]the VirtualTimeSyncCommunicator "
+         "disabled!");
+    return -E_PERIPHERAL_INTERFACE_FAIL;
+  }
+  LOGD("VirtualTimeSyncCommunicator::sendMessage dev = %s, syncid = %d",
+       dstTarget.c_str(), inMsg->GetSequenceId());
+  int errCode;
+  if (dstTarget == deviceID_) {
+    if (srcTimeSync_ == nullptr) {
+      LOGD("srcTimeSync_ = nullprt");
+      return -E_INVALID_ARGS;
     }
-    LOGD("VirtualTimeSyncCommunicator::sendMessage dev = %s, syncid = %d", dstTarget.c_str(), inMsg->GetSequenceId());
-    int errCode;
-    if (dstTarget == deviceID_) {
-        if (srcTimeSync_ == nullptr) {
-            LOGD("srcTimeSync_ = nullprt");
-            return -E_INVALID_ARGS;
-        }
-        if (syncTaskcontext_ == nullptr) {
-            LOGD("syncTaskcontext_ = nullprt");
-            return -E_INVALID_ARGS;
-        }
-        errCode = srcTimeSync_->AckRecv(inMsg);
-    } else {
-        if (dstTimeSync_ == nullptr) {
-            LOGD("dstTimeSync_ is nullprt");
-            return -E_INVALID_ARGS;
-        }
-        Message *msgTmp = const_cast<Message *>(inMsg);
-        errCode = dstTimeSync_->RequestRecv(msgTmp);
+    if (syncTaskcontext_ == nullptr) {
+      LOGD("syncTaskcontext_ = nullprt");
+      return -E_INVALID_ARGS;
     }
-    if (inMsg != nullptr) {
-        delete inMsg;
-        inMsg = nullptr;
+    errCode = srcTimeSync_->AckRecv(inMsg);
+  } else {
+    if (dstTimeSync_ == nullptr) {
+      LOGD("dstTimeSync_ is nullprt");
+      return -E_INVALID_ARGS;
     }
-    return errCode;
+    Message *msgTmp = const_cast<Message *>(inMsg);
+    errCode = dstTimeSync_->RequestRecv(msgTmp);
+  }
+  if (inMsg != nullptr) {
+    delete inMsg;
+    inMsg = nullptr;
+  }
+  return errCode;
 }
 
-int VirtualTimeSyncCommunicator::GetRemoteCommunicatorVersion(const std::string &deviceId, uint16_t &version) const
-{
-    version = version_;
-    return E_OK;
+int VirtualTimeSyncCommunicator::GetRemoteCommunicatorVersion(
+    const std::string &deviceId, uint16_t &version) const {
+  version = version_;
+  return E_OK;
 }
 
-void VirtualTimeSyncCommunicator::SetTimeSync(TimeSync *srcTimeSync, TimeSync *dstTimeSync,
-    const std::string &deviceID, SyncTaskContext *syncTaskcontext)
-{
-    srcTimeSync_ = srcTimeSync;
-    dstTimeSync_ = dstTimeSync;
-    deviceID_ = deviceID;
-    syncTaskcontext_ = syncTaskcontext;
+void VirtualTimeSyncCommunicator::SetTimeSync(
+    TimeSync *srcTimeSync, TimeSync *dstTimeSync, const std::string &deviceID,
+    SyncTaskContext *syncTaskcontext) {
+  srcTimeSync_ = srcTimeSync;
+  dstTimeSync_ = dstTimeSync;
+  deviceID_ = deviceID;
+  syncTaskcontext_ = syncTaskcontext;
 }
 
-void VirtualTimeSyncCommunicator::GetTimeOffset(TimeOffset &timeOffset) const
-{
-    timeOffset = timeOffset_;
+void VirtualTimeSyncCommunicator::GetTimeOffset(TimeOffset &timeOffset) const {
+  timeOffset = timeOffset_;
 }
 
-void VirtualTimeSyncCommunicator::Disable()
-{
-    isEnable_ = false;
-}
+void VirtualTimeSyncCommunicator::Disable() { isEnable_ = false; }
 
-void VirtualTimeSyncCommunicator::SetRemoteVersion(uint16_t remoteVersion)
-{
-    version_ = remoteVersion;
+void VirtualTimeSyncCommunicator::SetRemoteVersion(uint16_t remoteVersion) {
+  version_ = remoteVersion;
 }
 } // namespace DistributedDB

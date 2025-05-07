@@ -122,4 +122,4 @@ HWTEST_F(BootAnimationOperationTest, BootAnimationOperationTest_007, TestSize.Le
     config.videoDefaultPath = "abc";
     EXPECT_EQ(true, operation.IsBootVideoEnabled(config));
 }
-}
+} // namespace OHOS::Rosen

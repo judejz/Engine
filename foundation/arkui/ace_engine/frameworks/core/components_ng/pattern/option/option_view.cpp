@@ -97,8 +97,8 @@ RefPtr<FrameNode> OptionView::CreateText(const std::string& value, const RefPtr<
     return textNode;
 }
 
-RefPtr<FrameNode> OptionView::CreateIcon(const std::string& icon, const RefPtr<FrameNode>& parent,
-    const RefPtr<FrameNode>& child)
+RefPtr<FrameNode> OptionView::CreateIcon(
+    const std::string& icon, const RefPtr<FrameNode>& parent, const RefPtr<FrameNode>& child)
 {
     auto iconNode = FrameNode::CreateFrameNode(
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
@@ -139,7 +139,7 @@ RefPtr<FrameNode> OptionView::CreateSymbol(const std::function<void(WeakPtr<NG::
     auto theme = pipeline->GetTheme<SelectTheme>();
     CHECK_NULL_RETURN(theme, nullptr);
     props->UpdateFontSize(theme->GetEndIconWidth());
-    props->UpdateSymbolColorList({theme->GetMenuIconColor()});
+    props->UpdateSymbolColorList({ theme->GetMenuIconColor() });
     props->UpdateAlignment(Alignment::CENTER_LEFT);
     MarginProperty margin;
     margin.right = CalcLength(theme->GetIconContentPadding());

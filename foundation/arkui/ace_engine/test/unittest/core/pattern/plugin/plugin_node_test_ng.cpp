@@ -17,9 +17,9 @@
 #include <memory>
 #include <optional>
 
-#include "gtest/gtest.h"
 #include "gmock/gmock-actions.h"
 #include "gmock/gmock-matchers.h"
+#include "gtest/gtest.h"
 
 #include "core/common/container.h"
 
@@ -27,6 +27,7 @@
 #define protected public
 
 #include "bundlemgr/bundle_mgr_interface.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "base/memory/ace_type.h"
 #include "core/components/plugin/plugin_sub_container.h"
@@ -37,7 +38,6 @@
 #include "core/components_ng/pattern/plugin/plugin_layout_property.h"
 #include "core/components_ng/pattern/plugin/plugin_node.h"
 #include "core/components_ng/pattern/plugin/plugin_pattern.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;

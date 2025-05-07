@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "core/components/page/page_element.h"
 #include "core/components/box/box_element.h"
+
+#include "core/components/page/page_element.h"
 
 namespace OHOS::Ace {
 

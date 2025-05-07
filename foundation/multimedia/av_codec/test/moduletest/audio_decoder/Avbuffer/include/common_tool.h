@@ -16,11 +16,11 @@
 #ifndef COMMON_TOOL_H
 #define COMMON_TOOL_H
 
-#include <iostream>
-#include <string>
 #include <ctime>
-#include <sys/time.h>
+#include <iostream>
 #include <stdint.h>
+#include <string>
+#include <sys/time.h>
 
 #include "nocopyable.h"
 
@@ -38,14 +38,14 @@ constexpr double DOUBLE_MAX = 10000;
 
 class CommonTool : public NoCopyable {
 public:
-    CommonTool();
-    ~CommonTool() = default;
+  CommonTool();
+  ~CommonTool() = default;
 
-    std::string GetRandString();
-    int32_t GetRandInt();
-    int64_t GetRandLong();
-    float GetRandFloat();
-    double GetRandDouble();
+  std::string GetRandString();
+  int32_t GetRandInt();
+  int64_t GetRandLong();
+  float GetRandFloat();
+  double GetRandDouble();
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

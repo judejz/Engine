@@ -24,17 +24,18 @@ namespace OHOS {
 namespace AudioStandard {
 class AudioEffectVolume {
 public:
-    AudioEffectVolume();
-    ~AudioEffectVolume();
-    static std::shared_ptr<AudioEffectVolume> GetInstance();
-    void SetApVolume(std::string sceneType, uint32_t volume);
-    uint32_t GetApVolume(std::string sceneType);
-    void SetDspVolume(uint32_t volume);
-    uint32_t GetDspVolume();
+  AudioEffectVolume();
+  ~AudioEffectVolume();
+  static std::shared_ptr<AudioEffectVolume> GetInstance();
+  void SetApVolume(std::string sceneType, uint32_t volume);
+  uint32_t GetApVolume(std::string sceneType);
+  void SetDspVolume(uint32_t volume);
+  uint32_t GetDspVolume();
+
 private:
-    uint32_t dspVolume_ = 0;
-    std::map<std::string, uint32_t>SceneTypeToVolumeMap_;
+  uint32_t dspVolume_ = 0;
+  std::map<std::string, uint32_t> SceneTypeToVolumeMap_;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // AUDIO_EFFECT_ROTATION_H

@@ -18,8 +18,8 @@
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <linux/if.h>
-#include <linux/ipv6.h>
 #include <linux/if_tun.h>
+#include <linux/ipv6.h>
 #include <netinet/in.h>
 #include <sys/ioctl.h>
 #include <sys/socket.h>
@@ -30,9 +30,9 @@
 
 #include "init_socket.h"
 #include "net_manager_constants.h"
+#include "netmanager_base_common_utils.h"
 #include "netnative_log_wrapper.h"
 #include "securec.h"
-#include "netmanager_base_common_utils.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -152,7 +152,7 @@ int32_t VpnManager::SetVpnAddress(const std::string &ifName, const std::string &
     bool isIpv6 = CommonUtils::IsValidIPV6(tunAddr);
     if (isIpv6) {
         struct in6_ifreq ifr6 = {};
-        if (ioctl(net6Sock_, SIOCGIFINDEX, &ifr) <0) {
+        if (ioctl(net6Sock_, SIOCGIFINDEX, &ifr) < 0) {
             NETNATIVE_LOGE(" get network interface ipv6 failed: %{public}d", errno);
             return NETMANAGER_ERROR;
         }

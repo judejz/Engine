@@ -17,6 +17,7 @@
 
 #include "impl_factory.h"
 #include "static_factory.h"
+
 #include "utils/log.h"
 #include "utils/system_properties.h"
 
@@ -43,24 +44,24 @@ bool Surface::Bind(const FrameBuffer& frameBuffer)
 
 #ifdef RS_ENABLE_VK
 std::shared_ptr<Surface> Surface::MakeFromBackendRenderTarget(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
-    void (*deleteFunc)(void*), void* cleanupHelper)
+    TextureOrigin origin, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace, void (*deleteFunc)(void*),
+    void* cleanupHelper)
 {
     if (SystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
         SystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
         return nullptr;
     }
-    return StaticFactory::MakeFromBackendRenderTarget(gpuContext, info, origin,
-        colorType, colorSpace, deleteFunc, cleanupHelper);
+    return StaticFactory::MakeFromBackendRenderTarget(
+        gpuContext, info, origin, colorType, colorSpace, deleteFunc, cleanupHelper);
 }
 #endif
 
 std::shared_ptr<Surface> Surface::MakeFromBackendTexture(GPUContext* gpuContext, const TextureInfo& info,
-    TextureOrigin origin, int sampleCnt, ColorType colorType,
-    std::shared_ptr<ColorSpace> colorSpace, void (*deleteVkImage)(void *), void* cleanHelper)
+    TextureOrigin origin, int sampleCnt, ColorType colorType, std::shared_ptr<ColorSpace> colorSpace,
+    void (*deleteVkImage)(void*), void* cleanHelper)
 {
-    return StaticFactory::MakeFromBackendTexture(gpuContext, info, origin, sampleCnt, colorType,
-        colorSpace, deleteVkImage, cleanHelper);
+    return StaticFactory::MakeFromBackendTexture(
+        gpuContext, info, origin, sampleCnt, colorType, colorSpace, deleteVkImage, cleanHelper);
 }
 
 std::shared_ptr<Surface> Surface::MakeRenderTarget(GPUContext* gpuContext, bool budgeted, const ImageInfo& imageInfo)
@@ -117,7 +118,7 @@ ImageInfo Surface::GetImageInfo()
     std::shared_ptr<Canvas> canvas = GetCanvas();
     if (!canvas) {
         LOGD("canvas nullptr, %{public}s, %{public}d", __FUNCTION__, __LINE__);
-        return ImageInfo{};
+        return ImageInfo {};
     }
     return canvas->GetImageInfo();
 }
@@ -127,7 +128,7 @@ void Surface::FlushAndSubmit(bool syncCpu)
     impl_->FlushAndSubmit(syncCpu);
 }
 
-void Surface::Flush(FlushInfo *drawingflushInfo)
+void Surface::Flush(FlushInfo* drawingflushInfo)
 {
     if (!impl_) {
         LOGD("surfaceImpl Flush failed impl nullptr");

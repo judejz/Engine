@@ -22,16 +22,16 @@
 namespace OHOS::NetStack::Ssl {
 class SslExec final {
 public:
-    SslExec() = default;
+  SslExec() = default;
 
-    ~SslExec() = default;
+  ~SslExec() = default;
 
-    static bool ExecVerify(CertContext *context);
+  static bool ExecVerify(CertContext *context);
 
-    static napi_value VerifyCallback(CertContext *context);
+  static napi_value VerifyCallback(CertContext *context);
 
 #ifndef MAC_PLATFORM
-    static void AsyncRunVerify(CertContext *context);
+  static void AsyncRunVerify(CertContext *context);
 #endif
 };
 } // namespace OHOS::NetStack::Ssl

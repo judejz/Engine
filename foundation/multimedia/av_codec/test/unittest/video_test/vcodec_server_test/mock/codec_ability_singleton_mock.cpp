@@ -23,36 +23,34 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-CodecAbilitySingleton &CodecAbilitySingleton::GetInstance()
-{
-    static std::shared_ptr<CodecAbilitySingleton> instance = nullptr;
-    instance = std::make_shared<CodecAbilitySingleton>();
-    return *instance;
+CodecAbilitySingleton &CodecAbilitySingleton::GetInstance() {
+  static std::shared_ptr<CodecAbilitySingleton> instance = nullptr;
+  instance = std::make_shared<CodecAbilitySingleton>();
+  return *instance;
 }
 
-void CodecAbilitySingleton::RegisterCapabilityArray(std::vector<CapabilityData> &capaArray, CodecType codecType)
-{
-    CodecAbilitySingletonImpl::RegisterCapabilityArray(capaArray, codecType);
+void CodecAbilitySingleton::RegisterCapabilityArray(
+    std::vector<CapabilityData> &capaArray, CodecType codecType) {
+  CodecAbilitySingletonImpl::RegisterCapabilityArray(capaArray, codecType);
 }
 
-std::vector<CapabilityData> CodecAbilitySingleton::GetCapabilityArray()
-{
-    return CodecAbilitySingletonImpl::GetCapabilityArray();
+std::vector<CapabilityData> CodecAbilitySingleton::GetCapabilityArray() {
+  return CodecAbilitySingletonImpl::GetCapabilityArray();
 }
 
-std::optional<CapabilityData> CodecAbilitySingleton::GetCapabilityByName(const std::string &name)
-{
-    return CodecAbilitySingletonImpl::GetCapabilityByName(name);
+std::optional<CapabilityData>
+CodecAbilitySingleton::GetCapabilityByName(const std::string &name) {
+  return CodecAbilitySingletonImpl::GetCapabilityByName(name);
 }
 
-std::unordered_map<std::string, CodecType> CodecAbilitySingleton::GetNameCodecTypeMap()
-{
-    return CodecAbilitySingletonImpl::GetNameCodecTypeMap();
+std::unordered_map<std::string, CodecType>
+CodecAbilitySingleton::GetNameCodecTypeMap() {
+  return CodecAbilitySingletonImpl::GetNameCodecTypeMap();
 }
 
-std::unordered_map<std::string, std::vector<size_t>> CodecAbilitySingleton::GetMimeCapIdxMap()
-{
-    return CodecAbilitySingletonImpl::GetMimeCapIdxMap();
+std::unordered_map<std::string, std::vector<size_t>>
+CodecAbilitySingleton::GetMimeCapIdxMap() {
+  return CodecAbilitySingletonImpl::GetMimeCapIdxMap();
 }
 } // namespace MediaAVCodec
 } // namespace OHOS

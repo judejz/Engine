@@ -16,8 +16,8 @@
 #ifndef ROSEN_RENDER_SERVICE_BASE_RS_OCCLUSION_DATA_H
 #define ROSEN_RENDER_SERVICE_BASE_RS_OCCLUSION_DATA_H
 
-#include <vector>
 #include <parcel.h>
+#include <vector>
 
 #include "common/rs_macros.h"
 

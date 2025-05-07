@@ -36,9 +36,9 @@
 #include "core/components_ng/property/border_property.h"
 #include "core/components_ng/property/overlay_property.h"
 #include "core/components_ng/property/particle_property.h"
+#include "core/components_ng/property/particle_property_animation.h"
 #include "core/components_ng/property/progress_mask_property.h"
 #include "core/components_ng/property/property.h"
-#include "core/components_ng/property/particle_property_animation.h"
 #include "core/components_ng/property/transition_property.h"
 #include "core/components_ng/render/animation_utils.h"
 #include "core/components_ng/render/drawing_forward.h"
@@ -49,7 +49,7 @@ class DrawCmdList;
 class VisualEffect;
 class Filter;
 enum class Gravity;
-}
+} // namespace OHOS::Rosen
 
 namespace OHOS::Ace::NG {
 
@@ -177,13 +177,12 @@ public:
         std::optional<std::string> surfaceName;
         PatternType patternType = PatternType::DEFAULT;
     };
-    
+
     virtual void InitContext(bool isRoot, const std::optional<ContextParam>& param) {}
 
     virtual void InitContext(bool isRoot, const std::optional<ContextParam>& param, bool isLayoutNode) {}
 
-    virtual void SetSurfaceChangedCallBack(
-        const std::function<void(float, float, float, float)>& callback) {}
+    virtual void SetSurfaceChangedCallBack(const std::function<void(float, float, float, float)>& callback) {}
     virtual void RemoveSurfaceChangedCallBack() {}
 
     virtual void MarkNewFrameAvailable(void* nativeWindow) {}
@@ -681,7 +680,8 @@ public:
     virtual void SetSurfaceRotation(bool isLock) {}
     virtual void SuggestOpIncNode(bool isOpincNode, bool isNeedCalculate) {}
 
-    void SetHandleChildBounds(bool value) {
+    void SetHandleChildBounds(bool value)
+    {
         handleChildBounds_ = value;
     }
 

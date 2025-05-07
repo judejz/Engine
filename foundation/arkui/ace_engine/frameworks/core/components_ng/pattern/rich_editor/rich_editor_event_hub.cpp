@@ -561,7 +561,7 @@ void RichEditorEventHub::SetOnEditingChange(std::function<void(const bool&)>&& f
 {
     onEditingChange_ = std::move(func);
 }
- 
+
 void RichEditorEventHub::FireOnEditingChange(bool isEditing)
 {
     if (onEditingChange_) {

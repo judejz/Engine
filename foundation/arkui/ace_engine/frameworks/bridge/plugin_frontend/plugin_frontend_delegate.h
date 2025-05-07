@@ -50,14 +50,12 @@ public:
         const JsCallback& jsCallback, const OnWindowDisplayModeChangedCallBack& onWindowDisplayModeChangedCallBack,
         const OnConfigurationUpdatedCallBack& onConfigurationUpdatedCallBack,
         const OnSaveAbilityStateCallBack& onSaveAbilityStateCallBack,
-        const OnRestoreAbilityStateCallBack& onRestoreAbilityStateCallBack,
-        const OnNewWantCallBack& onNewWantCallBack,
+        const OnRestoreAbilityStateCallBack& onRestoreAbilityStateCallBack, const OnNewWantCallBack& onNewWantCallBack,
         const OnActiveCallBack& onActiveCallBack, const OnInactiveCallBack& onInactiveCallBack,
         const OnMemoryLevelCallBack& onMemoryLevelCallBack,
         const OnStartContinuationCallBack& onStartContinuationCallBack,
         const OnCompleteContinuationCallBack& onCompleteContinuationCallBack,
-        const OnRemoteTerminatedCallBack& onRemoteTerminatedCallBack,
-        const OnSaveDataCallBack& onSaveDataCallBack,
+        const OnRemoteTerminatedCallBack& onRemoteTerminatedCallBack, const OnSaveDataCallBack& onSaveDataCallBack,
         const OnRestoreDataCallBack& onRestoreDataCallBack);
     ~PluginFrontendDelegate() override;
 
@@ -99,8 +97,8 @@ public:
     void OnApplicationDestroy(const std::string& packageName);
     void UpdateApplicationState(const std::string& packageName, Frontend::State state);
     void OnWindowDisplayModeChanged(bool isShownInMultiWindow, const std::string& data);
-    void NotifyAppStorage(const WeakPtr<Framework::JsEngine>& jsEngineWeak,
-        const std::string& key, const std::string& value);
+    void NotifyAppStorage(
+        const WeakPtr<Framework::JsEngine>& jsEngineWeak, const std::string& key, const std::string& value);
 
     // Accessibility delegate functions.
     RefPtr<Framework::AccessibilityNodeManager> GetJSAccessibilityManager() const
@@ -149,8 +147,8 @@ public:
     Size MeasureTextSize(MeasureContext context) override;
 
     void ShowToast(const NG::ToastInfo& toastInfo) override;
-    void ShowDialog(const std::string& title, const std::string& message,
-        const std::vector<ButtonInfo>& buttons, bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
+    void ShowDialog(const std::string& title, const std::string& message, const std::vector<ButtonInfo>& buttons,
+        bool autoCancel, std::function<void(int32_t, int32_t)>&& callback,
         const std::set<std::string>& callbacks) override;
 
     void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)>&& callback) override {}
@@ -158,7 +156,8 @@ public:
     void DisableAlertBeforeBackPage() override {}
 
     void ShowActionMenu(const std::string& title, const std::vector<ButtonInfo>& button,
-        std::function<void(int32_t, int32_t)>&& callback) override {}
+        std::function<void(int32_t, int32_t)>&& callback) override
+    {}
 
     Rect GetBoundingRectData(NodeId nodeId) override;
 
@@ -253,10 +252,8 @@ private:
 
     UIContentErrorCode LoadPage(int32_t pageId, const PageTarget& target, bool isMainPage, const std::string& params);
     void LoadJS(const RefPtr<Framework::JsAcePage>& page, const std::string& url, bool isMainPage);
-    void OnPageReady(
-        const RefPtr<Framework::JsAcePage>& page, const std::string& url, bool isMainPage);
-    void FlushPageCommand(
-        const RefPtr<Framework::JsAcePage>& page, const std::string& url, bool isMainPage);
+    void OnPageReady(const RefPtr<Framework::JsAcePage>& page, const std::string& url, bool isMainPage);
+    void FlushPageCommand(const RefPtr<Framework::JsAcePage>& page, const std::string& url, bool isMainPage);
     void AddPageLocked(const RefPtr<JsAcePage>& page);
     void OnPrePageChange(const RefPtr<JsAcePage>& page);
     void SetCurrentPage(int32_t pageId);
@@ -269,8 +266,7 @@ private:
 
     void PopPageTransitionListener(const TransitionEvent& event, int32_t destroyPageId);
 
-    void PopToPageTransitionListener(
-        const TransitionEvent& event, const std::string& url, int32_t pageId);
+    void PopToPageTransitionListener(const TransitionEvent& event, const std::string& url, int32_t pageId);
 
     int32_t OnClearInvisiblePagesSuccess();
     void ClearInvisiblePages();

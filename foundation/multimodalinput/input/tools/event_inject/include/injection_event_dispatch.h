@@ -16,67 +16,67 @@
 #ifndef INJECTION_EVENT_DISPATCH_H
 #define INJECTION_EVENT_DISPATCH_H
 
-#include "manage_inject_device.h"
 #include "injection_tools_help_func.h"
+#include "manage_inject_device.h"
 
 namespace OHOS {
 namespace MMI {
 using InjectFunction = std::function<int32_t()>;
 
 struct InjectFunctionMap {
-    std::string id;
-    InjectFunction fun;
+  std::string id;
+  InjectFunction fun;
 };
 
 class InjectionEventDispatch {
 public:
-    InjectionEventDispatch() = default;
-    ~InjectionEventDispatch() = default;
-    DISALLOW_COPY_AND_MOVE(InjectionEventDispatch);
+  InjectionEventDispatch() = default;
+  ~InjectionEventDispatch() = default;
+  DISALLOW_COPY_AND_MOVE(InjectionEventDispatch);
 
-    void Init();
-    void InitManageFunction();
-    void Run();
-    int32_t OnSendEvent();
-    int32_t OnJson();
-    int32_t OnHelp();
-    int32_t ExecuteFunction(std::string funId);
-    int32_t GetDevTypeIndex(int32_t devIndex) const;
-    int32_t GetDevIndexType(int32_t devType) const;
-    int32_t GetDeviceIndex(const std::string &deviceNameText) const;
-    void SetArgvs(const std::vector<std::string> &injectArgvs);
-    std::string GetFunId() const;
-    bool VerifyArgvs();
-    bool RegisterInjectEvent(InjectFunctionMap &msg)
-    {
-        auto it = injectFuns_.find(msg.id);
-        if (it != injectFuns_.end()) {
-            return false;
-        }
-        injectFuns_[msg.id] = msg.fun;
-        return true;
+  void Init();
+  void InitManageFunction();
+  void Run();
+  int32_t OnSendEvent();
+  int32_t OnJson();
+  int32_t OnHelp();
+  int32_t ExecuteFunction(std::string funId);
+  int32_t GetDevTypeIndex(int32_t devIndex) const;
+  int32_t GetDevIndexType(int32_t devType) const;
+  int32_t GetDeviceIndex(const std::string &deviceNameText) const;
+  void SetArgvs(const std::vector<std::string> &injectArgvs);
+  std::string GetFunId() const;
+  bool VerifyArgvs();
+  bool RegisterInjectEvent(InjectFunctionMap &msg) {
+    auto it = injectFuns_.find(msg.id);
+    if (it != injectFuns_.end()) {
+      return false;
     }
+    injectFuns_[msg.id] = msg.fun;
+    return true;
+  }
 
-    InjectFunction* GetFun(std::string id)
-    {
-        auto it = injectFuns_.find(id);
-        if (it == injectFuns_.end()) {
-            return nullptr;
-        }
-        return &it->second;
+  InjectFunction *GetFun(std::string id) {
+    auto it = injectFuns_.find(id);
+    if (it == injectFuns_.end()) {
+      return nullptr;
     }
+    return &it->second;
+  }
+
 private:
-    std::string funId_ { "" };
-    ManageInjectDevice manageInjectDevice_;
-    std::vector<std::string> injectArgvs_;
-    std::map<std::string, InjectFunction> injectFuns_;
-    std::map<std::string, int32_t> sendEventType_;
-    std::vector<DeviceInformation> allDevices_ = {};
-    bool CheckType(const std::string &inputType);
-    bool CheckCode(const std::string &inputCode);
-    bool CheckValue(const std::string &inputValue);
-    bool CheckEventValue(const std::string &inputType, const std::string &inputCode,
-    const std::string &inputValue);
+  std::string funId_{""};
+  ManageInjectDevice manageInjectDevice_;
+  std::vector<std::string> injectArgvs_;
+  std::map<std::string, InjectFunction> injectFuns_;
+  std::map<std::string, int32_t> sendEventType_;
+  std::vector<DeviceInformation> allDevices_ = {};
+  bool CheckType(const std::string &inputType);
+  bool CheckCode(const std::string &inputCode);
+  bool CheckValue(const std::string &inputValue);
+  bool CheckEventValue(const std::string &inputType,
+                       const std::string &inputCode,
+                       const std::string &inputValue);
 };
 } // namespace MMI
 } // namespace OHOS

@@ -31,108 +31,116 @@
 namespace DistributedDB {
 class MultiVerSyncStateMachine final : public SyncStateMachine {
 public:
-    struct ResponseInfo {
-        uint32_t sessionId = 0;
-        TimerId timerId = 0;
-    };
+  struct ResponseInfo {
+    uint32_t sessionId = 0;
+    TimerId timerId = 0;
+  };
 
-    MultiVerSyncStateMachine();
-    ~MultiVerSyncStateMachine() override;
+  MultiVerSyncStateMachine();
+  ~MultiVerSyncStateMachine() override;
 
-    // Init the MultiVerSyncStateMachine
-    int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metadata,
-        ICommunicator *communicator) override;
+  // Init the MultiVerSyncStateMachine
+  int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
+                 const std::shared_ptr<Metadata> &metadata,
+                 ICommunicator *communicator) override;
 
-    // send Message to the StateMachine
-    int ReceiveMessageCallback(Message *inMsg) override;
+  // send Message to the StateMachine
+  int ReceiveMessageCallback(Message *inMsg) override;
 
-    // Called by CommErrHandler, used to abort sync when handle err
-    void CommErrAbort(uint32_t sessionId = 0) override;
+  // Called by CommErrHandler, used to abort sync when handle err
+  void CommErrAbort(uint32_t sessionId = 0) override;
 
-    DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncStateMachine);
+  DISABLE_COPY_ASSIGN_MOVE(MultiVerSyncStateMachine);
 
 protected:
-    // Step the MultiVerSyncStateMachine
-    void SyncStep() override;
+  // Step the MultiVerSyncStateMachine
+  void SyncStep() override;
 
-    // SyncOperation is timeout, step to timeout state
-    void StepToTimeout(TimerId timerId) override;
+  // SyncOperation is timeout, step to timeout state
+  void StepToTimeout(TimerId timerId) override;
 
-    void SyncStepInnerLocked() override;
+  void SyncStepInnerLocked() override;
 
-    void SyncStepInner() override;
+  void SyncStepInner() override;
 
-    void AbortInner() override;
+  void AbortInner() override;
 
-    int StartSyncInner() override;
+  int StartSyncInner() override;
 
-    const std::vector<StateSwitchTable> &GetStateSwitchTables() const override;
+  const std::vector<StateSwitchTable> &GetStateSwitchTables() const override;
 
-    // Do some init for run a next sync task
-    int PrepareNextSyncTask() override;
+  // Do some init for run a next sync task
+  int PrepareNextSyncTask() override;
 
-    // Called by StartSaveDataNotifyTimer, used to send a save data notify packet
-    void SendNotifyPacket(uint32_t sessionId, uint32_t sequenceId, uint32_t inMsgId) override;
+  // Called by StartSaveDataNotifyTimer, used to send a save data notify packet
+  void SendNotifyPacket(uint32_t sessionId, uint32_t sequenceId,
+                        uint32_t inMsgId) override;
 
-    bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) override;
+  bool IsNeedTriggerQueryAutoSync(Message *inMsg,
+                                  QuerySyncObject &query) override;
 
 private:
-    enum State {
-        IDLE,
-        TIME_SYNC,
-        COMMIT_HISTORY_SYNC,
-        MULTI_VER_DATA_ENTRY_SYNC,
-        MULTI_VER_VALUE_SLICE_SYNC,
-        SYNC_TIME_OUT,
-        INNER_ERR
-    };
+  enum State {
+    IDLE,
+    TIME_SYNC,
+    COMMIT_HISTORY_SYNC,
+    MULTI_VER_DATA_ENTRY_SYNC,
+    MULTI_VER_VALUE_SLICE_SYNC,
+    SYNC_TIME_OUT,
+    INNER_ERR
+  };
 
-    void StepToIdle();
+  void StepToIdle();
 
-    int MessageCallbackCheck(const Message *inMsg);
+  int MessageCallbackCheck(const Message *inMsg);
 
-    int CommitHistorySyncStepInner(void);
+  int CommitHistorySyncStepInner(void);
 
-    int MultiVerDataSyncStepInner(void);
+  int MultiVerDataSyncStepInner(void);
 
-    int ValueSliceSyncStepInner(void);
+  int ValueSliceSyncStepInner(void);
 
-    int TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext *context, const Message *inMsg);
+  int TimeSyncPacketRecvCallback(const MultiVerSyncTaskContext *context,
+                                 const Message *inMsg);
 
-    int CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+  int CommitHistorySyncPktRecvCallback(MultiVerSyncTaskContext *context,
+                                       const Message *inMsg);
 
-    int MultiVerDataPktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+  int MultiVerDataPktRecvCallback(MultiVerSyncTaskContext *context,
+                                  const Message *inMsg);
 
-    int ValueSlicePktRecvCallback(MultiVerSyncTaskContext *context, const Message *inMsg);
+  int ValueSlicePktRecvCallback(MultiVerSyncTaskContext *context,
+                                const Message *inMsg);
 
-    void Finish();
+  void Finish();
 
-    int OneCommitSyncFinish();
+  int OneCommitSyncFinish();
 
-    bool IsPacketValid(const Message *inMsg) const;
+  bool IsPacketValid(const Message *inMsg) const;
 
-    void Clear();
+  void Clear();
 
-    // Mark sync response is begin now, we should disable real delete
-    void SyncResponseBegin(uint32_t sessionId);
+  // Mark sync response is begin now, we should disable real delete
+  void SyncResponseBegin(uint32_t sessionId);
 
-    // Mark sync response is finished, we should enable real delete
-    void SyncResponseEnd(uint32_t sessionId);
+  // Mark sync response is finished, we should enable real delete
+  void SyncResponseEnd(uint32_t sessionId);
 
-    // Mark sync response may has an err, has not received finish ack, we should enable real delete
-    int SyncResponseTimeout(TimerId timerId);
+  // Mark sync response may has an err, has not received finish ack, we should
+  // enable real delete
+  int SyncResponseTimeout(TimerId timerId);
 
-    static const int RESPONSE_TIME_OUT = 30 * 1000; // 30s
+  static const int RESPONSE_TIME_OUT = 30 * 1000; // 30s
 
-    static std::vector<StateSwitchTable> stateSwitchTables_;
-    MultiVerSyncTaskContext *context_;
-    MultiVerKvDBSyncInterface *multiVerStorage_;
-    std::mutex responseInfosLock_;
-    std::list<ResponseInfo> responseInfos_;
-    std::unique_ptr<TimeSync> timeSync_;
-    std::unique_ptr<CommitHistorySync> commitHistorySync_;
-    std::unique_ptr<MultiVerDataSync> multiVerDataSync_;
-    std::unique_ptr<ValueSliceSync> valueSliceSync_;
+  static std::vector<StateSwitchTable> stateSwitchTables_;
+  MultiVerSyncTaskContext *context_;
+  MultiVerKvDBSyncInterface *multiVerStorage_;
+  std::mutex responseInfosLock_;
+  std::list<ResponseInfo> responseInfos_;
+  std::unique_ptr<TimeSync> timeSync_;
+  std::unique_ptr<CommitHistorySync> commitHistorySync_;
+  std::unique_ptr<MultiVerDataSync> multiVerDataSync_;
+  std::unique_ptr<ValueSliceSync> valueSliceSync_;
 };
 } // namespace DistributedDB
 

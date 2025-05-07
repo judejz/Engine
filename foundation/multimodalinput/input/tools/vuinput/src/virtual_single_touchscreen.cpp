@@ -22,24 +22,21 @@ constexpr int32_t ABS_MAX_X = 720;
 constexpr int32_t ABS_MAX_Y = 1280;
 constexpr int32_t ABS_PRESSURE_MAX = 100;
 
-AbsInfo absInfos[] = {
-    {ABS_X, 0, ABS_MAX_X, 0, 0},
-    {ABS_Y, 0, ABS_MAX_Y, 0, 0},
-    {ABS_PRESSURE, 0, ABS_PRESSURE_MAX, 0, 0}
-};
+AbsInfo absInfos[] = {{ABS_X, 0, ABS_MAX_X, 0, 0},
+                      {ABS_Y, 0, ABS_MAX_Y, 0, 0},
+                      {ABS_PRESSURE, 0, ABS_PRESSURE_MAX, 0, 0}};
 } // namespace
 
 VirtualSingleTouchScreen::VirtualSingleTouchScreen()
-    : VirtualDevice("Virtual SingleTouchScreen", BUS_USB, 0x6006, 0x6006)
-{
-    eventTypes_ = { EV_ABS, EV_KEY };
-    keys_ = { BTN_TOUCH };
-    abs_ = { ABS_X, ABS_Y, ABS_PRESSURE };
-    properties_ = { INPUT_PROP_DIRECT };
+    : VirtualDevice("Virtual SingleTouchScreen", BUS_USB, 0x6006, 0x6006) {
+  eventTypes_ = {EV_ABS, EV_KEY};
+  keys_ = {BTN_TOUCH};
+  abs_ = {ABS_X, ABS_Y, ABS_PRESSURE};
+  properties_ = {INPUT_PROP_DIRECT};
 
-    for (const auto &item : absInfos) {
-        SetAbsValue(item);
-    }
+  for (const auto &item : absInfos) {
+    SetAbsValue(item);
+  }
 }
 } // namespace MMI
 } // namespace OHOS

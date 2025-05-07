@@ -16,34 +16,37 @@
 #ifndef RINGTONE_PLAYER_CALLBACK_NAPI_H
 #define RINGTONE_PLAYER_CALLBACK_NAPI_H
 
-#include "ringtone_player.h"
-#include "common_napi.h"
 #include "audio_info.h"
+#include "common_napi.h"
+#include "media_log.h"
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
-#include "media_log.h"
+#include "ringtone_player.h"
 
 namespace OHOS {
 namespace Media {
 class RingtonePlayerCallbackNapi : public RingtonePlayerInterruptCallback {
 public:
-    explicit RingtonePlayerCallbackNapi(napi_env env);
-    virtual ~RingtonePlayerCallbackNapi();
-    void SaveCallbackReference(const std::string &callbackName, napi_value callback);
-    void RemoveCallbackReference(const std::string &callbackName);
-    void OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+  explicit RingtonePlayerCallbackNapi(napi_env env);
+  virtual ~RingtonePlayerCallbackNapi();
+  void SaveCallbackReference(const std::string &callbackName,
+                             napi_value callback);
+  void RemoveCallbackReference(const std::string &callbackName);
+  void
+  OnInterrupt(const AudioStandard::InterruptEvent &interruptEvent) override;
+
 private:
-    struct RingtonePlayerJsCallback {
-        std::shared_ptr<AutoRef> callback = nullptr;
-        std::string callbackName = "unknown";
-        AudioStandard::InterruptEvent interruptEvent;
-    };
+  struct RingtonePlayerJsCallback {
+    std::shared_ptr<AutoRef> callback = nullptr;
+    std::string callbackName = "unknown";
+    AudioStandard::InterruptEvent interruptEvent;
+  };
 
-    void OnJsCallbackInterrupt(std::unique_ptr<RingtonePlayerJsCallback> &jsCb);
+  void OnJsCallbackInterrupt(std::unique_ptr<RingtonePlayerJsCallback> &jsCb);
 
-    std::mutex mutex_;
-    napi_env env_ = nullptr;
-    std::shared_ptr<AutoRef> interruptCallback_ = nullptr;
+  std::mutex mutex_;
+  napi_env env_ = nullptr;
+  std::shared_ptr<AutoRef> interruptCallback_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

@@ -17,8 +17,8 @@
 #include <thread>
 
 #include "iservice_registry.h"
-#include "system_ability_definition.h"
 #include "net_mgr_log_wrapper.h"
+#include "system_ability_definition.h"
 
 static constexpr uint32_t WAIT_FOR_SERVICE_TIME_MS = 500;
 static constexpr uint32_t MAX_GET_SERVICE_COUNT = 10;
@@ -174,9 +174,7 @@ void NetPolicyClient::OnRemoteDied(const wptr<IRemoteObject> &remote)
 
     if (callback_ != nullptr) {
         NETMGR_LOG_D("on remote died recover callback");
-        std::thread t([this]() {
-            RecoverCallback();
-        });
+        std::thread t([this]() { RecoverCallback(); });
         std::string threadName = "netpolicyRecoverCallback";
         pthread_setname_np(t.native_handle(), threadName.c_str());
         t.detach();
@@ -196,7 +194,7 @@ int32_t NetPolicyClient::RegisterNetPolicyCallback(const sptr<INetPolicyCallback
         NETMGR_LOG_D("RegisterNetPolicyCallback success, save callback");
         callback_ = callback;
     }
-    
+
     return ret;
 }
 
@@ -410,7 +408,7 @@ int32_t NetPolicyClient::SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPolic
     return proxy->SetNetworkAccessPolicy(uid, policy, reconfirmFlag);
 }
 
-int32_t NetPolicyClient::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy)
+int32_t NetPolicyClient::GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave &policy)
 {
     sptr<INetPolicyService> proxy = GetProxy();
     if (proxy == nullptr) {

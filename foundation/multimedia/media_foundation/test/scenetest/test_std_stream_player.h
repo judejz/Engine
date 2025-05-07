@@ -14,46 +14,45 @@
  */
 #ifndef OHOS_LITE
 
-#include <thread>
-#include <chrono>
 #include "helper/test_player.hpp"
 #include "plugin/common/plugin_types.h"
 #include "testngpp/testngpp.hpp"
+#include <chrono>
+#include <thread>
 
 using namespace OHOS::Media::Test;
 
 // @fixture(tags=stdstream)
-FIXTURE(TestStdStreamPlayerFast)
-{
-    DATA_PROVIDER(musicUrls, 1,
-    DATA_GROUP(std::string(RESOURCE_DIR "/MP3/mp3_stream")));
+FIXTURE(TestStdStreamPlayerFast) {
+  DATA_PROVIDER(musicUrls, 1,
+                DATA_GROUP(std::string(RESOURCE_DIR "/MP3/mp3_stream")));
 
-    // @test(data="musicUrls")
-    PTEST((std::string url), Test single player play std stream seekable, and finished automatically)
-    {
-        std::unique_ptr<TestPlayer> player = TestPlayer::Create();
-        auto testsrc = TestSource::CreateTestSource(url, TestSourceType::STREAM,
-                                                    OHOS::Media::Plugin::Seekable::SEEKABLE);
-        ASSERT_EQ(0, player->SetSource(testsrc));
-        ASSERT_EQ(0, player->Prepare());
-        ASSERT_EQ(0, player->Play());
-        while (player->IsPlaying()) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-        }
+  // @test(data="musicUrls")
+  PTEST((std::string url), Test single player play std stream seekable,
+        and finished automatically) {
+    std::unique_ptr<TestPlayer> player = TestPlayer::Create();
+    auto testsrc = TestSource::CreateTestSource(
+        url, TestSourceType::STREAM, OHOS::Media::Plugin::Seekable::SEEKABLE);
+    ASSERT_EQ(0, player->SetSource(testsrc));
+    ASSERT_EQ(0, player->Prepare());
+    ASSERT_EQ(0, player->Play());
+    while (player->IsPlaying()) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
+  }
 
-    // @test(data="musicUrls")
-    PTEST((std::string url), Test single player play std stream unseekable, and finished automatically)
-    {
-        std::unique_ptr<TestPlayer> player = TestPlayer::Create();
-        auto testsrc = TestSource::CreateTestSource(url, TestSourceType::STREAM,
-                                                    OHOS::Media::Plugin::Seekable::UNSEEKABLE);
-        ASSERT_EQ(0, player->SetSource(testsrc));
-        ASSERT_EQ(0, player->Prepare());
-        ASSERT_EQ(0, player->Play());
-        while (player->IsPlaying()) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-        }
+  // @test(data="musicUrls")
+  PTEST((std::string url), Test single player play std stream unseekable,
+        and finished automatically) {
+    std::unique_ptr<TestPlayer> player = TestPlayer::Create();
+    auto testsrc = TestSource::CreateTestSource(
+        url, TestSourceType::STREAM, OHOS::Media::Plugin::Seekable::UNSEEKABLE);
+    ASSERT_EQ(0, player->SetSource(testsrc));
+    ASSERT_EQ(0, player->Prepare());
+    ASSERT_EQ(0, player->Play());
+    while (player->IsPlaying()) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
+  }
 };
 #endif

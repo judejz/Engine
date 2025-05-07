@@ -20,40 +20,35 @@
 #include "input_manager.h"
 #include "mmi_log.h"
 
-
 namespace OHOS {
 namespace MMI {
-template<class T>
-size_t GetObject(T &object, const uint8_t *data, size_t size)
-{
-    size_t objectSize = sizeof(object);
-    if (objectSize > size) {
-        return 0;
-    }
-    errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
-    if (ret != EOK) {
-        return 0;
-    }
-    return objectSize;
+template <class T>
+size_t GetObject(T &object, const uint8_t *data, size_t size) {
+  size_t objectSize = sizeof(object);
+  if (objectSize > size) {
+    return 0;
+  }
+  errno_t ret = memcpy_s(&object, objectSize, data, objectSize);
+  if (ret != EOK) {
+    return 0;
+  }
+  return objectSize;
 }
 
-void MoveMouseFuzzTest(const uint8_t* data, size_t size)
-{
-    int32_t mouseX;
-    size_t startPos = 0;
-    startPos += GetObject<int32_t>(mouseX, data + startPos, size - startPos);
-    int32_t mouseY;
-    startPos += GetObject<int32_t>(mouseY, data + startPos, size - startPos);
-    InputManager::GetInstance()->MoveMouse(mouseX, mouseY);
+void MoveMouseFuzzTest(const uint8_t *data, size_t size) {
+  int32_t mouseX;
+  size_t startPos = 0;
+  startPos += GetObject<int32_t>(mouseX, data + startPos, size - startPos);
+  int32_t mouseY;
+  startPos += GetObject<int32_t>(mouseY, data + startPos, size - startPos);
+  InputManager::GetInstance()->MoveMouse(mouseX, mouseY);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::MoveMouseFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::MoveMouseFuzzTest(data, size);
+  return 0;
 }
-

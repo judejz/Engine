@@ -69,8 +69,7 @@ Framework::XComponentParams XComponentNodeBridge::SetXComponentNodeParams(
     arg = runtimeCallInfo->GetCallArgRef(8);
     if (!arg->IsUndefined()) {
         params.controller =
-            static_cast<Framework::JSXComponentController*>(Local<panda::ObjectRef>(arg)->GetNativePointerField(
-                vm, 0));
+            static_cast<Framework::JSXComponentController*>(Local<panda::ObjectRef>(arg)->GetNativePointerField(vm, 0));
     }
 
     return params;
@@ -84,7 +83,7 @@ ArkUINativeModuleValue XComponentNodeBridge::Create(ArkUIRuntimeCallInfo* runtim
     void* jsXComponent = Framework::JSXComponent::Create(params);
     auto nativeModule = panda::NativePointerRef::New(
         vm, reinterpret_cast<void*>(jsXComponent),
-        [](void *env, void* data, [[maybe_unused]] void* hint) {
+        [](void* env, void* data, [[maybe_unused]] void* hint) {
             auto* jsXComponent = reinterpret_cast<Framework::JSXComponent*>(data);
             if (jsXComponent) {
                 delete jsXComponent;

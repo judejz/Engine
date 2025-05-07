@@ -14,6 +14,7 @@
  */
 
 #include "adapter/ios/capability/clipboard/clipboard_proxy_impl.h"
+
 #include "adapter/ios/capability/clipboard/clipboard_impl.h"
 
 namespace OHOS::Ace::Platform {

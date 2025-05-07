@@ -23,13 +23,13 @@ namespace OHOS {
 namespace Media {
 class IAVCodecListService {
 public:
-    // AVCodecList
-    virtual ~IAVCodecListService() = default;
-    virtual std::string FindVideoDecoder(const Format &format) = 0;
-    virtual std::string FindVideoEncoder(const Format &format) = 0;
-    virtual std::string FindAudioDecoder(const Format &format) = 0;
-    virtual std::string FindAudioEncoder(const Format &format) = 0;
-    virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
+  // AVCodecList
+  virtual ~IAVCodecListService() = default;
+  virtual std::string FindVideoDecoder(const Format &format) = 0;
+  virtual std::string FindVideoEncoder(const Format &format) = 0;
+  virtual std::string FindAudioDecoder(const Format &format) = 0;
+  virtual std::string FindAudioEncoder(const Format &format) = 0;
+  virtual std::vector<CapabilityData> GetCodecCapabilityInfos() = 0;
 };
 } // namespace Media
 } // namespace OHOS

@@ -16,8 +16,8 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FRAME_RATE_FRAME_RATE_MANAGER_H
 
-#include <unordered_map>
 #include <algorithm>
+#include <unordered_map>
 
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"

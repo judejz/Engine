@@ -16,9 +16,9 @@
 #ifndef NET_SETTINGS_H
 #define NET_SETTINGS_H
 
+#include <mutex>
 #include <string>
 #include <vector>
-#include <mutex>
 namespace OHOS {
 namespace NetManagerStandard {
 constexpr uint32_t DEFAULT_FOREGROUND_UID = 123;

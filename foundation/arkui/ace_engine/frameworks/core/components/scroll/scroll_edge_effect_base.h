@@ -113,10 +113,10 @@ public:
 protected:
     RefPtr<Scrollable> scrollable_;
     EdgeCallback currentPositionCallback_; // get current position
-    EdgeCallback leadingCallback_; // get stable min extent
-    EdgeCallback trailingCallback_; // get stable max extent
-    EdgeCallback initLeadingCallback_; // get current min extent
-    EdgeCallback initTrailingCallback_; // get current max extent
+    EdgeCallback leadingCallback_;         // get stable min extent
+    EdgeCallback trailingCallback_;        // get stable max extent
+    EdgeCallback initLeadingCallback_;     // get current min extent
+    EdgeCallback initTrailingCallback_;    // get current max extent
 private:
     EdgeEffect edgeEffect_;
 };

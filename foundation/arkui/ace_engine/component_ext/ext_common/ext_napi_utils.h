@@ -46,5 +46,5 @@ public:
     static std::string GetStringFromValueUtf8(napi_env env, napi_value value);
     static bool CheckTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expectType);
 };
-}
+} // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_COMPONENTEXT_EXT_COMMON_EXT_NAPI_UTILS_H

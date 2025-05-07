@@ -16,8 +16,9 @@
 #ifndef COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_MODEL_NG_H
 #define COMPONENT_EXT_MOVING_PHOTO_MOVING_PHOTO_MODEL_NG_H
 
-#include "movingphoto_event_hub.h"
 #include "movingphoto_controller.h"
+#include "movingphoto_event_hub.h"
+
 #include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {

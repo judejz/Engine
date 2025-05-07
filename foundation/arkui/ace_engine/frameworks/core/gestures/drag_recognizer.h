@@ -27,7 +27,6 @@
 #include "core/gestures/velocity_tracker.h"
 #include "core/pipeline/pipeline_context.h"
 
-
 namespace OHOS::Ace {
 
 class DragStartInfo : public TouchLocationInfo {
@@ -218,8 +217,8 @@ private:
             return;
         }
 
-        auto marker = EventMarker(
-            [f = std::forward<TFunc>(func), args = std::make_tuple(std::forward<Ts>(args)...)]() mutable {
+        auto marker =
+            EventMarker([f = std::forward<TFunc>(func), args = std::make_tuple(std::forward<Ts>(args)...)]() mutable {
                 std::apply(f, std::move(args));
             });
 

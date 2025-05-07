@@ -204,7 +204,7 @@ private:
     bool isHasShadowValue_ = false;
     bool isRtl_ = false;
     RefPtr<PropertyBool> useContentModifier_;
-    
+
     RefPtr<AnimatablePropertyFloat> max_;
     std::vector<RefPtr<AnimatablePropertyFloat>> values_;
     std::vector<RefPtr<AnimatablePropertyVectorColor>> valueColors_;

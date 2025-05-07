@@ -19,7 +19,7 @@
 #include "base_impl.h"
 
 extern "C" {
-    typedef struct OH_NativeBuffer OH_NativeBuffer;
+typedef struct OH_NativeBuffer OH_NativeBuffer;
 }
 
 namespace OHOS {

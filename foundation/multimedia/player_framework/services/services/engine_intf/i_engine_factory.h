@@ -16,8 +16,8 @@
 #ifndef I_ENGINE_FACTORY_H
 #define I_ENGINE_FACTORY_H
 
-#include <string>
 #include <memory>
+#include <string>
 #ifdef SUPPORT_PLAYER
 #include "i_player_engine.h"
 #endif
@@ -29,75 +29,74 @@
 #endif
 #ifdef SUPPORT_TRANSCODER
 #include "i_transcoder_engine.h"
-#include "i_transcoder_engine.h"
 #endif
 
 namespace OHOS {
 namespace Media {
 class IEngineFactory {
 public:
-    enum class Scene {
-        SCENE_PLAYBACK,
-        SCENE_AVMETADATA,
-        SCENE_RECORDER,
-        SCENE_AVCODEC,
-        SCENE_AVCODECLIST,
-        SCENE_TRANSCODER,
-    };
+  enum class Scene {
+    SCENE_PLAYBACK,
+    SCENE_AVMETADATA,
+    SCENE_RECORDER,
+    SCENE_AVCODEC,
+    SCENE_AVCODECLIST,
+    SCENE_TRANSCODER,
+  };
 
-    virtual ~IEngineFactory() = default;
-    virtual int32_t Score(Scene scene, const int32_t& appUid, const std::string &uri = "")
-    {
-        (void)scene;
-        (void)appUid;
-        (void)uri;
-        return 0;
-    }
+  virtual ~IEngineFactory() = default;
+  virtual int32_t Score(Scene scene, const int32_t &appUid,
+                        const std::string &uri = "") {
+    (void)scene;
+    (void)appUid;
+    (void)uri;
+    return 0;
+  }
 
 #ifdef SUPPORT_PLAYER
-    virtual std::unique_ptr<IPlayerEngine> CreatePlayerEngine(int32_t uid = 0, int32_t pid = 0, uint32_t tokenId = 0)
-    {
-        (void)uid;
-        (void)pid;
-        (void)tokenId;
-        return nullptr;
-    }
+  virtual std::unique_ptr<IPlayerEngine>
+  CreatePlayerEngine(int32_t uid = 0, int32_t pid = 0, uint32_t tokenId = 0) {
+    (void)uid;
+    (void)pid;
+    (void)tokenId;
+    return nullptr;
+  }
 #endif
 
 #ifdef SUPPORT_RECORDER
-    virtual std::unique_ptr<IRecorderEngine> CreateRecorderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
-        uint64_t appFullTokenId)
-    {
-        (void)appUid;
-        (void)appPid;
-        (void)appTokenId;
-        (void)appFullTokenId;
-        return nullptr;
-    }
+  virtual std::unique_ptr<IRecorderEngine>
+  CreateRecorderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
+                       uint64_t appFullTokenId) {
+    (void)appUid;
+    (void)appPid;
+    (void)appTokenId;
+    (void)appFullTokenId;
+    return nullptr;
+  }
 #endif
 
 #ifdef SUPPORT_METADATA
-    virtual std::unique_ptr<IAVMetadataHelperEngine> CreateAVMetadataHelperEngine()
-    {
-        return nullptr;
-    }
+  virtual std::unique_ptr<IAVMetadataHelperEngine>
+  CreateAVMetadataHelperEngine() {
+    return nullptr;
+  }
 #endif
 
 #ifdef SUPPORT_TRANSCODER
-    virtual std::unique_ptr<ITransCoderEngine> CreateTransCoderEngine(int32_t appUid, int32_t appPid,
-        uint32_t appTokenId, uint64_t appFullTokenId)
-    {
-        (void)appUid;
-        (void)appPid;
-        (void)appTokenId;
-        (void)appFullTokenId;
-        return nullptr;
-    }
+  virtual std::unique_ptr<ITransCoderEngine>
+  CreateTransCoderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
+                         uint64_t appFullTokenId) {
+    (void)appUid;
+    (void)appPid;
+    (void)appTokenId;
+    (void)appFullTokenId;
+    return nullptr;
+  }
 #endif
 
 protected:
-    static constexpr int32_t MAX_SCORE = 100;
-    static constexpr int32_t MIN_SCORE = 0;
+  static constexpr int32_t MAX_SCORE = 100;
+  static constexpr int32_t MIN_SCORE = 0;
 };
 } // namespace Media
 } // namespace OHOS

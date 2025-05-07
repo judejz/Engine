@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "mock_native_module_manager.h"
 
 #include <gtest/gtest.h>
@@ -21,16 +20,16 @@
 namespace {
 bool g_mockCheckModuleLoadable = false;
 LIBHANDLE g_mockLoadModuleLibrary = nullptr;
-NativeModule *g_mockFindNativeModuleByDisk = nullptr;
-NativeModule *g_mockFindNativeModuleByCache = nullptr;
-}
+NativeModule* g_mockFindNativeModuleByDisk = nullptr;
+NativeModule* g_mockFindNativeModuleByCache = nullptr;
+} // namespace
 
-void MockFindNativeModuleByDisk(NativeModule *module)
+void MockFindNativeModuleByDisk(NativeModule* module)
 {
     g_mockFindNativeModuleByDisk = module;
 }
 
-void MockFindNativeModuleByCache(NativeModule *module)
+void MockFindNativeModuleByCache(NativeModule* module)
 {
     g_mockFindNativeModuleByCache = module;
 }
@@ -54,23 +53,32 @@ void MockResetModuleManagerState()
     g_mockLoadModuleLibrary = nullptr;
 }
 
-NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName, const char* path,
-    const char* relativePath, bool internal, const bool isAppModule, std::string& errInfo,
-    char nativeModulePath[][NAPI_PATH_MAX], NativeModule* cacheNativeModule)
+NativeModule* NativeModuleManager::FindNativeModuleByDisk(const char* moduleName,
+                                                          const char* path,
+                                                          const char* relativePath,
+                                                          bool internal,
+                                                          const bool isAppModule,
+                                                          std::string& errInfo,
+                                                          char nativeModulePath[][NAPI_PATH_MAX],
+                                                          NativeModule* cacheNativeModule)
 {
     GTEST_LOG_(INFO) << g_mockFindNativeModuleByDisk;
     return g_mockFindNativeModuleByDisk;
 }
 
-LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string &moduleKey, const char* path,
-    const char* pathKey, const bool isAppModule, std::string& errInfo, uint32_t& errReason)
+LIBHANDLE NativeModuleManager::LoadModuleLibrary(std::string& moduleKey,
+                                                 const char* path,
+                                                 const char* pathKey,
+                                                 const bool isAppModule,
+                                                 std::string& errInfo,
+                                                 uint32_t& errReason)
 {
     GTEST_LOG_(INFO) << g_mockLoadModuleLibrary;
     return g_mockLoadModuleLibrary;
 }
 
 bool ModuleLoadChecker::CheckModuleLoadable(const char* moduleName,
-    std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
+                                            std::unique_ptr<ApiAllowListChecker>& apiAllowListChecker)
 {
     apiAllowListChecker = nullptr;
     GTEST_LOG_(INFO) << g_mockCheckModuleLoadable;

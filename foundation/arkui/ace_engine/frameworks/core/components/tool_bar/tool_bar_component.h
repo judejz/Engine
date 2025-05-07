@@ -25,8 +25,7 @@ class ToolBarComponent : public ComponentGroup {
     DECLARE_ACE_TYPE(ToolBarComponent, ComponentGroup);
 
 public:
-    explicit ToolBarComponent(const std::list<RefPtr<Component>>& children)
-        : ComponentGroup(children) {}
+    explicit ToolBarComponent(const std::list<RefPtr<Component>>& children) : ComponentGroup(children) {}
 
     ~ToolBarComponent() override = default;
 

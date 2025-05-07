@@ -13,12 +13,11 @@
  * limitations under the License.
  */
 
-
 #ifndef DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H
 #define DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H
 
-#include "native_drm_common.h"
 #include "native_drm_base.h"
+#include "native_drm_common.h"
 #include "native_drm_object.h"
 #include "native_mediakeysystem.h"
 #define FUZZ_PROJECT_NAME "mediakeysystemndkfactory_fuzzer"
@@ -27,21 +26,22 @@ namespace OHOS {
 namespace DrmStandard {
 class MediaKeySystemFactoryNdkFuzzer : public NoCopyable {
 private:
-    bool wisePlay = false;
+  bool wisePlay = false;
 
 public:
-    MediaKeySystemFactoryNdkFuzzer();
-    ~MediaKeySystemFactoryNdkFuzzer();
-    bool FuzzTestSystemFactoryNdk(uint8_t *rawData, size_t size);
-    void GetUuid();
-    void IsWisePlay();
-    MediaKeySystem *mediaKeySystem = nullptr;
-    std::string uuid;
-    std::string mimeType;
-    DRM_ContentProtectionLevel ContentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
+  MediaKeySystemFactoryNdkFuzzer();
+  ~MediaKeySystemFactoryNdkFuzzer();
+  bool FuzzTestSystemFactoryNdk(uint8_t *rawData, size_t size);
+  void GetUuid();
+  void IsWisePlay();
+  MediaKeySystem *mediaKeySystem = nullptr;
+  std::string uuid;
+  std::string mimeType;
+  DRM_ContentProtectionLevel ContentProtectionLevel =
+      CONTENT_PROTECTION_LEVEL_UNKNOWN;
 };
 } // namespace DrmStandard
 bool FuzzSystemFactoryNdk(uint8_t *data, size_t size);
-} // namesapce OHOS
+} // namespace OHOS
 
 #endif // DRM_MEDIAKEYSYSTEMNDKFACTORY_FUZZER_H

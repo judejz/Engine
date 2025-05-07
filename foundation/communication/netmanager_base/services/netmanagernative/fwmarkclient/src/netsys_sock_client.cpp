@@ -15,8 +15,8 @@
 
 #include "netsys_sock_client.h"
 
-#include <cerrno>
 #include <atomic>
+#include <cerrno>
 #include <mutex>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -28,10 +28,10 @@
 
 namespace {
 std::atomic_int g_netIdForApp(0);
-std::atomic<const SocketDispatchType*> g_dispatch(nullptr);
+std::atomic<const SocketDispatchType *> g_dispatch(nullptr);
 std::atomic_bool g_hookFlag(false);
 std::once_flag g_onceFlag;
-const SocketDispatchType* GetDispatch()
+const SocketDispatchType *GetDispatch()
 {
     return g_dispatch.load(std::memory_order_relaxed);
 }
@@ -50,8 +50,8 @@ int HookSocket(int (*fn)(int, int, int), int domain, int type, int protocol)
 
     if (g_netIdForApp > 0 && (domain == AF_INET || domain == AF_INET6)) {
         if (OHOS::nmd::FwmarkClient().BindSocket(fd, g_netIdForApp) != OHOS::NetManagerStandard::NETMANAGER_SUCCESS) {
-            NETNATIVE_LOGE("BindSocket [%{public}d] to netid [%{public}d] failed",
-                fd, g_netIdForApp.load(std::memory_order_relaxed));
+            NETNATIVE_LOGE("BindSocket [%{public}d] to netid [%{public}d] failed", fd,
+                           g_netIdForApp.load(std::memory_order_relaxed));
             return -1;
         }
     }
@@ -59,7 +59,7 @@ int HookSocket(int (*fn)(int, int, int), int domain, int type, int protocol)
     return fd;
 }
 
-bool ohos_socket_hook_initialize(const SocketDispatchType* disptch, bool*, const char*)
+bool ohos_socket_hook_initialize(const SocketDispatchType *disptch, bool *, const char *)
 {
     std::call_once(g_onceFlag, [&]() {
         g_dispatch.store(disptch);

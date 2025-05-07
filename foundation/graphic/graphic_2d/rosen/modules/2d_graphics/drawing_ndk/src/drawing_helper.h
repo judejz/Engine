@@ -30,7 +30,10 @@ struct NativeHandle {
 class Helper {
 public:
     template<typename T1, typename T2>
-    static T2 CastTo(T1 type) { return reinterpret_cast<T2>(type); }
+    static T2 CastTo(T1 type)
+    {
+        return reinterpret_cast<T2>(type);
+    }
 };
 } // namespace Drawing
 } // namespace Rosen

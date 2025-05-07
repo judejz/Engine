@@ -17,6 +17,8 @@
 
 #include <numeric>
 
+#include "cj_utils/cj_utils.h"
+
 #include "adapter/android/entrance/java/jni/ace_application_info_impl.h"
 #include "adapter/android/entrance/java/jni/ace_platform_plugin_jni.h"
 #include "adapter/android/entrance/java/jni/apk_asset_provider.h"
@@ -29,7 +31,6 @@
 #include "base/subwindow/subwindow_manager.h"
 #include "base/utils/system_properties.h"
 #include "base/utils/utils.h"
-#include "cj_utils/cj_utils.h"
 #include "core/common/ace_engine.h"
 #include "core/common/ace_view.h"
 #include "core/common/connect_server_manager.h"

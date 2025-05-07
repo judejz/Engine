@@ -30,8 +30,7 @@ void TextBase::SetSelectionNode(const SelectedByMouseInfo& info)
     selectOverlayManager->SetSelectedNodeByMouse(info);
 }
 
-int32_t TextBase::GetGraphemeClusterLength(
-    const std::wstring& text, int32_t extend, bool checkPrev)
+int32_t TextBase::GetGraphemeClusterLength(const std::wstring& text, int32_t extend, bool checkPrev)
 {
     char16_t aroundChar = 0;
     if (checkPrev) {
@@ -40,8 +39,7 @@ int32_t TextBase::GetGraphemeClusterLength(
         }
     } else {
         if (static_cast<size_t>(extend) <= (text.length())) {
-            aroundChar =
-                text[std::min(static_cast<int32_t>(text.length() ? text.length() - 1 : 0), extend)];
+            aroundChar = text[std::min(static_cast<int32_t>(text.length() ? text.length() - 1 : 0), extend)];
         }
     }
     return StringUtils::NotInUtf16Bmp(aroundChar) ? 2 : 1;
@@ -111,4 +109,4 @@ void TextGestureSelector::DoTextSelectionTouchMove(const TouchEventInfo& info)
     auto end = std::max(index, end_);
     OnTextGestureSelectionUpdate(start, end, info);
 }
-}
+} // namespace OHOS::Ace::NG

@@ -18,8 +18,8 @@
 
 #include <mutex>
 
-#include "core/components_ng/pattern/checkboxgroup/checkboxgroup_event_hub.h"
 #include "core/components_ng/pattern/checkbox/checkbox_model.h"
+#include "core/components_ng/pattern/checkboxgroup/checkboxgroup_event_hub.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT CheckBoxGroupModel {

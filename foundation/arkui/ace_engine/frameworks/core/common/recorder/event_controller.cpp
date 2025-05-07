@@ -23,8 +23,8 @@
 #include "base/thread/background_task_executor.h"
 #include "base/thread/task_executor.h"
 #include "core/common/container.h"
-#include "core/common/recorder/node_data_cache.h"
 #include "core/common/recorder/event_recorder.h"
+#include "core/common/recorder/node_data_cache.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -100,8 +100,7 @@ void EventController::NotifyConfigChange()
             auto exposureIt = mergedConfig->exposureNodes.find(iter->first);
             if (exposureIt != mergedConfig->exposureNodes.end()) {
                 std::for_each(iter->second.exposureCfgs.begin(), iter->second.exposureCfgs.end(),
-                    [&exposureIt](
-                        const std::list<ExposureCfg>::value_type& cfg) { exposureIt->second.emplace(cfg); });
+                    [&exposureIt](const std::list<ExposureCfg>::value_type& cfg) { exposureIt->second.emplace(cfg); });
             } else {
                 std::unordered_set<ExposureCfg, ExposureCfgHash> exposureSet;
                 std::for_each(iter->second.exposureCfgs.begin(), iter->second.exposureCfgs.end(),

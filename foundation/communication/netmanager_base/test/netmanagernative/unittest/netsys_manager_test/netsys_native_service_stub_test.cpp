@@ -202,8 +202,8 @@ public:
         return 0;
     }
 
-    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength, const std::string &netCapabilities) override
+    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString, int32_t prefixLength,
+                                const std::string &netCapabilities) override
     {
         return 0;
     }
@@ -233,8 +233,7 @@ public:
         return 0;
     }
 
-    int32_t CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                       const std::set<int32_t> &uids) override
+    int32_t CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix, const std::set<int32_t> &uids) override
     {
         return 0;
     }
@@ -496,11 +495,11 @@ public:
         return 0;
     }
 
-    int32_t GetNetworkSharingType(std::set<uint32_t>& sharingTypeIsOn) override
+    int32_t GetNetworkSharingType(std::set<uint32_t> &sharingTypeIsOn) override
     {
         return 0;
     }
-    
+
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) override
     {
         return 0;
@@ -1847,13 +1846,13 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdSetIpv6PrivacyExtensions001, TestSize.L
 
     MessageParcel data;
     if (!data.WriteInterfaceToken(NetsysNativeServiceStub::GetDescriptor())) {
-    return;
+        return;
     }
     if (!data.WriteString(interface)) {
-    return;
+        return;
     }
     if (!data.WriteUint32(0)) {
-    return;
+        return;
     }
     MessageParcel reply;
     int32_t ret = notifyStub_->CmdSetIpv6PrivacyExtensions(data, reply);
@@ -1950,20 +1949,20 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdCreateVnic001, TestSize.Level1)
     if (!data.WriteUint16(mtu)) {
         return;
     }
- 
+
     if (!data.WriteString(tunAddr)) {
         return;
     }
- 
+
     if (!data.WriteInt32(prefix)) {
         return;
     }
- 
+
     if (!data.WriteInt32(uids.size())) {
         return;
     }
- 
-    for (const auto &uid: uids) {
+
+    for (const auto &uid : uids) {
         if (!data.WriteInt32(uid)) {
             return;
         }

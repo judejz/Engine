@@ -26,46 +26,36 @@
 namespace OHOS::NetStack::HttpOverCurl {
 
 struct Epoller {
-    Epoller()
-    {
-        underlying_ = epoll_create1(EPOLL_CLOEXEC);
-    }
+  Epoller() { underlying_ = epoll_create1(EPOLL_CLOEXEC); }
 
-    ~Epoller()
-    {
-        close(underlying_);
-    }
+  ~Epoller() { close(underlying_); }
 
-    Epoller(const Epoller &) = delete;
-    Epoller(Epoller &&other) = default;
+  Epoller(const Epoller &) = delete;
+  Epoller(Epoller &&other) = default;
 
-    void RegisterMe(FileDescriptor descriptor) const
-    {
-        RegisterMe(descriptor, EPOLLIN);
-    }
+  void RegisterMe(FileDescriptor descriptor) const {
+    RegisterMe(descriptor, EPOLLIN);
+  }
 
-    void RegisterMe(FileDescriptor descriptor, uint32_t flags) const
-    {
-        epoll_event ev{};
-        ev.events = flags;
-        ev.data.fd = descriptor;
-        epoll_ctl(underlying_, EPOLL_CTL_ADD, descriptor, &ev);
-    }
+  void RegisterMe(FileDescriptor descriptor, uint32_t flags) const {
+    epoll_event ev{};
+    ev.events = flags;
+    ev.data.fd = descriptor;
+    epoll_ctl(underlying_, EPOLL_CTL_ADD, descriptor, &ev);
+  }
 
-    void UnregisterMe(FileDescriptor descriptor) const
-    {
-        if (descriptor) {
-            epoll_ctl(underlying_, EPOLL_CTL_DEL, descriptor, nullptr);
-        }
+  void UnregisterMe(FileDescriptor descriptor) const {
+    if (descriptor) {
+      epoll_ctl(underlying_, EPOLL_CTL_DEL, descriptor, nullptr);
     }
+  }
 
-    int Wait(epoll_event *events, int maxEvents, int timeout) const
-    {
-        return epoll_wait(underlying_, events, maxEvents, timeout);
-    }
+  int Wait(epoll_event *events, int maxEvents, int timeout) const {
+    return epoll_wait(underlying_, events, maxEvents, timeout);
+  }
 
 private:
-    FileDescriptor underlying_;
+  FileDescriptor underlying_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

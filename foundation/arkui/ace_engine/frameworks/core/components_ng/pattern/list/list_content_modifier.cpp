@@ -30,8 +30,8 @@ ListContentModifier::ListContentModifier(const OffsetF& clipOffset, const SizeF&
     refDivider_ = AceType::MakeRefPtr<RefDividerMap>();
     ListDividerMap dividerMap;
     RefPtr<ListDividerArithmetic> lda = AceType::MakeRefPtr<ListDividerArithmetic>(dividerMap, refDivider_);
-    dividerList_ = AceType::MakeRefPtr<AnimatableArithmeticProperty>(
-        AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
+    dividerList_ =
+        AceType::MakeRefPtr<AnimatableArithmeticProperty>(AceType::DynamicCast<CustomAnimatableArithmetic>(lda));
 
     AttachProperty(color_);
     AttachProperty(clipOffset_);
@@ -45,8 +45,8 @@ void ListContentModifier::onDraw(DrawingContext& context)
     if (clip_->Get()) {
         auto offset = clipOffset_->Get();
         auto size = clipSize_->Get();
-        auto clipRect = RSRect(offset.GetX(), offset.GetY(),
-            offset.GetX() + size.Width(), offset.GetY() + size.Height());
+        auto clipRect =
+            RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height());
         context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     }
 
@@ -57,8 +57,7 @@ void ListContentModifier::onDraw(DrawingContext& context)
     CHECK_NULL_VOID(lda);
     const auto& dividerMap = lda->GetDividerMap();
     if (!dividerMap.empty()) {
-        DividerPainter dividerPainter(
-            width_, 0, isVertical_, color_->Get().ToColor(), LineCap::SQUARE);
+        DividerPainter dividerPainter(width_, 0, isVertical_, color_->Get().ToColor(), LineCap::SQUARE);
         for (const auto& child : dividerMap) {
             if (child.second.length > 0) {
                 dividerPainter.SetDividerLength(child.second.length);

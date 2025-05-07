@@ -56,7 +56,7 @@ public:
             completeEvent_(info);
         }
     }
-    
+
     void SetOnFinish(FinishEvent&& finishEvent)
     {
         finishEvent_ = std::move(finishEvent);

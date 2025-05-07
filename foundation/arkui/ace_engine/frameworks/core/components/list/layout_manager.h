@@ -56,8 +56,8 @@ public:
 
     virtual void RefreshLayout() = 0;
 
-    virtual void CalculateCachedRange(int32_t viewBegin, int32_t viewEnd, int32_t cachedCount, int32_t& cachedBegin,
-        int32_t& cachedEnd) = 0;
+    virtual void CalculateCachedRange(
+        int32_t viewBegin, int32_t viewEnd, int32_t cachedCount, int32_t& cachedBegin, int32_t& cachedEnd) = 0;
 
     virtual void RequestMoreItemsIfNeeded(int32_t viewBegin, int32_t viewEnd) = 0;
 
@@ -122,8 +122,8 @@ public:
 
     bool IsRowReverse() const
     {
-        return (rightToLeft_ && direction_ == FlexDirection::ROW)
-         || (!rightToLeft_ && direction_ == FlexDirection::ROW_REVERSE);
+        return (rightToLeft_ && direction_ == FlexDirection::ROW) ||
+               (!rightToLeft_ && direction_ == FlexDirection::ROW_REVERSE);
     }
 
     bool IsColReverse() const
@@ -181,7 +181,7 @@ public:
         int32_t index = 0;
         double curPosition = 0.0;
         for (const auto& item : itemPosition_) {
-            double correctedPosition =  item.second + GetItemAnimationValue(item.first);
+            double correctedPosition = item.second + GetItemAnimationValue(item.first);
             if (NearEqual(correctedPosition, position)) {
                 return item.first;
             } else {
@@ -282,7 +282,7 @@ protected:
     double tail_ = 0.0;
     double lastHead_ = 0.0;
     double lastTail_ = 0.0;
-    int32_t focusMove_ = 0; // Record the focus move path.
+    int32_t focusMove_ = 0;  // Record the focus move path.
     int32_t focusIndex_ = 0; // Record the index of focus item.
     Offset position_;
     Size viewPort_;

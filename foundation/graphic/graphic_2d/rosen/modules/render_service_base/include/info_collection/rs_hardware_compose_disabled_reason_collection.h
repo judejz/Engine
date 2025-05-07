@@ -41,7 +41,7 @@ enum HwcDisabledReasons {
 };
 
 struct HwcDisabledReasonInfo {
-    int32_t disabledReasonStatistics[HwcDisabledReasons::DISABLED_REASON_LENGTH] = {0};
+    int32_t disabledReasonStatistics[HwcDisabledReasons::DISABLED_REASON_LENGTH] = { 0 };
     int32_t pidOfBelongsApp = 0;
     std::string nodeName = "";
 };

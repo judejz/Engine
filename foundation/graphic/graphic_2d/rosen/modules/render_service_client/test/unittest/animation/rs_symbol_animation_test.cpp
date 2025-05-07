@@ -16,8 +16,8 @@
 #include "rs_animation_base_test.h"
 #include "rs_animation_test_utils.h"
 
-#include "animation/rs_symbol_animation.h"
 #include "animation/rs_animation.h"
+#include "animation/rs_symbol_animation.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -25,8 +25,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSSymbolAnimationTest : public RSAnimationBaseTest {
-};
+class RSSymbolAnimationTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: SetSymbolAnimation001
@@ -85,7 +84,7 @@ HWTEST_F(RSSymbolAnimationTest, SetSymbolAnimation002, TestSize.Level1)
     symbolAnimationConfig->symbolSpanId = 1996; // the 1996 is the unique ID of a symbol
     symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::VARIABLE_COLOR;
     auto newCanvasNode = RSCanvasNode::Create();
-    rootNode->canvasNodesListMap[symbolAnimationConfig->symbolSpanId] = {{newCanvasNode->GetId(), newCanvasNode}};
+    rootNode->canvasNodesListMap[symbolAnimationConfig->symbolSpanId] = { { newCanvasNode->GetId(), newCanvasNode } };
     /**
      * @tc.steps: step2.1 test variable_color animation
      */
@@ -126,7 +125,7 @@ HWTEST_F(RSSymbolAnimationTest, SetPublicAnimation001, TestSize.Level1)
     symbol.path_ = path;
     TextEngine::SymbolNode symbolNode1;
     symbolNode1.symbolData = symbol;
-    symbolNode1.nodeBoundary = {100, 100, 50, 50}; // 100 x, 100 y, 50 width, 50 height
+    symbolNode1.nodeBoundary = { 100, 100, 50, 50 }; // 100 x, 100 y, 50 width, 50 height
     symbolAnimationConfig->symbolNodes.push_back(symbolNode1);
     symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
     /**
@@ -172,7 +171,7 @@ HWTEST_F(RSSymbolAnimationTest, SetPublicAnimation002, TestSize.Level1)
     symbol.path_ = path;
     TextEngine::SymbolNode symbolNode1;
     symbolNode1.symbolData = symbol;
-    symbolNode1.nodeBoundary = {100, 100, 50, 50}; // 100 x, 100 y, 50 width, 50 height
+    symbolNode1.nodeBoundary = { 100, 100, 50, 50 }; // 100 x, 100 y, 50 width, 50 height
     symbolAnimationConfig->symbolNodes.push_back(symbolNode1);
     TextEngine::SymbolNode symbolNode2;
     symbolNode2.animationIndex = 1;
@@ -282,8 +281,8 @@ HWTEST_F(RSSymbolAnimationTest, SetDisappearConfig002, TestSize.Level1)
     // init replaceNodesSwapMap
     OHOS::Rosen::AnimationNodeConfig animationNodeConfig;
     std::unordered_map<NodeId, OHOS::Rosen::AnimationNodeConfig> nodeMap;
-    nodeMap.insert({1999, animationNodeConfig}); // 1999 is a nodeId
-    rootNode->replaceNodesSwapMap.insert({APPEAR_STATUS, nodeMap});
+    nodeMap.insert({ 1999, animationNodeConfig }); // 1999 is a nodeId
+    rootNode->replaceNodesSwapMap.insert({ APPEAR_STATUS, nodeMap });
     /**
      * @tc.steps: step2 start test SetDisappearConfig
      */
@@ -317,7 +316,7 @@ HWTEST_F(RSSymbolAnimationTest, SetReplaceAnimation001, TestSize.Level1)
     symbol.path_ = path;
     TextEngine::SymbolNode symbolNode1;
     symbolNode1.symbolData = symbol;
-    symbolNode1.nodeBoundary = {100, 100, 50, 50}; // 100 x, 100 y, 50 width, 50 height
+    symbolNode1.nodeBoundary = { 100, 100, 50, 50 }; // 100 x, 100 y, 50 width, 50 height
     symbolAnimationConfig->symbolNodes.push_back(symbolNode1);
     symbolAnimationConfig->numNodes = symbolAnimationConfig->symbolNodes.size();
     /**
@@ -362,7 +361,7 @@ HWTEST_F(RSSymbolAnimationTest, ChooseAnimation001, TestSize.Level1)
      */
     symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::PULSE;
     symbolAnimation.ChooseAnimation(newCanvasNode, parameters, symbolAnimationConfig);
-        /**
+    /**
      * @tc.steps: step2.4 test NONE
      */
     symbolAnimationConfig->effectStrategy = Drawing::DrawingEffectStrategy::NONE;
@@ -398,10 +397,10 @@ HWTEST_F(RSSymbolAnimationTest, ReplaceAnimationTest001, TestSize.Level1)
      * @tc.steps: step1. init data
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> disappearGroupParas =
-        {DISAPPEAR_FIRST_PHASE_PARAS, DISAPPEAR_SECOND_PHASE_PARAS};
-    std::vector<Drawing::DrawingPiecewiseParameter> appearGroupParas =
-        {APPEAR_FIRST_PHASE_PARAS, APPEAR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> disappearGroupParas = { DISAPPEAR_FIRST_PHASE_PARAS,
+        DISAPPEAR_SECOND_PHASE_PARAS };
+    std::vector<Drawing::DrawingPiecewiseParameter> appearGroupParas = { APPEAR_FIRST_PHASE_PARAS,
+        APPEAR_SECOND_PHASE_PARAS };
     std::shared_ptr<RSCanvasNode> appearCanvasNode = RSCanvasNode::Create();
     canvasNode->SetBounds(ANIMATION_START_BOUNDS);
     canvasNode->SetFrame(ANIMATION_START_BOUNDS);
@@ -429,7 +428,7 @@ HWTEST_F(RSSymbolAnimationTest, PopNodeFromReplaceListTest001, TestSize.Level1)
     auto symbolAnimation = RSSymbolAnimation();
     symbolAnimation.SetNode(rootNode);
     uint64_t symbolSpanId = 1;
-    rootNode->canvasNodesListMap[symbolSpanId] = {{canvasNode->GetId(), canvasNode}};
+    rootNode->canvasNodesListMap[symbolSpanId] = { { canvasNode->GetId(), canvasNode } };
     symbolAnimation.PopNodeFromReplaceList(symbolSpanId);
     /**
      * @tc.steps: step1.2 if symbolSpanId not in canvasNodesListMap
@@ -453,17 +452,17 @@ HWTEST_F(RSSymbolAnimationTest, PopNodeFromReplaceListTest002, TestSize.Level1)
     auto symbolAnimation = RSSymbolAnimation();
     symbolAnimation.SetNode(rootNode);
     uint64_t symbolSpanId = 1;
-    rootNode->canvasNodesListMap[symbolSpanId] = {{canvasNode->GetId(), canvasNode}};
+    rootNode->canvasNodesListMap[symbolSpanId] = { { canvasNode->GetId(), canvasNode } };
     Drawing::Path path;
     path.AddCircle(100, 100, 50); // 100 x, 100y, 50 radius
     Drawing::DrawingHMSymbolData symbol;
     symbol.path_ = path;
     TextEngine::SymbolNode symbolNode;
     symbolNode.symbolData = symbol;
-    symbolNode.nodeBoundary = {100, 100, 50, 50};
-    AnimationNodeConfig appearNodeConfig = {symbolNode, symbolNode.animationIndex};
-    rootNode->replaceNodesSwapMap[1] = {{canvasNode->GetId(), appearNodeConfig}}; // APPEAR_STATUS = 1
-    rootNode->replaceNodesSwapMap[-1] = {{canvasNode->GetId(), appearNodeConfig}}; // INVALID_STATUS = -1
+    symbolNode.nodeBoundary = { 100, 100, 50, 50 };
+    AnimationNodeConfig appearNodeConfig = { symbolNode, symbolNode.animationIndex };
+    rootNode->replaceNodesSwapMap[1] = { { canvasNode->GetId(), appearNodeConfig } };  // APPEAR_STATUS = 1
+    rootNode->replaceNodesSwapMap[-1] = { { canvasNode->GetId(), appearNodeConfig } }; // INVALID_STATUS = -1
     symbolAnimation.PopNodeFromReplaceList(symbolSpanId);
     GTEST_LOG_(INFO) << "RSSymbolAnimationTest PopNodeFromReplaceListTest002 end";
 }
@@ -480,8 +479,8 @@ HWTEST_F(RSSymbolAnimationTest, BounceAnimationTest001, TestSize.Level1)
      * @tc.steps: step1. init data
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {BOUNCE_FIRST_PHASE_PARAS,
-                                                                     BOUNCE_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { BOUNCE_FIRST_PHASE_PARAS,
+        BOUNCE_SECOND_PHASE_PARAS };
     /**
      * @tc.steps: step2. start BounceAnimation test
      */
@@ -502,8 +501,8 @@ HWTEST_F(RSSymbolAnimationTest, BounceAnimationTest002, TestSize.Level1)
      * @tc.steps: step1. if node is nullptr
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {BOUNCE_FIRST_PHASE_PARAS,
-                                                                     BOUNCE_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { BOUNCE_FIRST_PHASE_PARAS,
+        BOUNCE_SECOND_PHASE_PARAS };
     /**
      * @tc.steps: step2. start BounceAnimation test, no animation
      */
@@ -524,7 +523,7 @@ HWTEST_F(RSSymbolAnimationTest, BounceAnimationTest003, TestSize.Level1)
      * @tc.steps: step1. if parameters.size() < animationStageNum
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {BOUNCE_FIRST_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { BOUNCE_FIRST_PHASE_PARAS };
     /**
      * @tc.steps: step2. start BounceAnimation test, no animation
      */
@@ -598,8 +597,8 @@ HWTEST_F(RSSymbolAnimationTest, AppearAnimation001, TestSize.Level1)
      * @tc.steps: step1. init data
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {APPEAR_FIRST_PHASE_PARAS,
-                                                                     APPEAR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { APPEAR_FIRST_PHASE_PARAS,
+        APPEAR_SECOND_PHASE_PARAS };
     /**
      * @tc.steps: step2. start AppearAnimation test
      */
@@ -620,8 +619,8 @@ HWTEST_F(RSSymbolAnimationTest, AppearAnimation002, TestSize.Level1)
      * @tc.steps: step1. if node is nullptr
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {APPEAR_FIRST_PHASE_PARAS,
-                                                                     APPEAR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { APPEAR_FIRST_PHASE_PARAS,
+        APPEAR_SECOND_PHASE_PARAS };
     /**
      * @tc.steps: step2. start AppearAnimation test, no animation
      */
@@ -642,7 +641,7 @@ HWTEST_F(RSSymbolAnimationTest, AppearAnimation003, TestSize.Level1)
      * @tc.steps: step1. if parameters.size() < animationStageNum
      */
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {APPEAR_FIRST_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { APPEAR_FIRST_PHASE_PARAS };
     /**
      * @tc.steps: step2. start AppearAnimation test, no animation
      */
@@ -669,8 +668,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation001, TestSize.Level1
         alphaPropertyPhase = std::make_shared<RSAnimatableProperty<float>>(alphaValue);
         symbolAnimation.alphaPropertyStages_.push_back(alphaPropertyPhase);
     }
-    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS,
-        ANIMATION_DURATION, TIME_PERCENTS);
+    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(
+        canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS, ANIMATION_DURATION, TIME_PERCENTS);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
      */
@@ -694,8 +693,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation002, TestSize.Level1
      * @tc.steps: step1. if no alpha data
      */
     auto symbolAnimation = RSSymbolAnimation();
-    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS,
-        ANIMATION_DURATION, TIME_PERCENTS);
+    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(
+        canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS, ANIMATION_DURATION, TIME_PERCENTS);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
      */
@@ -722,8 +721,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation003, TestSize.Level1
         alphaPropertyPhase = std::make_shared<RSAnimatableProperty<float>>(alphaValue);
         symbolAnimation.alphaPropertyStages_.push_back(alphaPropertyPhase);
     }
-    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS,
-        ANIMATION_DURATION, TIME_PERCENTS);
+    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(
+        canvasNode, VARIABLECOLOR_FIRST_PHASE_PARAS, ANIMATION_DURATION, TIME_PERCENTS);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
      */
@@ -751,8 +750,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation004, TestSize.Level1
         alphaPropertyPhase = std::make_shared<RSAnimatableProperty<float>>(alphaValue);
         symbolAnimation.alphaPropertyStages_.push_back(alphaPropertyPhase);
     }
-    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(nullptr, VARIABLECOLOR_FIRST_PHASE_PARAS,
-        ANIMATION_DURATION, TIME_PERCENTS);
+    auto animation = symbolAnimation.KeyframeAlphaSymbolAnimation(
+        nullptr, VARIABLECOLOR_FIRST_PHASE_PARAS, ANIMATION_DURATION, TIME_PERCENTS);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
      */
@@ -775,8 +774,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation005, TestSize.Level1
     auto symbolAnimation = RSSymbolAnimation();
     uint32_t totalDuration = 0;
     std::vector<float> timePercents;
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_SECOND_PHASE_PARAS };
     auto getParasFlag = symbolAnimation.GetKeyframeAlphaAnimationParas(oneGroupParas, totalDuration, timePercents);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
@@ -827,8 +826,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation007, TestSize.Level1
      */
     auto symbolAnimation = RSSymbolAnimation();
     std::vector<float> timePercents;
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_SECOND_PHASE_PARAS };
     auto getParasFlag = symbolAnimation.CalcTimePercents(timePercents, ANIMATION_DURATION, oneGroupParas);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
@@ -851,8 +850,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation008, TestSize.Level1
      */
     auto symbolAnimation = RSSymbolAnimation();
     std::vector<float> timePercents;
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_SECOND_PHASE_PARAS };
     auto getParasFlag = symbolAnimation.CalcTimePercents(timePercents, 0, oneGroupParas);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
@@ -876,8 +875,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation009, TestSize.Level1
      */
     auto symbolAnimation = RSSymbolAnimation();
     std::vector<float> timePercents;
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_FIRST_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_FIRST_PHASE_PARAS };
     auto getParasFlag = symbolAnimation.CalcTimePercents(timePercents, ANIMATION_DURATION, oneGroupParas);
     /**
      * @tc.steps: step2. start KeyframeAlphaSymbolAnimation test
@@ -901,8 +900,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation0010, TestSize.Level
      */
     auto symbolAnimationConfig = std::make_shared<TextEngine::SymbolAnimationConfig>(VARIABLE_COLOR_CONFIG);
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_SECOND_PHASE_PARAS };
     auto flag1 = symbolAnimation.SetKeyframeAlphaAnimation(canvasNode, oneGroupParas, symbolAnimationConfig);
     /**
      * @tc.steps: step1.2 if node is nullptr
@@ -941,8 +940,8 @@ HWTEST_F(RSSymbolAnimationTest, KeyframeAlphaSymbolAnimation0011, TestSize.Level
      */
     auto symbolAnimationConfig = std::make_shared<TextEngine::SymbolAnimationConfig>(PULSE_CONFIG);
     auto symbolAnimation = RSSymbolAnimation();
-    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = {VARIABLECOLOR_FIRST_PHASE_PARAS,
-                                                                     VARIABLECOLOR_SECOND_PHASE_PARAS};
+    std::vector<Drawing::DrawingPiecewiseParameter> oneGroupParas = { VARIABLECOLOR_FIRST_PHASE_PARAS,
+        VARIABLECOLOR_SECOND_PHASE_PARAS };
     auto flag = symbolAnimation.SetKeyframeAlphaAnimation(canvasNode, oneGroupParas, symbolAnimationConfig);
 
     /**

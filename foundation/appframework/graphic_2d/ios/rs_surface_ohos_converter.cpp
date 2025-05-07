@@ -18,14 +18,14 @@
 #include "rs_surface_cpu.h"
 
 namespace OHOS::Rosen {
-sptr<Surface> RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface> surface)
-{
-    if (surface == nullptr) {
-        ROSEN_LOGE("nullptr input");
-        return nullptr;
-    }
+sptr<Surface>
+RSSurfaceConverter::ConvertToOhosSurface(std::shared_ptr<RSSurface> surface) {
+  if (surface == nullptr) {
+    ROSEN_LOGE("nullptr input");
+    return nullptr;
+  }
 
-    auto derivedPtr = std::static_pointer_cast<RSSurfaceCPU>(surface);
-    return derivedPtr->GetSurface();
+  auto derivedPtr = std::static_pointer_cast<RSSurfaceCPU>(surface);
+  return derivedPtr->GetSurface();
 }
 } // namespace OHOS::Rosen

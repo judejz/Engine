@@ -17,6 +17,7 @@
 #define OHOS_ABILITY_RUNTIME_JS_ABILITY_DELEGATOR_H
 
 #include <string>
+
 #include "ability_delegator.h"
 #include "ability_monitor.h"
 #include "ability_stage_monitor.h"
@@ -51,7 +52,7 @@ public:
      * @param data Indicates the object to be destroyed.
      * @param hint Indicates the hint.
      */
-    static void Finalizer(napi_env env, void *data, void *hint);
+    static void Finalizer(napi_env env, void* data, void* hint);
 
     /**
      * Adds ability monitor.
@@ -206,33 +207,27 @@ private:
     napi_value OnFinishTest(napi_env env, NapiCallbackInfo& info);
 
 private:
-    napi_value ParseMonitorPara(napi_env env, napi_value value, std::shared_ptr<AbilityMonitor> &monitor);
+    napi_value ParseMonitorPara(napi_env env, napi_value value, std::shared_ptr<AbilityMonitor>& monitor);
     napi_value ParseStageMonitorPara(
-        napi_env env, napi_value value, std::shared_ptr<AbilityStageMonitor> &monitor, bool &isExisted);
-    napi_value ParseAbilityParaInfo(napi_env env, napi_value value, std::string &fullName);
+        napi_env env, napi_value value, std::shared_ptr<AbilityStageMonitor>& monitor, bool& isExisted);
+    napi_value ParseAbilityParaInfo(napi_env env, napi_value value, std::string& fullName);
     void AbilityLifecycleStateToJs(
-        const AbilityDelegator::AbilityState &lifeState, AbilityLifecycleState &abilityLifeState);
-    napi_value ParseAbilityMonitorPara(
-        napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityMonitor> &monitor);
+        const AbilityDelegator::AbilityState& lifeState, AbilityLifecycleState& abilityLifeState);
+    napi_value ParseAbilityMonitorPara(napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityMonitor>& monitor);
     napi_value ParseAbilityStageMonitorPara(
-        napi_env env, NapiCallbackInfo& info,
-        std::shared_ptr<AbilityStageMonitor> &monitor, bool &isExisted);
+        napi_env env, NapiCallbackInfo& info, std::shared_ptr<AbilityStageMonitor>& monitor, bool& isExisted);
     napi_value ParseWaitAbilityMonitorPara(napi_env env, NapiCallbackInfo& info,
-        std::shared_ptr<AbilityMonitor> &monitor, TimeoutCallback &opt, int64_t &timeout);
+        std::shared_ptr<AbilityMonitor>& monitor, TimeoutCallback& opt, int64_t& timeout);
     napi_value ParseWaitAbilityStageMonitorPara(napi_env env, NapiCallbackInfo& info,
-        std::shared_ptr<AbilityStageMonitor> &monitor, TimeoutCallback &opt, int64_t &timeout);
-    napi_value ParseTimeoutCallbackPara(
-        napi_env env, NapiCallbackInfo& info, TimeoutCallback &opt, int64_t &timeout);
-    napi_value ParsePrintPara(napi_env env, NapiCallbackInfo& info, std::string &msg);
-    napi_value ParseAbilityCommonPara(
-        napi_env env, NapiCallbackInfo& info, std::string &fullName);
-    napi_value ParseStartAbilityPara(
-        napi_env env, NapiCallbackInfo& info, AAFwk::Want &want);
-    napi_value ParseFinishTestPara(napi_env env, NapiCallbackInfo& info, std::string &msg, int64_t &code);
-    void AddStageMonitorRecord(
-        napi_env env, napi_value value, const std::shared_ptr<AbilityStageMonitor> &monitor);
+        std::shared_ptr<AbilityStageMonitor>& monitor, TimeoutCallback& opt, int64_t& timeout);
+    napi_value ParseTimeoutCallbackPara(napi_env env, NapiCallbackInfo& info, TimeoutCallback& opt, int64_t& timeout);
+    napi_value ParsePrintPara(napi_env env, NapiCallbackInfo& info, std::string& msg);
+    napi_value ParseAbilityCommonPara(napi_env env, NapiCallbackInfo& info, std::string& fullName);
+    napi_value ParseStartAbilityPara(napi_env env, NapiCallbackInfo& info, AAFwk::Want& want);
+    napi_value ParseFinishTestPara(napi_env env, NapiCallbackInfo& info, std::string& msg, int64_t& code);
+    void AddStageMonitorRecord(napi_env env, napi_value value, const std::shared_ptr<AbilityStageMonitor>& monitor);
     void RemoveStageMonitorRecord(napi_env env, napi_value value);
 };
-}  // namespace AbilityDelegatorJs
-}  // namespace OHOS
-#endif  // OHOS_ABILITY_RUNTIME_JS_ABILITY_DELEGATOR_H
+} // namespace AbilityDelegatorJs
+} // namespace OHOS
+#endif // OHOS_ABILITY_RUNTIME_JS_ABILITY_DELEGATOR_H

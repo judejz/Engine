@@ -16,19 +16,19 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_BASE_MOUSESTYLE_MOUSE_STYLE_MANAGER_H
 #define FOUNDATION_ACE_FRAMEWORKS_BASE_MOUSESTYLE_MOUSE_STYLE_MANAGER_H
 
-#include "base/memory/ace_type.h"
 #include "base/image/pixel_map.h"
+#include "base/memory/ace_type.h"
 
 namespace OHOS::Ace {
 
 enum class MouseFormat : int32_t {
-    DEFAULT = 0,        // Default mouse style
-    EAST = 1,           // Eastwards arrow
-    WEST = 2,           // Westwards arrow
-    SOUTH = 3,          // Southwards arrow
-    NORTH = 4,          // Northwards arrow
-    WEST_EAST = 5,      // Drag left-right mouse style
-    NORTH_SOUTH = 6,    // Drag up-down mouse style
+    DEFAULT = 0,     // Default mouse style
+    EAST = 1,        // Eastwards arrow
+    WEST = 2,        // Westwards arrow
+    SOUTH = 3,       // Southwards arrow
+    NORTH = 4,       // Northwards arrow
+    WEST_EAST = 5,   // Drag left-right mouse style
+    NORTH_SOUTH = 6, // Drag up-down mouse style
     NORTH_EAST = 7,
     NORTH_WEST = 8,
     SOUTH_EAST = 9,
@@ -48,7 +48,7 @@ enum class MouseFormat : int32_t {
     RESIZE_UP_DOWN = 23,
     SCREENSHOT_CHOOSE = 24,
     SCREENSHOT_CURSOR = 25,
-    TEXT_CURSOR = 26,   // Text editing mouse style
+    TEXT_CURSOR = 26, // Text editing mouse style
     ZOOM_IN = 27,
     ZOOM_OUT = 28,
     MIDDLE_BTN_EAST = 29,

@@ -84,11 +84,11 @@ public:
     }
 
     void OnModifyDone() override;
-	
+
     std::string ProvideRestoreInfo() override;
-    
+
     void OnRestoreInfo(const std::string& restoreInfo) override;
-	
+
     void SetOnIndexChangeEvent(std::function<void(const BaseEventInfo*)>&& event);
 
     ChangeEventPtr GetIndexChangeEvent()

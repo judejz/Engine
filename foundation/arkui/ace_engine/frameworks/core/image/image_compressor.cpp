@@ -20,8 +20,8 @@
 #endif // ENABLE_OPENCL
 
 #ifdef USE_ROSEN_DRAWING
-#include "include/core/SkData.h"
 #include "image/bitmap.h"
+#include "include/core/SkData.h"
 #include "utils/data.h"
 #endif
 
@@ -29,8 +29,8 @@
 #include "base/log/log.h"
 #include "base/thread/background_task_executor.h"
 #include "base/utils/system_properties.h"
-#include "core/image/image_file_cache.h"
 #include "core/image/image_compressor.h"
+#include "core/image/image_file_cache.h"
 
 namespace OHOS::Ace {
 __attribute__((constructor)) void load(void)
@@ -101,7 +101,7 @@ cl_program ImageCompressor::LoadShaderBin(cl_context context, cl_device_id devic
     }
     cl_int err;
     size_t len = data->size();
-    auto ptr = (const unsigned char*) data->data();
+    auto ptr = (const unsigned char*)data->data();
     cl_program p = clCreateProgramWithBinary(context, 1, &device_id, &len, &ptr, NULL, &err);
     if (err) {
         return nullptr;
@@ -136,18 +136,19 @@ bool ImageCompressor::CreateKernel()
     return true;
 }
 
-bool ImageCompressor::CheckImageQuality(std::string key, uint32_t sumErr, uint32_t maxErr, int32_t width, int32_t height)
+bool ImageCompressor::CheckImageQuality(
+    std::string key, uint32_t sumErr, uint32_t maxErr, int32_t width, int32_t height)
 {
     bool isOk = true;
     float mse = (float)sumErr / (width * height);
     float psnr = 10 * log10(255 * 255 / mse);
-    if (maxErr == 0 || psnr == 0 || maxErr > static_cast<uint32_t>(maxErr_)|| static_cast<int32_t>(psnr) < psnr_) {
+    if (maxErr == 0 || psnr == 0 || maxErr > static_cast<uint32_t>(maxErr_) || static_cast<int32_t>(psnr) < psnr_) {
         isOk = false;
         std::lock_guard<std::mutex> mLock(recordsMutex_);
         failedRecords_.insert(key);
     }
-    LOGI("compress quality %{public}s [%{public}u, %{public}.2f] size(%{public}d×%{public}d) %{public}s",
-        key.c_str(), maxErr, psnr, width, height, isOk ? "ok" : "no");
+    LOGI("compress quality %{public}s [%{public}u, %{public}.2f] size(%{public}d×%{public}d) %{public}s", key.c_str(),
+        maxErr, psnr, width, height, isOk ? "ok" : "no");
     return isOk;
 }
 
@@ -203,10 +204,10 @@ std::shared_ptr<RSData> ImageCompressor::GpuCompress(std::string key, RSBitmap& 
         &image_format, &desc, bitmap.GetPixels(), &err);
 #endif
     cl_mem astcResult = clCreateBuffer(context_, CL_MEM_ALLOC_HOST_PTR, astc_size, NULL, &err);
-    cl_mem partInfos = clCreateBuffer(context_, CL_MEM_COPY_HOST_PTR,
-        sizeof(PartInfo) * parts_.size(), &parts_[0], &err);
+    cl_mem partInfos =
+        clCreateBuffer(context_, CL_MEM_COPY_HOST_PTR, sizeof(PartInfo) * parts_.size(), &parts_[0], &err);
 
-    uint32_t* blockErrs = new uint32_t[numBlocks]{0};
+    uint32_t* blockErrs = new uint32_t[numBlocks] { 0 };
     cl_mem clErrs = clCreateBuffer(context_, CL_MEM_USE_HOST_PTR, sizeof(uint32_t) * numBlocks, blockErrs, &err);
     err |= clSetKernelArg(kernel_, 0, sizeof(cl_mem), &inputImage);
     err |= clSetKernelArg(kernel_, 1, sizeof(cl_mem), &astcResult);
@@ -248,7 +249,6 @@ std::shared_ptr<RSData> ImageCompressor::GpuCompress(std::string key, RSBitmap& 
     return nullptr;
 #endif // ENABLE_OPENCL
 }
-
 
 std::function<void()> ImageCompressor::ScheduleReleaseTask()
 {
@@ -314,30 +314,31 @@ void ImageCompressor::WriteToFile(std::string srcKey, std::shared_ptr<RSData> co
 #ifndef USE_ROSEN_DRAWING
             int32_t fileSize = compressedData->size() + sizeof(header);
             sk_sp<SkData> toWrite = SkData::MakeUninitialized(fileSize);
-            uint8_t* toWritePtr = (uint8_t*) toWrite->writable_data();
+            uint8_t* toWritePtr = (uint8_t*)toWrite->writable_data();
 #else
             int32_t fileSize = compressedData->GetSize() + sizeof(header);
             auto toWrite = std::shared_ptr<RSData>();
             toWrite->BuildUninitialized(fileSize);
-            uint8_t* toWritePtr = (uint8_t*) toWrite->WritableData();
+            uint8_t* toWritePtr = (uint8_t*)toWrite->WritableData();
 #endif
             if (memcpy_s(toWritePtr, fileSize, &header, sizeof(header)) != EOK) {
                 LOGE("astc write file failed");
                 return;
             }
 #ifndef USE_ROSEN_DRAWING
-            if (memcpy_s(toWritePtr + sizeof(header), compressedData->size(),
-                    compressedData->data(), compressedData->size()) != EOK) {
+            if (memcpy_s(toWritePtr + sizeof(header), compressedData->size(), compressedData->data(),
+                    compressedData->size()) != EOK) {
 #else
-            if (memcpy_s(toWritePtr + sizeof(header), compressedData->GetSize(),
-                    compressedData->GetData(), compressedData->GetSize()) != EOK) {
+            if (memcpy_s(toWritePtr + sizeof(header), compressedData->GetSize(), compressedData->GetData(),
+                    compressedData->GetSize()) != EOK) {
 #endif
                 LOGE("astc write file failed");
                 return;
             }
 
             ImageFileCache::GetInstance().WriteCacheFile(srcKey, toWritePtr, fileSize, ".astc");
-        }, BgTaskPriority::LOW);
+        },
+        BgTaskPriority::LOW);
 #endif
 }
 
@@ -361,7 +362,7 @@ std::shared_ptr<RSData> ImageCompressor::StripFileHeader(std::shared_ptr<RSData>
         }
         auto imageData = std::make_shared<RSData>();
         if (imageData->BuildWithCopy(static_cast<const uint8_t*>(fileData->GetData()) + sizeof(AstcHeader),
-            fileData->GetSize() - sizeof(AstcHeader))) {
+                fileData->GetSize() - sizeof(AstcHeader))) {
             return imageData;
         }
     }
@@ -506,10 +507,10 @@ static uint8_t SelectPartition(int32_t seed, int32_t x, int32_t y, int32_t z, in
     return partition;
 }
 
-bool ImageCompressor::InitPartitionInfo(PartInfo *partInfos, int32_t part_index, int32_t part_count)
+bool ImageCompressor::InitPartitionInfo(PartInfo* partInfos, int32_t part_index, int32_t part_count)
 {
     int32_t texIdx = 0;
-    int32_t counts[4] = {0};
+    int32_t counts[4] = { 0 };
     for (int32_t y = 0; y < DIM; y++) {
         for (int32_t x = 0; x < DIM; x++) {
             int32_t part = SelectPartition(part_index, x, y, 0, part_count, true);

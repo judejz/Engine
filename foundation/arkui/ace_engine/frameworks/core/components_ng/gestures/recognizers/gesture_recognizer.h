@@ -39,7 +39,7 @@ enum class RefereeState { READY, DETECTING, PENDING, PENDING_BLOCKED, SUCCEED_BL
 
 inline std::string TransRefereeState(RefereeState state)
 {
-    const char *str[] = { "READY", "DETECTING", "PENDING", "PENDING_BLOCKED", "SUCCEED_BLOCKED", "SUCCEED", "FAIL" };
+    const char* str[] = { "READY", "DETECTING", "PENDING", "PENDING_BLOCKED", "SUCCEED_BLOCKED", "SUCCEED", "FAIL" };
     if (state >= RefereeState::READY && state <= RefereeState::FAIL) {
         return str[static_cast<int32_t>(state)];
     }
@@ -115,11 +115,13 @@ public:
         return true;
     }
 
-    virtual void SetInnerFlag(bool value) {
+    virtual void SetInnerFlag(bool value)
+    {
         fromCardOrUIExtension_ = value;
     }
 
-    bool GetInnerFlag() {
+    bool GetInnerFlag()
+    {
         return fromCardOrUIExtension_;
     }
 
@@ -352,7 +354,6 @@ public:
 
     bool IsInAttachedNode(const TouchEvent& event, bool isRealTime = true);
 
-    
     void SetUserData(void* userData)
     {
         if (gestureInfo_) {
@@ -476,6 +477,7 @@ protected:
     std::list<WeakPtr<NGGestureRecognizer>> bridgeObjList_;
     bool enabled_ = true;
     ResponseLinkResult responseLinkRecognizer_;
+
 private:
     WeakPtr<NGGestureRecognizer> gestureGroup_;
     WeakPtr<NGGestureRecognizer> eventImportGestureGroup_;

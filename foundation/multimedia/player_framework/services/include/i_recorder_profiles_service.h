@@ -22,10 +22,10 @@
 namespace OHOS {
 namespace Media {
 enum RecorderProfilesType : int32_t {
-    RECORDER_TYPE_NONE = -1,
-    RECORDER_TYPE_AUDIO_CAPS,
-    RECORDER_TYPE_VIDEO_CAPS,
-    RECORDER_TYPE_PROFILE,
+  RECORDER_TYPE_NONE = -1,
+  RECORDER_TYPE_AUDIO_CAPS,
+  RECORDER_TYPE_VIDEO_CAPS,
+  RECORDER_TYPE_PROFILE,
 };
 
 /**
@@ -35,22 +35,25 @@ enum RecorderProfilesType : int32_t {
  * @version 3.2
  */
 struct RecorderProfilesData {
-    int32_t mediaProfileType = RECORDER_TYPE_NONE;
-    int32_t sourceId = 0;
-    VideoRecorderCaps videoCaps;
-    AudioRecorderCaps audioCaps;
-    VideoRecorderProfile recorderProfile;
+  int32_t mediaProfileType = RECORDER_TYPE_NONE;
+  int32_t sourceId = 0;
+  VideoRecorderCaps videoCaps;
+  AudioRecorderCaps audioCaps;
+  VideoRecorderProfile recorderProfile;
 };
 
 class IRecorderProfilesService {
 public:
-    virtual ~IRecorderProfilesService() = default;
-    virtual bool IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) = 0;
-    virtual bool HasVideoRecorderProfile(int32_t sourceId, int32_t qualityLevel) = 0;
-    virtual std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() = 0;
-    virtual std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() = 0;
-    virtual RecorderProfilesData GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) = 0;
+  virtual ~IRecorderProfilesService() = default;
+  virtual bool
+  IsAudioRecorderConfigSupported(const RecorderProfilesData &profile) = 0;
+  virtual bool HasVideoRecorderProfile(int32_t sourceId,
+                                       int32_t qualityLevel) = 0;
+  virtual std::vector<RecorderProfilesData> GetAudioRecorderCapsInfo() = 0;
+  virtual std::vector<RecorderProfilesData> GetVideoRecorderCapsInfo() = 0;
+  virtual RecorderProfilesData
+  GetVideoRecorderProfileInfo(int32_t sourceId, int32_t qualityLevel) = 0;
 };
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS
 #endif

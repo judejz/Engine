@@ -26,7 +26,7 @@ const std::string CONFIG_PATH = "/etc/";
 const std::string UNIRENDER_CONFIG_FILE_NAME = "unirender.config";
 const std::string UNI_RENDER_DISABLED_TAG = "DISABLED";
 const std::string UNI_RENDER_ENABLED_FOR_ALL_TAG = "ENABLED_FOR_ALL";
-}
+} // namespace
 
 // used by render server
 UniRenderEnabledType RSUniRenderJudgement::GetUniRenderEnabledType()
@@ -45,7 +45,7 @@ void RSUniRenderJudgement::InitUniRenderConfig()
     RS_LOGD("Init RenderService UniRender Type:%{public}d", uniRenderEnabledType_);
 }
 
-std::ifstream& RSUniRenderJudgement::SafeGetLine(std::ifstream &configFile, std::string &line)
+std::ifstream& RSUniRenderJudgement::SafeGetLine(std::ifstream& configFile, std::string& line)
 {
     std::string myline;
     std::getline(configFile, myline);

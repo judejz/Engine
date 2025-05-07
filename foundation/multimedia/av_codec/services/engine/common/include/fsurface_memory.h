@@ -23,45 +23,45 @@
 namespace OHOS {
 namespace MediaAVCodec {
 namespace {
-constexpr uint64_t USAGE = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
+constexpr uint64_t USAGE =
+    BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
 constexpr int32_t SURFACE_STRIDE_ALIGN = 8;
 constexpr int32_t TIMEOUT = 0;
 } // namespace
 
 struct SurfaceControl {
-    sptr<Surface> surface = nullptr;
-    BufferRequestConfig requestConfig = {.width = 0,
-                                         .height = 0,
-                                         .strideAlignment = SURFACE_STRIDE_ALIGN,
-                                         .format = 0,
-                                         .usage = USAGE,
-                                         .timeout = TIMEOUT};
-    ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
+  sptr<Surface> surface = nullptr;
+  BufferRequestConfig requestConfig = {.width = 0,
+                                       .height = 0,
+                                       .strideAlignment = SURFACE_STRIDE_ALIGN,
+                                       .format = 0,
+                                       .usage = USAGE,
+                                       .timeout = TIMEOUT};
+  ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_TO_WINDOW;
 };
 
 class FSurfaceMemory {
 public:
-    FSurfaceMemory(SurfaceControl *sInfo) : sInfo_(sInfo)
-    {
-        AllocSurfaceBuffer();
-    }
-    ~FSurfaceMemory();
-    void AllocSurfaceBuffer();
-    void ReleaseSurfaceBuffer();
-    sptr<SurfaceBuffer> GetSurfaceBuffer();
-    int32_t GetSurfaceBufferStride();
-    sptr<SyncFence> GetFence();
-    void UpdateSurfaceBufferScaleMode();
-    void SetNeedRender(bool needRender);
-    uint8_t *GetBase() const;
-    int32_t GetSize() const;
+  FSurfaceMemory(SurfaceControl *sInfo) : sInfo_(sInfo) {
+    AllocSurfaceBuffer();
+  }
+  ~FSurfaceMemory();
+  void AllocSurfaceBuffer();
+  void ReleaseSurfaceBuffer();
+  sptr<SurfaceBuffer> GetSurfaceBuffer();
+  int32_t GetSurfaceBufferStride();
+  sptr<SyncFence> GetFence();
+  void UpdateSurfaceBufferScaleMode();
+  void SetNeedRender(bool needRender);
+  uint8_t *GetBase() const;
+  int32_t GetSize() const;
 
 private:
-    sptr<SurfaceBuffer> surfaceBuffer_ = nullptr;
-    sptr<SyncFence> fence_ = nullptr;
-    int32_t stride_ = 0;
-    bool needRender_ = false;
-    SurfaceControl *sInfo_ = nullptr;
+  sptr<SurfaceBuffer> surfaceBuffer_ = nullptr;
+  sptr<SyncFence> fence_ = nullptr;
+  int32_t stride_ = 0;
+  bool needRender_ = false;
+  SurfaceControl *sInfo_ = nullptr;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

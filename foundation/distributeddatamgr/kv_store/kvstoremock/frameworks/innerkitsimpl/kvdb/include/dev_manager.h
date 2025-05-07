@@ -14,38 +14,39 @@
  */
 #ifndef OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEV_MANAGER_H
 #define OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEV_MANAGER_H
-#include <string>
-#include "types.h"
-#include "lru_bucket.h"
 #include "device_manager.h"
+#include "lru_bucket.h"
+#include "types.h"
+#include <string>
 namespace OHOS::DistributedKv {
 class DevManager {
 public:
-    static constexpr size_t MAX_ID_LEN = 64;
-    struct DetailInfo {
-        std::string uuid;
-        std::string udid;
-        std::string networkId;
-        std::string deviceName;
-        std::string deviceType;
-    };
-    static DevManager &GetInstance();
-    std::string ToUUID(const std::string &networkId) const;
-    std::string ToNetworkId(const std::string &uuid) const;
-    const DetailInfo &GetLocalDevice();
-    std::vector<DetailInfo> GetRemoteDevices() const;
-    void Online(const std::string &networkId);
-    void Offline(const std::string &networkId);
-    void OnChanged(const std::string &networkId);
-    void RegisterDevCallback();
+  static constexpr size_t MAX_ID_LEN = 64;
+  struct DetailInfo {
+    std::string uuid;
+    std::string udid;
+    std::string networkId;
+    std::string deviceName;
+    std::string deviceType;
+  };
+  static DevManager &GetInstance();
+  std::string ToUUID(const std::string &networkId) const;
+  std::string ToNetworkId(const std::string &uuid) const;
+  const DetailInfo &GetLocalDevice();
+  std::vector<DetailInfo> GetRemoteDevices() const;
+  void Online(const std::string &networkId);
+  void Offline(const std::string &networkId);
+  void OnChanged(const std::string &networkId);
+  void RegisterDevCallback();
+
 private:
-    DevManager();
-    ~DevManager() = default;
-    int32_t Init();
-    const DetailInfo invalidDetail_ {};
-    mutable std::mutex mutex_ {};
-    DetailInfo localInfo_ {};
-    mutable LRUBucket<std::string, DetailInfo> deviceInfos_ {64};
+  DevManager();
+  ~DevManager() = default;
+  int32_t Init();
+  const DetailInfo invalidDetail_{};
+  mutable std::mutex mutex_{};
+  DetailInfo localInfo_{};
+  mutable LRUBucket<std::string, DetailInfo> deviceInfos_{64};
 };
 } // namespace OHOS::DistributedKv
 #endif // OHOS_DISTRIBUTED_DATA_FRAMEWORKS_KVDB_DEV_MANAGER_H

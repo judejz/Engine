@@ -28,18 +28,20 @@ class UnifiedRecord;
 class SystemDefinedPixelMap;
 class SystemDefinedPixelMapNapi {
 public:
-    static napi_value Constructor(napi_env env);
-    static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in, napi_value &out);
-    std::shared_ptr<SystemDefinedPixelMap> value_;
+  static napi_value Constructor(napi_env env);
+  static void NewInstance(napi_env env, std::shared_ptr<UnifiedRecord> in,
+                          napi_value &out);
+  std::shared_ptr<SystemDefinedPixelMap> value_;
 
 private:
-    static napi_value New(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *data, void *hint);
-    static SystemDefinedPixelMapNapi *GetSystemDefinedPixelMap(
-        napi_env env, napi_callback_info info, std::shared_ptr<ContextBase> ctxt);
+  static napi_value New(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *data, void *hint);
+  static SystemDefinedPixelMapNapi *
+  GetSystemDefinedPixelMap(napi_env env, napi_callback_info info,
+                           std::shared_ptr<ContextBase> ctxt);
 
-    static napi_value GetRawData(napi_env env, napi_callback_info info);
-    static napi_value SetRawData(napi_env env, napi_callback_info info);
+  static napi_value GetRawData(napi_env env, napi_callback_info info);
+  static napi_value SetRawData(napi_env env, napi_callback_info info);
 };
 } // namespace UDMF
 } // namespace OHOS

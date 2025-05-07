@@ -16,36 +16,41 @@
 #ifndef HELPER_LISTENER_PROXY_H
 #define HELPER_LISTENER_PROXY_H
 
+#include "avmetadatahelper_server.h"
 #include "i_standard_helper_listener.h"
 #include "media_death_recipient.h"
-#include "avmetadatahelper_server.h"
 #include "nocopyable.h"
 
 namespace OHOS {
 namespace Media {
 class HelperListenerCallback : public HelperCallback, public NoCopyable {
 public:
-    explicit HelperListenerCallback(const sptr<IStandardHelperListener> &listener);
-    virtual ~HelperListenerCallback();
+  explicit HelperListenerCallback(
+      const sptr<IStandardHelperListener> &listener);
+  virtual ~HelperListenerCallback();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(HelperOnInfoType type, int32_t extra,
+              const Format &infoBody = {}) override;
 
 private:
-    sptr<IStandardHelperListener> listener_ = nullptr;
+  sptr<IStandardHelperListener> listener_ = nullptr;
 };
 
-class HelperListenerProxy : public IRemoteProxy<IStandardHelperListener>, public NoCopyable {
+class HelperListenerProxy : public IRemoteProxy<IStandardHelperListener>,
+                            public NoCopyable {
 public:
-    explicit HelperListenerProxy(const sptr<IRemoteObject> &impl);
-    virtual ~HelperListenerProxy();
+  explicit HelperListenerProxy(const sptr<IRemoteObject> &impl);
+  virtual ~HelperListenerProxy();
 
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) override;
+  void OnError(int32_t errorCode, const std::string &errorMsg) override;
+  void OnInfo(HelperOnInfoType type, int32_t extra,
+              const Format &infoBody = {}) override;
 
 private:
-    int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option);
-    static inline BrokerDelegator<HelperListenerProxy> delegator_;
+  int32_t SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                      MessageOption &option);
+  static inline BrokerDelegator<HelperListenerProxy> delegator_;
 };
 } // namespace Media
 } // namespace OHOS

@@ -59,8 +59,8 @@ void ShapeContainerPattern::ViewPortTransform()
 
                 if (context->HasOffset()) {
                     auto currentOffset = context->GetOffset();
-                    auto newOffset = OffsetT(Dimension(currentOffset->GetX() * scale),
-                        Dimension(currentOffset->GetY() * scale));
+                    auto newOffset =
+                        OffsetT(Dimension(currentOffset->GetX() * scale), Dimension(currentOffset->GetY() * scale));
                     context->UpdateOffset(newOffset);
                     context->OnOffsetUpdate(newOffset);
                     node->MarkModifyDone();
@@ -81,8 +81,7 @@ void ShapeContainerPattern::OnModifyDone()
         auto miterLimit = paintProperty->GetStrokeMiterLimitValue();
         if (Negative(miterLimit)) {
             paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_DEFAULT);
-        } else if (NonNegative(miterLimit) &&
-            LessNotEqual(miterLimit, ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
+        } else if (NonNegative(miterLimit) && LessNotEqual(miterLimit, ShapePaintProperty::STROKE_MITERLIMIT_MIN)) {
             paintProperty->UpdateStrokeMiterLimit(ShapePaintProperty::STROKE_MITERLIMIT_MIN);
         }
     }

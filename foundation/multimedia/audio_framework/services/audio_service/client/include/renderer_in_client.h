@@ -21,8 +21,9 @@ namespace OHOS {
 namespace AudioStandard {
 class RendererInClient : public IAudioStream {
 public:
-    virtual ~RendererInClient() = default;
-    static std::shared_ptr<RendererInClient> GetInstance(AudioStreamType eStreamType, int32_t appUid);
+  virtual ~RendererInClient() = default;
+  static std::shared_ptr<RendererInClient>
+  GetInstance(AudioStreamType eStreamType, int32_t appUid);
 };
 } // namespace AudioStandard
 } // namespace OHOS

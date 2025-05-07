@@ -61,8 +61,7 @@ struct WebGLAttachment {
 };
 
 struct AttachmentTexture : public WebGLAttachment {
-    AttachmentTexture(AttachmentType type, GLenum attachment, GLuint id)
-        : WebGLAttachment(type, attachment, id) {}
+    AttachmentTexture(AttachmentType type, GLenum attachment, GLuint id) : WebGLAttachment(type, attachment, id) {}
     GLenum target {};
     GLint level {};
 };
@@ -118,21 +117,22 @@ public:
     GLenum CheckStatus(napi_env env, Impl::WebGLRenderingContextBaseImpl* context) const;
     GLenum CheckStatus(napi_env env, Impl::WebGLRenderingContextBaseImpl* context, WebGLAttachmentInfo info,
         std::vector<WebGLAttachment*>& attachments, WebGLAttachment* attachedObject) const;
-    GLenum CheckAttachStatus(Impl::WebGLRenderingContextBaseImpl* context,
-        std::vector<WebGLAttachment*>& attachments) const;
+    GLenum CheckAttachStatus(
+        Impl::WebGLRenderingContextBaseImpl* context, std::vector<WebGLAttachment*>& attachments) const;
     bool GetWebGLAttachmentInfo(napi_env env, Impl::WebGLRenderingContextBaseImpl* context,
         const WebGLAttachment* attachedObject, WebGLAttachmentInfo& info) const;
+
 private:
     void DoDetachment(GLenum target, WebGLAttachment* attachment);
-    bool CheckAttachmentComplete(bool isHighWebGL, WebGLAttachment* attachedObject,
-        const WebGLAttachmentInfo& info, std::vector<WebGLAttachment*>& attachments) const;
+    bool CheckAttachmentComplete(bool isHighWebGL, WebGLAttachment* attachedObject, const WebGLAttachmentInfo& info,
+        std::vector<WebGLAttachment*>& attachments) const;
     bool IsStencilRenderAble(GLenum internalFormat, bool includesDepthStencil) const;
     bool IsDepthRenderAble(GLenum internalFormat, bool includesDepthStencil) const;
     bool IsColorRenderAble(GLenum internalFormat) const;
     void Clear();
     std::map<GLenum, WebGLAttachment*> attachments_ {};
     GLenum target_ { GL_NONE };
-    unsigned int framebuffer_  { 0 };
+    unsigned int framebuffer_ { 0 };
     GLenum readBufferMode_ { GL_COLOR_ATTACHMENT0 };
 };
 } // namespace Rosen

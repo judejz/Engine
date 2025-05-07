@@ -23,16 +23,12 @@ HwcDisabledReasonCollection& HwcDisabledReasonCollection::GetInstance()
     return instance;
 }
 
-HwcDisabledReasonCollection::HwcDisabledReasonCollection()
-{
-}
+HwcDisabledReasonCollection::HwcDisabledReasonCollection() {}
 
-HwcDisabledReasonCollection::~HwcDisabledReasonCollection() noexcept
-{
-}
+HwcDisabledReasonCollection::~HwcDisabledReasonCollection() noexcept {}
 
-void HwcDisabledReasonCollection::UpdateHwcDisabledReasonForDFX(NodeId id,
-    int32_t disabledReason, const std::string& nodeName)
+void HwcDisabledReasonCollection::UpdateHwcDisabledReasonForDFX(
+    NodeId id, int32_t disabledReason, const std::string& nodeName)
 {
     std::lock_guard<std::mutex> lock(hwcDisabledReasonMtx_);
     auto& hwcDisabledReasonInfo = hwcDisabledReasonInfoMap_[id];

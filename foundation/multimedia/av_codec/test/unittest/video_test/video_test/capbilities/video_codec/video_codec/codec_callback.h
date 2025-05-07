@@ -22,29 +22,31 @@ namespace MediaAVCodec {
 namespace Sample {
 class CodecCallback {
 public:
-    static void OnCodecError(OH_AVCodec *codec, int32_t errorCode, void *userData);
-    static void OnCodecFormatChange(OH_AVCodec *codec, OH_AVFormat *format, void *userData);
-    static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data, void *userData);
-    static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVMemory *data,
-                                        OH_AVCodecBufferAttr *attr, void *userData);
-    static void OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
-    static void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData);
+  static void OnCodecError(OH_AVCodec *codec, int32_t errorCode,
+                           void *userData);
+  static void OnCodecFormatChange(OH_AVCodec *codec, OH_AVFormat *format,
+                                  void *userData);
+  static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index,
+                                     OH_AVMemory *data, void *userData);
+  static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index,
+                                      OH_AVMemory *data,
+                                      OH_AVCodecBufferAttr *attr,
+                                      void *userData);
+  static void OnNeedInputBuffer(OH_AVCodec *codec, uint32_t index,
+                                OH_AVBuffer *buffer, void *userData);
+  static void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index,
+                                OH_AVBuffer *buffer, void *userData);
 };
 
-constexpr OH_AVCodecAsyncCallback AVCodecAsyncCallback {
-    CodecCallback::OnCodecError,
-    CodecCallback::OnCodecFormatChange,
+constexpr OH_AVCodecAsyncCallback AVCodecAsyncCallback{
+    CodecCallback::OnCodecError, CodecCallback::OnCodecFormatChange,
     CodecCallback::OnInputBufferAvailable,
-    CodecCallback::OnOutputBufferAvailable
-};
+    CodecCallback::OnOutputBufferAvailable};
 
-constexpr OH_AVCodecCallback AVCodecCallback {
-    CodecCallback::OnCodecError,
-    CodecCallback::OnCodecFormatChange,
-    CodecCallback::OnNeedInputBuffer,
-    CodecCallback::OnNewOutputBuffer
-};
-} // Sample
-} // MediaAVCodec
-} // OHOS
+constexpr OH_AVCodecCallback AVCodecCallback{
+    CodecCallback::OnCodecError, CodecCallback::OnCodecFormatChange,
+    CodecCallback::OnNeedInputBuffer, CodecCallback::OnNewOutputBuffer};
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_CODEC_CALLBACK_H

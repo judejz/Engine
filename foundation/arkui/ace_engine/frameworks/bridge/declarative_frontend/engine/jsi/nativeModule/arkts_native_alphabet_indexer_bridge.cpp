@@ -14,10 +14,10 @@
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_alphabet_indexer_bridge.h"
 
-#include "core/interfaces/native/node/node_api.h"
 #include "bridge/declarative_frontend/jsview/models/indexer_model_impl.h"
-#include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
+#include "core/interfaces/native/node/node_api.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_common_bridge.h"
+#include "frameworks/bridge/declarative_frontend/engine/jsi/nativeModule/arkts_utils.h"
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int NUM_0 = 0;
@@ -61,7 +61,7 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetPopupItemFont(ArkUIRuntimeCallI
             }
         }
     }
-    
+
     GetArkUINodeModifiers()->getAlphabetIndexerModifier()->setPopupItemFont(
         nativeNode, fontSize.Value(), static_cast<int>(fontSize.Unit()), weight.c_str());
     return panda::JSValueRef::Undefined(vm);
@@ -87,10 +87,8 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetSelectedFont(ArkUIRuntimeCallIn
     Local<JSValueRef> fourthArg = runtimeCallInfo->GetCallArgRef(NUM_3);
     Local<JSValueRef> fifthArg = runtimeCallInfo->GetCallArgRef(NUM_4);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if ((secondArg->IsNull() || secondArg->IsUndefined()) &&
-        (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
-        (fourthArg->IsNull() || fourthArg->IsUndefined()) &&
-        (fifthArg->IsNull() || fifthArg->IsUndefined())) {
+    if ((secondArg->IsNull() || secondArg->IsUndefined()) && (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
+        (fourthArg->IsNull() || fourthArg->IsUndefined()) && (fifthArg->IsNull() || fifthArg->IsUndefined())) {
         GetArkUINodeModifiers()->getAlphabetIndexerModifier()->resetSelectedFont(nativeNode);
     }
     CalcDimension fontSizeData(DEFAULT_FONT_SIZE_VAL);
@@ -101,8 +99,7 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetSelectedFont(ArkUIRuntimeCallIn
         fontSize = fontSizeData.ToString();
     }
     std::string weight = "normal";
-    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() &&
-        (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
+    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() && (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
         weight = thirdArg->ToString(vm)->ToString(vm);
     }
     std::string fontFamily;
@@ -139,10 +136,8 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetPopupFont(ArkUIRuntimeCallInfo*
     Local<JSValueRef> fourthArg = runtimeCallInfo->GetCallArgRef(NUM_3);
     Local<JSValueRef> fifthArg = runtimeCallInfo->GetCallArgRef(NUM_4);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if ((secondArg->IsNull() || secondArg->IsUndefined()) &&
-        (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
-        (fourthArg->IsNull() || fourthArg->IsUndefined()) &&
-        (fifthArg->IsNull() || fifthArg->IsUndefined())) {
+    if ((secondArg->IsNull() || secondArg->IsUndefined()) && (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
+        (fourthArg->IsNull() || fourthArg->IsUndefined()) && (fifthArg->IsNull() || fifthArg->IsUndefined())) {
         GetArkUINodeModifiers()->getAlphabetIndexerModifier()->resetPopupFont(nativeNode);
     }
     CalcDimension fontSizeData(Dimension(DEFAULT_POPUP_ITEM_FONT_SIZE, DimensionUnit::FP));
@@ -153,8 +148,7 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetPopupFont(ArkUIRuntimeCallInfo*
         fontSize = fontSizeData.ToString();
     }
     std::string weight = "normal";
-    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() &&
-        (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
+    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() && (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
         weight = thirdArg->ToString(vm)->ToString(vm);
     }
     std::string fontFamily;
@@ -191,10 +185,8 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetFont(ArkUIRuntimeCallInfo* runt
     Local<JSValueRef> fourthArg = runtimeCallInfo->GetCallArgRef(NUM_3);
     Local<JSValueRef> fifthArg = runtimeCallInfo->GetCallArgRef(NUM_4);
     auto nativeNode = nodePtr(firstArg->ToNativePointer(vm)->Value());
-    if ((secondArg->IsNull() || secondArg->IsUndefined()) &&
-        (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
-        (fourthArg->IsNull() || fourthArg->IsUndefined()) &&
-        (fifthArg->IsNull() || fifthArg->IsUndefined())) {
+    if ((secondArg->IsNull() || secondArg->IsUndefined()) && (thirdArg->IsNull() || thirdArg->IsUndefined()) &&
+        (fourthArg->IsNull() || fourthArg->IsUndefined()) && (fifthArg->IsNull() || fifthArg->IsUndefined())) {
         GetArkUINodeModifiers()->getAlphabetIndexerModifier()->resetAlphabetIndexerFont(nativeNode);
     }
     CalcDimension fontSizeData(DEFAULT_FONT_SIZE_VAL);
@@ -205,8 +197,7 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetFont(ArkUIRuntimeCallInfo* runt
         fontSize = fontSizeData.ToString();
     }
     std::string weight = "normal";
-    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() &&
-        (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
+    if (!thirdArg->IsNull() && !thirdArg->IsUndefined() && (thirdArg->IsString(vm) || thirdArg->IsNumber())) {
         weight = thirdArg->ToString(vm)->ToString(vm);
     }
     std::string fontFamily;
@@ -377,8 +368,7 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetSelectedBackgroundColor(ArkUIRu
     if (!ArkTSUtils::ParseJsColorAlpha(vm, secondArg, color)) {
         GetArkUINodeModifiers()->getAlphabetIndexerModifier()->resetSelectedBackgroundColor(nativeNode);
     } else {
-        GetArkUINodeModifiers()->getAlphabetIndexerModifier()->setSelectedBackgroundColor(
-            nativeNode, color.GetValue());
+        GetArkUINodeModifiers()->getAlphabetIndexerModifier()->setSelectedBackgroundColor(nativeNode, color.GetValue());
     }
     return panda::JSValueRef::Undefined(vm);
 }
@@ -575,12 +565,10 @@ ArkUINativeModuleValue AlphabetIndexerBridge::SetPopupPosition(ArkUIRuntimeCallI
     Local<JSValueRef> sizeY = runtimeCallInfo->GetCallArgRef(NUM_2);
     CalcDimension x;
     CalcDimension y;
-    if (sizeX->IsNull() || sizeX->IsUndefined() ||
-        !ArkTSUtils::ParseJsDimensionVp(vm, sizeX, x)) {
+    if (sizeX->IsNull() || sizeX->IsUndefined() || !ArkTSUtils::ParseJsDimensionVp(vm, sizeX, x)) {
         x = DEFAULT_POPUP_POSITION_X;
     }
-    if (sizeY->IsNull() || sizeY->IsUndefined() ||
-        !ArkTSUtils::ParseJsDimensionVp(vm, sizeY, y)) {
+    if (sizeY->IsNull() || sizeY->IsUndefined() || !ArkTSUtils::ParseJsDimensionVp(vm, sizeY, y)) {
         y = DEFAULT_POPUP_POSITION_Y;
     }
     GetArkUINodeModifiers()->getAlphabetIndexerModifier()->setPopupPosition(

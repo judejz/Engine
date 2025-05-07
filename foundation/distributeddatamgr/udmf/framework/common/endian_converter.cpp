@@ -21,64 +21,60 @@
 
 namespace OHOS {
 namespace UDMF {
-float HostToNet(float value)
-{
-    uint32_t temp;
-    auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    temp = htole32(temp);
-    err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    return value;
+float HostToNet(float value) {
+  uint32_t temp;
+  auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  temp = htole32(temp);
+  err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  return value;
 }
 
-float NetToHost(float value)
-{
-    uint32_t temp;
-    auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    temp = le32toh(temp);
-    err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    return value;
+float NetToHost(float value) {
+  uint32_t temp;
+  auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  temp = le32toh(temp);
+  err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  return value;
 }
 
-double HostToNet(double value)
-{
-    uint64_t temp;
-    auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    temp = htole64(temp);
-    err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    return value;
+double HostToNet(double value) {
+  uint64_t temp;
+  auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  temp = htole64(temp);
+  err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  return value;
 }
 
-double NetToHost(double value)
-{
-    uint64_t temp;
-    auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    temp = le64toh(temp);
-    err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
-    if (err != E_OK) {
-        LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
-    }
-    return value;
+double NetToHost(double value) {
+  uint64_t temp;
+  auto err = memcpy_s(&temp, sizeof(temp), &value, sizeof(temp));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  temp = le64toh(temp);
+  err = memcpy_s(&value, sizeof(value), &temp, sizeof(value));
+  if (err != E_OK) {
+    LOG_ERROR(UDMF_KITS_NAPI, "memcpy_s error: %{public}d", err);
+  }
+  return value;
 }
 } // namespace UDMF
 } // namespace OHOS

@@ -73,8 +73,9 @@ void MenuItemLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     auto childConstraint = props->CreateChildConstraint();
     minItemHeight_ = static_cast<float>(theme->GetOptionMinHeight().ConvertToPx());
     // set item min height
-    childConstraint.minSize.SetHeight(Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TWELVE) ?
-        theme->GetMenuChildMinHeight().ConvertToPx() : minItemHeight_);
+    childConstraint.minSize.SetHeight(Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TWELVE)
+                                          ? theme->GetMenuChildMinHeight().ConvertToPx()
+                                          : minItemHeight_);
 
     iconSize_ = theme->GetIconSideLength().ConvertToPx();
     MeasureItemViews(childConstraint, layoutConstraint, padding, layoutWrapper);
@@ -93,8 +94,8 @@ void MenuItemLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
 void MenuItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
 {
     CHECK_NULL_VOID(layoutWrapper);
-    const auto& padding = layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorderWithDefault(horInterval_,
-        verInterval_, 0.0f, 0.0f);
+    const auto& padding =
+        layoutWrapper->GetLayoutProperty()->CreatePaddingAndBorderWithDefault(horInterval_, verInterval_, 0.0f, 0.0f);
 
     auto layoutDirection = layoutWrapper->GetLayoutProperty()->GetNonAutoLayoutDirection();
     auto leftRow = layoutWrapper->GetOrCreateChildByIndex(0);
@@ -102,8 +103,8 @@ void MenuItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto rightRow = layoutWrapper->GetOrCreateChildByIndex(1);
     auto rightRowSize = rightRow ? rightRow->GetGeometryNode()->GetFrameSize() : SizeT(0.0f, 0.0f);
 
-    auto itemHeight = idealHeight_ > 0.0f ? idealHeight_ :
-        std::max(leftRowSize.Height(), rightRowSize.Height()) + padding.Height();
+    auto itemHeight =
+        idealHeight_ > 0.0f ? idealHeight_ : std::max(leftRowSize.Height(), rightRowSize.Height()) + padding.Height();
     CHECK_NULL_VOID(leftRow);
     float topSpace = (itemHeight - leftRowSize.Height() + GetBordersHeight(layoutWrapper)) / 2.0f;
     leftRow->GetLayoutProperty()->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
@@ -111,8 +112,8 @@ void MenuItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     if (layoutDirection == TextDirection::RTL) {
         leftRow->GetGeometryNode()->SetMarginFrameOffset(
             OffsetF(layoutWrapper->GetGeometryNode()->GetFrameSize().Width() - padding.right.value_or(horInterval_) -
-                    leftRow->GetGeometryNode()->GetFrameSize().Width(),
-            topSpace));
+                        leftRow->GetGeometryNode()->GetFrameSize().Width(),
+                topSpace));
     }
     leftRow->Layout();
 
@@ -120,7 +121,8 @@ void MenuItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     topSpace = (itemHeight - rightRowSize.Height() + GetBordersHeight(layoutWrapper)) / 2.0f;
     rightRow->GetGeometryNode()->SetMarginFrameOffset(
         OffsetF(layoutWrapper->GetGeometryNode()->GetFrameSize().Width() - padding.right.value_or(horInterval_) -
-            rightRow->GetGeometryNode()->GetFrameSize().Width(), topSpace));
+                    rightRow->GetGeometryNode()->GetFrameSize().Width(),
+            topSpace));
     if (layoutDirection == TextDirection::RTL) {
         rightRow->GetGeometryNode()->SetMarginFrameOffset(OffsetF(padding.left.value_or(horInterval_), topSpace));
     }
@@ -133,13 +135,12 @@ void MenuItemLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     auto expandableArea = layoutWrapper->GetOrCreateChildByIndex(EXPANDABLE_AREA_VIEW_INDEX);
     CHECK_NULL_VOID(expandableArea);
     expandableArea->GetLayoutProperty()->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
-    expandableArea->GetGeometryNode()->SetMarginFrameOffset(OffsetF(
-        padding.left.value_or(horInterval_), itemHeight));
+    expandableArea->GetGeometryNode()->SetMarginFrameOffset(OffsetF(padding.left.value_or(horInterval_), itemHeight));
     expandableArea->Layout();
 }
 
-void MenuItemLayoutAlgorithm::CheckNeedMatchParent(LayoutWrapper* layoutWrapper,
-    std::optional<LayoutConstraintF>& layoutConstraint)
+void MenuItemLayoutAlgorithm::CheckNeedMatchParent(
+    LayoutWrapper* layoutWrapper, std::optional<LayoutConstraintF>& layoutConstraint)
 {
     auto menuNode = layoutWrapper->GetHostNode();
     auto menuItemPattern = menuNode ? menuNode->GetPattern<MenuItemPattern>() : nullptr;
@@ -160,9 +161,9 @@ void MenuItemLayoutAlgorithm::MeasureItemViews(LayoutConstraintF& childConstrain
     auto leftRow = layoutWrapper->GetOrCreateChildByIndex(0);
     CHECK_NULL_VOID(leftRow);
     childConstraint.maxSize.SetWidth(leftRow->GetGeometryNode()->GetFrameSize().Width()
-        // Cannot cover left icon
-        ? maxRowWidth_ - middleSpace_ - static_cast<float>(iconSize_)
-        : maxRowWidth_);
+                                         // Cannot cover left icon
+                                         ? maxRowWidth_ - middleSpace_ - static_cast<float>(iconSize_)
+                                         : maxRowWidth_);
     // measure right row
     float rightRowWidth = 0.0f;
     float rightRowHeight = 0.0f;
@@ -201,7 +202,7 @@ void MenuItemLayoutAlgorithm::MeasureItemViews(LayoutConstraintF& childConstrain
             needExpandContent_ = true;
         }
     }
-    
+
     auto actualWidth = GreatNotEqual(idealWidth_, 0.0f) ? idealWidth_ : width;
     childConstraint.minSize.SetWidth(actualWidth - padding.Width());
     childConstraint.maxSize.SetWidth(actualWidth - padding.Width());
@@ -228,8 +229,9 @@ void MenuItemLayoutAlgorithm::MeasureRow(const RefPtr<LayoutWrapper>& row, const
 
     float spaceWidth = constraint.maxSize.Width();
     float rowWidth = 0.0f;
-    float rowHeight = Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TWELVE) ?
-	theme->GetMenuChildMinHeight().ConvertToPx() : minItemHeight_;
+    float rowHeight = Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TWELVE)
+                          ? theme->GetMenuChildMinHeight().ConvertToPx()
+                          : minItemHeight_;
     for (const auto& child : children) {
         if (child != children.back()) {
             // not content node
@@ -249,8 +251,7 @@ void MenuItemLayoutAlgorithm::MeasureRow(const RefPtr<LayoutWrapper>& row, const
     row->GetGeometryNode()->SetFrameSize(SizeF(rowWidth, rowHeight));
 }
 
-void MenuItemLayoutAlgorithm::CheckNeedExpandContent(LayoutWrapper* layoutWrapper,
-    LayoutConstraintF& childConstraint)
+void MenuItemLayoutAlgorithm::CheckNeedExpandContent(LayoutWrapper* layoutWrapper, LayoutConstraintF& childConstraint)
 {
     if (needExpandContent_) {
         auto menuItemNode = layoutWrapper->GetHostNode();
@@ -273,8 +274,8 @@ void MenuItemLayoutAlgorithm::CheckNeedExpandContent(LayoutWrapper* layoutWrappe
     }
 }
 
-void MenuItemLayoutAlgorithm::UpdateSelfSize(LayoutWrapper* layoutWrapper,
-    float width, float itemHeight, float expandableHeight)
+void MenuItemLayoutAlgorithm::UpdateSelfSize(
+    LayoutWrapper* layoutWrapper, float width, float itemHeight, float expandableHeight)
 {
     itemHeight += GetDividerStroke(layoutWrapper);
     auto clickableArea = layoutWrapper->GetOrCreateChildByIndex(CLICKABLE_AREA_VIEW_INDEX);
@@ -306,7 +307,7 @@ float MenuItemLayoutAlgorithm::GetBordersHeight(LayoutWrapper* layoutWrapper)
     const auto& border = props->GetBorderWidthProperty();
     CHECK_NULL_RETURN(border, 0.0f);
     return border->topDimen.value_or(Dimension(0.0)).ConvertToPx() +
-        border->bottomDimen.value_or(Dimension(0.0)).ConvertToPx();
+           border->bottomDimen.value_or(Dimension(0.0)).ConvertToPx();
 }
 
 float MenuItemLayoutAlgorithm::GetMenuItemVerticalPadding()

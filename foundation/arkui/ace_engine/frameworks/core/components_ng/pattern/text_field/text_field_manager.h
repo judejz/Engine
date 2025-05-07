@@ -43,7 +43,7 @@ public:
     ~TextFieldManagerNG() override;
 
     void SetClickPosition(const Offset& position) override;
-    
+
     const Offset& GetClickPosition() override
     {
         return position_;
@@ -54,7 +54,8 @@ public:
         return optionalPosition_;
     }
 
-    void ResetOptionalClickPosition() {
+    void ResetOptionalClickPosition()
+    {
         optionalPosition_ = std::nullopt;
     }
 
@@ -116,11 +117,13 @@ public:
         imeAttachCalled_ = imeAttached;
     }
 
-    bool UsingCustomKeyboardAvoid() {
+    bool UsingCustomKeyboardAvoid()
+    {
         return usingCustomKeyboardAvoid_;
     }
 
-    void SetUsingCustomKeyboardAvoid(bool usingCustomKeyboardAvoid) {
+    void SetUsingCustomKeyboardAvoid(bool usingCustomKeyboardAvoid)
+    {
         usingCustomKeyboardAvoid_ = usingCustomKeyboardAvoid;
     }
 
@@ -157,33 +160,40 @@ public:
         return needToRequestKeyboard_;
     }
 
-    bool GetIfFocusTextFieldIsInline() {
+    bool GetIfFocusTextFieldIsInline()
+    {
         return focusFieldIsInline;
     }
 
-    void SetIfFocusTextFieldIsInline(bool isinline) {
+    void SetIfFocusTextFieldIsInline(bool isinline)
+    {
         focusFieldIsInline = isinline;
     }
 
-    void GetInlineTextFieldAvoidPositionYAndHeight(double& positionY, double& height) {
+    void GetInlineTextFieldAvoidPositionYAndHeight(double& positionY, double& height)
+    {
         positionY = inlinePositionY_;
         height = inlineHeight_;
     }
 
-    void SetInlineTextFieldAvoidPositionYAndHeight(double positionY, double height) {
+    void SetInlineTextFieldAvoidPositionYAndHeight(double positionY, double height)
+    {
         inlinePositionY_ = positionY;
         inlineHeight_ = height;
     }
 
-    void SetLastAvoidFieldId(int32_t lastAvoidFieldId) {
+    void SetLastAvoidFieldId(int32_t lastAvoidFieldId)
+    {
         lastAvoidFieldId_ = lastAvoidFieldId;
     }
 
-    int32_t GetLastAvoidFieldId() {
+    int32_t GetLastAvoidFieldId()
+    {
         return lastAvoidFieldId_;
     }
 
-    int32_t GetOnFocusTextFieldId() {
+    int32_t GetOnFocusTextFieldId()
+    {
         return onFocusTextFieldId;
     }
 
@@ -220,11 +230,13 @@ public:
         return laterAvoidHeight_;
     }
 
-    void SetLastRequestKeyboardId(int32_t lastRequestKeyboardId) {
+    void SetLastRequestKeyboardId(int32_t lastRequestKeyboardId)
+    {
         lastRequestKeyboardId_ = lastRequestKeyboardId;
     }
 
-    int32_t GetLastRequestKeyboardId() {
+    int32_t GetLastRequestKeyboardId()
+    {
         return lastRequestKeyboardId_;
     }
 

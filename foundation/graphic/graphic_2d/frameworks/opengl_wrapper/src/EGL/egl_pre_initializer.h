@@ -25,7 +25,7 @@ public:
     {
         WLOGD("");
         int numApis = sizeof(gGlHookNoContext) / sizeof(EglWrapperFuncPointer);
-        EglWrapperFuncPointer *iter = reinterpret_cast<EglWrapperFuncPointer*>(&gGlHookNoContext);
+        EglWrapperFuncPointer* iter = reinterpret_cast<EglWrapperFuncPointer*>(&gGlHookNoContext);
         for (int i = 0; i < numApis; ++i) {
             *(iter++) = reinterpret_cast<EglWrapperFuncPointer>(CallGlApiNoContext);
         }
@@ -41,8 +41,9 @@ public:
     {
         return preInitFlag;
     }
+
 private:
     bool preInitFlag = false;
 };
-}; // namespace OHOS
+};     // namespace OHOS
 #endif // FRAMEWORKS_OPENGL_WRAPPER_EGL_PRE_INITIALIZER_H

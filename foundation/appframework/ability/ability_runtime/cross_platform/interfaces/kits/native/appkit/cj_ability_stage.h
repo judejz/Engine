@@ -46,7 +46,6 @@ CJ_EXPORT CurrentHapModuleInfo* FFICJCurrentHapModuleInfo(int64_t id);
 CJ_EXPORT int64_t FFIAbilityGetAbilityStageContext(AbilityStageHandle abilityStageHandle);
 }
 
-
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
@@ -54,15 +53,15 @@ class CJAbilityStage : public AbilityStage {
 public:
     static std::shared_ptr<CJAbilityStage> Create(
         const std::unique_ptr<Runtime>& runtime, const AppExecFwk::HapModuleInfo& hapModuleInfo);
-    explicit CJAbilityStage(
-        std::shared_ptr<CJAbilityStageObject> cjStage) : cjAbilityStageObject_(std::move(cjStage)) {}
+    explicit CJAbilityStage(std::shared_ptr<CJAbilityStageObject> cjStage) : cjAbilityStageObject_(std::move(cjStage))
+    {}
     ~CJAbilityStage() override = default;
 
-    void Init(const std::shared_ptr<Context> &context) override;
+    void Init(const std::shared_ptr<Context>& context) override;
     void OnCreate() const override;
-//  std::string OnAcceptWant(const AAFwk::Want& want) override;
+    //  std::string OnAcceptWant(const AAFwk::Want& want) override;
     void OnConfigurationUpdate(const Configuration& configuration) override;
-//  void OnMemoryLevel(int level) override;
+    //  void OnMemoryLevel(int level) override;
 
 private:
     std::shared_ptr<CJAbilityStageObject> cjAbilityStageObject_;
@@ -72,4 +71,3 @@ private:
 } // namespace OHOS
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_H
- 

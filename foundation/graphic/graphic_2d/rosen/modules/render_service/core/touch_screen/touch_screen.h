@@ -23,11 +23,12 @@ namespace OHOS {
 namespace Rosen {
 class TouchScreen final {
     DECLARE_DELAYED_SINGLETON(TouchScreen);
+
 public:
     DISALLOW_COPY_AND_MOVE(TouchScreen);
-    
+
     void InitTouchScreen();
-    typedef int32_t (*TS_SET_FEATURE_CONFIG_)(int32_t, const char *config);
+    typedef int32_t (*TS_SET_FEATURE_CONFIG_)(int32_t, const char* config);
 
     TS_SET_FEATURE_CONFIG_ tsSetFeatureConfig_ = nullptr;
 

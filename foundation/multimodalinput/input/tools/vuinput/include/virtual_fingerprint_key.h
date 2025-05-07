@@ -22,9 +22,9 @@ namespace OHOS {
 namespace MMI {
 class VirtualFingerprintKey : public VirtualDevice {
 public:
-    VirtualFingerprintKey();
-    DISALLOW_COPY_AND_MOVE(VirtualFingerprintKey);
-    ~VirtualFingerprintKey() = default;
+  VirtualFingerprintKey();
+  DISALLOW_COPY_AND_MOVE(VirtualFingerprintKey);
+  ~VirtualFingerprintKey() = default;
 };
 } // namespace MMI
 } // namespace OHOS

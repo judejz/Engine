@@ -14,23 +14,22 @@
  */
 
 #include "media_listener_stub.h"
-#include "media_log.h"
 #include "media_errors.h"
+#include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaListenerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER,
+                                               "MediaListenerStub"};
 }
 
 namespace OHOS {
 namespace Media {
-MediaListenerStub::MediaListenerStub()
-{
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
+MediaListenerStub::MediaListenerStub() {
+  MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
-MediaListenerStub::~MediaListenerStub()
-{
-    MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
+MediaListenerStub::~MediaListenerStub() {
+  MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 } // namespace Media
 } // namespace OHOS

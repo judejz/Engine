@@ -14,6 +14,7 @@
  */
 
 #include "rs_render_task.h"
+
 #include "pipeline/rs_base_render_node.h"
 #include "platform/common/rs_log.h"
 
@@ -26,7 +27,7 @@ RSSuperRenderTask::~RSSuperRenderTask()
     }
 }
 
-void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask> &&task)
+void RSSuperRenderTask::AddTask(std::unique_ptr<RSRenderTask>&& task)
 {
     if (task == nullptr) {
         RS_LOGE("task is nullptr");

@@ -25,13 +25,7 @@
 namespace OHOS {
 namespace Rosen {
 // classify dfx debug options
-enum DebugRegionType {
-    CURRENT_SUB = 0,
-    CURRENT_WHOLE,
-    MULTI_HISTORY,
-    EGL_DAMAGE,
-    TYPE_MAX
-};
+enum DebugRegionType { CURRENT_SUB = 0, CURRENT_WHOLE, MULTI_HISTORY, EGL_DAMAGE, TYPE_MAX };
 
 // classify types that cause region dirty
 enum DirtyRegionType {
@@ -50,6 +44,7 @@ enum DirtyRegionType {
 
 class RSB_EXPORT RSDirtyRegionManager final {
     friend class RSFilterCacheManager;
+
 public:
     static constexpr int32_t ALIGNED_BITS = 32;
     RSDirtyRegionManager();
@@ -140,8 +135,7 @@ public:
     // added for dirty region dfx
     void UpdateDirtyRegionInfoForDfx(NodeId id, RSRenderNodeType nodeType = RSRenderNodeType::CANVAS_NODE,
         DirtyRegionType dirtyType = DirtyRegionType::UPDATE_DIRTY_REGION, const RectI& rect = RectI());
-    void GetDirtyRegionInfo(std::map<NodeId, RectI>& target,
-        RSRenderNodeType nodeType = RSRenderNodeType::CANVAS_NODE,
+    void GetDirtyRegionInfo(std::map<NodeId, RectI>& target, RSRenderNodeType nodeType = RSRenderNodeType::CANVAS_NODE,
         DirtyRegionType dirtyType = DirtyRegionType::UPDATE_DIRTY_REGION) const;
 
     void MarkAsTargetForDfx()
@@ -149,7 +143,8 @@ public:
         isDfxTarget_ = true;
     }
 
-    bool IsTargetForDfx() {
+    bool IsTargetForDfx()
+    {
         return isDfxTarget_;
     }
 
@@ -191,7 +186,7 @@ private:
     RectI debugRect_;               // dirtyRegion for showing currentFreshRate debug
     RectI mergedDirtyInVirtualScreen_;
     std::vector<RectI> visitedDirtyRegions_ = {};  // visited app's dirtyRegion
-    std::vector<RectI> cacheableFilterRects_ = {};  // node's region if filter cachable
+    std::vector<RectI> cacheableFilterRects_ = {}; // node's region if filter cachable
     std::vector<RectI> mergedDirtyRegions_ = {};
 
     // added for dfx

@@ -15,22 +15,22 @@
 #define LOG_TAG "CustomUtdStoreTest"
 #include <gtest/gtest.h>
 
-#include <unistd.h>
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
-#include "logger.h"
 #include "custom_utd_store.h"
+#include "logger.h"
 #include "utd_common.h"
 
 using namespace testing::ext;
 using namespace OHOS::UDMF;
 using namespace OHOS;
 namespace OHOS::Test {
-constexpr const char* TEST_CFG_FILE = "/data/100-test/utd-adt.json";
-constexpr const char* TEST_CFG_DIR = "/data/100-test/";
+constexpr const char *TEST_CFG_FILE = "/data/100-test/utd-adt.json";
+constexpr const char *TEST_CFG_DIR = "/data/100-test/";
 
-constexpr const char* TEST_DATA2 = "{\
+constexpr const char *TEST_DATA2 = "{\
     \"CustomUTDs\": [{\
     \"typeId\": \"com.example.utdtest.document\",\
     \"belongingToTypes\": [\"com.example.utdtest2.document\"],\
@@ -55,61 +55,55 @@ constexpr const char* TEST_DATA2 = "{\
 
 class CustomUtdStoreTest : public testing::Test {
 public:
-    static void SetUpTestCase();
-    static void TearDownTestCase();
-    void SetUp() override;
-    void TearDown() override;
+  static void SetUpTestCase();
+  static void TearDownTestCase();
+  void SetUp() override;
+  void TearDown() override;
 };
 
-void CustomUtdStoreTest::SetUpTestCase()
-{
-}
+void CustomUtdStoreTest::SetUpTestCase() {}
 
-void CustomUtdStoreTest::TearDownTestCase()
-{
-}
+void CustomUtdStoreTest::TearDownTestCase() {}
 
-void CustomUtdStoreTest::SetUp()
-{
-}
+void CustomUtdStoreTest::SetUp() {}
 
-void CustomUtdStoreTest::TearDown()
-{
-    if (remove(TEST_CFG_FILE) == 0) {
-        rmdir(TEST_CFG_DIR);
-        LOG_INFO(UDMF_TEST, "Removed file success, %{public}s.", TEST_CFG_FILE);
-    } else {
-        LOG_INFO(UDMF_TEST, "Failed to remove the file., %{public}s.", TEST_CFG_FILE);
-    }
+void CustomUtdStoreTest::TearDown() {
+  if (remove(TEST_CFG_FILE) == 0) {
+    rmdir(TEST_CFG_DIR);
+    LOG_INFO(UDMF_TEST, "Removed file success, %{public}s.", TEST_CFG_FILE);
+  } else {
+    LOG_INFO(UDMF_TEST, "Failed to remove the file., %{public}s.",
+             TEST_CFG_FILE);
+  }
 }
 
 /**
-* @tc.name: SaveTypeCfgs001
-* @tc.desc: SaveTypeCfgs
-* @tc.type: FUNC
-*/
-HWTEST_F(CustomUtdStoreTest, SaveTypeCfgs001, TestSize.Level1)
-{
-    LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 begin.");
-    std::vector<TypeDescriptorCfg> typesCfg;
-    CustomUtdJsonParser parser;
-    parser.ParseStoredCustomUtdJson(TEST_DATA2, typesCfg);
-    auto status = CustomUtdStore::GetInstance().SaveTypeCfgs(typesCfg, TEST_CFG_FILE);
-    EXPECT_EQ(status, E_OK);
+ * @tc.name: SaveTypeCfgs001
+ * @tc.desc: SaveTypeCfgs
+ * @tc.type: FUNC
+ */
+HWTEST_F(CustomUtdStoreTest, SaveTypeCfgs001, TestSize.Level1) {
+  LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 begin.");
+  std::vector<TypeDescriptorCfg> typesCfg;
+  CustomUtdJsonParser parser;
+  parser.ParseStoredCustomUtdJson(TEST_DATA2, typesCfg);
+  auto status =
+      CustomUtdStore::GetInstance().SaveTypeCfgs(typesCfg, TEST_CFG_FILE);
+  EXPECT_EQ(status, E_OK);
 
-    typesCfg.clear();
-    typesCfg = CustomUtdStore::GetInstance().GetTypeCfgs(TEST_CFG_FILE);
-    TypeDescriptorCfg type1 = *(typesCfg.begin());
-    EXPECT_EQ(type1.typeId, "com.example.utdtest.document");
-    EXPECT_EQ(*(type1.belongingToTypes.begin()), "com.example.utdtest2.document");
-    EXPECT_EQ(*(type1.filenameExtensions.begin()), ".mydocument");
-    EXPECT_EQ(*(type1.mimeTypes.begin()), "application/my-document");
-    EXPECT_EQ(type1.description, "My document.");
-    EXPECT_EQ(type1.referenceURL, "http://www.mycompany.com/my-document.html");
-    EXPECT_EQ(type1.iconFile, "resources/my-document.png");
-    EXPECT_EQ(*(type1.installerBundles.begin()), "com.example.utdtest");
-    EXPECT_EQ(type1.ownerBundle, "com.example.utdtest");
+  typesCfg.clear();
+  typesCfg = CustomUtdStore::GetInstance().GetTypeCfgs(TEST_CFG_FILE);
+  TypeDescriptorCfg type1 = *(typesCfg.begin());
+  EXPECT_EQ(type1.typeId, "com.example.utdtest.document");
+  EXPECT_EQ(*(type1.belongingToTypes.begin()), "com.example.utdtest2.document");
+  EXPECT_EQ(*(type1.filenameExtensions.begin()), ".mydocument");
+  EXPECT_EQ(*(type1.mimeTypes.begin()), "application/my-document");
+  EXPECT_EQ(type1.description, "My document.");
+  EXPECT_EQ(type1.referenceURL, "http://www.mycompany.com/my-document.html");
+  EXPECT_EQ(type1.iconFile, "resources/my-document.png");
+  EXPECT_EQ(*(type1.installerBundles.begin()), "com.example.utdtest");
+  EXPECT_EQ(type1.ownerBundle, "com.example.utdtest");
 
-    LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 end.");
+  LOG_INFO(UDMF_TEST, "SaveTypeCfgs001 end.");
 }
-} // OHOS::Test
+} // namespace OHOS::Test

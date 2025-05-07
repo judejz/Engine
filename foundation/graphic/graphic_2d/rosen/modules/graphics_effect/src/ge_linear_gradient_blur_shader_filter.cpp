@@ -97,7 +97,8 @@ std::shared_ptr<Drawing::Image> GELinearGradientBlurShaderFilter::ProcessImage(D
         return image;
     }
     LOGD("GELinearGradientBlurShaderFilter::DrawImageRect%{public}f,  %{public}f, %{public}f, %{public}f, %{public}f "
-         "%{public}d", para->blurRadius_, geoWidth_, geoHeight_, tranX_, tranY_, (int)isOffscreenCanvas_);
+         "%{public}d",
+        para->blurRadius_, geoWidth_, geoHeight_, tranX_, tranY_, (int)isOffscreenCanvas_);
 
     ComputeScale(dst.GetWidth(), dst.GetHeight(), para->useMaskAlgorithm_);
     auto clipIPadding = Drawing::Rect(0, 0, geoWidth_ * imageScale_, geoHeight_ * imageScale_);
@@ -193,7 +194,7 @@ bool GELinearGradientBlurShaderFilter::GetGEGradientDirectionPoints(
 {
     switch (direction) {
         case GEGradientDirection::BOTTOM: {
-            pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetTop()); // 2 middle of width;
+            pts[0].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetTop());    // 2 middle of width;
             pts[1].Set(clipBounds.GetWidth() / 2 + clipBounds.GetLeft(), clipBounds.GetBottom()); // 2  middle of width;
             break;
         }
@@ -221,7 +222,7 @@ bool GELinearGradientBlurShaderFilter::GetGEGradientDirectionPoints(
 }
 
 bool GELinearGradientBlurShaderFilter::ProcessGradientDirectionPoints(
-    Drawing::Point (&pts)[2], const Drawing::Rect& clipBounds, GEGradientDirection direction)  // 2 size of points
+    Drawing::Point (&pts)[2], const Drawing::Rect& clipBounds, GEGradientDirection direction) // 2 size of points
 {
     switch (direction) {
         case GEGradientDirection::RIGHT_BOTTOM: {
@@ -267,7 +268,7 @@ std::shared_ptr<Drawing::ShaderEffect> GELinearGradientBlurShaderFilter::MakeAlp
 
     std::vector<Drawing::ColorQuad> c;
     std::vector<Drawing::scalar> p;
-    Drawing::Point pts[2];  // 2 size of points
+    Drawing::Point pts[2]; // 2 size of points
 
     uint8_t direction = static_cast<uint8_t>(para->direction_);
     if (directionBias != 0) {

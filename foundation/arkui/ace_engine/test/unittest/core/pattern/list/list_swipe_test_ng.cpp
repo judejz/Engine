@@ -463,8 +463,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem007, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
     auto startFunc = GetRowOrColBuilder(START_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(startFunc), nullptr, nullptr, nullptr, nullptr,
-        Dimension(DELETE_AREA_DISTANCE), true);
+    itemModel.SetDeleteArea(
+        std::move(startFunc), nullptr, nullptr, nullptr, nullptr, Dimension(DELETE_AREA_DISTANCE), true);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<ListItemPattern> listItemPattern = GetChildPattern<ListItemPattern>(frameNode_, FIRSTITEM_INDEX);
@@ -511,8 +511,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem008, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
     auto endFunc = GetRowOrColBuilder(END_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(endFunc), nullptr, nullptr, nullptr, nullptr,
-        Dimension(DELETE_AREA_DISTANCE), false);
+    itemModel.SetDeleteArea(
+        std::move(endFunc), nullptr, nullptr, nullptr, nullptr, Dimension(DELETE_AREA_DISTANCE), false);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<ListItemPattern> listItemPattern = GetChildPattern<ListItemPattern>(frameNode_, FIRSTITEM_INDEX);
@@ -561,8 +561,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem009, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, std::move(onOffsetChange), V2::SwipeEdgeEffect::Spring);
     auto startFunc = GetRowOrColBuilder(START_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(startFunc), nullptr, nullptr, nullptr, onStateChangeFunc,
-        Dimension(DELETE_AREA_DISTANCE), true);
+    itemModel.SetDeleteArea(
+        std::move(startFunc), nullptr, nullptr, nullptr, onStateChangeFunc, Dimension(DELETE_AREA_DISTANCE), true);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<ListItemPattern> listItemPattern = GetChildPattern<ListItemPattern>(frameNode_, FIRSTITEM_INDEX);
@@ -614,8 +614,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem010, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, std::move(onOffsetChange), V2::SwipeEdgeEffect::Spring);
     auto endFunc = GetRowOrColBuilder(END_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(endFunc), nullptr, nullptr, nullptr, onStateChangeFunc,
-        Dimension(DELETE_AREA_DISTANCE), false);
+    itemModel.SetDeleteArea(
+        std::move(endFunc), nullptr, nullptr, nullptr, onStateChangeFunc, Dimension(DELETE_AREA_DISTANCE), false);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<ListItemPattern> listItemPattern = GetChildPattern<ListItemPattern>(frameNode_, FIRSTITEM_INDEX);
@@ -810,8 +810,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem013, TestSize.Level1)
     CreateList();
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
-    itemModel.SetDeleteArea(nullptr, std::move(deleteEvent), std::move(enterEvent), std::move(exitEvent),
-        nullptr, Dimension(DELETE_AREA_DISTANCE), true);
+    itemModel.SetDeleteArea(nullptr, std::move(deleteEvent), std::move(enterEvent), std::move(exitEvent), nullptr,
+        Dimension(DELETE_AREA_DISTANCE), true);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
 
@@ -870,8 +870,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem014, TestSize.Level1)
     CreateList();
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
-    itemModel.SetDeleteArea(nullptr, std::move(deleteEvent), std::move(enterEvent), std::move(exitEvent),
-        nullptr, Dimension(DELETE_AREA_DISTANCE), false);
+    itemModel.SetDeleteArea(nullptr, std::move(deleteEvent), std::move(enterEvent), std::move(exitEvent), nullptr,
+        Dimension(DELETE_AREA_DISTANCE), false);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const float exceedArea = DELETE_AREA_DISTANCE + 1;
@@ -1129,8 +1129,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem020, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, std::move(onOffsetChange), V2::SwipeEdgeEffect::Spring);
     auto endFunc = GetRowOrColBuilder(END_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(endFunc), nullptr, nullptr, nullptr,
-        std::move(onStateChangeFunc), Dimension(DELETE_AREA_DISTANCE), false);
+    itemModel.SetDeleteArea(std::move(endFunc), nullptr, nullptr, nullptr, std::move(onStateChangeFunc),
+        Dimension(DELETE_AREA_DISTANCE), false);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<ListItemPattern> listItemPattern = GetChildPattern<ListItemPattern>(frameNode_, FIRSTITEM_INDEX);
@@ -1253,8 +1253,8 @@ HWTEST_F(ListSwipeTestNg, SwiperItem024, TestSize.Level1)
     ListItemModelNG itemModel = CreateListItem();
     itemModel.SetSwiperAction(nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
     auto startFunc = GetRowOrColBuilder(START_NODE_LEN, ITEM_HEIGHT);
-    itemModel.SetDeleteArea(std::move(startFunc), nullptr, nullptr, nullptr, nullptr,
-        Dimension(DELETE_AREA_DISTANCE), true);
+    itemModel.SetDeleteArea(
+        std::move(startFunc), nullptr, nullptr, nullptr, nullptr, Dimension(DELETE_AREA_DISTANCE), true);
     GetRowOrColBuilder(FILL_LENGTH, Dimension(ITEM_HEIGHT))();
     CreateDone(frameNode_);
     const RefPtr<FrameNode> listItem = GetChildFrameNode(frameNode_, FIRSTITEM_INDEX);

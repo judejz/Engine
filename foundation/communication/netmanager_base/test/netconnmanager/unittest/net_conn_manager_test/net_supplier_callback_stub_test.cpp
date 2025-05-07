@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
+#include "common_net_conn_callback_test.h"
 #include "net_manager_constants.h"
 #include "net_supplier_callback_stub.h"
-#include "common_net_conn_callback_test.h"
 
 namespace OHOS {
 namespace NetManagerStandard {
@@ -73,8 +73,8 @@ HWTEST_F(NetSupplierCallbackStubTest, RequestNetwork001, TestSize.Level1)
     int32_t ret = supplierCbStub_->OnRemoteRequest(100, data, reply, option);
     EXPECT_NE(ret, NETMANAGER_SUCCESS);
 
-    ret = supplierCbStub_->OnRemoteRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), data, reply, option);
+    ret = supplierCbStub_->OnRemoteRequest(static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK),
+                                           data, reply, option);
     EXPECT_NE(ret, NETMANAGER_SUCCESS);
 
     MessageParcel dataOk;
@@ -91,8 +91,8 @@ HWTEST_F(NetSupplierCallbackStubTest, RequestNetwork001, TestSize.Level1)
     for (auto netCap : netCaps) {
         dataOk.WriteInt32(static_cast<uint32_t>(netCap));
     }
-    ret = supplierCbStub_->OnRemoteRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), dataOk, reply, option);
+    ret = supplierCbStub_->OnRemoteRequest(static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK),
+                                           dataOk, reply, option);
     EXPECT_EQ(ret, NETMANAGER_SUCCESS);
 }
 

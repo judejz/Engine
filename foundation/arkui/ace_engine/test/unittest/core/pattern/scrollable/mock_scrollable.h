@@ -25,6 +25,7 @@ namespace OHOS::Ace::NG {
 // implement interfaces with mock
 class PartiallyMockedScrollable : public ScrollablePattern {
     DECLARE_ACE_TYPE(PartiallyMockedScrollable, ScrollablePattern);
+
 private:
     MOCK_METHOD(bool, UpdateCurrentOffset, (float delta, int32_t source), (override));
     MOCK_METHOD(bool, IsAtTop, (), (const, override));

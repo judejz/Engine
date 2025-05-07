@@ -23,12 +23,11 @@ namespace OHOS {
 namespace Media {
 class PlayerSeekFuzzer : public TestPlayer {
 public:
-    PlayerSeekFuzzer();
-    ~PlayerSeekFuzzer();
-    bool FuzzSeek(uint8_t* data, size_t size);
+  PlayerSeekFuzzer();
+  ~PlayerSeekFuzzer();
+  bool FuzzSeek(uint8_t *data, size_t size);
 };
-}
-bool FuzzPlayerSeek(uint8_t* data, size_t size);
-}
+} // namespace Media
+bool FuzzPlayerSeek(uint8_t *data, size_t size);
+} // namespace OHOS
 #endif
-

@@ -43,7 +43,7 @@ void RenderSvgEllipse::Update(const RefPtr<Component>& component)
     MarkNeedLayout();
 }
 
-void RenderSvgEllipse::PrepareAnimations(const RefPtr<Component> &component)
+void RenderSvgEllipse::PrepareAnimations(const RefPtr<Component>& component)
 {
     const RefPtr<SvgEllipseComponent> ellipseComponent = AceType::DynamicCast<SvgEllipseComponent>(component);
     if (!ellipseComponent) {
@@ -61,8 +61,7 @@ bool RenderSvgEllipse::PrepareSelfAnimation(const RefPtr<SvgAnimate>& svgAnimate
         return false;
     }
     std::function<void(Dimension)> callback;
-    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](
-            Dimension value) {
+    callback = [weak = AceType::WeakClaim(this), attributeName = svgAnimate->GetAttributeName()](Dimension value) {
         auto ellipse = weak.Upgrade();
         if (!ellipse) {
             LOGE("ellipse is null");

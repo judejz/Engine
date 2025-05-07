@@ -13,10 +13,10 @@
  * limitations under the License.
  */
 
-#include "gtest/gtest.h"
 #include "drawing_error_code.h"
 #include "drawing_path_effect.h"
 #include "drawing_pen.h"
+#include "gtest/gtest.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -47,7 +47,7 @@ HWTEST_F(NativeDrawingPathEffectTest, NativeDrawingPathEffectTest_PathEffect001,
 {
     OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
     EXPECT_NE(pen, nullptr);
-    float intervals[] = {1, 1, 1};
+    float intervals[] = { 1, 1, 1 };
     OH_Drawing_PathEffect* pathEffect = OH_Drawing_CreateDashPathEffect(intervals, 3, 0.0);
     OH_Drawing_PenSetPathEffect(nullptr, pathEffect);
     EXPECT_EQ(OH_Drawing_ErrorCodeGet(), OH_DRAWING_ERROR_INVALID_PARAMETER);

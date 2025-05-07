@@ -71,17 +71,11 @@ bool SvgGradientDeclaration::SetSpecializedValue(const std::pair<std::string, st
                 declaration.SetFy(declaration.ParseDimension(val));
             } },
         { DOM_SVG_SRC_GRADIENT_TRANSFORM,
-            [](const std::string& val, SvgGradientDeclaration& declaration) {
-                declaration.SetTransform(val);
-            } },
+            [](const std::string& val, SvgGradientDeclaration& declaration) { declaration.SetTransform(val); } },
         { DOM_SVG_GRADIENT_TRANSFORM,
-            [](const std::string& val, SvgGradientDeclaration& declaration) {
-                declaration.SetTransform(val);
-            } },
-        { DOM_SVG_R,
-            [](const std::string& val, SvgGradientDeclaration& declaration) {
-                declaration.SetR(declaration.ParseDimension(val));
-            } },
+            [](const std::string& val, SvgGradientDeclaration& declaration) { declaration.SetTransform(val); } },
+        { DOM_SVG_R, [](const std::string& val,
+                         SvgGradientDeclaration& declaration) { declaration.SetR(declaration.ParseDimension(val)); } },
         { DOM_SVG_SRC_SPREAD_METHOD,
             [](const std::string& val, SvgGradientDeclaration& declaration) {
                 if (val == "pad") {

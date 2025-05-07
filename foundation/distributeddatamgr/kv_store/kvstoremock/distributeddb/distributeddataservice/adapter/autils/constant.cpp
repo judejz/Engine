@@ -13,9 +13,9 @@
  * limitations under the License.
  */
 
+#include "constant.h"
 #include <dirent.h>
 #include <unistd.h>
-#include "constant.h"
 
 namespace OHOS {
 namespace DistributedKv {
@@ -57,16 +57,20 @@ const size_t Constant::MAX_BATCH_SIZE = 128;
 // the max capacity for ipc is 800K.
 const size_t Constant::MAX_IPC_CAPACITY = 800 * 1024;
 
-// the default mode is 0755, stands for r/w/x for user, r/x for group, r/x for others.
-const mode_t Constant::DEFAULT_MODE = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+// the default mode is 0755, stands for r/w/x for user, r/x for group, r/x for
+// others.
+const mode_t Constant::DEFAULT_MODE =
+    S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
 
 // the mode for dir is 0755, r/w/x for user, r/-/x for group, r/-/x for others.
-const mode_t Constant::DEFAULT_MODE_DIR = S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
+const mode_t Constant::DEFAULT_MODE_DIR =
+    S_IRWXU | S_IRGRP | S_IXGRP | S_IROTH | S_IXOTH;
 
 // the mode for file is 0600, r/w/- for user, -/-/- for group, -/-/- for others.
 const mode_t Constant::DEFAULT_MODE_FILE = S_IRUSR | S_IWUSR;
 
-// Size threshold of switching to large data is a little smaller than MAX_IPC_CAPACITY.
+// Size threshold of switching to large data is a little smaller than
+// MAX_IPC_CAPACITY.
 const int Constant::SWITCH_RAW_DATA_SIZE = 700 * 1024;
 
 const int Constant::MAX_OPEN_KVSTORES = 16;
@@ -74,7 +78,8 @@ const int Constant::MAX_OPEN_KVSTORES = 16;
 // default group id for synchronization.
 const std::string Constant::DEFAULT_GROUP_ID = "default";
 
-// true indicates the ownership of distributed data is DEVICE, otherwise, ACCOUNT
+// true indicates the ownership of distributed data is DEVICE, otherwise,
+// ACCOUNT
 const bool Constant::STOREID_ONLY_FLAG = true;
 
 // service meta db name.
@@ -84,40 +89,34 @@ const std::string Constant::KEY_SEPARATOR = "###";
 
 const std::string Constant::ROOT_KEY_GENERATED = "RootKeyGenerated";
 
-std::vector<uint8_t> KvStoreMetaRow::GetKeyFor(const std::string &key)
-{
-    std::string str = Constant::Concatenate({ KvStoreMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key });
-    return std::vector<uint8_t>(str.begin(), str.end());
+std::vector<uint8_t> KvStoreMetaRow::GetKeyFor(const std::string &key) {
+  std::string str = Constant::Concatenate(
+      {KvStoreMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key});
+  return std::vector<uint8_t>(str.begin(), str.end());
 }
 
-std::vector<uint8_t> SecretMetaRow::GetKeyFor(const std::string &key)
-{
-    std::string str = Constant::Concatenate({ SecretMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key});
-    return std::vector<uint8_t>(str.begin(), str.end());
+std::vector<uint8_t> SecretMetaRow::GetKeyFor(const std::string &key) {
+  std::string str = Constant::Concatenate(
+      {SecretMetaRow::KEY_PREFIX, Constant::KEY_SEPARATOR, key});
+  return std::vector<uint8_t>(str.begin(), str.end());
 }
 
-std::string Constant::Concatenate(std::initializer_list<std::string> stringList)
-{
-    std::string result;
-    size_t result_size = 0;
-    for (const std::string &str : stringList) {
-        result_size += str.size();
-    }
-    result.reserve(result_size);
-    for (const std::string &str : stringList) {
-        result.append(str.data(), str.size());
-    }
-    return result;
+std::string
+Constant::Concatenate(std::initializer_list<std::string> stringList) {
+  std::string result;
+  size_t result_size = 0;
+  for (const std::string &str : stringList) {
+    result_size += str.size();
+  }
+  result.reserve(result_size);
+  for (const std::string &str : stringList) {
+    result.append(str.data(), str.size());
+  }
+  return result;
 }
 
-std::string Constant::GetDefaultDeviceAccountId()
-{
-    return "0";
-}
+std::string Constant::GetDefaultDeviceAccountId() { return "0"; }
 
-std::string Constant::GetDefaultHarmonyAccountName()
-{
-    return "default";
-}
-}  // namespace DistributedKv
-}  // namespace OHOS
+std::string Constant::GetDefaultHarmonyAccountName() { return "default"; }
+} // namespace DistributedKv
+} // namespace OHOS

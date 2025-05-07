@@ -31,94 +31,83 @@ constexpr uint32_t defaultWindowId = -1;
 std::string windowName = "WindowUtilsTest";
 } // namespace
 
-WindowUtilsTest::~WindowUtilsTest()
-{
-    ClearTestWindow();
+WindowUtilsTest::~WindowUtilsTest() { ClearTestWindow(); }
+
+std::shared_ptr<WindowUtilsTest> WindowUtilsTest::GetInstance() {
+  if (windowUtils_ == nullptr) {
+    windowUtils_ = std::make_shared<WindowUtilsTest>();
+  }
+  return windowUtils_;
 }
 
-std::shared_ptr<WindowUtilsTest> WindowUtilsTest::GetInstance()
-{
-    if (windowUtils_ == nullptr) {
-        windowUtils_ = std::make_shared<WindowUtilsTest>();
-    }
-    return windowUtils_;
+void WindowUtilsTest::ClearTestWindow() {
+  CALL_DEBUG_ENTER;
+  CHKPV(testWindow_);
+  testWindow_->Destroy();
 }
 
-void WindowUtilsTest::ClearTestWindow()
-{
-    CALL_DEBUG_ENTER;
-    CHKPV(testWindow_);
-    testWindow_->Destroy();
+bool WindowUtilsTest::DrawTestWindow() {
+  CALL_DEBUG_ENTER;
+  testWindow_ = Rosen::Window::Find(windowName);
+  if (testWindow_ == nullptr) {
+    CreateSmoothWindow();
+  }
+
+  CHKPF(testWindow_);
+  return testWindow_->Show() == Rosen::WMError::WM_OK;
 }
 
-bool WindowUtilsTest::DrawTestWindow()
-{
-    CALL_DEBUG_ENTER;
-    testWindow_ = Rosen::Window::Find(windowName);
-    if (testWindow_ == nullptr) {
-        CreateSmoothWindow();
-    }
+sptr<Rosen::Window> &WindowUtilsTest::GetWindow() { return testWindow_; }
 
-    CHKPF(testWindow_);
-    return testWindow_->Show() == Rosen::WMError::WM_OK;
+uint32_t WindowUtilsTest::GetWindowId() {
+  CHKPR(testWindow_, defaultWindowId);
+  return testWindow_->GetWindowId();
 }
 
-sptr<Rosen::Window>& WindowUtilsTest::GetWindow()
-{
-    return testWindow_;
+void WindowUtilsTest::CreateSmoothWindow() {
+  TestWindowInfo info = {
+      .name = windowName,
+      .rect =
+          {
+              .posX_ = 0,
+              .posY_ = 0,
+              .width_ = IMAGE_WIDTH,
+              .height_ = IMAGE_HEIGHT,
+          },
+      .type = Rosen::WindowType::WINDOW_TYPE_SCREENSHOT,
+      .mode = Rosen::WindowMode::WINDOW_MODE_FULLSCREEN,
+      .needAvoid = false,
+      .parentLimit = false,
+      .parentId = Rosen::INVALID_WINDOW_ID,
+  };
+  testWindow_ = CreateWindow(info);
 }
 
-uint32_t WindowUtilsTest::GetWindowId()
-{
-    CHKPR(testWindow_, defaultWindowId);
-    return testWindow_->GetWindowId();
-}
-
-void WindowUtilsTest::CreateSmoothWindow()
-{
-    TestWindowInfo info = {
-        .name = windowName,
-        .rect = {
-            .posX_ = 0,
-            .posY_ = 0,
-            .width_ = IMAGE_WIDTH,
-            .height_ = IMAGE_HEIGHT,
-        },
-        .type = Rosen::WindowType::WINDOW_TYPE_SCREENSHOT,
-        .mode = Rosen::WindowMode::WINDOW_MODE_FULLSCREEN,
-        .needAvoid = false,
-        .parentLimit = false,
-        .parentId = Rosen::INVALID_WINDOW_ID,
-    };
-    testWindow_ = CreateWindow(info);
-}
-
-sptr<Rosen::Window> WindowUtilsTest::CreateWindow(const TestWindowInfo& info)
-{
-    sptr<Rosen::WindowOption> option = new (std::nothrow) Rosen::WindowOption();
-    CHKPP(option);
-    option->SetWindowRect(info.rect);
-    option->SetWindowType(info.type);
-    option->SetWindowMode(info.mode);
-    option->SetFocusable(info.focusable_);
-    option->SetTurnScreenOn(true);
-    option->SetDisplayId(0);
-    option->SetRequestedOrientation(info.orientation_);
-    option->SetMainHandlerAvailable(false);
-    if (info.parentId != Rosen::INVALID_WINDOW_ID) {
-        option->SetParentId(info.parentId);
-    }
-    if (info.needAvoid) {
-        option->AddWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_NEED_AVOID);
-    } else {
-        option->RemoveWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_NEED_AVOID);
-    }
-    if (info.parentLimit) {
-        option->AddWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_PARENT_LIMIT);
-    } else {
-        option->RemoveWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_PARENT_LIMIT);
-    }
-    return Rosen::Window::Create(info.name, option);
+sptr<Rosen::Window> WindowUtilsTest::CreateWindow(const TestWindowInfo &info) {
+  sptr<Rosen::WindowOption> option = new (std::nothrow) Rosen::WindowOption();
+  CHKPP(option);
+  option->SetWindowRect(info.rect);
+  option->SetWindowType(info.type);
+  option->SetWindowMode(info.mode);
+  option->SetFocusable(info.focusable_);
+  option->SetTurnScreenOn(true);
+  option->SetDisplayId(0);
+  option->SetRequestedOrientation(info.orientation_);
+  option->SetMainHandlerAvailable(false);
+  if (info.parentId != Rosen::INVALID_WINDOW_ID) {
+    option->SetParentId(info.parentId);
+  }
+  if (info.needAvoid) {
+    option->AddWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_NEED_AVOID);
+  } else {
+    option->RemoveWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_NEED_AVOID);
+  }
+  if (info.parentLimit) {
+    option->AddWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_PARENT_LIMIT);
+  } else {
+    option->RemoveWindowFlag(Rosen::WindowFlag::WINDOW_FLAG_PARENT_LIMIT);
+  }
+  return Rosen::Window::Create(info.name, option);
 }
 } // namespace MMI
 } // namespace OHOS

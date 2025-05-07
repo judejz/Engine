@@ -19,12 +19,12 @@
 #include <mutex>
 #include <shared_mutex>
 
-#include "core/common/container.h"
 #include "base/memory/referenced.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 #include "bridge/js_frontend/engine/common/js_engine.h"
 #include "bridge/js_frontend/frontend_delegate.h"
+#include "core/common/container.h"
 
 namespace OHOS::Ace {
 class ContainerScope;

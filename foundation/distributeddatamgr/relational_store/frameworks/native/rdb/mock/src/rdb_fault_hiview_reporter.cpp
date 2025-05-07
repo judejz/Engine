@@ -16,21 +16,20 @@
 
 namespace OHOS::NativeRdb {
 
-void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo)
-{
-    (void)eventInfo;
+void RdbFaultHiViewReporter::ReportRdbCorruptedFault(
+    RdbCorruptedEvent &eventInfo) {
+  (void)eventInfo;
 }
 
-std::string RdbFaultHiViewReporter::GetFileStatInfo(const struct stat &fileStat)
-{
-    (void)fileStat;
-    return "";
+std::string
+RdbFaultHiViewReporter::GetFileStatInfo(const struct stat &fileStat) {
+  (void)fileStat;
+  return "";
 }
 
-std::string RdbFaultHiViewReporter::GetDateInfo(time_t time)
-{
-    (void)time;
-    return "";
+std::string RdbFaultHiViewReporter::GetDateInfo(time_t time) {
+  (void)time;
+  return "";
 }
 
 } // namespace OHOS::NativeRdb

@@ -599,13 +599,13 @@ ACE_EXPORT extern const char SYMBOL_ETS_TAG[];
 ACE_EXPORT extern const char ISOLATED_COMPONENT_TAG[];
 ACE_EXPORT extern const char ISOLATED_COMPONENT_ETS_TAG[];
 
-//RenderNode
+// RenderNode
 ACE_EXPORT extern const char RENDER_NODE_ETS_TAG[];
 
-//NodeContainer
+// NodeContainer
 ACE_EXPORT extern const char NODE_CONTAINER_ETS_TAG[];
 
-//CustomFrameNode
+// CustomFrameNode
 ACE_EXPORT extern const char CUSTOM_FRAME_NODE_ETS_TAG[];
 
 // MovingPhoto

@@ -26,7 +26,7 @@ namespace NetManagerStandard {
 class NetStatsCallbackTestCb : public NetStatsCallbackStub {
 public:
     NetStatsCallbackTestCb() = default;
-    ~NetStatsCallbackTestCb() override {};
+    ~NetStatsCallbackTestCb() override{};
 
     int32_t NetIfaceStatsChanged(const std::string &iface) override
     {

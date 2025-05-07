@@ -15,33 +15,31 @@
 #ifndef RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_DARWIN_H
 #define RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_DARWIN_H
 
-#include "platform/drawing/rs_vsync_client.h"
-
 #include <atomic>
 #include <condition_variable>
 #include <mutex>
 #include <queue>
 #include <thread>
 
+#include "platform/drawing/rs_vsync_client.h"
+
 namespace OHOS {
 namespace Rosen {
 template<class T>
 class SemQueue {
 public:
-    void PopFront(T &t)
+    void PopFront(T& t)
     {
         std::unique_lock lock(mutex_);
         if (queue_.empty()) {
-            const auto &func = [this]() {
-                return !queue_.empty();
-            };
+            const auto& func = [this]() { return !queue_.empty(); };
             cv_.wait(lock, func);
         }
         t = queue_.front();
         queue_.pop();
     }
 
-    void Push(const T &t)
+    void Push(const T& t)
     {
         std::unique_lock lock(mutex_);
         queue_.push(std::move(t));
@@ -67,8 +65,8 @@ private:
 
     VsyncCallback vsyncCallback_ = nullptr;
     std::unique_ptr<std::thread> vsyncThread_ = nullptr;
-    std::atomic<bool> running_ {false};
-    std::atomic<bool> having_ {false};
+    std::atomic<bool> running_ { false };
+    std::atomic<bool> having_ { false };
     std::mutex mutex_;
 };
 } // namespace Rosen

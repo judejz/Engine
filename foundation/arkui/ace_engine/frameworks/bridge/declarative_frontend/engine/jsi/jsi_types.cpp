@@ -17,8 +17,8 @@
 
 #include "base/log/ace_performance_monitor.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/js_ui_index.h"
-#include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 #include "frameworks/bridge/declarative_frontend/engine/jsi/jsi_declarative_engine.h"
+#include "frameworks/bridge/js_frontend/engine/jsi/ark_js_runtime.h"
 
 namespace OHOS::Ace::Framework {
 
@@ -29,7 +29,7 @@ JsiValue::JsiValue(const panda::CopyableGlobal<panda::JSValueRef>& val) : JsiTyp
 
 JsiValue::JsiValue(panda::Local<panda::JSValueRef> val) : JsiType(val) {}
 
-JsiValue::JsiValue(const EcmaVM *vm, panda::Local<panda::JSValueRef> val) : JsiType(vm, val) {}
+JsiValue::JsiValue(const EcmaVM* vm, panda::Local<panda::JSValueRef> val) : JsiType(vm, val) {}
 
 bool JsiValue::IsEmpty() const
 {
@@ -170,7 +170,7 @@ JsiRef<JsiValue> JsiValue::False()
 JsiArray::JsiArray() {}
 JsiArray::JsiArray(const panda::CopyableGlobal<panda::ArrayRef>& val) : JsiType(val) {}
 JsiArray::JsiArray(panda::Local<panda::ArrayRef> val) : JsiType(val) {}
-JsiArray::JsiArray(const EcmaVM *vm, panda::Local<panda::ArrayRef> val) : JsiType(vm, val) {}
+JsiArray::JsiArray(const EcmaVM* vm, panda::Local<panda::ArrayRef> val) : JsiType(vm, val) {}
 
 JsiRef<JsiValue> JsiArray::GetValueAt(size_t index) const
 {
@@ -188,7 +188,7 @@ JsiRef<JsiValue> JsiArray::GetProperty(const char* prop) const
     auto stringRef = panda::StringRef::NewFromUtf8(vm, prop);
     auto value = GetHandle()->Get(vm, stringRef);
     auto func = JsiValue(vm, value);
-    auto refValue =  JsiRef<JsiValue>(func);
+    auto refValue = JsiRef<JsiValue>(func);
     return refValue;
 }
 
@@ -271,7 +271,7 @@ JsiRef<JsiArrayBuffer> JsiUint8ClampedArray::GetArrayBuffer() const
 JsiObject::JsiObject() : JsiType() {}
 JsiObject::JsiObject(const panda::CopyableGlobal<panda::ObjectRef>& val) : JsiType(val) {}
 JsiObject::JsiObject(panda::Local<panda::ObjectRef> val) : JsiType(val) {}
-JsiObject::JsiObject(const EcmaVM *vm, panda::Local<panda::ObjectRef> val) : JsiType(vm, val) {}
+JsiObject::JsiObject(const EcmaVM* vm, panda::Local<panda::ObjectRef> val) : JsiType(vm, val) {}
 
 bool JsiObject::IsUndefined() const
 {
@@ -312,7 +312,7 @@ JsiRef<JsiValue> JsiObject::GetProperty(const char* prop) const
     auto stringRef = panda::StringRef::NewFromUtf8(vm, prop);
     auto value = GetHandle()->Get(vm, stringRef);
     auto func = JsiValue(vm, value);
-    auto refValue =  JsiRef<JsiValue>(func);
+    auto refValue = JsiRef<JsiValue>(func);
     return refValue;
 }
 
@@ -364,7 +364,7 @@ JsiFunction::JsiFunction(const panda::CopyableGlobal<panda::FunctionRef>& val) :
 
 JsiFunction::JsiFunction(panda::Local<panda::FunctionRef> val) : JsiType(val) {}
 
-JsiFunction::JsiFunction(const EcmaVM *vm, panda::Local<panda::FunctionRef> val) : JsiType(vm, val) {}
+JsiFunction::JsiFunction(const EcmaVM* vm, panda::Local<panda::FunctionRef> val) : JsiType(vm, val) {}
 
 JsiRef<JsiValue> JsiFunction::Call(JsiRef<JsiValue> thisVal, int argc, JsiRef<JsiValue> argv[]) const
 {

@@ -14,6 +14,7 @@
  */
 
 #include "core/components_v2/list/list_item_element.h"
+
 #include "core/components_v2/list/list_item_component.h"
 #include "core/components_v2/list/render_list_item.h"
 #include "core/pipeline/base/render_element.h"
@@ -28,7 +29,7 @@ RefPtr<RenderNode> ListItemElement::CreateRenderNode()
         return nullptr;
     }
     renderListItem->RegisterGetChildCallback(
-        [weak = AceType::WeakClaim(this)] (ListItemChildType type) -> RefPtr<RenderNode> {
+        [weak = AceType::WeakClaim(this)](ListItemChildType type) -> RefPtr<RenderNode> {
             auto element = weak.Upgrade();
             if (!element) {
                 return nullptr;
@@ -43,8 +44,7 @@ RefPtr<RenderNode> ListItemElement::CreateRenderNode()
                 return element->swiperEndElement_ ? element->swiperEndElement_->GetRenderNode() : nullptr;
             }
             return nullptr;
-        }
-    );
+        });
     return renderListItem;
 }
 

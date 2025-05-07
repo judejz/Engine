@@ -26,18 +26,18 @@ namespace OHOS {
 namespace Media {
 class IStandardScreenCaptureMonitorListener : public IRemoteBroker {
 public:
-    virtual ~IStandardScreenCaptureMonitorListener() = default;
-    virtual void OnScreenCaptureStarted(int32_t pid) = 0;
-    virtual void OnScreenCaptureFinished(int32_t pid) = 0;
-    /**
-     * IPC code ID
-     */
-    enum ScreenCaptureMonitorListenerMsg {
-        ON_SCREEN_CAPTURE_STARTED = 1,
-        ON_SCREEN_CAPTURE_FINISHED = 2,
-    };
+  virtual ~IStandardScreenCaptureMonitorListener() = default;
+  virtual void OnScreenCaptureStarted(int32_t pid) = 0;
+  virtual void OnScreenCaptureFinished(int32_t pid) = 0;
+  /**
+   * IPC code ID
+   */
+  enum ScreenCaptureMonitorListenerMsg {
+    ON_SCREEN_CAPTURE_STARTED = 1,
+    ON_SCREEN_CAPTURE_FINISHED = 2,
+  };
 
-    DECLARE_INTERFACE_DESCRIPTOR(u"IStandardScreenCaptureMonitorListener");
+  DECLARE_INTERFACE_DESCRIPTOR(u"IStandardScreenCaptureMonitorListener");
 };
 } // namespace Media
 } // namespace OHOS

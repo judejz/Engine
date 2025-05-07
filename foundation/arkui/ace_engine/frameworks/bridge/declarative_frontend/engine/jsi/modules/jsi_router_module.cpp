@@ -24,8 +24,8 @@
 
 namespace OHOS::Ace::Framework {
 
-std::string DeclarativeParseRouteUrl(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& arg,
-    const std::string& key)
+std::string DeclarativeParseRouteUrl(
+    const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& arg, const std::string& key)
 {
     std::string argStr = arg->GetJsonString(runtime);
     if (argStr.empty()) {
@@ -41,8 +41,8 @@ std::string DeclarativeParseRouteUrl(const shared_ptr<JsRuntime>& runtime, const
     return pageRoute;
 }
 
-std::string DeclarativeParseRouteParams(const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& arg,
-    const std::string& key)
+std::string DeclarativeParseRouteParams(
+    const shared_ptr<JsRuntime>& runtime, const shared_ptr<JsValue>& arg, const std::string& key)
 {
     std::string argStr = arg->GetJsonString(runtime);
     std::unique_ptr<JsonValue> argsPtr = JsonUtil::ParseJsonString(argStr);
@@ -186,10 +186,10 @@ void InitRouterModule(const shared_ptr<JsRuntime>& runtime, shared_ptr<JsValue>&
     }
     std::vector<shared_ptr<JsValue>> argv = { runtime->NewString("router") };
     shared_ptr<JsValue> napiObj = requireNapiFunc->Call(runtime, global, argv, argv.size());
-    moduleObj->SetProperty(runtime,
-        ROUTE_ENABLE_ALERT_BEFORE_BACK_PAGE, napiObj->GetProperty(runtime, ROUTE_ENABLE_ALERT_BEFORE_BACK_PAGE));
-    moduleObj->SetProperty(runtime,
-        ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE, napiObj->GetProperty(runtime, ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE));
+    moduleObj->SetProperty(runtime, ROUTE_ENABLE_ALERT_BEFORE_BACK_PAGE,
+        napiObj->GetProperty(runtime, ROUTE_ENABLE_ALERT_BEFORE_BACK_PAGE));
+    moduleObj->SetProperty(runtime, ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE,
+        napiObj->GetProperty(runtime, ROUTE_DISABLE_ALERT_BEFORE_BACK_PAGE));
 }
 
 } // namespace OHOS::Ace::Framework

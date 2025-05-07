@@ -17,6 +17,7 @@
 #define FOUNDATION_ACE_ADAPTER_OHOS_OSAL_FRAME_TRACE_ADAPTER_IMPL_H
 
 #include <functional>
+
 #include "base/thread/frame_trace_adapter.h"
 
 namespace OHOS::Ace {
@@ -43,6 +44,5 @@ public:
     bool EnableFrameTrace(const std::string& traceTag) override;
     bool IsEnabled() override;
 };
-}
+} // namespace OHOS::Ace
 #endif
-

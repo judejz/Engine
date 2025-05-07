@@ -18,31 +18,32 @@
 
 #include <cstring>
 #include <fcntl.h>
-#include <unistd.h>
 #include <sys/stat.h>
+#include <unistd.h>
 
 namespace OHOS {
 namespace CJSystemapi {
 
 using namespace std;
 
-int FdatasyncImpl::Fdatasync(int32_t fd)
-{
-    LOGI("FS_TEST:: FdatasyncImpl::Fdatasync start");
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> fdatasync_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
-    if (!fdatasync_req) {
-        LOGE("Failed to request heap memory.");
-        return ENOMEM;
-    }
-    int ret = uv_fs_fdatasync(nullptr, fdatasync_req.get(), fd, nullptr);
-    if (ret < 0) {
-        LOGE("Failed to transfer data associated with file descriptor: %{public}d, ret:%{public}d", fd, ret);
-        return ret;
-    }
-    LOGI("FS_TEST:: FdatasyncImpl::Fdatasync success");
+int FdatasyncImpl::Fdatasync(int32_t fd) {
+  LOGI("FS_TEST:: FdatasyncImpl::Fdatasync start");
+  std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup) *> fdatasync_req =
+      {new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup};
+  if (!fdatasync_req) {
+    LOGE("Failed to request heap memory.");
+    return ENOMEM;
+  }
+  int ret = uv_fs_fdatasync(nullptr, fdatasync_req.get(), fd, nullptr);
+  if (ret < 0) {
+    LOGE("Failed to transfer data associated with file descriptor: %{public}d, "
+         "ret:%{public}d",
+         fd, ret);
     return ret;
+  }
+  LOGI("FS_TEST:: FdatasyncImpl::Fdatasync success");
+  return ret;
 }
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS

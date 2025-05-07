@@ -17,8 +17,9 @@
 #define ROSEN_TEXT_PROPERTIES_PARAGRAPHY_STYLE_H_
 
 #include <climits>
-#include <vector>
 #include <string>
+#include <vector>
+
 #include "rosen_text/properties/text_style.h"
 
 namespace rosen {
@@ -36,17 +37,9 @@ enum class TextDirection {
     LTR,
 };
 
-enum class BreakStrategy {
-    BreakStrategyGreedy = 0,
-    BreakStrategyHighQuality = 1,
-    BreakStrategyBalanced = 2
-};
+enum class BreakStrategy { BreakStrategyGreedy = 0, BreakStrategyHighQuality = 1, BreakStrategyBalanced = 2 };
 
-enum class WordBreakType {
-    WordBreakTypeNormal = 0,
-    WordBreakTypeBreakAll = 1,
-    WordBreakTypeBreakWord = 2
-};
+enum class WordBreakType { WordBreakTypeNormal = 0, WordBreakTypeBreakAll = 1, WordBreakTypeBreakWord = 2 };
 
 class DRAWING_API TypographyStyle {
 public:

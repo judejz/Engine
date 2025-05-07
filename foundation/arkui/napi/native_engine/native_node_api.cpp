@@ -13,8 +13,9 @@
  * limitations under the License.
  */
 
-#include "ecmascript/napi/include/jsnapi.h"
 #include "napi/native_node_api.h"
+
+#include "ecmascript/napi/include/jsnapi.h"
 #include "native_api_internal.h"
 #include "native_engine/native_async_hook_context.h"
 #include "native_engine/native_engine.h"
@@ -126,13 +127,13 @@ NAPI_EXTERN napi_status napi_create_async_work(napi_env env,
     auto asyncComplete = reinterpret_cast<NativeAsyncCompleteCallback>(complete);
     (void)asyncResource;
     (void)asyncResourceName;
-    char name[64] = {0}; // 64:NAME_BUFFER_SIZE
+    char name[64] = { 0 }; // 64:NAME_BUFFER_SIZE
     if (!asyncResourceName->IsNull()) {
         panda::Local<panda::StringRef> nativeString(asyncResourceName);
-        int copied = nativeString->WriteUtf8(ecmaVm, name, 63, true) - 1;  // 63:NAME_BUFFER_SIZE
+        int copied = nativeString->WriteUtf8(ecmaVm, name, 63, true) - 1; // 63:NAME_BUFFER_SIZE
         name[copied] = '\0';
     }
-    auto asyncWork  = new NativeAsyncWork(engine, asyncExecute, asyncComplete, name, data);
+    auto asyncWork = new NativeAsyncWork(engine, asyncExecute, asyncComplete, name, data);
     *result = reinterpret_cast<napi_async_work>(asyncWork);
     return napi_status::napi_ok;
 }
@@ -330,8 +331,10 @@ struct napi_async_cleanup_hook_handle__ {
     void* done_data_ = nullptr;
 };
 
-NAPI_EXTERN napi_status napi_add_async_cleanup_hook(
-    napi_env env, napi_async_cleanup_hook hook, void* arg, napi_async_cleanup_hook_handle* remove_handle)
+NAPI_EXTERN napi_status napi_add_async_cleanup_hook(napi_env env,
+                                                    napi_async_cleanup_hook hook,
+                                                    void* arg,
+                                                    napi_async_cleanup_hook_handle* remove_handle)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, hook);
@@ -355,16 +358,23 @@ NAPI_EXTERN napi_status napi_remove_async_cleanup_hook(napi_async_cleanup_hook_h
 }
 
 // Methods to manager threadsafe
-NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env, napi_value func, napi_value async_resource,
-    napi_value async_resource_name, size_t max_queue_size, size_t initial_thread_count, void* thread_finalize_data,
-    napi_finalize thread_finalize_cb, void* context, napi_threadsafe_function_call_js call_js_cb,
-    napi_threadsafe_function* result)
+NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env,
+                                                        napi_value func,
+                                                        napi_value async_resource,
+                                                        napi_value async_resource_name,
+                                                        size_t max_queue_size,
+                                                        size_t initial_thread_count,
+                                                        void* thread_finalize_data,
+                                                        napi_finalize thread_finalize_cb,
+                                                        void* context,
+                                                        napi_threadsafe_function_call_js call_js_cb,
+                                                        napi_threadsafe_function* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, async_resource_name);
     RETURN_STATUS_IF_FALSE(env, max_queue_size >= 0, napi_invalid_arg);
-    RETURN_STATUS_IF_FALSE(
-        env, initial_thread_count > 0 && initial_thread_count <= MAX_THREAD_SAFE_COUNT, napi_invalid_arg);
+    RETURN_STATUS_IF_FALSE(env, initial_thread_count > 0 && initial_thread_count <= MAX_THREAD_SAFE_COUNT,
+                           napi_invalid_arg);
     CHECK_ARG(env, result);
     if (func == nullptr) {
         CHECK_ARG(env, call_js_cb);
@@ -373,8 +383,9 @@ NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env, napi_value
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto finalizeCallback = reinterpret_cast<NativeFinalize>(thread_finalize_cb);
     auto callJsCallback = reinterpret_cast<NativeThreadSafeFunctionCallJs>(call_js_cb);
-    auto safeAsyncWork = engine->CreateSafeAsyncWork(func, async_resource, async_resource_name, max_queue_size,
-        initial_thread_count, thread_finalize_data, finalizeCallback, context, callJsCallback);
+    auto safeAsyncWork =
+        engine->CreateSafeAsyncWork(func, async_resource, async_resource_name, max_queue_size, initial_thread_count,
+                                    thread_finalize_data, finalizeCallback, context, callJsCallback);
     CHECK_ENV(safeAsyncWork);
 
     auto ret = safeAsyncWork->Init();
@@ -387,8 +398,9 @@ NAPI_EXTERN napi_status napi_create_threadsafe_function(napi_env env, napi_value
     return napi_status::napi_ok;
 }
 
-NAPI_EXTERN napi_status napi_call_threadsafe_function(
-    napi_threadsafe_function func, void* data, napi_threadsafe_function_call_mode is_blocking)
+NAPI_EXTERN napi_status napi_call_threadsafe_function(napi_threadsafe_function func,
+                                                      void* data,
+                                                      napi_threadsafe_function_call_mode is_blocking)
 {
     CHECK_ENV(func);
 
@@ -435,8 +447,8 @@ NAPI_EXTERN napi_status napi_acquire_threadsafe_function(napi_threadsafe_functio
     return napi_status::napi_ok;
 }
 
-NAPI_EXTERN napi_status napi_release_threadsafe_function(
-    napi_threadsafe_function func, napi_threadsafe_function_release_mode mode)
+NAPI_EXTERN napi_status napi_release_threadsafe_function(napi_threadsafe_function func,
+                                                         napi_threadsafe_function_release_mode mode)
 {
     CHECK_ENV(func);
 
@@ -490,8 +502,10 @@ NAPI_EXTERN napi_status napi_unref_threadsafe_function(napi_env env, napi_thread
     return napi_status::napi_ok;
 }
 
-NAPI_EXTERN napi_status napi_async_init(
-    napi_env env, napi_value async_resource, napi_value async_resource_name, napi_async_context* result)
+NAPI_EXTERN napi_status napi_async_init(napi_env env,
+                                        napi_value async_resource,
+                                        napi_value async_resource_name,
+                                        napi_async_context* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, async_resource_name);
@@ -512,10 +526,8 @@ NAPI_EXTERN napi_status napi_async_init(
     auto nativeValue = LocalValueFromJsValue(async_resource_name);
     auto resourceName = nativeValue->ToString(ecmaVm);
 
-    auto asyncContext = new NativeAsyncHookContext(reinterpret_cast<NativeEngine*>(env),
-                                                   resource,
-                                                   resourceName,
-                                                   isExternalResource);
+    auto asyncContext =
+        new NativeAsyncHookContext(reinterpret_cast<NativeEngine*>(env), resource, resourceName, isExternalResource);
 
     *result = reinterpret_cast<napi_async_context>(asyncContext);
 
@@ -534,8 +546,10 @@ NAPI_EXTERN napi_status napi_async_destroy(napi_env env, napi_async_context asyn
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_open_callback_scope(
-    napi_env env, napi_value, napi_async_context async_context_handle, napi_callback_scope* result)
+NAPI_EXTERN napi_status napi_open_callback_scope(napi_env env,
+                                                 napi_value,
+                                                 napi_async_context async_context_handle,
+                                                 napi_callback_scope* result)
 {
     CHECK_ENV(env);
     CHECK_ARG(env, result);
@@ -563,8 +577,7 @@ NAPI_EXTERN napi_status napi_close_callback_scope(napi_env env, napi_callback_sc
     return napi_clear_last_error(env);
 }
 
-NAPI_EXTERN napi_status napi_set_instance_data(
-    napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint)
+NAPI_EXTERN napi_status napi_set_instance_data(napi_env env, void* data, napi_finalize finalize_cb, void* finalize_hint)
 {
     CHECK_ENV(env);
     auto engine = reinterpret_cast<NativeEngine*>(env);
@@ -608,18 +621,18 @@ NAPI_EXTERN napi_status napi_make_callback(napi_env env,
     }
     auto engine = reinterpret_cast<NativeEngine*>(env);
     auto vm = engine->GetEcmaVm();
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef *>(recv)->IsObject(vm), napi_object_expected);
-    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef *>(func)->IsFunction(vm), napi_function_expected);
-    panda::JSValueRef* Obj = reinterpret_cast<panda::JSValueRef *>(recv);
-    panda::FunctionRef* funRef = reinterpret_cast<panda::FunctionRef *>(func);
+    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(recv)->IsObject(vm), napi_object_expected);
+    RETURN_STATUS_IF_FALSE(env, reinterpret_cast<panda::JSValueRef*>(func)->IsFunction(vm), napi_function_expected);
+    panda::JSValueRef* Obj = reinterpret_cast<panda::JSValueRef*>(recv);
+    panda::FunctionRef* funRef = reinterpret_cast<panda::FunctionRef*>(func);
     panda::JSValueRef* callBackRst;
     if (async_context == nullptr) {
-        callBackRst = MakeCallback(engine, funRef, Obj,
-                                   argc, reinterpret_cast<panda::JSValueRef* const*>(argv), nullptr);
+        callBackRst =
+            MakeCallback(engine, funRef, Obj, argc, reinterpret_cast<panda::JSValueRef* const*>(argv), nullptr);
     } else {
         NativeAsyncHookContext* nativeAsyncContext = reinterpret_cast<NativeAsyncHookContext*>(async_context);
-        callBackRst = nativeAsyncContext->MakeCallback(funRef, Obj,
-                                                       reinterpret_cast<panda::JSValueRef* const*>(argv), argc);
+        callBackRst =
+            nativeAsyncContext->MakeCallback(funRef, Obj, reinterpret_cast<panda::JSValueRef* const*>(argv), argc);
     }
     if (tryCatch.HasCaught()) {
         HILOG_ERROR("print exception info: ");

@@ -20,13 +20,13 @@
 
 namespace OHOS {
 #if (defined(__aarch64__) || defined(__x86_64__))
-#define BPUBI64  "%{public}ld"
+#define BPUBI64 "%{public}ld"
 #define BPUB_SIZE "%{public}lu"
-#define BPUBU64  "%{public}lu"
+#define BPUBU64 "%{public}lu"
 #else
-#define BPUBI64  "%{public}lld"
+#define BPUBI64 "%{public}lld"
 #define BPUB_SIZE "%{public}u"
-#define BPUBU64  "%{public}llu"
+#define BPUBU64 "%{public}llu"
 #endif
 
 #undef LOG_DOMAIN
@@ -35,16 +35,11 @@ namespace OHOS {
 #undef LOG_TAG
 #define LOG_TAG "BootAnimation"
 
-#define LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 } // namespace OHOS
 
 #endif // FRAMEWORKS_BOOTANIMATION_INCLUDE_LOG_H

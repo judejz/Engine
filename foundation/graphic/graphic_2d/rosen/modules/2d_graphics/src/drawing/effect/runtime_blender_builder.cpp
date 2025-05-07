@@ -14,15 +14,17 @@
  */
 
 #include "effect/runtime_blender_builder.h"
-#include "effect/runtime_effect.h"
 
 #include "impl_factory.h"
+
+#include "effect/runtime_effect.h"
 
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 RuntimeBlenderBuilder::RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept
-    : impl_(ImplFactory::CreateRuntimeBlenderBuilderImpl(runtimeEffect)) {}
+    : impl_(ImplFactory::CreateRuntimeBlenderBuilderImpl(runtimeEffect))
+{}
 
 std::shared_ptr<Blender> RuntimeBlenderBuilder::MakeBlender()
 {

@@ -36,42 +36,45 @@ namespace OHOS {
 namespace MMI {
 using EventFun = std::function<int32_t(libinput_event *event)>;
 using NotifyDeviceChange = std::function<void(int32_t, int32_t, char *)>;
-class InputEventHandler final : public std::enable_shared_from_this<InputEventHandler> {
-    DECLARE_DELAYED_SINGLETON(InputEventHandler);
-public:
-    DISALLOW_COPY_AND_MOVE(InputEventHandler);
-    void Init(UDSServer& udsServer);
-    void OnEvent(void *event, int64_t frameTime);
-    UDSServer *GetUDSServer() const;
+class InputEventHandler final
+    : public std::enable_shared_from_this<InputEventHandler> {
+  DECLARE_DELAYED_SINGLETON(InputEventHandler);
 
-    std::shared_ptr<EventNormalizeHandler> GetEventNormalizeHandler() const;
-    std::shared_ptr<EventInterceptorHandler> GetInterceptorHandler() const;
-    std::shared_ptr<KeySubscriberHandler> GetSubscriberHandler() const;
-    std::shared_ptr<SwitchSubscriberHandler> GetSwitchSubscriberHandler() const;
-    std::shared_ptr<KeyCommandHandler> GetKeyCommandHandler() const;
-    std::shared_ptr<EventMonitorHandler> GetMonitorHandler() const;
-    std::shared_ptr<EventFilterHandler> GetFilterHandler() const;
-    std::shared_ptr<EventDispatchHandler> GetEventDispatchHandler() const;
+public:
+  DISALLOW_COPY_AND_MOVE(InputEventHandler);
+  void Init(UDSServer &udsServer);
+  void OnEvent(void *event, int64_t frameTime);
+  UDSServer *GetUDSServer() const;
+
+  std::shared_ptr<EventNormalizeHandler> GetEventNormalizeHandler() const;
+  std::shared_ptr<EventInterceptorHandler> GetInterceptorHandler() const;
+  std::shared_ptr<KeySubscriberHandler> GetSubscriberHandler() const;
+  std::shared_ptr<SwitchSubscriberHandler> GetSwitchSubscriberHandler() const;
+  std::shared_ptr<KeyCommandHandler> GetKeyCommandHandler() const;
+  std::shared_ptr<EventMonitorHandler> GetMonitorHandler() const;
+  std::shared_ptr<EventFilterHandler> GetFilterHandler() const;
+  std::shared_ptr<EventDispatchHandler> GetEventDispatchHandler() const;
 
 private:
-    int32_t BuildInputHandlerChain();
-    bool IsTouchpadMistouch(libinput_event* event);
-    bool IsTouchpadTapMistouch(libinput_event* event);
+  int32_t BuildInputHandlerChain();
+  bool IsTouchpadMistouch(libinput_event *event);
+  bool IsTouchpadTapMistouch(libinput_event *event);
 
-    UDSServer *udsServer_ { nullptr };
-    std::shared_ptr<EventNormalizeHandler> eventNormalizeHandler_ { nullptr };
-    std::shared_ptr<EventFilterHandler> eventFilterHandler_ { nullptr };
-    std::shared_ptr<EventInterceptorHandler> eventInterceptorHandler_ { nullptr };
-    std::shared_ptr<KeySubscriberHandler> eventSubscriberHandler_ { nullptr };
-    std::shared_ptr<SwitchSubscriberHandler> switchEventSubscriberHandler_ { nullptr };
-    std::shared_ptr<KeyCommandHandler> eventKeyCommandHandler_ { nullptr };
-    std::shared_ptr<EventMonitorHandler> eventMonitorHandler_ { nullptr };
-    std::shared_ptr<EventDispatchHandler> eventDispatchHandler_ { nullptr };
+  UDSServer *udsServer_{nullptr};
+  std::shared_ptr<EventNormalizeHandler> eventNormalizeHandler_{nullptr};
+  std::shared_ptr<EventFilterHandler> eventFilterHandler_{nullptr};
+  std::shared_ptr<EventInterceptorHandler> eventInterceptorHandler_{nullptr};
+  std::shared_ptr<KeySubscriberHandler> eventSubscriberHandler_{nullptr};
+  std::shared_ptr<SwitchSubscriberHandler> switchEventSubscriberHandler_{
+      nullptr};
+  std::shared_ptr<KeyCommandHandler> eventKeyCommandHandler_{nullptr};
+  std::shared_ptr<EventMonitorHandler> eventMonitorHandler_{nullptr};
+  std::shared_ptr<EventDispatchHandler> eventDispatchHandler_{nullptr};
 
-    uint64_t idSeed_ { 0 };
-    bool isTyping_ { false };
-    int32_t timerId_ { -1 };
-    bool isTapMistouch_ { false };
+  uint64_t idSeed_{0};
+  bool isTyping_{false};
+  int32_t timerId_{-1};
+  bool isTapMistouch_{false};
 };
 #define InputHandler ::OHOS::DelayedSingleton<InputEventHandler>::GetInstance()
 } // namespace MMI

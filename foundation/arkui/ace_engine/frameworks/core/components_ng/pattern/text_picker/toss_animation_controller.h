@@ -67,6 +67,7 @@ public:
 
     bool GetTossPlaying() const;
     void SetTossPlaying(bool playing);
+
 private:
     double GetCurrentTime() const;
     void CreatePropertyCallback();

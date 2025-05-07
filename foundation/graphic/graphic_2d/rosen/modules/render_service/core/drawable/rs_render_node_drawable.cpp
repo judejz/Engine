@@ -15,6 +15,8 @@
 
 #include "drawable/rs_render_node_drawable.h"
 
+#include "rs_trace.h"
+
 #include "common/rs_common_def.h"
 #include "common/rs_optional_trace.h"
 #include "pipeline/rs_paint_filter_canvas.h"
@@ -22,7 +24,6 @@
 #include "pipeline/rs_uni_render_thread.h"
 #include "pipeline/rs_uni_render_util.h"
 #include "platform/common/rs_log.h"
-#include "rs_trace.h"
 
 namespace OHOS::Rosen::DrawableV2 {
 #ifdef RS_ENABLE_VK
@@ -40,7 +41,7 @@ namespace {
 constexpr int32_t DRAWING_CACHE_MAX_UPDATE_TIME = 3;
 constexpr float CACHE_FILL_ALPHA = 0.2f;
 constexpr float CACHE_UPDATE_FILL_ALPHA = 0.8f;
-}
+} // namespace
 RSRenderNodeDrawable::RSRenderNodeDrawable(std::shared_ptr<const RSRenderNode>&& node)
     : RSRenderNodeDrawableAdapter(std::move(node))
 {
@@ -142,8 +143,8 @@ void RSRenderNodeDrawable::GenerateCacheIfNeed(Drawing::Canvas& canvas, RSRender
     // if this drawble is skipped due to occlusion skip of app surface node, this flag should be kept for next frame
     params.SetDrawingCacheChanged(false, true);
     bool hasFilter = params.ChildHasVisibleFilter() || params.ChildHasVisibleEffect();
-    if ((params.GetDrawingCacheType() == RSDrawingCacheType::DISABLED_CACHE || (!needUpdateCache && !hasFilter))
-        && !OpincGetCachedMark() && !params.GetRSFreezeFlag()) {
+    if ((params.GetDrawingCacheType() == RSDrawingCacheType::DISABLED_CACHE || (!needUpdateCache && !hasFilter)) &&
+        !OpincGetCachedMark() && !params.GetRSFreezeFlag()) {
         return;
     }
 
@@ -202,7 +203,7 @@ void RSRenderNodeDrawable::TraverseSubTreeAndDrawFilterWithClip(Drawing::Canvas&
     DrawBackground(canvas, params.GetBounds());
     Drawing::Region filterRegion;
     for (auto& item : filterInfoVec_) {
-        for (auto& rect: item.rectVec_) {
+        for (auto& rect : item.rectVec_) {
             Drawing::Region region;
             region.SetRect(rect);
             filterRegion.Op(region, Drawing::RegionOp::UNION);
@@ -535,8 +536,7 @@ bool RSRenderNodeDrawable::NeedInitCachedSurface(const Vector2f& newSize)
 
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
 struct SharedTextureContext {
-    SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage)
-        : sharedImage_(std::move(sharedImage)) {}
+    SharedTextureContext(std::shared_ptr<Drawing::Image> sharedImage) : sharedImage_(std::move(sharedImage)) {}
 
 private:
     std::shared_ptr<Drawing::Image> sharedImage_;
@@ -570,7 +570,8 @@ std::shared_ptr<Drawing::Image> RSRenderNodeDrawable::GetCachedImage(RSPaintFilt
             return nullptr;
         }
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-        Drawing::BitmapFormat info = Drawing::BitmapFormat{cachedImage_->GetColorType(), cachedImage_->GetAlphaType()};
+        Drawing::BitmapFormat info =
+            Drawing::BitmapFormat { cachedImage_->GetColorType(), cachedImage_->GetAlphaType() };
         SharedTextureContext* sharedContext = new SharedTextureContext(cachedImage_); // will move image
         cachedImage_ = std::make_shared<Drawing::Image>();
         bool ret = cachedImage_->BuildFromTexture(*canvas.GetGPUContext(), cachedBackendTexture_.GetTextureInfo(),
@@ -589,7 +590,8 @@ std::shared_ptr<Drawing::Image> RSRenderNodeDrawable::GetCachedImage(RSPaintFilt
             return nullptr;
         }
         Drawing::TextureOrigin origin = Drawing::TextureOrigin::BOTTOM_LEFT;
-        Drawing::BitmapFormat info = Drawing::BitmapFormat{cachedImage_->GetColorType(), cachedImage_->GetAlphaType()};
+        Drawing::BitmapFormat info =
+            Drawing::BitmapFormat { cachedImage_->GetColorType(), cachedImage_->GetAlphaType() };
         cachedImage_ = std::make_shared<Drawing::Image>();
         bool ret = cachedImage_->BuildFromTexture(*canvas.GetGPUContext(), cachedBackendTexture_.GetTextureInfo(),
             origin, info, nullptr, NativeBufferUtils::DeleteVkImage, vulkanCleanupHelper_->Ref());
@@ -602,8 +604,8 @@ std::shared_ptr<Drawing::Image> RSRenderNodeDrawable::GetCachedImage(RSPaintFilt
     return cachedImage_;
 }
 
-void RSRenderNodeDrawable::DrawCachedImage(RSPaintFilterCanvas& canvas, const Vector2f& boundSize,
-    const std::shared_ptr<RSFilter>& rsFilter)
+void RSRenderNodeDrawable::DrawCachedImage(
+    RSPaintFilterCanvas& canvas, const Vector2f& boundSize, const std::shared_ptr<RSFilter>& rsFilter)
 {
     auto cacheImage = GetCachedImage(canvas);
     if (cacheImage == nullptr) {
@@ -633,8 +635,8 @@ void RSRenderNodeDrawable::DrawCachedImage(RSPaintFilterCanvas& canvas, const Ve
     Drawing::Brush brush;
     canvas.AttachBrush(brush);
     auto samplingOptions = Drawing::SamplingOptions(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    if (IsComputeDrawAreaSucc() && DrawAutoCache(canvas, *cacheImage,
-        samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT)) {
+    if (IsComputeDrawAreaSucc() &&
+        DrawAutoCache(canvas, *cacheImage, samplingOptions, Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT)) {
         canvas.DetachBrush();
         DrawAutoCacheDfx(canvas, autoCacheRenderNodeInfos_);
         return;
@@ -643,11 +645,12 @@ void RSRenderNodeDrawable::DrawCachedImage(RSPaintFilterCanvas& canvas, const Ve
         RS_OPTIONAL_TRACE_NAME_FMT("RSRenderNodeDrawable::DrawCachedImage image width: %d, height: %d, %s",
             cacheImage->GetWidth(), cacheImage->GetHeight(), rsFilter->GetDescription().c_str());
         auto foregroundFilter = std::static_pointer_cast<RSDrawingFilterOriginal>(rsFilter);
-        foregroundFilter->DrawImageRect(canvas, cacheImage, Drawing::Rect(0, 0, cacheImage->GetWidth(),
-        cacheImage->GetHeight()), Drawing::Rect(0, 0, cacheImage->GetWidth(), cacheImage->GetHeight()));
-     } else {
-         canvas.DrawImage(*cacheImage, 0.0, 0.0, samplingOptions);
-     }
+        foregroundFilter->DrawImageRect(canvas, cacheImage,
+            Drawing::Rect(0, 0, cacheImage->GetWidth(), cacheImage->GetHeight()),
+            Drawing::Rect(0, 0, cacheImage->GetWidth(), cacheImage->GetHeight()));
+    } else {
+        canvas.DrawImage(*cacheImage, 0.0, 0.0, samplingOptions);
+    }
     canvas.DetachBrush();
 }
 
@@ -682,8 +685,8 @@ bool RSRenderNodeDrawable::CheckIfNeedUpdateCache(RSRenderParams& params, int32_
     }
 
     RS_OPTIONAL_TRACE_NAME_FMT("CheckUpdateCache id:%llu updateTimes:%d type:%d cacheChanged:%d size:[%.2f, %.2f]",
-        nodeId_, updateTimes, params.GetDrawingCacheType(), params.GetDrawingCacheChanged(),
-        params.GetCacheSize().x_, params.GetCacheSize().y_);
+        nodeId_, updateTimes, params.GetDrawingCacheType(), params.GetDrawingCacheChanged(), params.GetCacheSize().x_,
+        params.GetCacheSize().y_);
 
     // node freeze
     if (params.GetRSFreezeFlag()) {
@@ -691,8 +694,8 @@ bool RSRenderNodeDrawable::CheckIfNeedUpdateCache(RSRenderParams& params, int32_
     }
 
     if ((params.GetDrawingCacheType() == RSDrawingCacheType::TARGETED_CACHE && params.NeedFilter() &&
-        params.GetDrawingCacheIncludeProperty()) || ROSEN_LE(params.GetCacheSize().x_, 0.f) ||
-        ROSEN_LE(params.GetCacheSize().y_, 0.f)) {
+            params.GetDrawingCacheIncludeProperty()) ||
+        ROSEN_LE(params.GetCacheSize().x_, 0.f) || ROSEN_LE(params.GetCacheSize().y_, 0.f)) {
         params.SetDrawingCacheType(RSDrawingCacheType::DISABLED_CACHE);
         ClearCachedSurface();
         return false;

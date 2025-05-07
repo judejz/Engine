@@ -13,9 +13,10 @@
  * limitations under the License.
  */
 
+#include <gtest/gtest.h>
+
 #include "hdi_framebuffer_surface.h"
 #include "surface_buffer_impl.h"
-#include <gtest/gtest.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -43,14 +44,14 @@ void HdiFramebufferSurfaceTest::TearDownTestCase()
 
 namespace {
 /*
-* Function: ReleaseFramebuffer001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseFramebuffer
-*                  2. check ret
-*/
-HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer001, Function | MediumTest| Level3)
+ * Function: ReleaseFramebuffer001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseFramebuffer
+ *                  2. check ret
+ */
+HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer001, Function | MediumTest | Level3)
 {
     sptr<SurfaceBuffer> buffer = nullptr;
     sptr<SyncFence> fence = new SyncFence(10);
@@ -60,27 +61,27 @@ HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer001, Function | MediumTest
 }
 
 /*
-* Function: GetBufferQueueSize001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetBufferQueueSize
-*                  2. check ret
-*/
-HWTEST_F(HdiFramebufferSurfaceTest, GetBufferQueueSize001, Function | MediumTest| Level3)
+ * Function: GetBufferQueueSize001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetBufferQueueSize
+ *                  2. check ret
+ */
+HWTEST_F(HdiFramebufferSurfaceTest, GetBufferQueueSize001, Function | MediumTest | Level3)
 {
     ASSERT_EQ(hdiFramebufferSurface_->GetBufferQueueSize(), HdiFramebufferSurface::MAX_BUFFER_SIZE);
 }
 
 /*
-* Function: SetBufferQueueSize001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetBufferQueueSize
-*                  2. check ret and no crash
-*/
-HWTEST_F(HdiFramebufferSurfaceTest, SetBufferQueueSize001, Function | MediumTest| Level3)
+ * Function: SetBufferQueueSize001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetBufferQueueSize
+ *                  2. check ret and no crash
+ */
+HWTEST_F(HdiFramebufferSurfaceTest, SetBufferQueueSize001, Function | MediumTest | Level3)
 {
     // create a HdiFramebufferSurface obj without consumer
     sptr<HdiFramebufferSurface> fbSurface = new HdiFramebufferSurface();
@@ -90,14 +91,14 @@ HWTEST_F(HdiFramebufferSurfaceTest, SetBufferQueueSize001, Function | MediumTest
 }
 
 /*
-* Function: ReleaseFramebuffer002
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseFramebuffer
-*                  2. check ret and no crash
-*/
-HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer002, Function | MediumTest| Level3)
+ * Function: ReleaseFramebuffer002
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseFramebuffer
+ *                  2. check ret and no crash
+ */
+HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer002, Function | MediumTest | Level3)
 {
     // create a HdiFramebufferSurface obj without consumer
     sptr<HdiFramebufferSurface> fbSurface = new HdiFramebufferSurface();
@@ -113,19 +114,19 @@ HWTEST_F(HdiFramebufferSurfaceTest, ReleaseFramebuffer002, Function | MediumTest
 }
 
 /*
-* Function: OnBufferAvailable001
-* Type: Function
-* Rank: Important(3)
-* EnvConditions: N/A
-* CaseDescription: 1. call OnBufferAvailable
-*                  2. check ret and no crash
-*/
-HWTEST_F(HdiFramebufferSurfaceTest, OnBufferAvailable001, Function | MediumTest| Level3)
+ * Function: OnBufferAvailable001
+ * Type: Function
+ * Rank: Important(3)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call OnBufferAvailable
+ *                  2. check ret and no crash
+ */
+HWTEST_F(HdiFramebufferSurfaceTest, OnBufferAvailable001, Function | MediumTest | Level3)
 {
     // create a HdiFramebufferSurface obj without consumer
     sptr<HdiFramebufferSurface> fbSurface = new HdiFramebufferSurface();
     fbSurface->OnBufferAvailable(); // no crash
 }
-}
+} // namespace
 } // namespace Rosen
 } // namespace OHOS

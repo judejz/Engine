@@ -27,7 +27,7 @@ public:
     virtual ~RSISurfaceOcclusionChangeCallback() noexcept = default;
     virtual void OnSurfaceOcclusionVisibleChanged(float visibleAreaRatio) = 0;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 
 #endif

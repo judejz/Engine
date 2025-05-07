@@ -55,8 +55,8 @@ void RenderForm::PerformLayout()
     MarkNeedRender();
 }
 
-bool RenderForm::TouchTest(const Point& globalPoint,
-    const Point& parentLocalPoint, const TouchRestrict& touchRestrict, TouchTestResult& result)
+bool RenderForm::TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
+    TouchTestResult& result)
 {
     LOGI("formcomponent begin touch event");
     Point transformPoint = GetTransformPoint(parentLocalPoint);

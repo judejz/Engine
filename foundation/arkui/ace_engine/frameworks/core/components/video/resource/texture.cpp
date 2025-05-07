@@ -48,14 +48,16 @@ Texture::~Texture()
         resRegister->UnregisterEvent(MakeEventHash(TEXTURE_METHOD_REFRESH));
     } else {
         auto weak = AceType::WeakClaim(AceType::RawPtr(resRegister));
-        platformTaskExecutor.PostTask([eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
-            auto resRegister = weak.Upgrade();
-            if (resRegister == nullptr) {
-                LOGE("resRegister is nullptr");
-                return;
-            }
-            resRegister->UnregisterEvent(eventHash);
-        }, "ArkUIVideoTextureUnregisterEvent");
+        platformTaskExecutor.PostTask(
+            [eventHash = MakeEventHash(TEXTURE_METHOD_REFRESH), weak] {
+                auto resRegister = weak.Upgrade();
+                if (resRegister == nullptr) {
+                    LOGE("resRegister is nullptr");
+                    return;
+                }
+                resRegister->UnregisterEvent(eventHash);
+            },
+            "ArkUIVideoTextureUnregisterEvent");
     }
 }
 
@@ -69,12 +71,14 @@ void Texture::Create(const std::function<void(int64_t)>& onCreate)
 
     auto platformTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::PLATFORM);
 
-    platformTaskExecutor.PostTask([weak = WeakClaim(this), onCreate] {
-        auto texture = weak.Upgrade();
-        if (texture) {
-            texture->CreateTexture(onCreate);
-        }
-    }, "ArkUIVideoCreateTexture");
+    platformTaskExecutor.PostTask(
+        [weak = WeakClaim(this), onCreate] {
+            auto texture = weak.Upgrade();
+            if (texture) {
+                texture->CreateTexture(onCreate);
+            }
+        },
+        "ArkUIVideoCreateTexture");
 }
 
 void Texture::CreateTexture(const std::function<void(int64_t)>& onCreate)

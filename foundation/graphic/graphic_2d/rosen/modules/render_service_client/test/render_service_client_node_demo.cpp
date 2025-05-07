@@ -70,7 +70,7 @@ int main()
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowType(WindowType::WINDOW_TYPE_STATUS_BAR);
     option->SetWindowMode(WindowMode::WINDOW_MODE_FLOATING);
-    option->SetWindowRect({0, 0, 1280, 2560});
+    option->SetWindowRect({ 0, 0, 1280, 2560 });
     auto window = Window::Create("node_demo", option);
     window->Show();
     auto rect = window->GetRect();
@@ -106,14 +106,15 @@ int main()
 
     RSAnimationTimingProtocol protocol;
     protocol.SetDuration(3000);
-    RSNode::Animate(protocol, RSAnimationTimingCurve::EASE_IN_OUT, [&]() {
-        nodes[0]->SetRotationY(360.f);
-        nodes[1]->SetRotationY(360.f);
-        nodes[2]->SetRotationX(360.f);
-        nodes[3]->SetRotationX(360.f);
-    }, []() {
-        std::cout<<"custom animation 2 finish callback"<<std::endl;
-    });
+    RSNode::Animate(
+        protocol, RSAnimationTimingCurve::EASE_IN_OUT,
+        [&]() {
+            nodes[0]->SetRotationY(360.f);
+            nodes[1]->SetRotationY(360.f);
+            nodes[2]->SetRotationX(360.f);
+            nodes[3]->SetRotationX(360.f);
+        },
+        []() { std::cout << "custom animation 2 finish callback" << std::endl; });
     rsUiDirector->SendMessages();
     sleep(5);
 

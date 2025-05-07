@@ -25,27 +25,25 @@ namespace OHOS {
 namespace MMI {
 class InputEventConsumerTest : public IInputEventConsumer {
 public:
-    void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override {};
-    void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override
-    {
-        MMI_HILOGD("Report pointer event success");
-    };
-    void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override {};
+  void OnInputEvent(std::shared_ptr<KeyEvent> keyEvent) const override{};
+  void OnInputEvent(std::shared_ptr<PointerEvent> pointerEvent) const override {
+    MMI_HILOGD("Report pointer event success");
+  };
+  void OnInputEvent(std::shared_ptr<AxisEvent> axisEvent) const override{};
 };
 
-void SetWindowInputEventConsumerFuzzTest(const uint8_t* data, size_t /* size */)
-{
-    std::shared_ptr<InputEventConsumerTest> consumer = std::make_shared<InputEventConsumerTest>();
-    InputManager::GetInstance()->SetWindowInputEventConsumer(consumer);
+void SetWindowInputEventConsumerFuzzTest(const uint8_t *data,
+                                         size_t /* size */) {
+  std::shared_ptr<InputEventConsumerTest> consumer =
+      std::make_shared<InputEventConsumerTest>();
+  InputManager::GetInstance()->SetWindowInputEventConsumer(consumer);
 }
-} // MMI
-} // OHOS
+} // namespace MMI
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::MMI::SetWindowInputEventConsumerFuzzTest(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::MMI::SetWindowInputEventConsumerFuzzTest(data, size);
+  return 0;
 }
-

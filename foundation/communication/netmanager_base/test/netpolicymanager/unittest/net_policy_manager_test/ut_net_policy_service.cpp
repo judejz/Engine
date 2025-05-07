@@ -26,8 +26,8 @@
 #include "net_policy_rule.h"
 #include "net_policy_service.h"
 #include "net_policy_traffic.h"
-#include "system_ability_definition.h"
 #include "netmanager_base_test_security.h"
+#include "system_ability_definition.h"
 
 namespace OHOS {
 namespace NetManagerStandard {

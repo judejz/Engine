@@ -23,93 +23,86 @@
 #define LOG_TAG "ExtStream"
 
 namespace {
-    constexpr static size_t SIZE_ZERO = 0;
+constexpr static size_t SIZE_ZERO = 0;
 }
 namespace OHOS {
 namespace ImagePlugin {
 struct InputStream {
-    uint8_t* buf;
-    uint32_t size;
-    uint32_t resSize;
+  uint8_t *buf;
+  uint32_t size;
+  uint32_t resSize;
 };
 
-ExtStream::ExtStream(InputDataStream *stream) : stream_(stream)
-{
+ExtStream::ExtStream(InputDataStream *stream) : stream_(stream) {}
+
+static void InputStreamInit(InputStream &buf, uint8_t *input, size_t size) {
+  buf.buf = input;
+  buf.size = static_cast<uint32_t>(size);
+  buf.resSize = static_cast<uint32_t>(size);
 }
 
-static void InputStreamInit(InputStream &buf, uint8_t *input, size_t size)
-{
-    buf.buf = input;
-    buf.size = static_cast<uint32_t>(size);
-    buf.resSize = static_cast<uint32_t>(size);
+static size_t Skip(InputDataStream *stream, size_t size) {
+  if (stream == nullptr) {
+    return SIZE_ZERO;
+  }
+  uint32_t cur = stream->Tell();
+  uint32_t seek = cur + static_cast<uint32_t>(size);
+  if (!stream->Seek(seek)) {
+    IMAGE_LOGE("skip failed, curpositon, skip size.");
+    return SIZE_ZERO;
+  }
+  return size;
 }
 
-static size_t Skip(InputDataStream *stream, size_t size)
-{
-    if (stream == nullptr) {
-        return SIZE_ZERO;
-    }
-    uint32_t cur = stream->Tell();
-    uint32_t seek = cur + static_cast<uint32_t>(size);
-    if (!stream->Seek(seek)) {
-        IMAGE_LOGE("skip failed, curpositon, skip size.");
-        return SIZE_ZERO;
-    }
-    return size;
+size_t ExtStream::read(void *buffer, size_t size) {
+  if (stream_ == nullptr) {
+    return SIZE_ZERO;
+  }
+  if (buffer == nullptr) {
+    return Skip(stream_, size);
+  }
+  InputStream buf;
+  InputStreamInit(buf, static_cast<uint8_t *>(buffer), size);
+
+  uint32_t desiredSize = buf.size;
+  if (stream_->GetStreamSize() != SIZE_ZERO &&
+      stream_->GetStreamSize() < desiredSize) {
+    desiredSize = stream_->GetStreamSize();
+  }
+  if (!stream_->Read(desiredSize, buf.buf, buf.size, buf.resSize)) {
+    IMAGE_LOGD("read failed, desire read size=%{public}u", buf.resSize);
+    return 0;
+  }
+  return static_cast<size_t>(buf.resSize);
 }
 
-size_t ExtStream::read(void *buffer, size_t size)
-{
-    if (stream_ == nullptr) {
-        return SIZE_ZERO;
-    }
-    if (buffer == nullptr) {
-        return Skip(stream_, size);
-    }
-    InputStream buf;
-    InputStreamInit(buf, static_cast<uint8_t *>(buffer), size);
-    
-    uint32_t desiredSize = buf.size;
-    if (stream_->GetStreamSize() != SIZE_ZERO && stream_->GetStreamSize() < desiredSize) {
-        desiredSize = stream_->GetStreamSize();
-    }
-    if (!stream_->Read(desiredSize, buf.buf, buf.size, buf.resSize)) {
-        IMAGE_LOGD("read failed, desire read size=%{public}u", buf.resSize);
-        return 0;
-    }
-    return static_cast<size_t>(buf.resSize);
+size_t ExtStream::peek(void *buffer, size_t size) const {
+  if (stream_ == nullptr) {
+    return SIZE_ZERO;
+  }
+  if (buffer == nullptr) {
+    IMAGE_LOGE("peek failed, output buffer is null");
+    return SIZE_ZERO;
+  }
+  InputStream buf;
+  InputStreamInit(buf, static_cast<uint8_t *>(buffer), size);
+  if (!stream_->Peek(buf.size, buf.buf, buf.size, buf.resSize)) {
+    IMAGE_LOGE("peek failed, desire read size=%{public}u", buf.resSize);
+    return 0;
+  }
+  return static_cast<size_t>(buf.resSize);
 }
 
-size_t ExtStream::peek(void *buffer, size_t size) const
-{
-    if (stream_ == nullptr) {
-        return SIZE_ZERO;
-    }
-    if (buffer == nullptr) {
-        IMAGE_LOGE("peek failed, output buffer is null");
-        return SIZE_ZERO;
-    }
-    InputStream buf;
-    InputStreamInit(buf, static_cast<uint8_t *>(buffer), size);
-    if (!stream_->Peek(buf.size, buf.buf, buf.size, buf.resSize)) {
-        IMAGE_LOGE("peek failed, desire read size=%{public}u", buf.resSize);
-        return 0;
-    }
-    return static_cast<size_t>(buf.resSize);
+bool ExtStream::isAtEnd() const {
+  if (stream_ == nullptr) {
+    return true;
+  }
+  size_t size = stream_->GetStreamSize();
+  return (stream_->Tell() == size);
 }
 
-bool ExtStream::isAtEnd() const
-{
-    if (stream_ == nullptr) {
-        return true;
-    }
-    size_t size = stream_->GetStreamSize();
-    return (stream_->Tell() == size);
-}
-
-size_t ExtStream::getLength() const
-{
-    return stream_ == nullptr ? 0 : stream_->GetStreamSize();
+size_t ExtStream::getLength() const {
+  return stream_ == nullptr ? 0 : stream_->GetStreamSize();
 }
 } // namespace ImagePlugin
 } // namespace OHOS

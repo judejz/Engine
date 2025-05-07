@@ -24,24 +24,18 @@ namespace OHOS {
 namespace Media {
 namespace Plugins {
 ShareAllocator::ShareAllocator(ShareMemType shareMemType)
-    : Allocator(MemoryType::SHARED_MEMORY), shareMemType_(shareMemType)
-{
+    : Allocator(MemoryType::SHARED_MEMORY), shareMemType_(shareMemType) {}
+
+void *ShareAllocator::Alloc(size_t size) {
+  return reinterpret_cast<void *>(AshmemCreate(0, size));
 }
 
-void* ShareAllocator::Alloc(size_t size)
+void ShareAllocator::Free(void *ptr) // NOLINT: void*
 {
-    return reinterpret_cast<void*>(AshmemCreate(0, size));
+  (void)ptr;
 }
 
-void ShareAllocator::Free(void* ptr) // NOLINT: void*
-{
-    (void)ptr;
-}
-
-ShareMemType ShareAllocator::GetShareMemType()
-{
-    return shareMemType_;
-}
+ShareMemType ShareAllocator::GetShareMemType() { return shareMemType_; }
 } // namespace Plugins
 } // namespace Media
 } // namespace OHOS

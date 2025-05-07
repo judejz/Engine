@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "common/rs_obj_abs_geometry.h"
 #include "utils/matrix.h"
 

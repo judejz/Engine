@@ -18,8 +18,8 @@
 
 #include <string>
 
-#include "nweb_value_callback.h"
 #include "foundation/arkui/ace_engine/frameworks/base/memory/referenced.h"
+#include "nweb_value_callback.h"
 
 namespace OHOS::Ace {
 using namespace OHOS::NWeb;
@@ -39,6 +39,7 @@ public:
     }
 
     std::function<void(std::string)> callback_;
+
 private:
     WeakPtr<WebDelegate> webDelegate_;
 };
@@ -56,6 +57,7 @@ public:
     }
 
     std::function<void(std::string)> callback_;
+
 private:
     WeakPtr<WebDelegate> webDelegate_;
 };

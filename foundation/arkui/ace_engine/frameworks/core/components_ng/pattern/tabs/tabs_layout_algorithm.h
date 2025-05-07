@@ -39,8 +39,8 @@ private:
     BarPosition GetBarPosition(LayoutWrapper* layoutWrapper) const;
     Axis GetAxis(LayoutWrapper* layoutWrapper) const;
     TabsItemDivider GetDivider(LayoutWrapper* layoutWrapper) const;
-    float MeasureDivider(const RefPtr<TabsLayoutProperty>& layoutProperty,
-        const RefPtr<LayoutWrapper>& dividerWrapper, const SizeF& idealSize);
+    float MeasureDivider(const RefPtr<TabsLayoutProperty>& layoutProperty, const RefPtr<LayoutWrapper>& dividerWrapper,
+        const SizeF& idealSize);
     SizeF MeasureSwiper(const RefPtr<TabsLayoutProperty>& layoutProperty, RefPtr<LayoutWrapper>& swiperWrapper,
         const SizeF& idealSize, const SizeF& tabBarSize, const float dividerWidth);
     std::vector<OffsetF> LayoutOffsetList(

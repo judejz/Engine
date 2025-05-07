@@ -24,17 +24,17 @@ namespace ModuleFileIO {
 using namespace OHOS::FileManagement::LibN;
 class ReadText final {
 public:
-    static napi_value Async(napi_env env, napi_callback_info info);
-    static napi_value Sync(napi_env env, napi_callback_info info);
+  static napi_value Async(napi_env env, napi_callback_info info);
+  static napi_value Sync(napi_env env, napi_callback_info info);
 };
 
 struct AsyncReadTextArg {
-    NRef _refReadBuf;
-    std::string buffer;
-    int64_t len = 0;
+  NRef _refReadBuf;
+  std::string buffer;
+  int64_t len = 0;
 
-    explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf){};
-    ~AsyncReadTextArg() = default;
+  explicit AsyncReadTextArg(NVal refReadBuf) : _refReadBuf(refReadBuf){};
+  ~AsyncReadTextArg() = default;
 };
 
 const std::string PROCEDURE_READTEXT_NAME = "FileIOReadText";

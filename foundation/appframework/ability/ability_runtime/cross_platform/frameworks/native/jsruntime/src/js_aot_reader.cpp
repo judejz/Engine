@@ -19,7 +19,7 @@
 #include "stage_asset_manager.h"
 namespace OHOS {
 namespace AbilityRuntime {
-bool JsAotReader::operator()(const std::string &fileName, uint8_t **buff, size_t *buffSize)
+bool JsAotReader::operator()(const std::string& fileName, uint8_t** buff, size_t* buffSize)
 {
     HILOG_INFO("Called, fileName: %{public}s.", fileName.c_str());
     if (fileName.empty() || buff == nullptr || buffSize == nullptr) {

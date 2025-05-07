@@ -16,8 +16,8 @@
 #ifndef OHOS_FILE_FS_COPY_DIR_H
 #define OHOS_FILE_FS_COPY_DIR_H
 
-#include <string>
 #include "utils.h"
+#include <string>
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -29,16 +29,17 @@ constexpr int DISMATCH = 0;
 constexpr int MATCH = 1;
 
 enum ModeOfCopyDir {
-    DIRMODE_FILE_COPY_THROW_ERR = 0,
-    DIRMODE_FILE_COPY_REPLACE
+  DIRMODE_FILE_COPY_THROW_ERR = 0,
+  DIRMODE_FILE_COPY_REPLACE
 };
 
 class CopyDirImpl {
 public:
-    static RetDataCArrConflictFiles CopyDir(const std::string& src, const std::string& dest, int mode);
+  static RetDataCArrConflictFiles CopyDir(const std::string &src,
+                                          const std::string &dest, int mode);
 };
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_COPY_DIR_H

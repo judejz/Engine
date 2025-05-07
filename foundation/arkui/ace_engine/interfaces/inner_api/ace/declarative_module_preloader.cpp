@@ -15,8 +15,8 @@
 
 #include "interfaces/inner_api/ace/declarative_module_preloader.h"
 
-#include "utils.h"
 #include "ace_forward_compatibility.h"
+#include "utils.h"
 
 namespace OHOS::Ace {
 
@@ -65,11 +65,11 @@ void InitAceModuleCard(void* runtime, const char* bundleName, const void* hapPat
     entry(runtime, bundleName, hapPathMap);
 }
 
-void DeclarativeModulePreloader::PreloadCard(NativeEngine& runtime, const std::string& bundleName,
-    const std::map<std::string, std::string>& hapPathMap)
+void DeclarativeModulePreloader::PreloadCard(
+    NativeEngine& runtime, const std::string& bundleName, const std::map<std::string, std::string>& hapPathMap)
 {
-    InitAceModuleCard(reinterpret_cast<void*>(&runtime), bundleName.c_str(),
-        reinterpret_cast<const void*>(&hapPathMap));
+    InitAceModuleCard(
+        reinterpret_cast<void*>(&runtime), bundleName.c_str(), reinterpret_cast<const void*>(&hapPathMap));
 }
 
 void ReloadAceModuleCard(void* runtime, const char* bundleName, const void* hapPathMap)
@@ -88,11 +88,11 @@ void ReloadAceModuleCard(void* runtime, const char* bundleName, const void* hapP
     entry(runtime, bundleName, hapPathMap);
 }
 
-void DeclarativeModulePreloader::ReloadCard(NativeEngine& runtime, const std::string &bundleName,
-    const std::map<std::string, std::string>& hapPathMap)
+void DeclarativeModulePreloader::ReloadCard(
+    NativeEngine& runtime, const std::string& bundleName, const std::map<std::string, std::string>& hapPathMap)
 {
-    ReloadAceModuleCard(reinterpret_cast<void*>(&runtime), bundleName.c_str(),
-        reinterpret_cast<const void*>(&hapPathMap));
+    ReloadAceModuleCard(
+        reinterpret_cast<void*>(&runtime), bundleName.c_str(), reinterpret_cast<const void*>(&hapPathMap));
 }
 // ArkTsCard end
 

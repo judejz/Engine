@@ -14,25 +14,25 @@
  */
 
 #include "gtest/gtest.h"
+#include "message_parcel.h"
+
 #include "draw/canvas.h"
 #include "draw/path.h"
 #include "effect/image_filter.h"
 #include "image/image.h"
 #include "image/image_info.h"
 #include "image/picture.h"
-#include "text/text_blob.h"
-#include "text/typeface.h"
-#include "utils/data.h"
-#include "utils/rect.h"
-#include "utils/region.h"
-#include "utils/vertices.h"
-#include "message_parcel.h"
-
 #include "pipeline/rs_draw_cmd.h"
 #include "pipeline/rs_draw_cmd_list.h"
 #include "render/rs_image.h"
 #include "render/rs_path.h"
+#include "text/text_blob.h"
+#include "text/typeface.h"
 #include "transaction/rs_marshalling_helper.h"
+#include "utils/data.h"
+#include "utils/rect.h"
+#include "utils/region.h"
+#include "utils/vertices.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -122,8 +122,7 @@ static void TestDrawingDataSerializationWithCopy(size_t size)
 
 static std::shared_ptr<Drawing::Image> CreateDrawingImage()
 {
-    const Drawing::ImageInfo info =
-        Drawing::ImageInfo(200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE);
+    const Drawing::ImageInfo info = Drawing::ImageInfo(200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE);
     auto surface(Drawing::Surface::MakeRaster(info));
     auto canvas = surface->GetCanvas();
     canvas->Clear(Drawing::Color::COLOR_YELLOW);
@@ -134,8 +133,6 @@ static std::shared_ptr<Drawing::Image> CreateDrawingImage()
     canvas->DetachBrush();
     return surface->GetImageSnapshot();
 }
-
-
 
 static Drawing::Path CreateDrawingPath()
 {

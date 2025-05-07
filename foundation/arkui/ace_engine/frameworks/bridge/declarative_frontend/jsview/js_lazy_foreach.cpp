@@ -168,9 +168,9 @@ void JSLazyForEach::Create(const JSCallbackInfo& info)
         TAG_LOGW(AceLogTag::ACE_LAZY_FOREACH, "Invalid arguments for LazyForEach");
         return;
     }
-    if (!params[PARAM_PARENT_VIEW]->IsObject() || !params[PARAM_DATA_SOURCE]->IsObject()
-        || !params[PARAM_ITEM_GENERATOR]->IsFunction()) {
-            return;
+    if (!params[PARAM_PARENT_VIEW]->IsObject() || !params[PARAM_DATA_SOURCE]->IsObject() ||
+        !params[PARAM_ITEM_GENERATOR]->IsFunction()) {
+        return;
     }
     if (!params[PARAM_VIEW_ID]->IsString()) {
         return;
@@ -219,11 +219,11 @@ void JSLazyForEach::Pop()
 void JSLazyForEach::OnMove(const JSCallbackInfo& info)
 {
     if (info[0]->IsFunction()) {
-        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])]
-            (int32_t from, int32_t to) {
-                auto params = ConvertToJSValues(from, to);
-                func->Call(JSRef<JSObject>(), params.size(), params.data());
-            };
+        auto onMove = [execCtx = info.GetExecutionContext(), func = JSRef<JSFunc>::Cast(info[0])](
+                          int32_t from, int32_t to) {
+            auto params = ConvertToJSValues(from, to);
+            func->Call(JSRef<JSObject>(), params.size(), params.data());
+        };
         LazyForEachModel::GetInstance()->OnMove(std::move(onMove));
     } else {
         LazyForEachModel::GetInstance()->OnMove(nullptr);

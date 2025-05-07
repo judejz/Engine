@@ -22,37 +22,39 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-class AudioFFMpegAacDecoderPlugin : public AudioBaseCodec::CodecRegister<AudioFFMpegAacDecoderPlugin> {
+class AudioFFMpegAacDecoderPlugin
+    : public AudioBaseCodec::CodecRegister<AudioFFMpegAacDecoderPlugin> {
 public:
-    AudioFFMpegAacDecoderPlugin();
-    ~AudioFFMpegAacDecoderPlugin() override;
+  AudioFFMpegAacDecoderPlugin();
+  ~AudioFFMpegAacDecoderPlugin() override;
 
-    int32_t Init(const Format &format) override;
-    int32_t ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
-    int32_t ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
-    int32_t Reset() override;
-    int32_t Release() override;
-    int32_t Flush() override;
-    int32_t GetInputBufferSize() const override;
-    int32_t GetOutputBufferSize() const override;
-    Format GetFormat() const noexcept override;
-    std::string_view GetCodecType() const noexcept override;
-    const static std::string Identify()
-    {
-        return std::string(AVCodecCodecName::AUDIO_DECODER_AAC_NAME);
-    }
-
-private:
-    std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
-    std::string aacName_;
-    int32_t channels_;
+  int32_t Init(const Format &format) override;
+  int32_t
+  ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer) override;
+  int32_t
+  ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer) override;
+  int32_t Reset() override;
+  int32_t Release() override;
+  int32_t Flush() override;
+  int32_t GetInputBufferSize() const override;
+  int32_t GetOutputBufferSize() const override;
+  Format GetFormat() const noexcept override;
+  std::string_view GetCodecType() const noexcept override;
+  const static std::string Identify() {
+    return std::string(AVCodecCodecName::AUDIO_DECODER_AAC_NAME);
+  }
 
 private:
-    bool CheckAdts(const Format &format);
-    bool CheckSampleFormat(const Format &format);
-    bool CheckFormat(const Format &format);
-    bool CheckChannelCount(const Format &format);
-    bool CheckSampleRate(const Format &format) const;
+  std::unique_ptr<AudioFfmpegDecoderPlugin> basePlugin;
+  std::string aacName_;
+  int32_t channels_;
+
+private:
+  bool CheckAdts(const Format &format);
+  bool CheckSampleFormat(const Format &format);
+  bool CheckFormat(const Format &format);
+  bool CheckChannelCount(const Format &format);
+  bool CheckSampleRate(const Format &format) const;
 };
 } // namespace MediaAVCodec
 } // namespace OHOS

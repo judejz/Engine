@@ -30,32 +30,32 @@ using NContextCBComplete = std::function<NVal(napi_env, NError)>;
 
 class NAsyncContext {
 public:
-    NError err_;
-    NVal res_;
-    NContextCBExec cbExec_;
-    NContextCBComplete cbComplete_;
-    napi_async_work awork_;
-    NVal thisPtr_;
+  NError err_;
+  NVal res_;
+  NContextCBExec cbExec_;
+  NContextCBComplete cbComplete_;
+  napi_async_work awork_;
+  NVal thisPtr_;
 
-    NAsyncContext(NVal thisPtr)
-        : err_(0), res_(NVal()), cbExec_(nullptr), cbComplete_(nullptr), awork_(nullptr), thisPtr_(thisPtr)
-    {
-    }
-    virtual ~NAsyncContext() = default;
+  NAsyncContext(NVal thisPtr)
+      : err_(0), res_(NVal()), cbExec_(nullptr), cbComplete_(nullptr),
+        awork_(nullptr), thisPtr_(thisPtr) {}
+  virtual ~NAsyncContext() = default;
 };
 
 class NAsyncContextPromise : public NAsyncContext {
 public:
-    napi_deferred deferred_ = nullptr;
-    explicit NAsyncContextPromise(NVal thisPtr) : NAsyncContext(thisPtr) {}
-    ~NAsyncContextPromise() = default;
+  napi_deferred deferred_ = nullptr;
+  explicit NAsyncContextPromise(NVal thisPtr) : NAsyncContext(thisPtr) {}
+  ~NAsyncContextPromise() = default;
 };
 
 class NAsyncContextCallback : public NAsyncContext {
 public:
-    NRef cb_;
-    NAsyncContextCallback(NVal thisPtr, NVal cb) : NAsyncContext(thisPtr), cb_(cb) {}
-    ~NAsyncContextCallback() = default;
+  NRef cb_;
+  NAsyncContextCallback(NVal thisPtr, NVal cb)
+      : NAsyncContext(thisPtr), cb_(cb) {}
+  ~NAsyncContextCallback() = default;
 };
 } // namespace LibN
 } // namespace FileManagement

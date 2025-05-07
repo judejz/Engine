@@ -21,11 +21,11 @@
 #define DEMUXER_OUTPUT "hst_dump_demuxer_output.data"
 #define DECODER_OUTPUT "hst_dump_decoder_output.data"
 
+#include "plugin/common/plugin_buffer.h"
 #include <cstddef>
 #include <cstdint>
 #include <iosfwd>
 #include <memory>
-#include "plugin/common/plugin_buffer.h"
 
 namespace OHOS {
 namespace Media {
@@ -41,7 +41,8 @@ namespace Pipeline {
 #endif
 
 #if DUMP_BUFFER2FILE_ENABLE
-#define DUMP_BUFFER2FILE(fileName, buffer) OHOS::Media::Pipeline::DumpBufferToFile(fileName, buffer)
+#define DUMP_BUFFER2FILE(fileName, buffer)                                     \
+  OHOS::Media::Pipeline::DumpBufferToFile(fileName, buffer)
 #define DUMP_BUFFER2FILE_PREPARE() OHOS::Media::Pipeline::PrepareDumpDir()
 #define DUMP_BUFFER2FILE_END() OHOS::Media::Pipeline::EndDumpFile()
 #else
@@ -52,17 +53,21 @@ namespace Pipeline {
 
 #define DUMP_BUFFER2LOG_SIZE 10 // Dump first 10 bytes of buffer.
 #if DUMP_BUFFER2LOG_ENABLE
-#define DUMP_BUFFER2LOG(desc, buffer, offset) \
-    OHOS::Media::Pipeline::DumpBufferToLog(desc, buffer, offset, DUMP_BUFFER2LOG_SIZE)
+#define DUMP_BUFFER2LOG(desc, buffer, offset)                                  \
+  OHOS::Media::Pipeline::DumpBufferToLog(desc, buffer, offset,                 \
+                                         DUMP_BUFFER2LOG_SIZE)
 #else
 #define DUMP_BUFFER2LOG(desc, buffer, offset)
 #endif
 
-void DumpBufferToFile(const std::string& fileName, const std::shared_ptr<Plugin::Buffer>& buffer);
+void DumpBufferToFile(const std::string &fileName,
+                      const std::shared_ptr<Plugin::Buffer> &buffer);
 void PrepareDumpDir();
 void EndDumpFile();
-void DumpBufferToLog(const char* desc, const std::shared_ptr<Plugin::Buffer>& buffer, uint64_t offset, size_t dumpSize);
-} // Pipeline
-} // Media
-} // OHOS
+void DumpBufferToLog(const char *desc,
+                     const std::shared_ptr<Plugin::Buffer> &buffer,
+                     uint64_t offset, size_t dumpSize);
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_DUMP_BUFFER_H

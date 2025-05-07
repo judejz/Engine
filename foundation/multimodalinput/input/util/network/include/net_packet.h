@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef NET_PACKET_H
 #define NET_PACKET_H
 
@@ -24,8 +24,8 @@
 
 #pragma pack(1)
 using PACKHEAD = struct PackHead {
-    MmiMessageId idMsg;
-    int32_t size;
+  MmiMessageId idMsg;
+  int32_t size;
 };
 #pragma pack()
 
@@ -33,33 +33,23 @@ namespace OHOS {
 namespace MMI {
 class NetPacket : public StreamBuffer {
 public:
-    explicit NetPacket(MmiMessageId msgId);
-    NetPacket(const NetPacket &pkt);
-    NetPacket &operator = (const NetPacket &pkt);
-    DISALLOW_MOVE(NetPacket);
-    virtual ~NetPacket();
+  explicit NetPacket(MmiMessageId msgId);
+  NetPacket(const NetPacket &pkt);
+  NetPacket &operator=(const NetPacket &pkt);
+  DISALLOW_MOVE(NetPacket);
+  virtual ~NetPacket();
 
-    virtual void MakeData(StreamBuffer &buf) const;
+  virtual void MakeData(StreamBuffer &buf) const;
 
-    size_t GetSize() const
-    {
-        return Size();
-    }
-    int32_t GetPacketLength() const
-    {
-        return (static_cast<int32_t>(sizeof(PackHead)) + wPos_);
-    }
-    const char *GetData() const
-    {
-        return Data();
-    }
-    MmiMessageId GetMsgId() const
-    {
-        return msgId_;
-    }
+  size_t GetSize() const { return Size(); }
+  int32_t GetPacketLength() const {
+    return (static_cast<int32_t>(sizeof(PackHead)) + wPos_);
+  }
+  const char *GetData() const { return Data(); }
+  MmiMessageId GetMsgId() const { return msgId_; }
 
 protected:
-    MmiMessageId msgId_ = MmiMessageId::INVALID;
+  MmiMessageId msgId_ = MmiMessageId::INVALID;
 };
 } // namespace MMI
 } // namespace OHOS

@@ -15,13 +15,13 @@
 
 #include "bridge/declarative_frontend/jsview/js_menu.h"
 
+#include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_theme.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/menu/menu_model.h"
 #include "core/components_ng/pattern/menu/menu_model_ng.h"
 #include "core/components_ng/property/measure_property.h"
-#include "bridge/declarative_frontend/ark_theme/theme_apply/js_menu_theme.h"
 
 namespace OHOS::Ace {
 std::unique_ptr<MenuModel> MenuModel::instance_ = nullptr;
@@ -201,19 +201,16 @@ void JSMenu::SetExpandingMode(const JSCallbackInfo& info)
     }
 
     auto mode = static_cast<SubMenuExpandingMode>(info[0]->ToNumber<int32_t>());
-    auto expandingMode =
-        mode == SubMenuExpandingMode::EMBEDDED
-            ? NG::SubMenuExpandingMode::EMBEDDED
-            : mode == SubMenuExpandingMode::STACK
-                ? NG::SubMenuExpandingMode::STACK
-                : NG::SubMenuExpandingMode::SIDE;
-                
+    auto expandingMode = mode == SubMenuExpandingMode::EMBEDDED ? NG::SubMenuExpandingMode::EMBEDDED
+                         : mode == SubMenuExpandingMode::STACK  ? NG::SubMenuExpandingMode::STACK
+                                                                : NG::SubMenuExpandingMode::SIDE;
+
     MenuModel::GetInstance()->SetExpandingMode(expandingMode);
 }
 
 void JSMenu::SetItemGroupDivider(const JSCallbackInfo& args)
 {
-    auto divider = V2::ItemDivider{
+    auto divider = V2::ItemDivider {
         .strokeWidth = Dimension(0.0f, DimensionUnit::INVALID),
         .color = Color::FOREGROUND,
     };

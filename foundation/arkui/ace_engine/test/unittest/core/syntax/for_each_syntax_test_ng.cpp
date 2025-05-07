@@ -21,11 +21,12 @@
 
 #define private public
 #define protected public
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
+
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/syntax/for_each_model_ng.h"
 #include "core/components_ng/syntax/for_each_node.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -323,7 +324,7 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachCreateTempItemsTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
 }
 
@@ -349,10 +350,10 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachCompareAndUpdateChildrenTest001, TestSize.L
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CompareAndUpdateChildren();
 
-    forEachNode->isThisRepeatNode_= false;
+    forEachNode->isThisRepeatNode_ = false;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -385,12 +386,12 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachFinishRepeatRenderTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -431,12 +432,12 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachMoveChildTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -472,14 +473,14 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachSetOnMoveTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    
+
     forEachNode->SetOnMove(SetOnMoveTestNg);
-    
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -515,12 +516,12 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachMoveDataTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-    
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -556,7 +557,7 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachGetFrameNodeTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-   
+
     forEachNode->GetFrameNode(1);
 }
 
@@ -582,12 +583,12 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitDragManagerTest001, TestSize.Level1)
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-   
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -599,7 +600,7 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitDragManagerTest001, TestSize.Level1)
     forEachNode->FlushUpdateAndMarkDirty();
     forEachNode->SetOnMove(SetOnMoveTestNg);
     forEachNode->InitDragManager(list_tag);
-    
+
     auto node_tag = AceType::MakeRefPtr<FrameNode>(LIST_TAG, -1, AceType::MakeRefPtr<Pattern>());
     forEachNode->SetParent(node_tag);
     forEachNode->children_ = { node_tag };
@@ -631,12 +632,12 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitAllChildrenDragManagerTest001, TestSize
     /**
      * @tc.steps: step2. CompareAndUpdateChildren when newIds and oldIds are same.
      */
-   
+
     for (auto iter = FOR_EACH_ARRAY.begin(); iter != FOR_EACH_ARRAY.end(); iter++) {
         auto childFrameNode = FrameNode::CreateFrameNode(V2::BLANK_ETS_TAG, 1, AceType::MakeRefPtr<Pattern>());
         forEachNode->AddChild(childFrameNode);
     }
-    forEachNode->isThisRepeatNode_= true;
+    forEachNode->isThisRepeatNode_ = true;
     forEachNode->CreateTempItems();
     std::list<std::string> ids2 = ID_ARRAY;
     forEachNode->SetIds(std::move(ids2));
@@ -650,7 +651,7 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitAllChildrenDragManagerTest001, TestSize
     forEachNode->FlushUpdateAndMarkDirty();
     forEachNode->SetOnMove(SetOnMoveTestNg);
     forEachNode->InitAllChildrenDragManager(true);
-    
+
     auto node_tag = AceType::MakeRefPtr<FrameNode>(NODE_TAG, -1, AceType::MakeRefPtr<Pattern>());
     forEachNode->SetParent(node_tag);
     forEachNode->InitAllChildrenDragManager(true);

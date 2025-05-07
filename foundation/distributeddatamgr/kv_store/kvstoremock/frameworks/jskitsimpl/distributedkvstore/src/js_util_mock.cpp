@@ -29,10 +29,10 @@
 #define htobe32(data) data
 #define htobe64(data) data
 
-#define GetCurrentAbility(env)    GetAbility()
+#define GetCurrentAbility(env) GetAbility()
 
 #ifdef _WIN32
-#define mkdir(dir, mode)  mkdir(dir)
+#define mkdir(dir, mode) mkdir(dir)
 #endif
 
 #ifdef _MACOS
@@ -43,61 +43,52 @@ constexpr mode_t MODE = 0755;
 
 class AbilityMock {
 public:
-        
-    AbilityMock() = default;
+  AbilityMock() = default;
 
-    ~AbilityMock() = default;
-    
-    struct ModuleInfo {
-        std::string moduleName = "com.example.myapplication";
-    };
-    
-    struct ApplicationInfo {
-        bool isSystemApp = true;
-    };
-    
-    class ContextMock {
-    public:
-        int GetArea()
-        {
-            return OHOS::DistributedKv::Area::EL1;
-        };
-        
-        std::string GetDatabaseDir()
-        {
-        #ifdef _WIN32
-            std::string baseDir = getenv("TEMP");
-        #else
-            std::string baseDir = getenv("LOGNAME");
-            baseDir = "/Users/" + baseDir + "/Library/Caches";
-        #endif
-            baseDir = baseDir + "/HuaweiDevEcoStudioDatabases";
-            mkdir(baseDir.c_str(), MODE);
-            return baseDir;
-        }
-        
-        std::shared_ptr<ModuleInfo> GetHapModuleInfo()
-        {
-            return std::make_shared<ModuleInfo>();
-        }
+  ~AbilityMock() = default;
 
-        std::shared_ptr<ApplicationInfo> GetApplicationInfo()
-        {
-            return std::make_shared<ApplicationInfo>();
-        }
-    };
+  struct ModuleInfo {
+    std::string moduleName = "com.example.myapplication";
+  };
 
-    std::shared_ptr<ContextMock> GetAbilityContext()
-    {
-        return std::make_shared<ContextMock>();
+  struct ApplicationInfo {
+    bool isSystemApp = true;
+  };
+
+  class ContextMock {
+  public:
+    int GetArea() { return OHOS::DistributedKv::Area::EL1; };
+
+    std::string GetDatabaseDir() {
+#ifdef _WIN32
+      std::string baseDir = getenv("TEMP");
+#else
+      std::string baseDir = getenv("LOGNAME");
+      baseDir = "/Users/" + baseDir + "/Library/Caches";
+#endif
+      baseDir = baseDir + "/HuaweiDevEcoStudioDatabases";
+      mkdir(baseDir.c_str(), MODE);
+      return baseDir;
     }
+
+    std::shared_ptr<ModuleInfo> GetHapModuleInfo() {
+      return std::make_shared<ModuleInfo>();
+    }
+
+    std::shared_ptr<ApplicationInfo> GetApplicationInfo() {
+      return std::make_shared<ApplicationInfo>();
+    }
+  };
+
+  std::shared_ptr<ContextMock> GetAbilityContext() {
+    return std::make_shared<ContextMock>();
+  }
 };
 
 namespace AbilityRuntime {
-    std::shared_ptr<AbilityMock> GetAbility()
-    {
-        return std::make_shared<AbilityMock>();
-    }
+std::shared_ptr<AbilityMock> GetAbility() {
+  return std::make_shared<AbilityMock>();
 }
+} // namespace AbilityRuntime
 
 #include "frameworks/jskitsimpl/distributedkvstore/src/js_util.cpp"

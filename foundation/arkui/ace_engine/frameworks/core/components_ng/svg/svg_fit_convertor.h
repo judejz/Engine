@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_IMAGE_FIT_CONVERTOR_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_IMAGE_FIT_CONVERTOR_H
 
-#include "core/components_ng/render/drawing.h"
-#include "core/components/common/properties/alignment.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components/common/properties/alignment.h"
+#include "core/components_ng/render/drawing.h"
 
 namespace OHOS::Ace::NG {
 class SvgFitConvertor {
@@ -43,10 +43,10 @@ public:
     static void ApplyAlignmentBottomLeft(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize);
     static void ApplyAlignmentBottom(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize);
     static void ApplyAlignmentBottomRight(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize);
-    static void AdjustContentFit(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize,
-        float svgScale, Alignment alignMent);
+    static void AdjustContentFit(
+        RSCanvas& canvas, const Size& layoutSize, const Size& svgSize, float svgScale, Alignment alignMent);
     static void DrawNothing(RSCanvas& canvas);
     static const std::vector<void (*)(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)> FIT_OPERATIONS;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_SVG_IMAGE_FIT_CONVERTOR_H

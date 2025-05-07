@@ -23,8 +23,8 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace OHOS::EventFwk;
-constexpr const char* UID = "uid";
-};
+constexpr const char *UID = "uid";
+}; // namespace
 
 NetPolicyListener::NetPolicyListener(const EventFwk::CommonEventSubscribeInfo &sp,
                                      std::shared_ptr<NetPolicyService> NetPolicy)

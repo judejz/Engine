@@ -33,52 +33,55 @@ namespace FileManagement {
 namespace ModuleFileIO {
 namespace fs = std::filesystem;
 
-napi_value DisconnectDfs::Async(napi_env env, napi_callback_info info)
-{
-    HILOGI("DisconnectDfs::Async called");
-    NFuncArg funcArg(env, info);
-    if (!funcArg.InitArgs(NARG_CNT::ONE)) {
-        HILOGE("Number of arguments unmatched");
-        NError(E_PARAMS).ThrowErr(env);
-        return nullptr;
-    }
-    auto [succNetworkId, networkId] = ParseJsOperand(env, { env, funcArg[NARG_POS::FIRST] });
-    if (!succNetworkId) {
-        HILOGE("Failed to get networkId arguments");
-        NError(E_PARAMS).ThrowErr(env);
-        return nullptr;
-    }
+napi_value DisconnectDfs::Async(napi_env env, napi_callback_info info) {
+  HILOGI("DisconnectDfs::Async called");
+  NFuncArg funcArg(env, info);
+  if (!funcArg.InitArgs(NARG_CNT::ONE)) {
+    HILOGE("Number of arguments unmatched");
+    NError(E_PARAMS).ThrowErr(env);
+    return nullptr;
+  }
+  auto [succNetworkId, networkId] =
+      ParseJsOperand(env, {env, funcArg[NARG_POS::FIRST]});
+  if (!succNetworkId) {
+    HILOGE("Failed to get networkId arguments");
+    NError(E_PARAMS).ThrowErr(env);
+    return nullptr;
+  }
 
-    auto cbExec = [networkId = move(networkId)]() -> NError {
-        auto ret = Storage::DistributedFile::DistributedFileDaemonManager::GetInstance().
-            CloseP2PConnectionEx(networkId);
-        if (ret != ERRNO_NOERR) {
-            HILOGE("Failed to CloseP2PConnection, ret = %{public}d", ret);
-            return NError(ret);
-        }
-        return NError(ERRNO_NOERR);
-    };
+  auto cbExec = [networkId = move(networkId)]() -> NError {
+    auto ret =
+        Storage::DistributedFile::DistributedFileDaemonManager::GetInstance()
+            .CloseP2PConnectionEx(networkId);
+    if (ret != ERRNO_NOERR) {
+      HILOGE("Failed to CloseP2PConnection, ret = %{public}d", ret);
+      return NError(ret);
+    }
+    return NError(ERRNO_NOERR);
+  };
 
-    auto cbComplete = [](napi_env env, NError err) -> NVal {
-        if (err) {
-            return { env, err.GetNapiErr(env) };
-        }
-        return { NVal::CreateUndefined(env) };
-    };
-    
-    NVal thisVar(env, funcArg.GetThisVar());
-    return NAsyncWorkPromise(env, thisVar).Schedule(PROCEDURE_DISCONNECTDFS_NAME, cbExec, cbComplete).val_;
+  auto cbComplete = [](napi_env env, NError err) -> NVal {
+    if (err) {
+      return {env, err.GetNapiErr(env)};
+    }
+    return {NVal::CreateUndefined(env)};
+  };
+
+  NVal thisVar(env, funcArg.GetThisVar());
+  return NAsyncWorkPromise(env, thisVar)
+      .Schedule(PROCEDURE_DISCONNECTDFS_NAME, cbExec, cbComplete)
+      .val_;
 }
 
-tuple<bool, std::string> DisconnectDfs::ParseJsOperand(napi_env env, NVal paramFromJsArg)
-{
-    auto [succ, param, ignore] = paramFromJsArg.ToUTF8String();
-    if (!succ) {
-        HILOGE("parse parameter failed.");
-        return { false, "" };
-    }
-    std::string paramStr = std::string(param.get());
-    return { true, paramStr };
+tuple<bool, std::string> DisconnectDfs::ParseJsOperand(napi_env env,
+                                                       NVal paramFromJsArg) {
+  auto [succ, param, ignore] = paramFromJsArg.ToUTF8String();
+  if (!succ) {
+    HILOGE("parse parameter failed.");
+    return {false, ""};
+  }
+  std::string paramStr = std::string(param.get());
+  return {true, paramStr};
 }
 
 } // namespace ModuleFileIO

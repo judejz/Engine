@@ -14,25 +14,26 @@
  */
 
 #include "rs_rcd_surface_render_node.h"
+
 #include <fstream>
+
+#include "pipeline/rs_canvas_render_node.h"
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
-#include "pipeline/rs_canvas_render_node.h"
 
 namespace OHOS {
 namespace Rosen {
 
 const unsigned long long PRIV_USAGE_FBC_CLD_LAYER = 1ULL << 56; // 56 means the buffer usage is hardware
-const float RCD_LAYER_Z_TOP1 = static_cast<float>(0x7FFFFFFF); // toppest
-const float RCD_LAYER_Z_TOP2 = static_cast<float>(0x7FFFFEFF); // not set toppest - 1, float only 6 significant digits
+const float RCD_LAYER_Z_TOP1 = static_cast<float>(0x7FFFFFFF);  // toppest
+const float RCD_LAYER_Z_TOP2 = static_cast<float>(0x7FFFFEFF);  // not set toppest - 1, float only 6 significant digits
 
-RSRcdSurfaceRenderNode::RSRcdSurfaceRenderNode(
-    NodeId id, RCDSurfaceType type, const std::weak_ptr<RSContext>& context)
+RSRcdSurfaceRenderNode::RSRcdSurfaceRenderNode(NodeId id, RCDSurfaceType type, const std::weak_ptr<RSContext>& context)
     : RSRenderNode(id, context), RSSurfaceHandler(id)
 {
     RS_LOGD("RCD: Start Create RSRcdSurfaceRenderNode %{public}d", type);
     rcdExtInfo_.surfaceType = type;
-    MemoryInfo info = {sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE};
+    MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
 }
 
@@ -122,8 +123,8 @@ BufferRequestConfig RSRcdSurfaceRenderNode::GetHardenBufferRequestConfig() const
     }
     config.strideAlignment = 0x8; // default stride is 8 Bytes.  // output parameter, system components can ignore it
     config.format = GRAPHIC_PIXEL_FMT_RGBA_8888;
-    config.usage = BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE | BUFFER_USAGE_HW_COMPOSER | BUFFER_USAGE_MEM_DMA
-        | PRIV_USAGE_FBC_CLD_LAYER;
+    config.usage = BUFFER_USAGE_HW_RENDER | BUFFER_USAGE_HW_TEXTURE | BUFFER_USAGE_HW_COMPOSER | BUFFER_USAGE_MEM_DMA |
+                   PRIV_USAGE_FBC_CLD_LAYER;
     RS_LOGD("RCD: GetHardenBufferRequestConfig Buffer usage %{public}" PRIu64 ", width %{public}d, height %{public}d",
         config.usage, config.width, config.height);
     config.timeout = 0;
@@ -184,21 +185,21 @@ bool RSRcdSurfaceRenderNode::SetHardwareResourceToBuffer()
         return false;
     }
     Drawing::ImageInfo imgInfo = Drawing::ImageInfo::MakeN32Premul(nodeBuffer->GetWidth(), nodeBuffer->GetHeight());
-    if (!layerBitmap.ReadPixels(imgInfo, reinterpret_cast<void*>(nodeBuffer->GetVirAddr()),
-        nodeBuffer->GetStride(), 0, 0)) {
+    if (!layerBitmap.ReadPixels(
+            imgInfo, reinterpret_cast<void*>(nodeBuffer->GetVirAddr()), nodeBuffer->GetStride(), 0, 0)) {
         RS_LOGE("RSRcdSurfaceRenderNode:: copy layerBitmap to buffer failed");
         return false;
     }
-    if (!FillHardwareResource(cldLayerInfo, layerBitmap.GetHeight(), layerBitmap.GetWidth(),
-        nodeBuffer->GetStride(), static_cast<uint8_t*>(nodeBuffer->GetVirAddr()))) {
-            RS_LOGE("RSRcdSurfaceRenderNode:: copy hardware resource to buffer failed");
-            return false;
+    if (!FillHardwareResource(cldLayerInfo, layerBitmap.GetHeight(), layerBitmap.GetWidth(), nodeBuffer->GetStride(),
+            static_cast<uint8_t*>(nodeBuffer->GetVirAddr()))) {
+        RS_LOGE("RSRcdSurfaceRenderNode:: copy hardware resource to buffer failed");
+        return false;
     }
     return true;
 }
 
-bool RSRcdSurfaceRenderNode::FillHardwareResource(HardwareLayerInfo &cldLayerInfo,
-    int height, int width, int stride, uint8_t *img)
+bool RSRcdSurfaceRenderNode::FillHardwareResource(
+    HardwareLayerInfo& cldLayerInfo, int height, int width, int stride, uint8_t* img)
 {
     const uint32_t bytesPerPixel = 4; // 4 means four bytes per pixel
     cldInfo_.cldSize = static_cast<uint32_t>(cldLayerInfo.bufferSize);
@@ -207,13 +208,13 @@ bool RSRcdSurfaceRenderNode::FillHardwareResource(HardwareLayerInfo &cldLayerInf
     cldInfo_.cldStride = static_cast<uint32_t>(cldLayerInfo.cldWidth * bytesPerPixel);
     cldInfo_.exWidth = static_cast<uint32_t>(width);
     cldInfo_.exHeight = static_cast<uint32_t>(height);
-    
+
     int offset = 0;
     int offsetCldInfo = 0;
     offsetCldInfo = height * stride;
     offset = (height + 1) * stride;
     cldInfo_.cldDataOffset = static_cast<uint32_t>(offset);
-    
+
     errno_t ret = memcpy_s(reinterpret_cast<void*>(img + offsetCldInfo), sizeof(cldInfo_), &cldInfo_, sizeof(cldInfo_));
     if (ret != EOK) {
         RS_LOGE("[%s] memcpy_s failed", __func__);

@@ -16,26 +16,29 @@
 #ifndef CONCUURENT_TASK_INTERFACES_INNERAPI_CONCURRENT_TASK_CLIENT_INCLUDE_CONCUURENT_TASK_SERVICE_PROXY_H
 #define CONCUURENT_TASK_INTERFACES_INNERAPI_CONCURRENT_TASK_CLIENT_INCLUDE_CONCUURENT_TASK_SERVICE_PROXY_H
 
-#include "iremote_proxy.h"
-#include "iremote_object.h"
-#include "iconcurrent_task_service.h"
 #include "concurrent_task_service_ipc_interface_code.h"
+#include "iconcurrent_task_service.h"
+#include "iremote_object.h"
+#include "iremote_proxy.h"
 
 namespace OHOS {
 namespace ConcurrentTask {
 class ConcurrentTaskServiceProxy : public IRemoteProxy<IConcurrentTaskService> {
 public:
-    explicit ConcurrentTaskServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IConcurrentTaskService>(impl) {}
-    virtual ~ConcurrentTaskServiceProxy() {}
+  explicit ConcurrentTaskServiceProxy(const sptr<IRemoteObject> &impl)
+      : IRemoteProxy<IConcurrentTaskService>(impl) {}
+  virtual ~ConcurrentTaskServiceProxy() {}
 
-    void ReportData(uint32_t resType, int64_t value, const Json::Value& payload) override;
-    void QueryInterval(int queryItem, IntervalReply& queryRs) override;
-    void QueryDeadline(int queryItem, DeadlineReply& ddlReply, const Json::Value& payload) override;
-    void RequestAuth(const Json::Value& payload) override;
+  void ReportData(uint32_t resType, int64_t value,
+                  const Json::Value &payload) override;
+  void QueryInterval(int queryItem, IntervalReply &queryRs) override;
+  void QueryDeadline(int queryItem, DeadlineReply &ddlReply,
+                     const Json::Value &payload) override;
+  void RequestAuth(const Json::Value &payload) override;
 
 private:
-    DISALLOW_COPY_AND_MOVE(ConcurrentTaskServiceProxy);
-    static inline BrokerDelegator<ConcurrentTaskServiceProxy> delegator_;
+  DISALLOW_COPY_AND_MOVE(ConcurrentTaskServiceProxy);
+  static inline BrokerDelegator<ConcurrentTaskServiceProxy> delegator_;
 };
 } // namespace ConcurrentTask
 } // namespace OHOS

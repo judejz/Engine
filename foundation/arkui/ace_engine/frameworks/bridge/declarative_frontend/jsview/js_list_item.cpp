@@ -213,8 +213,7 @@ void JSListItem::JsParseDeleteArea(const JsiExecutionContext& context, const JSR
     auto onEnterActionArea = deleteAreaObj->GetProperty("onEnterActionArea");
     std::function<void()> onEnterActionAreaCallback;
     if (onEnterActionArea->IsFunction()) {
-        onEnterActionAreaCallback = [execCtx = context,
-                                        func = JSRef<JSFunc>::Cast(onEnterActionArea)]() {
+        onEnterActionAreaCallback = [execCtx = context, func = JSRef<JSFunc>::Cast(onEnterActionArea)]() {
             func->Call(JSRef<JSObject>());
             return;
         };
@@ -222,8 +221,7 @@ void JSListItem::JsParseDeleteArea(const JsiExecutionContext& context, const JSR
     auto onExitActionArea = deleteAreaObj->GetProperty("onExitActionArea");
     std::function<void()> onExitActionAreaCallback;
     if (onExitActionArea->IsFunction()) {
-        onExitActionAreaCallback = [execCtx = context,
-                                       func = JSRef<JSFunc>::Cast(onExitActionArea)]() {
+        onExitActionAreaCallback = [execCtx = context, func = JSRef<JSFunc>::Cast(onExitActionArea)]() {
             func->Call(JSRef<JSObject>());
             return;
         };
@@ -237,8 +235,7 @@ void JSListItem::JsParseDeleteArea(const JsiExecutionContext& context, const JSR
     auto onStateChange = deleteAreaObj->GetProperty("onStateChange");
     std::function<void(SwipeActionState state)> onStateChangeCallback;
     if (onStateChange->IsFunction()) {
-        onStateChangeCallback = [execCtx = context,
-                                    func = JSRef<JSFunc>::Cast(onStateChange)](SwipeActionState state) {
+        onStateChangeCallback = [execCtx = context, func = JSRef<JSFunc>::Cast(onStateChange)](SwipeActionState state) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             auto params = ConvertToJSValues(state);
             func->Call(JSRef<JSObject>(), params.size(), params.data());
@@ -303,8 +300,7 @@ void JSListItem::ParseSwiperAction(const JSRef<JSObject>& obj, const JsiExecutio
     auto onOffsetChangeFunc = obj->GetProperty("onOffsetChange");
     std::function<void(int32_t offset)> onOffsetChangeCallback;
     if (onOffsetChangeFunc->IsFunction()) {
-        onOffsetChangeCallback = [execCtx = context,
-                                     func = JSRef<JSFunc>::Cast(onOffsetChangeFunc)](int32_t offset) {
+        onOffsetChangeCallback = [execCtx = context, func = JSRef<JSFunc>::Cast(onOffsetChangeFunc)](int32_t offset) {
             JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
             auto params = ConvertToJSValues(offset);
             func->Call(JSRef<JSObject>(), params.size(), params.data());

@@ -22,11 +22,10 @@
 #include "EGL/egl.h"
 #include "EGL/eglext.h"
 #include "GLES3/gl32.h"
-
 #include "include/gpu/gl/GrGLInterface.h"
+#include "render_context_base.h"
 
 #include "common/rs_rect.h"
-#include "render_context_base.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -43,6 +42,7 @@ public:
     void DamageFrame(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
     int32_t GetBufferAge() override;
     void SwapBuffers(const std::shared_ptr<RSRenderSurfaceFrame>& frame) override;
+
 private:
     void CreatePbufferSurface();
     void SetEGLState();
@@ -55,6 +55,6 @@ private:
     EGLConfig config_;
     std::mutex shareContextMutex_;
 };
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif

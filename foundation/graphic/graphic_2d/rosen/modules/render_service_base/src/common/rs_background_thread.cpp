@@ -14,6 +14,7 @@
  */
 
 #include "common/rs_background_thread.h"
+
 #include "platform/common/rs_log.h"
 #include "platform/common/rs_system_properties.h"
 #if defined(RS_ENABLE_UNI_RENDER)
@@ -94,9 +95,8 @@ void RSBackgroundThread::InitRenderContext(RenderContext* context)
         if (gpuContext_ == nullptr) {
             return;
         }
-        gpuContext_->RegisterPostFunc([](const std::function<void()>& task) {
-            RSBackgroundThread::Instance().PostTask(task);
-        });
+        gpuContext_->RegisterPostFunc(
+            [](const std::function<void()>& task) { RSBackgroundThread::Instance().PostTask(task); });
     });
 }
 
@@ -158,4 +158,4 @@ void RSBackgroundThread::CleanGrResource()
     });
 }
 #endif
-}
+} // namespace OHOS::Rosen

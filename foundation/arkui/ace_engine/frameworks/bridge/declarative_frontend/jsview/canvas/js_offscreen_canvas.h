@@ -25,6 +25,7 @@ namespace OHOS::Ace::Framework {
 
 class JSOffscreenCanvas : public AceType, public JSInteractableView, public JSViewAbstract {
     DECLARE_ACE_TYPE(JSOffscreenCanvas, AceType);
+
 public:
     JSOffscreenCanvas() = default;
     ~JSOffscreenCanvas() override = default;
@@ -185,6 +186,7 @@ public:
     };
 
     ACE_DISALLOW_COPY_AND_MOVE(JSOffscreenCanvas);
+
 private:
     napi_value CreateContext2d(napi_env env, double width, double height, const EcmaVM* vm);
     napi_value onTransferToImageBitmap(napi_env env);

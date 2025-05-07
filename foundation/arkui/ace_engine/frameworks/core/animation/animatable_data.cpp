@@ -18,8 +18,7 @@
 namespace OHOS::Ace {
 
 template<>
-Dimension AnimatableData<Dimension>::Blend(
-    const Dimension& start, const Dimension& end, float process)
+Dimension AnimatableData<Dimension>::Blend(const Dimension& start, const Dimension& end, float process)
 {
     float scaleA = process;
     float scaleB = 0.0f;
@@ -30,8 +29,7 @@ Dimension AnimatableData<Dimension>::Blend(
 }
 
 template<>
-Color AnimatableData<Color>::Blend(
-    const Color& start, const Color& end, float process)
+Color AnimatableData<Color>::Blend(const Color& start, const Color& end, float process)
 {
     float startA = start.GetAlpha();
     float startR = start.GetRed();

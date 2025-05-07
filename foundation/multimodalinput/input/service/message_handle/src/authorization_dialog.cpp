@@ -32,87 +32,90 @@ constexpr int32_t INVALID_USERID = -1;
 constexpr int32_t MESSAGE_PARCEL_KEY_SIZE = 3;
 std::atomic_bool g_isDialogShow = false;
 sptr<IRemoteObject> g_remoteObject = nullptr;
-}
+} // namespace
 
 std::string AuthorizationDialog::bundleName_ = "com.ohos.powerdialog";
 std::string AuthorizationDialog::abilityName_ = "PowerUiExtensionAbility";
 std::string AuthorizationDialog::uiExtensionType_ = "sysDialog/power";
 
-AuthorizationDialog::AuthorizationDialog() : dialogConnectionCallback_(new DialogAbilityConnection()) {}
+AuthorizationDialog::AuthorizationDialog()
+    : dialogConnectionCallback_(new DialogAbilityConnection()) {}
 
-AuthorizationDialog::~AuthorizationDialog()
-{
-    dialogConnectionCallback_ = nullptr;
+AuthorizationDialog::~AuthorizationDialog() {
+  dialogConnectionCallback_ = nullptr;
 }
 
-bool AuthorizationDialog::ConnectSystemUi()
-{
-    CHKPR(dialogConnectionCallback_, false);
-    if (g_isDialogShow) {
-        AppExecFwk::ElementName element;
-        dialogConnectionCallback_->OnAbilityConnectDone(element, g_remoteObject, INVALID_USERID);
-        MMI_HILOGW("power dialog has been show");
-        return true;
-    }
-    auto abilityMgr = AAFwk::AbilityManagerClient::GetInstance();
-    if (abilityMgr == nullptr) {
-        MMI_HILOGW("abilityMgr is nullptr");
-        return false;
-    }
-
-    AAFwk::Want want;
-    want.SetElementName("com.ohos.systemui", "com.ohos.systemui.dialog");
-    ErrCode result = abilityMgr->ConnectAbility(want, dialogConnectionCallback_, INVALID_USERID);
-    if (result != ERR_OK) {
-        MMI_HILOGW("ConnectAbility systemui dialog failed, result:%{public}d", result);
-        return false;
-    }
-    MMI_HILOGI("ConnectAbility systemui dialog success");
+bool AuthorizationDialog::ConnectSystemUi() {
+  CHKPR(dialogConnectionCallback_, false);
+  if (g_isDialogShow) {
+    AppExecFwk::ElementName element;
+    dialogConnectionCallback_->OnAbilityConnectDone(element, g_remoteObject,
+                                                    INVALID_USERID);
+    MMI_HILOGW("power dialog has been show");
     return true;
+  }
+  auto abilityMgr = AAFwk::AbilityManagerClient::GetInstance();
+  if (abilityMgr == nullptr) {
+    MMI_HILOGW("abilityMgr is nullptr");
+    return false;
+  }
+
+  AAFwk::Want want;
+  want.SetElementName("com.ohos.systemui", "com.ohos.systemui.dialog");
+  ErrCode result = abilityMgr->ConnectAbility(want, dialogConnectionCallback_,
+                                              INVALID_USERID);
+  if (result != ERR_OK) {
+    MMI_HILOGW("ConnectAbility systemui dialog failed, result:%{public}d",
+               result);
+    return false;
+  }
+  MMI_HILOGI("ConnectAbility systemui dialog success");
+  return true;
 }
 
 void AuthorizationDialog::DialogAbilityConnection::OnAbilityConnectDone(
-    const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode)
-{
-    CALL_DEBUG_ENTER;
-    std::lock_guard lock(mutex_);
-    CHKPV(remoteObject);
-    if (g_remoteObject == nullptr) {
-        g_remoteObject = remoteObject;
+    const AppExecFwk::ElementName &element,
+    const sptr<IRemoteObject> &remoteObject, int resultCode) {
+  CALL_DEBUG_ENTER;
+  std::lock_guard lock(mutex_);
+  CHKPV(remoteObject);
+  if (g_remoteObject == nullptr) {
+    g_remoteObject = remoteObject;
+  }
+  ffrt::submit([remoteObject] {
+    MessageParcel data;
+    MessageParcel reply;
+    MessageOption option;
+    data.WriteInt32(MESSAGE_PARCEL_KEY_SIZE);
+    data.WriteString16(u"bundleName");
+    data.WriteString16(Str8ToStr16(AuthorizationDialog::GetBundleName()));
+    data.WriteString16(u"abilityName");
+    data.WriteString16(Str8ToStr16(AuthorizationDialog::GetAbilityName()));
+    data.WriteString16(u"parameters");
+    std::string midStr = "\"";
+    std::string paramStr =
+        "{\"ability.want.params.uiExtensionType\":" + midStr +
+        AuthorizationDialog::GetUiExtensionType() + midStr +
+        ",\"sysDialogZOrder\":2,\"isInputDlg\":true}";
+    data.WriteString16(Str8ToStr16(paramStr));
+    MMI_HILOGI("show power dialog is begin");
+    const uint32_t cmdCode = 1;
+    int32_t ret = remoteObject->SendRequest(cmdCode, data, reply, option);
+    if (ret != ERR_OK) {
+      MMI_HILOGW("show power dialog is failed: %{public}d", ret);
+      return;
     }
-    ffrt::submit([remoteObject] {
-        MessageParcel data;
-        MessageParcel reply;
-        MessageOption option;
-        data.WriteInt32(MESSAGE_PARCEL_KEY_SIZE);
-        data.WriteString16(u"bundleName");
-        data.WriteString16(Str8ToStr16(AuthorizationDialog::GetBundleName()));
-        data.WriteString16(u"abilityName");
-        data.WriteString16(Str8ToStr16(AuthorizationDialog::GetAbilityName()));
-        data.WriteString16(u"parameters");
-        std::string midStr = "\"";
-        std::string paramStr = "{\"ability.want.params.uiExtensionType\":"+ midStr +
-            AuthorizationDialog::GetUiExtensionType() + midStr + ",\"sysDialogZOrder\":2,\"isInputDlg\":true}";
-        data.WriteString16(Str8ToStr16(paramStr));
-        MMI_HILOGI("show power dialog is begin");
-        const uint32_t cmdCode = 1;
-        int32_t ret = remoteObject->SendRequest(cmdCode, data, reply, option);
-        if (ret != ERR_OK) {
-            MMI_HILOGW("show power dialog is failed: %{public}d", ret);
-            return;
-        }
-        g_isDialogShow = true;
-        MMI_HILOGI("show power dialog is success");
-    });
+    g_isDialogShow = true;
+    MMI_HILOGI("show power dialog is success");
+  });
 }
 
 void AuthorizationDialog::DialogAbilityConnection::OnAbilityDisconnectDone(
-    const AppExecFwk::ElementName& element, int resultCode)
-{
-    CALL_DEBUG_ENTER;
-    std::lock_guard lock(mutex_);
-    g_isDialogShow = false;
-    g_remoteObject = nullptr;
+    const AppExecFwk::ElementName &element, int resultCode) {
+  CALL_DEBUG_ENTER;
+  std::lock_guard lock(mutex_);
+  g_isDialogShow = false;
+  g_remoteObject = nullptr;
 }
 } // namespace MMI
 } // namespace OHOS

@@ -16,9 +16,9 @@
 #ifndef BPF_STATS_H
 #define BPF_STATS_H
 
-#include <vector>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "bpf_def.h"
 #include "bpf_mapper.h"

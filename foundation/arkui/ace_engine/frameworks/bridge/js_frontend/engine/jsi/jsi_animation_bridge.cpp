@@ -128,8 +128,8 @@ const std::vector<std::tuple<std::string, RegisterFunctionType, RegisterFunction
     { "pending", JsiAnimationBridgeUtils::JsAnimationPendingGet, JsiAnimationBridgeUtils::JsAnimationPendingSet }
 };
 
-void CallAnimationFinishJs(const WeakPtr<JsiAnimationBridge>& bridgeWeak, shared_ptr<JsRuntime>&& runtime,
-    const RefPtr<JsAcePage>& page)
+void CallAnimationFinishJs(
+    const WeakPtr<JsiAnimationBridge>& bridgeWeak, shared_ptr<JsRuntime>&& runtime, const RefPtr<JsAcePage>& page)
 {
     auto bridge = bridgeWeak.Upgrade();
     if (!bridge) {
@@ -154,8 +154,8 @@ void CallAnimationFinishJs(const WeakPtr<JsiAnimationBridge>& bridgeWeak, shared
     jsFunc->Call(runtime, runtime->GetGlobal(), {}, 0);
 }
 
-void CallAnimationCancelJs(const WeakPtr<JsiAnimationBridge>& bridgeWeak, shared_ptr<JsRuntime>&& runtime,
-    const RefPtr<JsAcePage>& page)
+void CallAnimationCancelJs(
+    const WeakPtr<JsiAnimationBridge>& bridgeWeak, shared_ptr<JsRuntime>&& runtime, const RefPtr<JsAcePage>& page)
 {
     auto bridge = bridgeWeak.Upgrade();
     if (!bridge) {
@@ -520,7 +520,8 @@ void JsiAnimationBridge::SetPlayStateCallbacks(RefPtr<Animator>& animator)
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([weakRuntime, bridgeWeak]() mutable {
+        jsTaskExecutor.PostTask(
+            [weakRuntime, bridgeWeak]() mutable {
                 JsUpdatePlayState(weakRuntime.lock(), bridgeWeak, DOM_ANIMATION_PLAY_STATE_PAUSED);
             },
             "ArkUIAnimationUpdatePauseState");
@@ -533,7 +534,8 @@ void JsiAnimationBridge::SetPlayStateCallbacks(RefPtr<Animator>& animator)
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([weakRuntime, bridgeWeak]() mutable {
+        jsTaskExecutor.PostTask(
+            [weakRuntime, bridgeWeak]() mutable {
                 JsUpdatePlayState(weakRuntime.lock(), bridgeWeak, DOM_ANIMATION_PLAY_STATE_RUNNING);
             },
             "ArkUIAnimationUpdateStartState");
@@ -546,7 +548,8 @@ void JsiAnimationBridge::SetPlayStateCallbacks(RefPtr<Animator>& animator)
             return;
         }
         auto jsTaskExecutor = delegate->GetAnimationJsTask();
-        jsTaskExecutor.PostTask([weakRuntime, bridgeWeak]() mutable {
+        jsTaskExecutor.PostTask(
+            [weakRuntime, bridgeWeak]() mutable {
                 JsUpdatePlayState(weakRuntime.lock(), bridgeWeak, DOM_ANIMATION_PLAY_STATE_RUNNING);
             },
             "ArkUIAnimationUpdateResumeState");

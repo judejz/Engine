@@ -16,8 +16,8 @@
 #ifndef IEVENT_LOOP_H
 #define IEVENT_LOOP_H
 
-#include "ref_object.h"
 #include "macro_utils.h"
+#include "ref_object.h"
 
 namespace DistributedDB {
 class IEvent;
@@ -25,27 +25,27 @@ class IEvent;
 // Abstract of event loop.
 class IEventLoop : public virtual RefObject {
 public:
-    IEventLoop() = default;
+  IEventLoop() = default;
 
-    DISABLE_COPY_ASSIGN_MOVE(IEventLoop);
+  DISABLE_COPY_ASSIGN_MOVE(IEventLoop);
 
-    // Add an event object to the loop.
-    virtual int Add(IEvent *event) = 0;
+  // Add an event object to the loop.
+  virtual int Add(IEvent *event) = 0;
 
-    // Remove an event object from the loop.
-    virtual int Remove(IEvent *event) = 0;
+  // Remove an event object from the loop.
+  virtual int Remove(IEvent *event) = 0;
 
-    // Run the loop.
-    virtual int Run() = 0;
+  // Run the loop.
+  virtual int Run() = 0;
 
-    virtual int Stop() = 0;
+  virtual int Stop() = 0;
 
-    // Create a loop object.
-    static IEventLoop *CreateEventLoop(int &errCode);
+  // Create a loop object.
+  static IEventLoop *CreateEventLoop(int &errCode);
 
 protected:
-    virtual ~IEventLoop() {};
+  virtual ~IEventLoop(){};
 };
-}
+} // namespace DistributedDB
 
 #endif // IEVENT_LOOP_H

@@ -17,18 +17,19 @@
 #define FRAMEWORKS_OPENGL_WRAPPER_EGL_WRAPPER_CONTEXT_H
 
 #include <EGL/egl.h>
-#include "egl_wrapper_object.h"
+
 #include "egl_defs.h"
+#include "egl_wrapper_object.h"
 namespace OHOS {
 class EglWrapperDisplay;
 
 class EglWrapperContext : public EglWrapperObject {
 public:
-    EglWrapperContext(EglWrapperDisplay *disp, EGLContext context,
-        EGLint version = EglWrapperDispatchTable::GLESV1_INDEX);
+    EglWrapperContext(
+        EglWrapperDisplay* disp, EGLContext context, EGLint version = EglWrapperDispatchTable::GLESV1_INDEX);
     void SetCurrentSurface(EGLSurface draw, EGLSurface read);
     EGLSurface GetCurrentSurface(EGLint type) const;
-    static EglWrapperContext *GetWrapperContext(EGLContext ctx);
+    static EglWrapperContext* GetWrapperContext(EGLContext ctx);
     inline EGLContext GetEglContext() const
     {
         return context_;
@@ -37,8 +38,10 @@ public:
     {
         return version_;
     };
+
 protected:
     ~EglWrapperContext() override;
+
 private:
     EGLContext context_;
     EGLSurface read_;

@@ -462,7 +462,6 @@ void JSXComponent::JsOnHover(const JSCallbackInfo& args)
     JSViewAbstract::JsOnHover(args);
 }
 
-
 void JSXComponent::JsOnFocus(const JSCallbackInfo& args)
 {
     auto type = XComponentModel::GetInstance()->GetType();
@@ -526,7 +525,6 @@ void JSXComponent::JsBackgroundImagePosition(const JSCallbackInfo& args)
     JSViewAbstract::JsBackgroundImagePosition(args);
 }
 
-
 void JSXComponent::JsOpacity(const JSCallbackInfo& args)
 {
     auto type = XComponentModel::GetInstance()->GetType();
@@ -560,7 +558,7 @@ void JSXComponent::JsGrayscale(const JSCallbackInfo& args)
     if (type != XComponentType::NODE) {
         return;
     }
-   // JSViewAbstract::JsGrayscale(args);
+    // JSViewAbstract::JsGrayscale(args);
 }
 
 void JSXComponent::JsBrightness(const JSCallbackInfo& args)

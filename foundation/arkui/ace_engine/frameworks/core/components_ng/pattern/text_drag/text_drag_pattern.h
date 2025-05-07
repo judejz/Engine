@@ -212,6 +212,7 @@ public:
     }
 
     Color GetDragBackgroundColor();
+
 protected:
     static TextDragData CalculateTextDragData(RefPtr<TextDragBase>& pattern, RefPtr<FrameNode>& dragNode);
     static RectF GetHandler(const bool isLeftHandler, const std::vector<RectF> boxes, const RectF contentRect,
@@ -232,6 +233,7 @@ protected:
     RefPtr<TextDragOverlayModifier> overlayModifier_;
 
     TextDragData textDragData_;
+
 private:
     float lastLineHeight_ = 0.0f;
     OffsetF contentOffset_;

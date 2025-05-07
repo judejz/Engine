@@ -39,7 +39,8 @@ public:
         return id_;
     }
 
-    inline int32_t GetAceAnimatorExpectedFrameRate() {
+    inline int32_t GetAceAnimatorExpectedFrameRate()
+    {
         return animatorExpectedFrameRate_;
     }
 
@@ -50,6 +51,7 @@ public:
     void SetFrameRate(uint32_t rate);
     uint32_t GetFrameRate() const;
     void SyncFrameRateRange(FrameRateLinkerId id, const FrameRateRange& range, int32_t animatorExpectedFrameRate);
+
 private:
     static FrameRateLinkerId GenerateId();
     FrameRateLinkerId id_ = 0;

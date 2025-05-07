@@ -23,18 +23,18 @@ namespace OHOS {
 namespace Media {
 class MediaCapsNapi {
 public:
-    static napi_value Init(napi_env env, napi_value exports);
+  static napi_value Init(napi_env env, napi_value exports);
 
 private:
-    static napi_value Constructor(napi_env env, napi_callback_info info);
-    static void Destructor(napi_env env, void *nativeObject, void *finalize);
-    static napi_value GetMediaCapability(napi_env env, napi_callback_info info);
-    MediaCapsNapi();
-    ~MediaCapsNapi();
+  static napi_value Constructor(napi_env env, napi_callback_info info);
+  static void Destructor(napi_env env, void *nativeObject, void *finalize);
+  static napi_value GetMediaCapability(napi_env env, napi_callback_info info);
+  MediaCapsNapi();
+  ~MediaCapsNapi();
 
-    static thread_local napi_ref constructor_;
-    napi_env env_ = nullptr;
-    napi_ref wrap_ = nullptr;
+  static thread_local napi_ref constructor_;
+  napi_env env_ = nullptr;
+  napi_ref wrap_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

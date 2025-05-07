@@ -14,6 +14,7 @@
  */
 
 #include "adapter/ios/capability/vibrator/vibrator_proxy_impl.h"
+
 #include "adapter/ios/capability/vibrator/vibrator_impl.h"
 
 namespace OHOS::Ace::Platform {

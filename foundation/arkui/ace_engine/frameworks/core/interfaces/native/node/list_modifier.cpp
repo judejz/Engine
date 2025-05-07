@@ -298,7 +298,7 @@ void ListSetDivider(NodeHandle node, uint32_t color, const double* values, const
     if (length != DEFAULT_DIVIDER_VALUES_COUNT) {
         return;
     }
-    
+
     V2::ItemDivider divider;
     divider.color = Color(color);
     divider.strokeWidth =
@@ -364,9 +364,9 @@ ArkUIListModifierAPI GetListModifier()
         ResetCachedCount, SetEnableScrollInteraction, ResetEnableScrollInteraction, SetSticky, ResetSticky,
         SetListEdgeEffect, ResetListEdgeEffect, SetListDirection, ResetListDirection, SetListFriction,
         ResetListFriction, SetListNestedScroll, ResetListNestedScroll, SetListScrollBar, ResetListScrollBar,
-        SetAlignListItem, ResetAlignListItem, SetScrollSnapAlign, ResetScrollSnapAlign,
-        SetContentStartOffset, ResetContentStartOffset, SetContentEndOffset, ResetContentEndOffset,
-        ListSetDivider, ListResetDivider, SetChainAnimationOptions, ResetChainAnimationOptions };
+        SetAlignListItem, ResetAlignListItem, SetScrollSnapAlign, ResetScrollSnapAlign, SetContentStartOffset,
+        ResetContentStartOffset, SetContentEndOffset, ResetContentEndOffset, ListSetDivider, ListResetDivider,
+        SetChainAnimationOptions, ResetChainAnimationOptions };
     return modifier;
 }
 } // namespace OHOS::Ace::NG

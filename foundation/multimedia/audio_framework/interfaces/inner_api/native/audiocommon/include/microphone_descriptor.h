@@ -15,35 +15,37 @@
 #ifndef MICROPHONE_DESCRIPTOR_H
 #define MICROPHONE_DESCRIPTOR_H
 
-#include <parcel.h>
 #include "audio_device_info.h"
 #include "audio_info.h"
+#include <parcel.h>
 
 namespace OHOS {
 namespace AudioStandard {
 class MicrophoneDescriptor;
 class MicrophoneDescriptor : public Parcelable {
-    friend class AudioSystemManager;
+  friend class AudioSystemManager;
+
 public:
-    int32_t micId_;
-    DeviceType deviceType_;
-    int32_t groupId_;
-    int32_t sensitivity_;
-    Vector3D position_  = {};
-    Vector3D orientation_  = {};
+  int32_t micId_;
+  DeviceType deviceType_;
+  int32_t groupId_;
+  int32_t sensitivity_;
+  Vector3D position_ = {};
+  Vector3D orientation_ = {};
 
-    MicrophoneDescriptor();
-    MicrophoneDescriptor(int32_t id, DeviceType type);
-    MicrophoneDescriptor(const MicrophoneDescriptor &micDescriptor);
-    MicrophoneDescriptor(const sptr<MicrophoneDescriptor> &micDescriptor);
-    MicrophoneDescriptor(int32_t id, DeviceType type, int32_t groupId, int32_t sensitivity);
-    virtual ~MicrophoneDescriptor();
+  MicrophoneDescriptor();
+  MicrophoneDescriptor(int32_t id, DeviceType type);
+  MicrophoneDescriptor(const MicrophoneDescriptor &micDescriptor);
+  MicrophoneDescriptor(const sptr<MicrophoneDescriptor> &micDescriptor);
+  MicrophoneDescriptor(int32_t id, DeviceType type, int32_t groupId,
+                       int32_t sensitivity);
+  virtual ~MicrophoneDescriptor();
 
-    bool Marshalling(Parcel &parcel) const override;
-    static sptr<MicrophoneDescriptor> Unmarshalling(Parcel &in);
+  bool Marshalling(Parcel &parcel) const override;
+  static sptr<MicrophoneDescriptor> Unmarshalling(Parcel &in);
 
-    void SetMicPositionInfo(const Vector3D &pos);
-    void SetMicOrientationInfo(const Vector3D &orientation);
+  void SetMicPositionInfo(const Vector3D &pos);
+  void SetMicOrientationInfo(const Vector3D &orientation);
 };
 } // namespace AudioStandard
 } // namespace OHOS

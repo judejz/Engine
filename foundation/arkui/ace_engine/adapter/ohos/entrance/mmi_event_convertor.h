@@ -16,9 +16,9 @@
 #ifndef FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_MMI_EVENT_CONVERTOR_H
 
+#include "input_manager.h"
 #include "key_event.h"
 #include "pointer_event.h"
-#include "input_manager.h"
 
 #include "base/geometry/ng/offset_t.h"
 #include "base/geometry/ng/vector.h"
@@ -27,8 +27,8 @@
 #include "core/event/axis_event.h"
 #include "core/event/key_event.h"
 #include "core/event/mouse_event.h"
-#include "core/event/touch_event.h"
 #include "core/event/pointer_event.h"
+#include "core/event/touch_event.h"
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -80,8 +80,8 @@ void CalculatePointerEvent(const NG::OffsetF& offsetF, const std::shared_ptr<MMI
 void CalculateWindowCoordinate(const NG::OffsetF& offsetF, const std::shared_ptr<MMI::PointerEvent>& point,
     const NG::VectorF& scale, const int32_t udegree = 0);
 
-void ConvertMouseEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-    MouseEvent& events, bool isScenceBoardWindow);
+void ConvertMouseEvent(
+    const std::shared_ptr<MMI::PointerEvent>& pointerEvent, MouseEvent& events, bool isScenceBoardWindow);
 
 void ConvertAxisEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent, AxisEvent& event);
 

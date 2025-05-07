@@ -26,28 +26,28 @@ namespace OHOS {
 namespace MMI {
 class VirtualDevice {
 public:
-    VirtualDevice(const char *deviceName, uint16_t productId);
-    DISALLOW_COPY_AND_MOVE(VirtualDevice);
-    virtual ~VirtualDevice();
-    bool EmitEvent(uint16_t type, uint16_t code, uint32_t value) const;
-    bool SetUp();
+  VirtualDevice(const char *deviceName, uint16_t productId);
+  DISALLOW_COPY_AND_MOVE(VirtualDevice);
+  virtual ~VirtualDevice();
+  bool EmitEvent(uint16_t type, uint16_t code, uint32_t value) const;
+  bool SetUp();
 
 private:
-    bool SetUpExt();
+  bool SetUpExt();
 
 protected:
-    virtual const std::vector<uint32_t>& GetEventTypes() const;
-    virtual const std::vector<uint32_t>& GetKeys() const;
-    virtual const std::vector<uint32_t>& GetProperties() const;
-    virtual const std::vector<uint32_t>& GetAbs() const;
-    virtual const std::vector<uint32_t>& GetRelBits() const;
-    int32_t fd_ { -1 };
-    const char * const deviceName_;
-    const uint16_t busType_;
-    const uint16_t vendorId_;
-    const uint16_t productId_;
-    const uint16_t version_;
-    uinput_user_dev dev_ {};
+  virtual const std::vector<uint32_t> &GetEventTypes() const;
+  virtual const std::vector<uint32_t> &GetKeys() const;
+  virtual const std::vector<uint32_t> &GetProperties() const;
+  virtual const std::vector<uint32_t> &GetAbs() const;
+  virtual const std::vector<uint32_t> &GetRelBits() const;
+  int32_t fd_{-1};
+  const char *const deviceName_;
+  const uint16_t busType_;
+  const uint16_t vendorId_;
+  const uint16_t productId_;
+  const uint16_t version_;
+  uinput_user_dev dev_{};
 };
 } // namespace MMI
 } // namespace OHOS

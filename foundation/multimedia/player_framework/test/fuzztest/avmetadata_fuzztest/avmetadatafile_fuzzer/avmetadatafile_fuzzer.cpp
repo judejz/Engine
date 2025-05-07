@@ -13,13 +13,13 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include "aw_common.h"
-#include "string_ex.h"
-#include "media_errors.h"
-#include "directory_ex.h"
-#include "window_option.h"
 #include "avmetadatafile_fuzzer.h"
+#include "aw_common.h"
+#include "directory_ex.h"
+#include "media_errors.h"
+#include "string_ex.h"
+#include "window_option.h"
+#include <iostream>
 
 using namespace std;
 using namespace OHOS;
@@ -28,66 +28,62 @@ using namespace PlayerTestParam;
 
 namespace OHOS {
 namespace Media {
-AVMetadataFileFuzzer::AVMetadataFileFuzzer()
-{
-}
+AVMetadataFileFuzzer::AVMetadataFileFuzzer() {}
 
-AVMetadataFileFuzzer::~AVMetadataFileFuzzer()
-{
-}
+AVMetadataFileFuzzer::~AVMetadataFileFuzzer() {}
 
-bool AVMetadataFileFuzzer::FuzzAVMetadataFile(uint8_t *data, size_t size)
-{
-    std::shared_ptr<AVMetadataHelper> avmetadata = OHOS::Media::AVMetadataHelperFactory::CreateAVMetadataHelper();
-    if (avmetadata == nullptr) {
-        return false;
-    }
+bool AVMetadataFileFuzzer::FuzzAVMetadataFile(uint8_t *data, size_t size) {
+  std::shared_ptr<AVMetadataHelper> avmetadata =
+      OHOS::Media::AVMetadataHelperFactory::CreateAVMetadataHelper();
+  if (avmetadata == nullptr) {
+    return false;
+  }
 
-    const string path = "/data/test/media/fuzztest.mp4";
+  const string path = "/data/test/media/fuzztest.mp4";
 
-    int32_t retWritefile = WriteDataToFile(path, data, size);
-    if (retWritefile != 0) {
-        avmetadata->Release();
-        return false;
-    }
+  int32_t retWritefile = WriteDataToFile(path, data, size);
+  if (retWritefile != 0) {
+    avmetadata->Release();
+    return false;
+  }
 
-    int32_t retMetadatasetsource = MetaDataSetSource(path, avmetadata);
-    if (retMetadatasetsource != 0) {
-        avmetadata->Release();
-        return true;
-    }
-
-    std::unordered_map<int32_t, std::string> retresolve = avmetadata->ResolveMetadata();
-    if (retresolve.empty()) {
-        avmetadata->Release();
-        return true;
-    }
-
-    std::shared_ptr<AVSharedMemory> retFetchartpicture = avmetadata->FetchArtPicture();
-    if (retFetchartpicture == nullptr) {
-        avmetadata->Release();
-        return true;
-    }
-    
+  int32_t retMetadatasetsource = MetaDataSetSource(path, avmetadata);
+  if (retMetadatasetsource != 0) {
     avmetadata->Release();
     return true;
-}
-}
+  }
 
-bool FuzzTestavMetadataFile(uint8_t *data, size_t size)
-{
-    if (data == nullptr) {
-        return 0;
-    }
-    AVMetadataFileFuzzer metadata;
-    return metadata.FuzzAVMetadataFile(data, size);
+  std::unordered_map<int32_t, std::string> retresolve =
+      avmetadata->ResolveMetadata();
+  if (retresolve.empty()) {
+    avmetadata->Release();
+    return true;
+  }
+
+  std::shared_ptr<AVSharedMemory> retFetchartpicture =
+      avmetadata->FetchArtPicture();
+  if (retFetchartpicture == nullptr) {
+    avmetadata->Release();
+    return true;
+  }
+
+  avmetadata->Release();
+  return true;
 }
+} // namespace Media
+
+bool FuzzTestavMetadataFile(uint8_t *data, size_t size) {
+  if (data == nullptr) {
+    return 0;
+  }
+  AVMetadataFileFuzzer metadata;
+  return metadata.FuzzAVMetadataFile(data, size);
 }
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
-{
-    /* Run your code on data */
-    OHOS::FuzzTestavMetadataFile(data, size);
-    return 0;
+extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size) {
+  /* Run your code on data */
+  OHOS::FuzzTestavMetadataFile(data, size);
+  return 0;
 }

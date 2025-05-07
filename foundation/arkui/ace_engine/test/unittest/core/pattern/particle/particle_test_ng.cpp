@@ -171,13 +171,13 @@ HWTEST_F(ParticleTestNg, ParticleTest003, TestSize.Level1)
     pattern->ToJsonValue(jsonValue, testFilter);
     pattern->UpdateDisturbance(disturbanceVector);
     pattern->updateEmitterPosition(emitterVector);
-    EXPECT_EQ(pattern->GetDisturbance().size(), 2); // 2 is the size of disturbance_
+    EXPECT_EQ(pattern->GetDisturbance().size(), 2);     // 2 is the size of disturbance_
     EXPECT_EQ(pattern->GetEmitterProperty().size(), 2); // 2 is the size of emitterProperty_
     pattern->ToJsonValue(jsonValue, testFilter);
     pattern->UpdateDisturbance(disturbanceVector);
     pattern->updateEmitterPosition(emitterVector);
     pattern->UpdateDisturbance(newDisturbanceVector);
-    EXPECT_EQ(pattern->GetDisturbance().size(), 2); // 2 is the size of disturbance_
+    EXPECT_EQ(pattern->GetDisturbance().size(), 2);     // 2 is the size of disturbance_
     EXPECT_EQ(pattern->GetEmitterProperty().size(), 2); // 2 is the size of emitterProperty_
 }
 } // namespace OHOS::Ace::NG

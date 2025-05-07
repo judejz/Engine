@@ -41,4 +41,4 @@ ArkUINativeModuleValue StackBridge::ResetAlignContent(ArkUIRuntimeCallInfo* runt
     GetArkUINodeModifiers()->getStackModifier()->resetAlignContent(nativeNode);
     return panda::JSValueRef::Undefined(vm);
 }
-}
+} // namespace OHOS::Ace::NG

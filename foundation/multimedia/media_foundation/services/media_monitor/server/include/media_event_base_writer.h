@@ -24,37 +24,36 @@ namespace MediaMonitor {
 
 class MediaEventBaseWriter {
 public:
-    static MediaEventBaseWriter& GetMediaEventBaseWriter()
-    {
-        static MediaEventBaseWriter mediaEventBaseWriter;
-        return mediaEventBaseWriter;
-    }
+  static MediaEventBaseWriter &GetMediaEventBaseWriter() {
+    static MediaEventBaseWriter mediaEventBaseWriter;
+    return mediaEventBaseWriter;
+  }
 
-    MediaEventBaseWriter() = default;
-    ~MediaEventBaseWriter() = default;
+  MediaEventBaseWriter() = default;
+  ~MediaEventBaseWriter() = default;
 
-    void WriteLoadConfigError(std::shared_ptr<EventBean> &bean);
-    void WriteLoadEffectEngineError(std::shared_ptr<EventBean> &bean);
-    void WriteAudioStartupError(std::shared_ptr<EventBean> &bean);
-    void WriteStreamExhastedError(std::shared_ptr<EventBean> &bean);
-    void WriteStreamCreateError(std::shared_ptr<EventBean> &bean);
-    void WriteBackgoundSilentPlayback(std::shared_ptr<EventBean> &bean);
-    void WriteBGSilentPlayback(std::shared_ptr<EventBean> &bean);
-    void WriteUnderrunStatistic(std::shared_ptr<EventBean> &bean);
-    void WriteHeasetChange(std::shared_ptr<EventBean> &bean);
-    void WriteVolumeChange(std::shared_ptr<EventBean> &bean);
-    void WriteStreamChange(std::shared_ptr<EventBean> &bean);
-    void WriteDeviceChange(std::shared_ptr<EventBean> &bean);
-    void WriteSetForceDevice(std::shared_ptr<EventBean> &bean);
-    void WriteDeviceStatistic(std::shared_ptr<EventBean> &bean);
-    void WriteStreamStatistic(std::shared_ptr<EventBean> &bean);
-    void WriteBtUsageStatistic(std::shared_ptr<EventBean> &bean);
-    void WriteAudioPipeChange(std::shared_ptr<EventBean> &bean);
-    void WriteAudioRouteChange(std::shared_ptr<EventBean> &bean);
-    void WriteFocusMigrate(std::shared_ptr<EventBean> &bean);
-    void WriteMutedCapture(std::shared_ptr<EventBean> &bean);
-    void WritePlaybackVolume(std::shared_ptr<EventBean> &bean);
-    void WriteStreamPropertyStatistic(std::shared_ptr<EventBean> &bean);
+  void WriteLoadConfigError(std::shared_ptr<EventBean> &bean);
+  void WriteLoadEffectEngineError(std::shared_ptr<EventBean> &bean);
+  void WriteAudioStartupError(std::shared_ptr<EventBean> &bean);
+  void WriteStreamExhastedError(std::shared_ptr<EventBean> &bean);
+  void WriteStreamCreateError(std::shared_ptr<EventBean> &bean);
+  void WriteBackgoundSilentPlayback(std::shared_ptr<EventBean> &bean);
+  void WriteBGSilentPlayback(std::shared_ptr<EventBean> &bean);
+  void WriteUnderrunStatistic(std::shared_ptr<EventBean> &bean);
+  void WriteHeasetChange(std::shared_ptr<EventBean> &bean);
+  void WriteVolumeChange(std::shared_ptr<EventBean> &bean);
+  void WriteStreamChange(std::shared_ptr<EventBean> &bean);
+  void WriteDeviceChange(std::shared_ptr<EventBean> &bean);
+  void WriteSetForceDevice(std::shared_ptr<EventBean> &bean);
+  void WriteDeviceStatistic(std::shared_ptr<EventBean> &bean);
+  void WriteStreamStatistic(std::shared_ptr<EventBean> &bean);
+  void WriteBtUsageStatistic(std::shared_ptr<EventBean> &bean);
+  void WriteAudioPipeChange(std::shared_ptr<EventBean> &bean);
+  void WriteAudioRouteChange(std::shared_ptr<EventBean> &bean);
+  void WriteFocusMigrate(std::shared_ptr<EventBean> &bean);
+  void WriteMutedCapture(std::shared_ptr<EventBean> &bean);
+  void WritePlaybackVolume(std::shared_ptr<EventBean> &bean);
+  void WriteStreamPropertyStatistic(std::shared_ptr<EventBean> &bean);
 };
 
 } // namespace MediaMonitor

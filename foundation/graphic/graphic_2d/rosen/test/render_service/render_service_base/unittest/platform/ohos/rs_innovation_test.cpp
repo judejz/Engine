@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
+#include <dlfcn.h>
 #include <gtest/gtest.h>
+#include <parameters.h>
 
 #include "platform/common/rs_innovation.h"
-#include <dlfcn.h>
-#include <parameters.h>
 
 using namespace testing;
 using namespace testing::ext;
@@ -45,7 +45,7 @@ void RSInnovationTest::TearDown() {}
  */
 HWTEST_F(RSInnovationTest, CloseInnovationSoTest, TestSize.Level1)
 {
-    RSInnovation::OpenInnovationSo(); 
+    RSInnovation::OpenInnovationSo();
     RSInnovation::CloseInnovationSo();
     ASSERT_EQ(RSInnovation::innovationHandle, NULL);
     int value = 1;

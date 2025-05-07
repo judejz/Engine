@@ -25,8 +25,7 @@ namespace OHOS {
 namespace Rosen {
 RSApplicationAgentProxy::RSApplicationAgentProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IApplicationAgent>(impl)
-{
-}
+{}
 
 void RSApplicationAgentProxy::OnTransaction(std::shared_ptr<RSTransactionData> transactionData)
 {

@@ -15,14 +15,14 @@
 
 #ifndef HISTREAMER_PIPELINE_CORE_FILTER_H
 #define HISTREAMER_PIPELINE_CORE_FILTER_H
-#include <functional>
-#include <list>
-#include <memory>
 #include "foundation/cpp_ext/type_traits_ext.h"
 #include "pipeline/core/error_code.h"
 #include "pipeline/core/event.h"
 #include "pipeline/core/i_media_sync_center.h"
 #include "pipeline/core/port.h"
+#include <functional>
+#include <list>
+#include <memory>
 
 namespace OHOS {
 namespace Media {
@@ -36,20 +36,21 @@ using POutPort = std::shared_ptr<OutPort>;
 using PairPort = std::pair<std::string, std::string>;
 
 enum class FilterState {
-    CREATED,     // Filter created
-    INITIALIZED, // Init called
-    PREPARING,   // Prepare called
-    READY,       // Ready Event reported
-    RUNNING,     // Start called
-    PAUSED,      // Pause called
+  CREATED,     // Filter created
+  INITIALIZED, // Init called
+  PREPARING,   // Prepare called
+  READY,       // Ready Event reported
+  RUNNING,     // Start called
+  PAUSED,      // Pause called
 };
 
 enum class FilterCallbackType { PORT_ADDED, PORT_REMOVE };
 
 class FilterCallback {
 public:
-    virtual ~FilterCallback() = default;
-    virtual ErrorCode OnCallback(const FilterCallbackType& type, Filter* filter, const Plugin::Any& parameter) = 0;
+  virtual ~FilterCallback() = default;
+  virtual ErrorCode OnCallback(const FilterCallbackType &type, Filter *filter,
+                               const Plugin::Any &parameter) = 0;
 };
 // EventReceiver:
 //   1. Port使用此接口传递事件给Filter
@@ -57,73 +58,78 @@ public:
 //   3. Sub Filter使用此接口传递事件给 Parent Filter
 class EventReceiver {
 public:
-    virtual ~EventReceiver() = default;
-    virtual void OnEvent(const Event& event) = 0;
+  virtual ~EventReceiver() = default;
+  virtual void OnEvent(const Event &event) = 0;
 };
 
 // InfoTransfer:
 //   Port使用此接口从Filter获取信息 或 传递信息给Filter
 class InfoTransfer : public EventReceiver {
 public:
-    virtual const std::string& GetName() = 0;
-    virtual std::vector<WorkMode> GetWorkModes() = 0; // OutPort调用
+  virtual const std::string &GetName() = 0;
+  virtual std::vector<WorkMode> GetWorkModes() = 0; // OutPort调用
 
-    // InPort调用此接口确定是否要继续往后协商
-    virtual bool Negotiate(const std::string& inPort,
-                           const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                           Plugin::Capability& negotiatedCap,
-                           const Plugin::Meta& upstreamParams,
-                           Plugin::Meta& downstreamParams)
-    {
-        return false;
-    }
+  // InPort调用此接口确定是否要继续往后协商
+  virtual bool
+  Negotiate(const std::string &inPort,
+            const std::shared_ptr<const Plugin::Capability> &upstreamCap,
+            Plugin::Capability &negotiatedCap,
+            const Plugin::Meta &upstreamParams,
+            Plugin::Meta &downstreamParams) {
+    return false;
+  }
 
-    virtual bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                           Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
-    {
-        return false;
-    }
+  virtual bool
+  Configure(const std::string &inPort,
+            const std::shared_ptr<const Plugin::Meta> &upstreamMeta,
+            Plugin::Meta &upstreamParams, Plugin::Meta &downstreamParams) {
+    return false;
+  }
 
-    /**
-     * push data to this filter
-     *
-     * @param inPort in port
-     * @param buffer in buffer
-     * @param offset means the offset from the start of the stream between Filter.Start and Filter.Stop. -1 means ignore
-     * this parameter.
-     * @return
-     */
-    virtual ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) = 0; // InPort调用
-    virtual ErrorCode PullData(const std::string& outPort, uint64_t offset, size_t size,
-                               AVBufferPtr& data) = 0; // OutPort调用
-    virtual const EventReceiver* GetOwnerPipeline() const = 0;
+  /**
+   * push data to this filter
+   *
+   * @param inPort in port
+   * @param buffer in buffer
+   * @param offset means the offset from the start of the stream between
+   * Filter.Start and Filter.Stop. -1 means ignore this parameter.
+   * @return
+   */
+  virtual ErrorCode PushData(const std::string &inPort,
+                             const AVBufferPtr &buffer,
+                             int64_t offset) = 0; // InPort调用
+  virtual ErrorCode PullData(const std::string &outPort, uint64_t offset,
+                             size_t size,
+                             AVBufferPtr &data) = 0; // OutPort调用
+  virtual const EventReceiver *GetOwnerPipeline() const = 0;
 };
 
 class Filter : public InfoTransfer {
 public:
-    ~Filter() override = default;
-    virtual void Init(EventReceiver* receiver, FilterCallback* callback) = 0;
-    virtual PInPort GetInPort(const std::string& name) = 0;
-    virtual POutPort GetOutPort(const std::string& name) = 0;
+  ~Filter() override = default;
+  virtual void Init(EventReceiver *receiver, FilterCallback *callback) = 0;
+  virtual PInPort GetInPort(const std::string &name) = 0;
+  virtual POutPort GetOutPort(const std::string &name) = 0;
 
-    virtual ErrorCode Prepare() = 0;
-    virtual ErrorCode Start() = 0;
-    virtual ErrorCode Pause() = 0;
-    virtual ErrorCode Resume() = 0;
-    virtual ErrorCode Stop() = 0;
+  virtual ErrorCode Prepare() = 0;
+  virtual ErrorCode Start() = 0;
+  virtual ErrorCode Pause() = 0;
+  virtual ErrorCode Resume() = 0;
+  virtual ErrorCode Stop() = 0;
 
-    // 清除缓存
-    virtual void FlushStart() = 0;
-    virtual void FlushEnd() = 0;
+  // 清除缓存
+  virtual void FlushStart() = 0;
+  virtual void FlushEnd() = 0;
 
-    // Filter的使用者可以直接调用Filter的SetParameter接口设置参数
-    virtual ErrorCode SetParameter(int32_t key, const Plugin::Any& value) = 0;
-    virtual ErrorCode GetParameter(int32_t key, Plugin::Any& value) = 0;
+  // Filter的使用者可以直接调用Filter的SetParameter接口设置参数
+  virtual ErrorCode SetParameter(int32_t key, const Plugin::Any &value) = 0;
+  virtual ErrorCode GetParameter(int32_t key, Plugin::Any &value) = 0;
 
-    virtual void UnlinkPrevFilters() = 0;
-    virtual std::vector<Filter*> GetNextFilters() = 0;
-    virtual std::vector<Filter*> GetPreFilters() = 0;
-    virtual void SetSyncCenter(std::weak_ptr<IMediaSyncCenter> mediaSyncCenter) = 0;
+  virtual void UnlinkPrevFilters() = 0;
+  virtual std::vector<Filter *> GetNextFilters() = 0;
+  virtual std::vector<Filter *> GetPreFilters() = 0;
+  virtual void
+  SetSyncCenter(std::weak_ptr<IMediaSyncCenter> mediaSyncCenter) = 0;
 };
 } // namespace Pipeline
 } // namespace Media

@@ -13,32 +13,32 @@
  * limitations under the License.
  */
 
+#include <algorithm>
 #include <cassert>
+#include <cinttypes>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
+#include <graphic_common.h>
+#include <iostream>
 #include <limits>
+#include <malloc.h>
+#include <native_window.h>
+#include <new>
+#include <refbase.h>
+#include <scoped_bytrace.h>
+#include <securec.h>
 #include <thread>
 #include <unordered_map>
 #include <vector>
-#include <iostream>
-#include <malloc.h>
-#include <algorithm>
-#include <new>
-#include <securec.h>
-#include <cstring>
-#include <cinttypes>
-#include <refbase.h>
-
+#include <vulkan/vulkan.h>
 #include <vulkan/vulkan_core.h>
 #include <window.h>
-#include <graphic_common.h>
-#include <native_window.h>
-#include <vulkan/vulkan.h>
-#include <scoped_bytrace.h>
-#include "vk_dispatch_table_helper.h"
-#include "vk_layer_dispatch_table.h"
+
 #include "swapchain_layer_log.h"
 #include "sync_fence.h"
+#include "vk_dispatch_table_helper.h"
+#include "vk_layer_dispatch_table.h"
 #if USE_APS_IGAMESERVICE_FUNC
 #include "vulkan_slice_report.h"
 #endif
@@ -75,7 +75,7 @@ constexpr uint32_t MAX_BUFFER_SIZE = SURFACE_MAX_QUEUE_SIZE;
 struct LoaderVkLayerDispatchTable;
 typedef uintptr_t DispatchKey;
 
-template <typename T>
+template<typename T>
 inline DispatchKey GetDispatchKey(const T object)
 {
     return reinterpret_cast<DispatchKey>(*reinterpret_cast<LoaderVkLayerDispatchTable* const*>(object));
@@ -106,7 +106,7 @@ VkLayerDeviceCreateInfo* GetChainInfo(const VkDeviceCreateInfo* pCreateInfo, VkL
     SWLOGE("SwapchainLayer Find VkLayerDeviceCreateInfo Failed");
     return nullptr;
 }
-}  // namespace
+} // namespace
 
 #define VK_LAYER_API_VERSION VK_MAKE_VERSION(1, 1, VK_HEADER_VERSION)
 
@@ -121,15 +121,11 @@ static inline uint32_t ToUint32(uint64_t val)
 namespace SWAPCHAIN {
 std::unordered_map<DispatchKey, LayerData*> g_layerDataMap;
 const VkSurfaceTransformFlagsKHR g_supportedTransforms =
-    VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR |
-    VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR |
-    VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR |
-    VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR |
-    VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR |
-    VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_90_BIT_KHR |
+    VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR | VK_SURFACE_TRANSFORM_ROTATE_90_BIT_KHR |
+    VK_SURFACE_TRANSFORM_ROTATE_180_BIT_KHR | VK_SURFACE_TRANSFORM_ROTATE_270_BIT_KHR |
+    VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_BIT_KHR | VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_90_BIT_KHR |
     VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_180_BIT_KHR |
-    VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_270_BIT_KHR |
-    VK_SURFACE_TRANSFORM_INHERIT_BIT_KHR;
+    VK_SURFACE_TRANSFORM_HORIZONTAL_MIRROR_ROTATE_270_BIT_KHR | VK_SURFACE_TRANSFORM_INHERIT_BIT_KHR;
 
 LayerData* GetLayerDataPtr(DispatchKey dataKey)
 {
@@ -172,14 +168,14 @@ void DebugMessageToUserCallback(VkDebugUtilsMessageSeverityFlagBitsEXT severity,
             if (!(VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT & callback.second.messageType)) {
                 continue;
             }
-            callback.second.pfnUserCallback(severity, VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT,
-                                            &callbackData, callback.second.pUserData);
+            callback.second.pfnUserCallback(
+                severity, VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT, &callbackData, callback.second.pUserData);
         }
     }
 }
 
-VkResult GetExtensionProperties(const uint32_t count, const VkExtensionProperties* layerExtensions,
-                                uint32_t* pCount, VkExtensionProperties* pProperties)
+VkResult GetExtensionProperties(const uint32_t count, const VkExtensionProperties* layerExtensions, uint32_t* pCount,
+    VkExtensionProperties* pProperties)
 {
     if (pProperties == nullptr || layerExtensions == nullptr) {
         *pCount = count;
@@ -187,8 +183,8 @@ VkResult GetExtensionProperties(const uint32_t count, const VkExtensionPropertie
     }
 
     uint32_t copySize = *pCount < count ? *pCount : count;
-    errno_t ret = memcpy_s(pProperties, copySize * sizeof(VkExtensionProperties),
-                           layerExtensions, copySize * sizeof(VkExtensionProperties));
+    errno_t ret = memcpy_s(pProperties, copySize * sizeof(VkExtensionProperties), layerExtensions,
+        copySize * sizeof(VkExtensionProperties));
     if (ret != EOK) {
         return VK_INCOMPLETE;
     }
@@ -200,8 +196,8 @@ VkResult GetExtensionProperties(const uint32_t count, const VkExtensionPropertie
     return VK_SUCCESS;
 }
 
-VkResult GetLayerProperties(const uint32_t count, const VkLayerProperties* layerProperties,
-                            uint32_t* pCount, VkLayerProperties* pProperties)
+VkResult GetLayerProperties(
+    const uint32_t count, const VkLayerProperties* layerProperties, uint32_t* pCount, VkLayerProperties* pProperties)
 {
     if (pProperties == nullptr || layerProperties == nullptr) {
         *pCount = count;
@@ -209,8 +205,8 @@ VkResult GetLayerProperties(const uint32_t count, const VkLayerProperties* layer
     }
 
     uint32_t copySize = *pCount < count ? *pCount : count;
-    errno_t ret = memcpy_s(pProperties, copySize * sizeof(VkLayerProperties),
-                           layerProperties, copySize * sizeof(VkLayerProperties));
+    errno_t ret = memcpy_s(
+        pProperties, copySize * sizeof(VkLayerProperties), layerProperties, copySize * sizeof(VkLayerProperties));
     if (ret != EOK) {
         return VK_INCOMPLETE;
     }
@@ -222,11 +218,10 @@ VkResult GetLayerProperties(const uint32_t count, const VkLayerProperties* layer
     return VK_SUCCESS;
 }
 
-static const VkExtensionProperties g_instanceExtensions[] = {
-    {
-        .extensionName = VK_KHR_SURFACE_EXTENSION_NAME,
-        .specVersion = 25,
-    },
+static const VkExtensionProperties g_instanceExtensions[] = { {
+                                                                  .extensionName = VK_KHR_SURFACE_EXTENSION_NAME,
+                                                                  .specVersion = 25,
+                                                              },
     {
         .extensionName = VK_OHOS_SURFACE_EXTENSION_NAME,
         .specVersion = 1,
@@ -238,19 +233,16 @@ static const VkExtensionProperties g_instanceExtensions[] = {
     {
         .extensionName = VK_KHR_GET_SURFACE_CAPABILITIES_2_EXTENSION_NAME,
         .specVersion = 1,
-    }
-};
+    } };
 
-static const VkExtensionProperties g_deviceExtensions[] = {
-    {
-        .extensionName = VK_KHR_SWAPCHAIN_EXTENSION_NAME,
-        .specVersion = 70,
-    },
+static const VkExtensionProperties g_deviceExtensions[] = { {
+                                                                .extensionName = VK_KHR_SWAPCHAIN_EXTENSION_NAME,
+                                                                .specVersion = 70,
+                                                            },
     {
         .extensionName = VK_EXT_HDR_METADATA_EXTENSION_NAME,
         .specVersion = 2,
-    }
-};
+    } };
 
 constexpr VkLayerProperties swapchainLayer = {
     SWAPCHAIN_SURFACE_NAME,
@@ -266,14 +258,14 @@ struct Surface {
 };
 
 struct Swapchain {
-    Swapchain(Surface &surface, uint32_t numImages, VkPresentModeKHR presentMode,
-        OH_NativeBuffer_TransformType preTransform)
+    Swapchain(
+        Surface& surface, uint32_t numImages, VkPresentModeKHR presentMode, OH_NativeBuffer_TransformType preTransform)
         : surface(surface), numImages(numImages), mailboxMode(presentMode == VK_PRESENT_MODE_MAILBOX_KHR),
-          preTransform(preTransform),
-          shared(presentMode == VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR ||
-                 presentMode == VK_PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR) {}
+          preTransform(preTransform), shared(presentMode == VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR ||
+                                             presentMode == VK_PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR)
+    {}
 
-    Surface &surface;
+    Surface& surface;
     uint32_t numImages;
     bool mailboxMode;
     OH_NativeBuffer_TransformType preTransform;
@@ -290,8 +282,7 @@ struct Swapchain {
 };
 
 VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetDeviceProcAddr(VkDevice device, const char* funcName);
-VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetInstanceProcAddr(VkInstance instance,
-                                                             const char* funcName);
+VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetInstanceProcAddr(VkInstance instance, const char* funcName);
 
 VkSurfaceKHR HandleFromSurface(Surface* surface)
 {
@@ -353,7 +344,7 @@ VKAPI_ATTR void DefaultFree(void*, void* ptr)
     free(ptr);
 }
 
-const VkAllocationCallbacks &GetDefaultAllocator()
+const VkAllocationCallbacks& GetDefaultAllocator()
 {
     static const VkAllocationCallbacks defaultAllocCallbacks = {
         .pUserData = nullptr,
@@ -393,8 +384,8 @@ GraphicColorDataSpace GetColorDataspace(VkColorSpaceKHR colorspace)
         case VK_COLOR_SPACE_HDR10_HLG_EXT:
             return GRAPHIC_BT2020_HLG_FULL;
         case VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT:
-            return static_cast<GraphicColorDataSpace>(GRAPHIC_GAMUT_ADOBE_RGB |
-                                                      GRAPHIC_TRANSFORM_FUNC_LINEAR | GRAPHIC_PRECISION_FULL);
+            return static_cast<GraphicColorDataSpace>(
+                GRAPHIC_GAMUT_ADOBE_RGB | GRAPHIC_TRANSFORM_FUNC_LINEAR | GRAPHIC_PRECISION_FULL);
         case VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT:
             return GRAPHIC_ADOBE_RGB_GAMMA22_FULL;
         default:
@@ -402,7 +393,7 @@ GraphicColorDataSpace GetColorDataspace(VkColorSpaceKHR colorspace)
     }
 }
 
-void SwapchainCloseFd(int &fd)
+void SwapchainCloseFd(int& fd)
 {
     if (fd < 0) {
         return;
@@ -421,19 +412,18 @@ static bool IsFencePending(int fd)
     return syncFence->Wait(0) == -1 && errno == ETIME;
 }
 
-void ReleaseSwapchainImage(VkDevice device, NativeWindow* window, int releaseFence, Swapchain::Image &image,
-                           bool deferIfPending)
+void ReleaseSwapchainImage(
+    VkDevice device, NativeWindow* window, int releaseFence, Swapchain::Image& image, bool deferIfPending)
 {
     ScopedBytrace trace(__func__);
     if (releaseFence != -1 && !image.requested) {
         SWLOGE("%{public}s, can't provide a release fence for non-requested images", __func__);
-        DebugMessageToUserCallback(VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
-            "can't provide a release fence for non-requested images");
+        DebugMessageToUserCallback(
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT, "can't provide a release fence for non-requested images");
         return;
     }
 
-    VkLayerDispatchTable* pDisp =
-        GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
+    VkLayerDispatchTable* pDisp = GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
     if (image.requested) {
         if (releaseFence >= 0) {
             SwapchainCloseFd(image.requestFence);
@@ -534,7 +524,7 @@ VkSurfaceTransformFlagBitsKHR TranslateNativeToVulkanTransformHint(OH_NativeBuff
     }
 }
 
-//Use to compare preTransform to transformHint
+// Use to compare preTransform to transformHint
 OH_NativeBuffer_TransformType TranslateVulkanToNativeTransform(VkSurfaceTransformFlagBitsKHR transform)
 {
     switch (transform) {
@@ -559,7 +549,7 @@ OH_NativeBuffer_TransformType TranslateVulkanToNativeTransform(VkSurfaceTransfor
     }
 }
 
-//After pre-rotation, the window needs to be rotated counterclockwise to the corresponding angle
+// After pre-rotation, the window needs to be rotated counterclockwise to the corresponding angle
 OH_NativeBuffer_TransformType InvertTransformToNative(VkSurfaceTransformFlagBitsKHR transform)
 {
     switch (transform) {
@@ -615,8 +605,8 @@ VKAPI_ATTR VkResult SetWindowBufferGeometry(NativeWindow* window, int width, int
     }
     int err = NativeWindowHandleOpt(window, SET_BUFFER_GEOMETRY, width, height);
     if (err != OHOS::GSERROR_OK) {
-        SWLOGE("NativeWindow Set Buffer Geometry width:%{public}d,height:%{public}d failed: %{public}d",
-            width, height, err);
+        SWLOGE("NativeWindow Set Buffer Geometry width:%{public}d,height:%{public}d failed: %{public}d", width, height,
+            err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
 
@@ -645,18 +635,17 @@ VKAPI_ATTR VkResult SetWindowTransform(NativeWindow* window, const VkSwapchainCr
     }
     if (transformHint != TranslateVulkanToNativeTransform(createInfo->preTransform)) {
         SWLOGE("The App Is Not Doing Pre-rotation, transformHint: %{public}d, preTransform(to native): %{public}d",
-               transformHint, TranslateVulkanToNativeTransform(createInfo->preTransform));
+            transformHint, TranslateVulkanToNativeTransform(createInfo->preTransform));
     }
 
     return VK_SUCCESS;
 }
 
-VKAPI_ATTR VkResult SetWindowBufferUsage(VkDevice device, NativeWindow* window,
-    const VkSwapchainCreateInfoKHR* createInfo)
+VKAPI_ATTR VkResult SetWindowBufferUsage(
+    VkDevice device, NativeWindow* window, const VkSwapchainCreateInfoKHR* createInfo)
 {
     uint64_t grallocUsage = 0;
-    VkLayerDispatchTable* pDisp =
-        GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
+    VkLayerDispatchTable* pDisp = GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
     if (pDisp->GetSwapchainGrallocUsageOHOS != nullptr) {
         VkResult res =
             pDisp->GetSwapchainGrallocUsageOHOS(device, createInfo->imageFormat, createInfo->imageUsage, &grallocUsage);
@@ -664,12 +653,12 @@ VKAPI_ATTR VkResult SetWindowBufferUsage(VkDevice device, NativeWindow* window,
             SWLOGE("GetSwapchainGrallocUsageOHOS failed: %{public}d", res);
             return VK_ERROR_SURFACE_LOST_KHR;
         }
-        SWLOGD("GetSwapchainGrallocUsageOHOS Get grallocUsage %{public}" PRIu64"", grallocUsage);
+        SWLOGD("GetSwapchainGrallocUsageOHOS Get grallocUsage %{public}" PRIu64 "", grallocUsage);
     }
 
     bool userSetVkTransform = createInfo->preTransform != VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR;
-    SWLOGD("User %{public}d Set VkTransform, preTransform is %{public}d",
-        userSetVkTransform, static_cast<int32_t>(createInfo->preTransform));
+    SWLOGD("User %{public}d Set VkTransform, preTransform is %{public}d", userSetVkTransform,
+        static_cast<int32_t>(createInfo->preTransform));
     bool needSetFlgForDSS = false;
     if (!userSetVkTransform) {
         OH_NativeBuffer_TransformType curWindowTransformType = NATIVEBUFFER_ROTATE_NONE;
@@ -689,14 +678,14 @@ VKAPI_ATTR VkResult SetWindowBufferUsage(VkDevice device, NativeWindow* window,
     } else {
         grallocUsage &= ~BUFFER_USAGE_VENDOR_PRI19;
     }
-    SWLOGD("[%{public}d] Set Rotated Flag in Usage: %{public}" PRIu64"", needSetFlgForDSS, grallocUsage);
+    SWLOGD("[%{public}d] Set Rotated Flag in Usage: %{public}" PRIu64 "", needSetFlgForDSS, grallocUsage);
 
     if (createInfo->flags & VK_SWAPCHAIN_CREATE_PROTECTED_BIT_KHR) {
         grallocUsage |= BUFFER_USAGE_PROTECTED;
     }
     int err = NativeWindowHandleOpt(window, SET_USAGE, grallocUsage);
     if (err != OHOS::GSERROR_OK) {
-        SWLOGE("NativeWindow Set Usage %{public}" PRIu64" failed: %{public}d", grallocUsage, err);
+        SWLOGE("NativeWindow Set Usage %{public}" PRIu64 " failed: %{public}d", grallocUsage, err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
     return VK_SUCCESS;
@@ -710,8 +699,8 @@ VKAPI_ATTR VkResult SetWindowScalingMode(NativeWindow* window, OHScalingModeV2 s
     SWLOGD("NativeWindow Set OHScalingMode is [%{public}d]", static_cast<int>(scalingMode));
     int err = OH_NativeWindow_NativeWindowSetScalingModeV2(window, scalingMode);
     if (err != OHOS::GSERROR_OK) {
-        SWLOGE("NativeWindow Set ScalingMode[%{public}d] failed, error: %{public}d",
-            static_cast<int>(scalingMode), err);
+        SWLOGE(
+            "NativeWindow Set ScalingMode[%{public}d] failed, error: %{public}d", static_cast<int>(scalingMode), err);
         return VK_ERROR_SURFACE_LOST_KHR;
     }
 
@@ -725,8 +714,8 @@ VKAPI_ATTR VkResult SetWindowQueueSize(NativeWindow* window, const VkSwapchainCr
     }
     uint32_t numImages = createInfo->minImageCount;
     if (numImages > MAX_BUFFER_SIZE) {
-        SWLOGE("Swapchain init minImageCount[%{public}u] can not be more than maxBufferCount[%{public}u]",
-            numImages, MAX_BUFFER_SIZE);
+        SWLOGE("Swapchain init minImageCount[%{public}u] can not be more than maxBufferCount[%{public}u]", numImages,
+            MAX_BUFFER_SIZE);
         return VK_ERROR_INITIALIZATION_FAILED;
     }
     if (createInfo->presentMode == VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR ||
@@ -750,7 +739,7 @@ VKAPI_ATTR VkResult SetWindowInfo(VkDevice device, const VkSwapchainCreateInfoKH
     GraphicPixelFormat pixelFormat = GetPixelFormat(createInfo->imageFormat);
     SWLOGD("Swapchain translate VkFormat:%{public}d to GraphicPixelFormat:%{public}d",
         static_cast<int>(createInfo->imageFormat), static_cast<int>(pixelFormat));
-    Surface &surface = *SurfaceFromHandle(createInfo->surface);
+    Surface& surface = *SurfaceFromHandle(createInfo->surface);
 
     NativeWindow* window = surface.window;
     // Set PixelFormat
@@ -763,7 +752,7 @@ VKAPI_ATTR VkResult SetWindowInfo(VkDevice device, const VkSwapchainCreateInfoKH
     }
     // Set BufferGeometry
     if (SetWindowBufferGeometry(window, static_cast<int>(createInfo->imageExtent.width),
-        static_cast<int>(createInfo->imageExtent.height)) != VK_SUCCESS) {
+            static_cast<int>(createInfo->imageExtent.height)) != VK_SUCCESS) {
         return VK_ERROR_SURFACE_LOST_KHR;
     }
 
@@ -806,7 +795,7 @@ void InitImageCreateInfo(const VkSwapchainCreateInfoKHR* createInfo, VkImageCrea
     imageCreate->flags = swapchainCreateProtected ? VK_IMAGE_CREATE_PROTECTED_BIT : 0u;
     imageCreate->imageType = VK_IMAGE_TYPE_2D;
     imageCreate->format = createInfo->imageFormat;
-    imageCreate->extent = {0, 0, 1};
+    imageCreate->extent = { 0, 0, 1 };
     imageCreate->mipLevels = 1;
     imageCreate->arrayLayers = 1;
     imageCreate->samples = VK_SAMPLE_COUNT_1_BIT;
@@ -817,13 +806,12 @@ void InitImageCreateInfo(const VkSwapchainCreateInfoKHR* createInfo, VkImageCrea
     imageCreate->pQueueFamilyIndices = createInfo->pQueueFamilyIndices;
 }
 
-VKAPI_ATTR VkResult CreateImages(uint32_t &numImages, Swapchain* swapchain, const VkSwapchainCreateInfoKHR* createInfo,
-    VkImageCreateInfo &imageCreate, VkDevice device)
+VKAPI_ATTR VkResult CreateImages(uint32_t& numImages, Swapchain* swapchain, const VkSwapchainCreateInfoKHR* createInfo,
+    VkImageCreateInfo& imageCreate, VkDevice device)
 {
     ScopedBytrace trace(__func__);
-    VkLayerDispatchTable* pDisp =
-        GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
-    Surface &surface = *SurfaceFromHandle(createInfo->surface);
+    VkLayerDispatchTable* pDisp = GetLayerDataPtr(GetDispatchKey(device))->deviceDispatchTable.get();
+    Surface& surface = *SurfaceFromHandle(createInfo->surface);
     NativeWindow* window = surface.window;
     if (createInfo->oldSwapchain != VK_NULL_HANDLE) {
         SWLOGD("Swapchain Recreate ,clean buffer queue");
@@ -831,7 +819,7 @@ VKAPI_ATTR VkResult CreateImages(uint32_t &numImages, Swapchain* swapchain, cons
     }
     VkResult result = VK_SUCCESS;
     for (uint32_t i = 0; i < numImages; i++) {
-        Swapchain::Image &img = swapchain->images[i];
+        Swapchain::Image& img = swapchain->images[i];
         NativeWindowBuffer* buffer = nullptr;
         int fencefd = -1;
         // if NativeWindowRequestBuffer success, should close fencefd
@@ -844,10 +832,10 @@ VKAPI_ATTR VkResult CreateImages(uint32_t &numImages, Swapchain* swapchain, cons
         img.buffer = buffer;
         img.requested = true;
         img.requestFence = fencefd;
-        imageCreate.extent = VkExtent3D {static_cast<uint32_t>(img.buffer->sfbuffer->GetWidth()),
-                                          static_cast<uint32_t>(img.buffer->sfbuffer->GetHeight()), 1};
+        imageCreate.extent = VkExtent3D { static_cast<uint32_t>(img.buffer->sfbuffer->GetWidth()),
+            static_cast<uint32_t>(img.buffer->sfbuffer->GetHeight()), 1 };
         ((VkNativeBufferOHOS*)(imageCreate.pNext))->handle =
-            reinterpret_cast<struct OHBufferHandle *>(img.buffer->sfbuffer->GetBufferHandle());
+            reinterpret_cast<struct OHBufferHandle*>(img.buffer->sfbuffer->GetBufferHandle());
         result = pDisp->CreateImage(device, &imageCreate, nullptr, &img.image);
         if (result != VK_SUCCESS) {
             SWLOGD("vkCreateImage failed error: %{public}u", result);
@@ -858,7 +846,7 @@ VKAPI_ATTR VkResult CreateImages(uint32_t &numImages, Swapchain* swapchain, cons
 
     SWLOGD("swapchain init shared %{public}d", swapchain->shared);
     for (uint32_t i = 0; i < numImages; i++) {
-        Swapchain::Image &img = swapchain->images[i];
+        Swapchain::Image& img = swapchain->images[i];
         if (img.requested) {
             if (!swapchain->shared) {
                 NativeWindowCancelBuffer(window, img.buffer);
@@ -870,8 +858,8 @@ VKAPI_ATTR VkResult CreateImages(uint32_t &numImages, Swapchain* swapchain, cons
     return result;
 }
 
-static void DestroySwapchainInternal(VkDevice device, VkSwapchainKHR swapchainHandle,
-                                     const VkAllocationCallbacks* allocator)
+static void DestroySwapchainInternal(
+    VkDevice device, VkSwapchainKHR swapchainHandle, const VkAllocationCallbacks* allocator)
 {
     ScopedBytrace trace(__func__);
     Swapchain* swapchain = SwapchainFromHandle(swapchainHandle);
@@ -901,7 +889,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSwapchainKHR(VkDevice device, const VkSwapc
     const VkAllocationCallbacks* allocator, VkSwapchainKHR* swapchainHandle)
 {
     ScopedBytrace trace(__func__);
-    Surface &surface = *SurfaceFromHandle(createInfo->surface);
+    Surface& surface = *SurfaceFromHandle(createInfo->surface);
     if (surface.swapchainHandle != createInfo->oldSwapchain) {
         return VK_ERROR_NATIVE_WINDOW_IN_USE_KHR;
     }
@@ -915,8 +903,8 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateSwapchainKHR(VkDevice device, const VkSwapc
     if (allocator == nullptr) {
         allocator = &GetDefaultAllocator();
     }
-    void* mem = allocator->pfnAllocation(allocator->pUserData, sizeof(Swapchain), alignof(Swapchain),
-        VK_SYSTEM_ALLOCATION_SCOPE_OBJECT);
+    void* mem = allocator->pfnAllocation(
+        allocator->pUserData, sizeof(Swapchain), alignof(Swapchain), VK_SYSTEM_ALLOCATION_SCOPE_OBJECT);
     if (mem == nullptr) {
         return VK_ERROR_OUT_OF_HOST_MEMORY;
     }
@@ -961,7 +949,7 @@ VKAPI_ATTR void VKAPI_CALL DestroySwapchainKHR(
 VKAPI_ATTR VkResult VKAPI_CALL GetSwapchainImagesKHR(
     VkDevice device, VkSwapchainKHR vkSwapchain, uint32_t* count, VkImage* images)
 {
-    const Swapchain &swapchain = *SwapchainFromHandle(vkSwapchain);
+    const Swapchain& swapchain = *SwapchainFromHandle(vkSwapchain);
     if (images == nullptr) {
         *count = swapchain.numImages;
         return VK_SUCCESS;
@@ -980,11 +968,11 @@ VKAPI_ATTR VkResult VKAPI_CALL GetSwapchainImagesKHR(
     return result;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchainHandle,
-    uint64_t timeout, VkSemaphore semaphore, VkFence vkFence, uint32_t* imageIndex)
+VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchainHandle, uint64_t timeout,
+    VkSemaphore semaphore, VkFence vkFence, uint32_t* imageIndex)
 {
     ScopedBytrace trace(__func__);
-    Swapchain &swapchain = *SwapchainFromHandle(swapchainHandle);
+    Swapchain& swapchain = *SwapchainFromHandle(swapchainHandle);
     NativeWindow* nativeWindow = swapchain.surface.window;
     VkResult result = VK_SUCCESS;
 
@@ -995,8 +983,8 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
     LayerData* deviceLayerData = GetLayerDataPtr(GetDispatchKey(device));
     if (swapchain.shared) {
         *imageIndex = 0;
-        return deviceLayerData->deviceDispatchTable->AcquireImageOHOS(device, swapchain.images[*imageIndex].image, -1,
-                                                                      semaphore, vkFence);
+        return deviceLayerData->deviceDispatchTable->AcquireImageOHOS(
+            device, swapchain.images[*imageIndex].image, -1, semaphore, vkFence);
     }
 
     NativeWindowBuffer* nativeWindowBuffer = nullptr;
@@ -1004,8 +992,8 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
     int32_t ret = NativeWindowRequestBuffer(nativeWindow, &nativeWindowBuffer, &fence);
     if (ret != OHOS::GSERROR_OK) {
         SWLOGE("NativeWindow RequestBuffer failed: (%{public}d)", ret);
-        DebugMessageToUserCallback(VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT,
-            ("RequestBuffer failed: " + std::to_string(ret)).c_str());
+        DebugMessageToUserCallback(
+            VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT, ("RequestBuffer failed: " + std::to_string(ret)).c_str());
         return VK_ERROR_SURFACE_LOST_KHR;
     }
 
@@ -1036,8 +1024,8 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
         }
     }
     // in vkAcquireImageOHOS should close fenceDup fd
-    result = deviceLayerData->deviceDispatchTable->AcquireImageOHOS(device, swapchain.images[index].image, fenceDup,
-                                                                    semaphore, vkFence);
+    result = deviceLayerData->deviceDispatchTable->AcquireImageOHOS(
+        device, swapchain.images[index].image, fenceDup, semaphore, vkFence);
     if (result != VK_SUCCESS) {
         if (NativeWindowCancelBuffer(nativeWindow, nativeWindowBuffer) != OHOS::GSERROR_OK) {
             SWLOGE("NativeWindowCancelBuffer failed: (%{public}d)", ret);
@@ -1053,8 +1041,8 @@ VKAPI_ATTR VkResult VKAPI_CALL AcquireNextImageKHR(VkDevice device, VkSwapchainK
 }
 
 VKAPI_ATTR
-VkResult GetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice,
-    VkSurfaceKHR surface, uint32_t* pRectCount, VkRect2D* pRects)
+VkResult GetPhysicalDevicePresentRectanglesKHR(
+    VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t* pRectCount, VkRect2D* pRects)
 {
     if (pRects == nullptr) {
         *pRectCount = 1;
@@ -1076,15 +1064,15 @@ VkResult GetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice,
     }
     pRects[0].offset.x = 0;
     pRects[0].offset.y = 0;
-    pRects[0].extent = VkExtent2D{static_cast<uint32_t>(width), static_cast<uint32_t>(height)};
+    pRects[0].extent = VkExtent2D { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
     return VK_SUCCESS;
 }
 
 VKAPI_ATTR
 VkResult AcquireNextImage2KHR(VkDevice device, const VkAcquireNextImageInfoKHR* pAcquireInfo, uint32_t* pImageIndex)
 {
-    return AcquireNextImageKHR(device, pAcquireInfo->swapchain, pAcquireInfo->timeout,
-                               pAcquireInfo->semaphore, pAcquireInfo->fence, pImageIndex);
+    return AcquireNextImageKHR(device, pAcquireInfo->swapchain, pAcquireInfo->timeout, pAcquireInfo->semaphore,
+        pAcquireInfo->fence, pImageIndex);
 }
 
 const VkPresentRegionKHR* GetPresentRegions(const VkPresentInfoKHR* presentInfo)
@@ -1108,8 +1096,7 @@ const VkPresentRegionKHR* GetPresentRegions(const VkPresentInfoKHR* presentInfo)
     }
 }
 
-VkResult ReleaseImage(VkQueue queue, const VkPresentInfoKHR* presentInfo,
-    Swapchain::Image &img, int32_t &fence)
+VkResult ReleaseImage(VkQueue queue, const VkPresentInfoKHR* presentInfo, Swapchain::Image& img, int32_t& fence)
 {
     ScopedBytrace trace(__func__);
     LayerData* deviceLayerData = GetLayerDataPtr(GetDispatchKey(queue));
@@ -1125,11 +1112,8 @@ VkResult ReleaseImage(VkQueue queue, const VkPresentInfoKHR* presentInfo,
 struct Region::Rect* GetRegionRect(
     const VkAllocationCallbacks* defaultAllocator, struct Region::Rect** rects, int32_t rectangleCount)
 {
-    return static_cast<struct Region::Rect*>(
-                defaultAllocator->pfnReallocation(
-                    defaultAllocator->pUserData, *rects,
-                    sizeof(Region::Rect) *rectangleCount,
-                    alignof(Region::Rect), VK_SYSTEM_ALLOCATION_SCOPE_COMMAND));
+    return static_cast<struct Region::Rect*>(defaultAllocator->pfnReallocation(defaultAllocator->pUserData, *rects,
+        sizeof(Region::Rect) * rectangleCount, alignof(Region::Rect), VK_SYSTEM_ALLOCATION_SCOPE_COMMAND));
 }
 
 void InitRegionRect(const VkRectLayerKHR* layer, struct Region::Rect* rect, int32_t bufferHeight)
@@ -1141,8 +1125,8 @@ void InitRegionRect(const VkRectLayerKHR* layer, struct Region::Rect* rect, int3
     rect->h = layer->extent.height;
 }
 
-VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rects,
-    Swapchain &swapchain, Swapchain::Image &img, int32_t fence)
+VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rects, Swapchain& swapchain,
+    Swapchain::Image& img, int32_t fence)
 {
     ScopedBytrace trace(__func__);
     const VkAllocationCallbacks* defaultAllocator = &GetDefaultAllocator();
@@ -1205,8 +1189,7 @@ VkResult FlushBuffer(const VkPresentRegionKHR* region, struct Region::Rect* rect
     return scResult;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL QueuePresentKHR(
-    VkQueue queue, const VkPresentInfoKHR* presentInfo)
+VKAPI_ATTR VkResult VKAPI_CALL QueuePresentKHR(VkQueue queue, const VkPresentInfoKHR* presentInfo)
 {
     ScopedBytrace trace(__func__);
     VkResult ret = VK_SUCCESS;
@@ -1218,8 +1201,8 @@ VKAPI_ATTR VkResult VKAPI_CALL QueuePresentKHR(
     VkDevice device = deviceLayerData->device;
 
     for (uint32_t i = 0; i < presentInfo->swapchainCount; i++) {
-        Swapchain &swapchain = *(reinterpret_cast<Swapchain*>(presentInfo->pSwapchains[i]));
-        Swapchain::Image &img = swapchain.images[presentInfo->pImageIndices[i]];
+        Swapchain& swapchain = *(reinterpret_cast<Swapchain*>(presentInfo->pSwapchains[i]));
+        Swapchain::Image& img = swapchain.images[presentInfo->pImageIndices[i]];
         const VkPresentRegionKHR* region = (regions != nullptr) ? &regions[i] : nullptr;
         int32_t fence = -1;
         ret = ReleaseImage(queue, presentInfo, img, fence);
@@ -1255,8 +1238,8 @@ VKAPI_ATTR VkResult GetDeviceGroupPresentCapabilitiesKHR(
         return VK_ERROR_OUT_OF_HOST_MEMORY;
     }
 
-    memset_s(pDeviceGroupPresentCapabilities->presentMask,
-        sizeof(pDeviceGroupPresentCapabilities->presentMask), 0, sizeof(pDeviceGroupPresentCapabilities->presentMask));
+    memset_s(pDeviceGroupPresentCapabilities->presentMask, sizeof(pDeviceGroupPresentCapabilities->presentMask), 0,
+        sizeof(pDeviceGroupPresentCapabilities->presentMask));
     pDeviceGroupPresentCapabilities->presentMask[0] = 1u;
     pDeviceGroupPresentCapabilities->modes = VK_DEVICE_GROUP_PRESENT_MODE_LOCAL_BIT_KHR;
 
@@ -1277,16 +1260,15 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceSupportKHR(
     return VK_SUCCESS;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL CreateSurfaceOHOS(VkInstance instance,
-    const VkSurfaceCreateInfoOHOS* pCreateInfo,
+VKAPI_ATTR VkResult VKAPI_CALL CreateSurfaceOHOS(VkInstance instance, const VkSurfaceCreateInfoOHOS* pCreateInfo,
     const VkAllocationCallbacks* allocator, VkSurfaceKHR* outSurface)
 {
     ScopedBytrace trace(__func__);
     if (allocator == nullptr) {
         allocator = &GetDefaultAllocator();
     }
-    void* mem = allocator->pfnAllocation(allocator->pUserData, sizeof(Surface), alignof(Surface),
-                                         VK_SYSTEM_ALLOCATION_SCOPE_OBJECT);
+    void* mem = allocator->pfnAllocation(
+        allocator->pUserData, sizeof(Surface), alignof(Surface), VK_SYSTEM_ALLOCATION_SCOPE_OBJECT);
     if (mem == nullptr) {
         return VK_ERROR_OUT_OF_HOST_MEMORY;
     }
@@ -1349,9 +1331,9 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilitiesKHR(
 
     capabilities->minImageCount = std::min(defaultQueueSize, MIN_BUFFER_SIZE);
     capabilities->maxImageCount = std::max(defaultQueueSize, MAX_BUFFER_SIZE);
-    capabilities->currentExtent = VkExtent2D {static_cast<uint32_t>(width), static_cast<uint32_t>(height)};
-    capabilities->minImageExtent = VkExtent2D {1, 1};
-    capabilities->maxImageExtent = VkExtent2D {4096, 4096};
+    capabilities->currentExtent = VkExtent2D { static_cast<uint32_t>(width), static_cast<uint32_t>(height) };
+    capabilities->minImageExtent = VkExtent2D { 1, 1 };
+    capabilities->maxImageExtent = VkExtent2D { 4096, 4096 };
     capabilities->maxImageArrayLayers = 1;
     capabilities->supportedTransforms = g_supportedTransforms;
     capabilities->currentTransform = TranslateNativeToVulkanTransformHint(transformHint);
@@ -1362,7 +1344,6 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilitiesKHR(
     return VK_SUCCESS;
 }
 
-
 /*
     VK_EXT_hdr_metadata
 */
@@ -1372,26 +1353,24 @@ VKAPI_ATTR void VKAPI_CALL SetHdrMetadataEXT(
     SWLOGE("NativeWindow Not Support Set HdrMetaData[TODO]");
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilities2KHR(
-    VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
-    VkSurfaceCapabilities2KHR* pSurfaceCapabilities)
+VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceCapabilities2KHR(VkPhysicalDevice physicalDevice,
+    const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo, VkSurfaceCapabilities2KHR* pSurfaceCapabilities)
 {
-    VkResult result = GetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, pSurfaceInfo->surface,
-                                                              &pSurfaceCapabilities->surfaceCapabilities);
+    VkResult result = GetPhysicalDeviceSurfaceCapabilitiesKHR(
+        physicalDevice, pSurfaceInfo->surface, &pSurfaceCapabilities->surfaceCapabilities);
 
     VkSurfaceCapabilities2KHR* caps = pSurfaceCapabilities;
-    while(caps->pNext != nullptr) {
+    while (caps->pNext != nullptr) {
         caps = reinterpret_cast<VkSurfaceCapabilities2KHR*>(caps->pNext);
         if (caps->sType == VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_KHR) {
-            reinterpret_cast<VkSharedPresentSurfaceCapabilitiesKHR*>(caps)->sharedPresentSupportedUsageFlags = 
+            reinterpret_cast<VkSharedPresentSurfaceCapabilitiesKHR*>(caps)->sharedPresentSupportedUsageFlags =
                 pSurfaceCapabilities->surfaceCapabilities.supportedUsageFlags;
         } else if (caps->sType == VK_STRUCTURE_TYPE_SURFACE_PROTECTED_CAPABILITIES_KHR) {
-            reinterpret_cast<VkSurfaceProtectedCapabilitiesKHR*>(caps)->supportsProtected= VK_TRUE;
+            reinterpret_cast<VkSurfaceProtectedCapabilitiesKHR*>(caps)->supportsProtected = VK_TRUE;
         }
     }
     return result;
 }
-
 
 VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormatsKHR(
     VkPhysicalDevice physicalDevice, const VkSurfaceKHR surface, uint32_t* count, VkSurfaceFormatKHR* formats)
@@ -1403,24 +1382,22 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormatsKHR(
     LayerData* deviceLayerData = GetLayerDataPtr(GetDispatchKey(physicalDevice));
     bool enableSwapchainColorSpace = deviceLayerData->enabledExtensions.test(Extension::EXT_SWAPCHAIN_COLOR_SPACE);
 
-    std::vector<VkSurfaceFormatKHR> allFormats = {
-        // RGBA_8888
-        {VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR},
-        {VK_FORMAT_R8G8B8A8_SRGB, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR},
+    std::vector<VkSurfaceFormatKHR> allFormats = { // RGBA_8888
+        { VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR },
+        { VK_FORMAT_R8G8B8A8_SRGB, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR },
         // RGB_565
-        {VK_FORMAT_R5G6B5_UNORM_PACK16, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR},
+        { VK_FORMAT_R5G6B5_UNORM_PACK16, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR },
         // RGBA_1010102
-        {VK_FORMAT_A2B10G10R10_UNORM_PACK32, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR},
-        {VK_FORMAT_A2B10G10R10_UNORM_PACK32, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT}
+        { VK_FORMAT_A2B10G10R10_UNORM_PACK32, VK_COLOR_SPACE_SRGB_NONLINEAR_KHR },
+        { VK_FORMAT_A2B10G10R10_UNORM_PACK32, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT }
     };
 
     if (enableSwapchainColorSpace) {
-        allFormats.emplace_back(VkSurfaceFormatKHR{
-            VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_BT709_LINEAR_EXT});
-        allFormats.emplace_back(VkSurfaceFormatKHR{
-            VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT});
-        allFormats.emplace_back(VkSurfaceFormatKHR{
-            VK_FORMAT_R8G8B8A8_SRGB, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT});
+        allFormats.emplace_back(VkSurfaceFormatKHR { VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_BT709_LINEAR_EXT });
+        allFormats.emplace_back(
+            VkSurfaceFormatKHR { VK_FORMAT_R8G8B8A8_UNORM, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT });
+        allFormats.emplace_back(
+            VkSurfaceFormatKHR { VK_FORMAT_R8G8B8A8_SRGB, VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT });
     }
     VkResult result = VK_SUCCESS;
     if (formats != nullptr) {
@@ -1438,9 +1415,9 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormatsKHR(
     return result;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormats2KHR(
-    VkPhysicalDevice physicalDevice, const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo,
-    uint32_t* pSurfaceFormatCount, VkSurfaceFormat2KHR* pSurfaceFormats)
+VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormats2KHR(VkPhysicalDevice physicalDevice,
+    const VkPhysicalDeviceSurfaceInfo2KHR* pSurfaceInfo, uint32_t* pSurfaceFormatCount,
+    VkSurfaceFormat2KHR* pSurfaceFormats)
 {
     // Get pSurfaceFormatCount
     if (pSurfaceFormats == nullptr) {
@@ -1450,8 +1427,8 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormats2KHR(
     uint32_t formatCount = *pSurfaceFormatCount;
 
     std::vector<VkSurfaceFormatKHR> surfaceFormats(formatCount);
-    VkResult res = GetPhysicalDeviceSurfaceFormatsKHR(physicalDevice, pSurfaceInfo->surface, pSurfaceFormatCount,
-        surfaceFormats.data());
+    VkResult res = GetPhysicalDeviceSurfaceFormatsKHR(
+        physicalDevice, pSurfaceInfo->surface, pSurfaceFormatCount, surfaceFormats.data());
 
     if (res == VK_SUCCESS || res == VK_INCOMPLETE) {
         for (uint32_t i = 0; i < formatCount; i++) {
@@ -1463,8 +1440,7 @@ VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfaceFormats2KHR(
 }
 
 void QueryPresentationProperties(
-    VkPhysicalDevice physicalDevice,
-    VkPhysicalDevicePresentationPropertiesOHOS* presentationProperties)
+    VkPhysicalDevice physicalDevice, VkPhysicalDevicePresentationPropertiesOHOS* presentationProperties)
 {
     VkPhysicalDeviceProperties2 properties = {
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2,
@@ -1472,8 +1448,7 @@ void QueryPresentationProperties(
         {},
     };
 
-    presentationProperties->sType =
-        VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENTATION_PROPERTIES_OHOS;
+    presentationProperties->sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENTATION_PROPERTIES_OHOS;
     presentationProperties->pNext = nullptr;
     presentationProperties->sharedImage = VK_FALSE;
 
@@ -1491,10 +1466,7 @@ void QueryPresentationProperties(
 VKAPI_ATTR VkResult VKAPI_CALL GetPhysicalDeviceSurfacePresentModesKHR(
     VkPhysicalDevice physicalDevice, const VkSurfaceKHR surface, uint32_t* count, VkPresentModeKHR* pPresentModes)
 {
-    std::vector<VkPresentModeKHR> presentModes = {
-        VK_PRESENT_MODE_MAILBOX_KHR,
-        VK_PRESENT_MODE_FIFO_KHR
-    };
+    std::vector<VkPresentModeKHR> presentModes = { VK_PRESENT_MODE_MAILBOX_KHR, VK_PRESENT_MODE_FIFO_KHR };
 
     VkPhysicalDevicePresentationPropertiesOHOS presentProperties = {};
     QueryPresentationProperties(physicalDevice, &presentProperties);
@@ -1554,10 +1526,8 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateInstance(
     if (chainInfo == nullptr || chainInfo->u.pLayerInfo == nullptr) {
         return VK_ERROR_INITIALIZATION_FAILED;
     }
-    PFN_vkGetInstanceProcAddr fpGetInstanceProcAddr =
-        chainInfo->u.pLayerInfo->pfnNextGetInstanceProcAddr;
-    PFN_vkCreateInstance fpCreateInstance =
-        (PFN_vkCreateInstance)fpGetInstanceProcAddr(nullptr, "vkCreateInstance");
+    PFN_vkGetInstanceProcAddr fpGetInstanceProcAddr = chainInfo->u.pLayerInfo->pfnNextGetInstanceProcAddr;
+    PFN_vkCreateInstance fpCreateInstance = (PFN_vkCreateInstance)fpGetInstanceProcAddr(nullptr, "vkCreateInstance");
     if (fpCreateInstance == nullptr) {
         return VK_ERROR_INITIALIZATION_FAILED;
     }
@@ -1575,8 +1545,8 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateInstance(
     LayerData* instanceLayerData = GetLayerDataPtr(GetDispatchKey(*pInstance));
     instanceLayerData->instance = *pInstance;
     instanceLayerData->instanceDispatchTable = std::make_unique<VkLayerInstanceDispatchTable>();
-    layer_init_instance_dispatch_table(*pInstance, instanceLayerData->instanceDispatchTable.get(),
-                                       fpGetInstanceProcAddr);
+    layer_init_instance_dispatch_table(
+        *pInstance, instanceLayerData->instanceDispatchTable.get(), fpGetInstanceProcAddr);
     for (uint32_t index = 0; index < pCreateInfo->enabledExtensionCount; index++) {
         auto extBit = GetExtensionBitFromName(pCreateInfo->ppEnabledExtensionNames[index]);
         if (extBit != Extension::EXTENSION_UNKNOWN) {
@@ -1586,8 +1556,7 @@ VKAPI_ATTR VkResult VKAPI_CALL CreateInstance(
     return result;
 }
 
-VKAPI_ATTR void VKAPI_CALL DestroyInstance(
-    VkInstance instance, const VkAllocationCallbacks* pAllocator)
+VKAPI_ATTR void VKAPI_CALL DestroyInstance(VkInstance instance, const VkAllocationCallbacks* pAllocator)
 {
     ScopedBytrace trace(__func__);
     DispatchKey instanceKey = GetDispatchKey(instance);
@@ -1596,8 +1565,8 @@ VKAPI_ATTR void VKAPI_CALL DestroyInstance(
     FreeLayerDataPtr(instanceKey);
 }
 
-bool CheckExtensionAvailable(const std::string &extensionName,
-                             const std::vector<VkExtensionProperties> &deviceExtensions)
+bool CheckExtensionAvailable(
+    const std::string& extensionName, const std::vector<VkExtensionProperties>& deviceExtensions)
 {
     bool extensionAvailable = false;
     for (uint32_t i = 0; i < deviceExtensions.size(); i++) {
@@ -1609,8 +1578,8 @@ bool CheckExtensionAvailable(const std::string &extensionName,
     return extensionAvailable;
 }
 
-VkResult AddDeviceExtensions(VkPhysicalDevice gpu, const LayerData* gpuLayerData,
-                             std::vector<const char*> &enabledExtensions)
+VkResult AddDeviceExtensions(
+    VkPhysicalDevice gpu, const LayerData* gpuLayerData, std::vector<const char*>& enabledExtensions)
 {
     VkResult result = VK_SUCCESS;
     uint32_t deviceExtensionCount = 0;
@@ -1625,8 +1594,7 @@ VkResult AddDeviceExtensions(VkPhysicalDevice gpu, const LayerData* gpuLayerData
                 return VK_ERROR_INITIALIZATION_FAILED;
             }
             enabledExtensions.push_back(VK_OHOS_NATIVE_BUFFER_EXTENSION_NAME);
-            if (CheckExtensionAvailable(VK_OHOS_EXTERNAL_MEMORY_EXTENSION_NAME,
-                                        deviceExtensions)) {
+            if (CheckExtensionAvailable(VK_OHOS_EXTERNAL_MEMORY_EXTENSION_NAME, deviceExtensions)) {
                 enabledExtensions.push_back(VK_OHOS_EXTERNAL_MEMORY_EXTENSION_NAME);
             }
         }
@@ -1634,8 +1602,8 @@ VkResult AddDeviceExtensions(VkPhysicalDevice gpu, const LayerData* gpuLayerData
     return VK_SUCCESS;
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL CreateDevice(VkPhysicalDevice gpu,
-    const VkDeviceCreateInfo* pCreateInfo, const VkAllocationCallbacks* pAllocator, VkDevice* pDevice)
+VKAPI_ATTR VkResult VKAPI_CALL CreateDevice(VkPhysicalDevice gpu, const VkDeviceCreateInfo* pCreateInfo,
+    const VkAllocationCallbacks* pAllocator, VkDevice* pDevice)
 {
     ScopedBytrace trace(__func__);
     DispatchKey gpuKey = GetDispatchKey(gpu);
@@ -1706,10 +1674,9 @@ VKAPI_ATTR void VKAPI_CALL DestroyDevice(VkDevice device, const VkAllocationCall
     FreeLayerDataPtr(deviceKey);
 }
 
-VKAPI_ATTR VkResult VKAPI_CALL CreateDebugUtilsMessengerEXT(
-    VkInstance instance,
-    const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo,
-    const VkAllocationCallbacks* pAllocator, VkDebugUtilsMessengerEXT* pMessenger)
+VKAPI_ATTR VkResult VKAPI_CALL CreateDebugUtilsMessengerEXT(VkInstance instance,
+    const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo, const VkAllocationCallbacks* pAllocator,
+    VkDebugUtilsMessengerEXT* pMessenger)
 {
     DispatchKey instanceKey = GetDispatchKey(instance);
     LayerData* curLayerData = GetLayerDataPtr(instanceKey);
@@ -1755,8 +1722,7 @@ VKAPI_ATTR VkResult VKAPI_CALL EnumerateDeviceExtensionProperties(
     VkPhysicalDevice physicalDevice, const char* pLayerName, uint32_t* pCount, VkExtensionProperties* pProperties)
 {
     if ((pLayerName != nullptr) && (strcmp(pLayerName, swapchainLayer.layerName) == 0)) {
-        return GetExtensionProperties(
-            std::size(g_deviceExtensions), g_deviceExtensions, pCount, pProperties);
+        return GetExtensionProperties(std::size(g_deviceExtensions), g_deviceExtensions, pCount, pProperties);
     }
 
     if (physicalDevice == nullptr) {
@@ -1766,8 +1732,8 @@ VKAPI_ATTR VkResult VKAPI_CALL EnumerateDeviceExtensionProperties(
 
     DispatchKey key = GetDispatchKey(physicalDevice);
     LayerData* curLayerData = GetLayerDataPtr(key);
-    return curLayerData->instanceDispatchTable->EnumerateDeviceExtensionProperties(physicalDevice, nullptr,
-                                                                                   pCount, pProperties);
+    return curLayerData->instanceDispatchTable->EnumerateDeviceExtensionProperties(
+        physicalDevice, nullptr, pCount, pProperties);
 }
 
 VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetPhysicalDeviceProcAddr(VkInstance instance, const char* funcName)
@@ -2031,7 +1997,7 @@ VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL GetInstanceProcAddr(VkInstance instance
 
     return addr;
 }
-}  // namespace SWAPCHAIN
+} // namespace SWAPCHAIN
 
 #if defined(__GNUC__) && __GNUC__ >= 4
 #define SWAPCHAIN_EXPORT __attribute__((visibility("default")))
@@ -2046,8 +2012,8 @@ SWAPCHAIN_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkEnumerateInstanceExtensionProp
     return SWAPCHAIN::EnumerateInstanceExtensionProperties(pLayerName, pCount, pProperties);
 }
 
-SWAPCHAIN_EXPORT VKAPI_ATTR VkResult VKAPI_CALL
-vkEnumerateInstanceLayerProperties(uint32_t* pCount, VkLayerProperties* pProperties)
+SWAPCHAIN_EXPORT VKAPI_ATTR VkResult VKAPI_CALL vkEnumerateInstanceLayerProperties(
+    uint32_t* pCount, VkLayerProperties* pProperties)
 {
     return SWAPCHAIN::EnumerateInstanceLayerProperties(pCount, pProperties);
 }
@@ -2069,8 +2035,8 @@ SWAPCHAIN_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetDeviceProcAddr(Vk
     return SWAPCHAIN::GetDeviceProcAddr(dev, funcName);
 }
 
-SWAPCHAIN_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL
-vkGetInstanceProcAddr(VkInstance instance, const char* funcName)
+SWAPCHAIN_EXPORT VKAPI_ATTR PFN_vkVoidFunction VKAPI_CALL vkGetInstanceProcAddr(
+    VkInstance instance, const char* funcName)
 {
     return SWAPCHAIN::GetInstanceProcAddr(instance, funcName);
 }

@@ -18,6 +18,7 @@
 #include "test/mock/core/common/mock_container.h"
 #include "test/mock/core/pipeline/mock_pipeline_context.h"
 #include "test/mock/core/render/mock_canvas_image.h"
+
 #include "core/components_ng/base/view_stack_processor.h"
 
 #define private public
@@ -137,9 +138,7 @@ HWTEST_F(RichEditorDragTestNG, RichEditorDragTestNG001, TestSize.Level1)
     /**
      * @tc.steps: step1. Init FolderStack node with Aniamtion/AutoHalfFold props false, itemId not null.
      */
-    CreateRichEditor([](RichEditorModelNG model) {
-        model.SetTextDetectEnable(true);
-    });
+    CreateRichEditor([](RichEditorModelNG model) { model.SetTextDetectEnable(true); });
     EXPECT_TRUE(true);
 }
 } // namespace OHOS::Ace::NG

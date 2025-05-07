@@ -15,9 +15,9 @@
 
 #include <gtest/gtest.h>
 
-#include "uds_server.h"
 #include "proto.h"
 #include "udp_wrap.h"
+#include "uds_server.h"
 
 namespace OHOS {
 namespace MMI {
@@ -27,89 +27,78 @@ using namespace testing::ext;
 
 class UDSServerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void) {}
-    static void TearDownTestCase(void) {}
+  static void SetUpTestCase(void) {}
+  static void TearDownTestCase(void) {}
 };
 
 class UDSServerUnitTest : public UDSServer {
 public:
-    void SetFd(int32_t fd)
-    {
-        fd_ = fd;
-    }
+  void SetFd(int32_t fd) { fd_ = fd; }
 };
 
-HWTEST_F(UDSServerTest, SendMsg_001, TestSize.Level1)
-{
-    MmiMessageId msgId = MmiMessageId::INVALID;
-    NetPacket pkt(msgId);
-    int32_t fd = 1000;
-    UDSServer serObj;
-    bool retResult = serObj.SendMsg(fd, pkt);
-    EXPECT_FALSE(retResult);
+HWTEST_F(UDSServerTest, SendMsg_001, TestSize.Level1) {
+  MmiMessageId msgId = MmiMessageId::INVALID;
+  NetPacket pkt(msgId);
+  int32_t fd = 1000;
+  UDSServer serObj;
+  bool retResult = serObj.SendMsg(fd, pkt);
+  EXPECT_FALSE(retResult);
 }
 
-HWTEST_F(UDSServerTest, SendMsg_002, TestSize.Level1)
-{
-    MmiMessageId msgId = MmiMessageId::INVALID;
-    NetPacket pkt(msgId);
+HWTEST_F(UDSServerTest, SendMsg_002, TestSize.Level1) {
+  MmiMessageId msgId = MmiMessageId::INVALID;
+  NetPacket pkt(msgId);
 
-    int32_t fd = -1001;
-    UDSServer serObj;
-    bool retResult = serObj.SendMsg(fd, pkt);
-    ASSERT_FALSE(retResult);
+  int32_t fd = -1001;
+  UDSServer serObj;
+  bool retResult = serObj.SendMsg(fd, pkt);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSServerTest, SendMsg_003, TestSize.Level1)
-{
-    MmiMessageId msgId = MmiMessageId::INVALID;
-    NetPacket pkt(msgId);
+HWTEST_F(UDSServerTest, SendMsg_003, TestSize.Level1) {
+  MmiMessageId msgId = MmiMessageId::INVALID;
+  NetPacket pkt(msgId);
 
-    int32_t fd = 3333;
-    UDSServer serObj;
-    bool retResult = serObj.SendMsg(fd, pkt);
-    ASSERT_FALSE(retResult);
+  int32_t fd = 3333;
+  UDSServer serObj;
+  bool retResult = serObj.SendMsg(fd, pkt);
+  ASSERT_FALSE(retResult);
 }
 
-HWTEST_F(UDSServerTest, Multicast, TestSize.Level1)
-{
-    MmiMessageId msgId = MmiMessageId::INVALID;
-    NetPacket pkt(msgId);
-    std::vector<int32_t> fds;
-    ASSERT_NO_FATAL_FAILURE(fds.push_back(1));
+HWTEST_F(UDSServerTest, Multicast, TestSize.Level1) {
+  MmiMessageId msgId = MmiMessageId::INVALID;
+  NetPacket pkt(msgId);
+  std::vector<int32_t> fds;
+  ASSERT_NO_FATAL_FAILURE(fds.push_back(1));
 
-    UDSServer serObj;
-    serObj.Multicast(fds, pkt);
+  UDSServer serObj;
+  serObj.Multicast(fds, pkt);
 }
 
-HWTEST_F(UDSServerTest, Stop_001, TestSize.Level1)
-{
-    UDSServer serObj;
-    ASSERT_NO_FATAL_FAILURE(serObj.UdsStop());
+HWTEST_F(UDSServerTest, Stop_001, TestSize.Level1) {
+  UDSServer serObj;
+  ASSERT_NO_FATAL_FAILURE(serObj.UdsStop());
 }
 
-HWTEST_F(UDSServerTest, GetSession_001, TestSize.Level1)
-{
-    UDSServer UDS_server;
-    int32_t fd = 0;
-    auto retResult = UDS_server.GetSession(fd);
-    EXPECT_TRUE(retResult == nullptr);
+HWTEST_F(UDSServerTest, GetSession_001, TestSize.Level1) {
+  UDSServer UDS_server;
+  int32_t fd = 0;
+  auto retResult = UDS_server.GetSession(fd);
+  EXPECT_TRUE(retResult == nullptr);
 }
 
-HWTEST_F(UDSServerTest, GetSession_002, TestSize.Level1)
-{
-    UDSServer UDS_server;
-    int32_t fd = 1000000;
-    auto retResult = UDS_server.GetSession(fd);
-    EXPECT_TRUE(retResult == nullptr);
+HWTEST_F(UDSServerTest, GetSession_002, TestSize.Level1) {
+  UDSServer UDS_server;
+  int32_t fd = 1000000;
+  auto retResult = UDS_server.GetSession(fd);
+  EXPECT_TRUE(retResult == nullptr);
 }
 
-HWTEST_F(UDSServerTest, GetSession_003, TestSize.Level1)
-{
-    UDSServer UDS_server;
-    int32_t fd = -1;
-    auto retResult = UDS_server.GetSession(fd);
-    EXPECT_TRUE(retResult == nullptr);
+HWTEST_F(UDSServerTest, GetSession_003, TestSize.Level1) {
+  UDSServer UDS_server;
+  int32_t fd = -1;
+  auto retResult = UDS_server.GetSession(fd);
+  EXPECT_TRUE(retResult == nullptr);
 }
 
 /**
@@ -118,19 +107,19 @@ HWTEST_F(UDSServerTest, GetSession_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, UdsStop_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t serverFd = 1;
-    int32_t toReturnClientFd = 1;
-    int32_t tokenType = 1;
-    
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.UdsStop();
+HWTEST_F(UDSServerTest, UdsStop_001, TestSize.Level1) {
+  UDSServer udsServer;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t serverFd = 1;
+  int32_t toReturnClientFd = 1;
+  int32_t tokenType = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.UdsStop();
 }
 
 /**
@@ -139,22 +128,22 @@ HWTEST_F(UDSServerTest, UdsStop_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, GetClientPid_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    int32_t pid1 = 0;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t serverFd = 1;
-    int32_t toReturnClientFd = 1;
-    int32_t tokenType = 1;
-        
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    pid1 = udsServer.GetClientPid(fd);
-    EXPECT_EQ(pid1, INVALID_PID);
+HWTEST_F(UDSServerTest, GetClientPid_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  int32_t pid1 = 0;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t serverFd = 1;
+  int32_t toReturnClientFd = 1;
+  int32_t tokenType = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  pid1 = udsServer.GetClientPid(fd);
+  EXPECT_EQ(pid1, INVALID_PID);
 }
 
 /**
@@ -163,20 +152,20 @@ HWTEST_F(UDSServerTest, GetClientPid_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddSocketPairInfo_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t serverFd = 1;
-    int32_t toReturnClientFd = 1;
-    int32_t tokenType = 1;
-    int32_t ret = 0;
-    
-    ret = udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(UDSServerTest, AddSocketPairInfo_001, TestSize.Level1) {
+  UDSServer udsServer;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t serverFd = 1;
+  int32_t toReturnClientFd = 1;
+  int32_t tokenType = 1;
+  int32_t ret = 0;
+
+  ret = udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                                    toReturnClientFd, tokenType);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -185,21 +174,21 @@ HWTEST_F(UDSServerTest, AddSocketPairInfo_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, SetFdProperty_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t ret = RET_ERR;
-    int32_t tokenType = TokenType::TOKEN_NATIVE;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(UDSServerTest, SetFdProperty_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t ret = RET_ERR;
+  int32_t tokenType = TokenType::TOKEN_NATIVE;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -208,21 +197,21 @@ HWTEST_F(UDSServerTest, SetFdProperty_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, SetFdProperty_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t ret = RET_ERR;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(UDSServerTest, SetFdProperty_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t ret = RET_ERR;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -231,21 +220,21 @@ HWTEST_F(UDSServerTest, SetFdProperty_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, Dump_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    const std::vector<std::string> args = {"help"};
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.Dump(fd, args);
+HWTEST_F(UDSServerTest, Dump_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  const std::vector<std::string> args = {"help"};
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.Dump(fd, args);
 }
 
 /**
@@ -254,20 +243,20 @@ HWTEST_F(UDSServerTest, Dump_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnConnected_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.OnConnected(sess);
+HWTEST_F(UDSServerTest, OnConnected_001, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.OnConnected(sess);
 }
 
 /**
@@ -276,20 +265,20 @@ HWTEST_F(UDSServerTest, OnConnected_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, SetRecvFun_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    MsgServerFunCallback fun{ nullptr };
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.SetRecvFun(fun);
+HWTEST_F(UDSServerTest, SetRecvFun_001, TestSize.Level1) {
+  UDSServer udsServer;
+  MsgServerFunCallback fun{nullptr};
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.SetRecvFun(fun);
 }
 
 /**
@@ -298,22 +287,22 @@ HWTEST_F(UDSServerTest, SetRecvFun_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnEpollRecv_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t size = 100;
-    epoll_event ev;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    int32_t fd = epoll_create(size);    
-    udsServer.OnEpollRecv(fd, ev);
+HWTEST_F(UDSServerTest, OnEpollRecv_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t size = 100;
+  epoll_event ev;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  int32_t fd = epoll_create(size);
+  udsServer.OnEpollRecv(fd, ev);
 }
 
 /**
@@ -322,21 +311,21 @@ HWTEST_F(UDSServerTest, OnEpollRecv_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnEpollRecv_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    epoll_event ev;
-    int32_t fd = -1;  
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.OnEpollRecv(fd, ev);
+HWTEST_F(UDSServerTest, OnEpollRecv_002, TestSize.Level1) {
+  UDSServer udsServer;
+  epoll_event ev;
+  int32_t fd = -1;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.OnEpollRecv(fd, ev);
 }
 
 /**
@@ -345,21 +334,22 @@ HWTEST_F(UDSServerTest, OnEpollRecv_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddEpollEvent_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    std::shared_ptr<mmi_epoll_event> epollEvent=std::make_shared<mmi_epoll_event>();
-    int32_t fd = 1;  
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.AddEpollEvent(fd, epollEvent);
+HWTEST_F(UDSServerTest, AddEpollEvent_001, TestSize.Level1) {
+  UDSServer udsServer;
+  std::shared_ptr<mmi_epoll_event> epollEvent =
+      std::make_shared<mmi_epoll_event>();
+  int32_t fd = 1;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.AddEpollEvent(fd, epollEvent);
 }
 
 /**
@@ -368,20 +358,20 @@ HWTEST_F(UDSServerTest, AddEpollEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, DumpSession_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    const std::string title = "test_title";
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.DumpSession(title);
+HWTEST_F(UDSServerTest, DumpSession_001, TestSize.Level1) {
+  UDSServer udsServer;
+  const std::string title = "test_title";
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.DumpSession(title);
 }
 
 /**
@@ -390,21 +380,22 @@ HWTEST_F(UDSServerTest, DumpSession_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddSession_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess = nullptr;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    sess = std::make_shared<UDSSession>(programName, moduleType, serverFd, uid, pid);
-    udsServer.AddSession(sess);
+HWTEST_F(UDSServerTest, AddSession_001, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess = nullptr;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  sess =
+      std::make_shared<UDSSession>(programName, moduleType, serverFd, uid, pid);
+  udsServer.AddSession(sess);
 }
 
 /**
@@ -413,20 +404,20 @@ HWTEST_F(UDSServerTest, AddSession_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, DelSession_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = -1;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.DelSession(fd);
+HWTEST_F(UDSServerTest, DelSession_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = -1;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.DelSession(fd);
 }
 
 /**
@@ -435,20 +426,20 @@ HWTEST_F(UDSServerTest, DelSession_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, DelSession_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    udsServer.DelSession(fd);
+HWTEST_F(UDSServerTest, DelSession_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  udsServer.DelSession(fd);
 }
 
 /**
@@ -457,21 +448,22 @@ HWTEST_F(UDSServerTest, DelSession_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, NotifySessionDeleted_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess = nullptr;
-    int32_t tokenType = TokenType::TOKEN_SHELL;
-    int32_t serverFd = 1;
-    const std::string programName = "program";
-    const int32_t moduleType = 1;
-    const int32_t uid = 2;
-    const int32_t pid = 10;
-    int32_t toReturnClientFd = 1;
-     
-    udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    sess = std::make_shared<UDSSession>(programName, moduleType, serverFd, uid, pid);
-    udsServer.NotifySessionDeleted(sess);
+HWTEST_F(UDSServerTest, NotifySessionDeleted_001, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess = nullptr;
+  int32_t tokenType = TokenType::TOKEN_SHELL;
+  int32_t serverFd = 1;
+  const std::string programName = "program";
+  const int32_t moduleType = 1;
+  const int32_t uid = 2;
+  const int32_t pid = 10;
+  int32_t toReturnClientFd = 1;
+
+  udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd,
+                              toReturnClientFd, tokenType);
+  sess =
+      std::make_shared<UDSSession>(programName, moduleType, serverFd, uid, pid);
+  udsServer.NotifySessionDeleted(sess);
 }
 
 /**
@@ -480,12 +472,11 @@ HWTEST_F(UDSServerTest, NotifySessionDeleted_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, GetClientPid_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 123;
-    auto ret = udsServer.GetClientPid(fd);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(UDSServerTest, GetClientPid_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 123;
+  auto ret = udsServer.GetClientPid(fd);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -494,24 +485,24 @@ HWTEST_F(UDSServerTest, GetClientPid_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddSocketPairInfo_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    std::string programName = "program";
-    int32_t moduleType = 1;
-    int32_t uid = 2;
-    int32_t pid = 10;
-    int32_t serverFd = 123;
-    int32_t toReturnClientFd = 456;
-    int32_t tokenType = 1;
-    auto ret = udsServer.AddSocketPairInfo(programName, moduleType, uid, pid, serverFd, toReturnClientFd, tokenType);
-    if (serverFd != -1) {
-        close(serverFd);
-    }
-    if (toReturnClientFd != -1) {
-        close(toReturnClientFd);
-    }
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(UDSServerTest, AddSocketPairInfo_002, TestSize.Level1) {
+  UDSServer udsServer;
+  std::string programName = "program";
+  int32_t moduleType = 1;
+  int32_t uid = 2;
+  int32_t pid = 10;
+  int32_t serverFd = 123;
+  int32_t toReturnClientFd = 456;
+  int32_t tokenType = 1;
+  auto ret = udsServer.AddSocketPairInfo(programName, moduleType, uid, pid,
+                                         serverFd, toReturnClientFd, tokenType);
+  if (serverFd != -1) {
+    close(serverFd);
+  }
+  if (toReturnClientFd != -1) {
+    close(toReturnClientFd);
+  }
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -520,14 +511,13 @@ HWTEST_F(UDSServerTest, AddSocketPairInfo_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, SetFdProperty_003, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t tokenType = TokenType::TOKEN_NATIVE;
-    int32_t serverFd = 123;
-    int32_t toReturnClientFd = 456;
-    auto ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
-    EXPECT_EQ(ret, RET_ERR);
+HWTEST_F(UDSServerTest, SetFdProperty_003, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t tokenType = TokenType::TOKEN_NATIVE;
+  int32_t serverFd = 123;
+  int32_t toReturnClientFd = 456;
+  auto ret = udsServer.SetFdProperty(tokenType, serverFd, toReturnClientFd);
+  EXPECT_EQ(ret, RET_ERR);
 }
 
 /**
@@ -536,12 +526,11 @@ HWTEST_F(UDSServerTest, SetFdProperty_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, Dump_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    std::vector<std::string> args = {"help"};
-    ASSERT_NO_FATAL_FAILURE(udsServer.Dump(fd, args));
+HWTEST_F(UDSServerTest, Dump_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  std::vector<std::string> args = {"help"};
+  ASSERT_NO_FATAL_FAILURE(udsServer.Dump(fd, args));
 }
 
 /**
@@ -550,11 +539,10 @@ HWTEST_F(UDSServerTest, Dump_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnConnected_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess = nullptr;
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnConnected(sess));
+HWTEST_F(UDSServerTest, OnConnected_002, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess = nullptr;
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnConnected(sess));
 }
 
 /**
@@ -563,12 +551,11 @@ HWTEST_F(UDSServerTest, OnConnected_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnDisconnected_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess = nullptr;
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnConnected(sess));
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnDisconnected(sess));
+HWTEST_F(UDSServerTest, OnDisconnected_001, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess = nullptr;
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnConnected(sess));
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnDisconnected(sess));
 }
 
 /**
@@ -577,13 +564,12 @@ HWTEST_F(UDSServerTest, OnDisconnected_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddEpoll_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    EpollEventType type = EPOLL_EVENT_BEGIN;
-    int32_t fd = 1;
-    auto ret = udsServer.AddEpoll(type, fd);
-    EXPECT_EQ(ret, RET_OK);
+HWTEST_F(UDSServerTest, AddEpoll_001, TestSize.Level1) {
+  UDSServer udsServer;
+  EpollEventType type = EPOLL_EVENT_BEGIN;
+  int32_t fd = 1;
+  auto ret = udsServer.AddEpoll(type, fd);
+  EXPECT_EQ(ret, RET_OK);
 }
 
 /**
@@ -592,11 +578,10 @@ HWTEST_F(UDSServerTest, AddEpoll_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, SetRecvFun_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    MsgServerFunCallback fun{ nullptr };
-    ASSERT_NO_FATAL_FAILURE(udsServer.SetRecvFun(fun));
+HWTEST_F(UDSServerTest, SetRecvFun_002, TestSize.Level1) {
+  UDSServer udsServer;
+  MsgServerFunCallback fun{nullptr};
+  ASSERT_NO_FATAL_FAILURE(udsServer.SetRecvFun(fun));
 }
 
 /**
@@ -605,12 +590,11 @@ HWTEST_F(UDSServerTest, SetRecvFun_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, ReleaseSession_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    epoll_event ev;
-    ASSERT_NO_FATAL_FAILURE(udsServer.ReleaseSession(fd, ev));
+HWTEST_F(UDSServerTest, ReleaseSession_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  epoll_event ev;
+  ASSERT_NO_FATAL_FAILURE(udsServer.ReleaseSession(fd, ev));
 }
 
 /**
@@ -619,13 +603,12 @@ HWTEST_F(UDSServerTest, ReleaseSession_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnPacket_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    MmiMessageId msgId = MmiMessageId::INVALID;
-    NetPacket pkt(msgId);
-    int32_t fd = 1;
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnPacket(fd, pkt));
+HWTEST_F(UDSServerTest, OnPacket_001, TestSize.Level1) {
+  UDSServer udsServer;
+  MmiMessageId msgId = MmiMessageId::INVALID;
+  NetPacket pkt(msgId);
+  int32_t fd = 1;
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnPacket(fd, pkt));
 }
 
 /**
@@ -634,12 +617,11 @@ HWTEST_F(UDSServerTest, OnPacket_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnEpollRecv_003, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = -1;
-    epoll_event ev;
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnEpollRecv(fd, ev));
+HWTEST_F(UDSServerTest, OnEpollRecv_003, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = -1;
+  epoll_event ev;
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnEpollRecv(fd, ev));
 }
 
 /**
@@ -648,11 +630,10 @@ HWTEST_F(UDSServerTest, OnEpollRecv_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, OnEpollEvent_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    epoll_event ev;
-    ASSERT_NO_FATAL_FAILURE(udsServer.OnEpollEvent(ev));
+HWTEST_F(UDSServerTest, OnEpollEvent_001, TestSize.Level1) {
+  UDSServer udsServer;
+  epoll_event ev;
+  ASSERT_NO_FATAL_FAILURE(udsServer.OnEpollEvent(ev));
 }
 
 /**
@@ -661,12 +642,12 @@ HWTEST_F(UDSServerTest, OnEpollEvent_001, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddEpollEvent_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    std::shared_ptr<mmi_epoll_event> epollEvent=std::make_shared<mmi_epoll_event>();
-    ASSERT_NO_FATAL_FAILURE(udsServer.AddEpollEvent(fd, epollEvent));
+HWTEST_F(UDSServerTest, AddEpollEvent_002, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  std::shared_ptr<mmi_epoll_event> epollEvent =
+      std::make_shared<mmi_epoll_event>();
+  ASSERT_NO_FATAL_FAILURE(udsServer.AddEpollEvent(fd, epollEvent));
 }
 
 /**
@@ -675,24 +656,23 @@ HWTEST_F(UDSServerTest, AddEpollEvent_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, RemoveEpollEvent_001, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = 1;
-    ASSERT_NO_FATAL_FAILURE(udsServer.RemoveEpollEvent(fd));
+HWTEST_F(UDSServerTest, RemoveEpollEvent_001, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = 1;
+  ASSERT_NO_FATAL_FAILURE(udsServer.RemoveEpollEvent(fd));
 }
 
 /**
  * @tc.name: DumpSession_002
- * @tc.desc: The DumpSession function of UDSServer properly outputs session information
+ * @tc.desc: The DumpSession function of UDSServer properly outputs session
+ * information
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, DumpSession_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    std::string title = "test_title";
-    ASSERT_NO_FATAL_FAILURE(udsServer.DumpSession(title));
+HWTEST_F(UDSServerTest, DumpSession_002, TestSize.Level1) {
+  UDSServer udsServer;
+  std::string title = "test_title";
+  ASSERT_NO_FATAL_FAILURE(udsServer.DumpSession(title));
 }
 
 /**
@@ -701,12 +681,11 @@ HWTEST_F(UDSServerTest, DumpSession_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, AddSession_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr sess = nullptr;
-    bool ret = udsServer.AddSession(sess);
-    EXPECT_FALSE(ret);
+HWTEST_F(UDSServerTest, AddSession_002, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr sess = nullptr;
+  bool ret = udsServer.AddSession(sess);
+  EXPECT_FALSE(ret);
 }
 
 /**
@@ -715,13 +694,12 @@ HWTEST_F(UDSServerTest, AddSession_002, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, DelSession_003, TestSize.Level1)
-{
-    UDSServer udsServer;
-    int32_t fd = -1;
-    ASSERT_NO_FATAL_FAILURE(udsServer.DelSession(fd));
-    int32_t fds = 1;
-    ASSERT_NO_FATAL_FAILURE(udsServer.DelSession(fds));
+HWTEST_F(UDSServerTest, DelSession_003, TestSize.Level1) {
+  UDSServer udsServer;
+  int32_t fd = -1;
+  ASSERT_NO_FATAL_FAILURE(udsServer.DelSession(fd));
+  int32_t fds = 1;
+  ASSERT_NO_FATAL_FAILURE(udsServer.DelSession(fds));
 }
 
 /**
@@ -730,11 +708,10 @@ HWTEST_F(UDSServerTest, DelSession_003, TestSize.Level1)
  * @tc.type: FUNC
  * @tc.require:
  */
-HWTEST_F(UDSServerTest, NotifySessionDeleted_002, TestSize.Level1)
-{
-    UDSServer udsServer;
-    SessionPtr ses = nullptr;
-    ASSERT_NO_FATAL_FAILURE(udsServer.NotifySessionDeleted(ses));
+HWTEST_F(UDSServerTest, NotifySessionDeleted_002, TestSize.Level1) {
+  UDSServer udsServer;
+  SessionPtr ses = nullptr;
+  ASSERT_NO_FATAL_FAILURE(udsServer.NotifySessionDeleted(ses));
 }
 } // namespace MMI
 } // namespace OHOS

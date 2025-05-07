@@ -528,8 +528,7 @@ inline std::string ConvertWrapWordBreakToString(WordBreak wordBreak)
 inline std::string ConvertWrapLineBreakStrategyToString(LineBreakStrategy lineBreakStrategy)
 {
     static const LinearEnumMapNode<LineBreakStrategy, std::string> lineBreakStrategyTable[] = {
-        { LineBreakStrategy::GREEDY, "greedy" },
-        { LineBreakStrategy::HIGH_QUALITY, "high-quality" },
+        { LineBreakStrategy::GREEDY, "greedy" }, { LineBreakStrategy::HIGH_QUALITY, "high-quality" },
         { LineBreakStrategy::BALANCED, "balanced" }
     };
 
@@ -614,8 +613,8 @@ inline std::string ConvertWrapMarqueeUpdateStrategyToStirng(MarqueeUpdateStrateg
         { MarqueeUpdateStrategy::PRESERVE_POSITION, "MarqueeUpdateStrategy.PRESERVE_POSITION" },
     };
 
-    auto index = BinarySearchFindIndex(
-        marqueeUpdateStrategyTable, ArraySize(marqueeUpdateStrategyTable), marqueeUpdateStrategy);
+    auto index =
+        BinarySearchFindIndex(marqueeUpdateStrategyTable, ArraySize(marqueeUpdateStrategyTable), marqueeUpdateStrategy);
     return index < 0 ? "MarqueeUpdateStrategy.DEFAULT" : marqueeUpdateStrategyTable[index].value;
 }
 

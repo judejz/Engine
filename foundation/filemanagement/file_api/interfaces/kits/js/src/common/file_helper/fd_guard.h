@@ -20,27 +20,27 @@ namespace OHOS {
 namespace DistributedFS {
 class FDGuard final {
 public:
-    FDGuard() = default;
-    explicit FDGuard(int fd);
-    FDGuard(int fd, bool autoClose);
+  FDGuard() = default;
+  explicit FDGuard(int fd);
+  FDGuard(int fd, bool autoClose);
 
-    FDGuard(const FDGuard &fdg) = delete;
-    FDGuard &operator=(const FDGuard &fdg) = delete;
+  FDGuard(const FDGuard &fdg) = delete;
+  FDGuard &operator=(const FDGuard &fdg) = delete;
 
-    FDGuard(FDGuard &&fdg);
-    FDGuard &operator=(FDGuard &&fdg);
+  FDGuard(FDGuard &&fdg);
+  FDGuard &operator=(FDGuard &&fdg);
 
-    operator bool() const;
+  operator bool() const;
 
-    ~FDGuard();
+  ~FDGuard();
 
-    int GetFD() const;
-    void SetFD(int fd, bool autoClose = true);
-    void ClearFD();
+  int GetFD() const;
+  void SetFD(int fd, bool autoClose = true);
+  void ClearFD();
 
 private:
-    int fd_ = -1;
-    bool autoClose_ = true;
+  int fd_ = -1;
+  bool autoClose_ = true;
 };
 } // namespace DistributedFS
 } // namespace OHOS

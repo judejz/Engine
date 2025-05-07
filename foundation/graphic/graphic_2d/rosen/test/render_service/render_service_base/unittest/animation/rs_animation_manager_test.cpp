@@ -14,6 +14,7 @@
  */
 
 #include "gtest/gtest.h"
+
 #include "animation/rs_animation_manager.h"
 #include "animation/rs_render_animation.h"
 
@@ -340,4 +341,4 @@ HWTEST_F(RSAnimationManagerTest, GetParticleAnimationsTest001, TestSize.Level1)
     auto res = rsAnimationManager.GetParticleAnimations();
     EXPECT_EQ(res, res);
 }
-}
+} // namespace OHOS::Rosen

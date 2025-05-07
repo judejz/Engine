@@ -180,7 +180,7 @@ public:
     {
         return caretInfo_.index == static_cast<int32_t>(contentController_->GetWideText().length());
     }
-    
+
     int32_t ConvertTouchOffsetToPosition(const Offset& localOffset, bool isSelectionPos = false);
     void ResetHandles();
     void UpdateHandleIndex(int32_t firstHandleIndex, int32_t secondHandleIndex);
@@ -211,7 +211,7 @@ public:
     RectF CalculateEmptyValueCaretRect();
     std::string ToString() const;
     bool IsTouchAtLineEnd(const Offset& localOffset);
-    void GetSubParagraphByOffset(int32_t pos, int32_t &start, int32_t &end);
+    void GetSubParagraphByOffset(int32_t pos, int32_t& start, int32_t& end);
     void UpdateSelectWithBlank(const Offset& localOffset);
 
 private:

@@ -15,12 +15,13 @@
 #ifndef FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_PERFERENCE_STORAGE_IMPL_H
 #define FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_PERFERENCE_STORAGE_IMPL_H
 
-#include "base/thread/task_executor.h"
 #include "preferences.h"
 #include "preferences_helper.h"
+
+#include "base/thread/task_executor.h"
 #include "base/utils/string_utils.h"
-#include "core/common/storage/storage_interface.h"
 #include "core/common/container.h"
+#include "core/common/storage/storage_interface.h"
 
 namespace OHOS::Ace {
 class StorageImpl : public Storage {
@@ -39,14 +40,12 @@ public:
 
     void SetString(const std::string& key, const std::string& value) override;
     std::string GetString(const std::string& key) override;
-    void SetDouble(const std::string& key, const double value) override
-    {}
+    void SetDouble(const std::string& key, const double value) override {}
     bool GetDouble(const std::string& key, double& value) override
     {
         return false;
     }
-    void SetBoolean(const std::string& key, const bool value) override
-    {}
+    void SetBoolean(const std::string& key, const bool value) override {}
     bool GetBoolean(const std::string& key, bool& value) override
     {
         return false;

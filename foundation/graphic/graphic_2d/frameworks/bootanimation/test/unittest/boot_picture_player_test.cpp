@@ -73,4 +73,4 @@ HWTEST_F(BootPicturePlayerTest, BootPicturePlayerTest_003, TestSize.Level1)
     int32_t frameRate = 30;
     EXPECT_EQ(player->CheckFrameRateValid(frameRate), true);
 }
-}
+} // namespace OHOS::Rosen

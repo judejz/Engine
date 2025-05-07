@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "texgine_path.h"
 
@@ -28,7 +28,7 @@ struct MockVars {
 namespace {
 struct MockVars g_tphMockvars;
 
-void InitTphMockVars(struct MockVars &&vars)
+void InitTphMockVars(struct MockVars&& vars)
 {
     g_tphMockvars = std::move(vars);
 }
@@ -38,8 +38,7 @@ void InitTphMockVars(struct MockVars &&vars)
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-class TexginePathTest : public testing::Test {
-};
+class TexginePathTest : public testing::Test {};
 
 /**
  * @tc.name:SetAndGet
@@ -65,7 +64,7 @@ HWTEST_F(TexginePathTest, MoveTo, TestSize.Level1)
 {
     std::shared_ptr<TexginePath> tp = std::make_shared<TexginePath>();
     std::shared_ptr<RSPath> sp = nullptr;
-    TexginePoint p = {0.0, 0.0};
+    TexginePoint p = { 0.0, 0.0 };
     EXPECT_NO_THROW({
         tp->MoveTo(p);
         tp->SetPath(sp);
@@ -82,8 +81,8 @@ HWTEST_F(TexginePathTest, QuadTo, TestSize.Level1)
 {
     std::shared_ptr<TexginePath> tp = std::make_shared<TexginePath>();
     std::shared_ptr<RSPath> sp = nullptr;
-    TexginePoint p1 = {0.0, 0.0};
-    TexginePoint p2 = {0.0, 0.0};
+    TexginePoint p1 = { 0.0, 0.0 };
+    TexginePoint p2 = { 0.0, 0.0 };
     EXPECT_NO_THROW({
         tp->QuadTo(p1, p2);
         tp->SetPath(sp);
@@ -100,7 +99,7 @@ HWTEST_F(TexginePathTest, LineTo, TestSize.Level1)
 {
     std::shared_ptr<TexginePath> tp = std::make_shared<TexginePath>();
     std::shared_ptr<RSPath> sp = nullptr;
-    TexginePoint p = {0.0, 0.0};
+    TexginePoint p = { 0.0, 0.0 };
     EXPECT_NO_THROW({
         tp->LineTo(p);
         tp->SetPath(sp);

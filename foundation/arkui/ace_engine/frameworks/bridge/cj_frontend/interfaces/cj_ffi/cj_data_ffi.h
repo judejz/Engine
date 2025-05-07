@@ -17,6 +17,7 @@
 #define OHOS_ACE_FRAMEWORK_CJ_DATA_FFI_H
 
 #include "ffi_remote_data.h"
+
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {

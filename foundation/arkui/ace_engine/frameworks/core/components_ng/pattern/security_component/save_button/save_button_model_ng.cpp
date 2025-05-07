@@ -25,11 +25,10 @@ namespace OHOS::Ace::NG {
 std::unique_ptr<SaveButtonModelNG> SaveButtonModelNG::instance_ = nullptr;
 std::mutex SaveButtonModelNG::mutex_;
 
-static const std::vector<uint32_t> ICON_RESOURCE_TABLE = {
-    static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_FILLED_SVG),
+static const std::vector<uint32_t> ICON_RESOURCE_TABLE = { static_cast<uint32_t>(
+                                                               InternalResource::ResourceId::SAVE_BUTTON_FILLED_SVG),
     static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_LINE_SVG),
-    static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG)
-};
+    static_cast<uint32_t>(InternalResource::ResourceId::SAVE_BUTTON_PICTURE_SVG) };
 
 SaveButtonModelNG* SaveButtonModelNG::GetInstance()
 {
@@ -42,11 +41,11 @@ SaveButtonModelNG* SaveButtonModelNG::GetInstance()
     return instance_.get();
 }
 
-void SaveButtonModelNG::Create(int32_t text, int32_t icon,
-    int32_t backgroundType, bool isArkuiComponent)
+void SaveButtonModelNG::Create(int32_t text, int32_t icon, int32_t backgroundType, bool isArkuiComponent)
 {
-    SecurityComponentModelNG::CreateCommon(V2::SAVE_BUTTON_ETS_TAG,
-        text, icon, backgroundType, []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); }, isArkuiComponent);
+    SecurityComponentModelNG::CreateCommon(
+        V2::SAVE_BUTTON_ETS_TAG, text, icon, backgroundType,
+        []() { return AceType::MakeRefPtr<SecurityComponentPattern>(); }, isArkuiComponent);
 }
 
 bool SaveButtonModelNG::GetIconResource(int32_t iconStyle, InternalResource::ResourceId& id)

@@ -15,10 +15,11 @@
 
 #ifndef STROKES_H
 #define STROKES_H
-#include "test_base.h"
 #include <bits/alltypes.h>
-#include <native_drawing/drawing_rect.h>
 #include <native_drawing/drawing_canvas.h>
+#include <native_drawing/drawing_rect.h>
+
+#include "test_base.h"
 
 class Strokes2 : public TestBase {
 public:
@@ -26,7 +27,7 @@ public:
     ~Strokes2() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    OH_Drawing_Path *fPath = nullptr;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    OH_Drawing_Path* fPath = nullptr;
 };
 #endif // STROKES_H

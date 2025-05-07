@@ -54,8 +54,8 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("sideLength",
-            GetSideLength().value_or(patternLockTheme->GetSideLength()).ToString().c_str(), filter);
+        json->PutExtAttr(
+            "sideLength", GetSideLength().value_or(patternLockTheme->GetSideLength()).ToString().c_str(), filter);
     }
 
     ACE_DEFINE_PROPERTY_ITEM_WITHOUT_GROUP(SideLength, Dimension, PROPERTY_UPDATE_MEASURE);

@@ -14,11 +14,12 @@
  */
 
 #include <gtest/gtest.h>
+
+#include "common/rs_obj_abs_geometry.h"
 #include "drawable/rs_property_drawable_foreground.h"
 #include "pipeline/rs_render_node.h"
 #include "render/rs_drawing_filter.h"
 #include "render/rs_foreground_effect_filter.h"
-#include "common/rs_obj_abs_geometry.h"
 
 using namespace testing;
 using namespace testing::ext;

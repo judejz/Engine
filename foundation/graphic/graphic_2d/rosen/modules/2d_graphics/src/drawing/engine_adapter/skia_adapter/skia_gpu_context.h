@@ -16,8 +16,8 @@
 #ifndef SKIA_GPUCONTEXT_H
 #define SKIA_GPUCONTEXT_H
 
-#include <unordered_map>
 #include <array>
+#include <unordered_map>
 
 #include "include/core/SkExecutor.h"
 #include "include/gpu/GrContextOptions.h"
@@ -25,7 +25,6 @@
 
 #include "image/gpu_context.h"
 #include "impl_interface/gpu_context_impl.h"
-
 
 namespace OHOS {
 namespace Rosen {
@@ -37,6 +36,7 @@ public:
 
     sk_sp<SkData> load(const SkData& key) override;
     void store(const SkData& key, const SkData& data) override;
+
 private:
     GPUContextOptions::PersistentCache* cache_;
 };
@@ -81,26 +81,26 @@ public:
 
     void PurgeUnlockedResources(bool scratchResourcesOnly) override;
 
-    void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag) override;
+    void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag& tag) override;
 
     void PurgeUnlockedResourcesByPid(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet) override;
 
     void PurgeUnlockAndSafeCacheGpuResources() override;
 
-    void ReleaseByTag(const GPUResourceTag &tag) override;
+    void ReleaseByTag(const GPUResourceTag& tag) override;
 
     void PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
         const std::set<pid_t>& protectedPidSet) override;
 
     void ResetContext() override;
 
-    void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) override;
+    void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag& tag) override;
 
     void DumpMemoryStatistics(TraceMemoryDump* traceMemoryDump) override;
 
-    void SetCurrentGpuResourceTag(const GPUResourceTag &tag) override;
+    void SetCurrentGpuResourceTag(const GPUResourceTag& tag) override;
 
-    void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out) override;
+    void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t>& out) override;
 
     void InitGpuMemoryLimit(MemoryOverflowCalllback callback, uint64_t size) override;
 #ifdef RS_ENABLE_VK
@@ -118,6 +118,7 @@ public:
     static std::function<void(const std::function<void()>& task)> GetPostFunc(sk_sp<GrDirectContext> grContext);
 
     void VmaDefragment() override;
+
 private:
     sk_sp<GrDirectContext> grContext_;
     std::shared_ptr<SkiaPersistentCache> skiaPersistentCache_;

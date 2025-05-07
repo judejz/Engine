@@ -14,6 +14,7 @@
  */
 
 #include <type_traits>
+
 #include "gtest/gtest.h"
 
 #define private public
@@ -110,15 +111,15 @@ constexpr float SCALE_PREVIEW_HEIGHT_FORTH = 100.0f;
 constexpr float SCALE_MENU_HEIGHT = 952.0f;
 constexpr float MENU_SIZE_WIDTH_SECOND = 199.0f;
 constexpr double DIP_SCALE = 1.5;
-const std::vector<std::string> FONT_FAMILY_VALUE = {"cursive"};
+const std::vector<std::string> FONT_FAMILY_VALUE = { "cursive" };
 constexpr double CONST_DOUBLE_ZREO = 0.0;
 constexpr float SCALE_ANIMATION_FISRT = 0.8f;
 constexpr float SCALE_ANIMATION_SECOND = 1.0f;
 constexpr float PLACEMENT_MENU_SPACE = 12.0f;
-const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" },
-    { "", "icon3" }, { "", "" } };
-const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" },
-    { "", "" }, { "", "icon4_new" } };
+const std::vector<SelectParam> CREATE_VALUE = { { "content1", "icon1" }, { "content2", "" }, { "", "icon3" },
+    { "", "" } };
+const std::vector<SelectParam> CREATE_VALUE_NEW = { { "content1_new", "" }, { "", "icon4_new" }, { "", "" },
+    { "", "icon4_new" } };
 } // namespace
 class MenuLayout2TestNg : public testing::Test {
 public:
@@ -643,8 +644,7 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg4700, TestSize.Level1)
     EXPECT_EQ(previewGeometryNode->GetFrameSize(), SizeF(-MENU_SIZE_WIDTH_SECOND, -MENU_SIZE_WIDTH_SECOND * 2));
     auto expectMenuOffset = OffsetF(-MENU_SIZE_WIDTH_SECOND, CONST_DOUBLE_ZREO);
     EXPECT_EQ(menuGeometryNode->GetFrameOffset(), expectMenuOffset);
-    EXPECT_EQ(menuGeometryNode->GetFrameSize(),
-        SizeF(MENU_SIZE_WIDTH_SECOND, CONST_DOUBLE_ZREO));
+    EXPECT_EQ(menuGeometryNode->GetFrameSize(), SizeF(MENU_SIZE_WIDTH_SECOND, CONST_DOUBLE_ZREO));
     /**
      * @tc.steps: step3. the window can not accommodate preview, placement is RIGHT, layout preview and menu
      * @tc.expected: menu and preview bottom right distance TARGET_SECURITY, align the menu with the preview in the
@@ -1365,12 +1365,12 @@ HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg5910, TestSize.Level1)
     EXPECT_EQ(layoutAlgorithm->previewScale_, scaleOptions.scaleTo - 1);
 }
 
-    /**
-    * @tc.name: MenuLayoutAlgorithmTestNg5920
-    * @tc.desc: Test Layout with preview content and stat/stop animation scale options
-    *           for MenuPreviewMode.CUSTOM
-    * @tc.type: FUNC
-    */
+/**
+ * @tc.name: MenuLayoutAlgorithmTestNg5920
+ * @tc.desc: Test Layout with preview content and stat/stop animation scale options
+ *           for MenuPreviewMode.CUSTOM
+ * @tc.type: FUNC
+ */
 HWTEST_F(MenuLayout2TestNg, MenuLayoutAlgorithmTestNg5920, TestSize.Level1)
 {
     /**

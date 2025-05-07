@@ -16,12 +16,12 @@
 #ifndef ROSENRENDER_ROSEN_WEBGL2_RENDERING_CONTEXT_OVERLOADS
 #define ROSENRENDER_ROSEN_WEBGL2_RENDERING_CONTEXT_OVERLOADS
 
-
-#include "GLES3/gl3.h"
-#include "securec.h"
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
+
+#include "GLES3/gl3.h"
 #include "napi/n_exporter.h"
+#include "securec.h"
 
 #ifdef __cplusplus
 extern "C" {

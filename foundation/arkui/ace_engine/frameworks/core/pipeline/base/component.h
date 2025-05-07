@@ -47,12 +47,7 @@ enum class UpdateType {
     ALL,
 };
 
-enum class UpdateRenderType : uint32_t {
-    NONE = 0,
-    LAYOUT = 1,
-    PAINT = 1 << 1,
-    EVENT = 1 << 2
-};
+enum class UpdateRenderType : uint32_t { NONE = 0, LAYOUT = 1, PAINT = 1 << 1, EVENT = 1 << 2 };
 
 enum class HoverAnimationType : int32_t {
     NONE,
@@ -201,8 +196,14 @@ public:
 
     virtual void OnWrap() {}
 
-    bool IsHeadComponent() const { return isHeadComponent_; }
-    bool IsTailComponent() const { return isTailComponent_; }
+    bool IsHeadComponent() const
+    {
+        return isHeadComponent_;
+    }
+    bool IsTailComponent() const
+    {
+        return isTailComponent_;
+    }
     static void MergeRSNode(const std::vector<RefPtr<Component>>& components);
     static void MergeRSNode(const std::vector<RefPtr<SingleChild>>& components);
     static void MergeRSNode(const std::vector<RefPtr<SingleChild>>& components, const RefPtr<Component>& mainComponent);

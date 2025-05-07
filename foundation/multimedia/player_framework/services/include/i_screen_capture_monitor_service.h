@@ -16,20 +16,20 @@
 #ifndef I_SCREEN_CAPTURE_MONITOR_SERVICE_H
 #define I_SCREEN_CAPTURE_MONITOR_SERVICE_H
 
-#include <string>
 #include "refbase.h"
 #include "screen_capture_monitor.h"
+#include <string>
 
 namespace OHOS {
 namespace Media {
 class IScreenCaptureMonitorService {
 public:
-    virtual ~IScreenCaptureMonitorService() = default;
-    virtual int32_t IsScreenCaptureWorking() = 0;
-    virtual void RegisterScreenCaptureMonitorListener(
-        sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) = 0;
-    virtual void UnregisterScreenCaptureMonitorListener(
-        sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) = 0;
+  virtual ~IScreenCaptureMonitorService() = default;
+  virtual int32_t IsScreenCaptureWorking() = 0;
+  virtual void RegisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) = 0;
+  virtual void UnregisterScreenCaptureMonitorListener(
+      sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener) = 0;
 };
 } // namespace Media
 } // namespace OHOS

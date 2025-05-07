@@ -19,10 +19,10 @@
 #include "audio_info.h"
 
 #include <chrono>
-#include <thread>
 #include <fstream>
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
+#include <thread>
 
 using namespace std;
 using namespace testing::ext;
@@ -36,48 +36,52 @@ void AudioSpatializationManagerUnitTest::TearDownTestCase(void) {}
 void AudioSpatializationManagerUnitTest::SetUp(void) {}
 void AudioSpatializationManagerUnitTest::TearDown(void) {}
 
-void HeadTrackingDataRequestedChangeCallbackTest::OnHeadTrackingDataRequestedChange(bool isRequested)
-{
-    return;
+void HeadTrackingDataRequestedChangeCallbackTest::
+    OnHeadTrackingDataRequestedChange(bool isRequested) {
+  return;
 }
 
 /**
-* @tc.name   : Test IsHeadTrackingDataRequested API
-* @tc.number : IsHeadTrackingDataRequested_001
-* @tc.desc   : Test IsHeadTrackingDataRequested interface.
-*/
-HWTEST(AudioSpatializationManagerUnitTest, IsHeadTrackingDataRequested_001, TestSize.Level1)
-{
-    std::string address = "";
-    auto ret = AudioSpatializationManager::GetInstance()->IsHeadTrackingDataRequested(address);
-    EXPECT_EQ(false, ret);
+ * @tc.name   : Test IsHeadTrackingDataRequested API
+ * @tc.number : IsHeadTrackingDataRequested_001
+ * @tc.desc   : Test IsHeadTrackingDataRequested interface.
+ */
+HWTEST(AudioSpatializationManagerUnitTest, IsHeadTrackingDataRequested_001,
+       TestSize.Level1) {
+  std::string address = "";
+  auto ret =
+      AudioSpatializationManager::GetInstance()->IsHeadTrackingDataRequested(
+          address);
+  EXPECT_EQ(false, ret);
 }
 
 /**
-* @tc.name   : Test RegisterHeadTrackingDataRequestedEventListener API
-* @tc.number : RegisterHeadTrackingDataRequestedEventListener_001
-* @tc.desc   : Test RegisterHeadTrackingDataRequestedEventListener interface.
-*/
-HWTEST(AudioSpatializationManagerUnitTest, RegisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1)
-{
-    std::string address = "123";
-    std::shared_ptr<HeadTrackingDataRequestedChangeCallback> callback =
-        make_shared<HeadTrackingDataRequestedChangeCallbackTest>();
-    auto ret = AudioSpatializationManager::GetInstance()->RegisterHeadTrackingDataRequestedEventListener(address,
-        callback);
-    EXPECT_EQ(SUCCESS, ret);
+ * @tc.name   : Test RegisterHeadTrackingDataRequestedEventListener API
+ * @tc.number : RegisterHeadTrackingDataRequestedEventListener_001
+ * @tc.desc   : Test RegisterHeadTrackingDataRequestedEventListener interface.
+ */
+HWTEST(AudioSpatializationManagerUnitTest,
+       RegisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1) {
+  std::string address = "123";
+  std::shared_ptr<HeadTrackingDataRequestedChangeCallback> callback =
+      make_shared<HeadTrackingDataRequestedChangeCallbackTest>();
+  auto ret =
+      AudioSpatializationManager::GetInstance()
+          ->RegisterHeadTrackingDataRequestedEventListener(address, callback);
+  EXPECT_EQ(SUCCESS, ret);
 }
 
 /**
-* @tc.name   : Test UnregisterHeadTrackingDataRequestedEventListener API
-* @tc.number : UnregisterHeadTrackingDataRequestedEventListener_001
-* @tc.desc   : Test UnregisterHeadTrackingDataRequestedEventListener interface.
-*/
-HWTEST(AudioSpatializationManagerUnitTest, UnregisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1)
-{
-    std::string address = "123";
-    auto ret = AudioSpatializationManager::GetInstance()->UnregisterHeadTrackingDataRequestedEventListener(address);
-    EXPECT_EQ(SUCCESS, ret);
+ * @tc.name   : Test UnregisterHeadTrackingDataRequestedEventListener API
+ * @tc.number : UnregisterHeadTrackingDataRequestedEventListener_001
+ * @tc.desc   : Test UnregisterHeadTrackingDataRequestedEventListener interface.
+ */
+HWTEST(AudioSpatializationManagerUnitTest,
+       UnregisterHeadTrackingDataRequestedEventListener_001, TestSize.Level1) {
+  std::string address = "123";
+  auto ret = AudioSpatializationManager::GetInstance()
+                 ->UnregisterHeadTrackingDataRequestedEventListener(address);
+  EXPECT_EQ(SUCCESS, ret);
 }
 } // namespace AudioStandard
 } // namespace OHOS

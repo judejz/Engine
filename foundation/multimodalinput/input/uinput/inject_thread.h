@@ -30,25 +30,25 @@ extern std::unique_ptr<VirtualTouchScreen> g_pTouchScreen;
 extern std::unique_ptr<VirtualKeyboard> g_pKeyboard;
 
 struct InjectInputEvent {
-    int32_t deviceId { 0 };
-    int32_t type { 0 };
-    int32_t code { 0 };
-    int32_t value { 0 };
+  int32_t deviceId{0};
+  int32_t type{0};
+  int32_t code{0};
+  int32_t value{0};
 };
 
 class InjectThread {
 public:
-    static constexpr int32_t TOUCH_SCREEN_DEVICE_ID = 1;
-    static constexpr int32_t KEYBOARD_DEVICE_ID = 2;
-    InjectThread() = default;
-    virtual ~InjectThread() = default;
-    void InjectFunc() const;
-    void WaitFunc(InjectInputEvent injectInputEvent) const;
+  static constexpr int32_t TOUCH_SCREEN_DEVICE_ID = 1;
+  static constexpr int32_t KEYBOARD_DEVICE_ID = 2;
+  InjectThread() = default;
+  virtual ~InjectThread() = default;
+  void InjectFunc() const;
+  void WaitFunc(InjectInputEvent injectInputEvent) const;
 
 private:
-    static std::mutex mutex_;
-    static std::condition_variable conditionVariable_;
-    static std::vector<InjectInputEvent> injectQueue_;
+  static std::mutex mutex_;
+  static std::condition_variable conditionVariable_;
+  static std::vector<InjectInputEvent> injectQueue_;
 };
 } // namespace MMI
 } // namespace OHOS

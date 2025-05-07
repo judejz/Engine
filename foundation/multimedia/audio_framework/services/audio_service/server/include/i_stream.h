@@ -22,55 +22,56 @@
 namespace OHOS {
 namespace AudioStandard {
 enum IOperation {
-    OPERATION_INVALID = -1,
-    OPERATION_STARTED,
-    OPERATION_PAUSED,
-    OPERATION_STOPPED,
-    OPERATION_FLUSHED,
-    OPERATION_DRAINED,
-    OPERATION_RELEASED,
-    OPERATION_UNDERRUN,
-    OPERATION_UNDERFLOW,
-    OPERATION_SET_OFFLOAD_ENABLE,
-    OPERATION_UNSET_OFFLOAD_ENABLE,
+  OPERATION_INVALID = -1,
+  OPERATION_STARTED,
+  OPERATION_PAUSED,
+  OPERATION_STOPPED,
+  OPERATION_FLUSHED,
+  OPERATION_DRAINED,
+  OPERATION_RELEASED,
+  OPERATION_UNDERRUN,
+  OPERATION_UNDERFLOW,
+  OPERATION_SET_OFFLOAD_ENABLE,
+  OPERATION_UNSET_OFFLOAD_ENABLE,
 };
 
 enum IStatus {
-    I_STATUS_INVALID = -1,
-    I_STATUS_IDLE,
-    I_STATUS_STARTING,
-    I_STATUS_STARTED,
-    I_STATUS_PAUSING,
-    I_STATUS_PAUSED,
-    I_STATUS_FLUSHING_WHEN_STARTED,
-    I_STATUS_FLUSHING_WHEN_PAUSED,
-    I_STATUS_FLUSHING_WHEN_STOPPED,
-    I_STATUS_DRAINING,
-    I_STATUS_DRAINED,
-    I_STATUS_STOPPING,
-    I_STATUS_STOPPED,
-    I_STATUS_RELEASING,
-    I_STATUS_RELEASED,
+  I_STATUS_INVALID = -1,
+  I_STATUS_IDLE,
+  I_STATUS_STARTING,
+  I_STATUS_STARTED,
+  I_STATUS_PAUSING,
+  I_STATUS_PAUSED,
+  I_STATUS_FLUSHING_WHEN_STARTED,
+  I_STATUS_FLUSHING_WHEN_PAUSED,
+  I_STATUS_FLUSHING_WHEN_STOPPED,
+  I_STATUS_DRAINING,
+  I_STATUS_DRAINED,
+  I_STATUS_STOPPING,
+  I_STATUS_STOPPED,
+  I_STATUS_RELEASING,
+  I_STATUS_RELEASED,
 };
 
 class IStatusCallback {
 public:
-    virtual void OnStatusUpdate(IOperation operation) = 0;
+  virtual void OnStatusUpdate(IOperation operation) = 0;
 };
 
 class IStream {
 public:
-    virtual void SetStreamIndex(uint32_t index) = 0;
-    virtual uint32_t GetStreamIndex() = 0;
-    virtual int32_t Start() = 0;
-    virtual int32_t Pause() = 0;
-    virtual int32_t Flush() = 0;
-    virtual int32_t Drain() = 0;
-    virtual int32_t Stop() = 0;
-    virtual int32_t Release() = 0;
-    virtual void RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback) = 0;
-    virtual BufferDesc DequeueBuffer(size_t length) = 0;
-    virtual int32_t EnqueueBuffer(const BufferDesc &bufferDesc) = 0;
+  virtual void SetStreamIndex(uint32_t index) = 0;
+  virtual uint32_t GetStreamIndex() = 0;
+  virtual int32_t Start() = 0;
+  virtual int32_t Pause() = 0;
+  virtual int32_t Flush() = 0;
+  virtual int32_t Drain() = 0;
+  virtual int32_t Stop() = 0;
+  virtual int32_t Release() = 0;
+  virtual void
+  RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback) = 0;
+  virtual BufferDesc DequeueBuffer(size_t length) = 0;
+  virtual int32_t EnqueueBuffer(const BufferDesc &bufferDesc) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

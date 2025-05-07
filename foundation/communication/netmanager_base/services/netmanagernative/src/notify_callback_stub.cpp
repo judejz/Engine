@@ -41,8 +41,8 @@ NotifyCallbackStub::NotifyCallbackStub()
 
 NotifyCallbackStub::~NotifyCallbackStub() {}
 
-int32_t NotifyCallbackStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int32_t NotifyCallbackStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
+                                            MessageOption &option)
 {
     NETNATIVE_LOG_D("Stub call start, code:[%{public}d]", code);
     std::u16string myDescripter = NotifyCallbackStub::GetDescriptor();

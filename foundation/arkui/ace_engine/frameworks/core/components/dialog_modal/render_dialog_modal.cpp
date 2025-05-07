@@ -79,8 +79,7 @@ void RenderDialogModal::PerformLayout()
         selfSize = Size(GetLayoutParam().GetMaxSize().Width(),
             GetLayoutParam().GetMaxSize().Height() - statusBarPx - navigationBarPx);
     } else {
-        selfSize = Size(GetLayoutParam().GetMaxSize().Width(),
-                        dialogHeight - statusBarPx);
+        selfSize = Size(GetLayoutParam().GetMaxSize().Width(), dialogHeight - statusBarPx);
     }
     SetLayoutSize(selfSize);
     PerformClip();

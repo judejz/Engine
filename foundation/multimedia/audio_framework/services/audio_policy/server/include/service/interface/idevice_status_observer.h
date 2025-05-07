@@ -23,21 +23,29 @@ namespace OHOS {
 namespace AudioStandard {
 class IDeviceStatusObserver {
 public:
-    virtual void OnDeviceStatusUpdated(DeviceType devType, bool isConnected,
-        const std::string &macAddress, const std::string &deviceName,
-        const AudioStreamInfo &streamInfo) = 0;
-    virtual void OnPnpDeviceStatusUpdated(DeviceType devType, bool isConnected) = 0;
-    virtual void OnPnpDeviceStatusUpdated(DeviceType devType, bool isConnected,
-        const std::string &name, const std::string &adderess) = 0;
-    virtual void OnDeviceConfigurationChanged(DeviceType deviceType,
-        const std::string &macAddress, const std::string &deviceName,
-        const AudioStreamInfo &streamInfo) = 0;
-    virtual void OnDeviceStatusUpdated(DStatusInfo statusInfo, bool isStop = false) = 0;
-    virtual void OnServiceConnected(AudioServiceIndex serviceIndex) = 0;
-    virtual void OnServiceDisconnected(AudioServiceIndex serviceIndex) = 0;
-    virtual void OnForcedDeviceSelected(DeviceType devType, const std::string &macAddress) = 0;
-    virtual void OnDeviceStatusUpdated(AudioDeviceDescriptor &desc, bool isConnected) = 0;
-    virtual void OnDeviceInfoUpdated(AudioDeviceDescriptor &desc, const DeviceInfoUpdateCommand updateCommand) = 0;
+  virtual void OnDeviceStatusUpdated(DeviceType devType, bool isConnected,
+                                     const std::string &macAddress,
+                                     const std::string &deviceName,
+                                     const AudioStreamInfo &streamInfo) = 0;
+  virtual void OnPnpDeviceStatusUpdated(DeviceType devType,
+                                        bool isConnected) = 0;
+  virtual void OnPnpDeviceStatusUpdated(DeviceType devType, bool isConnected,
+                                        const std::string &name,
+                                        const std::string &adderess) = 0;
+  virtual void OnDeviceConfigurationChanged(
+      DeviceType deviceType, const std::string &macAddress,
+      const std::string &deviceName, const AudioStreamInfo &streamInfo) = 0;
+  virtual void OnDeviceStatusUpdated(DStatusInfo statusInfo,
+                                     bool isStop = false) = 0;
+  virtual void OnServiceConnected(AudioServiceIndex serviceIndex) = 0;
+  virtual void OnServiceDisconnected(AudioServiceIndex serviceIndex) = 0;
+  virtual void OnForcedDeviceSelected(DeviceType devType,
+                                      const std::string &macAddress) = 0;
+  virtual void OnDeviceStatusUpdated(AudioDeviceDescriptor &desc,
+                                     bool isConnected) = 0;
+  virtual void
+  OnDeviceInfoUpdated(AudioDeviceDescriptor &desc,
+                      const DeviceInfoUpdateCommand updateCommand) = 0;
 };
 } // namespace AudioStandard
 } // namespace OHOS

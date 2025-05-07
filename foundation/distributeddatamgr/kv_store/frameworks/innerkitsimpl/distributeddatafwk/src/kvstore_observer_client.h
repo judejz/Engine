@@ -16,29 +16,31 @@
 #ifndef KVSTORE_OBSERVER_CLIENT_H
 #define KVSTORE_OBSERVER_CLIENT_H
 
-#include <memory>
 #include "change_notification.h"
 #include "ikvstore_observer.h"
 #include "kvstore_observer.h"
 #include "refbase.h"
+#include <memory>
 
 namespace OHOS {
 namespace DistributedKv {
 class KvStoreObserverClient : public KvStoreObserverStub {
 public:
-    explicit KvStoreObserverClient(std::shared_ptr<KvStoreObserver> kvStoreObserver);
+  explicit KvStoreObserverClient(
+      std::shared_ptr<KvStoreObserver> kvStoreObserver);
 
-    ~KvStoreObserverClient();
+  ~KvStoreObserverClient();
 
-    void OnChange(const ChangeNotification &changeNotification) override;
-    void OnChange(const DataOrigin &origin, IKvStoreObserver::Keys &&keys) override;
+  void OnChange(const ChangeNotification &changeNotification) override;
+  void OnChange(const DataOrigin &origin,
+                IKvStoreObserver::Keys &&keys) override;
 
 private:
-    static const int MAX_TRY_COUNT = 10;
+  static const int MAX_TRY_COUNT = 10;
 
-    // client is responsible for free it when call UnSubscribeKvStore.
-    std::shared_ptr<KvStoreObserver> kvStoreObserver_;
+  // client is responsible for free it when call UnSubscribeKvStore.
+  std::shared_ptr<KvStoreObserver> kvStoreObserver_;
 };
-}  // namespace DistributedKv
-}  // namespace OHOS
-#endif  // KVSTORE_OBSERVER_CLIENT_H
+} // namespace DistributedKv
+} // namespace OHOS
+#endif // KVSTORE_OBSERVER_CLIENT_H

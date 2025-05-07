@@ -14,6 +14,7 @@
  */
 
 #include "core/components/tool_bar/rosen_render_tool_bar.h"
+
 #include "render_service_client/core/ui/rs_node.h"
 
 namespace OHOS::Ace {

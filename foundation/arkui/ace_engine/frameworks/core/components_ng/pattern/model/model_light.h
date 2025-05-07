@@ -16,34 +16,28 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LIGHT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LIGHT_H
 
+#include "model_position.h"
+
 #include "base/geometry/animatable_float.h"
 #include "base/geometry/quaternion.h"
 #include "base/geometry/vec3.h"
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_context.h"
-#include "model_position.h"
 
 namespace OHOS::Ace::NG {
-enum ModelLightType {
-    INVALID_LIGHT = 0,
-    DIRECTIONAL_LIGHT = 1,
-    POINT_LIGHT = 2,
-    SPOT_LIGHT = 3
-};
+enum ModelLightType { INVALID_LIGHT = 0, DIRECTIONAL_LIGHT = 1, POINT_LIGHT = 2, SPOT_LIGHT = 3 };
 
 class ModelLight : public virtual AceType {
     DECLARE_ACE_TYPE(ModelLight, AceType)
 public:
-    ModelLight(ModelLightType type, const Vec3& color, const AnimatableFloat& intensity,
-        bool shadow, const ModelPosition& position, const Quaternion& rotation)
-        : type_(type), shadow_(shadow), color_(color), intensity_(intensity),
-        position_(position), rotation_(rotation) {};
+    ModelLight(ModelLightType type, const Vec3& color, const AnimatableFloat& intensity, bool shadow,
+        const ModelPosition& position, const Quaternion& rotation)
+        : type_(type), shadow_(shadow), color_(color), intensity_(intensity), position_(position),
+          rotation_(rotation) {};
     ~ModelLight() override = default;
 
     using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallback(
-        const WeakPtr<PipelineBase>& context,
-        RenderNodeAnimationCallback&& callback)
+    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
     {
         intensity_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
         color_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
@@ -122,5 +116,5 @@ private:
     ModelPosition position_;
     Quaternion rotation_;
 };
-} // OHOS::Ace::NG
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_LIGHT_H

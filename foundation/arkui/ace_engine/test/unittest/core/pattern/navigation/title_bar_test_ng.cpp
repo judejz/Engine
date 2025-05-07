@@ -18,26 +18,25 @@
 #define protected public
 #define private public
 
-#include "core/components_ng/base/frame_node.h"
-#include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
+#include "test/mock/core/common/mock_theme_manager.h"
+#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 #include "core/animation/spring_curve.h"
 #include "core/animation/spring_motion.h"
-
 #include "core/components/common/layout/constants.h"
+#include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"
-#include "core/components_ng/pattern/navigation/title_bar_node.h"
-#include "core/components_ng/pattern/navigation/title_bar_pattern.h"
+#include "core/components_ng/pattern/navigation/bar_item_event_hub.h"
+#include "core/components_ng/pattern/navigation/nav_bar_layout_property.h"
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/nav_bar_pattern.h"
-#include "core/components_ng/pattern/navigation/nav_bar_layout_property.h"
-#include "core/components_ng/pattern/navigation/bar_item_event_hub.h"
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
+#include "core/components_ng/pattern/navigation/title_bar_node.h"
+#include "core/components_ng/pattern/navigation/title_bar_pattern.h"
+#include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
-#include "test/mock/core/common/mock_theme_manager.h"
-#include "test/mock/core/pipeline/mock_pipeline_context.h"
 
 using namespace testing;
 using namespace testing::ext;
@@ -55,7 +54,7 @@ const std::string EMPTY_TEXT = "";
 const std::string TITLE_BAR_TEXT = "title";
 const std::string TITLE_BAR_NODE_MENU = "menu";
 const std::string FRAME_ITEM_ETS_TAG = "FrameItem";
-const std::string NAVDES_GROUP_NODE =  "navdestination_group_node";
+const std::string NAVDES_GROUP_NODE = "navdestination_group_node";
 const std::string NAVIGATION_MENU_ETS_TAG = "NavigationMenu";
 const CalcDimension DEFAULT_PADDING = 24.0_vp;
 } // namespace
@@ -493,8 +492,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern005, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern007, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -510,8 +508,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern007, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern008, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -527,8 +524,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern008, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern009, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -545,8 +541,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern009, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern010, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -562,8 +557,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern010, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern011, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -580,8 +574,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern011, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern013, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -597,8 +590,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern013, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern014, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -614,8 +606,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern014, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern015, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -630,8 +621,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern015, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern016, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -647,8 +637,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern016, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern017, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -664,8 +653,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPattern017, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPattern018, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -973,8 +961,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternTest038, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPatternTest039, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -992,8 +979,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternTest039, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPatternTest040, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -1011,8 +997,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternTest040, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPatternTest041, TestSize.Level1)
 {
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -1032,7 +1017,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternTest041, TestSize.Level1)
  */
 HWTEST_F(TitleBarTestNg, TitleBarPatternTest042, TestSize.Level1)
 {
-     /**
+    /**
      * @tc.steps: step1. initialize parameters.
      */
     InitTitleBarTestNg();
@@ -1040,8 +1025,7 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternTest042, TestSize.Level1)
     /**
      * @tc.steps: step2. Get options default values.
      */
-    auto frameNode =
-        FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
+    auto frameNode = FrameNode::CreateFrameNode("BackButton", 33, AceType::MakeRefPtr<TitleBarPattern>());
     EXPECT_NE(frameNode, nullptr);
     auto titleBarPattern = frameNode->GetPattern<TitleBarPattern>();
     EXPECT_NE(titleBarPattern, nullptr);
@@ -1144,7 +1128,6 @@ HWTEST_F(TitleBarTestNg, MountMenu003, TestSize.Level1)
     MockPipelineContext::TearDown();
 }
 
-
 /**
  * @tc.name: MountMenu004
  * @tc.desc: Test MountMenu function.
@@ -1198,7 +1181,7 @@ HWTEST_F(TitleBarTestNg, OnWindowSizeChanged001, TestSize.Level1)
     ASSERT_NE(buttonNode, nullptr);
     buttonNode->MountToParent(menuNode);
     auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+        V2::BAR_ITEM_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
     ASSERT_NE(barItemNode, nullptr);
     barItemNode->MountToParent(buttonNode);
     barItemNode->SetIsMoreItemNode(true);
@@ -1263,20 +1246,20 @@ HWTEST_F(TitleBarTestNg, TitleBarPatternOnModifyDone001, TestSize.Level1)
     titleBarPattern_->tempTitleBarHeight_.SetUnit(DimensionUnit::NONE);
     EXPECT_EQ(titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE), NavigationTitleMode::FREE);
     EXPECT_TRUE(!titleBarPattern_->isInitialTitle_ && titleBarPattern_->isTitleChanged_);
-    EXPECT_FALSE(NearEqual(titleBarPattern_->GetTempTitleBarHeight(),
-        static_cast<float>(FULL_DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
-    EXPECT_FALSE(NearEqual(titleBarPattern_->GetTempTitleBarHeight(),
-        static_cast<float>(FULL_SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
+    EXPECT_FALSE(NearEqual(
+        titleBarPattern_->GetTempTitleBarHeight(), static_cast<float>(FULL_DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
+    EXPECT_FALSE(NearEqual(
+        titleBarPattern_->GetTempTitleBarHeight(), static_cast<float>(FULL_SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
     titleBarPattern_->OnModifyDone();
-    
+
     titleBarPattern_->isTitleChanged_ = true;
     titleBarPattern_->tempTitleBarHeight_ = FULL_DOUBLE_LINE_TITLEBAR_HEIGHT;
     EXPECT_EQ(titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE), NavigationTitleMode::FREE);
     EXPECT_TRUE(!titleBarPattern_->isInitialTitle_ && titleBarPattern_->isTitleChanged_);
-    EXPECT_TRUE(NearEqual(titleBarPattern_->GetTempTitleBarHeight(),
-        static_cast<float>(FULL_DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
+    EXPECT_TRUE(NearEqual(
+        titleBarPattern_->GetTempTitleBarHeight(), static_cast<float>(FULL_DOUBLE_LINE_TITLEBAR_HEIGHT.ConvertToPx())));
     titleBarPattern_->OnModifyDone();
-    
+
     titleBarPattern_->isTitleChanged_ = false;
     EXPECT_EQ(titleBarLayoutProperty->GetTitleModeValue(NavigationTitleMode::FREE), NavigationTitleMode::FREE);
     EXPECT_TRUE(!titleBarPattern_->isInitialTitle_ && !titleBarPattern_->isTitleChanged_);
@@ -1352,12 +1335,13 @@ HWTEST_F(TitleBarTestNg, OnWindowSizeChanged002, TestSize.Level1)
     ASSERT_EQ(titleBarNode->GetMenu(), nullptr);
     titleBarPattern_->OnWindowSizeChanged(100, 100, type);
 
-    titleBarPattern_->maxMenuNums_ = SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE ?
-        MAX_MENU_NUM_LARGE : MAX_MENU_NUM_SMALL;
+    titleBarPattern_->maxMenuNums_ = SystemProperties::GetDeviceOrientation() == DeviceOrientation::LANDSCAPE
+                                         ? MAX_MENU_NUM_LARGE
+                                         : MAX_MENU_NUM_SMALL;
     titleBarNode->menu_ = FrameNode::CreateFrameNode("Menu", 101, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto buttonNode = FrameNode::CreateFrameNode("Button", 201, AceType::MakeRefPtr<ButtonPattern>());
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 301, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto barItemNode =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 301, []() { return AceType::MakeRefPtr<Pattern>(); });
     buttonNode->children_.emplace_back(barItemNode);
     titleBarNode->menu_->children_.emplace_back(buttonNode);
     EXPECT_EQ(titleBarLayoutProperty->GetTitleBarParentTypeValue(TitleBarParentType::NAVBAR),
@@ -1386,8 +1370,8 @@ HWTEST_F(TitleBarTestNg, OnWindowSizeChanged003, TestSize.Level1)
     WindowSizeChangeReason type = WindowSizeChangeReason::RESIZE;
     titleBarNode->menu_ = FrameNode::CreateFrameNode("Menu", 101, AceType::MakeRefPtr<LinearLayoutPattern>(true));
     auto buttonNode = FrameNode::CreateFrameNode("Button", 201, AceType::MakeRefPtr<ButtonPattern>());
-    auto barItemNode = BarItemNode::GetOrCreateBarItemNode(
-            V2::BAR_ITEM_ETS_TAG, 301, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto barItemNode =
+        BarItemNode::GetOrCreateBarItemNode(V2::BAR_ITEM_ETS_TAG, 301, []() { return AceType::MakeRefPtr<Pattern>(); });
     buttonNode->children_.emplace_back(barItemNode);
     titleBarNode->menu_->children_.emplace_back(buttonNode);
     EXPECT_EQ(titleBarLayoutProperty->GetTitleBarParentTypeValue(TitleBarParentType::NAVBAR),
@@ -1429,7 +1413,7 @@ HWTEST_F(TitleBarTestNg, GetFontSize001, TestSize.Level1)
     MockPipelineContext::GetCurrent()->SetThemeManager(themeManager);
     auto theme = AceType::MakeRefPtr<NavigationBarTheme>();
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(theme));
-    
+
     AceApplicationInfo::GetInstance().apiVersion_ = static_cast<int32_t>(PlatformVersion::VERSION_TEN);
     float singleHeight = static_cast<float>(SINGLE_LINE_TITLEBAR_HEIGHT.ConvertToPx());
     titleBarPattern_->maxTitleBarHeight_ = singleHeight;

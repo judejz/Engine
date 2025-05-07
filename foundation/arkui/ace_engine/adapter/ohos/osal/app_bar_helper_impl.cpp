@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#include "core/common/app_bar_helper.h"
-
 #include "bundlemgr/bundle_mgr_interface.h"
 #include "iservice_registry.h"
 #include "system_ability_definition.h"
+
+#include "core/common/app_bar_helper.h"
 
 namespace OHOS::Ace {
 

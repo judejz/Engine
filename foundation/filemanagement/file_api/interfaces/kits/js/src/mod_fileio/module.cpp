@@ -30,24 +30,24 @@ using namespace std;
 namespace OHOS {
 namespace DistributedFS {
 namespace ModuleFileIO {
-static napi_value Export(napi_env env, napi_value exports)
-{
-    std::vector<unique_ptr<NExporter>> products;
-    products.emplace_back(make_unique<PropNExporter>(env, exports));
-    products.emplace_back(make_unique<DirentNExporter>(env, exports));
-    products.emplace_back(make_unique<DirNExporter>(env, exports));
-    products.emplace_back(make_unique<StatNExporter>(env, exports));
-    products.emplace_back(make_unique<StreamNExporter>(env, exports));
-    products.emplace_back(make_unique<WatcherNExporter>(env, exports));
-    products.emplace_back(make_unique<Constants>(env, exports));
+static napi_value Export(napi_env env, napi_value exports) {
+  std::vector<unique_ptr<NExporter>> products;
+  products.emplace_back(make_unique<PropNExporter>(env, exports));
+  products.emplace_back(make_unique<DirentNExporter>(env, exports));
+  products.emplace_back(make_unique<DirNExporter>(env, exports));
+  products.emplace_back(make_unique<StatNExporter>(env, exports));
+  products.emplace_back(make_unique<StreamNExporter>(env, exports));
+  products.emplace_back(make_unique<WatcherNExporter>(env, exports));
+  products.emplace_back(make_unique<Constants>(env, exports));
 
-    for (auto &&product : products) {
-        if (!product->Export()) {
-            HILOGE("INNER BUG. Failed to export class %{public}s for module fileio", product->GetClassName().c_str());
-            return nullptr;
-        }
+  for (auto &&product : products) {
+    if (!product->Export()) {
+      HILOGE("INNER BUG. Failed to export class %{public}s for module fileio",
+             product->GetClassName().c_str());
+      return nullptr;
     }
-    return exports;
+  }
+  return exports;
 }
 
 NAPI_MODULE(fileio, Export)

@@ -59,11 +59,12 @@ void SideBarContainerLayoutAlgorithm::Measure(LayoutWrapper* layoutWrapper)
     auto layoutProperty = AceType::DynamicCast<SideBarContainerLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_VOID(layoutProperty);
     const auto& constraint = layoutProperty->GetLayoutConstraint();
-    auto idealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN ?
-    CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT)).ConvertToSizeT() :
-    CreateIdealSize(
-        constraint.value(), Axis::HORIZONTAL, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
+    auto idealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN
+                         ? CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
+                               layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT))
+                               .ConvertToSizeT()
+                         : CreateIdealSize(constraint.value(), Axis::HORIZONTAL,
+                               layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
     layoutWrapper->GetGeometryNode()->SetFrameSize(idealSize);
 
     AdjustMinAndMaxSideBarWidth(layoutWrapper);
@@ -416,11 +417,12 @@ void SideBarContainerLayoutAlgorithm::MeasureSideBar(
     const RefPtr<SideBarContainerLayoutProperty>& layoutProperty, const RefPtr<LayoutWrapper>& sideBarLayoutWrapper)
 {
     auto constraint = layoutProperty->GetLayoutConstraint();
-    auto sideBarIdealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN ?
-        CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT)).ConvertToSizeT():
-        CreateIdealSize(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
+    auto sideBarIdealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN
+                                ? CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT))
+                                      .ConvertToSizeT()
+                                : CreateIdealSize(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
     const auto& padding = layoutProperty->CreatePaddingAndBorder();
     realSideBarHeight_ = sideBarIdealSize.Height() - padding.top.value_or(0) - padding.bottom.value_or(0);
     if (LessNotEqual(realSideBarHeight_, 0.0f)) {
@@ -464,11 +466,12 @@ void SideBarContainerLayoutAlgorithm::MeasureDivider(const RefPtr<SideBarContain
     auto constraint = layoutProperty->GetLayoutConstraint();
     CHECK_NULL_VOID(constraint);
     auto scaleProperty = constraint->scaleProperty;
-    auto dividerIdealSize = Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN) ?
-    CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT)).ConvertToSizeT() :
-    CreateIdealSize(
-        constraint.value(), Axis::HORIZONTAL, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
+    auto dividerIdealSize = Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_TEN)
+                                ? CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT))
+                                      .ConvertToSizeT()
+                                : CreateIdealSize(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
 
     auto dividerStrokeWidth = layoutProperty->GetDividerStrokeWidth().value_or(DEFAULT_DIVIDER_STROKE_WIDTH);
     auto dividerStartMargin = layoutProperty->GetDividerStartMargin().value_or(DEFAULT_DIVIDER_START_MARGIN);
@@ -507,11 +510,12 @@ void SideBarContainerLayoutAlgorithm::MeasureSideBarContent(
     }
     contentWidth = std::max(contentWidth, minContentWidth_);
 
-    auto contentIdealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN ?
-    CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
-        layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT)).ConvertToSizeT() :
-    CreateIdealSize(
-        constraint.value(), Axis::HORIZONTAL, layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
+    auto contentIdealSize = PipelineContext::GetCurrentContext()->GetMinPlatformVersion() >= PLATFORM_VERSION_TEN
+                                ? CreateIdealSizeByPercentRef(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT))
+                                      .ConvertToSizeT()
+                                : CreateIdealSize(constraint.value(), Axis::HORIZONTAL,
+                                      layoutProperty->GetMeasureType(MeasureType::MATCH_PARENT), true);
     contentIdealSize.SetWidth(contentWidth);
     contentIdealSize.SetHeight(realSideBarHeight_);
     auto contentConstraint = layoutProperty->CreateChildConstraint();
@@ -609,8 +613,8 @@ void SideBarContainerLayoutAlgorithm::LayoutControlButton(
     if ((sideBarPosition == SideBarPosition::END) &&             // sideBarPosition is End, other pass
         (!layoutProperty->GetControlButtonLeft().has_value())) { // origin value has not set
         auto defaultControlButtonLeft = DEFAULT_CONTROL_BUTTON_LEFT - CONTROL_BUTTON_PADDING;
-        auto defaultControlButtonLeftPx = ConvertToPx(defaultControlButtonLeft, scaleProperty, parentWidth).value_or(0)
-            + padding.right.value_or(0);
+        auto defaultControlButtonLeftPx =
+            ConvertToPx(defaultControlButtonLeft, scaleProperty, parentWidth).value_or(0) + padding.right.value_or(0);
         auto controlButtonWidthPx = ConvertToPx(controlButtonWidth, scaleProperty, parentWidth).value_or(0);
         controlButtonLeftPx = parentWidth - defaultControlButtonLeftPx - controlButtonWidthPx;
     }

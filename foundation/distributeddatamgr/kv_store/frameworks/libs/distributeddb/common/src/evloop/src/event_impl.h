@@ -16,61 +16,62 @@
 #ifndef EVENT_IMPL_H
 #define EVENT_IMPL_H
 
+#include "ievent.h"
 #include <climits>
 #include <condition_variable>
-#include "ievent.h"
 
 namespace DistributedDB {
 class EventLoopImpl;
 
 class EventImpl : public IEvent {
 public:
-    explicit EventImpl(EventTime timeout);
-    EventImpl(const EventFd &fd, EventsMask events, EventTime timeout);
-    ~EventImpl() override;
+  explicit EventImpl(EventTime timeout);
+  EventImpl(const EventFd &fd, EventsMask events, EventTime timeout);
+  ~EventImpl() override;
 
-    int SetAction(const EventAction &action, const EventFinalizer &finalizer) override;
-    int AddEvents(EventsMask events) override;
-    int RemoveEvents(EventsMask events) override;
-    int SetTimeout(EventTime timeout) override;
-    int Detach(bool wait) override;
-    void IgnoreFinalizer() override;
+  int SetAction(const EventAction &action,
+                const EventFinalizer &finalizer) override;
+  int AddEvents(EventsMask events) override;
+  int RemoveEvents(EventsMask events) override;
+  int SetTimeout(EventTime timeout) override;
+  int Detach(bool wait) override;
+  void IgnoreFinalizer() override;
 
-    int CheckStatus() const;
-    bool IsTimer() const;
-    bool IsValidFd() const;
-    EventFd GetEventFd() const;
-    EventsMask GetEvents() const;
-    bool SetLoop(EventLoopImpl *loop);
-    void Wait();
-    bool Attached(const EventLoopImpl *loop, bool &isLoopConfused) const;
-    void SetEvents(bool isAdd, EventsMask events);
-    void SetRevents(EventsMask events);
-    void SetTimeoutPeriod(EventTime timeout);
-    void SetStartTime(EventTime startTime);
-    bool GetTimeoutPoint(EventTime &timePoint) const;
-    void UpdateElapsedTime(EventTime now);
-    int Dispatch();
-    bool IsValidArg(EventsMask events) const;
-    bool IsValidArg(EventTime timeout) const;
-    DISABLE_COPY_ASSIGN_MOVE(EventImpl);
+  int CheckStatus() const;
+  bool IsTimer() const;
+  bool IsValidFd() const;
+  EventFd GetEventFd() const;
+  EventsMask GetEvents() const;
+  bool SetLoop(EventLoopImpl *loop);
+  void Wait();
+  bool Attached(const EventLoopImpl *loop, bool &isLoopConfused) const;
+  void SetEvents(bool isAdd, EventsMask events);
+  void SetRevents(EventsMask events);
+  void SetTimeoutPeriod(EventTime timeout);
+  void SetStartTime(EventTime startTime);
+  bool GetTimeoutPoint(EventTime &timePoint) const;
+  void UpdateElapsedTime(EventTime now);
+  int Dispatch();
+  bool IsValidArg(EventsMask events) const;
+  bool IsValidArg(EventTime timeout) const;
+  DISABLE_COPY_ASSIGN_MOVE(EventImpl);
 
-    static constexpr int MAX_TIME_VALUE = INT_MAX / 2; // half of the max
+  static constexpr int MAX_TIME_VALUE = INT_MAX / 2; // half of the max
 
 private:
-    DECLARE_OBJECT_TAG(EventImpl);
+  DECLARE_OBJECT_TAG(EventImpl);
 
-    EventFd fd_;
-    EventsMask events_;
-    EventsMask revents_;
-    EventTime timeout_; // should not < 0
-    EventTime start_;
-    EventLoopImpl *loop_;
-    EventAction action_;
-    EventFinalizer finalizer_;
-    bool ignoreFinalizer_;
-    std::condition_variable detached_;
+  EventFd fd_;
+  EventsMask events_;
+  EventsMask revents_;
+  EventTime timeout_; // should not < 0
+  EventTime start_;
+  EventLoopImpl *loop_;
+  EventAction action_;
+  EventFinalizer finalizer_;
+  bool ignoreFinalizer_;
+  std::condition_variable detached_;
 };
-}
+} // namespace DistributedDB
 
 #endif // EVENT_IMPL_H

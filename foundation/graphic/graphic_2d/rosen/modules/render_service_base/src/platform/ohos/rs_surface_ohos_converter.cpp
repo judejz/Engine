@@ -19,8 +19,9 @@
 #include "render_backend/ohos/rs_render_surface_ohos.h"
 #else
 #include "rs_surface_ohos.h"
-#include "platform/ohos/backend/rs_surface_ohos_raster.h"
+
 #include "platform/ohos/backend/rs_surface_ohos_gl.h"
+#include "platform/ohos/backend/rs_surface_ohos_raster.h"
 #ifdef RS_ENABLE_VK
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif

@@ -17,37 +17,37 @@
 
 namespace OHOS::Ace::Framework {
 
-static const std::unordered_set<std::string> g_clickPreventDefPattern = {"RichEditor"};
+static const std::unordered_set<std::string> g_clickPreventDefPattern = { "RichEditor" };
 static const std::unordered_set<std::string> g_touchPreventDefPattern = {};
 
 #ifdef USE_ARK_ENGINE
-Local<JSValueRef> JsStopPropagation(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JsStopPropagation(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (eventInfo) {
         eventInfo->SetStopPropagation(true);
     }
     return JSValueRef::Undefined(info->GetVM());
 }
 
-Local<JSValueRef> JsPreventDefault(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JsPreventDefault(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (eventInfo) {
         eventInfo->SetPreventDefault(true);
     }
     return JSValueRef::Undefined(info->GetVM());
 }
 
-Local<JSValueRef> JsClickPreventDefault(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JsClickPreventDefault(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (eventInfo) {
         auto patternName = eventInfo->GetPatternName();
         if (g_clickPreventDefPattern.find(patternName.c_str()) == g_clickPreventDefPattern.end()) {
@@ -60,11 +60,11 @@ Local<JSValueRef> JsClickPreventDefault(panda::JsiRuntimeCallInfo *info)
     return JSValueRef::Undefined(info->GetVM());
 }
 
-Local<JSValueRef> JsTouchPreventDefault(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JsTouchPreventDefault(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<BaseEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (eventInfo) {
         auto patternName = eventInfo->GetPatternName();
         if (g_touchPreventDefPattern.find(patternName.c_str()) == g_touchPreventDefPattern.end()) {
@@ -77,11 +77,11 @@ Local<JSValueRef> JsTouchPreventDefault(panda::JsiRuntimeCallInfo *info)
     return JSValueRef::Undefined(info->GetVM());
 }
 
-Local<JSValueRef> JsGetHistoricalPoints(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JsGetHistoricalPoints(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
-    auto eventInfo = static_cast<TouchEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(
-        info->GetVM(), 0));
+    auto eventInfo =
+        static_cast<TouchEventInfo*>(panda::Local<panda::ObjectRef>(thisObj)->GetNativePointerField(info->GetVM(), 0));
     if (!eventInfo) {
         return JSValueRef::Undefined(info->GetVM());
     }
@@ -89,29 +89,29 @@ Local<JSValueRef> JsGetHistoricalPoints(panda::JsiRuntimeCallInfo *info)
     history = eventInfo->GetHistory();
     Local<ArrayRef> valueArray = ArrayRef::New(info->GetVM(), history.size());
     auto index = 0;
-    for (auto const &point : history) {
+    for (auto const& point : history) {
         Local<ObjectRef> touchObject = ObjectRef::New(info->GetVM());
         const OHOS::Ace::Offset& globalLocation = point.GetGlobalLocation();
         const OHOS::Ace::Offset& localLocation = point.GetLocalLocation();
         const OHOS::Ace::Offset& screenLocation = point.GetScreenLocation();
         touchObject->Set(info->GetVM(), ToJSValue("id"), ToJSValue(point.GetFingerId()));
         touchObject->Set(info->GetVM(), ToJSValue("type"), ToJSValue(static_cast<int32_t>(point.GetTouchType())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("x"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(localLocation.GetX())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("y"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(localLocation.GetY())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("screenX"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetX())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("screenY"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetY())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("windowX"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetX())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("windowY"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetY())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("displayX"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(screenLocation.GetX())));
-        touchObject->Set(info->GetVM(),
-            ToJSValue("displayY"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(screenLocation.GetY())));
+        touchObject->Set(
+            info->GetVM(), ToJSValue("x"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(localLocation.GetX())));
+        touchObject->Set(
+            info->GetVM(), ToJSValue("y"), ToJSValue(PipelineBase::Px2VpWithCurrentDensity(localLocation.GetY())));
+        touchObject->Set(info->GetVM(), ToJSValue("screenX"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetX())));
+        touchObject->Set(info->GetVM(), ToJSValue("screenY"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetY())));
+        touchObject->Set(info->GetVM(), ToJSValue("windowX"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetX())));
+        touchObject->Set(info->GetVM(), ToJSValue("windowY"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(globalLocation.GetY())));
+        touchObject->Set(info->GetVM(), ToJSValue("displayX"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(screenLocation.GetX())));
+        touchObject->Set(info->GetVM(), ToJSValue("displayY"),
+            ToJSValue(PipelineBase::Px2VpWithCurrentDensity(screenLocation.GetY())));
 
         Local<ObjectRef> objRef = ObjectRef::New(info->GetVM());
         objRef->Set(info->GetVM(), ToJSValue("touchObject"), (touchObject));

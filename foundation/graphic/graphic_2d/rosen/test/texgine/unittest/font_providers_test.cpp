@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
 
 #include "font_collection.h"
 #include "texgine/font_providers.h"
@@ -28,7 +28,7 @@ namespace Rosen {
 namespace TextEngine {
 class MockFontProvider : public IFontProvider {
 public:
-    MOCK_METHOD(std::shared_ptr<VariantFontStyleSet>, MatchFamily, (const std::string &familyName), (noexcept(true)));
+    MOCK_METHOD(std::shared_ptr<VariantFontStyleSet>, MatchFamily, (const std::string& familyName), (noexcept(true)));
 };
 
 struct MockVars {
@@ -36,17 +36,17 @@ struct MockVars {
     std::vector<std::shared_ptr<VariantFontStyleSet>> catchedFontStyleSets;
 } g_fpMockvars;
 
-void InitFpMockVars(struct MockVars &&vars)
+void InitFpMockVars(struct MockVars&& vars)
 {
     g_fpMockvars = std::move(vars);
 }
 
-FontCollection::FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>> &&fontStyleSets)
+FontCollection::FontCollection(std::vector<std::shared_ptr<VariantFontStyleSet>>&& fontStyleSets)
 {
     g_fpMockvars.catchedFontStyleSets = std::move(fontStyleSets);
 }
 
-std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
+std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::string& familyName) noexcept(true)
 {
     return g_fpMockvars.systemFontProviderMatchFamilyRetval;
 }
@@ -73,15 +73,15 @@ HWTEST_F(FontProvidersTest, CreateAndSystemOnly, TestSize.Level1)
     InitFpMockVars({});
     auto fp1 = FontProviders::Create();
     ASSERT_NE(fp1, nullptr);
-    auto fc1 = fp1->GenerateFontCollection({"Create"});
+    auto fc1 = fp1->GenerateFontCollection({ "Create" });
     ASSERT_NE(fc1, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 0u);
 
     // SystemFontOnly
-    InitFpMockVars({.systemFontProviderMatchFamilyRetval = fss1});
+    InitFpMockVars({ .systemFontProviderMatchFamilyRetval = fss1 });
     auto fp2 = FontProviders::SystemFontOnly();
     ASSERT_NE(fp2, nullptr);
-    auto fc2 = fp2->GenerateFontCollection({"SystemFontOnly"});
+    auto fc2 = fp2->GenerateFontCollection({ "SystemFontOnly" });
     ASSERT_NE(fc2, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 1u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss1);
@@ -99,7 +99,7 @@ HWTEST_F(FontProvidersTest, AppendFontProvider1, TestSize.Level1)
     auto fp1 = FontProviders::Create();
     ASSERT_NE(fp1, nullptr);
     fp1->AppendFontProvider(nullptr);
-    auto fc1 = fp1->GenerateFontCollection({"AppendFontProvider1"});
+    auto fc1 = fp1->GenerateFontCollection({ "AppendFontProvider1" });
     ASSERT_NE(fc1, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 0u);
 }
@@ -120,7 +120,7 @@ HWTEST_F(FontProvidersTest, AppendFontProvider2, TestSize.Level1)
     auto mfp1 = std::make_shared<MockFontProvider>();
     EXPECT_CALL(*mfp1, MatchFamily("AppendFontProvider2")).Times(1).WillOnce(testing::Return(fss1));
     fp2->AppendFontProvider(mfp1);
-    auto fc2 = fp2->GenerateFontCollection({"AppendFontProvider2"});
+    auto fc2 = fp2->GenerateFontCollection({ "AppendFontProvider2" });
     ASSERT_NE(fc2, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 1u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss1);
@@ -146,12 +146,10 @@ HWTEST_F(FontProvidersTest, AppendFontProvider3, TestSize.Level1)
         .WillOnce(testing::Return(fss1))
         .WillOnce(testing::Return(nullptr)); // for mfp4
     auto mfp4 = std::make_shared<MockFontProvider>();
-    EXPECT_CALL(*mfp4, MatchFamily("AppendFontProvider5"))
-        .Times(1)
-        .WillOnce(testing::Return(fss2));
+    EXPECT_CALL(*mfp4, MatchFamily("AppendFontProvider5")).Times(1).WillOnce(testing::Return(fss2));
     fp4->AppendFontProvider(mfp3);
     fp4->AppendFontProvider(mfp4);
-    auto fc4 = fp4->GenerateFontCollection({"AppendFontProvider4", "AppendFontProvider5"});
+    auto fc4 = fp4->GenerateFontCollection({ "AppendFontProvider4", "AppendFontProvider5" });
     ASSERT_NE(fc4, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 2u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss1);
@@ -172,7 +170,7 @@ HWTEST_F(FontProvidersTest, GenerateFontCollection1, TestSize.Level1)
     auto mfp1 = std::make_shared<MockFontProvider>();
     EXPECT_CALL(*mfp1, MatchFamily("GenerateFontCollection1")).Times(1).WillOnce(testing::Return(nullptr));
     fp1->AppendFontProvider(mfp1);
-    auto fc1 = fp1->GenerateFontCollection({"GenerateFontCollection1"});
+    auto fc1 = fp1->GenerateFontCollection({ "GenerateFontCollection1" });
     ASSERT_NE(fc1, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 0u);
 }
@@ -193,11 +191,11 @@ HWTEST_F(FontProvidersTest, GenerateFontCollection2, TestSize.Level1)
     auto mfp2 = std::make_shared<MockFontProvider>();
     EXPECT_CALL(*mfp2, MatchFamily("GenerateFontCollection2")).Times(1).WillOnce(testing::Return(fss1));
     fp2->AppendFontProvider(mfp2);
-    auto fc21 = fp2->GenerateFontCollection({"GenerateFontCollection2"});
+    auto fc21 = fp2->GenerateFontCollection({ "GenerateFontCollection2" });
     ASSERT_NE(fc21, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 1u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss1);
-    auto fc22 = fp2->GenerateFontCollection({"GenerateFontCollection2"});
+    auto fc22 = fp2->GenerateFontCollection({ "GenerateFontCollection2" });
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 1u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss1);
 }
@@ -221,7 +219,7 @@ HWTEST_F(FontProvidersTest, GenerateFontCollection3, TestSize.Level1)
     auto mfp4 = std::make_shared<MockFontProvider>();
     EXPECT_CALL(*mfp4, MatchFamily("GenerateFontCollection3")).Times(1).WillOnce(testing::Return(fss2));
     fp3->AppendFontProvider(mfp4);
-    auto fc3 = fp3->GenerateFontCollection({"GenerateFontCollection3"});
+    auto fc3 = fp3->GenerateFontCollection({ "GenerateFontCollection3" });
     ASSERT_NE(fc3, nullptr);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets.size(), 1u);
     ASSERT_EQ(g_fpMockvars.catchedFontStyleSets[0], fss2);

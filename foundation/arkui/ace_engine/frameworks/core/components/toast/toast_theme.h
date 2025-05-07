@@ -48,6 +48,7 @@ public:
             ParsePattern(themeConstants, theme);
             return theme;
         }
+
     private:
         void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<ToastTheme>& theme) const
         {

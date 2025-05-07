@@ -19,9 +19,9 @@
 
 #include "define_multimodal.h"
 
+#include "ffrt.h"
 #include "input_manager_impl.h"
 #include "multimodal_input_connect_manager.h"
-#include "ffrt.h"
 
 #undef MMI_LOG_TAG
 #define MMI_LOG_TAG "ANRHandler"
@@ -39,40 +39,37 @@ ANRHandler::ANRHandler() {}
 
 ANRHandler::~ANRHandler() {}
 
-void ANRHandler::SetLastProcessedEventId(int32_t eventType, int32_t eventId, int64_t actionTime)
-{
-    CALL_DEBUG_ENTER;
-    MMI_HILOGD("Processed event type:%{public}d, id:%{public}d, actionTime:%{public}" PRId64, eventType, eventId,
-        actionTime);
-    SendEvent(eventType, eventId);
+void ANRHandler::SetLastProcessedEventId(int32_t eventType, int32_t eventId,
+                                         int64_t actionTime) {
+  CALL_DEBUG_ENTER;
+  MMI_HILOGD("Processed event type:%{public}d, id:%{public}d, "
+             "actionTime:%{public}" PRId64,
+             eventType, eventId, actionTime);
+  SendEvent(eventType, eventId);
 }
 
-void ANRHandler::MarkProcessed(int32_t eventType, int32_t eventId)
-{
-    CALL_DEBUG_ENTER;
-    MMI_HILOGD("Processed event type:%{public}d, id:%{public}d", eventType, eventId);
-    int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->MarkProcessed(eventType, eventId);
-    if (ret != 0) {
-        MMI_HILOGE("Send to server failed, ret:%{public}d", ret);
-    }
+void ANRHandler::MarkProcessed(int32_t eventType, int32_t eventId) {
+  CALL_DEBUG_ENTER;
+  MMI_HILOGD("Processed event type:%{public}d, id:%{public}d", eventType,
+             eventId);
+  int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->MarkProcessed(eventType, eventId);
+  if (ret != 0) {
+    MMI_HILOGE("Send to server failed, ret:%{public}d", ret);
+  }
 }
 
-void ANRHandler::SendEvent(int32_t eventType, int32_t eventId)
-{
-    CALL_DEBUG_ENTER;
-    auto task = [this, eventType, eventId] {
-        MarkProcessed(eventType, eventId);
-    };
-    ffrt::submit(task, {}, {}, ffrt::task_attr().qos(ffrt::qos_user_initiated));
+void ANRHandler::SendEvent(int32_t eventType, int32_t eventId) {
+  CALL_DEBUG_ENTER;
+  auto task = [this, eventType, eventId] { MarkProcessed(eventType, eventId); };
+  ffrt::submit(task, {}, {}, ffrt::task_attr().qos(ffrt::qos_user_initiated));
 }
 
-void ANRHandler::ResetAnrArray()
-{
-    for (int i = 0; i < ANR_EVENT_TYPE_NUM; i++) {
-        event_[i].sendStatus = false;
-        event_[i].lastEventId = -1;
-        event_[i].lastReportId = -1;
-    }
+void ANRHandler::ResetAnrArray() {
+  for (int i = 0; i < ANR_EVENT_TYPE_NUM; i++) {
+    event_[i].sendStatus = false;
+    event_[i].lastEventId = -1;
+    event_[i].lastReportId = -1;
+  }
 }
 } // namespace MMI
 } // namespace OHOS

@@ -16,11 +16,12 @@
 #include "bridge/declarative_frontend/jsview/models/checkbox_model_impl.h"
 
 #include <utility>
+
 #include "base/memory/referenced.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
-#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
-#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
+#include "bridge/declarative_frontend/jsview/js_view_abstract.h"
+#include "bridge/declarative_frontend/jsview/js_view_common_def.h"
+#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/checkable/checkable_component.h"
 #include "core/components/checkable/checkable_theme.h"
 
@@ -66,7 +67,7 @@ void CheckBoxModelImpl::Create(
 
 void CheckBoxModelImpl::SetSelect(bool isSelected)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
     checkboxComponent->SetValue(isSelected);
 }
@@ -88,7 +89,7 @@ void CheckBoxModelImpl::SetOnChange(NG::ChangeEvent&& onChange)
 
 void CheckBoxModelImpl::SetWidth(const Dimension& width)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     Dimension padding;
     auto box = stack->GetBoxComponent();
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());
@@ -98,10 +99,10 @@ void CheckBoxModelImpl::SetWidth(const Dimension& width)
         box->SetWidth(width + padding * 2);
     }
 }
-    
+
 void CheckBoxModelImpl::SetHeight(const Dimension& height)
 {
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     auto box = stack->GetBoxComponent();
     Dimension padding;
     auto checkboxComponent = AceType::DynamicCast<CheckboxComponent>(stack->GetMainComponent());

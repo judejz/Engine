@@ -32,8 +32,8 @@
 #include "bridge/declarative_frontend/engine/functions/js_function.h"
 #include "bridge/declarative_frontend/jsview/js_container_base.h"
 #include "bridge/declarative_frontend/jsview/js_interactable_view.h"
-#include "bridge/declarative_frontend/jsview/js_textarea.h"
 #include "bridge/declarative_frontend/jsview/js_text_editable_controller.h"
+#include "bridge/declarative_frontend/jsview/js_textarea.h"
 #include "bridge/declarative_frontend/jsview/js_textinput.h"
 #include "bridge/declarative_frontend/jsview/js_view_abstract.h"
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
@@ -42,13 +42,13 @@
 #include "core/common/ime/text_input_action.h"
 #include "core/common/ime/text_input_type.h"
 #include "core/components/common/layout/constants.h"
+#include "core/components/common/properties/text_style_parser.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/pattern/text_field/text_content_type.h"
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/pipeline/pipeline_base.h"
-#include "core/components/common/properties/text_style_parser.h"
 
 namespace OHOS::Ace {
 
@@ -411,8 +411,8 @@ void JSTextField::SetCaretStyle(const JSCallbackInfo& info)
             return;
         } else {
             auto caretColorProp = paramObject->GetProperty("color");
-            if (caretColorProp->IsUndefined() || caretColorProp->IsNull()
-                || !ParseJsColor(caretColorProp, caretColor)) {
+            if (caretColorProp->IsUndefined() || caretColorProp->IsNull() ||
+                !ParseJsColor(caretColorProp, caretColor)) {
                 caretColor = theme->GetCursorColor();
             }
             TextFieldModel::GetInstance()->SetCaretColor(caretColor);
@@ -896,7 +896,7 @@ void JSTextField::SetOnEditChanged(const JSCallbackInfo& info)
     TextFieldModel::GetInstance()->SetOnEditChanged(std::move(callback));
 }
 
-Local<JSValueRef> JSTextField::JsKeepEditableState(panda::JsiRuntimeCallInfo *info)
+Local<JSValueRef> JSTextField::JsKeepEditableState(panda::JsiRuntimeCallInfo* info)
 {
     Local<JSValueRef> thisObj = info->GetThisRef();
     auto eventInfo = static_cast<NG::TextFieldCommonEvent*>(
@@ -907,17 +907,17 @@ Local<JSValueRef> JSTextField::JsKeepEditableState(panda::JsiRuntimeCallInfo *in
     return JSValueRef::Undefined(info->GetVM());
 }
 
-void JSTextField::CreateJsTextFieldCommonEvent(const JSCallbackInfo &info)
+void JSTextField::CreateJsTextFieldCommonEvent(const JSCallbackInfo& info)
 {
     if (info.Length() < 1 || !info[0]->IsObject()) {
         return;
     }
     auto jsValue = info[0];
-    auto jsTextFunc = AceType::MakeRefPtr<JsCommonEventFunction<NG::TextFieldCommonEvent, 2>>(
-        JSRef<JSFunc>::Cast(jsValue));
+    auto jsTextFunc =
+        AceType::MakeRefPtr<JsCommonEventFunction<NG::TextFieldCommonEvent, 2>>(JSRef<JSFunc>::Cast(jsValue));
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto callback = [execCtx = info.GetExecutionContext(), func = std::move(jsTextFunc), node = targetNode](int32_t key,
-                       NG::TextFieldCommonEvent& event) {
+    auto callback = [execCtx = info.GetExecutionContext(), func = std::move(jsTextFunc), node = targetNode](
+                        int32_t key, NG::TextFieldCommonEvent& event) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onSubmit");
         PipelineContext::SetCallBackNode(node);
@@ -929,7 +929,7 @@ void JSTextField::CreateJsTextFieldCommonEvent(const JSCallbackInfo &info)
         object->Wrap<NG::TextFieldCommonEvent>(&event);
         JSRef<JSVal> keyEvent = JSRef<JSVal>::Make(ToJSValue(key));
         JSRef<JSVal> dataObject = JSRef<JSVal>::Cast(object);
-        JSRef<JSVal> param[2] = {keyEvent, dataObject};
+        JSRef<JSVal> param[2] = { keyEvent, dataObject };
         func->Execute(param);
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
         UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onSubmit");
@@ -966,10 +966,10 @@ void JSTextField::SetOnChange(const JSCallbackInfo& info)
 {
     auto jsValue = info[0];
     CHECK_NULL_VOID(jsValue->IsFunction());
-    auto jsChangeFunc = AceType::MakeRefPtr<JsCitedEventFunction<PreviewText, 2>>(
-        JSRef<JSFunc>::Cast(jsValue), CreateJsOnChangeObj);
+    auto jsChangeFunc =
+        AceType::MakeRefPtr<JsCitedEventFunction<PreviewText, 2>>(JSRef<JSFunc>::Cast(jsValue), CreateJsOnChangeObj);
     auto onChange = [execCtx = info.GetExecutionContext(), func = std::move(jsChangeFunc)](
-        const std::string& val, PreviewText& previewText) {
+                        const std::string& val, PreviewText& previewText) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onChange");
         func->Execute(val, previewText);
@@ -1035,7 +1035,7 @@ void JSTextField::SetOnPaste(const JSCallbackInfo& info)
         JSRef<JSFunc>::Cast(jsValue), CreateJSTextCommonEvent);
 
     auto onPaste = [execCtx = info.GetExecutionContext(), func = std::move(jsTextFunc)](
-        const std::string& val, NG::TextCommonEvent& info) {
+                       const std::string& val, NG::TextCommonEvent& info) {
         JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx);
         ACE_SCORING_EVENT("onPaste");
         func->Execute(val, info);
@@ -1362,7 +1362,7 @@ void JSTextField::SetCustomKeyboard(const JSCallbackInfo& info)
         return;
     }
     bool supportAvoidance = false;
-    if (info.Length() == 2 && info[1]->IsObject()) {  //  2 here refers to the number of parameters
+    if (info.Length() == 2 && info[1]->IsObject()) { //  2 here refers to the number of parameters
         auto paramObject = JSRef<JSObject>::Cast(info[1]);
         auto isSupportAvoidance = paramObject->GetProperty("supportAvoidance");
         if (!isSupportAvoidance->IsNull() && isSupportAvoidance->IsBoolean()) {

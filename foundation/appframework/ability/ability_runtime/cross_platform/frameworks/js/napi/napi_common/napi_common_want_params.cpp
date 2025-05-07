@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#include "napi_common_util.h"
-
 #include "array_wrapper.h"
 #include "bool_wrapper.h"
 #include "byte_wrapper.h"
@@ -22,6 +20,7 @@
 #include "float_wrapper.h"
 #include "int_wrapper.h"
 #include "long_wrapper.h"
+#include "napi_common_util.h"
 #include "securec.h"
 #include "short_wrapper.h"
 #include "string_wrapper.h"
@@ -45,7 +44,7 @@ typedef struct __ComplexArrayData {
 napi_value WrapWantParams(napi_env env, const AAFwk::WantParams& wantParams);
 bool UnwrapWantParams(napi_env env, napi_value param, AAFwk::WantParams& wantParams);
 
-napi_value StringToJSValue(napi_env env, const std::string &value)
+napi_value StringToJSValue(napi_env env, const std::string& value)
 {
     napi_value result = nullptr;
     NAPI_CALL(env, napi_create_string_utf8(env, value.c_str(), NAPI_AUTO_LENGTH, &result));
@@ -80,7 +79,7 @@ napi_value DoubleToJSValue(napi_env env, double value)
     return result;
 }
 
-napi_value ArrayStringToJSValue(napi_env env, const std::vector<std::string> &value)
+napi_value ArrayStringToJSValue(napi_env env, const std::vector<std::string>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -98,7 +97,7 @@ napi_value ArrayStringToJSValue(napi_env env, const std::vector<std::string> &va
     return jsArray;
 }
 
-napi_value ArrayBoolToJSValue(napi_env env, const std::vector<bool> &value)
+napi_value ArrayBoolToJSValue(napi_env env, const std::vector<bool>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -116,7 +115,7 @@ napi_value ArrayBoolToJSValue(napi_env env, const std::vector<bool> &value)
     return jsArray;
 }
 
-napi_value ArrayInt32ToJSValue(napi_env env, const std::vector<int> &value)
+napi_value ArrayInt32ToJSValue(napi_env env, const std::vector<int>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -134,7 +133,7 @@ napi_value ArrayInt32ToJSValue(napi_env env, const std::vector<int> &value)
     return jsArray;
 }
 
-napi_value ArrayInt64ToJSValue(napi_env env, const std::vector<int64_t> &value)
+napi_value ArrayInt64ToJSValue(napi_env env, const std::vector<int64_t>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -152,7 +151,7 @@ napi_value ArrayInt64ToJSValue(napi_env env, const std::vector<int64_t> &value)
     return jsArray;
 }
 
-bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t &arraySize)
+bool IsArrayForNapiValue(napi_env env, napi_value param, uint32_t& arraySize)
 {
     bool isArray = false;
     arraySize = 0;
@@ -180,10 +179,10 @@ bool IsSameTypeForNapiValue(napi_env env, napi_value param, napi_valuetype expec
 }
 
 bool InnerWrapWantParamsBool(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IBoolean *bo = AAFwk::IBoolean::Query(value);
+    AAFwk::IBoolean* bo = AAFwk::IBoolean::Query(value);
     if (bo == nullptr) {
         return false;
     }
@@ -199,10 +198,10 @@ bool InnerWrapWantParamsBool(
 }
 
 bool InnerWrapWantParamsShort(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IShort *ao = AAFwk::IShort::Query(value);
+    AAFwk::IShort* ao = AAFwk::IShort::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -218,10 +217,10 @@ bool InnerWrapWantParamsShort(
 }
 
 bool InnerWrapWantParamsInt32(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IInteger *ao = AAFwk::IInteger::Query(value);
+    AAFwk::IInteger* ao = AAFwk::IInteger::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -237,10 +236,10 @@ bool InnerWrapWantParamsInt32(
 }
 
 bool InnerWrapWantParamsInt64(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::ILong *ao = AAFwk::ILong::Query(value);
+    AAFwk::ILong* ao = AAFwk::ILong::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -256,10 +255,10 @@ bool InnerWrapWantParamsInt64(
 }
 
 bool InnerWrapWantParamsFloat(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IFloat *ao = AAFwk::IFloat::Query(value);
+    AAFwk::IFloat* ao = AAFwk::IFloat::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -275,10 +274,10 @@ bool InnerWrapWantParamsFloat(
 }
 
 bool InnerWrapWantParamsDouble(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IDouble *ao = AAFwk::IDouble::Query(value);
+    AAFwk::IDouble* ao = AAFwk::IDouble::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -294,15 +293,15 @@ bool InnerWrapWantParamsDouble(
 }
 
 bool InnerWrapWantParamsChar(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IChar *ao = AAFwk::IChar::Query(value);
+    AAFwk::IChar* ao = AAFwk::IChar::Query(value);
     if (ao == nullptr) {
         return false;
     }
 
-    std::string natValue(static_cast<AAFwk::Char *>(ao)->ToString());
+    std::string natValue(static_cast<AAFwk::Char*>(ao)->ToString());
     napi_value jsValue = StringToJSValue(env, natValue);
     if (jsValue == nullptr) {
         return false;
@@ -313,10 +312,10 @@ bool InnerWrapWantParamsChar(
 }
 
 bool InnerWrapWantParamsString(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IString *ao = AAFwk::IString::Query(value);
+    AAFwk::IString* ao = AAFwk::IString::Query(value);
     if (ao == nullptr) {
         return false;
     }
@@ -332,10 +331,10 @@ bool InnerWrapWantParamsString(
 }
 
 bool InnerWrapWantParamsByte(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IByte *bo = AAFwk::IByte::Query(value);
+    AAFwk::IByte* bo = AAFwk::IByte::Query(value);
     if (bo == nullptr) {
         return false;
     }
@@ -350,7 +349,7 @@ bool InnerWrapWantParamsByte(
     return true;
 }
 
-bool InnerWrapWantParamsArrayString(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayString(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -361,7 +360,7 @@ bool InnerWrapWantParamsArrayString(napi_env env, napi_value jsObject, const std
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IString *iValue = AAFwk::IString::Query(iface);
+            AAFwk::IString* iValue = AAFwk::IString::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::String::Unbox(iValue));
             }
@@ -376,7 +375,7 @@ bool InnerWrapWantParamsArrayString(napi_env env, napi_value jsObject, const std
     return false;
 }
 
-bool InnerWrapWantParamsArrayBool(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayBool(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -387,7 +386,7 @@ bool InnerWrapWantParamsArrayBool(napi_env env, napi_value jsObject, const std::
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IBoolean *iValue = AAFwk::IBoolean::Query(iface);
+            AAFwk::IBoolean* iValue = AAFwk::IBoolean::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Boolean::Unbox(iValue));
             }
@@ -402,7 +401,7 @@ bool InnerWrapWantParamsArrayBool(napi_env env, napi_value jsObject, const std::
     return false;
 }
 
-bool InnerWrapWantParamsArrayShort(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayShort(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -413,7 +412,7 @@ bool InnerWrapWantParamsArrayShort(napi_env env, napi_value jsObject, const std:
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IShort *iValue = AAFwk::IShort::Query(iface);
+            AAFwk::IShort* iValue = AAFwk::IShort::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Short::Unbox(iValue));
             }
@@ -428,7 +427,7 @@ bool InnerWrapWantParamsArrayShort(napi_env env, napi_value jsObject, const std:
     return false;
 }
 
-bool InnerWrapWantParamsArrayInt32(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayInt32(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -439,7 +438,7 @@ bool InnerWrapWantParamsArrayInt32(napi_env env, napi_value jsObject, const std:
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IInteger *iValue = AAFwk::IInteger::Query(iface);
+            AAFwk::IInteger* iValue = AAFwk::IInteger::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Integer::Unbox(iValue));
             }
@@ -454,7 +453,7 @@ bool InnerWrapWantParamsArrayInt32(napi_env env, napi_value jsObject, const std:
     return false;
 }
 
-bool InnerWrapWantParamsArrayInt64(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayInt64(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -465,7 +464,7 @@ bool InnerWrapWantParamsArrayInt64(napi_env env, napi_value jsObject, const std:
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::ILong *iValue = AAFwk::ILong::Query(iface);
+            AAFwk::ILong* iValue = AAFwk::ILong::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Long::Unbox(iValue));
             }
@@ -480,7 +479,7 @@ bool InnerWrapWantParamsArrayInt64(napi_env env, napi_value jsObject, const std:
     return false;
 }
 
-napi_value ArrayDoubleToJSValue(napi_env env, const std::vector<double> &value)
+napi_value ArrayDoubleToJSValue(napi_env env, const std::vector<double>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -498,7 +497,7 @@ napi_value ArrayDoubleToJSValue(napi_env env, const std::vector<double> &value)
     return jsArray;
 }
 
-napi_value ArrayWantParamsToJSValue(napi_env env, const std::vector<AAFwk::WantParams> &value)
+napi_value ArrayWantParamsToJSValue(napi_env env, const std::vector<AAFwk::WantParams>& value)
 {
     napi_value jsArray = nullptr;
     napi_value jsValue = nullptr;
@@ -516,7 +515,7 @@ napi_value ArrayWantParamsToJSValue(napi_env env, const std::vector<AAFwk::WantP
     return jsArray;
 }
 
-bool InnerWrapWantParamsArrayFloat(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayFloat(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -527,7 +526,7 @@ bool InnerWrapWantParamsArrayFloat(napi_env env, napi_value jsObject, const std:
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IFloat *iValue = AAFwk::IFloat::Query(iface);
+            AAFwk::IFloat* iValue = AAFwk::IFloat::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Float::Unbox(iValue));
             }
@@ -542,7 +541,7 @@ bool InnerWrapWantParamsArrayFloat(napi_env env, napi_value jsObject, const std:
     return false;
 }
 
-bool InnerWrapWantParamsArrayByte(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayByte(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -553,7 +552,7 @@ bool InnerWrapWantParamsArrayByte(napi_env env, napi_value jsObject, const std::
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IByte *iValue = AAFwk::IByte::Query(iface);
+            AAFwk::IByte* iValue = AAFwk::IByte::Query(iface);
             if (iValue != nullptr) {
                 int intValue = (int)AAFwk::Byte::Unbox(iValue);
                 natArray.push_back(intValue);
@@ -569,7 +568,7 @@ bool InnerWrapWantParamsArrayByte(napi_env env, napi_value jsObject, const std::
     return false;
 }
 
-bool InnerWrapWantParamsArrayChar(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayChar(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -580,9 +579,9 @@ bool InnerWrapWantParamsArrayChar(napi_env env, napi_value jsObject, const std::
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IChar *iValue = AAFwk::IChar::Query(iface);
+            AAFwk::IChar* iValue = AAFwk::IChar::Query(iface);
             if (iValue != nullptr) {
-                std::string str(static_cast<AAFwk::Char *>(iValue)->ToString());
+                std::string str(static_cast<AAFwk::Char*>(iValue)->ToString());
                 natArray.push_back(str);
             }
         }
@@ -596,7 +595,7 @@ bool InnerWrapWantParamsArrayChar(napi_env env, napi_value jsObject, const std::
     return false;
 }
 
-bool InnerWrapWantParamsArrayDouble(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayDouble(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -607,7 +606,7 @@ bool InnerWrapWantParamsArrayDouble(napi_env env, napi_value jsObject, const std
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IDouble *iValue = AAFwk::IDouble::Query(iface);
+            AAFwk::IDouble* iValue = AAFwk::IDouble::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::Double::Unbox(iValue));
             }
@@ -622,8 +621,8 @@ bool InnerWrapWantParamsArrayDouble(napi_env env, napi_value jsObject, const std
     return false;
 }
 
-bool InnerWrapWantParamsArrayWantParams(napi_env env, napi_value jsObject,
-    const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArrayWantParams(
+    napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     long size = 0;
     if (ao->GetLength(size) != ERR_OK) {
@@ -634,7 +633,7 @@ bool InnerWrapWantParamsArrayWantParams(napi_env env, napi_value jsObject,
     for (long i = 0; i < size; i++) {
         sptr<AAFwk::IInterface> iface = nullptr;
         if (ao->Get(i, iface) == ERR_OK) {
-            AAFwk::IWantParams *iValue = AAFwk::IWantParams::Query(iface);
+            AAFwk::IWantParams* iValue = AAFwk::IWantParams::Query(iface);
             if (iValue != nullptr) {
                 natArray.push_back(AAFwk::WantParamWrapper::Unbox(iValue));
             }
@@ -649,7 +648,7 @@ bool InnerWrapWantParamsArrayWantParams(napi_env env, napi_value jsObject,
     return false;
 }
 
-bool InnerWrapWantParamsArray(napi_env env, napi_value jsObject, const std::string &key, sptr<AAFwk::IArray> &ao)
+bool InnerWrapWantParamsArray(napi_env env, napi_value jsObject, const std::string& key, sptr<AAFwk::IArray>& ao)
 {
     if (AAFwk::Array::IsStringArray(ao)) {
         return InnerWrapWantParamsArrayString(env, jsObject, key, ao);
@@ -677,10 +676,10 @@ bool InnerWrapWantParamsArray(napi_env env, napi_value jsObject, const std::stri
 }
 
 bool InnerWrapWantParamsWantParams(
-    napi_env env, napi_value jsObject, const std::string &key, const AAFwk::WantParams &wantParams)
+    napi_env env, napi_value jsObject, const std::string& key, const AAFwk::WantParams& wantParams)
 {
     auto value = wantParams.GetParam(key);
-    AAFwk::IWantParams *o = AAFwk::IWantParams::Query(value);
+    AAFwk::IWantParams* o = AAFwk::IWantParams::Query(value);
     if (o == nullptr) {
         return false;
     }
@@ -695,7 +694,7 @@ bool InnerWrapWantParamsWantParams(
     return true;
 }
 
-void InnerUnwrapWantParamsNumber(napi_env env, const std::string &key, napi_value param, AAFwk::WantParams &wantParams)
+void InnerUnwrapWantParamsNumber(napi_env env, const std::string& key, napi_value param, AAFwk::WantParams& wantParams)
 {
     int32_t natValue32 = 0;
     double natValueDouble = 0.0;
@@ -722,7 +721,7 @@ void InnerUnwrapWantParamsNumber(napi_env env, const std::string &key, napi_valu
     }
 }
 
-bool UnwrapArrayComplexFromJSNumber(napi_env env, ComplexArrayData &value, bool isDouble, napi_value jsValue)
+bool UnwrapArrayComplexFromJSNumber(napi_env env, ComplexArrayData& value, bool isDouble, napi_value jsValue)
 {
     int32_t elementInt32 = 0;
     double elementDouble = 0.0;
@@ -763,7 +762,7 @@ bool UnwrapArrayComplexFromJSNumber(napi_env env, ComplexArrayData &value, bool 
     return isDouble;
 }
 
-bool GetStringFromJSValue(napi_env env, napi_value param, std::string &value)
+bool GetStringFromJSValue(napi_env env, napi_value param, std::string& value)
 {
     value = "";
     size_t size = 0;
@@ -775,7 +774,7 @@ bool GetStringFromJSValue(napi_env env, napi_value param, std::string &value)
         return true;
     }
 
-    char *buf = new (std::nothrow) char[size + 1];
+    char* buf = new (std::nothrow) char[size + 1];
     if (buf == nullptr) {
         return false;
     }
@@ -790,7 +789,7 @@ bool GetStringFromJSValue(napi_env env, napi_value param, std::string &value)
     return rev;
 }
 
-std::string GetStringWithDefaultFromJSValue(napi_env env, napi_value param, const std::string &defaultValue)
+std::string GetStringWithDefaultFromJSValue(napi_env env, napi_value param, const std::string& defaultValue)
 {
     size_t size = 0;
     if (napi_get_value_string_utf8(env, param, nullptr, 0, &size) != napi_ok) {
@@ -802,7 +801,7 @@ std::string GetStringWithDefaultFromJSValue(napi_env env, napi_value param, cons
         return defaultValue;
     }
 
-    char *buf = new (std::nothrow) char[size + 1];
+    char* buf = new (std::nothrow) char[size + 1];
     if (buf == nullptr) {
         return value;
     }
@@ -820,7 +819,7 @@ std::string GetStringWithDefaultFromJSValue(napi_env env, napi_value param, cons
     return value;
 }
 
-bool GetArrayComplexFromJSValue(napi_env env, napi_value param, ComplexArrayData &value)
+bool GetArrayComplexFromJSValue(napi_env env, napi_value param, ComplexArrayData& value)
 {
     uint32_t arraySize = 0;
     if (!IsArrayForNapiValue(env, param, arraySize)) {
@@ -874,8 +873,8 @@ bool GetArrayComplexFromJSValue(napi_env env, napi_value param, ComplexArrayData
     return true;
 }
 
-bool InnerSetWantParamsArrayObject(napi_env env, const std::string &key,
-    const std::vector<napi_value> &value, AAFwk::WantParams &wantParams)
+bool InnerSetWantParamsArrayObject(
+    napi_env env, const std::string& key, const std::vector<napi_value>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_IWantParams);
@@ -893,7 +892,7 @@ bool InnerSetWantParamsArrayObject(napi_env env, const std::string &key,
 }
 
 bool InnerSetWantParamsArrayString(
-    const std::string &key, const std::vector<std::string> &value, AAFwk::WantParams &wantParams)
+    const std::string& key, const std::vector<std::string>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_IString);
@@ -908,7 +907,7 @@ bool InnerSetWantParamsArrayString(
     }
 }
 
-bool InnerSetWantParamsArrayInt(const std::string &key, const std::vector<int> &value, AAFwk::WantParams &wantParams)
+bool InnerSetWantParamsArrayInt(const std::string& key, const std::vector<int>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_IInteger);
@@ -923,7 +922,7 @@ bool InnerSetWantParamsArrayInt(const std::string &key, const std::vector<int> &
     }
 }
 
-bool InnerSetWantParamsArrayLong(const std::string &key, const std::vector<long> &value, AAFwk::WantParams &wantParams)
+bool InnerSetWantParamsArrayLong(const std::string& key, const std::vector<long>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_ILong);
@@ -938,7 +937,7 @@ bool InnerSetWantParamsArrayLong(const std::string &key, const std::vector<long>
     }
 }
 
-bool InnerSetWantParamsArrayBool(const std::string &key, const std::vector<bool> &value, AAFwk::WantParams &wantParams)
+bool InnerSetWantParamsArrayBool(const std::string& key, const std::vector<bool>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_IBoolean);
@@ -954,7 +953,7 @@ bool InnerSetWantParamsArrayBool(const std::string &key, const std::vector<bool>
 }
 
 bool InnerSetWantParamsArrayDouble(
-    const std::string &key, const std::vector<double> &value, AAFwk::WantParams &wantParams)
+    const std::string& key, const std::vector<double>& value, AAFwk::WantParams& wantParams)
 {
     size_t size = value.size();
     sptr<AAFwk::IArray> ao = new (std::nothrow) AAFwk::Array(size, AAFwk::g_IID_IDouble);
@@ -969,7 +968,7 @@ bool InnerSetWantParamsArrayDouble(
     }
 }
 
-bool InnerUnwrapWantParamsArray(napi_env env, const std::string &key, napi_value param, AAFwk::WantParams &wantParams)
+bool InnerUnwrapWantParamsArray(napi_env env, const std::string& key, napi_value param, AAFwk::WantParams& wantParams)
 {
     ComplexArrayData natArrayValue;
     if (!GetArrayComplexFromJSValue(env, param, natArrayValue)) {
@@ -997,7 +996,7 @@ bool InnerUnwrapWantParamsArray(napi_env env, const std::string &key, napi_value
     return false;
 }
 
-bool InnerUnwrapWantParams(napi_env env, const std::string &key, napi_value param, AAFwk::WantParams &wantParams)
+bool InnerUnwrapWantParams(napi_env env, const std::string& key, napi_value param, AAFwk::WantParams& wantParams)
 {
     AAFwk::WantParams wp;
     if (UnwrapWantParams(env, param, wp)) {
@@ -1010,8 +1009,8 @@ bool InnerUnwrapWantParams(napi_env env, const std::string &key, napi_value para
     return false;
 }
 
-bool IsSpecialObject(napi_env env, napi_value param, std::string &strProName, const std::string &type,
-    napi_valuetype jsValueProType)
+bool IsSpecialObject(
+    napi_env env, napi_value param, std::string& strProName, const std::string& type, napi_valuetype jsValueProType)
 {
     napi_value jsWantParamProValue = nullptr;
     NAPI_CALL_BASE(env, napi_get_named_property(env, param, strProName.c_str(), &jsWantParamProValue), false);
@@ -1039,19 +1038,17 @@ bool IsSpecialObject(napi_env env, napi_value param, std::string &strProName, co
 
     jsValueType = napi_undefined;
     jsProValue = nullptr;
-    NAPI_CALL_BASE(env, napi_get_named_property(env, jsWantParamProValue, AAFwk::VALUE_PROPERTY, &jsProValue),
-        false);
+    NAPI_CALL_BASE(env, napi_get_named_property(env, jsWantParamProValue, AAFwk::VALUE_PROPERTY, &jsProValue), false);
     NAPI_CALL_BASE(env, napi_typeof(env, jsProValue, &jsValueType), false);
     return (jsValueType == jsValueProType);
 }
 
-bool HandleFdObject(napi_env env, napi_value param, std::string &strProName, AAFwk::WantParams &wantParams)
+bool HandleFdObject(napi_env env, napi_value param, std::string& strProName, AAFwk::WantParams& wantParams)
 {
     napi_value jsWantParamProValue = nullptr;
     NAPI_CALL_BASE(env, napi_get_named_property(env, param, strProName.c_str(), &jsWantParamProValue), false);
     napi_value jsProValue = nullptr;
-    NAPI_CALL_BASE(env, napi_get_named_property(env, jsWantParamProValue, AAFwk::VALUE_PROPERTY, &jsProValue),
-        false);
+    NAPI_CALL_BASE(env, napi_get_named_property(env, jsWantParamProValue, AAFwk::VALUE_PROPERTY, &jsProValue), false);
 
     int32_t natValue32 = 0;
     napi_get_value_int32(env, jsProValue, &natValue32);
@@ -1063,8 +1060,8 @@ bool HandleFdObject(napi_env env, napi_value param, std::string &strProName, AAF
     return true;
 }
 
-void HandleNapiObject(napi_env env, napi_value param, napi_value jsProValue, std::string &strProName,
-    AAFwk::WantParams &wantParams)
+void HandleNapiObject(
+    napi_env env, napi_value param, napi_value jsProValue, std::string& strProName, AAFwk::WantParams& wantParams)
 {
     if (IsSpecialObject(env, param, strProName, AAFwk::FD, napi_number)) {
         HandleFdObject(env, param, strProName, wantParams);
@@ -1107,7 +1104,7 @@ napi_value WrapWantParams(napi_env env, const AAFwk::WantParams& wantParams)
         } else if (AAFwk::IByte::Query(iter->second) != nullptr) {
             InnerWrapWantParamsByte(env, jsObject, iter->first, wantParams);
         } else if (AAFwk::IArray::Query(iter->second) != nullptr) {
-            AAFwk::IArray *ao = AAFwk::IArray::Query(iter->second);
+            AAFwk::IArray* ao = AAFwk::IArray::Query(iter->second);
             if (ao != nullptr) {
                 sptr<AAFwk::IArray> array(ao);
                 InnerWrapWantParamsArray(env, jsObject, iter->first, array);

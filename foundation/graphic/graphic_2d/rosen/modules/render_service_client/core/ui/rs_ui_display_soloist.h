@@ -19,11 +19,12 @@
 #include <functional>
 #include <mutex>
 
+#include "rs_frame_rate_linker.h"
+#include "vsync_receiver.h"
+
 #include "command/rs_animation_command.h"
 #include "common/rs_common_def.h"
-#include "rs_frame_rate_linker.h"
 #include "transaction/rs_interfaces.h"
-#include "vsync_receiver.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -34,7 +35,7 @@ using DisplaySoloistOnFrameCallback = std::function<void(long long, long long, v
 
 const std::string TIME_OUT_TASK = "vsync_time_out_task_";
 constexpr int64_t TIME_OUT_MILLISECONDS = 600;
-static const std::vector<int32_t> REFRESH_RATE_LIST{ 90, 120, 144 };
+static const std::vector<int32_t> REFRESH_RATE_LIST { 90, 120, 144 };
 static std::vector<int32_t> REFRESH_RATE_FACTORS;
 static std::unordered_map<int32_t, std::vector<int32_t>> RATE_TO_FACTORS;
 static std::once_flag COMPUTE_FACTORS_FLAG;
@@ -56,6 +57,7 @@ public:
 
     SoloistIdType GetId() const;
     static std::shared_ptr<SoloistId> Create();
+
 private:
     static SoloistIdType GenerateId();
     const SoloistIdType id_;
@@ -88,8 +90,7 @@ public:
     void FindAllRefreshRateFactors();
     int32_t FindMatchedRefreshRate(int32_t vsyncRate, int32_t targetRate);
     int32_t FindAccurateRefreshRate(int32_t approximateRate);
-    int32_t SearchMatchedRate(const FrameRateRange& frameRateRange, int32_t vsyncRate,
-                              int32_t iterCount = 1);
+    int32_t SearchMatchedRate(const FrameRateRange& frameRateRange, int32_t vsyncRate, int32_t iterCount = 1);
 
     std::shared_ptr<AppExecFwk::EventHandler> subVsyncHandler_ = nullptr;
     std::shared_ptr<OHOS::Rosen::VSyncReceiver> subReceiver_ = nullptr;
@@ -120,8 +121,7 @@ public:
     bool hasRequestedVsync_ = false;
     bool destroyed_ = false;
     std::string vsyncTimeoutTaskName_ = "";
-    AppExecFwk::EventHandler::Callback vsyncTimeoutCallback_ =
-        [this] { this->OnVsyncTimeOut(); };
+    AppExecFwk::EventHandler::Callback vsyncTimeoutCallback_ = [this] { this->OnVsyncTimeOut(); };
 };
 
 using IdToSoloistMapType = std::unordered_map<SoloistIdType, std::shared_ptr<RSDisplaySoloist>>;
@@ -182,8 +182,7 @@ private:
     std::mutex mtx_;
     std::mutex dataUpdateMtx_;
     std::string vsyncTimeoutTaskName_ = "soloist_manager_time_out_task";
-    AppExecFwk::EventHandler::Callback vsyncTimeoutCallback_ =
-        [this] { this->OnVsyncTimeOut(); };
+    AppExecFwk::EventHandler::Callback vsyncTimeoutCallback_ = [this] { this->OnVsyncTimeOut(); };
 };
 
 } // namespace Rosen

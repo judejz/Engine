@@ -16,74 +16,86 @@
 #define SQLITE_RELATIONAL_STORE_CONNECTION_H
 #ifdef RELATIONAL_STORE
 
-#include <atomic>
-#include <string>
 #include "macro_utils.h"
 #include "relational_store_connection.h"
-#include "sqlite_single_ver_relational_storage_executor.h"
 #include "sqlite_relational_store.h"
+#include "sqlite_single_ver_relational_storage_executor.h"
+#include <atomic>
+#include <string>
 
 namespace DistributedDB {
 class SQLiteRelationalStoreConnection : public RelationalStoreConnection {
 public:
-    explicit SQLiteRelationalStoreConnection(SQLiteRelationalStore *store);
+  explicit SQLiteRelationalStoreConnection(SQLiteRelationalStore *store);
 
-    ~SQLiteRelationalStoreConnection() override = default;
+  ~SQLiteRelationalStoreConnection() override = default;
 
-    DISABLE_COPY_ASSIGN_MOVE(SQLiteRelationalStoreConnection);
+  DISABLE_COPY_ASSIGN_MOVE(SQLiteRelationalStoreConnection);
 
-    // Close and release the connection.
-    int Close() override;
-    int SyncToDevice(SyncInfo &info) override;
-    int32_t GetCloudSyncTaskCount() override;
-    std::string GetIdentifier() override;
-    int CreateDistributedTable(const std::string &tableName, TableSyncType syncType) override;
-    int RegisterLifeCycleCallback(const DatabaseLifeCycleNotifier &notifier) override;
-    int DoClean(ClearMode mode) override;
-    int RemoveDeviceData() override;
-    int RemoveDeviceData(const std::string &device) override;
-    int RemoveDeviceData(const std::string &device, const std::string &tableName) override;
-    int RegisterObserverAction(const StoreObserver *observer, const RelationalObserverAction &action) override;
-    int UnRegisterObserverAction(const StoreObserver *observer) override;
-    int RemoteQuery(const std::string &device, const RemoteCondition &condition, uint64_t timeout,
-        std::shared_ptr<ResultSet> &result) override;
-    int SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb) override;
-    int PrepareAndSetCloudDbSchema(const DataBaseSchema &schema) override;
-    int SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader) override;
+  // Close and release the connection.
+  int Close() override;
+  int SyncToDevice(SyncInfo &info) override;
+  int32_t GetCloudSyncTaskCount() override;
+  std::string GetIdentifier() override;
+  int CreateDistributedTable(const std::string &tableName,
+                             TableSyncType syncType) override;
+  int RegisterLifeCycleCallback(
+      const DatabaseLifeCycleNotifier &notifier) override;
+  int DoClean(ClearMode mode) override;
+  int RemoveDeviceData() override;
+  int RemoveDeviceData(const std::string &device) override;
+  int RemoveDeviceData(const std::string &device,
+                       const std::string &tableName) override;
+  int RegisterObserverAction(const StoreObserver *observer,
+                             const RelationalObserverAction &action) override;
+  int UnRegisterObserverAction(const StoreObserver *observer) override;
+  int RemoteQuery(const std::string &device, const RemoteCondition &condition,
+                  uint64_t timeout,
+                  std::shared_ptr<ResultSet> &result) override;
+  int SetCloudDB(const std::shared_ptr<ICloudDb> &cloudDb) override;
+  int PrepareAndSetCloudDbSchema(const DataBaseSchema &schema) override;
+  int SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader) override;
 
-    int GetStoreInfo(std::string &userId, std::string &appId, std::string &storeId) override;
+  int GetStoreInfo(std::string &userId, std::string &appId,
+                   std::string &storeId) override;
 
-    int SetTrackerTable(const TrackerSchema &schema) override;
-    int ExecuteSql(const SqlCondition &condition, std::vector<VBucket> &records) override;
-    int CleanTrackerData(const std::string &tableName, int64_t cursor) override;
+  int SetTrackerTable(const TrackerSchema &schema) override;
+  int ExecuteSql(const SqlCondition &condition,
+                 std::vector<VBucket> &records) override;
+  int CleanTrackerData(const std::string &tableName, int64_t cursor) override;
 
-    int SetReference(const std::vector<TableReferenceProperty> &tableReferenceProperty) override;
+  int SetReference(const std::vector<TableReferenceProperty>
+                       &tableReferenceProperty) override;
 
-    int Pragma(PragmaCmd cmd, PragmaData &pragmaData) override;
+  int Pragma(PragmaCmd cmd, PragmaData &pragmaData) override;
 
-    int UpsertData(RecordStatus status, const std::string &tableName, const std::vector<VBucket> &records) override;
+  int UpsertData(RecordStatus status, const std::string &tableName,
+                 const std::vector<VBucket> &records) override;
 
-    int SetCloudSyncConfig(const CloudSyncConfig &config) override;
+  int SetCloudSyncConfig(const CloudSyncConfig &config) override;
 
-    int Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess, uint64_t taskId) override;
+  int Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess,
+           uint64_t taskId) override;
 
-    SyncProcess GetCloudTaskStatus(uint64_t taskId) override;
+  SyncProcess GetCloudTaskStatus(uint64_t taskId) override;
+
 protected:
+  int Pragma(int cmd, void *parameter) override;
 
-    int Pragma(int cmd, void *parameter) override;
 private:
+  SQLiteSingleVerRelationalStorageExecutor *GetExecutor(bool isWrite,
+                                                        int &errCode) const;
+  void
+  ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor *&executor) const;
+  int StartTransaction();
+  // Commit the transaction
+  int Commit();
 
-    SQLiteSingleVerRelationalStorageExecutor *GetExecutor(bool isWrite, int &errCode) const;
-    void ReleaseExecutor(SQLiteSingleVerRelationalStorageExecutor *&executor) const;
-    int StartTransaction();
-    // Commit the transaction
-    int Commit();
+  // Roll back the transaction
+  int RollBack();
 
-    // Roll back the transaction
-    int RollBack();
-
-    SQLiteSingleVerRelationalStorageExecutor *writeHandle_ = nullptr;
-    mutable std::mutex transactionMutex_; // used for transaction
+  SQLiteSingleVerRelationalStorageExecutor *writeHandle_ = nullptr;
+  mutable std::mutex transactionMutex_; // used for transaction
 };
 } // namespace DistributedDB
 #endif

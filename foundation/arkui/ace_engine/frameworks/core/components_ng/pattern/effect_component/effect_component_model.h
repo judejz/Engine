@@ -31,7 +31,7 @@ public:
     virtual ~EffectComponentModel() = default;
 
     virtual void Create();
-    
+
 private:
     static std::unique_ptr<EffectComponentModel> instance_;
     static std::mutex mutex_;

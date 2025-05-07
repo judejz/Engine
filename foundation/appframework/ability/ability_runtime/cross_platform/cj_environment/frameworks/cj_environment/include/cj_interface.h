@@ -73,5 +73,5 @@ struct RuntimeParam {
 #if defined(__OHOS__) && (__OHOS__ == 1)
 using LogHandle = void (*)(const char*);
 #endif
-}
+} // namespace OHOS
 #endif // OHOS_ABILITY_CJ_ENVIRONMENT_CJ_INTERFACE_H

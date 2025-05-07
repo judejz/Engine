@@ -35,14 +35,9 @@ void SvgFeBlendDeclaration::InitializeStyle()
 bool SvgFeBlendDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgFeBlendDeclaration&)> attrs[] = {
-        { DOM_SVG_FE_IN2,
-            [](const std::string& val, SvgFeBlendDeclaration& declaration) {
-                declaration.SetIn2(val);
-            } },
+        { DOM_SVG_FE_IN2, [](const std::string& val, SvgFeBlendDeclaration& declaration) { declaration.SetIn2(val); } },
         { DOM_SVG_FE_MODE,
-            [](const std::string& val, SvgFeBlendDeclaration& declaration) {
-                declaration.SetBlendMode(val);
-            } },
+            [](const std::string& val, SvgFeBlendDeclaration& declaration) { declaration.SetBlendMode(val); } },
     };
     std::string key = attr.first;
     StringUtils::TransformStrCase(key, StringUtils::TEXT_CASE_LOWERCASE);

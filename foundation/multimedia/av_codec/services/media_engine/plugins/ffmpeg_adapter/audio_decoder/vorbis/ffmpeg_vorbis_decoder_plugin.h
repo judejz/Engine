@@ -25,60 +25,62 @@ namespace Plugins {
 namespace Ffmpeg {
 class FFmpegVorbisDecoderPlugin : public CodecPlugin {
 public:
-    explicit FFmpegVorbisDecoderPlugin(const std::string& name);
+  explicit FFmpegVorbisDecoderPlugin(const std::string &name);
 
-    ~FFmpegVorbisDecoderPlugin();
+  ~FFmpegVorbisDecoderPlugin();
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status Start() override;
+  Status Start() override;
 
-    Status Stop() override;
+  Status Stop() override;
 
-    Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
+  Status SetParameter(const std::shared_ptr<Meta> &parameter) override;
 
-    Status GetParameter(std::shared_ptr<Meta> &parameter) override;
+  Status GetParameter(std::shared_ptr<Meta> &parameter) override;
 
-    Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
+  Status
+  QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) override;
 
-    Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
+  Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) override;
 
-    Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
+  Status GetInputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) override;
 
-    Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
+  Status GetOutputBuffers(
+      std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) override;
 
-    Status Flush() override;
+  Status Flush() override;
 
-    Status Release() override;
+  Status Release() override;
 
-    Status SetDataCallback(DataCallback *dataCallback) override
-    {
-        dataCallback_ = dataCallback;
-        basePlugin->SetCallback(dataCallback_);
-        return Status::OK;
-    }
-
-private:
-    bool CheckSampleFormat(const std::shared_ptr<Meta> &format);
-    bool CheckFormat(const std::shared_ptr<Meta> &format);
-    bool CheckChannelCount(const std::shared_ptr<Meta> &format);
-    bool CheckSampleRate(const std::shared_ptr<Meta> &format) const;
-    void GetExtradataSize(size_t idSize, size_t setupSize) const;
-    int PutHeaderLength(uint8_t *p, size_t value) const;
-    void PutCommentHeader(int offset) const;
-    Status GenExtradata(const std::shared_ptr<Meta> &format) const;
-
-    int32_t GetInputBufferSize();
-    int32_t GetOutputBufferSize();
+  Status SetDataCallback(DataCallback *dataCallback) override {
+    dataCallback_ = dataCallback;
+    basePlugin->SetCallback(dataCallback_);
+    return Status::OK;
+  }
 
 private:
-    int32_t channels_;
-    DataCallback *dataCallback_{nullptr};
-    std::unique_ptr<FfmpegBaseDecoder> basePlugin;
+  bool CheckSampleFormat(const std::shared_ptr<Meta> &format);
+  bool CheckFormat(const std::shared_ptr<Meta> &format);
+  bool CheckChannelCount(const std::shared_ptr<Meta> &format);
+  bool CheckSampleRate(const std::shared_ptr<Meta> &format) const;
+  void GetExtradataSize(size_t idSize, size_t setupSize) const;
+  int PutHeaderLength(uint8_t *p, size_t value) const;
+  void PutCommentHeader(int offset) const;
+  Status GenExtradata(const std::shared_ptr<Meta> &format) const;
+
+  int32_t GetInputBufferSize();
+  int32_t GetOutputBufferSize();
+
+private:
+  int32_t channels_;
+  DataCallback *dataCallback_{nullptr};
+  std::unique_ptr<FfmpegBaseDecoder> basePlugin;
 };
 } // namespace Ffmpeg
 } // namespace Plugins

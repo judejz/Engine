@@ -21,27 +21,26 @@
 extern const char _binary_cloud_extension_abc_start[];
 extern const char _binary_cloud_extension_abc_end[];
 
-extern "C" __attribute__((visibility("default"))) void NAPI_data_cloudExtension_GetABCCode(
-    const char **buf, int *buflen)
-{
-    if (buf != nullptr) {
-        *buf = _binary_cloud_extension_abc_start;
-    }
+extern "C" __attribute__((visibility("default"))) void
+NAPI_data_cloudExtension_GetABCCode(const char **buf, int *buflen) {
+  if (buf != nullptr) {
+    *buf = _binary_cloud_extension_abc_start;
+  }
 
-    if (buf != nullptr) {
-        *buflen = _binary_cloud_extension_abc_end - _binary_cloud_extension_abc_start;
-    }
+  if (buf != nullptr) {
+    *buflen =
+        _binary_cloud_extension_abc_end - _binary_cloud_extension_abc_start;
+  }
 }
 
-static __attribute__((constructor)) void CloudExtensionRegisterModule(void)
-{
-    static napi_module cloudExtensionModule = {
-        .nm_version = 1,
-        .nm_flags = 0,
-        .nm_filename = nullptr,
-        .nm_modname = "data.cloudExtension",
-        .nm_priv = ((void*)0),
-        .reserved = { 0 },
-    };
-    napi_module_register(&cloudExtensionModule);
+static __attribute__((constructor)) void CloudExtensionRegisterModule(void) {
+  static napi_module cloudExtensionModule = {
+      .nm_version = 1,
+      .nm_flags = 0,
+      .nm_filename = nullptr,
+      .nm_modname = "data.cloudExtension",
+      .nm_priv = ((void *)0),
+      .reserved = {0},
+  };
+  napi_module_register(&cloudExtensionModule);
 }

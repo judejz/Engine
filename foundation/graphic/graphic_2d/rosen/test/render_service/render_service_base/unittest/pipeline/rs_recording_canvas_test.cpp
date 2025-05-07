@@ -16,6 +16,7 @@
 #include <gtest/gtest.h>
 
 #include "recording/cmd_list_helper.h"
+
 #include "pipeline/rs_recording_canvas.h"
 
 using namespace testing;

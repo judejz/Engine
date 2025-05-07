@@ -17,12 +17,13 @@
 
 namespace OHOS {
 namespace MMI {
-VirtualKnobMouse::VirtualKnobMouse() : VirtualDevice("Virtual KnobMouse", BUS_USB, 0x5ac, 0x202)
-{
-    eventTypes_ = { EV_KEY, EV_REL, EV_MSC };
-    keys_ = { BTN_LEFT, BTN_RIGHT, BTN_MIDDLE, BTN_SIDE, BTN_EXTRA };
-    miscellaneous_ = { MSC_SCAN };
-    relBits_ = { REL_X, REL_Y, REL_HWHEEL, REL_WHEEL, REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES };
+VirtualKnobMouse::VirtualKnobMouse()
+    : VirtualDevice("Virtual KnobMouse", BUS_USB, 0x5ac, 0x202) {
+  eventTypes_ = {EV_KEY, EV_REL, EV_MSC};
+  keys_ = {BTN_LEFT, BTN_RIGHT, BTN_MIDDLE, BTN_SIDE, BTN_EXTRA};
+  miscellaneous_ = {MSC_SCAN};
+  relBits_ = {
+      REL_X, REL_Y, REL_HWHEEL, REL_WHEEL, REL_WHEEL_HI_RES, REL_HWHEEL_HI_RES};
 }
 } // namespace MMI
 } // namespace OHOS

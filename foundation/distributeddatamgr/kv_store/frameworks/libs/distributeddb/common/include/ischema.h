@@ -21,41 +21,43 @@
 #include "db_types.h"
 
 namespace DistributedDB {
-// SchemaType::NONE represent for KV database which do not have schema. Only invalid SchemaObject is NONE type.
-// Enum value must not be changed except SchemaType::UNRECOGNIZED.
+// SchemaType::NONE represent for KV database which do not have schema. Only
+// invalid SchemaObject is NONE type. Enum value must not be changed except
+// SchemaType::UNRECOGNIZED.
 enum class SchemaType : uint8_t {
-    NONE = 0,
-    JSON = 1,
-    FLATBUFFER = 2,
-    RELATIVE = 3,
-    UNRECOGNIZED = 4
+  NONE = 0,
+  JSON = 1,
+  FLATBUFFER = 2,
+  RELATIVE = 3,
+  UNRECOGNIZED = 4
 };
 
-inline SchemaType ReadSchemaType(uint8_t inType)
-{
-    if (inType >= static_cast<uint8_t>(SchemaType::UNRECOGNIZED)) {
-        return SchemaType::UNRECOGNIZED;
-    }
-    return static_cast<SchemaType>(inType);
+inline SchemaType ReadSchemaType(uint8_t inType) {
+  if (inType >= static_cast<uint8_t>(SchemaType::UNRECOGNIZED)) {
+    return SchemaType::UNRECOGNIZED;
+  }
+  return static_cast<SchemaType>(inType);
 }
 
 struct SchemaAttribute {
-    FieldType type = FieldType::LEAF_FIELD_NULL;
-    bool isIndexable = false;
-    bool hasNotNullConstraint = false;
-    bool hasDefaultValue = false;
-    FieldValue defaultValue; // Has default value in union part and default construction in string part
-    std::string customFieldType {}; // Custom field type like BIGINT, DECIMAL, CHARACTER ...
+  FieldType type = FieldType::LEAF_FIELD_NULL;
+  bool isIndexable = false;
+  bool hasNotNullConstraint = false;
+  bool hasDefaultValue = false;
+  FieldValue defaultValue;       // Has default value in union part and default
+                                 // construction in string part
+  std::string customFieldType{}; // Custom field type like BIGINT, DECIMAL,
+                                 // CHARACTER ...
 };
 
 class ISchema {
 public:
-    ISchema() = default;
-    virtual ~ISchema() = default;
-    virtual int ParseFromSchemaString(const std::string &inSchemaString) = 0;
-    virtual bool IsSchemaValid() const = 0;
-    virtual SchemaType GetSchemaType() const = 0;
-    virtual std::string ToSchemaString() const = 0;
+  ISchema() = default;
+  virtual ~ISchema() = default;
+  virtual int ParseFromSchemaString(const std::string &inSchemaString) = 0;
+  virtual bool IsSchemaValid() const = 0;
+  virtual SchemaType GetSchemaType() const = 0;
+  virtual std::string ToSchemaString() const = 0;
 };
-}
+} // namespace DistributedDB
 #endif // I_SCHEMA_H

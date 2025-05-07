@@ -55,4 +55,4 @@ bool ReadBool(bool value)
 {
     return true;
 }
-}  // namespace OHOS::NetsysNative
+} // namespace OHOS::NetsysNative

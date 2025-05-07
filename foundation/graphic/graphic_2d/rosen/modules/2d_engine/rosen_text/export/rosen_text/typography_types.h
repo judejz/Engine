@@ -34,17 +34,9 @@ enum class TextAlign {
     END,
 };
 
-enum class BreakStrategy {
-    GREEDY = 0,
-    HIGH_QUALITY = 1,
-    BALANCED = 2
-};
+enum class BreakStrategy { GREEDY = 0, HIGH_QUALITY = 1, BALANCED = 2 };
 
-enum class WordBreakType {
-    NORMAL = 0,
-    BREAK_ALL = 1,
-    BREAK_WORD = 2
-};
+enum class WordBreakType { NORMAL = 0, BREAK_ALL = 1, BREAK_WORD = 2 };
 
 enum TextDecoration {
     NONE = 0x0,
@@ -122,7 +114,7 @@ enum StyleType {
 };
 
 struct Boundary {
-    size_t leftIndex = 0; // include leftIndex_
+    size_t leftIndex = 0;  // include leftIndex_
     size_t rightIndex = 0; // not include rightIndex_
 
     Boundary(size_t left, size_t right)
@@ -131,7 +123,7 @@ struct Boundary {
         rightIndex = right;
     }
 
-    bool operator ==(const Boundary& rhs) const
+    bool operator==(const Boundary& rhs) const
     {
         return leftIndex == rhs.leftIndex && rightIndex == rhs.rightIndex;
     }

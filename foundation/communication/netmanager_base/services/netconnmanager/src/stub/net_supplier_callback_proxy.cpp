@@ -13,14 +13,15 @@
  * limitations under the License.
  */
 
-#include "net_mgr_log_wrapper.h"
 #include "net_supplier_callback_proxy.h"
 #include "net_manager_constants.h"
+#include "net_mgr_log_wrapper.h"
 namespace OHOS {
 namespace NetManagerStandard {
 NetSupplierCallbackProxy::NetSupplierCallbackProxy(const sptr<IRemoteObject> &impl)
     : IRemoteProxy<INetSupplierCallback>(impl)
-{}
+{
+}
 
 NetSupplierCallbackProxy::~NetSupplierCallbackProxy() {}
 
@@ -55,8 +56,8 @@ int32_t NetSupplierCallbackProxy::RequestNetwork(const std::string &ident, const
 
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_REQUEST_NETWORK), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }
@@ -85,8 +86,8 @@ int32_t NetSupplierCallbackProxy::ReleaseNetwork(const std::string &ident, const
 
     MessageParcel reply;
     MessageOption option;
-    int32_t ret = remote->SendRequest(
-        static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK), data, reply, option);
+    int32_t ret = remote->SendRequest(static_cast<uint32_t>(SupplierInterfaceCode::NET_SUPPLIER_RELEASE_NETWORK), data,
+                                      reply, option);
     if (ret != ERR_NONE) {
         NETMGR_LOG_E("Proxy SendRequest failed, ret code:[%{public}d]", ret);
     }

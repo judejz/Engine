@@ -28,8 +28,7 @@ ArkUINativeModuleValue DividerBridge::SetStrokeWidth(ArkUIRuntimeCallInfo* runti
     Local<JSValueRef> strokeWidthArg = runtimeCallInfo->GetCallArgRef(1);
     auto nativeNode = nodePtr(nativeNodeArg->ToNativePointer(vm)->Value());
     CalcDimension strokeWidth;
-    if (ArkTSUtils::ParseJsDimensionVpNG(vm, strokeWidthArg, strokeWidth, false) &&
-        strokeWidth.Value() >= 0) {
+    if (ArkTSUtils::ParseJsDimensionVpNG(vm, strokeWidthArg, strokeWidth, false) && strokeWidth.Value() >= 0) {
         GetArkUINodeModifiers()->getDividerModifier()->setDividerStrokeWidth(
             nativeNode, strokeWidth.Value(), static_cast<int32_t>(strokeWidth.Unit()));
     } else {

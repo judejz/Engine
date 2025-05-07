@@ -24,108 +24,111 @@ namespace OHOS {
 namespace MMI {
 class AxisEvent : public InputEvent {
 public:
-    /**
-     * Unknown action for the axis input event. It is usually used as initial value.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_ACTION_UNKNOWN = 0;
+  /**
+   * Unknown action for the axis input event. It is usually used as initial
+   * value.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_ACTION_UNKNOWN = 0;
 
-    /**
-     * Cancel action for the axis input event.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_ACTION_CANCEL = 1;
+  /**
+   * Cancel action for the axis input event.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_ACTION_CANCEL = 1;
 
-    /**
-     * Start action for the axis input event.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_ACTION_START = 2;
+  /**
+   * Start action for the axis input event.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_ACTION_START = 2;
 
-    /**
-     * Update action for the axis input event.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_ACTION_UPDATE = 3;
+  /**
+   * Update action for the axis input event.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_ACTION_UPDATE = 3;
 
-    /**
-     * End action for the axis input event.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_ACTION_END = 4;
+  /**
+   * End action for the axis input event.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_ACTION_END = 4;
 
-    /**
-     * Unknown axis type. It is the initial value of axis type.
-     *
-     * @since 9
-     */
-    static constexpr int32_t AXIS_TYPE_UNKNOWN = 0;
-
-public:
-    static std::shared_ptr<AxisEvent> from(std::shared_ptr<InputEvent> inputEvent);
-    static std::shared_ptr<AxisEvent> Create();
+  /**
+   * Unknown axis type. It is the initial value of axis type.
+   *
+   * @since 9
+   */
+  static constexpr int32_t AXIS_TYPE_UNKNOWN = 0;
 
 public:
-    DISALLOW_COPY_AND_MOVE(AxisEvent);
-    virtual ~AxisEvent();
+  static std::shared_ptr<AxisEvent>
+  from(std::shared_ptr<InputEvent> inputEvent);
+  static std::shared_ptr<AxisEvent> Create();
 
-    /**
-     * @brief Obtains the action for the axis input event.
-     * @return Returns the action for the axis input event.
-     * @since 9
-     */
-    int32_t GetAxisAction();
+public:
+  DISALLOW_COPY_AND_MOVE(AxisEvent);
+  virtual ~AxisEvent();
 
-    /**
-     * @brief Sets the action for the axis input event.
-     * @param axisAction Indicates the action for the axis input event.
-     * @return void
-     * @since 9
-     */
-    void SetAxisAction(int32_t axisAction);
+  /**
+   * @brief Obtains the action for the axis input event.
+   * @return Returns the action for the axis input event.
+   * @since 9
+   */
+  int32_t GetAxisAction();
 
-    /**
-     * @brief Obtains the type of the axis input event.
-     * @return Returns the type of the axis input event.
-     * @since 9
-     */
-    int32_t GetAxisType() const;
+  /**
+   * @brief Sets the action for the axis input event.
+   * @param axisAction Indicates the action for the axis input event.
+   * @return void
+   * @since 9
+   */
+  void SetAxisAction(int32_t axisAction);
 
-    /**
-     * @brief Sets the type of the axis input event.
-     * @param axisType Indicates the type of the axis input event.
-     * @return void
-     * @since 9
-     */
-    void SetAxisType(int32_t axisType);
+  /**
+   * @brief Obtains the type of the axis input event.
+   * @return Returns the type of the axis input event.
+   * @since 9
+   */
+  int32_t GetAxisType() const;
 
-    /**
-     * @brief Obtains the value of the axis input event.
-     * @return Returns the value of the axis input event.
-     * @since 9
-     */
-    int32_t GetAxisValue() const;
+  /**
+   * @brief Sets the type of the axis input event.
+   * @param axisType Indicates the type of the axis input event.
+   * @return void
+   * @since 9
+   */
+  void SetAxisType(int32_t axisType);
 
-    /**
-     * @brief Sets the value of the axis input event.
-     * @param axisValue Value of the axis input event.
-     * @return void
-     * @since 9
-     */
-    void SetAxisValue(int32_t axisValue);
+  /**
+   * @brief Obtains the value of the axis input event.
+   * @return Returns the value of the axis input event.
+   * @since 9
+   */
+  int32_t GetAxisValue() const;
+
+  /**
+   * @brief Sets the value of the axis input event.
+   * @param axisValue Value of the axis input event.
+   * @return void
+   * @since 9
+   */
+  void SetAxisValue(int32_t axisValue);
 
 protected:
-    /**
-     * @brief Constructs an input event object by using the specified input event type. Generally, this method
-     * is used to construct a base class object when constructing a derived class object.
-     * @since 9
-     */
-    explicit AxisEvent(int32_t eventType);
+  /**
+   * @brief Constructs an input event object by using the specified input event
+   * type. Generally, this method is used to construct a base class object when
+   * constructing a derived class object.
+   * @since 9
+   */
+  explicit AxisEvent(int32_t eventType);
 };
 } // namespace MMI
 } // namespace OHOS

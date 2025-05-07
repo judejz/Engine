@@ -16,39 +16,37 @@
 #ifndef MOCK_AUTO_LAUNCH_H
 #define MOCK_AUTO_LAUNCH_H
 
-#include <gmock/gmock.h>
 #include "auto_launch.h"
+#include <gmock/gmock.h>
 
 namespace DistributedDB {
 class MockAutoLaunch : public AutoLaunch {
 public:
-    void SetAutoLaunchItem(const std::string &identify, const std::string &userId, const AutoLaunchItem &item)
-    {
-        std::lock_guard<std::mutex> autoLock(extLock_);
-        extItemMap_[identify][userId] = item;
-    }
+  void SetAutoLaunchItem(const std::string &identify, const std::string &userId,
+                         const AutoLaunchItem &item) {
+    std::lock_guard<std::mutex> autoLock(extLock_);
+    extItemMap_[identify][userId] = item;
+  }
 
-    void CallExtConnectionLifeCycleCallbackTask(const std::string &identifier, const std::string &userId)
-    {
-        AutoLaunch::ExtConnectionLifeCycleCallbackTask(identifier, userId);
-    }
+  void CallExtConnectionLifeCycleCallbackTask(const std::string &identifier,
+                                              const std::string &userId) {
+    AutoLaunch::ExtConnectionLifeCycleCallbackTask(identifier, userId);
+  }
 
-    void SetWhiteListItem(const std::string &id, const std::string &userId, const AutoLaunchItem &item)
-    {
-        autoLaunchItemMap_[id][userId] = item;
-    }
+  void SetWhiteListItem(const std::string &id, const std::string &userId,
+                        const AutoLaunchItem &item) {
+    autoLaunchItemMap_[id][userId] = item;
+  }
 
-    void ClearWhiteList()
-    {
-        autoLaunchItemMap_.clear();
-    }
+  void ClearWhiteList() { autoLaunchItemMap_.clear(); }
 
-    std::string CallGetAutoLaunchItemUid(const std::string &identifier, const std::string &originalUserId, bool &ext)
-    {
-        return AutoLaunch::GetAutoLaunchItemUid(identifier, originalUserId, ext);
-    }
+  std::string CallGetAutoLaunchItemUid(const std::string &identifier,
+                                       const std::string &originalUserId,
+                                       bool &ext) {
+    return AutoLaunch::GetAutoLaunchItemUid(identifier, originalUserId, ext);
+  }
 
-    MOCK_METHOD1(TryCloseConnection, void(AutoLaunchItem &));
+  MOCK_METHOD1(TryCloseConnection, void(AutoLaunchItem &));
 };
 } // namespace DistributedDB
-#endif  // #define MOCK_AUTO_LAUNCH_H
+#endif // #define MOCK_AUTO_LAUNCH_H

@@ -135,6 +135,7 @@ public:
     {
         defaultHeight_ = value;
     }
+
 private:
     bool selected_ = false;
     bool autoLayout_ = false;

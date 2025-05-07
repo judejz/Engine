@@ -16,13 +16,13 @@
 #ifndef RECORDERSETAUDIOCHANNELSNUM_FUZZER
 #define RECORDERSETAUDIOCHANNELSNUM_FUZZER
 
-#include <cstdint>
-#include <unistd.h>
+#include "test_recorder.h"
 #include <climits>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fcntl.h>
-#include "test_recorder.h"
+#include <unistd.h>
 
 #define FUZZ_PROJECT_NAME "recordersetaudiochannelsnum_fuzzer"
 
@@ -30,11 +30,11 @@ namespace OHOS {
 namespace Media {
 class RecorderSetAudioChannelsNumFuzzer : public TestRecorder {
 public:
-    RecorderSetAudioChannelsNumFuzzer();
-    ~RecorderSetAudioChannelsNumFuzzer();
-    bool FuzzRecorderSetAudioChannelsNum(uint8_t *data, size_t size);
+  RecorderSetAudioChannelsNumFuzzer();
+  ~RecorderSetAudioChannelsNumFuzzer();
+  bool FuzzRecorderSetAudioChannelsNum(uint8_t *data, size_t size);
 };
-}
+} // namespace Media
 bool FuzzTestRecorderSetAudioChannelsNum(uint8_t *data, size_t size);
-}
+} // namespace OHOS
 #endif

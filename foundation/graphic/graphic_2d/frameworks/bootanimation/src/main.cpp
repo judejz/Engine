@@ -18,7 +18,7 @@
 
 using namespace OHOS;
 
-int main(int argc, const char *argv[])
+int main(int argc, const char* argv[])
 {
     LOGI("main enter");
     std::shared_ptr<BootAnimationController> controller = std::make_shared<BootAnimationController>();

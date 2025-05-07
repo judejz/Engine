@@ -13,6 +13,7 @@
  * limitations under the License.
  */
 #include "bridge/declarative_frontend/engine/jsi/nativeModule/arkts_native_list_item_bridge.h"
+
 #include "frameworks/bridge/declarative_frontend/jsview/js_list_item.h"
 using namespace OHOS::Ace::Framework;
 

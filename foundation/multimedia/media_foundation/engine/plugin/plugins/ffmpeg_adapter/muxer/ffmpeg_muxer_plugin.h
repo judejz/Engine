@@ -34,78 +34,80 @@ namespace Plugin {
 namespace Ffmpeg {
 class FFmpegMuxerPlugin : public MuxerPlugin {
 public:
-    explicit FFmpegMuxerPlugin(std::string name);
+  explicit FFmpegMuxerPlugin(std::string name);
 
-    ~FFmpegMuxerPlugin() override;
+  ~FFmpegMuxerPlugin() override;
 
-    Status Init() override;
+  Status Init() override;
 
-    Status Deinit() override;
+  Status Deinit() override;
 
-    std::shared_ptr<Allocator> GetAllocator() override;
+  std::shared_ptr<Allocator> GetAllocator() override;
 
-    Status SetCallback(Callback* cb) override;
+  Status SetCallback(Callback *cb) override;
 
-    Status GetParameter(Tag tag, ValueType& value) override;
+  Status GetParameter(Tag tag, ValueType &value) override;
 
-    Status SetParameter(Tag tag, const ValueType& value) override;
+  Status SetParameter(Tag tag, const ValueType &value) override;
 
-    Status Prepare() override;
+  Status Prepare() override;
 
-    Status Reset() override;
+  Status Reset() override;
 
-    Status AddTrack(uint32_t& trackId) override;
+  Status AddTrack(uint32_t &trackId) override;
 
-    Status SetTrackParameter(uint32_t trackId, Tag tag, const ValueType& value) override;
+  Status SetTrackParameter(uint32_t trackId, Tag tag,
+                           const ValueType &value) override;
 
-    Status GetTrackParameter(uint32_t trackId, Tag tag, ValueType& value) override;
+  Status GetTrackParameter(uint32_t trackId, Tag tag,
+                           ValueType &value) override;
 
-    Status SetDataSink(const std::shared_ptr<DataSink>& dataSink) override;
+  Status SetDataSink(const std::shared_ptr<DataSink> &dataSink) override;
 
-    Status WriteHeader() override;
+  Status WriteHeader() override;
 
-    Status WriteFrame(const std::shared_ptr<Buffer>& buffer) override;
+  Status WriteFrame(const std::shared_ptr<Buffer> &buffer) override;
 
-    Status WriteTrailer() override;
+  Status WriteTrailer() override;
 
 private:
-    struct IOContext {
-        std::shared_ptr<DataSink> dataSink_ {};
-        int64_t pos_ {0};
-        int64_t end_ {0};
-    };
+  struct IOContext {
+    std::shared_ptr<DataSink> dataSink_{};
+    int64_t pos_{0};
+    int64_t end_{0};
+  };
 
-    static int32_t IoRead(void* opaque, uint8_t* buf, int bufSize);
+  static int32_t IoRead(void *opaque, uint8_t *buf, int bufSize);
 
-    static int32_t IoWrite(void* opaque, uint8_t* buf, int bufSize);
+  static int32_t IoWrite(void *opaque, uint8_t *buf, int bufSize);
 
-    static int64_t IoSeek(void* opaque, int64_t offset, int whence);
+  static int64_t IoSeek(void *opaque, int64_t offset, int whence);
 
-    AVIOContext* InitAvIoCtx();
+  AVIOContext *InitAvIoCtx();
 
-    static void DeInitAvIoCtx(AVIOContext* ptr);
+  static void DeInitAvIoCtx(AVIOContext *ptr);
 
-    static void ResetIoCtx(IOContext& ioContext);
+  static void ResetIoCtx(IOContext &ioContext);
 
-    Status InitFormatCtxLocked();
+  Status InitFormatCtxLocked();
 
-    Status Release();
+  Status Release();
 
-    std::shared_ptr<AVOutputFormat> outputFormat_{};
+  std::shared_ptr<AVOutputFormat> outputFormat_{};
 
-    std::map<uint32_t, Meta> trackParameters_{};
+  std::map<uint32_t, Meta> trackParameters_{};
 
-    Meta generalParameters_{};
+  Meta generalParameters_{};
 
-    OSAL::Mutex fmtMutex_{};
-    std::shared_ptr<AVFormatContext> formatContext_{};
+  OSAL::Mutex fmtMutex_{};
+  std::shared_ptr<AVFormatContext> formatContext_{};
 
-    std::shared_ptr<AVPacket> cachePacket_ {};
+  std::shared_ptr<AVPacket> cachePacket_{};
 
-    IOContext ioContext_;
+  IOContext ioContext_;
 };
-} // Ffmpeg
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Ffmpeg
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FFMPEG_MUXER_PLUGIN_H
